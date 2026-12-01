@@ -25,7 +25,7 @@ const orientPath = join(ROOT, 'regression', 'orient_matrix', 'capture_orient.js'
 const browser = await chromium.launch({ headless: true, args })
 const ctx = await browser.newContext({
   viewport: { width: 1280, height: 720 },
-  deviceScaleFactor: 2,
+  deviceScaleFactor: 1, // 基线在本机（SwiftShader）生成：DPR 1 = 1280×720，软件光栅下成本降 4 倍
 })
 const page = await ctx.newPage()
 const pageErrors = []
@@ -74,7 +74,12 @@ if (mode === 'main' || mode === 'both') {
   })
   console.log('  规格顶层键:', meta ? meta.join(',') : '(取不到)')
 
-  console.log('→ 注入 capture.js（主套件 21 机位）')
+  const filt = process.env.CAP_FILTER ? process.env.CAP_FILTER.split(',').map(x => x.trim()).filter(Boolean) : null
+  if (filt) {
+    await page.evaluate(f => { window.__CAP_FILTER = f }, filt)
+    console.log('→ 局部重采机位:', filt.join(','))
+  }
+  console.log('→ 注入 capture.js（主套件机位）')
   const mainSrc = readFileSync(capPath, 'utf8')
   await page.evaluate(src => { (0, eval)(src) }, mainSrc)
   const doneMain = await waitCapDone('主套件', 1800000)

@@ -75,4 +75,8 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 **首帧性能（2026-12-01 真机实测后修正）**：接上 composer 后真机首帧从 ~740ms 涨到 2581ms——原因不是 GTAO（软件光栅上 GTAO 只占 8ms/帧），而是**走渲染目标管线时每个材质都要额外编译一套 linear/no-tonemap 着色器变体**。处置：①`prewarmPipeline()` 启动期预编译 pass 着色器；②**首帧走直渲**（`fastFrame`），下一帧（双 rAF）再切到画质链并挂回 IBL——用户先看到画面，编译代价落在已经出图之后；③GTAO 采样 16→8。稳定态实测（SwiftShader）：直渲 4.06ms/帧、composer 无 GTAO 4.24ms、带 GTAO 12ms/帧。
 真机复测（Mac）：**首帧 2581ms → 1032ms、共 2822ms → 1250ms**（改动前基线 ~740ms / ~1061ms），剩余 ~290ms 属一次性 RT 初始化成本，可接受。
 
-**还没做**：像素基线仍是 GPU 上的 v24。这次改动后 21 机位必然大差异，需在真机走一次 `run_all.sh` → 目检 `diff-*.png` → `--save-baseline` → 终验全 0.0（记为基线 v25）。
+**基线 v25（2026-12-01，本机 SwiftShader 生成）**：21 机位 + 14 朝向图已按新画面重采（1280×720，DPR 1）。**基线从此绑定本机渲染后端**——macOS GPU 采的图与 SwiftShader 的像素永远有 0.07–0.40% 差，跨机不可比（这也是为什么之前只能在一种机器上跑像素回归）。旧 v24 基线留在 git 历史里（commit 7405756 的 `regression/baseline/`）。
+
+**P30 Bloom 过曝（已知问题，暂关）**：夜景开 `UnrealBloomPass` 会把整屏刷白——近距离点光（床头灯 80cd、台灯 160cd）在 HDR 里远超阈值 0.85，bloom 把大面积亮面当高光累加。第一版基线就拍出了 231 均值纯白图。处置：**默认关 bloom**（pass 保留，`__vena.fxTune({bloom:true})` 可手动试），待阈值调到 2–4 或改成"只对灯具 emissive 做选择性 bloom"再启用。
+
+**采集提速（软件光栅专用）**：GTAO 半分辨率（1/4 成本）、采集 DPR 2→1（1/4 像素）、`regression/capture.js` 支持 `window.__CAP_FILTER` 局部重采、`driver.mjs` 认 `CAP_FILTER` 环境变量。21 机位一轮约 15 分钟、6 张夜景局部重采约 5 分钟。这次改动后 21 机位必然大差异，需在真机走一次 `run_all.sh` → 目检 `diff-*.png` → `--save-baseline` → 终验全 0.0（记为基线 v25）。

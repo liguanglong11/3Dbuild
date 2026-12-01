@@ -119474,7 +119474,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
     if (envRT && scene.environment) scene.environment = envRT.night // 换成夜空版环境贴图
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
-    if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady // 辉光只在夜景开：灯具 emissive 才有出圈光晕
+    // 辉光暂时不自动开（过曝问题未解），需要时用 __vena.fxTune({bloom:true}) 手动试
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
@@ -120849,7 +120849,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
       fastFrame = false
       scene.environment = envSaved || (envRT ? (nightMode ? envRT.night : envRT.day) : null)
       if (gtaoPass) gtaoPass.enabled = fxEnabled
-      if (bloomPass) bloomPass.enabled = fxEnabled && nightMode
+      if (bloomPass) bloomPass.enabled = false
       renderFrame()
     }))
   }
@@ -120944,11 +120944,15 @@ function setupComposer() {
       gtaoPass.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 })
       gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 8 })
       gtaoPass.blendIntensity = 0.65
+      // AO 半分辨率：G-buffer + 8 采样 + 降噪在半分辨率下做，混合时双线性放大——
+      // 视觉几乎无差（AO 本就是低频），软件光栅/集显上成本降到 1/4
+      const gtaoSetSize = gtaoPass.setSize.bind(gtaoPass)
+      gtaoPass.setSize = (w, h) => gtaoSetSize(Math.max(1, Math.round(w * 0.5)), Math.max(1, Math.round(h * 0.5)))
       composer.addPass(gtaoPass)
     }
     if (A.UnrealBloomPass) {
       bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.35, 0.5, 0.85)
-      bloomPass.enabled = false // 只在夜景开：日景大面积天空会把阈值顶满
+      bloomPass.enabled = false // 默认关：夜景近距离点光 HDR 远超阈值，实测整屏过曝（见待办 P30），留待重调阈值后启用
       composer.addPass(bloomPass)
     }
     composer.addPass(new A.OutputPass())
@@ -121002,7 +121006,7 @@ function renderFrame() {
 function setFxEnabled(on) {
   fxEnabled = !!on
   if (gtaoPass) gtaoPass.enabled = fxEnabled && heavyReady
-  if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady && nightMode
+  if (bloomPass) bloomPass.enabled = false // 同上：Bloom 先不参与默认链路
   const b = $('btn-fx')
   if (b) { b.classList.toggle('on', fxEnabled); b.textContent = fxEnabled ? '✨ 画质' : '✨ 画质（关）' }
   if (scene.environment) scene.environmentIntensity = fxEnabled ? (nightMode ? ENV_NIGHT : ENV_DAY) : 0

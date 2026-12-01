@@ -18,6 +18,8 @@
         try { shots = (await (await fetch('regression/shots.json?ts=' + Date.now())).json()).shots }
         catch (e) { if (a === 2) throw e; await new Promise(res => setTimeout(res, 1500)) }
       }
+      // 可选机位过滤（局部重采基线用）：window.__CAP_FILTER = ['07-b1f1-room2-night', ...]
+      if (window.__CAP_FILTER && window.__CAP_FILTER.length) shots = shots.filter(s => window.__CAP_FILTER.includes(s.name))
       const W = 1280, H = 720
       // 画布补丁：固定输出尺寸（in-app 浏览器面板收起时 innerWidth=0）
       const r = v.renderer
