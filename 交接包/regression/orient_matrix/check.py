@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """朝向矩阵回归检查（双闸门）：
-  闸门① 数值：/tmp/orient-thetas.b64 中 108 件实例的朝向角 vs 黄金表（P5 修正值，独立于引擎代码硬编码，
+  闸门① 数值：<产物目录>/orient-thetas.b64 中 108 件实例的朝向角 vs 黄金表（P5 修正值，独立于引擎代码硬编码，
               防「过表验证」循环论证）——每件的所有实例化子网格必须一致且等于期望值。
   闸门② 像素：om-*/cu-* 截图（gl.readPixels 原始 RGBA，文件名 <名>.<宽>x<高>.raw，bottom-up 需翻转）
               vs baseline/ 像素 diff（差异率 > 阈值退出 1，防生成器几何被改）。
+  产物目录 = 环境变量 REG_ARTIFACTS，缺省 regression/tmp。
 用法：python3 regression/orient_matrix/check.py [--thresh 0.1] [--save-baseline]
   --save-baseline：首次建基线用（确认当前行为正确时）。
-退出码：任一闸门失败为 1。检查结束后清理本套件产生的 /tmp 文件（防污染主套件 diff.py）。
+退出码：任一闸门失败为 1。检查结束后清理本套件产物（防污染主套件 diff.py）。
 """
 import glob, os, re, sys
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, 'baseline')
+# 采集产物目录：REG_ARTIFACTS 优先，缺省 regression/tmp（与 shot_server.py / diff.py 口径一致）
+ART = os.environ.get('REG_ARTIFACTS') or os.path.join(os.path.dirname(HERE), 'tmp')
 THRESH = 0.1
 args = sys.argv[1:]
 if '--thresh' in args:
@@ -46,10 +49,10 @@ def expect_theta(ctype, row):
 # ---------------- 闸门①：朝向角 ----------------
 theta_fail = []
 n_checked = 0
-theta_path = '/tmp/orient-thetas.b64'   # 8938 接收服务统一加 .b64 后缀，内容为纯文本（非 base64）
+theta_path = os.path.join(ART, 'orient-thetas.b64')   # 8938 接收服务统一加 .b64 后缀，内容为纯文本（非 base64）
 inst = {}
 if not os.path.exists(theta_path):
-    theta_fail.append('缺 /tmp/orient-thetas.b64：先跑 capture_orient.js')
+    theta_fail.append(f'缺 {theta_path}：先跑 capture_orient.js 或 regression/headless/orient_numeric.mjs')
 else:
     inst = {}   # (key, x, z) -> set of thetas（跨子网格去重）
     for line in open(theta_path, encoding='utf-8'):
@@ -97,7 +100,7 @@ def load_raw(path):
 
 pix_fail = []
 rows_out = []
-for cap in sorted(glob.glob('/tmp/om-*.raw') + glob.glob('/tmp/cu-*.raw')):
+for cap in sorted(glob.glob(os.path.join(ART, 'om-*.raw')) + glob.glob(os.path.join(ART, 'cu-*.raw'))):
     name = re.sub(r'\.\d+x\d+\.raw$', '', os.path.basename(cap))
     cur = load_raw(cap)
     ref_p = os.path.join(BASE, name + '.png')
@@ -121,9 +124,9 @@ print(f'闸门② 像素：{len(rows_out)} 张对比，{"PASS" if not pix_fail e
 for n, st, pct in rows_out:
     print(f'   {n.ljust(18)} {st.ljust(9)}{pct}')
 
-# ---------------- 清理本套件 /tmp 文件（raw 新格式 + 旧 b64 兜底，防污染主套件 diff.py 的全局 glob） ----------------
-for f in (glob.glob('/tmp/om-*.raw') + glob.glob('/tmp/cu-*.raw') +
-          glob.glob('/tmp/om-*.b64') + glob.glob('/tmp/cu-*.b64') + [theta_path]):
+# ---------------- 清理本套件产物（raw 新格式 + 旧 b64 兜底，防污染主套件 diff.py 的 glob） ----------------
+for f in (glob.glob(os.path.join(ART, 'om-*.raw')) + glob.glob(os.path.join(ART, 'cu-*.raw')) +
+          glob.glob(os.path.join(ART, 'om-*.b64')) + glob.glob(os.path.join(ART, 'cu-*.b64')) + [theta_path]):
     try:
         os.remove(f)
     except OSError:

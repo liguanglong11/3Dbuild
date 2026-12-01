@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""回归对比：/tmp/<name>.<宽>x<高>.raw（新采集，gl.readPixels 原始 RGBA 字节）vs regression/baseline/<name>.png
-兼容旧格式 /tmp/<name>.b64（dataURL）。raw 为 bottom-up，解码后垂直翻转。
+"""回归对比：<产物目录>/<name>.<宽>x<高>.raw（新采集，gl.readPixels 原始 RGBA 字节）vs regression/baseline/<name>.png
+兼容旧格式 <产物目录>/<name>.b64（dataURL）。raw 为 bottom-up，解码后垂直翻转。
+产物目录 = 环境变量 REG_ARTIFACTS，缺省 regression/tmp（不再用共享 /tmp，避免多会话互删）。
 用法：python3 regression/diff.py [--thresh 0.1] [--save-baseline]
   --save-baseline：把当前采集存档为基线（首次建基线用）
 退出码：任一镜头差异率 > thresh 时为 1（CI/流水线友好）
@@ -10,6 +11,8 @@ from PIL import Image, ImageChops
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(ROOT, 'baseline')
+# 采集产物目录：REG_ARTIFACTS 优先，缺省 regression/tmp（与 shot_server.py 口径一致）
+ART = os.environ.get('REG_ARTIFACTS') or os.path.join(ROOT, 'tmp')
 THRESH = 0.1  # 差异像素占比阈值（%）
 args = sys.argv[1:]
 if '--thresh' in args:
@@ -29,8 +32,11 @@ def load_any(path):
         return Image.frombytes('RGBA', (w, h), raw).convert('RGB').transpose(Image.FLIP_TOP_BOTTOM)
     return Image.open(io.BytesIO(base64.b64decode(open(path).read().split(',', 1)[1]))).convert('RGB')
 
-caps = sorted(glob.glob('/tmp/*.raw') + glob.glob('/tmp/*.b64'))
-caps = [p for p in caps if not os.path.basename(p).startswith('__')]  # 排除 __caperror 等信标
+caps = sorted(glob.glob(os.path.join(ART, '*.raw')) + glob.glob(os.path.join(ART, '*.b64')))
+# 排除信标（__caperror 等）与 orient 子套件产物（om-*/cu-*/orient-thetas）：后者由 check.py 自己消费，
+# 混进主套件会被当成「无基线图」静默写入 baseline/，污染下一轮对比。
+caps = [p for p in caps
+        if not os.path.basename(p).startswith(('__', 'om-', 'cu-', 'orient-thetas'))]
 if not caps:
     sys.exit('无采集文件：先跑 capture.js')
 

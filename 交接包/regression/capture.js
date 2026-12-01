@@ -1,5 +1,6 @@
 // 回归截图采集器 —— 在渲染器页面内执行（经 InAppBrowser evaluate 或控制台粘贴）
-// 依赖：① 静态服务 8937（shots.json 同源获取）② 截图接收服务 8938（POST 保存 /tmp/<name>.<宽>x<高>.raw）
+// 依赖：① 静态服务 8937（shots.json 同源获取）② 截图接收服务 8938（POST 保存 <产物目录>/<name>.<宽>x<高>.raw，
+//        产物目录由 REG_ARTIFACTS 决定，缺省 regression/tmp）
 // 用法：全文粘贴执行后立即返回 'started'（全流程约 25s，超过 evaluate 15s 时限故后台点火），
 //       轮询 window.__capDone 有值即完成（'ERR:' 前缀=失败，窗口.__capErr 有详情），然后跑 python3 regression/diff.py
 // 原理：默认帧缓冲 render 后 gl.readPixels 直取 RGBA（与建基线时同一路径，像素级可复现）。

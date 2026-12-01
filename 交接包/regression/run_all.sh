@@ -6,7 +6,7 @@
 #   --fast            快闸门：引擎重应用 → 重建 → orient 数值闸门（headless，无需人工粘贴，约 40s）
 #                     只验「朝向表/引擎/构建」没坏，不验像素；提交前随手跑，真基线仍走全量的像素套件。
 # 中段需人工配合：脚本提示后，在渲染器页面内粘贴对应采集 JS（regression/capture.js → regression/orient_matrix/capture_orient.js），
-#   脚本自动轮询 /tmp 产物（.raw 原始字节 + .b64 文本信标）并继续；180s 超时则该相位标记 TIMEOUT；
+#   脚本自动轮询 <产物目录> 产物（.raw 原始字节 + .b64 文本信标）并继续；180s 超时则该相位标记 TIMEOUT；
 #   页面内采集报错会先收到 __caperror.b64 信标，脚本打印报错详情并提前结束该相位（标记 FAIL(2)）。
 # 关键前提：采集期间渲染器页签必须在面板中可见且系统不休眠——隐藏页签的画布背面会被 Chromium 回收，
 #   表现为首帧正常、后续帧全黑（采集器检测到会报「采集全黑」）。脚本已自动 caffeinate 600s 防休眠；
@@ -26,6 +26,10 @@ for a in "$@"; do
     --fast) FAST=1 ;;
   esac
 done
+
+# ---- 采集产物目录：默认 regression/tmp（不用共享 /tmp——多会话并发会互删产物、串数据） ----
+export REG_ARTIFACTS="${REG_ARTIFACTS:-$ROOT/regression/tmp}"
+mkdir -p "$REG_ARTIFACTS"
 
 # ---- 防休眠：采集窗口约 2-3 分钟，防 App Nap 冻结渲染进程（caffeinate -u 模拟用户活动） ----
 ( nohup caffeinate -u -t 600 >/dev/null 2>&1 & disown ) 2>/dev/null || true
@@ -89,7 +93,7 @@ echo "  8937/8938 就绪"
 # ---- ③.5 快闸门（--fast）：headless orient 数值闸门，108 件朝向，无需人工粘贴 ----
 if [ $FAST -eq 1 ]; then
   say "③.5 orient 数值闸门（headless，替代人工粘贴；只验朝向不验像素）"
-  rm -f /tmp/orient-thetas.* /tmp/*.raw /tmp/*.b64
+  rm -f "$REG_ARTIFACTS"/orient-thetas.* "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
   export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/../.pw-browsers}"
   if node regression/headless/orient_numeric.mjs; then
     if python3 regression/orient_matrix/check.py; then
@@ -108,14 +112,14 @@ fi
 wait_artifacts() { # $1=期望产物总数（.raw+.b64）  $2=超时秒
   local want=$1 limit=$2 n=0 c c2
   while [ $n -lt $limit ]; do
-    if [ -f /tmp/__caperror.b64 ]; then
-      echo "  ✗ 页面内采集报错：$(head -c 300 /tmp/__caperror.b64)"
+    if [ -f "$REG_ARTIFACTS"/__caperror.b64 ]; then
+      echo "  ✗ 页面内采集报错：$(head -c 300 "$REG_ARTIFACTS"/__caperror.b64)"
       return 2
     fi
-    c=$(ls /tmp/*.raw /tmp/*.b64 2>/dev/null | wc -l | tr -d ' ')
+    c=$(ls "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64 2>/dev/null | wc -l | tr -d ' ')
     if [ "$c" -ge "$want" ]; then
       sleep 3
-      c2=$(ls /tmp/*.raw /tmp/*.b64 2>/dev/null | wc -l | tr -d ' ')
+      c2=$(ls "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64 2>/dev/null | wc -l | tr -d ' ')
       [ "$c2" -ge "$want" ] && return 0
     fi
     sleep 2; n=$((n+2))
@@ -126,7 +130,7 @@ wait_artifacts() { # $1=期望产物总数（.raw+.b64）  $2=超时秒
 # ---- ④ 主套件：15 机位像素对比 ----
 MAIN_RC=0
 say "④ 主套件（正式 JSON 机位）"
-rm -f /tmp/*.raw /tmp/*.b64
+rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
 echo "  → 请在渲染器页面内粘贴 regression/capture.js 全文（约 25s），脚本自动等待产物"
 N_MAIN=$(python3 -c "import json;print(len(json.load(open('regression/shots.json'))['shots']))")
 if wait_artifacts "$N_MAIN" 180; then
@@ -140,7 +144,7 @@ fi
 # ---- ⑤ 子套件：orient_matrix 双闸门 ----
 ORIENT_RC=0
 say "⑤ orient_matrix（朝向矩阵）"
-rm -f /tmp/*.raw /tmp/*.b64
+rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
 echo "  → 请在渲染器页面内粘贴 regression/orient_matrix/capture_orient.js 全文（约 30s）"
 if wait_artifacts 15 180; then
   python3 regression/orient_matrix/check.py $SAVE_BASE || ORIENT_RC=$?

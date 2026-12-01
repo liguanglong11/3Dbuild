@@ -1,12 +1,15 @@
 // 只跑 orient 数值闸门（不渲染 14 张像素图）——用于快速验证 FRONT_ROT 未被破坏
-// 流程：载入 matrix.json → 遍历 InstancedMesh 实例矩阵 dump theta → POST /tmp/orient-thetas.b64
+// 流程：载入 matrix.json → 遍历 InstancedMesh 实例矩阵 dump theta → 写 <REG_ARTIFACTS>/orient-thetas.b64
+// 产物目录 = 环境变量 REG_ARTIFACTS，缺省 regression/tmp（与 shot_server.py / check.py 一致）
 import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(here, '..', '..')
+const ART = process.env.REG_ARTIFACTS || join(ROOT, 'regression', 'tmp')
+mkdirSync(ART, { recursive: true })
 
 const browser = await chromium.launch({
   headless: true,
@@ -45,9 +48,8 @@ const res = await page.evaluate(async () => {
 })
 
 console.log('dump 行数:', res.n)
-writeFileSync('/tmp/orient-thetas.raw.txt', res.text)
-// 直接落 /tmp/orient-thetas.b64（绕过 HTTP，和 shot_server 后缀规则等价）
-writeFileSync('/tmp/orient-thetas.b64', res.text)
+const thetaPath = join(ART, 'orient-thetas.b64')
+writeFileSync(thetaPath, res.text)
 if (errs.length) console.log('页面错误:', errs.slice(0, 3))
 await browser.close()
-console.log('→ 已写 /tmp/orient-thetas.b64')
+console.log('→ 已写', thetaPath)
