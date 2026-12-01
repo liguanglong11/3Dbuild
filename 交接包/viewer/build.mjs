@@ -75,10 +75,10 @@ const loaderIife = 'window.GLTFLoader = (function () {\n'
   + 'const __loader = (function () {\n' + moduleToIifeBody(loaderSrc, 'GLTFLoader') + '\n})();\n'
   + 'return __loader.GLTFLoader;\n})();'
 
-// ---- vendored three addons（三期 S1 环境光 / S2 后处理）：默认不内联，--addons 时才打进 window.THREE_ADDONS ----
+// ---- vendored three addons（三期 S1 环境光 / S2 后处理）：默认内联为 window.THREE_ADDONS（--no-addons 可关，调试用） ----
 // 源码在 vena-park/vendor/three-addons/（由 tools/vendor_three_addons.mjs 从官方 r186 tarball vendored），
 // 与 node_modules/three 的裁剪版解耦：升级 three 时重新 vendor 一次即可。
-const WITH_ADDONS = process.argv.includes('--addons')
+const WITH_ADDONS = !process.argv.includes('--no-addons')
 
 function buildAddonsIife() {
   const dir = join(root, 'vena-park/vendor/three-addons')
@@ -247,6 +247,7 @@ const html = `<!DOCTYPE html>
   <button id="btn-night" title="切换夜间光照：熄日光、点亮灯具真光源">🌙 夜景</button>
   <button id="btn-undo" title="Ctrl+Z">↶ 撤销</button>
   <button id="btn-redo" title="Ctrl+Shift+Z / Ctrl+Y">↷ 重做</button>
+  <button id="btn-fx" title="画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比">✨ 画质</button>
   <button id="btn-reset">复位视角</button>
   <label class="chk"><input id="chk-labels" type="checkbox" checked>楼栋标注</label>
   <span id="status">初始化…</span>

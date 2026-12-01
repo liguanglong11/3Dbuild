@@ -1576,13 +1576,17 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
   if (!curSun) return
   if (nightMode) {
     curSun.intensity = 0.22; curSun.color.set(0x8fa8d8) // 月光
-    curHemi.intensity = 0.28
+    curHemi.intensity = 0.22 // 半球光已让位给环境光，这里只留一点天光底色
     scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
+    if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
+    if (bloomPass) bloomPass.enabled = fxEnabled // 辉光只在夜景开：灯具 emissive 才有出圈光晕
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
-    curHemi.intensity = 1.15
+    curHemi.intensity = 0.7 // 原 1.15：多出来的补光交给 PMREM 环境光（方向更真实，不再一团平光）
     scene.background.set(0xc7d8e8); scene.fog.color.set(0xc7d8e8)
+    if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
+    if (bloomPass) bloomPass.enabled = false
   }
   syncLampVisibility()
 }
@@ -2092,6 +2096,7 @@ function onResize() {
   camera.aspect = w / h
   camera.updateProjectionMatrix()
   renderer.setSize(w, h)
+  if (composer) composer.setSize(w, h) // 后处理链自己的 RT 尺寸必须同步，否则拉伸/黑边
 }
 
 // 按当前层级拾取：园区→建筑；建筑→楼板；楼层→房间/走廊
@@ -2927,7 +2932,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   const glbMap = await collectPropGLBs(spec) // GLB 摆件异步解析（并行，全部层级）
   const ms = buildScene(spec, glbMap)
   const tR = performance.now()
-  renderer.render(scene, camera) // 强制一帧，计时首帧
+  renderFrame() // 强制一帧，计时首帧（走后处理链，和用户所见一致）
   const firstMs = performance.now() - tR
   $('src').textContent = sourceLabel
   currentSource = sourceLabel
@@ -2940,6 +2945,90 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   $('status').textContent = parts.join(' · ')
   console.log('[渲染器] 构建完成：', parts.join(' · '), '来源：' + sourceLabel)
   applyFocus(false) // 重建后恢复当前聚焦层级的可见性与面板
+}
+
+/* ---------------- 画质管线（S1 环境光 / S2 后处理） ----------------
+ * 两大件都在这里开关：环境光走 PMREM + RoomEnvironment 程序化环境（零外部文件、零联网）；
+ * 后处理走 EffectComposer（RenderPass → GTAO 接触阴影 → Bloom 夜景辉光 → OutputPass）。
+ * 设计约束：①任一环节不可用（老浏览器/加载失败）必须静默降级为直渲，不能白屏；
+ * ②OutputPass 必须在链尾，否则色彩空间/ACES 会在多 pass 之间丢一次（画面发灰发暗）；
+ * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
+let composer = null, gtaoPass = null, bloomPass = null
+let fxEnabled = true, envRT = null
+const ENV_DAY = 0.22, ENV_NIGHT = 0.03
+
+function setupEnvironment() {
+  const A = window.THREE_ADDONS
+  if (!A || !A.RoomEnvironment) { console.warn('[画质] 无 THREE_ADDONS.RoomEnvironment，跳过环境光（用 --addons 构建）'); return false }
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer)
+    const envScene = new A.RoomEnvironment()
+    envRT = pmrem.fromScene(envScene, 0.04)
+    scene.environment = envRT.texture
+    scene.environmentIntensity = nightMode ? ENV_NIGHT : ENV_DAY
+    pmrem.dispose()
+    return true
+  } catch (e) {
+    console.warn('[画质] 环境光初始化失败，已跳过：', e && e.message)
+    return false
+  }
+}
+
+function setupComposer() {
+  const A = window.THREE_ADDONS
+  if (!A || !A.EffectComposer) return false
+  try {
+    const size = renderer.getSize(new THREE.Vector2())
+    const pr = renderer.getPixelRatio()
+    const rt = new THREE.WebGLRenderTarget(Math.max(1, Math.round(size.x * pr)), Math.max(1, Math.round(size.y * pr)), {
+      type: THREE.HalfFloatType, samples: 4, // MSAA 留在 RT 上：走 composer 后默认帧缓冲的抗锯齿不再生效
+    })
+    composer = new A.EffectComposer(renderer, rt)
+    composer.addPass(new A.RenderPass(scene, camera))
+    if (A.GTAOPass) {
+      gtaoPass = new A.GTAOPass(scene, camera, size.x, size.y)
+      // 场景尺度=米：半径 0.5m 抓家具/墙角接触阴影；过大会把整面墙压暗
+      gtaoPass.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 16 })
+      gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 16 })
+      gtaoPass.blendIntensity = 0.65
+      composer.addPass(gtaoPass)
+    }
+    if (A.UnrealBloomPass) {
+      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.6, 0.5, 1.0)
+      bloomPass.enabled = false // 只在夜景开：日景大面积天空会把阈值顶满
+      composer.addPass(bloomPass)
+    }
+    composer.addPass(new A.OutputPass())
+    return true
+  } catch (e) {
+    console.warn('[画质] 后处理链初始化失败，降级为直渲：', e && e.message)
+    composer = null; gtaoPass = null; bloomPass = null
+    return false
+  }
+}
+
+// 唯一出图入口：动画循环 / 首帧 / 回归采集都必须走这里
+function renderFrame() {
+  if (composer && fxEnabled) {
+    const s = renderer.getSize(new THREE.Vector2())
+    const c = composer.renderTarget1 ? composer.renderTarget1 : null
+    if (c && (c.width !== Math.round(s.x * renderer.getPixelRatio()) || c.height !== Math.round(s.y * renderer.getPixelRatio()))) {
+      composer.setSize(s.x, s.y)
+    }
+    composer.render()
+  } else {
+    renderer.render(scene, camera)
+  }
+}
+
+function setFxEnabled(on) {
+  fxEnabled = !!on
+  if (gtaoPass) gtaoPass.enabled = fxEnabled
+  if (bloomPass) bloomPass.enabled = fxEnabled && nightMode
+  const b = $('btn-fx')
+  if (b) { b.classList.toggle('on', fxEnabled); b.textContent = fxEnabled ? '✨ 画质' : '✨ 画质（关）' }
+  if (scene.environment) scene.environmentIntensity = fxEnabled ? (nightMode ? ENV_NIGHT : ENV_DAY) : 0
+  renderFrame()
 }
 
 function boot() {
@@ -2955,6 +3044,8 @@ function boot() {
   camera.position.set(85, 42, 55)
   raycaster = new THREE.Raycaster()
   orbit = createOrbit(camera, renderer.domElement)
+  setupEnvironment()
+  setupComposer()
   window.addEventListener('resize', onResize)
   onResize()
 
@@ -3334,6 +3425,10 @@ function boot() {
   })
   $('chk-labels').addEventListener('change', () => { if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked })
   $('btn-reset').addEventListener('click', () => orbit.home())
+  if ($('btn-fx')) $('btn-fx').addEventListener('click', () => {
+    setFxEnabled(!fxEnabled)
+    toast(fxEnabled ? '✨ 画质开启：环境光 + 接触阴影' + (nightMode ? ' + 辉光' : '') : '✨ 画质关闭：退回直渲（老机器/对比用）')
+  })
   $('btn-night').addEventListener('click', () => { // 夜景模式：熄日光、点灯具真光源
     setNightMode(!nightMode)
     const btn = $('btn-night')
@@ -3355,7 +3450,7 @@ function boot() {
   updateHistButtons()
 
   // 渲染循环
-  renderer.setAnimationLoop(() => { if (walk.active) walkUpdate(1 / 60); renderer.render(scene, camera) })
+  renderer.setAnimationLoop(() => { if (walk.active) walkUpdate(1 / 60); renderFrame() })
 
   const bootMs = Math.round(performance.now() - T0)
   console.log(`[渲染器] 启动完成 ${bootMs} ms（含库初始化）`)
@@ -3394,6 +3489,22 @@ function boot() {
     furnish: (style) => runFurnish(style || 'minimal'), // 测试钩子：一键陈设，返回 Promise<件数>
     get furnishRules() { return FURNISH_RULES }, // 调试钩子：内嵌规则
     setNight: (on) => setNightMode(on), // 测试钩子：夜景模式
+    renderFrame, // 测试钩子：唯一出图入口（回归采集必须用，否则拍不到后处理）
+    setFX: (on) => setFxEnabled(on), // 测试钩子：画质链路开关
+    fxTune: (o, redraw) => { // 调试钩子：分项调参（env/hemi/sun/exposure/gtao/bloom），供目检对比，不改代码
+      if (!o) return
+      if (o.env !== undefined && scene.environment) scene.environmentIntensity = o.env
+      if (o.hemi !== undefined && curHemi) curHemi.intensity = o.hemi
+      if (o.sun !== undefined && curSun) curSun.intensity = o.sun
+      if (o.exposure !== undefined) renderer.toneMappingExposure = o.exposure
+      if (o.gtao !== undefined && gtaoPass) gtaoPass.enabled = !!o.gtao
+      if (o.gtaoIntensity !== undefined && gtaoPass) gtaoPass.blendIntensity = o.gtaoIntensity
+      if (o.bloom !== undefined && bloomPass) bloomPass.enabled = !!o.bloom
+      if (o.bloomStrength !== undefined && bloomPass) bloomPass.strength = o.bloomStrength
+      if (o.bloomThreshold !== undefined && bloomPass) bloomPass.threshold = o.bloomThreshold
+      if (redraw !== false) renderFrame()
+    },
+    fxInfo: () => ({ composer: !!composer, gtao: !!(gtaoPass && gtaoPass.enabled), bloom: !!(bloomPass && bloomPass.enabled), env: !!scene.environment, intensity: scene.environmentIntensity, enabled: fxEnabled }), // 调试钩子：画质诊断
     get night() { return nightMode },
     lampInfo: () => ({ total: lampLights.length, visible: lampLights.filter((l) => l.visible).length }), // 灯具真光源诊断
     get assetReg() { return ASSET_REG }, // 调试钩子：素材注册表

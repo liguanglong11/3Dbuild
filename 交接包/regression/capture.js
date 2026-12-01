@@ -36,7 +36,7 @@
         await wait(1200)                            // 二次飞行就位
         r.setSize(W, H)                             // 防 app resize 覆盖
         v.camera.aspect = W / H; v.camera.updateProjectionMatrix()
-        r.render(v.scene, v.camera)
+        v.renderFrame()
         const bw = gl.drawingBufferWidth, bh = gl.drawingBufferHeight
         const px = new Uint8Array(bw * bh * 4)
         gl.readPixels(0, 0, bw, bh, gl.RGBA, gl.UNSIGNED_BYTE, px)
