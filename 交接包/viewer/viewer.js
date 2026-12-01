@@ -517,6 +517,9 @@ function roomGeoms(f, r, rooms) {
 
 /* 空间材质通道：房间记录.空间材质（引擎幂等写入，含走廊）→ 地板/墙体/吊顶三件各自的表面材质。
  * 有 纹理id 的表面按「房间尺寸 × uv重复」平铺（≈1m 基座）；仅 颜色 则单色哑光。无 空间材质 的房间保留默认半透明壳。 */
+// 吊顶补偿：半球光地面色照不亮朝下表面（默认 0x6a6a58 暗橄榄），给自发光抬升读出其本色。
+// 但夜景下整片天棚自发光会变成最大发光源（Bloom 一整屏雾的根因）——夜里必须压下去。
+const CEIL_EMIS_DAY = 0.5, CEIL_EMIS_NIGHT = 0.08
 function roomSurfaceMat(def, base, repW, repH, lift) {
   if (!def) return base
   const m = new THREE.MeshStandardMaterial({
@@ -531,9 +534,37 @@ function roomSurfaceMat(def, base, repW, repH, lift) {
     m.map = proceduralTexture(texId, { 重复: [repW * uv[0], repH * uv[1]] })
     m.color.set(0xffffff) // 同族贴纹接管底色
   }
-  // 吊顶补偿：半球光地面色照不亮朝下表面（默认 0x6a6a58 暗橄榄），给自发光抬升读出其本色
-  if (lift) { m.emissive = m.color.clone(); m.emissiveIntensity = 0.5 }
+  if (lift) { m.emissive = m.color.clone(); m.emissiveIntensity = nightMode ? CEIL_EMIS_NIGHT : CEIL_EMIS_DAY }
   return m
+}
+
+// 灯具真光源强度倍率（相对注册表基准值）
+function applyLampIntensity(k) {
+  for (const li of lampLights) {
+    const base = li.userData.baseIntensity
+    if (base !== undefined) li.intensity = base * k
+  }
+}
+// 灯罩自发光倍率：夜里提亮让灯罩成为唯一亮部（bloom 若启用也只该抓它）
+function applyLampGlow(k) {
+  scene.traverse((o) => {
+    if (!o.isMesh) return
+    const ms = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : [])
+    for (const m of ms) {
+      if (!m || m.name !== 'lampGlow') continue
+      if (m.userData.baseEmissive === undefined) m.userData.baseEmissive = m.emissiveIntensity
+      m.emissiveIntensity = m.userData.baseEmissive * k
+    }
+  })
+}
+
+// 昼夜切换时同步已建好的吊顶自发光（重建时按当前 nightMode 初始化，这里处理切换）
+function applyCeilEmissive(v) {
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.userData || o.userData.part !== 'roomCeil') return
+    const m = o.material
+    if (m && m.emissive && m.emissiveIntensity !== undefined) m.emissiveIntensity = v
+  })
 }
 
 function buildRooms(id, spec, M) {
@@ -640,7 +671,7 @@ function createPropMaterials() {
   const PM = {
     metalDark: std(0x3a4148, 0.6, 0.6),
     metalGalv: std(0x9aa4ac, 0.45, 0.7),
-    lampGlow: new THREE.MeshStandardMaterial({ color: 0xfff3c0, emissive: 0xffe9a0, emissiveIntensity: 0.9, roughness: 0.4 }),
+    lampGlow: new THREE.MeshStandardMaterial({ name: 'lampGlow', color: 0xfff3c0, emissive: 0xffe9a0, emissiveIntensity: 0.9, roughness: 0.4 }),
     trunk: std(0x6b4a2f, 0.95),
     leaf: std(0x4a7c3a, 0.9),
     leafDark: std(0x3a6630, 0.9),
@@ -1539,6 +1570,7 @@ function buildLampLights(spec, rules) {
         light.position.set(x, z + h * off, -y)
       }
       light.visible = false
+      light.userData.baseIntensity = light.intensity // 夜景光比按倍率缩放，需要基准值
       light.userData.loc = Object.assign({}, loc)
       scene.add(light)
       lampLights.push(light)
@@ -1576,13 +1608,16 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
   if (!curSun) return
   if (nightMode) {
     curSun.intensity = 0.22; curSun.color.set(0x8fa8d8) // 月光
-    curHemi.intensity = 0.15 // 天光环境贴图接管一部分漫反射后，半球光相应下调（原 0.28）
+    curHemi.intensity = NIGHT_HEMI // 夜景光比：半球光再压（原 0.28 → 0.15 → 0.08）
     scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
     if (envRT && scene.environment) scene.environment = envRT.night // 换成夜空版环境贴图
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
     // 辉光默认仍关：实测本场景夜景大面积天棚/墙面本来就在阈值之上，UnrealBloomPass 的低频 mip
     // 会把它们抹成整屏雾（strength 0.02 即均值 +9；radius 0.0 与 0.3 结果完全相同）。参数解不掉，
     // 需先重做夜间光比。机制保留：__vena.fxTune({bloom:true, bloomClamp:1, bloomThreshold:0.8, bloomStrength:0.3})
+    applyCeilEmissive(CEIL_EMIS_NIGHT) // 夜色：天棚不再自发光，只吃灯具直射
+    applyLampIntensity(NIGHT_LAMP_K) // 灯具照明降下来
+    applyLampGlow(NIGHT_LAMP_EMIS_K) // 灯罩自发光提上去
     if (bloomClampPass) bloomClampPass.enabled = false
     if (bloomPass) bloomPass.enabled = false
   } else {
@@ -1592,6 +1627,9 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     scene.background.set(0xc7d8e8); scene.fog.color.set(0xc7d8e8)
     if (envRT && scene.environment) scene.environment = envRT.day
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
+    applyCeilEmissive(CEIL_EMIS_DAY)
+    applyLampIntensity(1)
+    applyLampGlow(1)
     if (bloomClampPass) bloomClampPass.enabled = false
     if (bloomPass) bloomPass.enabled = false
   }
@@ -2987,7 +3025,10 @@ async function rebuild(spec, sourceLabel, timing = {}) {
  * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
 let composer = null, gtaoPass = null, bloomPass = null, bloomClampPass = null
 let fxEnabled = true, envRT = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
-const ENV_DAY = 0.14, ENV_NIGHT = 0.06
+const ENV_DAY = 0.14, ENV_NIGHT = 0.04
+// 夜景光比（P34）：夜里「光源亮、照明暗」——灯具真光源降强度、灯罩自发光提亮，
+// 让灯成为画面里唯一的亮部，而不是把整个房间刷白（原 170 均值 / 7.6% 过曝）。
+const NIGHT_LAMP_K = 0.4, NIGHT_LAMP_EMIS_K = 1.5, NIGHT_HEMI = 0.08
 // 夜景辉光参数：先钳位到 BLOOM_CLAMP 再进 UnrealBloomPass，阈值/强度才有意义
 // （裸 HDR 下 strength 0.02 已整屏雾，半径 0.0 与 0.3 结果完全相同 —— 见待办 P32 实测）
 const BLOOM_CLAMP = 1.0, BLOOM_STRENGTH = 0.35, BLOOM_RADIUS = 0.3, BLOOM_THRESHOLD = 0.8
@@ -3612,6 +3653,7 @@ function boot() {
       if (o.hemi !== undefined && curHemi) curHemi.intensity = o.hemi
       if (o.sun !== undefined && curSun) curSun.intensity = o.sun
       if (o.exposure !== undefined) renderer.toneMappingExposure = o.exposure
+      if (o.ceil !== undefined) applyCeilEmissive(o.ceil) // 吊顶自发光（夜景光比主旋钮之一）
       if (o.gtao !== undefined && gtaoPass) gtaoPass.enabled = !!o.gtao
       if (o.gtaoIntensity !== undefined && gtaoPass) gtaoPass.blendIntensity = o.gtaoIntensity
       if (o.bloom !== undefined && bloomPass) {
