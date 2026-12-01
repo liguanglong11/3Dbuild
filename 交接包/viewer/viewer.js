@@ -1486,6 +1486,7 @@ function buildProps(spec, glbMap) {
         mesh.rotation.y = rot
         mesh.castShadow = true
         mesh.receiveShadow = true
+        if (part.mat.name === 'lampGlow') mesh.layers.enable(BLOOM_LAYER) // 只让灯罩进辉光层
         mesh.userData = { isProp: true, propId: rec.id, genKey: genByName(rec.类型).key, loc: Object.assign({}, loc) }
         group.add(mesh); meshes.push(mesh); pm.push(mesh)
       }
@@ -1498,6 +1499,7 @@ function buildProps(spec, glbMap) {
       const im = new THREE.InstancedMesh(part.geom, part.mat, items.length)
       im.name = 'inst:' + (genByName(items[0].rec.类型).key)
       im.castShadow = true; im.receiveShadow = true
+      if (part.mat.name === 'lampGlow') im.layers.enable(BLOOM_LAYER) // 灯罩实例组进辉光层
       im.frustumCulled = false // 实例可整体被拖出几何包围球，禁用整体视锥剔除
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
       im.userData = { isProp: true, isInstanced: true, loc: Object.assign({}, loc), ids }
@@ -1619,7 +1621,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     applyLampIntensity(NIGHT_LAMP_K) // 灯具照明降下来
     applyLampGlow(NIGHT_LAMP_EMIS_K) // 灯罩自发光提上去
     if (bloomClampPass) bloomClampPass.enabled = false
-    if (bloomPass) bloomPass.enabled = false
+    if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady // 选择性辉光：只有灯罩进 bloom
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
@@ -2142,6 +2144,7 @@ function onResize() {
   camera.updateProjectionMatrix()
   renderer.setSize(w, h)
   if (composer) composer.setSize(w, h) // 后处理链自己的 RT 尺寸必须同步，否则拉伸/黑边
+  if (bloomComposer) bloomComposer.setSize(w / 2, h / 2) // 辉光链半分辨率
 }
 
 // 按当前层级拾取：园区→建筑；建筑→楼板；楼层→房间/走廊
@@ -3000,7 +3003,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
       scene.environment = envSaved || (envRT ? (nightMode ? envRT.night : envRT.day) : null)
       if (gtaoPass) gtaoPass.enabled = fxEnabled
       if (bloomClampPass) bloomClampPass.enabled = false
-      if (bloomPass) bloomPass.enabled = false
+      if (bloomPass) bloomPass.enabled = fxEnabled && nightMode // 重建后按当前昼夜态恢复（原来写死 false 会把辉光弄丢）
       renderFrame()
     }))
   }
@@ -3014,6 +3017,12 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   parts.push('共 ' + Math.round(performance.now() - tTotal) + ' ms')
   $('status').textContent = parts.join(' · ')
   console.log('[渲染器] 构建完成：', parts.join(' · '), '来源：' + sourceLabel)
+  // 重建会重建材质/灯光，夜景光比与吊顶自发光必须按当前昼夜态重新施加（否则机位间状态不一致）
+  if (nightMode) {
+    applyCeilEmissive(CEIL_EMIS_NIGHT); applyLampIntensity(NIGHT_LAMP_K); applyLampGlow(NIGHT_LAMP_EMIS_K)
+  } else {
+    applyCeilEmissive(CEIL_EMIS_DAY); applyLampIntensity(1); applyLampGlow(1)
+  }
   applyFocus(false) // 重建后恢复当前聚焦层级的可见性与面板
 }
 
@@ -3024,14 +3033,20 @@ async function rebuild(spec, sourceLabel, timing = {}) {
  * ②OutputPass 必须在链尾，否则色彩空间/ACES 会在多 pass 之间丢一次（画面发灰发暗）；
  * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
 let composer = null, gtaoPass = null, bloomPass = null, bloomClampPass = null
+let bloomComposer = null, combinePass = null // 选择性辉光：独立 bloom composer + 主链叠加 pass
 let fxEnabled = true, envRT = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
 const ENV_DAY = 0.14, ENV_NIGHT = 0.04
 // 夜景光比（P34）：夜里「光源亮、照明暗」——灯具真光源降强度、灯罩自发光提亮，
 // 让灯成为画面里唯一的亮部，而不是把整个房间刷白（原 170 均值 / 7.6% 过曝）。
 const NIGHT_LAMP_K = 0.4, NIGHT_LAMP_EMIS_K = 1.5, NIGHT_HEMI = 0.08
-// 夜景辉光参数：先钳位到 BLOOM_CLAMP 再进 UnrealBloomPass，阈值/强度才有意义
-// （裸 HDR 下 strength 0.02 已整屏雾，半径 0.0 与 0.3 结果完全相同 —— 见待办 P32 实测）
-const BLOOM_CLAMP = 1.0, BLOOM_STRENGTH = 0.35, BLOOM_RADIUS = 0.3, BLOOM_THRESHOLD = 0.8
+// 选择性辉光（P35）：灯罩网格标记在 BLOOM_LAYER 上，用一个「只渲染该层」的独立 composer 生成辉光图，
+// 再由主链 combinePass 叠加。Bloom 的输入里只有灯罩 → 墙/天棚不可能被抹成雾。
+// （P32/P34 已证：全屏 Bloom 无论阈值/强度/半径/钳位都分不开「灯罩」与「被照亮的墙」。）
+const BLOOM_LAYER = 2
+const BLOOM_STRENGTH = 0.8, BLOOM_RADIUS = 0.4, BLOOM_THRESHOLD = 0.3
+let BLOOM_COMBINE = 3.0 // 主链叠加强度（fxTune 可运行时改）
+// 遗留：全屏钳位 pass（选择性辉光已不需要），保留但恒关，避免动到历史参数
+const BLOOM_CLAMP = 1.0
 
 // 程序化天光环境贴图（equirect 64×32）：天顶→地平→地面三段渐变，零外部文件、可随昼夜换色。
 // 比 RoomEnvironment（影棚盒子）更贴合「室外园区」：上方天空亮、下方地面暗，家具顶面/立面才有自然的天光层次。
@@ -3094,7 +3109,8 @@ function setupComposer() {
       type: THREE.HalfFloatType, samples: 4, // MSAA 留在 RT 上：走 composer 后默认帧缓冲的抗锯齿不再生效
     })
     composer = new A.EffectComposer(renderer, rt)
-    composer.addPass(new A.RenderPass(scene, camera))
+    const rp = new A.RenderPass(scene, camera); rp.name = 'render'
+    composer.addPass(rp)
     if (A.GTAOPass) {
       gtaoPass = new A.GTAOPass(scene, camera, size.x, size.y)
       // 场景尺度=米：半径 0.5m 抓家具/墙角接触阴影；过大会把整面墙压暗
@@ -3107,27 +3123,29 @@ function setupComposer() {
       gtaoPass.setSize = (w, h) => gtaoSetSize(Math.max(1, Math.round(w * 0.5)), Math.max(1, Math.round(h * 0.5)))
       composer.addPass(gtaoPass)
     }
-    if (A.UnrealBloomPass) {
-      // 高光钳位 pass：Bloom 必须夹在它后面。
-      // 夜景灯芯 HDR 远大于 1（实测 strength 0.02 就把均值抬 +9），UnrealBloomPass 的
-      // threshold 只挡中亮度像素、通过了就按原始亮度进模糊，所以调阈值/半径都压不住整屏雾。
-      // 先把颜色压到 maxV（默认 1.0）再模糊：模糊源有上界，strength 才真正可控。
-      // 注意：该 pass 会同时压暗被钳位的基准像素（本来也已过曝），属预期。
-      if (A.ShaderPass) {
-        bloomClampPass = new A.ShaderPass({
-          uniforms: { tDiffuse: { value: null }, maxV: { value: BLOOM_CLAMP } },
-          vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-          fragmentShader: 'uniform sampler2D tDiffuse; uniform float maxV; varying vec2 vUv;' +
-            'void main() { vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(min(c.rgb, vec3(maxV)), c.a); }',
-        })
-        bloomClampPass.enabled = false
-        composer.addPass(bloomClampPass)
-      }
-      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), BLOOM_STRENGTH, BLOOM_RADIUS, BLOOM_THRESHOLD)
-      bloomPass.enabled = false // 默认关（光比未重做，见 applyLightPreset 注释）；需要时 fxTune 手动开
-      composer.addPass(bloomPass)
+    if (A.UnrealBloomPass && A.ShaderPass) {
+      // 选择性辉光：独立 composer 只渲染 BLOOM_LAYER（灯罩），半分辨率省算力
+      const w2 = Math.max(1, Math.round(size.x * pr / 2)), h2 = Math.max(1, Math.round(size.y * pr / 2))
+      const brt = new THREE.WebGLRenderTarget(w2, h2, { type: THREE.HalfFloatType })
+      bloomComposer = new A.EffectComposer(renderer, brt)
+      bloomComposer.addPass(new A.RenderPass(scene, camera, null, 0x000000, 0)) // 清成纯黑：背景色不能进辉光
+      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(w2, h2), BLOOM_STRENGTH, BLOOM_RADIUS, BLOOM_THRESHOLD)
+      bloomPass.renderToScreen = false // 结果是纹理，交给主链 combinePass
+      bloomComposer.addPass(bloomPass)
+      // 主链叠加：base + bloom*strength（放在 GTAO 之后、OutputPass 之前，色调映射仍只做一次）
+      combinePass = new A.ShaderPass({
+        uniforms: { tDiffuse: { value: null }, bloomTexture: { value: null }, strength: { value: BLOOM_COMBINE } },
+        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform float strength; varying vec2 vUv;' +
+          'void main() { vec4 base = texture2D(tDiffuse, vUv); vec4 bl = texture2D(bloomTexture, vUv); gl_FragColor = vec4(base.rgb + bl.rgb * strength, base.a); }',
+      })
+      combinePass.enabled = true
+      combinePass.name = 'combine'
+      composer.addPass(combinePass)
+      bloomPass.enabled = false // 只在夜景 + 画质开时启用（见 applyLightPreset）
     }
-    composer.addPass(new A.OutputPass())
+    const op = new A.OutputPass(); op.name = 'output'
+    composer.addPass(op)
     return true
   } catch (e) {
     console.warn('[画质] 后处理链初始化失败，降级为直渲：', e && e.message)
@@ -3168,6 +3186,22 @@ function renderFrame() {
     const c = composer.renderTarget1 ? composer.renderTarget1 : null
     if (c && (c.width !== Math.round(s.x * renderer.getPixelRatio()) || c.height !== Math.round(s.y * renderer.getPixelRatio()))) {
       composer.setSize(s.x, s.y)
+      if (bloomComposer) bloomComposer.setSize(s.x / 2, s.y / 2)
+    }
+    if (bloomPass && bloomPass.enabled && bloomComposer && combinePass) {
+      // 只渲灯罩层 → 得到纯灯罩 + 辉光；再恢复相机层位
+      const mask = camera.layers.mask
+      const bg = scene.background
+      scene.background = null // 否则夜空背景铺满辉光层，整屏泛蓝
+      camera.layers.set(BLOOM_LAYER)
+      bloomComposer.render()
+      scene.background = bg
+      camera.layers.mask = mask
+      combinePass.uniforms.bloomTexture.value = bloomComposer.readBuffer.texture
+      combinePass.uniforms.strength.value = BLOOM_COMBINE
+    } else if (combinePass) {
+      // 白天/画质关：必须把叠加强度归零，否则 combinePass 会继续采样上一次夜景的辉光纹理（残留泄漏）
+      combinePass.uniforms.strength.value = 0
     }
     composer.render()
   } else {
@@ -3178,8 +3212,8 @@ function renderFrame() {
 function setFxEnabled(on) {
   fxEnabled = !!on
   if (gtaoPass) gtaoPass.enabled = fxEnabled && heavyReady
-  if (bloomClampPass) bloomClampPass.enabled = false // 辉光默认关（见 applyLightPreset 注释）
-  if (bloomPass) bloomPass.enabled = false
+  if (bloomClampPass) bloomClampPass.enabled = false // 遗留：选择性辉光已不用全屏钳位
+  if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady && nightMode // 画质开关按夜景态恢复
   const b = $('btn-fx')
   if (b) { b.classList.toggle('on', fxEnabled); b.textContent = fxEnabled ? '✨ 画质' : '✨ 画质（关）' }
   if (scene.environment) scene.environmentIntensity = fxEnabled ? (nightMode ? ENV_NIGHT : ENV_DAY) : 0
@@ -3663,12 +3697,18 @@ function boot() {
       if (o.bloomStrength !== undefined && bloomPass) bloomPass.strength = o.bloomStrength
       if (o.bloomThreshold !== undefined && bloomPass) bloomPass.threshold = o.bloomThreshold
       if (o.bloomRadius !== undefined && bloomPass) bloomPass.radius = o.bloomRadius
+      if (o.bloomCombine !== undefined && combinePass) BLOOM_COMBINE = o.bloomCombine
       if (o.bloomClamp !== undefined && bloomClampPass) {
         bloomClampPass.uniforms.maxV.value = o.bloomClamp
         bloomClampPass.enabled = true // 手动调钳位时确保 pass 在链上
       }
       if (redraw !== false) renderFrame()
     },
+    fxDebug: () => ({ passes: composer ? composer.passes.map(p => ({ n: p.name || p.constructor.name, e: p.enabled })) : [],
+      bloomComposer: !!bloomComposer, combine: !!combinePass,
+      strength: combinePass ? combinePass.uniforms.strength.value : null,
+      hasTex: !!(combinePass && combinePass.uniforms.bloomTexture.value),
+      texSize: (bloomComposer && bloomComposer.readBuffer) ? [bloomComposer.readBuffer.width, bloomComposer.readBuffer.height] : null }),
     fxInfo: () => ({ composer: !!composer, gtao: !!(gtaoPass && gtaoPass.enabled), bloom: !!(bloomPass && bloomPass.enabled), clamp: bloomClampPass ? bloomClampPass.uniforms.maxV.value : null, env: !!scene.environment, intensity: scene.environmentIntensity, enabled: fxEnabled }), // 调试钩子：画质诊断
     get night() { return nightMode },
     lampInfo: () => ({ total: lampLights.length, visible: lampLights.filter((l) => l.visible).length }), // 灯具真光源诊断

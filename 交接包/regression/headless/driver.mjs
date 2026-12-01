@@ -29,6 +29,7 @@ const ctx = await browser.newContext({
 })
 const page = await ctx.newPage()
 const pageErrors = []
+page.on('crash', () => { console.log('!! 页面崩溃（renderer 进程挂了）'); pageErrors.push('CRASH') })
 page.on('pageerror', e => pageErrors.push(String(e)))
 page.on('console', m => { if (m.type() === 'error') pageErrors.push('[console] ' + m.text().slice(0, 300)) })
 
@@ -82,7 +83,7 @@ if (mode === 'main' || mode === 'both') {
   console.log('→ 注入 capture.js（主套件机位）')
   const mainSrc = readFileSync(capPath, 'utf8')
   await page.evaluate(src => { (0, eval)(src) }, mainSrc)
-  const doneMain = await waitCapDone('主套件', 1800000)
+  const doneMain = await waitCapDone('主套件', 5400000)
   console.log('  ✓ 主套件完成:', doneMain)
 }
 
@@ -90,7 +91,7 @@ if (mode === 'orient' || mode === 'both') {
   console.log('→ 注入 capture_orient.js（108 件朝向矩阵）')
   const orientSrc = readFileSync(orientPath, 'utf8')
   await page.evaluate(src => { (0, eval)(src) }, orientSrc)
-  const doneOrient = await waitCapDone('orient', 1800000)
+  const doneOrient = await waitCapDone('orient', 5400000)
   console.log('  ✓ orient 完成:', doneOrient)
 }
 
