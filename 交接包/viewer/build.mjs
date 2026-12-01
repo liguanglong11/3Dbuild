@@ -147,11 +147,20 @@ if (!engExport) throw new Error('furnish_engine 的 export 未找到')
 engineSrc = engineSrc.slice(0, engExport.index) + 'return {' + engExport[1] + '};' + engineSrc.slice(engExport.index + engExport[0].length)
 const engineIife = 'window.FurnishEngine = (function () {\n' + engineSrc + '\n})();'
 
+// ---- 陈设清单导出（同构模块：node CLI 与浏览器共用一份逻辑）----
+// 剥掉 node:fs / node:path 两行静态导入；export 改 return 后包 IIFE 注入 window.ScheduleExport
+let schedSrc = readFileSync(join(root, 'tools/schedule.mjs'), 'utf8')
+schedSrc = schedSrc.replace(/^import \{[^}]*\} from 'node:(fs|path)';?\n/gm, '')
+const schedExport = schedSrc.match(/export\s*\{([\s\S]*?)\}\s*;?/)
+if (!schedExport) throw new Error('tools/schedule.mjs 的 export 未找到')
+schedSrc = schedSrc.slice(0, schedExport.index) + 'return {' + schedExport[1] + '};' + schedSrc.slice(schedExport.index + schedExport[0].length)
+const scheduleIife = 'window.ScheduleExport = (function () {\n' + schedSrc + '\n})();'
+
 // ---- 数据与渲染器源码 ----
 const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
 const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
 
-for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['addons', addonsIife]]) {
+for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['schedule', scheduleIife], ['addons', addonsIife]]) {
   if (src.includes('</script')) throw new Error(name + ' 含 </script，需改用 base64 内联')
 }
 
@@ -244,6 +253,7 @@ const html = `<!DOCTYPE html>
   <button id="btn-save">保存</button>
   <button id="btn-export">另存为…</button>
   <button id="btn-glb">导出 GLB</button>
+  <button id="btn-sheet" title="房间面积表 / 陈设清单 / 类型汇总，三份 CSV（Excel 可直接打开）">📊 导出清单</button>
   <button id="btn-night" title="切换夜间光照：熄日光、点亮灯具真光源">🌙 夜景</button>
   <button id="btn-undo" title="Ctrl+Z">↶ 撤销</button>
   <button id="btn-redo" title="Ctrl+Shift+Z / Ctrl+Y">↷ 重做</button>
@@ -275,6 +285,7 @@ ${assetReg.trim()}
 </script>
 <script>
 ${engineIife}
+${scheduleIife}
 </script>
 <script>
 ${threeIife}

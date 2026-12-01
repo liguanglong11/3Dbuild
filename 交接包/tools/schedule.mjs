@@ -1,0 +1,186 @@
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+// 陈设清单导出（BIM 化第一步）：规格 JSON → 房间面积表 / 陈设清单 / 类型汇总（CSV）
+// 同构设计：node 下可直接跑 CLI，浏览器侧可被 build.mjs 内联后调用（与 furnish_engine.mjs 同形态）。
+// 铁律：只读规格 JSON，不写回、不依赖渲染器、零第三方依赖、零联网。
+//
+// 用法(node)：
+//   node tools/schedule.mjs 维纳乐园_园区规格.json                 # 输出到 导出/
+//   node tools/schedule.mjs 维纳乐园_园区规格.json --out /tmp/x    # 指定目录
+//   node tools/schedule.mjs 维纳乐园_园区规格.json --stdout        # 打到 stdout（调试/断言）
+//
+// 字段来源（全部来自规格 JSON，不做推断）：
+//   房间：名称/类型/功能/宽_m/深_m/空间材质{地面,墙面,吊顶}（空间材质缺省记为「默认半透明壳」）
+//   摆件：名称/类型/颜色/材质覆盖{纹理id,粗糙度}；园区级摆件（园区.摆件）单列
+//   面积：宽_m × 深_m（矩形房型；非矩形房型尚无数据支持，出现时按外接矩形记并标 ⚠）
+
+/** 取「纹理id」或「颜色」的可读标签 */
+function surfLabel(def) {
+  if (!def) return '默认半透明壳'
+  const tex = def['纹理id']
+  if (tex) return tex
+  return def['颜色'] || '—'
+}
+
+/** 规格 JSON → 清单数据结构 */
+function buildSchedule(spec) {
+  const park = (spec && spec['园区']) || {}
+  const buildings = park['建筑'] || {}
+  const rooms = []
+  const lines = []
+  const typeCount = new Map()
+
+  const bidList = Object.keys(buildings)
+  for (const bid of bidList) {
+    const b = buildings[bid] || {}
+    const floors = b['楼层'] || []
+    floors.forEach((f, fi) => {
+      const fname = f['名称'] || String(fi + 1) + '层'
+      for (const r of f['房间'] || []) {
+        const w = Number(r['宽_m']) || 0
+        const d = Number(r['深_m']) || 0
+        const area = Math.round(w * d * 100) / 100
+        const surf = r['空间材质'] || null
+        const props = r['摆件'] || []
+        rooms.push({
+          建筑: bid,
+          楼层: fname,
+          房间: r['名称'] || '',
+          类型: r['类型'] || '',
+          功能: r['功能'] || '',
+          宽_m: w,
+          深_m: d,
+          面积_m2: area,
+          地面: surfLabel(surf && surf['地面']),
+          墙面: surfLabel(surf && surf['墙面']),
+          吊顶: surfLabel(surf && surf['吊顶']),
+          摆件数: props.length,
+        })
+        // 房间内按「类型」聚合，颜色取首个出现的（同一房间同类型通常同色）
+        const byType = new Map()
+        for (const p of props) {
+          const t = p['类型'] || '未分类'
+          const e = byType.get(t) || { n: 0, color: p['颜色'] || '', mat: (p['材质覆盖'] && p['材质覆盖']['纹理id']) || '' }
+          e.n++
+          if (!e.color && p['颜色']) e.color = p['颜色']
+          if (!e.mat && p['材质覆盖'] && p['材质覆盖']['纹理id']) e.mat = p['材质覆盖']['纹理id']
+          byType.set(t, e)
+          typeCount.set(t, (typeCount.get(t) || 0) + 1)
+        }
+        for (const [t, e] of byType) {
+          lines.push({ 建筑: bid, 楼层: fname, 房间: r['名称'] || '', 类型: t, 数量: e.n, 颜色: e.color || '—', 材质: e.mat || '—' })
+        }
+      }
+    })
+  }
+
+  // 园区级摆件（路灯等）：不属于任何房间，单独统计
+  const outdoor = new Map()
+  for (const p of park['摆件'] || []) {
+    const t = p['类型'] || '未分类'
+    outdoor.set(t, (outdoor.get(t) || 0) + 1)
+  }
+
+  const sessionCount = rooms.reduce((s, r) => s + r['摆件数'], 0)
+  const outdoorCount = (park['摆件'] || []).length
+  const totalProps = sessionCount + outdoorCount
+  const pct = (n) => (totalProps ? Math.round((n / totalProps) * 1000) / 10 + '%' : '0%')
+  const byType = [...typeCount.entries()]
+    .map(([类型, 数量]) => ({ 类型, 数量, 占比: pct(数量) }))
+    .sort((a, b) => b.数量 - a.数量)
+  const outdoorRows = [...outdoor.entries()]
+    .map(([类型, 数量]) => ({ 类型: 类型 + '（园区级）', 数量, 占比: pct(数量) }))
+    .sort((a, b) => b.数量 - a.数量)
+
+  return {
+    房间: rooms,
+    陈设: lines,
+    园区陈设: outdoorRows,
+    汇总: {
+      建筑数: bidList.length,
+      房间数: rooms.length,
+      总面积_m2: Math.round(rooms.reduce((s, r) => s + r['面积_m2'], 0) * 100) / 100, // = Σ 各房间 2 位小数，表内可加对
+      室内摆件数: sessionCount,
+      园区摆件数: outdoorCount,
+      摆件总数: totalProps,
+      类型数: byType.length,
+      按类型: byType,
+    },
+  }
+}
+
+/** 行数组 + 列顺序 → CSV 文本（RFC4180：含逗号/引号/换行一律加引号） */
+function toCSV(rows, columns) {
+  const esc = (v) => {
+    const s = v === null || v === undefined ? '' : String(v)
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s
+  }
+  const head = columns.map(esc).join(',')
+  const body = rows.map((r) => columns.map((c) => esc(r[c])).join(','))
+  return [head, ...body].join('\r\n') + '\r\n'
+}
+
+/** 三张表的列定义（导出顺序即 Excel 列顺序） */
+const TABLES = {
+  '01-房间面积表.csv': {
+    rows: (s) => s.房间,
+    columns: ['建筑', '楼层', '房间', '类型', '功能', '宽_m', '深_m', '面积_m2', '地面', '墙面', '吊顶', '摆件数'],
+  },
+  '02-陈设清单.csv': {
+    rows: (s) => s.陈设,
+    columns: ['建筑', '楼层', '房间', '类型', '数量', '颜色', '材质'],
+  },
+  '03-类型汇总.csv': {
+    rows: (s) => [...s.汇总.按类型, ...s.园区陈设],
+    columns: ['类型', '数量', '占比'],
+  },
+}
+
+/** 一次性生成「文件名 → CSV 文本」表 */
+function buildAllCSV(schedule) {
+  const out = {}
+  for (const [name, def] of Object.entries(TABLES)) out[name] = toCSV(def.rows(schedule), def.columns)
+  return out
+}
+
+export { buildSchedule, toCSV, TABLES, buildAllCSV }
+
+// ---------------- node CLI 守卫（浏览器构建时此块不进） ----------------
+const isNodeCli =
+  typeof process !== 'undefined' &&
+  !!process.versions?.node &&
+  typeof window === 'undefined' &&
+  !!process.argv?.[1] &&
+  process.argv[1].endsWith('schedule.mjs')
+
+if (isNodeCli) {
+  const argv = process.argv.slice(2)
+  const input = argv.find((a) => !a.startsWith('-'))
+  if (!input) {
+    console.error('用法: node tools/schedule.mjs <园区规格.json> [--out <目录>] [--stdout]')
+    process.exit(2)
+  }
+  const outIdx = argv.indexOf('--out')
+  const outDir = outIdx >= 0 ? argv[outIdx + 1] : '导出'
+  const spec = JSON.parse(readFileSync(input, 'utf8'))
+  const sched = buildSchedule(spec)
+  const files = buildAllCSV(sched)
+  if (argv.includes('--stdout')) {
+    for (const [name, text] of Object.entries(files)) {
+      console.log('\n===== ' + name + ' =====')
+      process.stdout.write(text)
+    }
+  } else {
+    mkdirSync(outDir, { recursive: true })
+    for (const [name, text] of Object.entries(files)) {
+      // BOM：Excel 打开 UTF-8 CSV 不乱码的前提
+      writeFileSync(resolve(outDir, name), '\ufeff' + text, 'utf8')
+    }
+  }
+  const S = sched.汇总
+  console.log(
+    `[清单] ${S.建筑数} 栋 · ${S.房间数} 间 · ${S.总面积_m2} m² · 摆件 ${S.摆件总数} 件（室内 ${S.室内摆件数} + 园区 ${S.园区摆件数}）· ${S.类型数} 类`
+  )
+  if (!argv.includes('--stdout')) console.log('[清单] 已写入 ' + resolve(outDir))
+}

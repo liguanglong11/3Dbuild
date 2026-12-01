@@ -3565,6 +3565,29 @@ function boot() {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000)
     clearDirty()
   }
+  // 陈设清单导出（BIM 化）：复用 tools/schedule.mjs 的同构逻辑，纯读规格 JSON
+  function exportSchedule() {
+    const SE = window.ScheduleExport
+    if (!SE) { toast('清单模块未内嵌：请用 node viewer/build.mjs 重新构建'); return }
+    const spec = window.__venaSpec
+    if (!spec) { toast('请先载入园区规格 JSON'); return }
+    const sched = SE.buildSchedule(spec)
+    const files = SE.buildAllCSV(sched)
+    Object.entries(files).forEach(([name, text], i) => {
+      setTimeout(() => {
+        const blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' }) // BOM：Excel 不乱码
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = name
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+      }, i * 350) // 错开，避免浏览器把连续下载当弹窗拦截
+    })
+    const S = sched.汇总
+    toast(`清单已导出：${S.房间数} 间 · ${S.总面积_m2} m² · ${S.摆件总数} 件（3 个 CSV）`)
+  }
+  if ($('btn-sheet')) $('btn-sheet').addEventListener('click', exportSchedule)
+
   $('btn-open').addEventListener('click', openViaPicker)
   $('btn-glb').addEventListener('click', () => exportGLB(true))
   $('file').addEventListener('change', async (e) => {
