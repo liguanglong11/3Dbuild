@@ -1576,15 +1576,17 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
   if (!curSun) return
   if (nightMode) {
     curSun.intensity = 0.22; curSun.color.set(0x8fa8d8) // 月光
-    curHemi.intensity = 0.22 // 半球光已让位给环境光，这里只留一点天光底色
+    curHemi.intensity = 0.15 // 天光环境贴图接管一部分漫反射后，半球光相应下调（原 0.28）
     scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
+    if (envRT && scene.environment) scene.environment = envRT.night // 换成夜空版环境贴图
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
     if (bloomPass) bloomPass.enabled = fxEnabled // 辉光只在夜景开：灯具 emissive 才有出圈光晕
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
-    curHemi.intensity = 0.7 // 原 1.15：多出来的补光交给 PMREM 环境光（方向更真实，不再一团平光）
+    curHemi.intensity = 0.85 // 原 1.15：少掉的补光交给程序化天光环境贴图（上亮下暗，比半球光更有体积感）
     scene.background.set(0xc7d8e8); scene.fog.color.set(0xc7d8e8)
+    if (envRT && scene.environment) scene.environment = envRT.day
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
     if (bloomPass) bloomPass.enabled = false
   }
@@ -2955,16 +2957,50 @@ async function rebuild(spec, sourceLabel, timing = {}) {
  * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
 let composer = null, gtaoPass = null, bloomPass = null
 let fxEnabled = true, envRT = null
-const ENV_DAY = 0.22, ENV_NIGHT = 0.03
+const ENV_DAY = 0.14, ENV_NIGHT = 0.06
+
+// 程序化天光环境贴图（equirect 64×32）：天顶→地平→地面三段渐变，零外部文件、可随昼夜换色。
+// 比 RoomEnvironment（影棚盒子）更贴合「室外园区」：上方天空亮、下方地面暗，家具顶面/立面才有自然的天光层次。
+function makeSkyTexture(night) {
+  const W = 64, H = 32
+  const data = new Uint8Array(W * H * 4)
+  const dayStops = [[0.00, [122, 158, 204]], [0.42, [198, 216, 232]], [0.50, [216, 224, 228]], [0.56, [128, 122, 110]], [1.00, [86, 82, 74]]]
+  const nightStops = [[0.00, [10, 14, 26]], [0.42, [26, 32, 48]], [0.50, [30, 36, 50]], [0.56, [18, 20, 26]], [1.00, [8, 9, 12]]]
+  const stops = night ? nightStops : dayStops
+  const sample = (t) => {
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, c0] = stops[i], [t1, c1] = stops[i + 1]
+      if (t <= t1) {
+        const k = (t - t0) / (t1 - t0 || 1)
+        return [c0[0] + (c1[0] - c0[0]) * k, c0[1] + (c1[1] - c0[1]) * k, c0[2] + (c1[2] - c0[2]) * k]
+      }
+    }
+    return stops[stops.length - 1][1]
+  }
+  for (let y = 0; y < H; y++) {
+    const rgb = sample(y / (H - 1))
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4
+      data[i] = rgb[0] | 0; data[i + 1] = rgb[1] | 0; data[i + 2] = rgb[2] | 0; data[i + 3] = 255
+    }
+  }
+  const tex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.UnsignedByteType)
+  tex.mapping = THREE.EquirectangularReflectionMapping
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.needsUpdate = true
+  return tex
+}
 
 function setupEnvironment() {
   const A = window.THREE_ADDONS
-  if (!A || !A.RoomEnvironment) { console.warn('[画质] 无 THREE_ADDONS.RoomEnvironment，跳过环境光（用 --addons 构建）'); return false }
+  if (!A || !A.EffectComposer) { console.warn('[画质] 无 THREE_ADDONS（用 node viewer/build.mjs --addons 构建可启用画质链）'); return false }
   try {
     const pmrem = new THREE.PMREMGenerator(renderer)
-    const envScene = new A.RoomEnvironment()
-    envRT = pmrem.fromScene(envScene, 0.04)
-    scene.environment = envRT.texture
+    envRT = {
+      day: pmrem.fromEquirectangular(makeSkyTexture(false)).texture,
+      night: pmrem.fromEquirectangular(makeSkyTexture(true)).texture,
+    }
+    scene.environment = nightMode ? envRT.night : envRT.day
     scene.environmentIntensity = nightMode ? ENV_NIGHT : ENV_DAY
     pmrem.dispose()
     return true
@@ -2994,7 +3030,7 @@ function setupComposer() {
       composer.addPass(gtaoPass)
     }
     if (A.UnrealBloomPass) {
-      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.6, 0.5, 1.0)
+      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.35, 0.5, 0.85)
       bloomPass.enabled = false // 只在夜景开：日景大面积天空会把阈值顶满
       composer.addPass(bloomPass)
     }

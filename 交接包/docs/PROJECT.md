@@ -56,3 +56,20 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 - **`regression/diff.py` 缺基线会静默落盘**：`save_base or not os.path.exists(ref_p)` → 直接写 `regression/baseline/<name>.png` 并报 `BASELINE`。若把 orient 产物（`om-*`/`cu-*`）和主套件产物一起丢进 `/tmp`，会凭空在 `regression/baseline/` 造出 `om-*.png` 假基线。**相位之间必须清 `/tmp/*.raw /tmp/*.b64`**；发现误落盘就 `git checkout -- regression/baseline/` + 删未跟踪的 `om-*.png`。
 - **`.gitignore` 带斜杠的 pattern 锚定仓库根**：仓库根从 `交接包/` 上移一层后，`regression/baseline/diff-*.png` 失效，必须写 `交接包/regression/baseline/diff-*.png`。
 - 无 `lsof`/`caffeinate`：run_all 的 `caffeinate` 调用已 `|| true` 兜底；端口检测已改 `/dev/tcp`（原 `lsof` 在容器里恒失败 → 会反复"拉起"服务）。
+
+## 五、S1 环境光 / S2 后处理（2026-12-01 落地，基线待重采）
+
+**做了什么**（`viewer/viewer.js` 顶部「画质管线」区块）：
+- **环境光**：`makeSkyTexture()` 生成 64×32 程序化天光 equirect（天顶→地平→地面三段渐变，昼/夜两套），经 `PMREMGenerator.fromEquirectangular` 转成 `scene.environment`。**不用 RoomEnvironment**——影棚盒子对室外园区太亮太匀，会让立面发白。
+- **后处理**：`EffectComposer`（自建 HalfFloat + `samples:4` 的 RT 保留 MSAA）→ `RenderPass` → `GTAOPass`（接触阴影，radius 0.5m、blendIntensity 0.65）→ `UnrealBloomPass`（仅夜景，threshold 0.85 / strength 0.35）→ `OutputPass`（ACES + sRGB 必须在链尾，否则多 pass 之间丢色彩变换）。
+- **单一出图入口** `renderFrame()`：动画循环、首帧、`__vena.renderFrame` 全走它。**回归采集脚本已改为调它**（原来直接 `renderer.render`，接后处理后会拍到"没接后处理的画"，与用户所见不符）。
+- **配平**：`ENV_DAY 0.14` / `ENV_NIGHT 0.06`，半球光 `0.85`（日）/`0.15`（夜）——原 1.15/0.28 的补光挪了一部分给环境光，方向感更真实。
+- **开关**：工具栏「✨ 画质」= 整条链路开/关（关掉退回直渲，供低配机与 A/B 对比）；`__vena.fxTune({env,hemi,sun,exposure,gtao,bloom,bloomThreshold,…})` 可在运行时调参目检。
+
+**验证与坑**
+- 色彩管线用中性灰 + 单色灯箱探针验过：材质路径「直渲 vs 后处理」逐像素一致（51/51、29/34/39 完全相同）；唯一系统性差异是 `scene.background` 走 ACES（直渲不 tone map 背景），夜景背景下可忽略。
+- **踩坑：一度以为 composer 把夜景照成白天**。真因是测试脚本里 `setFX(false)` 同时把 `environmentIntensity` 归零，导致"直渲对照图"被压暗；同一次会话里半球光默认值又被我改过，两个变量混在一起。教训：**做 A/B 必须逐项验证**（`__vena.fxTune` 一次只改一个量），并且**像素读回用 `gl.readPixels`，不要用截图**（截图受合成时序/覆盖层影响）。
+- 截图脚本的相机飞行要留足 1500ms+1200ms；用 500ms 会拍到未就位的机位（对比图跑偏）。
+- SwiftShader 下单帧 50–80s（GTAO 全屏 16 采样），真机 GPU 是毫秒级；首帧因着色器编译在这台机器上是 12–15s，**Mac 上需要实测**（若 >2s 考虑把 GTAO 改成延迟启用）。
+
+**还没做**：像素基线仍是 GPU 上的 v24。这次改动后 21 机位必然大差异，需在真机走一次 `run_all.sh` → 目检 `diff-*.png` → `--save-baseline` → 终验全 0.0（记为基线 v25）。
