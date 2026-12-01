@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 全回归一键跑：引擎 13 层重应用 → 重建单文件渲染器 → 主套件 15 机位像素对比 → orient_matrix 双闸门
 # 用法：bash regression/run_all.sh [--skip-apply] [--save-baseline] [--fast]
+#       REG_BASELINE=mac bash regression/run_all.sh   # 用 Mac 2560×1440 基线集比对
 #   --skip-apply      跳过引擎重应用（只改了渲染器/朝向表时用）
 #   --save-baseline   把本轮采集存档为新基线（确认差异是预期变更后用；主套件与 orient 套件同时生效）
 #   --fast            快闸门：引擎重应用 → 重建 → orient 数值闸门（headless，无需人工粘贴，约 40s）
@@ -26,6 +27,11 @@ for a in "$@"; do
     --fast) FAST=1 ;;
   esac
 done
+
+# ---- 基线集：REG_BASELINE 为空 = baseline/（本机 SwiftShader 1280×720）；
+#      REG_BASELINE=mac = baseline-mac/（Mac 原件 2560×1440）。像素比对必须与采集机器同源 ----
+export REG_BASELINE="${REG_BASELINE:-}"
+echo "基线集: regression/baseline${REG_BASELINE:+-$REG_BASELINE}"
 
 # ---- 采集产物目录：默认 regression/tmp（不用共享 /tmp——多会话并发会互删产物、串数据） ----
 export REG_ARTIFACTS="${REG_ARTIFACTS:-$ROOT/regression/tmp}"

@@ -13,7 +13,9 @@ import glob, os, re, sys
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(HERE, 'baseline')
+# 基线集选择：REG_BASELINE 为空 → baseline/（本机 1280×720）；mac → baseline-mac/（Mac 2560×1440 原件）
+BASE_SUFFIX = os.environ.get('REG_BASELINE', '').strip()
+BASE = os.path.join(HERE, 'baseline' + ('-' + BASE_SUFFIX if BASE_SUFFIX else ''))
 # 采集产物目录：REG_ARTIFACTS 优先，缺省 regression/tmp（与 shot_server.py / diff.py 口径一致）
 ART = os.environ.get('REG_ARTIFACTS') or os.path.join(os.path.dirname(HERE), 'tmp')
 THRESH = 0.1
@@ -120,6 +122,7 @@ for cap in sorted(glob.glob(os.path.join(ART, 'om-*.raw')) + glob.glob(os.path.j
         ImageChops.screen(ref, Image.merge('RGB', (mask,) * 3)).save(os.path.join(BASE, 'diff-' + name + '.png'))
     rows_out.append((name, 'OK' if pct <= THRESH else 'CHANGED', round(pct, 3)))
 
+print(f'基线集: {os.path.relpath(BASE, os.path.dirname(HERE))}')
 print(f'闸门② 像素：{len(rows_out)} 张对比，{"PASS" if not pix_fail else "FAIL"}')
 for n, st, pct in rows_out:
     print(f'   {n.ljust(18)} {st.ljust(9)}{pct}')

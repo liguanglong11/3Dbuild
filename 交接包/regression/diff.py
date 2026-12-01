@@ -3,14 +3,18 @@
 兼容旧格式 <产物目录>/<name>.b64（dataURL）。raw 为 bottom-up，解码后垂直翻转。
 产物目录 = 环境变量 REG_ARTIFACTS，缺省 regression/tmp（不再用共享 /tmp，避免多会话互删）。
 用法：python3 regression/diff.py [--thresh 0.1] [--save-baseline]
-  --save-baseline：把当前采集存档为基线（首次建基线用）
+  --save-baseline：把当前采集存档为基线（首次建基线用；写入当前选中的基线集）
+环境变量：REG_BASELINE=<后缀> 选基线集（空=baseline/ 本机；mac=baseline-mac/ Mac 原件）
 退出码：任一镜头差异率 > thresh 时为 1（CI/流水线友好）
 """
 import base64, glob, io, os, re, sys
 from PIL import Image, ImageChops
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(ROOT, 'baseline')
+# 基线集选择：REG_BASELINE 为空 → baseline/（本机 SwiftShader 1280×720）；
+# 设为 mac → baseline-mac/（Mac 原件 2560×1440）；任意后缀名同理（baseline-<name>）
+BASE_SUFFIX = os.environ.get('REG_BASELINE', '').strip()
+BASE = os.path.join(ROOT, 'baseline' + ('-' + BASE_SUFFIX if BASE_SUFFIX else ''))
 # 采集产物目录：REG_ARTIFACTS 优先，缺省 regression/tmp（与 shot_server.py 口径一致）
 ART = os.environ.get('REG_ARTIFACTS') or os.path.join(ROOT, 'tmp')
 THRESH = 0.1  # 差异像素占比阈值（%）
@@ -32,6 +36,7 @@ def load_any(path):
         return Image.frombytes('RGBA', (w, h), raw).convert('RGB').transpose(Image.FLIP_TOP_BOTTOM)
     return Image.open(io.BytesIO(base64.b64decode(open(path).read().split(',', 1)[1]))).convert('RGB')
 
+print(f'基线集: {os.path.relpath(BASE, ROOT)}')
 caps = sorted(glob.glob(os.path.join(ART, '*.raw')) + glob.glob(os.path.join(ART, '*.b64')))
 # 排除信标（__caperror 等）与 orient 子套件产物（om-*/cu-*/orient-thetas）：后者由 check.py 自己消费，
 # 混进主套件会被当成「无基线图」静默写入 baseline/，污染下一轮对比。
@@ -51,7 +56,7 @@ for path in caps:
         continue
     ref = Image.open(ref_p).convert('RGB')
     if cur.size != ref.size:
-        rows.append((name, f'尺寸不符 {cur.size}≠{ref.size}', 100.0)); fail = True; continue
+        rows.append((name, f'尺寸不符 {cur.size}≠{ref.size}（基线来自另一台机器？用 REG_BASELINE=<后缀> 选对基线集）', 100.0)); fail = True; continue
     diff = ImageChops.difference(cur, ref)
     # 差异像素占比（任一通道差 > 8 计为差异）
     mask = diff.convert('L').point(lambda x: 255 if x > 8 else 0)

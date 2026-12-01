@@ -21,3 +21,6 @@ __pycache__/
 # 注意：仓库根在上一层，路径要带 交接包/ 前缀，否则 pattern 不生效
 交接包/regression/baseline/diff-*.png
 交接包/regression/tmp/
+
+# 构建产物：由 node viewer/build.mjs 从 viewer/viewer.js + 数据重建，不入库（正源见项目铁律 #2）
+交接包/维纳乐园_离线渲染器.html

@@ -55,6 +55,25 @@ python3 regression/diff.py                   # 对比，CHANGED 即回归（退�
 2. **WebGLRenderTarget 读回不可比**：three r186 对非 XR RT **跳过 ACES 色调映射与 sRGB 输出变换**（`WebGLPrograms` 7482/7514 行：仅 `currentRenderTarget === null || isXRRenderTarget` 时施加）。实测 RT 读回与基线差异 42~96%；XR 标记 hack 则渲染全黑。默认帧缓冲 `render → readPixels` 与建基线路径一致，逐像素可复现（probe 实测 3686400/3686400 全等）。
 3. **隐藏页签readPixels也会黑**：默认帧缓冲的画布背面在页签隐藏时同样被回收（首帧正常、后续全黑）。对策 = caffeinate 防休眠 + 页签可见 + 黑帧守卫显式报错，不静默出黑图。
 
+## 基线集（多机并存）
+
+像素基线是**特定渲染后端**的产物，跨机不可比（实测 SwiftShader 与 macOS GPU 差 0.07%~10.9%）。
+因此仓库并存两套基线，用环境变量 `REG_BASELINE` 选择：
+
+| `REG_BASELINE` | 目录 | 来源 | 尺寸 |
+|---|---|---|---|
+| （空，默认） | `baseline/`、`orient_matrix/baseline/` | 本机 Linux/SwiftShader（v25 重采） | 1280×720 |
+| `mac` | `baseline-mac/`、`orient_matrix/baseline-mac/` | 原 macOS 开发机（v24 及以前） | 2560×1440 |
+
+```bash
+bash regression/run_all.sh                      # 本机基线（默认）
+REG_BASELINE=mac bash regression/run_all.sh     # Mac 基线（必须用同一台 Mac 采集才能比）
+```
+
+`--save-baseline` 只写入当前选中的基线集，不会碰另一套。尺寸不符时 `diff.py` 会直接报
+「尺寸不符 …（基线来自另一台机器？）」，先确认 `REG_BASELINE` 选对了再动手。
+新增第三台机器：`baseline-<后缀>/` + `REG_BASELINE=<后缀>`，脚本零改动。
+
 ## 基线版本
 - **v25（当前）** — 2026-12-01 存档。变更原因：S1 环境光（PMREM + 程序化天光 equirect 昼/夜两张）+ S2 后处理链（`EffectComposer`：RenderPass → GTAO → Bloom → OutputPass）落地后画面全变，在开发机（Linux / SwiftShader）重采 21 机位主套件 + 14 张 orient 图。**尺寸从 2560×1440 改为 1280×720**（GTAO 半分辨率 + 采集 DPR 2→1 提速，~45s/张）；**Bloom 默认关**（夜景近距离点光 HDR 远超阈值，`UnrealBloomPass` 把亮面当高光累加致整屏过曝 ≈ 均值 231，pass 保留待重调阈值）。验证：`--fast` 快闸门 108 件朝向 PASS；主套件按新基线自比 0.0%。**2026-12-01 全量复验**（P32 加 `bloomClampPass` 后，Bloom 仍默认关）：21 机位 ≤0.06%、orient 14 张 ≤0.021%，同机复现性成立（亚阈值差异属 MSAA/编译抖动，非回归），基线维持 v25 未重存。教训：①**像素基线必须与采集机器绑定**——本机 SwiftShader 与上一版 macOS GPU 基线跨机实测差 0.07%~0.40%，大面积纹理机位（06 大厅木地板）可达 10.9%，目检确认是过滤/各向异性差异而非内容回归，换机后 0.0% 不可能复现；②`diff.py` 的产物 glob 会把 orient 产物当无基线图静默落盘，必须相位隔离（P31 已从根上收掉：产物目录改 `regression/tmp/` + 显式排除 `om-*`/`cu-*`）。
 - **v24** — 2026-11-30 存档。变更原因：增补家具按功能过滤落地（P27，二期最后一条待办收官）——引擎 furnishRoom 两处：①matchTemplate 返回值新增模板名 name（走廊/大开间/办公室/会议室/卧室，按 功能条件→面积 的既有优先级）；②增补家具条目可带「仅功能」数组，命中模板不在表内则跳过（与走廊过滤同一 filter 链）。规则 JSON 落地语义：瓶花类（青瓷梅瓶/梅瓶·侘）仅卧室+办公室（不进大开间/会议室——用户点名「大开间也放梅瓶」）；茶点/茶罐类（赏碗/赏碗·草原/茶罐/茶罐·中式）仅大开间+会议室+办公室（不进卧室）；仙鹤/边几/石灯笼不限制。14 层重应用 0 告警。FAIL 轮（对 v23）5 机位超阈全部预期：p3bedroom-tvsofa CHANGED 0.39%（diff=卧室撤出赏碗+茶罐·中式后仙鹤兜底角重选微移+撤场净空，目检 diff 高亮=鹤新落点贴墙角无穿模）、03-b1f1-room1 0.072 / 07-room2-night 0.042 / p3bedroom-day 0.05 / night 0.031（撤走件留下的空角）；orient 双闸门 PASS → v24 → 终验 21+14 全 0.0 PASS。教训：①过滤会改变同房间兜底件的角部候选池——「撤件」与「邻件重落位」是连带效应，diff 里看到未过滤件移动不一定是回归；②语义默认值要跟用户常识走：瓶花不进大开间、碗罐不进卧室，但别一刀切到把风格包掏空（prairie 唯一增补件赏碗·草原落在窄房间=办公室模板，若按「仅大开间+会议室」过滤会把 prairie 清空——口径收到「仅排除卧室」）。
