@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""回归对比：/tmp/<name>.<宽>x<高>.raw（新采集，gl.readPixels 原始 RGBA 字节）vs regression/baseline/<name>.png
+兼容旧格式 /tmp/<name>.b64（dataURL）。raw 为 bottom-up，解码后垂直翻转。
+用法：python3 regression/diff.py [--thresh 0.1] [--save-baseline]
+  --save-baseline：把当前采集存档为基线（首次建基线用）
+退出码：任一镜头差异率 > thresh 时为 1（CI/流水线友好）
+"""
+import base64, glob, io, os, re, sys
+from PIL import Image, ImageChops
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.join(ROOT, 'baseline')
+THRESH = 0.1  # 差异像素占比阈值（%）
+args = sys.argv[1:]
+if '--thresh' in args:
+    THRESH = float(args[args.index('--thresh') + 1])
+save_base = '--save-baseline' in args
+os.makedirs(BASE, exist_ok=True)
+
+def load_any(path):
+    """raw（文件名含 WxH）→ RGB 图（已翻转）；b64（旧）→ dataURL 解码"""
+    name = os.path.basename(path)
+    m = re.match(r'^(.+)\.(\d+)x(\d+)\.raw$', name)
+    if m:
+        w, h = int(m.group(2)), int(m.group(3))
+        raw = open(path, 'rb').read()
+        if len(raw) != w * h * 4:
+            raise ValueError(f'{name}: 原始字节数 {len(raw)} ≠ {w}×{h}×4')
+        return Image.frombytes('RGBA', (w, h), raw).convert('RGB').transpose(Image.FLIP_TOP_BOTTOM)
+    return Image.open(io.BytesIO(base64.b64decode(open(path).read().split(',', 1)[1]))).convert('RGB')
+
+caps = sorted(glob.glob('/tmp/*.raw') + glob.glob('/tmp/*.b64'))
+caps = [p for p in caps if not os.path.basename(p).startswith('__')]  # 排除 __caperror 等信标
+if not caps:
+    sys.exit('无采集文件：先跑 capture.js')
+
+rows, fail = [], False
+for path in caps:
+    name = re.sub(r'\.\d+x\d+\.raw$', '', os.path.basename(path))[:-4] if path.endswith('.b64') else re.sub(r'\.\d+x\d+\.raw$', '', os.path.basename(path))
+    cur = load_any(path)
+    ref_p = os.path.join(BASE, name + '.png')
+    if save_base or not os.path.exists(ref_p):
+        cur.save(ref_p)
+        rows.append((name, 'BASELINE', 0.0))
+        continue
+    ref = Image.open(ref_p).convert('RGB')
+    if cur.size != ref.size:
+        rows.append((name, f'尺寸不符 {cur.size}≠{ref.size}', 100.0)); fail = True; continue
+    diff = ImageChops.difference(cur, ref)
+    # 差异像素占比（任一通道差 > 8 计为差异）
+    mask = diff.convert('L').point(lambda x: 255 if x > 8 else 0)
+    h = mask.histogram()
+    pct = 100.0 * (h[255] if len(h) > 255 else 0) / (cur.size[0] * cur.size[1])
+    if pct > THRESH:
+        fail = True
+        ImageChops.screen(ref, Image.merge('RGB', (mask,) * 3)).save(os.path.join(BASE, 'diff-' + name + '.png'))
+    rows.append((name, 'OK' if pct <= THRESH else 'CHANGED', round(pct, 3)))
+
+w = max(len(r[0]) for r in rows)
+print(f'{"shot".ljust(w)}  状态'.ljust(w + 8) + '差异率%')
+for n, st, pct in rows:
+    print(f'{n.ljust(w)}  {st.ljust(8)}{pct}')
+print('阈值 %.3f%% → %s' % (THRESH, 'FAIL' if fail else 'PASS'))
+sys.exit(1 if fail else 0)

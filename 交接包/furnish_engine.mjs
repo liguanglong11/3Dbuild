@@ -1,0 +1,764 @@
+#!/usr/bin/env node
+/**
+ * furnish 引擎 v0.2（一期：布局通道 + 五套功能模板 + 语义朝向）
+ * - 同构：node CLI 与浏览器单文件渲染器共用同一核心（零依赖、不碰 fs/process/DOM）
+ * - 浏览器：build.mjs 把本文件包成 IIFE → window.FurnishEngine = { planFloor, FRONT, rotForFacing, faceOfOrient }
+ * 用法(node): node furnish_engine.mjs <园区.json> <规则.json> --building C --floor 1 --style minimal [--apply]
+ *   无 --apply 时仅打印规划结果（dry-run）；--apply 幂等写回（eng- 前缀 id，重跑先清旧）
+ * 通道：「布局」+「密度留白」+「色彩」+「材质」涂饰 +「空间材质」（风格差异从家具延伸到空间本体：地板/墙面/吊顶）；光线通道由渲染器底座承载（日光预设/灯具真光源）。
+ */
+import fs from 'node:fs' // CLI 专用；浏览器 IIFE 构建时此行被剥除，核心不依赖它
+
+// ==================== 核心（同构起点：以下不引用 fs/process/DOM） ====================
+
+// ---------- 微型公式求值器（数量公式：数字/标识符/floor/ceil/min/max/round/四则/括号） ----------
+function compileFormula(src) {
+  const tokens = String(src).match(/\d+\.?\d*|[A-Za-z_一-鿿]+|[()+\-*/,]/g) || []
+  return (ctx) => {
+    let p = 0
+    const tk = tokens
+    const pe = () => tk[p]
+    const ea = () => tk[p++]
+    function ex() { let v = tm(); while (pe() === '+' || pe() === '-') { const op = ea(); const r = tm(); v = op === '+' ? v + r : v - r } return v }
+    function tm() { let v = fc(); while (pe() === '*' || pe() === '/') { const op = ea(); const r = fc(); v = op === '*' ? v * r : v / r } return v }
+    function fc() {
+      const t = ea()
+      if (t === '(') { const v = ex(); ea(); return v }
+      if (t === '-') return -fc()
+      if (t && /^\d/.test(t)) return parseFloat(t)
+      if (t === 'floor') { ea(); const v = ex(); ea(); return Math.floor(v) }
+      if (t === 'ceil') { ea(); const v = ex(); ea(); return Math.ceil(v) }
+      if (t === 'round') { ea(); const v = ex(); ea(); return Math.round(v) }
+      if (t === 'min' || t === 'max') { ea(); const args = [ex()]; while (pe() === ',') { ea(); args.push(ex()) } ea(); return Math[t](...args) }
+      if (t in ctx) return ctx[t]
+      throw new Error('公式未知标识符: ' + t)
+    }
+    return ex()
+  }
+}
+
+// ---------- 空间解析 ----------
+function rectOf(room) {
+  const x0 = room['定位_x_m'], x1 = x0 + room['宽_m']
+  const y0 = room['定位_y_m'], y1 = y0 + room['深_m']
+  return { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: room['宽_m'], d: room['深_m'], 面积: room['宽_m'] * room['深_m'], 墙长: Math.max(room['宽_m'], room['深_m']), 深: Math.min(room['宽_m'], room['深_m']) }
+}
+// 门假设：位于面向走廊一侧长墙的中点（规格未给房间内门定位，MVP 假设）
+function doorOf(room) { return null } // 由调用方按层内位置指定
+
+// ---------- 朝向体系（与 viewer.js GEN_FRONT / FRONT_ROT 严格同约定） ----------
+// 渲染器旋转语义：mesh.rotation.y = rot·π/180（世界系，x东/z南，因 spec y北→world −z）
+const FRONT = { // 类型 → 正面轴（未登记者=轴对称/180°对称，rot 恒 0）
+  '沙发': '+Z', '床': '+Z', '长椅': '+Z', '椅子': '+Z', '橱柜': '+Z', '相框': '+Z',
+  '书架': '+Z', '电视柜': '+Z', '吧椅': '+Z', '接待台': '+Z',
+  '挂画': '+X', '路灯': '+X', '壁灯': '+X',
+}
+const FRONT_ROT = {
+  '+X': { E: 0, S: -90, W: 180, N: 90 },
+  '-X': { E: 180, S: 90, W: 0, N: -90 },
+  '+Z': { E: 90, S: 0, W: -90, N: 180 },
+  '-Z': { E: -90, S: 180, W: 90, N: 0 },
+}
+const FACE_OPP = { S: 'N', N: 'S', E: 'W', W: 'E' }
+function rotForFacing(front, face) { const m = FRONT_ROT[front]; return (m && m[face]) || 0 }
+// 朝向语义（furnish_rules.json「朝向语义」词表）→ 面朝罗盘方向；null=任意（rot 0）
+function faceOfOrient(o, wall, door) {
+  if (o === '朝门') return door || null
+  if (o === '任意' || !o) return null
+  // 面朝室内 / 面朝走廊 / 垂直墙朝外 / 顺墙 / 朝焦点(无焦点登记时回退)：均 = 背离所贴墙
+  return wall ? FACE_OPP[wall] : null
+}
+function rotOf(类型, face) { const f = FRONT[类型]; return f && face ? rotForFacing(f, face) : 0 }
+function compassOf(dx, dy) { // 方向向量 → 最近罗盘方向（焦点朝向用）
+  if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 'E' : 'W'
+  return dy >= 0 ? 'N' : 'S'
+}
+const DEFAULT_ORIENT = { '沙发': '面朝室内', '茶几': '面朝室内', '地毯': '顺墙', '床': '面朝室内', '橱柜': '面朝室内', '挂画': '垂直墙朝外', '长椅': '面朝室内', '椅子': '朝焦点', '书架': '面朝室内', '电视柜': '面朝室内', '接待台': '面朝室内', '边几': '任意', '吧椅': '朝焦点', '壁灯': '垂直墙朝外' }
+
+// ---------- 落位算子（纯函数：返回 [{x,y,z,rot}] 或点位，rot 由 furnishRoom 按朝向体系统一结算） ----------
+const OP = {
+  // 沿远离门的长墙均分（条带房间主模式）；wall = 所贴墙罗盘方向（'S'=规格 y0 侧）
+  '靠墙均分'(rect, door, n, size = 1) {
+    const wall = door ? (door.side === 'N' ? 'S' : 'N') : 'S'
+    const xs = []
+    for (let i = 0; i < n; i++) xs.push(rect.x0 + rect.w * (i + 0.5) / n)
+    return { wall, pts: xs.map(x => ({ x })) }
+  },
+  // 贴墙 y：背部 ≥ 墙内脸(±0.08) + eps（净距硬约束优先于模数）
+  '贴墙Y'(rect, wall, half, eps = 0.02) {
+    return wall === 'S' ? rect.y0 + 0.08 + half + eps : rect.y1 - 0.08 - half - eps
+  },
+  '前偏移'(pt, wall, off) {
+    return { x: pt.x, y: wall === 'S' ? pt.y + off : pt.y - off }
+  },
+  '角部'(rect, n) {
+    const cs = [{ x: rect.x0 + 0.4, y: rect.y0 + 0.4 }, { x: rect.x1 - 0.4, y: rect.y0 + 0.4 }, { x: rect.x0 + 0.4, y: rect.y1 - 0.4 }, { x: rect.x1 - 0.4, y: rect.y1 - 0.4 }]
+    return n >= 4 ? cs : [cs[0], cs[3]].slice(0, n)
+  },
+  '两侧墙交错'(rect, n) {
+    const pts = []
+    const step = rect.w / n
+    for (let i = 0; i < n; i++) {
+      const south = i % 2 === 0
+      pts.push({ x: rect.x0 + step * (i + 0.5), y: south ? rect.y0 + 0.11 : rect.y1 - 0.11, south })
+    }
+    return pts
+  },
+  '端头'(rect, n) {
+    return [{ x: rect.x1 - 0.6, y: rect.cy }, { x: rect.x0 + 0.6, y: rect.cy }].slice(0, n)
+  },
+  '墙边均分'(rect, n, phase = 0.5) {
+    const pts = []
+    for (let i = 0; i < n; i++) pts.push({ x: rect.x0 + rect.w * (i + phase) / n, y: rect.y1 - 0.28 })
+    return pts
+  },
+}
+
+// ---------- 布局卡片解释器（二期：风格包「布局.引用卡片 − 禁用卡片」→ 确定性落位修正） ----------
+// 管线顺序固定：贴墙服务 → 门洞净区 → 中央留白 → 对称校核 → 走廊对景 → 模数取整（取整永远最后）
+const CARD_PIPELINE = ['svc-wall-01', 'flow-01', 'void-01', 'axis-sym-01', 'vista-seq-01', 'frame-view-01', 'modular-01']
+function nearestWallOf(rect, x, y) {
+  const d = { S: y - rect.y0, N: rect.y1 - y, W: x - rect.x0, E: rect.x1 - x }
+  let best = 'S', bv = d.S
+  for (const k of ['N', 'W', 'E']) if (d[k] < bv - 1e-9) { bv = d[k]; best = k }
+  return best
+}
+const HALF_SIZE = { '沙发': 0.45, '茶几': 0.3, '地毯': 0.7, '书架': 0.16, '电视柜': 0.21, '接待台': 0.28, '边几': 0.25, '吧椅': 0.2 } // 与 furnishRoom 大开间分支同表
+const CARD_OP = {
+  // 路易斯·康 服务/被服务：服务件（橱柜/垃圾桶等）钳位到最近墙（离墙参数+半深），面朝室内
+  'svc-wall-01'(out, rect, card) {
+    const 物 = new Set(card['物'] || [])
+    const off = card['参数']?.['离墙_m'] ?? 0.06
+    let n = 0
+    for (const p of out) {
+      if (!物.has(p['类型'])) continue
+      const half = ((p['参数']?.['深_m'] ?? p['参数']?.['宽_m']) || 0.5) / 2
+      const w = nearestWallOf(rect, p['位置'][0], p['位置'][1])
+      const dist = 0.08 + half + off // 墙内脸 0.08 + 半深 + 离墙
+      if (w === 'S') p['位置'][1] = rect.y0 + dist
+      else if (w === 'N') p['位置'][1] = rect.y1 - dist
+      else if (w === 'W') p['位置'][0] = rect.x0 + dist
+      else p['位置'][0] = rect.x1 - dist
+      p['旋转'] = rotOf(p['类型'], FACE_OPP[w])
+      n++
+    }
+    return `服务件贴墙 ×${n}`
+  },
+  // 赖特 流动空间：门洞净区（门心在门墙中点），净区内非地毯/挂画件沿墙滑出
+  'flow-01'(out, rect, door, env) {
+    if (!door || !door.side) return '非房间（无门）跳过'
+    const R = env.globals?.['门洞前禁放半径_m'] ?? 1.0
+    const exempt = new Set(['地毯', '挂画'])
+    let n = 0
+    for (const p of out) {
+      if (exempt.has(p['类型'])) continue
+      const [x, y] = p['位置']
+      let ai = -1, center = 0, lo = 0, hi = 0
+      if (door.side === 'N' || door.side === 'S') {
+        const wallY = door.side === 'S' ? rect.y0 : rect.y1
+        const depthIn = (y - wallY) * (door.side === 'S' ? 1 : -1)
+        if (Math.abs(x - rect.cx) < R && depthIn > 0 && depthIn < R + 0.4) { ai = 0; center = rect.cx; lo = rect.x0 + 0.3; hi = rect.x1 - 0.3 }
+      } else {
+        const wallX = door.side === 'W' ? rect.x0 : rect.x1
+        const depthIn = (x - wallX) * (door.side === 'W' ? 1 : -1)
+        if (Math.abs(y - rect.cy) < R && depthIn > 0 && depthIn < R + 0.4) { ai = 1; center = rect.cy; lo = rect.y0 + 0.3; hi = rect.y1 - 0.3 }
+      }
+      if (ai < 0) continue
+      const target = p['位置'][ai] < center ? center - R - 0.05 : center + R + 0.05
+      p['位置'][ai] = Math.min(Math.max(target, lo), hi)
+      n++
+    }
+    return `门洞净区滑出 ×${n}`
+  },
+  // 密斯/日式 留白：中央留白圆（直径参数），圆内非豁免件按「类型+最近墙」分组，整组沿墙自由轴在留白带外两段均分
+  'void-01'(out, rect, card, floorZ) {
+    const r = (card['参数']?.['中央留白直径_m'] ?? 2.0) / 2
+    // 豁免：地毯/挂画 + 明显离地的（如挂画 z=地坪+1.4）；必须相对本层地坪判，否则二层以上整层被豁免
+    const exempt = (p) => ['地毯', '挂画'].includes(p['类型']) || (p['位置'][2] - floorZ) > 1
+    const inside = (p) => Math.hypot(p['位置'][0] - rect.cx, p['位置'][1] - rect.cy) < r
+    const groups = new Map() // 类型|墙 → {wall, props}
+    for (const p of out) {
+      if (exempt(p)) continue
+      const w = nearestWallOf(rect, p['位置'][0], p['位置'][1])
+      const key = p['类型'] + '|' + w
+      if (!groups.has(key)) groups.set(key, { wall: w, props: [] })
+      groups.get(key).props.push(p)
+    }
+    let moved = 0
+    for (const { wall, props } of groups.values()) {
+      if (!props.some(inside)) continue // 无受害者不动组
+      const horiz = wall === 'S' || wall === 'N' // 自由轴平行于 x？
+      const ai = horiz ? 0 : 1
+      const c = horiz ? rect.cx : rect.cy
+      const half = HALF_SIZE[props[0]['类型']] ?? 0.45
+      const lo = (horiz ? rect.x0 : rect.y0) + half
+      const hi = (horiz ? rect.x1 : rect.y1) - half
+      const sorted = [...props].sort((a, b) => a['位置'][ai] - b['位置'][ai])
+      const m = sorted.length
+      const k1 = Math.ceil(m / 2), k2 = m - k1
+      const s1 = c - r, s2 = c + r // 留白带 [s1, s2]
+      const fit1 = k1 > 0 && s1 - lo >= 0.2 * (k1 - 1)
+      const fit2 = k2 > 0 && hi - s2 >= 0.2 * (k2 - 1)
+      let idx = 0
+      if (fit1) { for (let i = 0; i < k1; i++) { sorted[idx]['位置'][ai] = lo + (s1 - lo) * (i + 0.5) / k1; idx++ } }
+      if (fit2) { for (let i = 0; i < k2; i++) { sorted[idx]['位置'][ai] = s2 + (hi - s2) * (i + 0.5) / k2; idx++ } }
+      if (!fit1 && fit2) { for (let i = idx; i < m; i++) { sorted[i]['位置'][ai] = s2 + (hi - s2) * (i - idx + 0.5) / (m - k1); moved++ } }
+      moved += idx
+      if (!fit1 && !fit2) return `留白圆 r=${r} 两段均不可用，跳过`
+    }
+    return `中央留白 r=${r} 重排 ×${moved}`
+  },
+  // 布扎 对称轴线：成对类型奇数件→中件 snap 中轴、其余镜像；偶数件→镜像校核；主家具均分天然对称只校核
+  // 深度启用（P17）：参数「成对补齐物」——单件墙饰类（挂画/相框/壁灯）补镜像成对，对称从「校核」升级为「生成」
+  'axis-sym-01'(out, room, rect, card) {
+    const PAIR = ['挂画', '相框', '落地灯', '台灯', '仙人掌盆栽']
+    const tol = card['参数']?.['对称容差_m'] ?? 0.1
+    const xAxis = rect.w >= rect.d
+    const axis = xAxis ? rect.cx : rect.cy
+    const ai = xAxis ? 0 : 1
+    let adjusted = 0
+    for (const t of PAIR) {
+      const ps = out.filter(p => p['类型'] === t).sort((a, b) => a['位置'][ai] - b['位置'][ai])
+      const m = ps.length
+      if (m < 2) continue
+      const mirrorCheck = (a, b) => { const mir = 2 * axis - a['位置'][ai]; if (Math.abs(b['位置'][ai] - mir) > tol) { b['位置'][ai] = mir; adjusted++ } }
+      if (m % 2 === 1) {
+        const mid = ps[(m - 1) / 2]
+        if (Math.abs(mid['位置'][ai] - axis) > tol) { mid['位置'][ai] = axis; adjusted++ }
+        for (let j = 1; j <= (m - 1) / 2; j++) mirrorCheck(ps[(m - 1) / 2 - j], ps[(m - 1) / 2 + j])
+      } else {
+        for (let j = 0; j < m / 2; j++) mirrorCheck(ps[j], ps[m - 1 - j])
+      }
+    }
+    let added = 0
+    const fill = card['参数']?.['成对补齐物'] || []
+    for (const t of fill) {
+      const ps = out.filter(p => p['类型'] === t)
+      if (ps.length !== 1) continue // 只给「恰好单件」的墙饰补对，多件/零件不动
+      const src = ps[0]
+      const mk = (pos) => ({ id: `eng-${room['名称']}-sym-${t}-${++added}`, 名称: `对称补件${t}`, 类型: t, 参数: src['参数'] ? JSON.parse(JSON.stringify(src['参数'])) : undefined, 位置: pos, 旋转: src['旋转'] })
+      let mir = 2 * axis - src['位置'][ai]
+      if (Math.abs(mir - src['位置'][ai]) < 0.6) {
+        // 单件压在轴线本身（如窄间长墙正中挂画）：镜像会与原件重合，改为「对分」——原件与补件分居轴线 ±0.6m
+        src['位置'][ai] = axis - 0.6
+        const pos = [...src['位置']]; pos[ai] = axis + 0.6
+        out.push(mk(pos))
+      } else {
+        const pos = [...src['位置']]
+        pos[ai] = mir
+        out.push(mk(pos))
+      }
+    }
+    const fillLine = added ? `；成对补齐 +${added}` : ''
+    return (adjusted ? `对称校核修正 ×${adjusted}` : '对称校核通过（主家具均分天然对称）') + fillLine
+  },
+  // 中式园林 移步换景：长走廊（长宽比>6）两端各加 1 件对景（卡片物[1]），端头 0.6m 朝内
+  'vista-seq-01'(out, room, rect, card, floorZ) {
+    const ratio = Math.max(rect.w, rect.d) / Math.min(rect.w, rect.d)
+    if (!(ratio > 6)) return `长宽比 ${ratio.toFixed(1)} ≤ 6，不触发`
+    const t = (card['物'] || [])[1] || '仙人掌盆栽'
+    const horiz = rect.w >= rect.d
+    const ends = horiz
+      ? [{ x: rect.x0 + 0.6, y: rect.cy, face: 'E' }, { x: rect.x1 - 0.6, y: rect.cy, face: 'W' }]
+      : [{ x: rect.cx, y: rect.y0 + 0.6, face: 'N' }, { x: rect.cx, y: rect.y1 - 0.6, face: 'S' }]
+    let added = 0
+    ends.forEach((e, i) => {
+      if (out.some(p => Math.hypot(p['位置'][0] - e.x, p['位置'][1] - e.y) < 1.0)) return // 端头已有件则跳过（确定性）
+      out.push({ id: `eng-${room['名称']}-vista-${i + 1}`, 名称: `对景${t}${i + 1}`, 类型: t, 位置: [e.x, e.y, floorZ], 旋转: rotOf(t, e.face) })
+      added++
+    })
+    return `走廊对景 +${added}（${t}，端头 0.6m 朝内）`
+  },
+  // 中式园林 框景/借景：房间内「开门见景」——从门心向对面墙引视线，焦点件贴对面墙、正面朝门（端点 1m 内已有件则跳过）
+  'frame-view-01'(out, room, rect, door, card, floorZ) {
+    if (!door || !door.side) return '非房间（无门）跳过'
+    const t = (card['物'] || [])[1] || '仙人掌盆栽'
+    const off = (card['参数']?.['离墙_m'] ?? 0.5) + 0.08
+    // 门心坐标：引擎 door 只有 side（渲染器 roomDoorSpec 才有 c）——按渲染器同规则推导：门心钳向走廊中点
+    const dw = Math.max(0.3, Math.min((room['门洞']?.['宽_m']) || 0.9, rect.w - 0.2, rect.d - 0.2))
+    const corr = room.__corr
+    const clampD = (v, lo, hi) => Math.min(Math.max(v, lo), hi)
+    let c
+    if (door.side === 'S' || door.side === 'N') c = corr ? clampD(corr.cx, rect.x0 + dw / 2 + 0.25, rect.x1 - dw / 2 - 0.25) : rect.cx
+    else c = corr ? clampD(corr.cy, rect.y0 + dw / 2 + 0.25, rect.y1 - dw / 2 - 0.25) : rect.cy
+    let pos, face
+    if (door.side === 'S') { pos = [c, rect.y1 - off]; face = 'S' }
+    else if (door.side === 'N') { pos = [c, rect.y0 + off]; face = 'N' }
+    else if (door.side === 'W') { pos = [rect.x1 - off, c]; face = 'W' }
+    else { pos = [rect.x0 + off, c]; face = 'E' }
+    if (out.some(p => Math.hypot(p['位置'][0] - pos[0], p['位置'][1] - pos[1]) < 1.0)) return '对景端点已有件，跳过'
+    out.push({ id: `eng-${room['名称']}-frame-1`, 名称: `框景${t}`, 类型: t, 位置: [pos[0], pos[1], floorZ], 旋转: rotOf(t, face) })
+    return `开门见景 +1（${t}，对位门轴朝门）`
+  },
+  // 柯布西耶 模度：全部件 x/y 与尺寸参数向 env.mod 取整（管线末位，最终落格）
+  'modular-01'(out, env) {
+    const rm = env.roundMod
+    let n = 0
+    for (const p of out) {
+      p['位置'][0] = env.round2(rm(p['位置'][0]))
+      p['位置'][1] = env.round2(rm(p['位置'][1]))
+      if (p['参数']) for (const k of Object.keys(p['参数'])) {
+        if (/^(长|宽|高|直径|盆径|目标尺寸)_m$/.test(k)) { p['参数'][k] = env.round2(rm(p['参数'][k])); n++ }
+      }
+      n++
+    }
+    return `模数 ${env.mod}m 取整 ×${n}`
+  },
+}
+// 在 furnishRoom 末尾调用：按管线应用激活卡片，全部修正写回 out（幂等、无随机数）
+// 风格级参数 override（P17）：风格包「通道取值.布局.卡片参数[id]」并集覆盖卡片默认参数——同一张卡按风格差异化调参
+function applyLayoutCards(out, room, rect, door, env, isCorr, floorZ) {
+  if (!env.cards || env.cards.size === 0) return
+  for (const id of CARD_PIPELINE) {
+    if (!env.cards.has(id)) continue
+    const def = env.cardDefs.get(id)
+    const over = env.styleVal?.['布局']?.['卡片参数']?.[id] || {}
+    const card = { ...def, 参数: { ...(def?.['参数'] || {}), ...over } }
+    let line
+    if (id === 'vista-seq-01') line = isCorr ? CARD_OP[id](out, room, rect, card, floorZ) : '非走廊跳过'
+    else if (isCorr) line = '走廊跳过'
+    else if (id === 'flow-01') line = CARD_OP[id](out, rect, door, env)
+    else if (id === 'modular-01') line = CARD_OP[id](out, env)
+    else if (id === 'void-01') line = CARD_OP[id](out, rect, card, floorZ)
+    else if (id === 'axis-sym-01') line = CARD_OP[id](out, room, rect, card)
+    else if (id === 'frame-view-01') line = CARD_OP[id](out, room, rect, door, card, floorZ)
+    else line = CARD_OP[id](out, rect, card)
+    env.cardLog.push(`  [布局卡片 ${id}] ${line}`)
+  }
+  // 终态钳位：任何修正不得把件推出房间
+  for (const p of out) {
+    p['位置'][0] = Math.min(Math.max(p['位置'][0], rect.x0 + 0.11), rect.x1 - 0.11)
+    p['位置'][1] = Math.min(Math.max(p['位置'][1], rect.y0 + 0.11), rect.y1 - 0.11)
+  }
+}
+
+// ---------- 模板匹配 ----------
+function matchTemplate(room, lib) {
+  const r = rectOf(room)
+  if (room['类型'] === '走廊') return { tpl: lib['走廊'], rect: r, name: '走廊' }
+  for (const [name, t] of Object.entries(lib)) {
+    if (name.startsWith('_') || !t['条件']) continue
+    const c = t['条件']
+    if (c['功能'] && room['功能'] === c['功能']) return { tpl: t, rect: r, name }
+  }
+  const area = r.面积
+  if (area >= 30) return { tpl: lib['大开间'], rect: r, name: '大开间' }
+  return { tpl: lib['办公室'], rect: r, name: '办公室' }
+}
+
+// ---------- 单房间生成 ----------
+function furnishRoom(room, floorZ, env) {
+  const { tpl, rect, name: tplName } = matchTemplate(room, env.lib)
+  if (!tpl) return []
+  const isCorr = room['类型'] === '走廊'
+  let doorSide = null
+  if (!isCorr && room.__corr) { // 哪面墙贴走廊 → 门开在哪侧（x 长条：N/S；y 长条：E/W）
+    const c = room.__corr
+    if (rect.x1 <= c.x0 + 1e-6) doorSide = 'E'
+    else if (rect.x0 >= c.x1 - 1e-6) doorSide = 'W'
+    else if (rect.y1 <= c.y0 + 1e-6) doorSide = 'N'
+    else if (rect.y0 >= c.y1 - 1e-6) doorSide = 'S'
+  }
+  if (!doorSide) doorSide = rect.cy < (room.__layerCy ?? 0) ? 'N' : 'S' // 无走廊信息时按层均值回退（旧行为）
+  const door = { side: isCorr ? null : doorSide }
+  const out = []
+  const ctx = { 面积: rect.面积, 墙长: rect.墙长, 深: rect.深, 宽: rect.w, 长度: rect.w, 房间宽: rect.w, 房间深: rect.d, 密度: env.densityCoef } // P22：密度系数入公式上下文（增补家具「密度>x?1:0」过滤用）
+  const { densityCoef, mod, roundMod, round2 } = env
+  let sofaN = 0, bedN = 0, deskPos = null, bedWall = null, sofaWall = null // 编组记忆：沙发数→茶几/地毯数；床数→床头柜；桌位→椅/台灯；床墙→床尾沙发；沙发墙→对坐
+  const focusOf = {} // L3 焦点登记：类型 → [{x,y}]（按放置顺序，焦点朝向按同序号对位）
+  const focusAt = (type, i) => { const a = focusOf[type]; return a ? a[Math.min(i, a.length - 1)] : null }
+  // P20 风格级增补家具：风格包 通道取值.布局.增补家具（AI 模板件等）临时并入模板表，走既有放置逻辑
+  // P27 增补家具按功能过滤：条目可带「仅功能」数组（模板名：卧室/大开间/办公室/会议室），房间命中的模板不在表内则跳过
+  const add = (env.styleVal?.['布局']?.['增补家具'] || []).filter((it) => !isCorr && (!it['仅功能'] || it['仅功能'].includes(tplName)))
+  if (add.length) tpl['家具'].push(...add)
+  for (const item of tpl['家具']) {
+    const f = compileFormula(item['数量'])
+    const deskLRaw = tpl['家具'].find(x => x['类型'] === '桌子')?.['参数']?.['长_m'] // 可能是公式串
+    const ctx2 = { ...ctx, 沙发数: sofaN, 床数: bedN, 桌长: (typeof deskLRaw === 'string' ? compileFormula(deskLRaw)(ctx) : deskLRaw) || 1.4 }
+    // 密度下限：功能必需品（原始数量≤1.5，如办公桌/会议桌/单椅）不受密度系数削减，保证房间基本可用
+    const raw = f(ctx2)
+    // 密度豁免：随主件配平的附属件（如每床一柜）不按密度系数削减，round 保整
+    const n = Math.max(0, (raw <= 1.5 || item['密度豁免']) ? Math.round(raw) : Math.floor(raw * densityCoef))
+    if (item['类型'] === '沙发') sofaN = n
+    if (item['类型'] === '床') bedN = n
+    const ori = item['朝向'] ?? DEFAULT_ORIENT[item['类型']] ?? '任意'
+    const P = {} // 参数：字符串值按数量公式求值（规则里允许公式参数，如 长_m:"min(房间宽*0.5,4)"）
+    for (const [k, v] of Object.entries(item['参数'] || {})) P[k] = typeof v === 'string' ? compileFormula(v)(ctx2) : v
+    for (let i = 0; i < n; i++) {
+      let x, y, z = floorZ, rot = null
+      if (isCorr) {
+        if (item['类型'] === '挂画') {
+          const p = OP['两侧墙交错'](rect, n)[i]
+          x = p.x; y = p.y; z = floorZ + 1.4
+          rot = rotOf('挂画', faceOfOrient(ori, p.south ? 'S' : 'N'))
+        } else if (item['类型'] === '壁灯') {
+          const p = OP['两侧墙交错'](rect, n)[i]
+          x = p.x; y = p.y; z = floorZ + 2.1
+          rot = rotOf('壁灯', faceOfOrient(ori, p.south ? 'S' : 'N'))
+        } else if (item['落位'] === '端头或门侧') {
+          const p = OP['端头'](rect, n)[i]
+          x = p.x; y = p.y; rot = rotOf(item['类型'], faceOfOrient(ori, p.x > rect.cx ? 'E' : 'W'))
+        } else {
+          const p = OP['墙边均分'](rect, n, 0.83)[i]
+          x = p.x; y = p.y; rot = rotOf(item['类型'], faceOfOrient(ori, 'N')) // 贴走廊北墙(y1 侧)
+        }
+      } else if (tpl === env.lib['大开间']) {
+        const halfD = { '沙发': 0.45, '茶几': 0.3, '地毯': 0.7 }[item['类型']] ?? 0.45
+        const yLong = rect.d > rect.w // y 向长条（B/D 栋房型）：布局转 90°，沙发贴 E/W 长墙、沿 y 均分
+        if (yLong) {
+          const wall = door.side === 'E' ? 'W' : 'E' // 远离门的长墙
+          const opp = FACE_OPP[wall]
+          const narrow = rect.w < 2.6 // 窄间（如 D 栋 2.17m 排房）：沙发+茶几占满宽度，长椅对坐放不下，仙人掌挪对面墙端头
+          const tN = (nn) => rect.y0 + rect.d * (i + 0.5) / nn // 沿长轴均分
+          const stickX = (wl, half) => wl === 'W' ? rect.x0 + 0.08 + half + 0.02 : rect.x1 - 0.08 - half - 0.02
+          if (item['类型'] === '沙发') { x = stickX(wall, halfD); y = tN(n); rot = rotOf('沙发', FACE_OPP[wall]); sofaWall = wall }
+          else if (item['类型'] === '茶几') { x = stickX(wall, 0.45) + 1.1 * (wall === 'W' ? 1 : -1); y = tN(n); rot = rotOf('茶几', FACE_OPP[wall]) }
+          else if (item['类型'] === '地毯') { x = stickX(wall, 0.45) + 0.45 * (wall === 'W' ? 1 : -1); y = tN(n); rot = 0 }
+          else if (item['类型'] === '长椅') { // 焦点对坐：贴对面长墙，y 与沙发同点对位
+            if (narrow) continue // 窄间放不下对坐长椅，整组跳过（x 未赋值 → NaN → 末尾过滤）
+            const sf = focusOf['沙发']
+            x = stickX(opp, 0.3); y = sf ? sf[Math.min(i, sf.length - 1)].y : tN(n)
+          }
+          else if (item['类型'] === '书架') { // 端墙（短墙 E/W）交错均分，面朝室内；n 按进深封顶防端头相碰；窄间跳过（无沿墙容身带）
+            const nCap = Math.min(n, Math.max(1, Math.floor(rect.d / 2.7)))
+            if (i >= nCap || narrow) continue
+            const west = i % 2 === 0
+            x = west ? rect.x0 + 0.25 : rect.x1 - 0.25
+            y = tN(nCap); rot = rotOf('书架', west ? 'E' : 'W')
+          }
+          else if (item['类型'] === '边几') { // 沙发旁 +0.8（同序位、贴沙发同墙）；窄间跳过
+            if (narrow) continue
+            const sf = focusOf['沙发']
+            x = stickX(wall, 0.25); y = sf ? sf[Math.min(i, sf.length - 1)].y + 0.8 : tN(n)
+          }
+          else if (item['类型'] === '接待台') { // 吧台：贴 y0 端墙居中（窄间跳过），面朝 N
+            if (narrow) continue
+            x = rect.cx; y = rect.y0 + 0.38; rot = rotOf('接待台', 'N')
+          }
+          else if (item['类型'] === '吧椅') { // 吧台前 0.75 一字排开，朝焦点（接待台，全局结算）；窄间无吧台跳过
+            if (narrow) continue
+            x = rect.cx + (i - (n - 1) / 2) * 0.9; y = rect.y0 + 0.38 + 0.75
+          }
+          else if (item['类型'] === '落地灯') { const p = OP['角部'](rect, n)[i]; x = p.x; y = p.y }
+          else if (item['类型'] === '挂画') { x = wall === 'W' ? rect.x0 + 0.115 : rect.x1 - 0.115; y = tN(n); z = floorZ + 1.4; rot = rotOf('挂画', FACE_OPP[wall]) }
+          else if (item['类型'] === '仙人掌盆栽') { if (narrow) { x = stickX(opp, 0.25); y = rect.y1 - 0.6 } else { x = rect.cx; y = n > 1 ? (i % 2 ? rect.y0 + 0.6 : rect.y1 - 0.6) : rect.cy } }
+        } else {
+        const grp = OP['靠墙均分'](rect, door, n, halfD * 2)
+        const face = faceOfOrient(ori, grp.wall, door.side)
+        if (item['类型'] === '沙发') { const p = grp.pts[i]; x = p.x; y = OP['贴墙Y'](rect, grp.wall, halfD); rot = rotOf('沙发', face); sofaWall = grp.wall }
+        else if (item['类型'] === '茶几' || item['类型'] === '地毯') {
+          const sofaY = OP['贴墙Y'](rect, grp.wall, 0.45)
+          x = grp.pts[i].x
+          y = sofaY + (item['类型'] === '地毯' ? 0.45 : 1.1) * (grp.wall === 'S' ? 1 : -1)
+          rot = rotOf(item['类型'], face)
+        }
+        else if (item['类型'] === '长椅') { // L3 焦点对坐：贴沙发对面墙围合，x 与沙发同点对位（焦点同序号→正对面定向）
+          const opp = FACE_OPP[sofaWall || grp.wall]
+          const sf = focusOf['沙发']
+          x = sf ? sf[Math.min(i, sf.length - 1)].x : OP['靠墙均分'](rect, { side: sofaWall || grp.wall }, n, 0.6).pts[i].x
+          y = OP['贴墙Y'](rect, opp, 0.3)
+        }
+        else if (item['类型'] === '落地灯') { const p = OP['角部'](rect, n)[i]; x = p.x; y = p.y }
+        else if (item['类型'] === '挂画') {
+          const g = OP['靠墙均分'](rect, door, n, 0.04)
+          const p = g.pts[i]; x = p.x; y = g.wall === 'S' ? rect.y0 + 0.115 : rect.y1 - 0.115; z = floorZ + 1.4
+          rot = rotOf('挂画', faceOfOrient(ori, g.wall))
+        }
+        else if (item['类型'] === '书架') { // 两端墙（E/W）交错均分，面朝室内；n 按进深封顶防端头相碰；西端吧台区让位挪东端
+          const nCap = Math.min(n, Math.max(1, Math.floor(rect.d / 2.7)))
+          if (i >= nCap) continue
+          let west = i % 2 === 0
+          let yy = rect.y0 + rect.d * (i + 0.5) / nCap
+          if (west && Math.abs(yy - rect.cy) < 1.1) { west = false; yy = Math.min(rect.y1 - 0.9, rect.cy + 1.35) } // 西端让吧台，挪东端近北角、避开端头仙人掌
+          x = west ? rect.x0 + 0.25 : rect.x1 - 0.25
+          y = yy
+          rot = rotOf('书架', west ? 'E' : 'W')
+        }
+        else if (item['类型'] === '边几') { // 沙发旁 +0.8，深度与沙发齐平、向室内 0.15
+          const sf = focusOf['沙发']
+          const sw = sofaWall || grp.wall
+          x = sf ? sf[Math.min(i, sf.length - 1)].x + 0.8 : grp.pts[i].x
+          y = OP['贴墙Y'](rect, sw, 0.45) + 0.15 * (sw === 'S' ? 1 : -1)
+        }
+        else if (item['类型'] === '接待台') { // 吧台：贴 x0 端墙居中，面朝 E
+          x = rect.x0 + 0.38; y = rect.cy; rot = rotOf('接待台', 'E')
+        }
+        else if (item['类型'] === '吧椅') { // 吧台前 0.75 一字排开，朝向由「朝焦点·接待台」全局结算
+          x = rect.x0 + 0.38 + 0.75; y = rect.cy + (i - (n - 1) / 2) * 0.9
+        }
+        else if (item['类型'] === '仙人掌盆栽') { const p = OP['端头'](rect, 1)[0]; x = p.x; y = p.y }
+      }
+      } else if (tpl === env.lib['会议室']) {
+        if (item['类型'] === '桌子') { x = rect.cx; y = rect.cy; rot = rotOf('桌子', faceOfOrient(ori, null)); deskPos = { x, y, L: P['长_m'] || 1.4, W: P['宽_m'] || 0.8 } }
+        else if (item['类型'] === '椅子') { // 桌两侧交错、间距 0.8，朝焦点（桌中心）
+          const side = i % 2 === 0 ? 1 : -1 // +1 北侧 / −1 南侧
+          const per = Math.ceil(n / 2)
+          const k = Math.floor(i / 2)
+          x = deskPos ? deskPos.x - deskPos.L / 2 + deskPos.L * (k + 0.5) / per : rect.cx
+          y = deskPos ? deskPos.y + side * (deskPos.W / 2 + 0.8) : rect.cy
+          rot = rotOf('椅子', compassOf(deskPos.x - x, deskPos.y - y))
+        }
+        else if (item['类型'] === '橱柜') { const g = OP['靠墙均分'](rect, door, n); x = g.pts[i].x; y = OP['贴墙Y'](rect, g.wall, 0.25); rot = rotOf('橱柜', faceOfOrient(ori, g.wall)) }
+        else if (item['类型'] === '落地灯') { const p = OP['角部'](rect, n)[i]; x = p.x; y = p.y }
+        else if (item['类型'] === '仙人掌盆栽') { x = rect.cx - rect.w / 4; y = door.side === 'N' ? rect.y1 - 0.35 : rect.y0 + 0.35 }
+      } else if (tpl === env.lib['办公室']) {
+        if (item['类型'] === '桌子') { const g = OP['靠墙均分'](rect, door, 1); x = g.pts[0].x; y = OP['贴墙Y'](rect, g.wall, 0.4); rot = rotOf('桌子', faceOfOrient(ori, g.wall)); deskPos = { x, y, L: P['长_m'] || 1.4, W: P['宽_m'] || 0.8, wall: g.wall } }
+        else if (item['类型'] === '椅子') { // 桌后 0.6（房间侧，人坐面墙），面朝桌（焦点）
+          const dir = deskPos.wall === 'S' ? 1 : -1 // dir = 由墙指向室内
+          x = deskPos.x; y = deskPos.y + dir * 0.6
+          rot = rotOf('椅子', compassOf(deskPos.x - x, deskPos.y - y) || FACE_OPP[deskPos.wall])
+        }
+        else if (item['类型'] === '台灯') { x = deskPos.x + deskPos.L / 2 - 0.25; y = deskPos.y; z = floorZ + 0.75 }
+        else if (item['类型'] === '橱柜') { const p = OP['端头'](rect, 1)[0]; x = p.x; y = p.y; rot = rotOf('橱柜', faceOfOrient(ori, p.x > rect.cx ? 'E' : 'W')) }
+        else if (item['类型'] === '书架') { if (Math.min(rect.w, rect.d) < 1.5) continue; const p = OP['端头'](rect, 2)[1]; x = p.x; y = p.y; rot = rotOf('书架', 'E') } // 端头[1]=西端，与东端橱柜对置；过窄间（如0.4m设备夹道）跳过
+        else if (item['类型'] === '落地灯') { const p = OP['角部'](rect, n)[i]; x = p.x; y = p.y }
+      } else if (tpl === env.lib['卧室']) {
+        const yLong = rect.d > rect.w
+        if (yLong) { // y 向长条 dorm 通铺（B/D 栋房型）：床头贴远离门的长墙（E/W）沿长轴均分；窄间（宽<2.6）只铺床组
+          const wall = door.side === 'E' ? 'W' : 'E'
+          const opp = FACE_OPP[wall]
+          const narrow = rect.w < 2.6
+          const stickX = (wl, half) => wl === 'W' ? rect.x0 + 0.08 + half + 0.02 : rect.x1 - 0.08 - half - 0.02
+          const tAt = (k, nn) => rect.y0 + rect.d * (k + 0.5) / nn
+          const gN = bedN || 1
+          if (item['类型'] === '床') { x = stickX(wall, 0.75); y = tAt(i, n); rot = rotOf('床', FACE_OPP[wall]); bedWall = wall }
+          else if (item['类型'] === '桌子') { const bi = Math.min(i, gN - 1); x = stickX(wall, 0.2); y = tAt(bi, gN) + 1.05; rot = 0 } // 床头柜：床沿长轴 +1.05
+          else if (item['类型'] === '台灯') { const bi = Math.min(i, gN - 1); x = stickX(wall, 0.2); y = tAt(bi, gN) + 1.05; z = floorZ + 0.75 }
+          else if (item['类型'] === '沙发') { if (narrow) continue; x = stickX(opp, 0.45); y = rect.cy; rot = rotOf('沙发', FACE_OPP[opp]) } // 床尾对墙 = 门侧长墙
+          else if (item['类型'] === '地毯') { if (narrow) continue; x = stickX(opp, 0.45) + 0.45 * (opp === 'W' ? 1 : -1); y = rect.cy; rot = 0 }
+          else if (item['类型'] === '电视柜') { // 沙发与床之间（柜背距沙发前沿 0.15），面朝床
+            if (narrow) continue
+            const sf = (focusOf['沙发'] || [])[0]
+            x = (sf ? sf.x : stickX(opp, 0.45)) + (opp === 'W' ? 1 : -1) * (0.45 + 0.15 + 0.21)
+            y = sf ? sf.y : rect.cy
+            rot = rotOf('电视柜', FACE_OPP[opp])
+          }
+          else if (item['类型'] === '壁灯') { const bi = Math.min(Math.floor(i / 2), gN - 1); x = stickX(wall, 0.06); y = tAt(bi, gN) + (i % 2 === 0 ? -1.0 : 1.0); z = floorZ + 2.2; rot = rotOf('壁灯', FACE_OPP[wall]) }
+        } else {
+        if (item['类型'] === '床') { const g = OP['靠墙均分'](rect, door, n); x = g.pts[i].x; y = OP['贴墙Y'](rect, g.wall, 0.75); rot = rotOf('床', faceOfOrient(ori, g.wall)); bedWall = g.wall }
+        else if (item['类型'] === '桌子') { // 床头柜：贴床侧（沿墙方向隔 1.05m），参数在规则里收窄尺寸
+          const g = OP['靠墙均分'](rect, door, bedN || 1)
+          const bi = Math.min(i, (g.pts.length || 1) - 1)
+          x = g.pts[bi].x + 1.05; y = OP['贴墙Y'](rect, bedWall || 'S', 0.2)
+          rot = 0
+        }
+        else if (item['类型'] === '台灯') { // 床头柜面
+          const g = OP['靠墙均分'](rect, door, bedN || 1)
+          const bi = Math.min(i, (g.pts.length || 1) - 1)
+          x = g.pts[bi].x + 1.05; y = OP['贴墙Y'](rect, bedWall || 'S', 0.2); z = floorZ + 0.75
+        }
+        else if (item['类型'] === '沙发') { const g = OP['靠墙均分'](rect, { side: bedWall || 'S' }, 1); x = g.pts[0].x; y = OP['贴墙Y'](rect, g.wall, 0.45); rot = rotOf('沙发', faceOfOrient(ori, g.wall)) } // 床尾对墙 = 床墙对面
+        else if (item['类型'] === '地毯') { const g = OP['靠墙均分'](rect, { side: bedWall || 'S' }, 1); x = g.pts[0].x; y = OP['贴墙Y'](rect, g.wall, 0.45) + 0.45 * (g.wall === 'S' ? 1 : -1); rot = 0 }
+        else if (item['类型'] === '电视柜') { // 床尾：沙发放脚墙贴墙，柜置于沙发与床之间（柜背距沙发前沿 0.15），面朝床
+          const opp = FACE_OPP[bedWall || 'S']
+          const sf = (focusOf['沙发'] || [])[0]
+          x = sf ? sf.x : rect.cx
+          if (sf && (bedWall === 'S' || bedWall === 'N')) y = sf.y + (opp === 'S' ? 1 : -1) * (0.45 + 0.15 + 0.21)
+          else y = OP['贴墙Y'](rect, opp, 0.21) + 0.9 * (opp === 'S' ? 1 : -1)
+          rot = rotOf('电视柜', FACE_OPP[opp])
+        }
+        else if (item['类型'] === '壁灯') { // 床头墙每床 ±1.0（bi=floor(i/2)），安装标高 地坪+2.2
+          const g = OP['靠墙均分'](rect, door, bedN || 1)
+          const bi = Math.min(Math.floor(i / 2), (g.pts.length || 1) - 1)
+          x = g.pts[bi].x + (i % 2 === 0 ? -1.0 : 1.0)
+          y = OP['贴墙Y'](rect, bedWall || 'S', 0.06)
+          z = floorZ + 2.2
+          rot = rotOf('壁灯', faceOfOrient(ori, bedWall || 'S'))
+        }
+        }
+      }
+      // P20 兜底落位：未匹配任何分支的类型（AI 模板件等）→ 四角优先选空角（≥0.8m 净空），不改变既有类型的任何行为
+      if (x == null) {
+        // P22：候选池=四角优先+沿墙环带（0.9m 间距、离墙 0.4），全部做 0.8m 净空判定；极端满载才认命轮取
+        const cs = [{ x: rect.x0 + 0.4, y: rect.y0 + 0.4 }, { x: rect.x1 - 0.4, y: rect.y0 + 0.4 }, { x: rect.x0 + 0.4, y: rect.y1 - 0.4 }, { x: rect.x1 - 0.4, y: rect.y1 - 0.4 }]
+        const ring = []
+        for (let t = rect.x0 + 1.3; t <= rect.x1 - 1.3 + 1e-6; t += 0.9) { ring.push({ x: t, y: rect.y0 + 0.4 }); ring.push({ x: t, y: rect.y1 - 0.4 }) }
+        for (let t = rect.y0 + 1.3; t <= rect.y1 - 1.3 + 1e-6; t += 0.9) { ring.push({ x: rect.x0 + 0.4, y: t }); ring.push({ x: rect.x1 - 0.4, y: t }) }
+        const cand = cs.concat(ring)
+        let pool = cand.filter(p => !out.some(q => Math.hypot(q['位置'][0] - p.x, q['位置'][1] - p.y) < 0.8))
+        if (!pool.length) pool = cand // 极端满载（环带全占）：认命轮取，由重叠粗检兜底告警
+        const p = pool[i % pool.length]
+        if (p) { x = p.x; y = p.y }
+      }
+      if (x == null) continue
+      if (rot == null) rot = 0 // 无朝向件（落地灯/仙人掌/台灯等）：默认 rot 0
+      const exactY = ['沙发', '茶几', '地毯', '挂画', '床', '橱柜'].includes(item['类型'])
+      let px = round2(roundMod(x)), py = exactY ? round2(y) : round2(roundMod(y))
+      py = Math.min(Math.max(py, rect.y0 + 0.11), rect.y1 - 0.11)
+      // L3 朝焦点：按「焦点」字段登记的同序号焦点家具定向（无焦点登记时保留分支已算的 rot）
+      if (ori === '朝焦点') {
+        const fp = (item['焦点'] && focusAt(item['焦点'], i)) || null
+        if (fp) rot = rotOf(item['类型'], compassOf(fp.x - px, fp.y - py))
+      }
+      out.push({
+        id: `eng-${room['名称']}-${item['类型']}-${i + 1}`, 名称: `${item['名称'] || item['类型']}${String(i + 1).padStart(2, '0')}`,
+        类型: item['类型'], 位置: [px, py, round2(z)], 旋转: rot, ...(Object.keys(P).length ? { 参数: { ...P } } : {}),
+      })
+      ;(focusOf[item['类型']] = focusOf[item['类型']] || []).push({ x: px, y: py }) // L3 焦点登记
+    }
+  }
+  if (add.length) tpl['家具'].splice(tpl['家具'].length - add.length, add.length) // 增补是临时并表，用完即还原（env.lib 跨房间共享）
+  applyLayoutCards(out, room, rect, door, env, isCorr, floorZ) // 二期：风格包布局卡片（在重叠粗检前应用）
+  return out.filter(p => p.位置.every(Number.isFinite))
+}
+
+// ---------- 楼层规划（幂等：先清目标容器内旧 eng-） ----------
+function planFloor(spec, rules, opt) {
+  const b = spec['园区']['建筑'][opt.building]
+  if (!b) throw new Error('无此建筑: ' + opt.building)
+  const fl = b['楼层'][opt.floor]
+  if (!fl) throw new Error('无此楼层: ' + opt.floor)
+  const style = rules['风格包'].find(s => s.id === opt.style)
+  if (!style) throw new Error('未找到风格包: ' + opt.style)
+  const env = {
+    lib: rules['常识规则库'],
+    densityCoef: (style['通道取值']?.['密度留白']?.['密度系数']) ?? 1,
+    mod: (style['通道取值']?.['比例尺度']?.['模数_m']) ?? rules['全局约束']['模数_m'],
+    roundMod: (v) => Math.round(v / ((style['通道取值']?.['比例尺度']?.['模数_m']) ?? rules['全局约束']['模数_m'])) * ((style['通道取值']?.['比例尺度']?.['模数_m']) ?? rules['全局约束']['模数_m']),
+    round2: (v) => Math.round(v * 100) / 100,
+    // 二期：布局卡片激活集 = 风格包「布局.引用卡片」−「禁用卡片」（按 CARD_PIPELINE 固定顺序应用）
+    cards: new Set((style['通道取值']?.['布局']?.['引用卡片'] || []).filter(id => !((style['通道取值']?.['布局']?.['禁用卡片']) || []).includes(id))),
+    cardDefs: new Map((rules['设计模式卡片'] || []).map(c => [c.id, c])),
+    styleVal: style['通道取值'] || {},
+    globals: rules['全局约束'] || {},
+    cardLog: [],
+  }
+  const floorZ = fl['底标高_m']
+  const ys = (fl['房间'] || []).map(r => rectOf(r).cy)
+  const layerCy = ys.length ? ys.reduce((a, c2) => a + c2, 0) / ys.length : 0
+  const corr = (fl['房间'] || []).find(r => r['类型'] === '走廊') // 走廊矩形：门侧按「哪面墙贴走廊」推断（x 长条与 y 长条通用）
+  const corrRect = corr ? rectOf(corr) : null
+  ;(fl['房间'] || []).forEach(r => { r.__layerCy = layerCy; r.__corr = corrRect })
+  let placed = 0
+  const report = [], warnings = []
+  for (const room of fl['房间'] || []) {
+    const props = furnishRoom(room, floorZ, env)
+    room['摆件'] = (room['摆件'] || []).filter(p => !String(p.id).startsWith('eng-'))
+    if (opt.apply) room['摆件'].push(...props)
+    placed += props.length
+    report.push(`  ${room['名称']}(${room['类型']}) ${props.length} 件: ` + props.map(p => `${p.名称}@[${p.位置.join(',')}]r${p.旋转}`).join(' '))
+    // 重叠粗检（同房间 2D AABB 近似：点位间距 < 0.5m 告警；地毯豁免）
+    for (let i = 0; i < props.length; i++) for (let j = i + 1; j < props.length; j++) {
+      if (props[i].类型 === '地毯' || props[j].类型 === '地毯') continue
+      if ((props[i].类型 === '桌子' && props[j].类型 === '椅子') || (props[i].类型 === '椅子' && props[j].类型 === '桌子')) continue // 桌椅设计相邻
+      if ((props[i].类型 === '接待台' && props[j].类型 === '吧椅') || (props[i].类型 === '吧椅' && props[j].类型 === '接待台')) continue // 吧椅嵌在吧台前，设计相邻
+      if ((props[i].类型 === '沙发' && props[j].类型 === '电视柜') || (props[i].类型 === '电视柜' && props[j].类型 === '沙发')) continue // 电视柜嵌于沙发前沿前（设计栈：墙|沙发|柜|床），柜背距沙发前沿 0.15
+      const [x1, y1] = props[i].位置, [x2, y2] = props[j].位置
+      if (props[i].位置[2] !== props[j].位置[2]) continue // 不同基面（挂画 z=地坪+1.4 与家具天然错层）
+      if (Math.abs(x1 - x2) < 0.5 && Math.abs(y1 - y2) < 0.5)
+        warnings.push(`疑似重叠: ${props[i].名称} × ${props[j].名称} @${room['名称']}`)
+    }
+  }
+  const styleRes = opt.apply ? applyFloorStyle(spec, rules, opt) : { colored: 0, cleared: 0, skipped: true }
+  const matRes = opt.apply ? applyFloorMaterial(spec, rules, opt) : { coated: 0, cleared: 0, skipped: true }
+  const surfRes = opt.apply ? applyRoomSurface(spec, rules, opt) : { set: 0, cleared: 0, skipped: true }
+  return { placed, report, warnings, 密度系数: env.densityCoef, 模数: env.mod, style: styleRes, material: matRes, surface: surfRes, cardLog: env.cardLog }
+}
+
+// ---------- 色彩通道：风格包色彩板 → 摆件「颜色」字段（幂等；渲染器乘性染色） ----------
+function applyFloorStyle(spec, rules, opt) {
+  const b = spec['园区']['建筑'][opt.building]
+  if (!b) throw new Error('无此建筑: ' + opt.building)
+  const fl = b['楼层'][opt.floor]
+  if (!fl) throw new Error('无此楼层: ' + opt.floor)
+  const style = rules['风格包'].find(s => s.id === opt.style)
+  const palette = style && style['通道取值'] && style['通道取值']['色彩']
+  const catmap = rules['色彩映射'] || {}
+  if (!palette || !palette['映射']) return { colored: 0, cleared: 0, skipped: true }
+  const cats = Object.keys(catmap).filter(k => !k.startsWith('_'))
+  const catOf = (type) => cats.find(c => (catmap[c] || []).includes(type))
+  let colored = 0, cleared = 0
+  for (const room of fl['房间'] || []) {
+    for (const rec of room['摆件'] || []) {
+      const cat = catOf(rec['类型'])
+      const target = cat ? palette['映射'][cat] : null
+      if (target && target !== '保绿') {
+        const hex = palette[target]
+        if (hex) { if (rec['颜色'] !== hex) { rec['颜色'] = hex; colored++ } else colored++ }
+      } else if (rec['颜色']) { delete rec['颜色']; cleared++ }
+    }
+  }
+  return { colored, cleared, skipped: false }
+}
+
+// ---------- 材质通道：风格包材质触感 → 摆件「材质覆盖」字段（幂等；渲染器按件克隆应用 粗糙度/金属度/纹理id） ----------
+function applyFloorMaterial(spec, rules, opt) {
+  const b = spec['园区']['建筑'][opt.building]
+  if (!b) throw new Error('无此建筑: ' + opt.building)
+  const fl = b['楼层'][opt.floor]
+  if (!fl) throw new Error('无此楼层: ' + opt.floor)
+  const style = rules['风格包'].find(s => s.id === opt.style)
+  const furn = style && style['材质触感'] && style['材质触感']['家具']
+  const catmap = rules['色彩映射'] || {}
+  const cats = Object.keys(catmap).filter(k => !k.startsWith('_'))
+  const catOf = (type) => cats.find(c => (catmap[c] || []).includes(type))
+  const skipped = !furn
+  let coated = 0, cleared = 0
+  for (const room of fl['房间'] || []) {
+    for (const rec of room['摆件'] || []) {
+      const cat = catOf(rec['类型'])
+      if (!skipped && cat === '家具') {
+        const mo = {}
+        if (furn['粗糙度'] != null) mo['粗糙度'] = furn['粗糙度']
+        if (furn['金属度'] != null) mo['金属度'] = furn['金属度']
+        if (furn['纹理id']) { mo['纹理id'] = furn['纹理id']; if (furn['uv重复']) mo['uv重复'] = furn['uv重复'] }
+        rec['材质覆盖'] = mo; coated++
+      } else if (rec['材质覆盖']) { delete rec['材质覆盖']; cleared++ }
+    }
+  }
+  return { coated, cleared, skipped }
+}
+
+// ---------- 空间材质通道：风格包空间材质 → 房间记录「空间材质」字段（幂等；渲染器拆地板/墙体/吊顶三件应用，uv 按房间尺寸平铺） ----------
+function applyRoomSurface(spec, rules, opt) {
+  const b = spec['园区']['建筑'][opt.building]
+  if (!b) throw new Error('无此建筑: ' + opt.building)
+  const fl = b['楼层'][opt.floor]
+  if (!fl) throw new Error('无此楼层: ' + opt.floor)
+  const style = rules['风格包'].find(s => s.id === opt.style)
+  const block = style && style['空间材质']
+  let set = 0, cleared = 0
+  for (const room of fl['房间'] || []) {
+    if (block) { room['空间材质'] = JSON.parse(JSON.stringify(block)); set++ }
+    else if (room['空间材质']) { delete room['空间材质']; cleared++ }
+  }
+  return { set, cleared, skipped: !block }
+}
+
+// 浏览器构建时 export 块被 IIFE 化为 return；node 下为正常 ESM 导出
+export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula }
+
+// ==================== CLI（node 专用；浏览器 IIFE 构建时以上行为全部本体，此块被剥除） ====================
+const __isNodeCli = typeof process !== 'undefined' && !!process.versions?.node && typeof window === 'undefined' && !!process.argv?.[1] && process.argv[1].endsWith('furnish_engine.mjs')
+if (__isNodeCli) {
+  const argv = process.argv.slice(2)
+  const [specPath, rulesPath] = argv.filter(a => !a.startsWith('--'))
+  const opt = {}
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--building') opt.building = argv[++i]
+    else if (argv[i] === '--floor') opt.floor = parseInt(argv[++i], 10) // 0 起
+    else if (argv[i] === '--style') opt.style = argv[++i]
+    else if (argv[i] === '--apply') opt.apply = true
+  }
+  const usage = '用法: node furnish_engine.mjs <园区.json> <规则.json> --building C --floor 1 --style minimal [--apply]'
+  if (!specPath || !rulesPath || !opt.building || opt.floor == null || !opt.style) {
+    console.error(usage); process.exit(1)
+  }
+  const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'))
+  const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'))
+  let res
+  try { res = planFloor(spec, rules, opt) } catch (e) { console.error(e.message); process.exit(1) }
+  console.log(`[${opt.apply ? 'APPLY' : 'DRY-RUN'}] ${opt.building} ${spec['园区']['建筑'][opt.building]['楼层'][opt.floor]['名称']} · 风格 ${opt.style} · 密度系数 ${res.密度系数} · 模数 ${res.模数}`)
+  console.log(res.report.join('\n'))
+  if (res.cardLog && res.cardLog.length) console.log('布局卡片效果：\n' + res.cardLog.join('\n'))
+  for (const w of res.warnings) console.warn('  ⚠ ' + w)
+  if (res.style && !res.style.skipped) console.log(`色彩通道：染色 ${res.style.colored} 件 · 恢复 ${res.style.cleared} 件`)
+  if (res.material && !res.material.skipped) console.log(`材质通道：涂饰 ${res.material.coated} 件 · 恢复 ${res.material.cleared} 件`)
+  if (res.surface && !res.surface.skipped) console.log(`空间材质通道：写入 ${res.surface.set} 间 · 恢复 ${res.surface.cleared} 间`)
+  if (opt.apply) {
+    fs.writeFileSync(specPath, JSON.stringify(spec, null, 1))
+    console.log(`已写回 ${specPath}（${res.placed} 件，幂等可重跑）`)
+  } else {
+    console.log(`dry-run 完成，共规划 ${res.placed} 件；加 --apply 写回`)
+  }
+}

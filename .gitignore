@@ -1,0 +1,24 @@
+# 依赖与运行时（保留 three 供离线构建复现，其余不入库）
+node_modules/
+!交接包/vena-park/node_modules/
+交接包/vena-park/node_modules/*
+!交接包/vena-park/node_modules/three/
+
+.venv/
+.pw-browsers/
+.npm-cache/
+
+# 交付包与临时产物
+交接包.zip
+*.log
+/tmp/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 回归采集临时文件（真基线在 regression/baseline/，tmpshot 产物不提交）
+regression/tmp/
+# 回归 diff 诊断图（每次 FAIL 轮生成，属临时产物；需要留档时手动 `git add -f`）
+regression/baseline/diff-*.png
+regression/orient_matrix/baseline/diff-*.png

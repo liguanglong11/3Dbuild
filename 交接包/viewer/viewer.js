@@ -1,0 +1,3407 @@
+/* 维纳乐园 · 园区规格离线渲染器
+ * 纯本地单文件运行：不联网、不依赖任何服务或 AI。
+ * 几何规则与 Edit3D 项目（vena-park）一致：
+ * 规格坐标 X东/Y北/Z上 → Three X东/Y上/Z=-y（z 南正北负）。
+ * 全局依赖：window.THREE（由构建脚本内联注入）。 */
+(function () {
+'use strict'
+const T0 = performance.now()
+const $ = (id) => document.getElementById(id)
+const WALL_T = 0.24
+
+/* ---------------- 基础几何 ---------------- */
+function signedArea(poly) {
+  let a = 0
+  for (let i = 0; i < poly.length; i++) {
+    const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length]
+    a += x0 * y1 - x1 * y0
+  }
+  return a / 2
+}
+function ensureCCW(poly) { return signedArea(poly) >= 0 ? poly.slice() : poly.slice().reverse() }
+
+// 规格多边形竖直挤出成板（顶 y1 底 y0）
+function extrudePolygon(polySpec, y0, y1) {
+  const shape = new THREE.Shape(ensureCCW(polySpec).map(([x, y]) => new THREE.Vector2(x, y)))
+  const g = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false })
+  g.rotateX(-Math.PI / 2) // (x,y,z) -> (x,z,-y)
+  g.translate(0, y0, 0)
+  return g
+}
+
+// 带洞口墙板：局部 x 沿边，y 绝对标高，z=0 外墙面，厚度向 -z
+function wallPanelGeometry(length, y0, topStart, topEnd, holes, thickness = WALL_T) {
+  const shape = new THREE.Shape()
+  shape.moveTo(0, y0); shape.lineTo(length, y0)
+  shape.lineTo(length, topEnd); shape.lineTo(0, topStart); shape.closePath()
+  const ymin = Math.min(y0, topStart, topEnd), ymax = Math.max(topStart, topEnd)
+  for (const h of holes) {
+    const cx0 = Math.max(h.x - h.w / 2, 0), cx1 = Math.min(h.x + h.w / 2, length)
+    const cy0 = Math.max(h.y, ymin), cy1 = Math.min(h.y + h.h, ymax)
+    if (cx1 - cx0 < 0.01 || cy1 - cy0 < 0.01) continue
+    const p = new THREE.Path()
+    p.moveTo(cx0, cy0); p.lineTo(cx1, cy0); p.lineTo(cx1, cy1); p.lineTo(cx0, cy1); p.closePath()
+    shape.holes.push(p)
+  }
+  const g = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false })
+  g.translate(0, 0, -thickness)
+  return g
+}
+
+// 门窗框环：外环 (w+2f)×(h+2f) 内孔 w×h，厚 0.05，中心原点
+function frameRingGeometry(w, h, f) {
+  const shape = new THREE.Shape()
+  const W = w + 2 * f, H = h + 2 * f
+  shape.moveTo(-W / 2, -H / 2); shape.lineTo(W / 2, -H / 2)
+  shape.lineTo(W / 2, H / 2); shape.lineTo(-W / 2, H / 2); shape.closePath()
+  const hole = new THREE.Path()
+  hole.moveTo(-w / 2, -h / 2); hole.lineTo(w / 2, -h / 2)
+  hole.lineTo(w / 2, h / 2); hole.lineTo(-w / 2, h / 2); hole.closePath()
+  shape.holes.push(hole)
+  const g = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false })
+  g.translate(0, 0, -0.025)
+  return g
+}
+
+// 双坡屋面：两片坡板 + 脊帽封条；axis 'X' 脊沿东西，'Y' 脊沿南北
+function gableRoofGeometry({ xmin, ymin, xmax, ymax, eave, ridge, axis, overhang: o, thickness: t }) {
+  const parts = []
+  const rise = ridge - eave
+  if (axis === 'X') {
+    const cx = (xmin + xmax) / 2, zmid = -(ymin + ymax) / 2, run = (ymax - ymin) / 2 + o
+    const L = Math.hypot(run, rise), alpha = Math.atan2(rise, run)
+    for (const s of [1, -1]) {
+      const g = new THREE.BoxGeometry((xmax - xmin) + 2 * o, t, L)
+      g.rotateX(s * alpha)
+      const off = new THREE.Vector3(0, t / 2, 0).applyEuler(new THREE.Euler(s * alpha, 0, 0))
+      const mid = new THREE.Vector3(cx, (ridge + eave) / 2, zmid + (s * run) / 2)
+      g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
+      parts.push(g)
+    }
+    const cap = new THREE.BoxGeometry((xmax - xmin) + 2 * o + 0.06, 0.09, 0.32)
+    cap.translate(cx, ridge + 0.02, zmid)
+    parts.push(cap)
+  } else {
+    const zmid = -(ymin + ymax) / 2, cx = (xmin + xmax) / 2, run = (xmax - xmin) / 2 + o
+    const L = Math.hypot(run, rise), alpha = Math.atan2(rise, run)
+    for (const s of [1, -1]) {
+      const g = new THREE.BoxGeometry(L, t, (ymax - ymin) + 2 * o)
+      g.rotateZ(-s * alpha)
+      const off = new THREE.Vector3(0, t / 2, 0).applyEuler(new THREE.Euler(0, 0, -s * alpha))
+      const mid = new THREE.Vector3(cx + (s * run) / 2, (ridge + eave) / 2, zmid)
+      g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
+      parts.push(g)
+    }
+    const cap = new THREE.BoxGeometry(0.32, 0.09, (ymax - ymin) + 2 * o + 0.06)
+    cap.translate(cx, ridge + 0.02, zmid)
+    parts.push(cap)
+  }
+  return mergeGeoms(parts)
+}
+
+// 山墙三角：axis 'X' 端在东西（end east/west）；axis 'Y' 端在南北（end north/south）
+function gableEndGeometry({ xmin, ymin, xmax, ymax, eave, ridge, axis, end }) {
+  const shape = new THREE.Shape()
+  shape.moveTo(axis === 'X' ? ymin : xmin, eave)
+  shape.lineTo(axis === 'X' ? ymax : xmax, eave)
+  shape.lineTo((axis === 'X' ? ymin + ymax : xmin + xmax) / 2, ridge)
+  shape.closePath()
+  const g = new THREE.ExtrudeGeometry(shape, { depth: WALL_T, bevelEnabled: false })
+  if (axis === 'X') {
+    g.rotateY(Math.PI / 2)
+    g.translate(end === 'east' ? xmax - WALL_T : xmin, 0, 0)
+  } else {
+    g.translate(0, 0, end === 'north' ? -ymax : -(ymin + WALL_T))
+  }
+  return g
+}
+
+// 四坡屋面：非索引 BufferGeometry（两坡面 + 两坡头），屋脊沿长边
+function hipRoofGeometry({ xmin, ymin, xmax, ymax, eave, ridge, overhang: o }) {
+  const X0 = xmin - o, X1 = xmax + o, Z0 = -(ymax + o), Z1 = -(ymin - o)
+  const cx = (X0 + X1) / 2, cz = (Z0 + Z1) / 2
+  const w = X1 - X0, d = Z1 - Z0
+  let r0, r1
+  if (w >= d) { const rl = Math.max(0.01, ((xmax - xmin) - (ymax - ymin)) / 2); r0 = [cx - rl, cz]; r1 = [cx + rl, cz] }
+  else { const rl = Math.max(0.01, ((ymax - ymin) - (xmax - xmin)) / 2); r0 = [cx, cz - rl]; r1 = [cx, cz + rl] }
+  const P = (x, y, z) => [x, y, z]
+  const quads = [
+    [P(X0, eave, Z1), P(X1, eave, Z1), P(r1[0], ridge, r1[1]), P(r0[0], ridge, r0[1])], // 南坡
+    [P(X1, eave, Z0), P(X0, eave, Z0), P(r0[0], ridge, r0[1]), P(r1[0], ridge, r1[1])], // 北坡
+  ]
+  const tris = [
+    [P(X1, eave, Z1), P(X1, eave, Z0), P(r1[0], ridge, r1[1])], // 东坡头
+    [P(X0, eave, Z0), P(X0, eave, Z1), P(r0[0], ridge, r0[1])], // 西坡头
+  ]
+  const pos = []
+  for (const q of quads) { pos.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]) }
+  for (const t of tris) { pos.push(...t[0], ...t[1], ...t[2]) }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.computeVertexNormals()
+  return g
+}
+
+// 单坡屋面（D：东高西低）
+function shedRoofGeometry({ xmin, ymin, xmax, ymax, eaveHigh, eaveLow, overhang: o, thickness: t }) {
+  const run = (xmax - xmin) + 2 * o, rise = eaveHigh - eaveLow
+  const L = Math.hypot(run, rise), alpha = Math.atan2(rise, run)
+  const g = new THREE.BoxGeometry(L, t, (ymax - ymin) + 2 * o)
+  g.rotateZ(Math.PI + alpha)
+  const off = new THREE.Vector3(0, t / 2, 0).applyEuler(new THREE.Euler(0, 0, Math.PI + alpha))
+  const mid = new THREE.Vector3((xmin + xmax) / 2, (eaveHigh + eaveLow) / 2, -(ymin + ymax) / 2)
+  g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
+  return g
+}
+
+// 平屋顶 / 集装箱顶
+function flatRoofGeometry({ xmin, ymin, xmax, ymax, topY, thickness: t, overhang: o }) {
+  const g = new THREE.BoxGeometry((xmax - xmin) + 2 * o, t, (ymax - ymin) + 2 * o)
+  g.translate((xmin + xmax) / 2, topY - t / 2, -(ymin + ymax) / 2)
+  return g
+}
+
+// 手工合并：全部转非索引，补齐 uv，拼接 position/normal/uv
+function mergeGeoms(list) {
+  const parts = list.map((g) => (g.index ? g.toNonIndexed() : g))
+  let total = 0
+  for (const g of parts) total += g.attributes.position.count
+  const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), uv = new Float32Array(total * 2)
+  let o3 = 0, o2 = 0
+  for (const g of parts) {
+    const n = g.attributes.position.count
+    pos.set(g.attributes.position.array, o3)
+    if (g.attributes.normal) nor.set(g.attributes.normal.array, o3)
+    if (g.attributes.uv) uv.set(g.attributes.uv.array, o2)
+    o3 += n * 3; o2 += n * 2
+  }
+  const out = new THREE.BufferGeometry()
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3))
+  out.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
+  return out
+}
+function mergeToMesh(list, material) {
+  if (!list.length) return null
+  const mesh = new THREE.Mesh(mergeGeoms(list), material)
+  mesh.castShadow = true; mesh.receiveShadow = true
+  return mesh
+}
+
+/* ---------------- 立面定位表 ---------------- */
+const FACADES = {
+  'A|北': [{ s0: 0, s1: 77.4354, from: [26.8386, -38.4742], to: [-50.5968, -38.4742] }],
+  'C|南': [
+    { s0: 0, s1: 18.2014, from: [-30.0296, 56.417], to: [-11.8282, 56.417] },
+    { s0: 18.2014, s1: 34.4031, from: [-11.8282, 55.0957], to: [4.3735, 55.0957] },
+    { s0: 34.4031, s1: 55.3498, from: [4.3735, 56.417], to: [25.3203, 56.417] },
+  ],
+  'B|东': [{ s0: 0, s1: 31.7767, from: [-33.523, 24.6403], to: [-33.523, 56.417] }],
+  'B|南': [{ s0: 0, s1: 14.8, from: [-48.323, 24.6403], to: [-33.523, 24.6403] }],
+  'B1|南': [{ s0: 0, s1: 16.4675, from: [-46.4971, 56.417], to: [-30.0296, 56.417] }],
+  'B1|东': [{ s0: 0, s1: 9.7978, from: [-30.0296, 56.417], to: [-30.0296, 66.2148] }],
+  'C1|南': [{ s0: 0, s1: 3.1045, from: [25.3203, 56.417], to: [28.4248, 56.417] }],
+  'D|东': [{ s0: 0, s1: 36.1491, from: [-47.1936, -30.876], to: [-47.1936, 5.2731] }],
+  'E1|北': [{ s0: 0, s1: 6.1851, from: [10.9815, -26.8288], to: [17.1666, -26.8288] }],
+  'E2|北': [{ s0: 0, s1: 6.1851, from: [19.8299, -26.8288], to: [26.015, -26.8288] }],
+  'F|西': [{ s0: 0, s1: 15.1636, from: [22.4323, 24.3666], to: [22.4323, 9.203] }],
+}
+function facadePoint(bid, facade, s) {
+  const segs = FACADES[`${bid}|${facade}`]
+  if (!segs) return null
+  for (const seg of segs) {
+    if (s >= seg.s0 - 1e-6 && s <= seg.s1 + 1e-6) {
+      const t = Math.min(1, Math.max(0, (s - seg.s0) / (seg.s1 - seg.s0)))
+      return [seg.from[0] + (seg.to[0] - seg.from[0]) * t, seg.from[1] + (seg.to[1] - seg.from[1]) * t]
+    }
+  }
+  return null
+}
+
+/* ---------------- 单栋建筑 ---------------- */
+function buildBuilding(id, spec, M) {
+  const b = specB(spec)[id]
+  const poly = ensureCCW(b.轮廓多边形_m)
+  const bb = b.包围盒_m
+  const wallMat = b.墙身材质
+  const yBase = b.墙底标高_m - 0.05
+  const split = b.顶部浅色墙带起点标高_m ?? null
+  const eave = b.檐口标高_m
+  const shed = b.屋面.形式 === 'shed'
+  const topAt = shed
+    ? (p) => b.西侧檐口标高_m + (eave - b.西侧檐口标高_m) * (p[0] - bb.xmin) / (bb.xmax - bb.xmin)
+    : () => eave
+  const buckets = {}
+  const put = (key, g) => { (buckets[key] = buckets[key] || []).push(g) }
+
+  const edges = []
+  for (let i = 0; i < poly.length; i++) {
+    const p0 = poly[i], p1 = poly[(i + 1) % poly.length]
+    const d = [p1[0] - p0[0], p1[1] - p0[1]]
+    edges.push({ p0, p1, d, L: Math.hypot(d[0], d[1]), holes: [] })
+  }
+  const openings = []
+  let missed = 0
+  for (const r of (spec.门窗 && spec.门窗.记录) || []) {
+    if (r.建筑 !== id) continue
+    const pt = facadePoint(id, r.立面, r.水平定位_m)
+    if (!pt) { missed++; continue }
+    let best = null, bestDist = 0.03
+    for (const e of edges) {
+      const t = ((pt[0] - e.p0[0]) * e.d[0] + (pt[1] - e.p0[1]) * e.d[1]) / (e.L * e.L)
+      if (t < -0.001 || t > 1.001) continue
+      const dist = Math.hypot(pt[0] - (e.p0[0] + e.d[0] * t), pt[1] - (e.p0[1] + e.d[1] * t))
+      if (dist < bestDist) { bestDist = dist; best = { e, t: Math.min(1, Math.max(0, t)) } }
+    }
+    if (!best) { missed++; continue }
+    const hole = { x: best.t * best.e.L, y: r.洞口底相对道路标高_m, w: r.洞口宽_m, h: r.洞口高_m }
+    best.e.holes.push(hole)
+    openings.push({ e: best.e, hole, r })
+  }
+  if (missed) console.warn(`[${id}] ${missed} 条洞口记录未能定位`)
+
+  for (const e of edges) {
+    const n = { x: e.d[1] / e.L, z: e.d[0] / e.L }
+    const m = new THREE.Matrix4().makeRotationY(Math.atan2(n.x, n.z))
+    m.setPosition(e.p0[0], 0, -e.p0[1])
+    const t0 = topAt(e.p0), t1 = topAt(e.p1)
+    if (split != null) {
+      const lo = wallPanelGeometry(e.L, yBase, split, split, e.holes); lo.applyMatrix4(m); put(wallMat, lo)
+      const hi = wallPanelGeometry(e.L, split, t0, t1, e.holes); hi.applyMatrix4(m); put('top', hi)
+    } else {
+      const g = wallPanelGeometry(e.L, yBase, t0, t1, e.holes); g.applyMatrix4(m); put(wallMat, g)
+    }
+  }
+
+  for (const { e, hole, r } of openings) {
+    const t = hole.x / e.L
+    const px = e.p0[0] + e.d[0] * t, py = e.p0[1] + e.d[1] * t
+    const n = { x: e.d[1] / e.L, z: e.d[0] / e.L }
+    const m = new THREE.Matrix4().makeRotationY(Math.atan2(n.x, n.z))
+    m.setPosition(px, 0, -py)
+    const add = (key, g) => { g.applyMatrix4(m); put(key, g) }
+    const isDoor = r.构件.includes('门')
+    const frameKey = id === 'D' || id === 'E1' || id === 'E2' ? 'dark_frame' : 'frame'
+    const leafKey = r.构件.includes('木') ? 'wood' : r.构件.includes('玻璃') ? 'glass' : 'door'
+    const { w, h } = hole, sill = hole.y
+    const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
+    leaf.translate(0, sill + h / 2, -0.055); add(leafKey, leaf)
+    const fr = frameRingGeometry(w, h, w >= 3 ? 0.085 : 0.065)
+    fr.translate(0, sill + h / 2, 0); add(frameKey, fr)
+    if (!isDoor) {
+      const s = new THREE.BoxGeometry(w + 0.12, 0.05, 0.14)
+      s.translate(0, sill - 0.025, 0.03); add('concrete', s)
+    }
+    if (h >= 1.6) {
+      const bar = new THREE.BoxGeometry(w, 0.05, 0.04)
+      bar.translate(0, sill + h - 0.45, 0); add(frameKey, bar)
+    }
+    if (isDoor && r.构件.includes('双扇')) {
+      const mu = new THREE.BoxGeometry(0.06, h - 0.02, 0.04)
+      mu.translate(0, sill + h / 2, -0.04); add(frameKey, mu)
+    }
+    if (r.构件.includes('带护栏')) {
+      for (let i = 1; i <= 3; i++) {
+        const bar = new THREE.BoxGeometry(w, 0.04, 0.03)
+        bar.translate(0, sill + (h * i) / 4, 0.08); add('dark_frame', bar)
+      }
+    }
+  }
+
+  // 楼板改为按「楼层」逐层生成（见下方 group 组装处），此处不再使用 楼板标高_m 批量生成
+
+  const roof = b.屋面
+  const o = roof.挑檐_m
+  const rt = roof.屋面板厚_m != null ? roof.屋面板厚_m : (roof.板厚_m != null ? roof.板厚_m : 0.16)
+  switch (roof.形式) {
+    case 'gable': {
+      const axis = b.屋脊走向
+      put('roof', gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
+      const endMat = split != null ? 'top' : wallMat
+      for (const end of axis === 'X' ? ['east', 'west'] : ['north', 'south']) {
+        put(endMat, gableEndGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, end }))
+      }
+      break
+    }
+    case 'hip':
+      put('roof', hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
+      break
+    case 'hip_c': {
+      const main = { xmin: -30.0296, ymin: 56.417, xmax: 25.3203, ymax: 66.0083 }
+      put('roof', hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
+      const px0 = -11.8282, px1 = 4.3735
+      const wdt = (px1 - px0) + 2 * o
+      const zHigh = -56.417, zLow = -(55.0957 - o)
+      const rise = 7.05 - eave, run = Math.abs(zLow - zHigh)
+      const Lp = Math.hypot(run, rise), alpha = Math.atan2(rise, run)
+      const g = new THREE.BoxGeometry(wdt, rt, Lp)
+      g.rotateX(alpha)
+      const off = new THREE.Vector3(0, rt / 2, 0).applyEuler(new THREE.Euler(alpha, 0, 0))
+      const mid = new THREE.Vector3((px0 + px1) / 2, (7.05 + eave) / 2, (zHigh + zLow) / 2)
+      g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
+      put('roof', g)
+      const fl = new THREE.BoxGeometry(wdt, 0.5, 0.06)
+      fl.translate((px0 + px1) / 2, 6.8, zHigh)
+      put('roof', fl)
+      break
+    }
+    case 'shed':
+      put('roof', shedRoofGeometry({ ...bb, eaveHigh: eave, eaveLow: b.西侧檐口标高_m, overhang: o, thickness: rt }))
+      break
+    case 'flat':
+      put('flat', flatRoofGeometry({ ...bb, topY: eave + 0.025, thickness: rt, overhang: o }))
+      break
+    case 'container':
+      put('container_roof', flatRoofGeometry({ ...bb, topY: eave + 0.06, thickness: 0.06, overhang: o }))
+      break
+  }
+
+  const group = new THREE.Group()
+  group.name = id + ' 栋'
+  group.userData.buildingId = id
+  group.userData.openingCount = openings.length
+  const ROOF_KEYS = { roof: 1, flat: 1, container_roof: 1 }
+  for (const key of Object.keys(buckets)) {
+    const mesh = mergeToMesh(buckets[key], M[key])
+    if (mesh) {
+      mesh.name = id + ' · ' + key
+      mesh.userData = { buildingId: id, part: ROOF_KEYS[key] ? 'roof' : 'shell' }
+      mesh.userData.origMat = mesh.material
+      group.add(mesh)
+    }
+  }
+  // 每层楼一块楼板（含一层地坪），可点选进入楼层
+  floorsOf(b).forEach((f, i) => {
+    // 楼板顶 = 底标高 - 0.05（结构层，低于室内完成面），房间地坪板顶 = 底标高（与摆件基面 z 语义一致）
+    const mesh = new THREE.Mesh(extrudePolygon(b.轮廓多边形_m, f.底标高_m - 0.13, f.底标高_m - 0.05), M.floor)
+    mesh.name = id + ' · 楼板 ' + f.名称
+    mesh.userData = { buildingId: id, part: 'slab', floorIdx: i }
+    mesh.userData.origMat = mesh.material
+    mesh.castShadow = mesh.receiveShadow = true
+    group.add(mesh)
+  })
+  return group
+}
+
+// 生成某建筑全部楼层的房间/走廊网格（每个房间一个网格，便于按楼层/房间控制可见性）
+// 带门洞的墙：沿局部 X 轴（墙中心为原点，Y 从 0 到 h），gaps=[{c,w,h}] 为门洞（c 为墙内中心）
+// 返回 { wall, frame, leaf }：墙体（含门楣）、门框、门板三类几何
+function doorWallGeoms(len, h, t, gaps, opts = {}) {
+  const wall = [], frame = [], leaf = []
+  const x0 = -len / 2, x1 = len / 2
+  const valid = (gaps || []).filter((g) => g && g.w > 0.05 && g.w < len - 0.05).sort((a, b) => a.c - b.c)
+  if (!valid.length) {
+    const g = new THREE.BoxGeometry(len, h, t)
+    g.translate(0, h / 2, 0)
+    wall.push(g)
+    return { wall, frame, leaf }
+  }
+  const pieces = []
+  let cur = x0
+  for (const gp of valid) {
+    const gl = Math.max(gp.c - gp.w / 2, cur), gr = Math.min(gp.c + gp.w / 2, x1)
+    const gw = gr - gl, gh = Math.min(gp.h, h)
+    if (gl > cur + 0.02) pieces.push({ l: cur, r: gl, y0: 0, y1: h })
+    if (gr > gl + 0.02) pieces.push({ l: gl, r: gr, y0: gh, y1: h }) // 门楣
+    cur = gr
+    if (gw > 0.1 && gh > 0.5) {
+      // 门框：两侧门垛 + 门套顶
+      const jamb = Math.min(0.05, gw / 4)
+      for (const s of [-1, 1]) {
+        const j = new THREE.BoxGeometry(jamb, gh, t + 0.06)
+        j.translate(gl + (s < 0 ? jamb / 2 : gw - jamb / 2), gh / 2, 0)
+        frame.push(j)
+      }
+      const head = new THREE.BoxGeometry(gw, jamb, t + 0.06)
+      head.translate(gl + gw / 2, gh - jamb / 2, 0)
+      frame.push(head)
+      // 门板（可关闭的一扇薄板，带把手小方块）
+      if (opts.leaf) {
+        const lf = new THREE.BoxGeometry(gw - 2 * jamb - 0.02, gh - jamb - 0.02, 0.045)
+        lf.translate(gl + gw / 2, (gh - jamb) / 2, 0)
+        leaf.push(lf)
+        const knob = new THREE.BoxGeometry(0.05, 0.05, 0.09)
+        knob.translate(gl + gw - jamb - 0.12, gh * 0.45, 0)
+        leaf.push(knob)
+      }
+    }
+  }
+  if (cur < x1 - 0.02) pieces.push({ l: cur, r: x1, y0: 0, y1: h })
+  for (const p of pieces) {
+    const g = new THREE.BoxGeometry(p.r - p.l, p.y1 - p.y0, t)
+    g.translate((p.l + p.r) / 2, (p.y0 + p.y1) / 2, 0)
+    wall.push(g)
+  }
+  return { wall, frame, leaf }
+}
+
+// 计算房间门洞：开在朝向走廊的一侧，中心对齐走廊中线（尺寸取自 JSON 门洞字段）
+function roomDoorSpec(r, rooms) {
+  const corr = (rooms || []).find((x) => x !== r && x.类型 === '走廊')
+  const cx = r.定位_x_m + r.宽_m / 2, cy = r.定位_y_m + r.深_m / 2
+  const dw = Math.max(0.3, Math.min((r.门洞 && r.门洞.宽_m) || 0.9, r.宽_m - 0.2, r.深_m - 0.2))
+  const dh = Math.min((r.门洞 && r.门洞.高_m) || 2.05, 3)
+  if (!corr) return { side: 'S', c: cx, w: dw, h: dh }
+  const ccx = corr.定位_x_m + corr.宽_m / 2, ccy = corr.定位_y_m + corr.深_m / 2
+  const dx = ccx - cx, dy = ccy - cy
+  if (Math.abs(dy) >= Math.abs(dx)) {
+    const side = dy > 0 ? 'N' : 'S'
+    return { side, c: Math.min(Math.max(ccx, r.定位_x_m + dw / 2 + 0.25), r.定位_x_m + r.宽_m - dw / 2 - 0.25), w: dw, h: dh }
+  }
+  const side = dx > 0 ? 'E' : 'W'
+  return { side, c: Math.min(Math.max(ccy, r.定位_y_m + dw / 2 + 0.25), r.定位_y_m + r.深_m - dw / 2 - 0.25), w: dw, h: dh }
+}
+
+// 单个房间/走廊的全部几何体（地板 + 带门洞墙体 + 门框/门板），世界坐标；返回 { floor, wall, frame, leaf }
+function roomGeoms(f, r, rooms) {
+  const t = 0.08
+  const wallH = Math.max(f.层高_m - 0.18, 0.6)
+  const y = f.底标高_m // 室内完成面 = 底标高（摆件基面 z 语义），墙从完成面起
+  const x0 = r.定位_x_m, y0 = r.定位_y_m, w = r.宽_m, d = r.深_m
+  const floor = [], wall = [], ceil = [], frame = [], leaf = []
+  const plate = new THREE.BoxGeometry(w, 0.05, d)
+  plate.translate(x0 + w / 2, y - 0.025, -(y0 + d / 2)) // 板顶 = 底标高
+  floor.push(plate)
+  // 吊顶薄板：墙顶标高处，板底与墙顶齐平（房间此前无吊顶几何，楼板底当顶）
+  const cp = new THREE.BoxGeometry(w, 0.04, d)
+  cp.translate(x0 + w / 2, y + wallH + 0.02, -(y0 + d / 2))
+  ceil.push(cp)
+  const place = (list, sdef) => {
+    for (const g of list) {
+      if (sdef.rot) g.rotateY(Math.PI / 2)
+      g.translate(sdef.cx, y, sdef.cz)
+    }
+  }
+  if (r.类型 === '走廊') {
+    const alongX = w >= d
+    const roomGaps = (rooms || []).filter((x) => x !== r && x.类型 === '房间').map((x) => ({ door: roomDoorSpec(x, rooms) }))
+    if (alongX) {
+      for (const s of [-1, 1]) {
+        const gaps = roomGaps
+          .filter(({ door }) => (door.side === 'S' && s > 0) || (door.side === 'N' && s < 0))
+          .map(({ door }) => ({ c: door.c - (x0 + w / 2), w: door.w, h: door.h }))
+        const parts = doorWallGeoms(w, wallH, t, gaps, { leaf: false })
+        const sdef = { cx: x0 + w / 2, cz: -(y0 + (s < 0 ? t / 2 : d - t / 2)), rot: 0 }
+        place(parts.wall, sdef); place(parts.frame, sdef); place(parts.leaf, sdef)
+        wall.push(...parts.wall); frame.push(...parts.frame); leaf.push(...parts.leaf)
+      }
+    } else {
+      for (const s of [-1, 1]) {
+        const gaps = roomGaps
+          .filter(({ door }) => (door.side === 'W' && s > 0) || (door.side === 'E' && s < 0))
+          .map(({ door }) => ({ c: door.c - (y0 + d / 2), w: door.w, h: door.h }))
+        const parts = doorWallGeoms(d, wallH, t, gaps, { leaf: false })
+        const sdef = { cx: x0 + (s < 0 ? t / 2 : w - t / 2), cz: -(y0 + d / 2), rot: 1 }
+        place(parts.wall, sdef); place(parts.frame, sdef); place(parts.leaf, sdef)
+        wall.push(...parts.wall); frame.push(...parts.frame); leaf.push(...parts.leaf)
+      }
+    }
+    return { floor, wall, ceil, frame, leaf }
+  }
+  // 房间四面墙，门所在墙开洞（带门框 + 门板）
+  const door = roomDoorSpec(r, rooms)
+  const sides = [
+    { side: 'S', len: w, cx: x0 + w / 2, cz: -(y0 + t / 2), rot: 0, mid: x0 + w / 2 },
+    { side: 'N', len: w, cx: x0 + w / 2, cz: -(y0 + d - t / 2), rot: 0, mid: x0 + w / 2 },
+    { side: 'W', len: d, cx: x0 + t / 2, cz: -(y0 + d / 2), rot: 1, mid: y0 + d / 2 },
+    { side: 'E', len: d, cx: x0 + w - t / 2, cz: -(y0 + d / 2), rot: 1, mid: y0 + d / 2 },
+  ]
+  for (const sdef of sides) {
+    const gaps = door.side === sdef.side ? [{ c: door.c - sdef.mid, w: door.w, h: door.h }] : []
+    const parts = doorWallGeoms(sdef.len, wallH, t, gaps, { leaf: true })
+    place(parts.wall, sdef); place(parts.frame, sdef); place(parts.leaf, sdef)
+    wall.push(...parts.wall); frame.push(...parts.frame); leaf.push(...parts.leaf)
+  }
+  return { floor, wall, ceil, frame, leaf }
+}
+
+/* 空间材质通道：房间记录.空间材质（引擎幂等写入，含走廊）→ 地板/墙体/吊顶三件各自的表面材质。
+ * 有 纹理id 的表面按「房间尺寸 × uv重复」平铺（≈1m 基座）；仅 颜色 则单色哑光。无 空间材质 的房间保留默认半透明壳。 */
+function roomSurfaceMat(def, base, repW, repH, lift) {
+  if (!def) return base
+  const m = new THREE.MeshStandardMaterial({
+    name: '房间表面',
+    color: new THREE.Color(def['颜色'] || (base.color ? base.color.getStyle() : '#999999')),
+    roughness: def['粗糙度'] != null ? def['粗糙度'] : base.roughness,
+    metalness: def['金属度'] != null ? def['金属度'] : 0,
+  })
+  const texId = def['纹理id']
+  if (texId && PROC_TEX_DEFS[texId]) {
+    const uv = def['uv重复'] || [1, 1]
+    m.map = proceduralTexture(texId, { 重复: [repW * uv[0], repH * uv[1]] })
+    m.color.set(0xffffff) // 同族贴纹接管底色
+  }
+  // 吊顶补偿：半球光地面色照不亮朝下表面（默认 0x6a6a58 暗橄榄），给自发光抬升读出其本色
+  if (lift) { m.emissive = m.color.clone(); m.emissiveIntensity = 0.5 }
+  return m
+}
+
+function buildRooms(id, spec, M) {
+  const b = specB(spec)[id]
+  const group = new THREE.Group()
+  group.name = id + ' · 房间'
+  group.userData = { buildingId: id, isRoomGroup: true }
+  floorsOf(b).forEach((f, fi) => {
+    ;(f.房间 || []).forEach((r, ri) => {
+      const parts = roomGeoms(f, r, f.房间)
+      const baseMat = r.类型 === '走廊' ? M.corridor : M.room
+      const surf = r['空间材质']
+      const wallH = Math.max(f.层高_m - 0.18, 0.6)
+      const defs = [
+        [parts.floor, roomSurfaceMat(surf && surf['地面'], baseMat, r.宽_m, r.深_m), '', 'roomFloor'],
+        [parts.wall, roomSurfaceMat(surf && surf['墙面'], baseMat, Math.max(r.宽_m, r.深_m), wallH), '', 'roomWall'],
+        [parts.ceil, roomSurfaceMat(surf && surf['吊顶'], baseMat, r.宽_m, r.深_m, true), '', 'roomCeil'],
+        [parts.frame, M.frame, 'frame'],
+        [parts.leaf, M.wood, 'leaf'],
+      ]
+      for (const [geoms, mat, furn, part] of defs) {
+        if (!geoms.length) continue
+        const mesh = mergeToMesh(geoms, mat)
+        mesh.name = id + ' · ' + f.名称 + ' · ' + (r.名称 || '房间' + (ri + 1)) + (furn ? ' · ' + furn : '')
+        mesh.userData = { buildingId: id, isRoom: true, isFurn: !!furn, floorIdx: fi, roomIdx: ri, part: part || 'room' }
+        group.add(mesh)
+      }
+    })
+  })
+  return group
+}
+
+/* ---------------- 场地 ---------------- */
+const STEPS = [
+  { cx: -29.4138, cz: -40.5303, width: 6.8, dir: [1, 0] },
+  { cx: -33.523, cz: -55.0, width: 2.6, dir: [-1, 0] },
+  { cx: -20.9296, cz: -48.8686, width: 2.9, dir: [0, 1] },
+  { cx: -3.7274, cz: -48.8686, width: 2.6, dir: [0, 1] },
+  { cx: 14.8468, cz: -48.8686, width: 2.9, dir: [0, 1] },
+]
+function buildSite(spec, M) {
+  const group = new THREE.Group()
+  group.name = '场地'
+  const buckets = { grass: [], asphalt: [], concrete: [] }
+  for (const lawn of specSite(spec).草坪基底) {
+    buckets.grass.push(extrudePolygon(lawn.多边形_m, lawn.底标高_m, lawn.顶标高_m))
+  }
+  for (const rd of specSite(spec).道路及硬质空地) {
+    const [xmin, ymin, xmax, ymax] = rd.矩形_m
+    const top = rd.顶标高_m
+    const g = new THREE.BoxGeometry(xmax - xmin, top + 0.06, ymax - ymin)
+    g.translate((xmin + xmax) / 2, (top - 0.06) / 2, -(ymin + ymax) / 2)
+    buckets[rd.材质].push(g)
+  }
+  const depths = [0.3, 0.3, 0.9], tops = [0.3, 0.15, 0.05]
+  for (const s of STEPS) {
+    let off = 0
+    for (let i = 0; i < 3; i++) {
+      const d = depths[i], top = tops[i]
+      const alongX = s.dir[0] !== 0
+      const g = new THREE.BoxGeometry(alongX ? d : s.width, top + 0.06, alongX ? s.width : d)
+      g.translate(s.cx + s.dir[0] * (off + d / 2), (top - 0.06) / 2, s.cz + s.dir[1] * (off + d / 2))
+      buckets.concrete.push(g)
+      off += d
+    }
+  }
+  for (const key of Object.keys(buckets)) {
+    const mesh = mergeToMesh(buckets[key], M[key])
+    if (mesh) { mesh.name = '场地 · ' + key; mesh.userData.isSite = true; group.add(mesh) }
+  }
+  return group
+}
+
+/* ---------------- 材质 ---------------- */
+function createMaterials(spec) {
+  const T = spec.材质表
+  const M = {}
+  const std = (key) => {
+    const t = T[key]
+    if (!t) return
+    M[key] = new THREE.MeshStandardMaterial({
+      name: t.名称 || key,
+      color: new THREE.Color(t.颜色 || '#999999'),
+      roughness: t.粗糙度 != null ? t.粗糙度 : 0.85,
+      metalness: t.金属度 != null ? t.金属度 : 0,
+    })
+  }
+  for (const key of Object.keys(T)) std(key)
+  M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
+  // 楼层/房间相关材质
+  M.room = new THREE.MeshStandardMaterial({ name: '房间', color: 0x8fb8dc, roughness: 0.85, transparent: true, opacity: 0.62 })
+  M.corridor = new THREE.MeshStandardMaterial({ name: '走廊', color: 0xd8c49a, roughness: 0.85, transparent: true, opacity: 0.58 })
+  M.ghost = new THREE.MeshStandardMaterial({ name: '透视壳', color: 0xaec6d8, roughness: 0.9, transparent: true, opacity: 0.13, depthWrite: false })
+  return M
+}
+
+/* ---------------- 摆件系统（参数化：JSON 只存参数，几何现场编译） ----------------
+ * 摆件条目：{ id, 名称, 类型(生成器名称), 位置:[x,y,z](规格坐标 X东/Y北/Z上), 旋转(绕竖直轴,度,0=朝东,90=朝北), 参数:{...} }
+ * 容器与父子层级一一对应：园区.摆件 / 园区.建筑.X.摆件 / 楼层.摆件 / 房间.摆件 */
+function createPropMaterials() {
+  const std = (color, roughness = 0.8, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness })
+  // 色彩通道：可染材质白名单（软包/塑料/织物取风格色替换原色；木器/金属/绿植/玻璃保留质感）
+  const RECOLOR = new Set(['fabric', 'kayFabric', 'kayCream', 'white', 'plasticRed', 'plasticBlue', 'plasticGreen', 'plasticYellow', 'plasticBlack'])
+  const PM = {
+    metalDark: std(0x3a4148, 0.6, 0.6),
+    metalGalv: std(0x9aa4ac, 0.45, 0.7),
+    lampGlow: new THREE.MeshStandardMaterial({ color: 0xfff3c0, emissive: 0xffe9a0, emissiveIntensity: 0.9, roughness: 0.4 }),
+    trunk: std(0x6b4a2f, 0.95),
+    leaf: std(0x4a7c3a, 0.9),
+    leafDark: std(0x3a6630, 0.9),
+    wood: std(0xa9743c, 0.85),
+    woodDark: std(0x7c5228, 0.85),
+    fabric: std(0x6a7f99, 0.95),
+    kayFabric: std(0xb98a5e, 0.95), // KayKit 暖棕织物（沙发/扶手椅）
+    kayCream: std(0xe6d9c2, 0.95), // KayKit 米色软垫
+    white: std(0xf2f2ee, 0.7),
+    plasticRed: std(0xb03a30, 0.6),
+    plasticBlue: std(0x3a6ab0, 0.6),
+    plasticGreen: std(0x3a8a4a, 0.6),
+    plasticYellow: std(0xd8b23a, 0.6),
+    plasticBlack: std(0x232323, 0.55),
+    bookA: std(0x8a3b2e, 0.9), bookB: std(0x2e5a8a, 0.9), bookC: std(0x3a6b3f, 0.9), bookD: std(0xc8a03c, 0.9), // 书脊四色（保色，不进 RECOLOR）
+    tire: std(0x1c1c1c, 0.95),
+    glass: new THREE.MeshStandardMaterial({ color: 0xbfd8e8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.55 }),
+    soil: std(0x5a4632, 1),
+    terra: std(0xb56a4a, 0.9), // 陶土花盆
+    ceramic: std(0xdfe8e4, 0.25), // 瓷器（P19 模板件默认族）
+    flowerRed: std(0xd85a6a, 0.8),
+    flowerYellow: std(0xe8c84a, 0.8),
+  }
+  for (const k of Object.keys(PM)) { PM[k].userData.recolor = RECOLOR.has(k); PM[k].userData.matKey = k }
+  return PM
+}
+
+/* ---------------- 程序化纹理器（材质通道基建）：Canvas 生成，种子确定性 ----------------
+ * 铁律#2 确定性：全部随机走 mulberry32(种子)，零 Math.random；同 id 同参数 → 同像素，可回归 diff。
+ * 注册表与 asset_registry.json 的 procedural 条目一一对应。 */
+function mulberry32(seed) { let a = seed >>> 0; return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
+const PROC_TEX_DEFS = {
+  'tex.oak':    { 名称: '橡木纹', family: 'wood',  seed: 11, base: '#b07f4a', dark: '#8a5f34' },
+  'tex.walnut': { 名称: '胡桃木纹', family: 'wood',  seed: 23, base: '#6f4a2e', dark: '#54351f' },
+  'tex.linen':  { 名称: '亚麻布纹', family: 'linen', seed: 37, base: '#cfc4ae', dark: '#b3a78d' },
+  'tex.stone':  { 名称: '水磨石', family: 'stone', seed: 51, base: '#9aa0a4', dark: '#6f7478' },
+  'tex.water':  { 名称: '水波', family: 'water', seed: 67, base: '#3f7d9c', dark: '#2e5f78' },
+}
+const procTexCache = new Map()
+function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
+  const def = PROC_TEX_DEFS[id]
+  if (!def) return null
+  const rep = opt.重复 || [1, 1]
+  const key = id + '|' + rep[0] + ',' + rep[1]
+  if (procTexCache.has(key)) return procTexCache.get(key)
+  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S
+  const g = cv.getContext('2d'), R = mulberry32(def.seed * 7919 + 13), TAU = Math.PI * 2
+  if (def.family === 'wood') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    const plank = 42
+    for (let px = 0; px < S; px += plank) {
+      g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(px, 0, 2, S)
+      for (let i = 0; i < 14; i++) {
+        const gx = px + 3 + R() * (plank - 6)
+        g.strokeStyle = 'rgba(40,22,8,' + (0.08 + R() * 0.14) + ')'; g.lineWidth = 1 + R() * 1.6
+        g.beginPath(); g.moveTo(gx, -8)
+        for (let y = 0; y <= S + 8; y += 16) g.lineTo(gx + Math.sin(y * 0.045 + R() * 6) * 3.2, y)
+        g.stroke()
+      }
+      if (R() < 0.5) { const kx = px + 6 + R() * (plank - 12), ky = R() * S
+        g.strokeStyle = 'rgba(50,28,10,.35)'; g.lineWidth = 2
+        g.beginPath(); g.ellipse(kx, ky, 4 + R() * 3, 6 + R() * 4, 0, 0, TAU); g.stroke() }
+    }
+  } else if (def.family === 'linen') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    for (let y = 0; y < S; y += 3) { g.fillStyle = 'rgba(0,0,0,' + (0.05 + (y % 6 === 0 ? 0.06 : 0)) + ')'; g.fillRect(0, y, S, 1) }
+    for (let x = 0; x < S; x += 3) { g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, S) }
+    for (let i = 0; i < 500; i++) { g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.05)'; g.fillRect(R() * S, R() * S, 2, 1) }
+  } else if (def.family === 'stone') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    for (let i = 0; i < 420; i++) { const r = 1 + R() * 3.2
+      g.fillStyle = R() < 0.55 ? 'rgba(255,255,255,' + (0.1 + R() * 0.25) + ')' : 'rgba(30,32,34,' + (0.1 + R() * 0.22) + ')'
+      g.beginPath(); g.arc(R() * S, R() * S, r, 0, TAU); g.fill() }
+    for (let v = 0; v < 4; v++) { g.strokeStyle = 'rgba(40,42,44,.28)'; g.lineWidth = 1.4; g.beginPath()
+      let vx = R() * S; g.moveTo(vx, 0)
+      for (let y = 0; y <= S; y += 32) { vx += (R() - 0.5) * 26; g.lineTo(vx, y) }
+      g.stroke() }
+  } else if (def.family === 'water') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    for (let i = 0; i < 22; i++) { const r = 6 + i * 7.2, a = 0.16 - i * 0.006
+      g.strokeStyle = 'rgba(255,255,255,' + Math.max(0.02, a) + ')'; g.lineWidth = 2.2
+      g.beginPath(); g.arc(S / 2 + Math.sin(i * 1.7) * 9, S / 2 + Math.cos(i * 2.3) * 9, r, 0, TAU); g.stroke() }
+    for (let i = 0; i < 12; i++) { const y = R() * S
+      g.fillStyle = 'rgba(255,255,255,' + (0.05 + R() * 0.1) + ')'; g.fillRect(R() * S, y, 14 + R() * 30, 1.6) }
+  }
+  const tex = new THREE.CanvasTexture(cv)
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.repeat.set(rep[0], rep[1])
+  tex.anisotropy = 4
+  procTexCache.set(key, tex)
+  return tex
+}
+
+// 贴纹按「材质族」生效：木纹只上木构件，布艺/垫褥/塑料永不接木纹（沙发坐垫、床垫被褥永远是布）——
+// 风格差异 = 布艺颜色（色彩通道染软包）+ 木框架纹理（材质通道），两通道按件分工互补，不再互斥。
+const TEX_FAMILY_MATS = {
+  wood:  new Set(['wood', 'woodDark']),
+  linen: new Set(['fabric', 'kayFabric', 'kayCream', 'white']),
+}
+const SOFT_MATS = new Set(['fabric', 'kayFabric', 'kayCream', 'white']) // 布艺/垫褥：粗糙度钳位 ≥0.9 保布艺哑光，金属度不覆盖
+const TEX_SKIP_MAP = new Set(['glass', 'lampGlow', 'bookA', 'bookB', 'bookC', 'bookD', 'metalDark', 'metalGalv', 'leaf', 'leafDark', 'trunk', 'soil', 'terra', 'tire', 'flowerRed', 'flowerYellow']) // 点缀/功能材质二次防线（书脊保色、金属保光、绿植保种）
+function applyMatOverride(parts, mo) { // 材质通道适配器：摆件级覆盖（纹理/粗糙度/金属度），材质随签名克隆
+  if (!mo || typeof mo !== 'object') return parts
+  const texId = mo['纹理id']
+  const texDef = texId && PROC_TEX_DEFS[texId]
+  if (texId && !texDef) console.warn('[材质] 未知纹理 id：' + texId + '（可用：' + Object.keys(PROC_TEX_DEFS).join('/') + '）')
+  return parts.map((pt) => {
+    const mk = pt.mat.userData && pt.mat.userData.matKey
+    if (mk === 'glass' || mk === 'lampGlow') return pt // 玻璃/灯罩保质感
+    const m = pt.mat.clone()
+    const soft = SOFT_MATS.has(mk)
+    if (mo['粗糙度'] != null) m.roughness = soft ? Math.max(mo['粗糙度'], 0.9) : mo['粗糙度']
+    if (mo['金属度'] != null && !soft) m.metalness = mo['金属度']
+    if (texDef && TEX_FAMILY_MATS[texDef.family] && TEX_FAMILY_MATS[texDef.family].has(mk) && !TEX_SKIP_MAP.has(mk)) { m.map = proceduralTexture(texId, { 重复: mo['uv重复'] || [1, 1] }); m.color.set(0xffffff) } // 同族贴纹接管底色
+    return { geom: pt.geom, mat: m }
+  })
+}
+
+// 局部几何助手：y 向上，原点在摆件底部中心，正面朝 +X（东）
+function pbox(w, h, d, x = 0, y = 0, z = 0) { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return g }
+// KayKit 风格倒角盒：三盒交叉并集形成 45° 边倒角（c=倒角宽），厚重卡通边缘
+function pkbox(w, h, d, x = 0, y = 0, z = 0, c = 0.02) {
+  const cw = Math.min(c, w / 2.5, h / 2.5, d / 2.5)
+  if (cw < 0.005) return pbox(w, h, d, x, y, z)
+  const a = new THREE.BoxGeometry(w, h - 2 * cw, d - 2 * cw)
+  const b = new THREE.BoxGeometry(w - 2 * cw, h, d - 2 * cw)
+  const q = new THREE.BoxGeometry(w - 2 * cw, h - 2 * cw, d)
+  const g = mergeGeoms([a, b, q])
+  g.translate(x, y, z)
+  return g
+}
+function pcyl(rt, rb, h, x = 0, y = 0, z = 0, seg = 12) { const g = new THREE.CylinderGeometry(rt, rb, h, seg); g.translate(x, y, z); return g }
+function pcone(r, h, x = 0, y = 0, z = 0, seg = 10) { const g = new THREE.ConeGeometry(r, h, seg); g.translate(x, y, z); return g }
+function psph(r, x = 0, y = 0, z = 0) { const g = new THREE.SphereGeometry(r, 12, 8); g.translate(x, y, z); return g }
+
+const PROP_GENS = [
+  {
+    key: 'streetLamp', 名称: '路灯', 适用: '园区/道路', aliases: ['路灯', '街灯', '灯杆'],
+    params: [{ k: '高度_m', label: '高度 m', def: 3.2, min: 2, max: 6, step: 0.1 }, { k: '臂长_m', label: '臂长 m', def: 0.8, min: 0.2, max: 2 }, { k: '双挑臂', label: '双挑臂(1/0)', def: 0, min: 0, max: 1, step: 1 }],
+    defSize: 0.6,
+    build(p, PM) {
+      const h = p.高度_m, arm = p.臂长_m, parts = []
+      parts.push({ geom: pcyl(0.14, 0.18, 0.1, 0, 0.05, 0), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.045, 0.065, h - 0.1, 0, (h - 0.1) / 2 + 0.1, 0), mat: PM.metalGalv })
+      for (const s of p.双挑臂 >= 0.5 ? [1, -1] : [1]) {
+        const a = pcyl(0.03, 0.03, arm, 0, 0, 0); a.rotateZ(Math.PI / 2); a.translate(s * arm / 2, h - 0.12, 0)
+        parts.push({ geom: a, mat: PM.metalGalv })
+        parts.push({ geom: pbox(0.34, 0.1, 0.18, s * arm, h - 0.1, 0), mat: PM.metalDark })
+        parts.push({ geom: pbox(0.26, 0.05, 0.12, s * arm, h - 0.16, 0), mat: PM.lampGlow })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'tree', 名称: '树', 适用: '园区', aliases: ['树木', '乔木', '松树', '树'],
+    params: [{ k: '高度_m', label: '高度 m', def: 4, min: 1.5, max: 10, step: 0.1 }, { k: '冠幅_m', label: '冠幅 m', def: 2.4, min: 0.6, max: 5 }, { k: '针叶', label: '针叶(1/0)', def: 0, min: 0, max: 1, step: 1 }],
+    defSize: 1,
+    build(p, PM) {
+      const h = p.高度_m, c = p.冠幅_m, parts = []
+      const conifer = p.针叶 >= 0.5 || p.__conifer
+      parts.push({ geom: pcyl(0.06, 0.09, h * 0.42, 0, h * 0.21, 0), mat: PM.trunk })
+      if (conifer) {
+        parts.push({ geom: pcone(c * 0.5, h * 0.62, 0, h * 0.42 + h * 0.31, 0), mat: PM.leaf })
+        parts.push({ geom: pcone(c * 0.36, h * 0.45, 0, h * 0.42 + h * 0.55, 0), mat: PM.leafDark })
+      } else {
+        parts.push({ geom: psph(c * 0.5, 0, h * 0.72, 0), mat: PM.leaf })
+        parts.push({ geom: psph(c * 0.34, c * 0.3, h * 0.6, c * 0.18), mat: PM.leafDark })
+        parts.push({ geom: psph(c * 0.3, -c * 0.28, h * 0.62, -c * 0.15), mat: PM.leafDark })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'bush', 名称: '灌木丛', 适用: '园区', aliases: ['灌木丛', '绿篱', '灌木'],
+    params: [{ k: '冠幅_m', label: '冠幅 m', def: 0.8, min: 0.3, max: 2 }],
+    defSize: 0.8,
+    build(p, PM) {
+      const r = p.冠幅_m / 2, g = new THREE.SphereGeometry(r, 10, 7)
+      g.scale(1, 0.65, 1); g.translate(0, r * 0.65, 0)
+      return [{ geom: g, mat: PM.leaf }]
+    },
+  },
+  {
+    key: 'bench', 名称: '长椅', 适用: '园区', aliases: ['长椅'],
+    params: [{ k: '长度_m', label: '长度 m', def: 1.6, min: 0.8, max: 3 }],
+    defSize: 1.6,
+    build(p, PM) {
+      const L = p.长度_m, parts = []
+      parts.push({ geom: pbox(L, 0.06, 0.5, 0, 0.45, 0), mat: PM.wood })
+      parts.push({ geom: pbox(L, 0.42, 0.05, 0, 0.72, -0.24), mat: PM.wood })
+      for (const s of [1, -1]) parts.push({ geom: pbox(0.07, 0.45, 0.46, s * (L / 2 - 0.12), 0.225, 0), mat: PM.metalDark })
+      return parts
+    },
+  },
+  {
+    key: 'car', 名称: '小汽车', 适用: '园区', aliases: ['汽车', '轿车', '车辆', '车'],
+    params: [{ k: '长度_m', label: '长度 m', def: 4.2, min: 3, max: 6, step: 0.1 }, { k: '颜色', label: '颜色', def: '红', options: ['红', '黄', '蓝', '绿', '白', '黑'] }],
+    defSize: 1.9,
+    build(p, PM) {
+      const L = p.长度_m, w = L * 0.42, col = PM['plastic' + (p.颜色 || '红')] || PM.plasticRed, parts = []
+      parts.push({ geom: pbox(L * 0.92, 0.5, w, 0, 0.48, 0), mat: col })
+      parts.push({ geom: pbox(L * 0.48, 0.38, w * 0.84, -L * 0.02, 0.92, 0), mat: PM.glass })
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        const g = pcyl(0.26, 0.26, 0.22, 0, 0, 0, 14); g.rotateX(Math.PI / 2)
+        g.translate(sx * L * 0.3, 0.26, sz * (w / 2 - 0.04))
+        parts.push({ geom: g, mat: PM.tire })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'trashBin', 名称: '垃圾桶', 适用: '园区', aliases: ['垃圾桶', '垃圾箱'],
+    params: [{ k: '高度_m', label: '高度 m', def: 0.85, min: 0.5, max: 1.2, step: 0.05 }],
+    defSize: 0.6,
+    build(p, PM) {
+      const h = p.高度_m, parts = []
+      parts.push({ geom: pcyl(0.2, 0.24, 0.06, 0, 0.03, 0), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.26, 0.22, h * 0.82, 0, h * 0.41 + 0.06, 0), mat: PM.plasticGreen })
+      parts.push({ geom: pcyl(0.28, 0.28, 0.06, 0, h * 0.82 + 0.09, 0), mat: PM.metalDark })
+      return parts
+    },
+  },
+  {
+    key: 'flowerBed', 名称: '花坛', 适用: '园区', aliases: ['花坛', '花箱'],
+    params: [{ k: '长度_m', label: '长度 m', def: 2, min: 0.6, max: 5 }, { k: '宽度_m', label: '宽度 m', def: 0.8, min: 0.4, max: 1.6 }],
+    defSize: 2,
+    build(p, PM) {
+      const L = p.长度_m, W = p.宽度_m, parts = []
+      parts.push({ geom: pbox(L, 0.24, W, 0, 0.14, 0), mat: PM.soil })
+      parts.push({ geom: pbox(L, 0.3, 0.06, 0, 0.15, W / 2 - 0.03), mat: PM.wood })
+      parts.push({ geom: pbox(L, 0.3, 0.06, 0, 0.15, -(W / 2 - 0.03)), mat: PM.wood })
+      parts.push({ geom: pbox(0.06, 0.3, W, L / 2 - 0.03, 0.15, 0), mat: PM.wood })
+      parts.push({ geom: pbox(0.06, 0.3, W, -(L / 2 - 0.03), 0.15, 0), mat: PM.wood })
+      const n = Math.max(3, Math.round(L / 0.45))
+      for (let i = 0; i < n; i++) {
+        const x = -L / 2 + 0.3 + (i * (L - 0.6)) / (n - 1)
+        parts.push({ geom: psph(0.09, x, 0.32, (i % 2 ? 1 : -1) * W * 0.18), mat: i % 2 ? PM.flowerRed : PM.flowerYellow })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'table', 名称: '桌子', 适用: '房间/楼层', aliases: ['方桌', '桌子', '桌'],
+    params: [{ k: '长_m', label: '长 m', def: 1.4, min: 0.5, max: 3 }, { k: '宽_m', label: '宽 m', def: 0.8, min: 0.4, max: 1.6 }, { k: '高_m', label: '高 m', def: 0.75, min: 0.5, max: 1.1 }],
+    defSize: 1.4,
+    build(p, PM) { // KayKit 桌：厚面板 + 暗色围裙 + 四粗腿，腿内缩
+      const L = p.长_m, W = p.宽_m, H = p.高_m, parts = []
+      const topT = Math.min(0.09, H * 0.16)
+      const aprT = Math.min(0.1, H * 0.18)
+      const legW = Math.max(0.055, Math.min(0.09, L * 0.05))
+      const inset = legW + 0.035
+      const legH = H - topT - aprT
+      parts.push({ geom: pkbox(L, topT, W, 0, H - topT / 2, 0, Math.min(0.025, topT / 3)), mat: PM.wood })
+      parts.push({ geom: pkbox(L - 2 * inset + legW, aprT, W - 2 * inset + legW, 0, H - topT - aprT / 2, 0, 0.014), mat: PM.woodDark })
+      for (const sx of [1, -1]) for (const sz of [1, -1]) parts.push({ geom: pkbox(legW, legH, legW, sx * (L / 2 - inset), legH / 2, sz * (W / 2 - inset), 0.012), mat: PM.woodDark })
+      return parts
+    },
+  },
+  {
+    key: 'chair', 名称: '椅子', 适用: '房间/楼层', aliases: ['椅子', '座椅', '椅'],
+    params: [{ k: '座高_m', label: '座高 m', def: 0.45, min: 0.3, max: 0.6, step: 0.05 }, { k: '靠背高_m', label: '靠背高 m', def: 0.45, min: 0.2, max: 0.7, step: 0.05 }],
+    defSize: 0.5,
+    build(p, PM) { // KayKit 椅：厚座面 + 四短粗腿 + 双柱靠背带两道横档
+      const sh = p.座高_m, bh = p.靠背高_m, W = 0.46, D = 0.46, parts = []
+      const seatT = 0.09, legW = 0.07
+      const legH = Math.max(0.05, sh - seatT)
+      parts.push({ geom: pkbox(W, seatT, D, 0, sh - seatT / 2, 0, 0.02), mat: PM.wood })
+      for (const sx of [1, -1]) for (const sz of [1, -1]) parts.push({ geom: pkbox(legW, legH, legW, sx * (W / 2 - 0.1), legH / 2, sz * (D / 2 - 0.1), 0.01), mat: PM.woodDark })
+      const pW = 0.08, pT = 0.06, backZ = -(D / 2 - 0.07)
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(pW, bh, pT, sx * (W / 2 - 0.09), legH + bh / 2, backZ, 0.012), mat: PM.woodDark })
+      for (const f of [0.3, 0.72]) parts.push({ geom: pkbox(W - 0.18, 0.1, 0.045, 0, legH + bh * f, backZ + 0.012, 0.01), mat: PM.wood })
+      return parts
+    },
+  },
+  {
+    key: 'bed', 名称: '床', 适用: '房间', aliases: ['床'],
+    params: [{ k: '长_m', label: '长 m', def: 2.0, min: 1.2, max: 2.4 }, { k: '宽_m', label: '宽 m', def: 1.5, min: 0.8, max: 2.2 }],
+    defSize: 2,
+    build(p, PM) { // KayKit 床：厚床体 + 床垫 + 床头板（双柱/面板/顶档）+ 床尾矮柱 + 双枕头
+      const L = p.长_m, W = p.宽_m, parts = []
+      const platT = 0.3, base0 = 0.1
+      parts.push({ geom: pkbox(W - 0.02, platT, L - 0.02, 0, base0 + platT / 2, 0, 0.025), mat: PM.woodDark })
+      parts.push({ geom: pkbox(W - 0.12, 0.16, L - 0.24, 0, base0 + platT + 0.08, 0, 0.045), mat: PM.white })
+      const postW = 0.1, headH = 0.85
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(postW, headH, postW, sx * (W / 2 - 0.05), base0 + headH / 2, -(L / 2 - 0.05), 0.015), mat: PM.woodDark })
+      parts.push({ geom: pkbox(W - 0.24, 0.42, 0.06, 0, 0.52, -(L / 2 - 0.055), 0.012), mat: PM.wood })
+      parts.push({ geom: pkbox(W - 0.2, 0.07, 0.08, 0, base0 + headH + 0.035, -(L / 2 - 0.05), 0.015), mat: PM.woodDark })
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(postW, 0.24, postW, sx * (W / 2 - 0.05), base0 + 0.12, L / 2 - 0.05, 0.012), mat: PM.woodDark })
+      const pw = Math.min(0.62, W / 2 - 0.12)
+      if (pw > 0.2) for (const sx of [1, -1]) parts.push({ geom: pkbox(pw, 0.13, 0.36, sx * (W / 4), base0 + platT + 0.16 + 0.065, -(L / 2 - 0.5), 0.05), mat: PM.kayCream })
+      return parts
+    },
+  },
+  {
+    key: 'sofa', 名称: '沙发', 适用: '房间/楼层', aliases: ['沙发'],
+    params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
+    defSize: 1.8,
+    build(p, PM) { // KayKit 沙发：一体座体 + 双扶手 + 靠背体 + 米色坐垫/靠垫
+      const L = p.长度_m, D = 0.8, parts = []
+      parts.push({ geom: pkbox(L, 0.42, D, 0, 0.21, 0, 0.025), mat: PM.kayFabric })
+      const armW = Math.min(0.18, L * 0.12)
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(armW, 0.3, D, sx * (L / 2 - armW / 2), 0.57, 0, 0.02), mat: PM.kayFabric })
+      parts.push({ geom: pkbox(L, 0.55, 0.16, 0, 0.695, -(D / 2 - 0.08), 0.02), mat: PM.kayFabric })
+      const cw = Math.max(0.2, L - 2 * armW)
+      parts.push({ geom: pkbox(cw, 0.16, D * 0.62, 0, 0.5, 0.06, 0.04), mat: PM.kayCream })
+      parts.push({ geom: pkbox(cw, 0.34, 0.12, 0, 0.76, -(D / 2 - 0.17), 0.035), mat: PM.kayCream })
+      return parts
+    },
+  },
+  {
+    key: 'chandelier', 名称: '吊灯', 适用: '楼层/房间', aliases: ['吊灯'],
+    params: [{ k: '直径_m', label: '直径 m', def: 0.6, min: 0.3, max: 1.5, step: 0.05 }, { k: '悬挂点高_m', label: '悬挂点高 m(绝对)', def: 2.7, min: 2, max: 6, step: 0.05 }],
+    defSize: 0.6,
+    build(p, PM) {
+      const d = p.直径_m, hang = p.悬挂点高_m, parts = []
+      parts.push({ geom: pbox(0.12, 0.03, 0.12, 0, hang, 0), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.015, 0.015, 0.35, 0, hang - 0.175, 0), mat: PM.metalDark })
+      parts.push({ geom: pcyl(d / 2, d / 5, d * 0.4, 0, hang - 0.35 - d * 0.2, 0), mat: PM.white })
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2
+        parts.push({ geom: psph(d * 0.08, Math.cos(a) * d * 0.22, hang - 0.35 - d * 0.42, Math.sin(a) * d * 0.22), mat: PM.lampGlow })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'receptionDesk', 名称: '接待台', 适用: '楼层/房间', aliases: ['接待台', '前台'],
+    params: [{ k: '长度_m', label: '长度 m', def: 2.4, min: 1.2, max: 4 }, { k: '高度_m', label: '高度 m', def: 1.05, min: 0.8, max: 1.3, step: 0.05 }],
+    defSize: 2.4,
+    build(p, PM) {
+      const L = p.长度_m, H = p.高度_m, parts = []
+      parts.push({ geom: pbox(L, H - 0.06, 0.55, 0, (H - 0.06) / 2, 0), mat: PM.woodDark })
+      parts.push({ geom: pbox(L + 0.12, 0.05, 0.68, 0, H - 0.025, 0), mat: PM.white })
+      return parts
+    },
+  },
+  {
+    key: 'cabinet', 名称: '橱柜', 适用: '房间/楼层', aliases: ['橱柜', '柜子', '边柜', '柜'],
+    params: [{ k: '长_m', label: '长 m', def: 1.6, min: 0.8, max: 3 }, { k: '宽_m', label: '宽 m(深)', def: 0.5, min: 0.3, max: 0.8 }, { k: '高_m', label: '高 m', def: 0.9, min: 0.6, max: 1.6, step: 0.05 }],
+    defSize: 1.6,
+    build(p, PM) { // KayKit 橱柜：四矮脚 + 柜体 + 挑出顶板 + 双门 + 圆钮
+      const L = p.长_m, W = p.宽_m, H = p.高_m, parts = []
+      const footH = 0.12, topT = 0.14
+      for (const sx of [1, -1]) for (const sz of [1, -1]) parts.push({ geom: pkbox(0.12, footH, 0.12, sx * (L / 2 - 0.12), footH / 2, sz * (W / 2 - 0.12), 0.015), mat: PM.woodDark })
+      const bodyB = footH, bodyT = H - topT
+      parts.push({ geom: pkbox(L - 0.06, bodyT - bodyB, W - 0.06, 0, (bodyT + bodyB) / 2, 0, 0.02), mat: PM.wood })
+      parts.push({ geom: pkbox(L, topT, W + 0.04, 0, H - topT / 2, 0, 0.02), mat: PM.wood })
+      const doorW = (L - 0.2) / 2
+      for (const sx of [1, -1]) {
+        parts.push({ geom: pkbox(doorW - 0.04, bodyT - bodyB - 0.1, 0.05, sx * (doorW / 2 + 0.05), (bodyT + bodyB) / 2, W / 2 - 0.05, 0.012), mat: PM.woodDark })
+        parts.push({ geom: pkbox(0.05, 0.05, 0.06, sx * 0.1, (bodyT + bodyB) / 2, W / 2 - 0.02, 0.012), mat: PM.woodDark })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'floorLamp', 名称: '落地灯', 适用: '房间/楼层', aliases: ['落地灯', '立灯'],
+    params: [{ k: '高_m', label: '高 m', def: 1.6, min: 1, max: 2.2, step: 0.05 }],
+    defSize: 0.5,
+    build(p, PM) { // KayKit 落地灯：重底座 + 细杆 + 大喇叭灯罩
+      const H = p.高_m, parts = []
+      parts.push({ geom: pcyl(0.14, 0.17, 0.06, 0, 0.03, 0, 16), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.018, 0.028, H - 0.42, 0, 0.06 + (H - 0.42) / 2, 0, 10), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.3, 0.19, 0.3, 0, H - 0.21, 0, 18), mat: PM.kayCream })
+      parts.push({ geom: pcyl(0.26, 0.26, 0.04, 0, H - 0.38, 0, 18), mat: PM.lampGlow })
+      return parts
+    },
+  },
+  {
+    key: 'tableLamp', 名称: '台灯', 适用: '房间/楼层', aliases: ['台灯'],
+    params: [{ k: '高_m', label: '高 m', def: 0.45, min: 0.25, max: 0.8, step: 0.05 }],
+    defSize: 0.4,
+    build(p, PM) { // KayKit 台灯：厚圆底座 + 细颈 + 小灯罩
+      const H = p.高_m, parts = []
+      parts.push({ geom: pcyl(0.13, 0.15, 0.07, 0, 0.035, 0, 16), mat: PM.woodDark })
+      parts.push({ geom: pcyl(0.018, 0.024, H - 0.2, 0, 0.07 + (H - 0.2) / 2, 0, 10), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.17, 0.11, 0.15, 0, H - 0.1, 0, 18), mat: PM.kayCream })
+      parts.push({ geom: pcyl(0.15, 0.15, 0.03, 0, H - 0.19, 0, 18), mat: PM.lampGlow })
+      return parts
+    },
+  },
+  {
+    key: 'stool', 名称: '凳子', 适用: '房间/楼层', aliases: ['凳子', '方凳', '板凳'],
+    params: [{ k: '座高_m', label: '座高 m', def: 0.45, min: 0.3, max: 0.6, step: 0.05 }],
+    defSize: 0.4,
+    build(p, PM) { // KayKit 凳：厚座面 + 四粗腿（椅子的无靠背版）
+      const sh = p.座高_m, parts = []
+      parts.push({ geom: pkbox(0.4, 0.09, 0.4, 0, sh - 0.045, 0, 0.018), mat: PM.wood })
+      for (const sx of [1, -1]) for (const sz of [1, -1]) parts.push({ geom: pkbox(0.07, sh - 0.09, 0.07, sx * 0.13, (sh - 0.09) / 2, sz * 0.13, 0.01), mat: PM.woodDark })
+      return parts
+    },
+  },
+  {
+    key: 'coffeeTable', 名称: '茶几', 适用: '房间/楼层', aliases: ['茶几', '矮桌'],
+    params: [{ k: '长_m', label: '长 m', def: 1.2, min: 0.6, max: 2.2 }, { k: '宽_m', label: '宽 m', def: 0.6, min: 0.35, max: 1 }],
+    defSize: 1.2,
+    build(p, PM) { // KayKit 矮桌：厚面板 + 两侧板腿
+      const L = p.长_m, W = p.宽_m, H = 0.42, parts = []
+      parts.push({ geom: pkbox(L, 0.09, W, 0, H - 0.045, 0, 0.02), mat: PM.wood })
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(0.08, H - 0.09, W - 0.06, sx * (L / 2 - 0.08), (H - 0.09) / 2, 0, 0.014), mat: PM.woodDark })
+      return parts
+    },
+  },
+  {
+    key: 'rug', 名称: '地毯', 适用: '房间/楼层', aliases: ['地毯', '毯子'],
+    params: [{ k: '长_m', label: '长 m', def: 2, min: 0.8, max: 5 }, { k: '宽_m', label: '宽 m', def: 1.4, min: 0.5, max: 3 }],
+    defSize: 2,
+    build(p, PM) { // KayKit 地毯：薄毯体 + 四边撞色包边
+      const L = p.长_m, W = p.宽_m, parts = []
+      parts.push({ geom: pkbox(L, 0.025, W, 0, 0.013, 0, 0.006), mat: PM.kayCream })
+      const b = 0.12, bt = 0.012
+      parts.push({ geom: pbox(L, bt, b, 0, 0.03, W / 2 - b / 2), mat: PM.kayFabric })
+      parts.push({ geom: pbox(L, bt, b, 0, 0.03, -(W / 2 - b / 2)), mat: PM.kayFabric })
+      parts.push({ geom: pbox(b, bt, W - 2 * b, L / 2 - b / 2, 0.03, 0), mat: PM.kayFabric })
+      parts.push({ geom: pbox(b, bt, W - 2 * b, -(L / 2 - b / 2), 0.03, 0), mat: PM.kayFabric })
+      return parts
+    },
+  },
+  {
+    key: 'photoFrame', 名称: '相框', 适用: '房间/楼层', aliases: ['相框', '相架', '摆台'],
+    params: [{ k: '宽_m', label: '宽 m', def: 0.4, min: 0.15, max: 0.8, step: 0.05 }, { k: '高_m', label: '高 m', def: 0.5, min: 0.15, max: 1, step: 0.05 }],
+    defSize: 0.4,
+    build(p, PM) { // KayKit 立式相框：木框 + 画面 + 后撑脚
+      const W = p.宽_m, H = p.高_m, parts = []
+      const t = Math.max(0.03, W * 0.09)
+      parts.push({ geom: pkbox(W, t, 0.04, 0, H - t / 2, 0, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(W, t, 0.04, 0, t / 2, 0, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(t, H - 2 * t, 0.04, W / 2 - t / 2, H / 2, 0, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(t, H - 2 * t, 0.04, -(W / 2 - t / 2), H / 2, 0, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(W - 2 * t, H - 2 * t, 0.02, 0, H / 2, 0.012, 0.004), mat: PM.fabric })
+      const leg = pbox(0.035, H * 0.62, 0.035, 0, H * 0.31, 0)
+      leg.rotateX(0.32)
+      leg.translate(0, 0, -0.09)
+      parts.push({ geom: leg, mat: PM.woodDark })
+      return parts
+    },
+  },
+  {
+    key: 'wallPicture', 名称: '挂画', 适用: '房间/楼层', aliases: ['挂画', '画框', '壁画', '装饰画'],
+    params: [{ k: '宽_m', label: '宽 m', def: 0.9, min: 0.3, max: 2.5, step: 0.05 }, { k: '高_m', label: '高 m', def: 0.6, min: 0.2, max: 1.8, step: 0.05 }],
+    defSize: 0.9,
+    build(p, PM) { // 墙面挂画：薄木框 + 画面（沿墙放置，旋转朝向墙外）
+      const W = p.宽_m, H = p.高_m, parts = []
+      const t = Math.max(0.04, W * 0.07), d = 0.04
+      parts.push({ geom: pkbox(d, t, W, 0, H - t / 2, 0, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(d, t, W, 0, t / 2, 0, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(d, H - 2 * t, t, 0, H / 2, W / 2 - t / 2, 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(d, H - 2 * t, t, 0, H / 2, -(W / 2 - t / 2), 0.008), mat: PM.woodDark })
+      parts.push({ geom: pkbox(d - 0.02, H - 2 * t, W - 2 * t, 0.004, H / 2, 0, 0.004), mat: PM.fabric })
+      return parts
+    },
+  },
+  {
+    key: 'cactusPot', 名称: '仙人掌盆栽', 适用: '房间/园区', aliases: ['仙人掌', '盆栽', '仙人球'],
+    params: [{ k: '高_m', label: '高 m', def: 0.6, min: 0.3, max: 1.2, step: 0.05 }, { k: '盆径_m', label: '盆径 m', def: 0.36, min: 0.2, max: 0.6, step: 0.02 }],
+    defSize: 0.5,
+    build(p, PM) { // KayKit 仙人掌：陶盆 + 主球 + 侧球簇
+      const H = p.高_m, D = p.盆径_m, parts = []
+      const potH = H * 0.34
+      parts.push({ geom: pcyl(D / 2, D * 0.38, potH, 0, potH / 2, 0, 14), mat: PM.terra })
+      parts.push({ geom: pcyl(D / 2 - 0.02, D / 2 - 0.02, 0.05, 0, potH - 0.025, 0, 14), mat: PM.terra })
+      const r0 = H * 0.24
+      const blob = (r, x, y, z) => { const s = new THREE.SphereGeometry(r, 10, 8); s.scale(1, 1.12, 1); s.translate(x, y, z); return s }
+      const top = potH + r0 * 0.9
+      parts.push({ geom: blob(r0, 0, top, 0), mat: PM.leaf })
+      parts.push({ geom: blob(r0 * 0.62, D * 0.28, top + r0 * 0.28, D * 0.12), mat: PM.leafDark })
+      parts.push({ geom: blob(r0 * 0.55, -D * 0.3, top + r0 * 0.14, -D * 0.08), mat: PM.leafDark })
+      if (H >= 0.45) parts.push({ geom: blob(r0 * 0.4, D * 0.05, top + r0 * 0.75, -D * 0.2), mat: PM.leaf })
+      return parts
+    },
+  },
+  {
+    key: 'bookshelf', 名称: '书架', 适用: '房间/楼层', aliases: ['书架', '书柜', '书橱'],
+    params: [{ k: '宽_m', label: '宽 m', def: 1.2, min: 0.6, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.8, min: 1.2, max: 2.2, step: 0.1 }, { k: '层数', label: '层数', def: 4, min: 3, max: 6, step: 1 }],
+    defSize: 1.2,
+    build(p, PM) { // KayKit 书架：两侧板 + 顶底板 + 层板 + 书脊排（四色轮转，保色不进染色白名单）
+      const W = p.宽_m, H = p.高_m, D = 0.32, n = Math.round(p.层数), parts = []
+      const t = 0.035
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, D, sx * (W / 2 - t / 2), H / 2, 0, 0.012), mat: PM.woodDark })
+      parts.push({ geom: pkbox(W, t, D, 0, H - t / 2, 0, 0.012), mat: PM.wood })
+      parts.push({ geom: pkbox(W, 0.09, D, 0, 0.045, 0, 0.012), mat: PM.wood })
+      const innerW = W - 2 * t, span = H - 0.09 - t, gap = span / n
+      const bookMats = [PM.bookA, PM.bookB, PM.bookC, PM.bookD]
+      for (let i = 1; i < n; i++) {
+        const y = 0.09 + gap * i
+        parts.push({ geom: pkbox(innerW, t, D - 0.04, 0, y, 0, 0.01), mat: PM.wood })
+        const maxH = Math.min(gap - t - 0.04, 0.26)
+        let x = -innerW / 2 + 0.03, bi = (i * 7) % 4 // 确定性书色轮转（无随机源）
+        while (x < innerW / 2 - 0.09) {
+          const bw = 0.03 + ((i * 13 + Math.round(x * 100)) % 3) * 0.008
+          const bh = maxH * (0.82 + ((i * 5 + Math.round(x * 50)) % 4) * 0.05)
+          parts.push({ geom: pbox(bw, bh, 0.2, x + bw / 2, y + t / 2 + bh / 2, 0.02), mat: bookMats[bi] })
+          x += bw + 0.004; bi = (bi + 1) % 4
+        }
+      }
+      return parts
+    },
+  },
+  {
+    key: 'tvStand', 名称: '电视柜', 适用: '房间/楼层', aliases: ['电视柜', '影音柜'],
+    params: [{ k: '长_m', label: '长 m', def: 1.5, min: 0.9, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 0.45, min: 0.35, max: 0.6, step: 0.05 }],
+    defSize: 1.5,
+    build(p, PM) { // KayKit 电视柜：四脚 + 长柜体 + 挑出顶板 + 双门（+Z 正面）
+      const L = p.长_m, H = p.高_m, W = 0.42, parts = []
+      const footH = 0.08
+      for (const sx of [1, -1]) for (const sz of [1, -1]) parts.push({ geom: pkbox(0.07, footH, 0.07, sx * (L / 2 - 0.1), footH / 2, sz * (W / 2 - 0.08), 0.012), mat: PM.woodDark })
+      const bodyB = footH, bodyT = H - 0.07
+      parts.push({ geom: pkbox(L - 0.05, bodyT - bodyB, W - 0.05, 0, (bodyT + bodyB) / 2, 0, 0.018), mat: PM.wood })
+      parts.push({ geom: pkbox(L, 0.07, W + 0.05, 0, H - 0.035, 0, 0.018), mat: PM.woodDark })
+      const doorW = (L - 0.2) / 2
+      for (const sx of [1, -1]) {
+        parts.push({ geom: pkbox(doorW, bodyT - bodyB - 0.06, 0.04, sx * (L / 4), (bodyT + bodyB) / 2, W / 2 - 0.045, 0.01), mat: PM.woodDark })
+        parts.push({ geom: pkbox(0.14, 0.025, 0.03, sx * (L / 4), (bodyT + bodyB) / 2, W / 2 - 0.02, 0.008), mat: PM.metalDark })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'sideTable', 名称: '边几', 适用: '房间/楼层', aliases: ['边几', '角几', '小圆桌'],
+    params: [{ k: '面径_m', label: '面径 m', def: 0.5, min: 0.35, max: 0.7, step: 0.05 }, { k: '高_m', label: '高 m', def: 0.55, min: 0.45, max: 0.7, step: 0.05 }],
+    defSize: 0.5,
+    build(p, PM) { // KayKit 边几：厚圆面 + 中柱 + 圆盘底座（轴对称无正面）
+      const D = p.面径_m, H = p.高_m, parts = []
+      parts.push({ geom: pcyl(D / 2, D / 2, 0.05, 0, H - 0.025, 0, 20), mat: PM.wood })
+      parts.push({ geom: pcyl(0.04, 0.05, H - 0.1, 0, (H - 0.1) / 2 + 0.05, 0, 12), mat: PM.woodDark })
+      parts.push({ geom: pcyl(D * 0.32, D * 0.36, 0.05, 0, 0.025, 0, 20), mat: PM.woodDark })
+      return parts
+    },
+  },
+  {
+    key: 'barStool', 名称: '吧椅', 适用: '房间/楼层', aliases: ['吧椅', '吧台椅', '高脚凳'],
+    params: [{ k: '座高_m', label: '座高 m', def: 0.75, min: 0.6, max: 0.9, step: 0.05 }],
+    defSize: 0.4,
+    build(p, PM) { // KayKit 吧椅：圆盘底座 + 粗柱 + 厚圆座 + 小靠背（+Z 正面，靠背在 −Z）
+      const sh = p.座高_m, parts = []
+      parts.push({ geom: pcyl(0.16, 0.19, 0.05, 0, 0.025, 0, 16), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.03, 0.035, sh - 0.1, 0, 0.05 + (sh - 0.1) / 2, 0, 12), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.19, 0.17, 0.07, 0, sh - 0.035, 0, 18), mat: PM.kayFabric })
+      parts.push({ geom: pkbox(0.26, 0.24, 0.05, 0, sh + 0.1, -(0.165), 0.018), mat: PM.kayFabric })
+      return parts
+    },
+  },
+  {
+    key: 'wallLamp', 名称: '壁灯', 适用: '房间/楼层', aliases: ['壁灯', '墙灯', '壁装灯'],
+    params: [{ k: '高_m', label: '高 m(绝对)', def: 2.2, min: 1.6, max: 3, step: 0.05 }, { k: '臂长_m', label: '臂长 m', def: 0.35, min: 0.2, max: 0.6, step: 0.05 }],
+    defSize: 0.4,
+    build(p, PM) { // KayKit 壁灯：贴墙底板 + 挑臂 + 下开口灯罩 + 发光盘（上墙件，正面 +X；位置[2]=安装标高，局部原点=安装点，几何不叠加标高）
+      const arm = p.臂长_m, parts = []
+      parts.push({ geom: pkbox(0.04, 0.22, 0.13, 0.02, 0, 0, 0.012), mat: PM.metalDark })
+      parts.push({ geom: pkbox(arm, 0.035, 0.05, 0.04 + arm / 2, 0.06, 0, 0.01), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.09, 0.13, 0.16, 0.04 + arm, -0.02, 0, 16), mat: PM.kayCream })
+      parts.push({ geom: pcyl(0.085, 0.085, 0.03, 0.04 + arm, -0.11, 0, 16), mat: PM.lampGlow })
+      return parts
+    },
+  },
+  { // 复杂异形摆件通道：几何来自内嵌 base64 的 GLB（JSON 存引用+变换，随文件自包含）
+    key: 'glb', 名称: 'GLB模型', 适用: '全层级（导入 .glb）', aliases: [], manualOnly: true,
+    params: [{ k: '目标尺寸_m', label: '目标尺寸 m(最长边)', def: 1.5, min: 0.1, max: 20, step: 0.1 }, { k: '缩放', label: '缩放', def: 1, min: 0.05, max: 10, step: 0.05 }, { k: '正面轴', label: '正面轴(模型正面所在局部轴)', def: '+Z', options: ['+X', '-X', '+Z', '-Z'] }],
+    defSize: 1.5,
+    build() { return [] }, // 几何由 buildProps 的 GLB 特判分支提供
+  },
+]
+const PROP_COLORS = ['红', '黄', '蓝', '绿', '白', '黑']
+const CAR_MAT_OF = { 红: 'plasticRed', 黄: 'plasticYellow', 蓝: 'plasticBlue', 绿: 'plasticGreen', 白: 'white', 黑: 'plasticBlack' }
+function genByName(name) {
+  const g = PROP_GENS.find((g) => g.key === name || g.名称 === name)
+  if (g) return g
+  const t = (window.__venaSpec && window.__venaSpec['摆件模板库'] || {})[name]
+  return t ? tplGen(t) : null
+}
+// 摆件模板库（JSON 模板件，P19 二期）：数据驱动生成器——GLB→tools/glb2tpl.py 转换的旋转体/盒体部件表
+function tplGen(t) {
+  return {
+    key: 'tpl:' + t.名称, 名称: t.名称, 适用: t.适用 || '房间', aliases: [],
+    defSize: t.defSize || 1,
+    params: [{ k: '目标尺寸_m', label: '目标尺寸 m', def: t.defSize || 1, min: 0.05, max: Math.max(1, (t.defSize || 1) * 4), step: 0.05 }],
+    build(p, PM) {
+      const s = (p.目标尺寸_m ?? t.defSize ?? 1) / (t.defSize || 1)
+      return t.部件.map((pt) => {
+        let mat = PM[pt.材质] || PM.ceramic
+        if (pt.颜色) { mat = mat.clone(); mat.color.set(pt.颜色) }
+        let g
+        if (pt.形 === 'cyl') g = pcyl(pt.r1 * s, pt.r2 * s, pt.h * s, 0, 0, 0)
+        else if (pt.形 === 'box') g = pbox(pt.w * s, pt.h * s, pt.d * s, 0, 0, 0)
+        else if (pt.形 === 'sph') g = psph(pt.r * s, 0, 0, 0)
+        else g = pcone(pt.r * s, pt.h * s, 0, 0, 0)
+        g.translate(pt.x * s, pt.y * s, pt.z * s)
+        return { geom: g, mat }
+      })
+    },
+  }
+}
+
+/* 正面轴注册表：道具自身正面所在的局部轴（null=轴对称无正面，旋转不影响朝向观感）
+ * 渲染器旋转语义：mesh.rotation.y = 旋转·π/180（世界系），规格 y北 → world −z；
+ * 「面朝罗盘方向 face(E东/S南/W西/N北)」→ 旋转字段值 的统一换算见 FRONT_ROT。
+ * 注意与 furnish_engine.mjs 的 rotFrontX/rotFrontZ 保持一致（引擎独立可跑 node，约定相同）。 */
+const GEN_FRONT = {
+  streetLamp: '+X', wallPicture: '+X', wallLamp: '+X', // 灯臂 / 画面 / 壁灯挑臂朝 +X
+  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
+}
+const GEN_WALL_MOUNT = new Set(['wallPicture', 'wallLamp']) // 上墙件：贴墙吸附时正面朝外；其余落地件正面朝内（背靠墙、面朝室内）
+const FRONT_ROT = { // 正面轴 × 面朝方向 → rotation.y（世界 +X东/+Z南；+X 正面件 rot=罗盘角，±Z 正面件 rot=90+罗盘角——2026-11-28 修正：±Z 行 E/W 原值写反致 E/W 朝向镜像两天，勿回退）
+  '+X': { E: 0, S: -90, W: 180, N: 90 },
+  '-X': { E: 180, S: 90, W: 0, N: -90 },
+  '+Z': { E: 90, S: 0, W: -90, N: 180 },
+  '-Z': { E: -90, S: 180, W: 90, N: 0 },
+}
+function rotForFacing(front, face) { const m = FRONT_ROT[front]; return (m && m[face]) || 0 }
+function genFront(rec) { // 摆件记录 → 正面轴；GLB 导入件取「正面轴」参数（glTF 惯例正面 +Z，可校准）
+  if (genByName(rec.类型)?.key === 'glb') return (rec.参数 && rec.参数['正面轴']) || '+Z'
+  return GEN_FRONT[genByName(rec.类型)?.key] || null
+}
+function genDefaults(gen) { const o = {}; for (const pd of gen.params) o[pd.k] = pd.def; return o }
+
+let propSeq = 1
+function newPropId() { return 'p' + propSeq++ + '-' + Math.random().toString(36).slice(2, 6) }
+
+// 摆件容器（与父子层级一致）：loc = {level:'park'|'building'|'floor'|'room', bid?, fidx?, ridx?}
+function propContainer(spec, loc) {
+  if (loc.level === 'park') return spec.园区 || null
+  const b = specB(spec)[loc.bid]
+  if (!b) return null
+  if (loc.level === 'building') return b
+  const f = floorsOf(b)[loc.fidx]
+  if (!f) return null
+  if (loc.level === 'floor') return f
+  return ((f.房间 || [])[loc.ridx]) || null
+}
+function propsOf(spec, loc) { const c = propContainer(spec, loc); if (!c) return []; c.摆件 = c.摆件 || []; return c.摆件 }
+function findProp(spec, loc, pid) { const arr = propsOf(spec, loc); const i = arr.findIndex((r) => r.id === pid); return i < 0 ? null : { rec: arr[i], idx: i, arr } }
+function locKey(loc) { // 容器标识：实例化分组粒度（同容器同签名才合并，聚焦虚化状态一致）
+  if (loc.level === 'park') return 'park'
+  if (loc.level === 'building') return 'b:' + loc.bid
+  if (loc.level === 'floor') return 'f:' + loc.bid + '/' + loc.fidx
+  return 'r:' + loc.bid + '/' + loc.fidx + '/' + loc.ridx
+}
+function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36) }
+function containerRect(spec, loc) { // 容器平面范围（规格坐标），用于默认落点与拖拽限位
+  if (loc.level === 'park') return { xmin: -60, ymin: -70, xmax: 40, ymax: 72 }
+  const b = specB(spec)[loc.bid]
+  if (!b) return { xmin: -10, ymin: -10, xmax: 10, ymax: 10 }
+  if (loc.level === 'building') return b.包围盒_m
+  const f = floorsOf(b)[loc.fidx]
+  if (loc.level === 'floor' || !f) return b.包围盒_m
+  const r = (f.房间 || [])[loc.ridx]
+  return r ? { xmin: r.定位_x_m, ymin: r.定位_y_m, xmax: r.定位_x_m + r.宽_m, ymax: r.定位_y_m + r.深_m } : b.包围盒_m
+}
+function containerFloorZ(spec, loc) { // 容器地坪标高（规格 z）
+  if (loc.level === 'park') return 0.025
+  const b = specB(spec)[loc.bid]
+  if (!b) return 0
+  if (loc.level === 'building') return b.墙底标高_m || 0
+  const f = floorsOf(b)[loc.fidx]
+  return f ? f.底标高_m : (b.墙底标高_m || 0)
+}
+function currentLoc() {
+  if (focus.level === 'park') return { level: 'park' }
+  if (focus.level === 'building') return { level: 'building', bid: focus.bid }
+  if (focus.level === 'floor') return { level: 'floor', bid: focus.bid, fidx: focus.fidx }
+  return { level: 'room', bid: focus.bid, fidx: focus.fidx, ridx: focus.ridx }
+}
+
+// 遍历全部摆件容器：fn(loc, container)
+function forEachPropArr(spec, fn) {
+  fn({ level: 'park' }, spec.园区)
+  for (const bid of Object.keys(specB(spec))) {
+    const b = specB(spec)[bid]
+    fn({ level: 'building', bid }, b)
+    floorsOf(b).forEach((f, fidx) => {
+      fn({ level: 'floor', bid, fidx }, f)
+      ;(f.房间 || []).forEach((r, ridx) => fn({ level: 'room', bid, fidx, ridx }, r))
+    })
+  }
+}
+
+// 解析全部 GLB 类型摆件（每次重建前重新解析：几何/材质随场景统一销毁，避免跨重建缓存与 dispose 冲突；40 KB GLB 解析约 2–5 ms）
+async function collectPropGLBs(spec) {
+  const map = new Map()
+  const jobs = []
+  forEachPropArr(spec, (loc, c) => {
+    for (const rec of c.摆件 || []) {
+      if ((genByName(rec.类型) || {}).key !== 'glb') continue
+      const b64 = rec.数据 && rec.数据.base64
+      if (!b64) continue
+      jobs.push((async () => {
+        try {
+          const buf = new Uint8Array(atob(b64).length)
+          const bin = atob(b64)
+          for (let i = 0; i < buf.length; i++) buf[i] = bin.charCodeAt(i)
+          const g = await new Promise((res, rej) => new GLTFLoader().parse(buf.buffer, '', res, rej))
+          const geoms = []
+          g.scene.updateMatrixWorld(true)
+          g.scene.traverse((o) => {
+            if (o.isMesh) {
+              const cl = o.geometry.clone()
+              cl.applyMatrix4(o.matrixWorld)
+              const mats = Array.isArray(o.material) ? o.material : [o.material]
+              geoms.push({ geom: cl, mat: mats[0] }) // 多材质取首组（一期简化）
+            }
+          })
+          const box = new THREE.Box3()
+          for (const p of geoms) { p.geom.computeBoundingBox(); box.union(p.geom.boundingBox) }
+          map.set(rec.id, { geoms, box })
+        } catch (e) { map.set(rec.id, { error: String((e && e.message) || e) }) }
+      })())
+    }
+  })
+  await Promise.all(jobs)
+  return map
+}
+
+// ArrayBuffer → base64（分块防栈溢出）
+function bufToBase64(buf) {
+  const u8 = new Uint8Array(buf)
+  let s = ''
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000))
+  return btoa(s)
+}
+
+// 把外部 .glb 导入为当前层级的摆件（base64 内嵌进 JSON，文件自包含、可保存/另存/导出 GLB 还原）
+async function importGLBProp(buf, name) {
+  const spec = window.__venaSpec
+  if (!spec) { toast('请先加载园区 JSON，再导入 GLB 摆件'); return }
+  pushHistory() // 导入前快照
+  if (buf.byteLength > 2 * 1024 * 1024) toast('GLB 较大（' + Math.round(buf.byteLength / 1024) + ' KB），内嵌进 JSON 会明显增加体积')
+  const loc = currentLoc()
+  const arr = propsOf(spec, loc)
+  const rect = containerRect(spec, loc), z0 = containerFloorZ(spec, loc)
+  arr.push({
+    id: newPropId(), 名称: String(name || 'GLB摆件').replace(/\.glb$/i, ''), 类型: 'GLB模型',
+    位置: [fmt((rect.xmin + rect.xmax) / 2), fmt((rect.ymin + rect.ymax) / 2), fmt(z0)],
+    旋转: 0, 参数: { 目标尺寸_m: 1.5, 缩放: 1 },
+    数据: { 来源: '内嵌base64', base64: bufToBase64(buf) },
+  })
+  markDirty()
+  await rebuild(spec, currentSource)
+  applyFocus(false)
+  toast('已导入 GLB 摆件：' + name)
+}
+
+// 渲染全部层级容器中的摆件 → { group, meshes }（meshes 为扁平拾取列表，含定位 userData）
+function buildProps(spec, glbMap) {
+  const PM = createPropMaterials()
+  const group = new THREE.Group()
+  group.name = '摆件'
+  const meshes = []
+  propInst.clear(); instGroups.clear()
+  const collect = [] // {rec, loc, sig, parts}
+  const unknownTypes = new Set() // 素材注册表缺口提示：JSON 里未登记的摆件类型
+  const tplCache = new Map() // 造型签名 → 模板部件 [{geom, mat}]（同签名共享几何/材质）
+  const addLoc = (loc) => {
+    for (const rec of propsOf(spec, loc)) {
+      const gen = genByName(rec.类型)
+      if (!gen) { unknownTypes.add(rec.类型 || '(空类型)'); continue }
+      const p = Object.assign({}, genDefaults(gen), rec.参数 || {})
+      // 签名：参数化 = 生成器+参数；GLB = 生成器+内容哈希+参数（不同文件即使参数同也不能共享模板）
+      const mo = rec.材质覆盖 && typeof rec.材质覆盖 === 'object' ? rec.材质覆盖 : null
+      const sig = gen.key === 'glb'
+        ? 'glb|' + (rec.数据 && rec.数据.base64 ? hashStr(rec.数据.base64) : 'x') + '|' + JSON.stringify(p) + (mo ? '|mo' + JSON.stringify(mo) : '')
+        : gen.key + '|' + JSON.stringify(p) + (mo ? '|mo' + JSON.stringify(mo) : '')
+      let parts = tplCache.get(sig)
+      if (!parts) {
+        if (gen.key === 'glb') { // GLB 特判：归一化到底部中心原点，最长边缩放到 目标尺寸 × 缩放
+          const cached = glbMap && glbMap.get(rec.id)
+          if (!cached || cached.error || !cached.geoms.length) continue
+          const size = cached.box.getSize(new THREE.Vector3())
+          const s = (p.目标尺寸_m / Math.max(size.x, size.y, size.z, 1e-6)) * p.缩放
+          const ctr = cached.box.getCenter(new THREE.Vector3())
+          parts = cached.geoms.map(({ geom, mat }) => {
+            const g = geom.clone()
+            g.scale(s, s, s)
+            g.translate(-ctr.x * s, -cached.box.min.y * s, -ctr.z * s)
+            return { geom: g, mat: mat.clone() }
+          })
+        } else parts = gen.build(p, PM)
+        if (mo) parts = applyMatOverride(parts, mo)
+        tplCache.set(sig, parts)
+      }
+      collect.push({ rec, loc, sig, parts })
+    }
+  }
+  addLoc({ level: 'park' })
+  for (const bid of Object.keys(specB(spec))) {
+    const b = specB(spec)[bid]
+    addLoc({ level: 'building', bid })
+    floorsOf(b).forEach((f, fidx) => {
+      addLoc({ level: 'floor', bid, fidx })
+      ;(f.房间 || []).forEach((r, ridx) => addLoc({ level: 'room', bid, fidx, ridx }))
+    })
+  }
+  if (unknownTypes.size) toast('已跳过未知素材类型：' + [...unknownTypes].slice(0, 3).join('、') + (unknownTypes.size > 3 ? ' 等共 ' + unknownTypes.size + ' 种' : '') + '（素材登记见 asset_registry.json）')
+  // 按「容器 + 签名」分组：组内多个实例 → 每部件一个 InstancedMesh（一排路灯/一片树只花一次绘制）
+  const byKey = new Map()
+  for (const it of collect) {
+    const key = locKey(it.loc) + '|' + it.sig
+    if (!byKey.has(key)) byKey.set(key, [])
+    byKey.get(key).push(it)
+  }
+  for (const [key, items] of byKey) {
+    const loc = items[0].loc
+    if (items.length === 1) { // 单例：普通网格
+      const { rec, parts } = items[0]
+      const [x, y, z] = rec.位置 || [0, 0, 0]
+      const rot = ((rec.旋转 || 0) * Math.PI) / 180
+      const pm = []
+      for (const part of parts) {
+        const mesh = new THREE.Mesh(part.geom, part.mat)
+        if (rec.颜色 && part.mat.userData.recolor) { mesh.material = part.mat.clone(); mesh.material.color.set(rec.颜色) } // 色彩通道：可染部件替换为风格色
+        mesh.position.set(x, z, -y)
+        mesh.rotation.y = rot
+        mesh.castShadow = true
+        mesh.receiveShadow = true
+        mesh.userData = { isProp: true, propId: rec.id, genKey: genByName(rec.类型).key, loc: Object.assign({}, loc) }
+        group.add(mesh); meshes.push(mesh); pm.push(mesh)
+      }
+      propInst.set(rec.id, { inst: false, meshes: pm })
+      continue
+    }
+    const ids = items.map((it) => it.rec.id)
+    const ims = []
+    for (const part of items[0].parts) {
+      const im = new THREE.InstancedMesh(part.geom, part.mat, items.length)
+      im.name = 'inst:' + (genByName(items[0].rec.类型).key)
+      im.castShadow = true; im.receiveShadow = true
+      im.frustumCulled = false // 实例可整体被拖出几何包围球，禁用整体视锥剔除
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+      im.userData = { isProp: true, isInstanced: true, loc: Object.assign({}, loc), ids }
+      ims.push(im); group.add(im); meshes.push(im)
+    }
+    items.forEach((it, i) => {
+      const [x, y, z] = it.rec.位置 || [0, 0, 0]
+      const rot = ((it.rec.旋转 || 0) * Math.PI) / 180
+      _pwM.compose(_pwV.set(x, z, -y), _pwQ.setFromEuler(_pwE.set(0, rot, 0)), _pwS)
+      for (const im of ims) im.setMatrixAt(i, _pwM)
+      propInst.set(it.rec.id, { inst: true, key, idx: i })
+    })
+    for (const im of ims) im.instanceMatrix.needsUpdate = true
+    // 色彩通道：可染部件（软包/塑料）逐实例替换为风格色——material 置白 + instanceColor=色值（未染色实例回退原色）
+    const tints = items.map((it) => it.rec.颜色 || null)
+    if (tints.some(Boolean)) {
+      const tc = new THREE.Color(); const oc = new THREE.Color()
+      ims.forEach((im, pi) => {
+        const part = items[0].parts[pi]
+        if (!part.mat.userData.recolor) return // 木器/金属/绿植保留质感
+        im.material = part.mat.clone(); im.material.color.set(0xffffff)
+        const origHex = part.mat.color.getHex()
+        for (let i = 0; i < items.length; i++) im.setColorAt(i, tints[i] ? tc.set(tints[i]) : oc.setHex(origHex))
+        im.instanceColor.needsUpdate = true
+      })
+    }
+    instGroups.set(key, { ids, ims, tpl: items[0].parts })
+  }
+  window.__venaPM = PM
+  return { group, meshes }
+}
+
+/* ---------------- 光线通道：灯具真光源 + 日光预设 + 夜景模式 ----------------
+ * 灯类摆件按 furnish_rules.json「灯具光源」注册表生成 Point/SpotLight；
+ * 可见性按聚焦层级（园区→本栋园区灯/楼栋下钻→本容器灯具），夜景模式点亮当前容器全部灯具。 */
+let lampLights = [] // [{ light, loc }]
+let nightMode = false
+let activeLightPreset = null // 风格包.通道取值.光线（一键陈设时激活）
+let curSun = null, curHemi = null
+
+function kelvinToColor(k) { // 色温→RGB（Tanner Helland 近似）
+  const t = Math.max(1000, Math.min(40000, k)) / 100
+  let r, g, b
+  r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592)
+  g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492)
+  b = t >= 66 ? 255 : (t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307)
+  const c = (v) => Math.max(0, Math.min(255, v)) / 255
+  return new THREE.Color(c(r), c(g), c(b))
+}
+
+function buildLampLights(spec, rules) {
+  lampLights = []
+  const reg = (rules && rules['灯具光源']) || {}
+  const addLoc = (loc) => {
+    for (const rec of propsOf(spec, loc)) {
+      const conf = reg[rec.类型]
+      if (!conf) continue
+      const h = (rec.参数 && (rec.参数['高度_m'] || rec.参数['高_m'])) || 1.8
+      const [x, y, z] = rec.位置 || [0, 0, 0]
+      const off = conf['高度偏移'] ?? 0.9
+      const color = kelvinToColor(conf['色温_K'] || 3000)
+      let light
+      if (conf['光源'] === 'spot') {
+        light = new THREE.SpotLight(color, conf['强度'] ?? 40, (conf['范围_m'] ?? 12) * 1.6, Math.PI / 3.2, 0.55, 1.4)
+        light.position.set(x, z + h * off, -y)
+        light.target.position.set(x, z, -y)
+        scene.add(light.target)
+      } else {
+        light = new THREE.PointLight(color, conf['强度'] ?? 20, conf['范围_m'] ?? 8, 1.7)
+        light.position.set(x, z + h * off, -y)
+      }
+      light.visible = false
+      light.userData.loc = Object.assign({}, loc)
+      scene.add(light)
+      lampLights.push(light)
+    }
+  }
+  addLoc({ level: 'park' })
+  for (const bid of Object.keys(specB(spec))) {
+    const b = specB(spec)[bid]
+    addLoc({ level: 'building', bid })
+    floorsOf(b).forEach((f, fidx) => {
+      addLoc({ level: 'floor', bid, fidx })
+      ;(f.房间 || []).forEach((r, ridx) => addLoc({ level: 'room', bid, fidx, ridx }))
+    })
+  }
+}
+
+function lampShouldShow(loc) { // 真光源可见性：白天全熄；夜景按聚焦层级点亮当前容器（园区灯常伴）
+  if (!nightMode) return false
+  const L = focus.level
+  if (loc.level === 'park') return true
+  if (L === 'park') return false
+  if (loc.bid !== focus.bid) return false
+  if (loc.level === 'building') return L === 'building'
+  if (loc.fidx !== focus.fidx) return false
+  if (loc.level === 'floor') return L === 'floor' || L === 'room'
+  return L === 'room' && loc.ridx === focus.ridx
+}
+
+function syncLampVisibility() {
+  for (const li of lampLights) li.visible = lampShouldShow(li.userData.loc)
+}
+
+function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜景态优先
+  activeLightPreset = preset || activeLightPreset
+  if (!curSun) return
+  if (nightMode) {
+    curSun.intensity = 0.22; curSun.color.set(0x8fa8d8) // 月光
+    curHemi.intensity = 0.28
+    scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
+  } else {
+    const k = (preset && preset['日光色温_K']) || 5500
+    curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
+    curHemi.intensity = 1.15
+    scene.background.set(0xc7d8e8); scene.fog.color.set(0xc7d8e8)
+  }
+  syncLampVisibility()
+}
+
+function setNightMode(on) {
+  nightMode = !!on
+  applyLightPreset(activeLightPreset)
+}
+
+/* ---------------- 自然语言 → 摆件参数（本地规则解析，不联网不用 AI） ----------------
+ * 支持：[数量]＋类型＋[高/长/宽/冠幅/直径/颜色]＋[沿道路|某栋四周|两栋之间|随机|默认容器内一排] */
+const PROP_PARAM_RX = {
+  '高度_m': /高(?:度)?\s*[:：]?\s*([\d.]+)\s*米?/,
+  '高_m': /高(?:度)?\s*[:：]?\s*([\d.]+)\s*米?/,
+  '长_m': /长(?:度)?\s*[:：]?\s*([\d.]+)\s*米?/,
+  '长度_m': /长(?:度)?\s*[:：]?\s*([\d.]+)\s*米?/,
+  '宽_m': /宽(?:度)?\s*[:：]?\s*([\d.]+)\s*米?/,
+  '臂长_m': /臂长\s*[:：]?\s*([\d.]+)\s*米?/,
+  '冠幅_m': /冠幅\s*[:：]?\s*([\d.]+)\s*米?/,
+  '直径_m': /直径\s*[:：]?\s*([\d.]+)\s*米?/,
+  '悬挂点高_m': /悬挂(?:点)?高?\s*[:：]?\s*([\d.]+)\s*米?/,
+  '座高_m': /座高\s*[:：]?\s*([\d.]+)\s*米?/,
+  '盆径_m': /盆径\s*[:：]?\s*([\d.]+)\s*米?/,
+  '靠背高_m': /靠背高\s*[:：]?\s*([\d.]+)\s*米?/,
+}
+function runPropCommand(text, loc) {
+  const spec = window.__venaSpec
+  if (!spec || !text) return 0
+  const t = String(text).trim()
+  if (!t) return 0
+  // 1. 类型（按别名长度降序，避免「长椅」被「椅」抢先；仅命令可生成的参数化类型）
+  const gens = PROP_GENS.filter((g) => !g.manualOnly).slice().sort((a, b) => Math.max(...b.aliases.map((x) => x.length)) - Math.max(...a.aliases.map((x) => x.length)))
+  let gen = null
+  for (const g of gens) { if (g.aliases.some((al) => t.includes(al))) { gen = g; break } }
+  if (!gen) { toast('未能识别摆件类型，可用：' + PROP_GENS.map((g) => g.名称).join('/')); return 0 }
+  // 各分支的 rot 语义 = 罗盘朝向角（0东 90北，+X 正面件直接用）；有正面轴的件按 FRONT_ROT 换算
+  const front = GEN_FRONT[gen.key] || null
+  const compass2rot = (compassRot) => {
+    if (!front) return compassRot
+    const norm = ((compassRot % 360) + 360) % 360
+    const face = norm === 0 ? 'E' : norm === 90 ? 'N' : norm === 180 ? 'W' : norm === 270 ? 'S' : null
+    if (face) return rotForFacing(front, face)
+    const e0 = FRONT_ROT[front].E // 任意角线性式：±X 轴 rot=e0+θ，±Z 轴 rot=e0−θ（表的四点拟合）
+    return e0 + (front[1] === 'Z' ? -compassRot : compassRot)
+  }
+  // 2. 参数（尺寸/颜色/开关）
+  const params = {}
+  for (const pd of gen.params) {
+    if (pd.k === '颜色') { const cm = t.match(/红|黄|蓝|绿|白|黑/); if (cm && PROP_COLORS.includes(cm[0])) params[pd.k] = cm[0] }
+    else if (pd.k === '双挑臂') { if (t.includes('双挑') || t.includes('双臂')) params[pd.k] = 1 }
+    else if (pd.k === '针叶') { if (t.includes('松树') || t.includes('针叶')) params[pd.k] = 1 }
+    else { const rx = PROP_PARAM_RX[pd.k]; if (rx) { const mm = t.match(rx); if (mm) params[pd.k] = fmt(parseFloat(mm[1])) } }
+  }
+  // 3. 数量与间距
+  let count = null, spacing = null
+  let m = t.match(/(\d+)\s*[盏棵把张个辆组株排间套]/); if (m) count = parseInt(m[1], 10)
+  m = t.match(/每隔\s*([\d.]+)\s*米/); if (m) spacing = parseFloat(m[1])
+  // 4. 落位
+  const B = specB(spec)
+  const z0 = containerFloorZ(spec, loc)
+  const rect = containerRect(spec, loc)
+  const out = []
+  const mk = (x, y, rot, z) => out.push({
+    id: newPropId(), 名称: gen.名称 + (out.length + 1), 类型: gen.名称,
+    位置: [fmt(x), fmt(y), fmt(z != null ? z : z0)], 旋转: fmt(compass2rot(rot)), 参数: Object.assign({}, params),
+  })
+  const ring = (bb, n, inset, zBase) => {
+    const per = 2 * ((bb.xmax - bb.xmin) + (bb.ymax - bb.ymin))
+    const step = spacing || Math.max(per / Math.max(n, 1), 1.2)
+    const edges = [
+      { x0: bb.xmin, y0: bb.ymin - inset, dx: 1, dy: 0, len: bb.xmax - bb.xmin, rot: -90 },
+      { x0: bb.xmax + inset, y0: bb.ymin, dx: 0, dy: 1, len: bb.ymax - bb.ymin, rot: 0 },
+      { x0: bb.xmax, y0: bb.ymax + inset, dx: -1, dy: 0, len: bb.xmax - bb.xmin, rot: 90 },
+      { x0: bb.xmin - inset, y0: bb.ymax, dx: 0, dy: -1, len: bb.ymax - bb.ymin, rot: 180 },
+    ]
+    let pts = []
+    for (const e of edges) {
+      const k = Math.max(1, Math.floor(e.len / step))
+      for (let i = 0; i <= k; i++) pts.push({ x: e.x0 + e.dx * Math.min(i * step, e.len), y: e.y0 + e.dy * Math.min(i * step, e.len), rot: e.rot })
+    }
+    if (pts.length > n) { const sel = []; for (let i = 0; i < n; i++) sel.push(pts[Math.floor((i * pts.length) / n)]); pts = sel }
+    pts.forEach((p) => mk(p.x, p.y, p.rot, zBase))
+  }
+  const bIds = [...t.matchAll(/([A-Za-z]\d?)\s*栋/g)].map((mm) => mm[1].toUpperCase()).filter((id) => B[id])
+  const hasRing = /四周|周边|周围|一圈/.test(t)
+  const hasRoad = /沿|路边|路旁|道路|两侧|两边|一排/.test(t) && loc.level === 'park'
+  const hasRand = /随机|散布|散置/.test(t)
+  if (t.includes('之间') && bIds.length >= 2) { // 两栋之间排一列
+    const b0 = B[bIds[0]].包围盒_m, b1 = B[bIds[1]].包围盒_m
+    const c0 = [(b0.xmin + b0.xmax) / 2, (b0.ymin + b0.ymax) / 2], c1 = [(b1.xmin + b1.xmax) / 2, (b1.ymin + b1.ymax) / 2]
+    const dist = Math.hypot(c1[0] - c0[0], c1[1] - c0[1])
+    const n = count || Math.max(2, Math.floor(dist / (spacing || 6)))
+    const rot = (Math.atan2(c1[1] - c0[1], c1[0] - c0[0]) * 180) / Math.PI
+    for (let i = 0; i < n; i++) { const s = n === 1 ? 0.5 : i / (n - 1); mk(c0[0] + (c1[0] - c0[0]) * s, c0[1] + (c1[1] - c0[1]) * s, rot) }
+  } else if (hasRing && bIds.length) { // 某栋四周
+    ring(B[bIds[0]].包围盒_m, count || Math.max(6, Math.round((B[bIds[0]].包围盒_m.xmax - B[bIds[0]].包围盒_m.xmin) / (spacing || 4))), 1.5, B[bIds[0]].墙底标高_m || 0)
+  } else if (hasRing && loc.level !== 'park') { // 当前容器四周
+    ring(rect, count || 6, 0.6, z0)
+  } else if (hasRoad) { // 沿道路（取沥青路的两个长边，间距/数量控制）
+    const roads = (specSite(spec).道路及硬质空地 || []).filter((r) => r.材质 === 'asphalt')
+    let pts = []
+    for (const rd of roads) {
+      const [x0, y0, x1, y1] = rd.矩形_m
+      const alongX = x1 - x0 >= y1 - y0
+      const edges = alongX
+        ? [{ x0, y0: y0 - 0.8, dx: 1, dy: 0, len: x1 - x0, rot: -90 }, { x0, y0: y1 + 0.8, dx: 1, dy: 0, len: x1 - x0, rot: 90 }]
+        : [{ x0: x0 - 0.8, y0, dx: 0, dy: 1, len: y1 - y0, rot: 180 }, { x0: x1 + 0.8, y0, dx: 0, dy: 1, len: y1 - y0, rot: 0 }]
+      for (const e of edges) {
+        const step = spacing || 8
+        for (let d = 1; d < e.len - 0.5; d += step) pts.push({ x: e.x0 + e.dx * d, y: e.y0 + e.dy * d, rot: e.rot })
+      }
+    }
+    if (count != null) pts = pts.slice(0, count)
+    if (!pts.length) pts = [{ x: (rect.xmin + rect.xmax) / 2, y: rect.ymin + 1, rot: -90 }]
+    pts.forEach((p) => mk(p.x, p.y, p.rot))
+  } else if (hasRand) { // 容器内随机散布
+    const n = count || 5
+    for (let i = 0; i < n; i++) mk(rect.xmin + 1 + Math.random() * (rect.xmax - rect.xmin - 2), rect.ymin + 1 + Math.random() * (rect.ymax - rect.ymin - 2), Math.floor(Math.random() * 4) * 90)
+  } else { // 默认：容器长轴方向居中一排
+    const n = count || 1
+    const alongX = rect.xmax - rect.xmin >= rect.ymax - rect.ymin
+    const len = alongX ? rect.xmax - rect.xmin : rect.ymax - rect.ymin
+    const step = spacing || Math.max(gen.defSize + 0.6, 1.2)
+    const total = step * (n - 1)
+    const mid = [(rect.xmin + rect.xmax) / 2, (rect.ymin + rect.ymax) / 2]
+    for (let i = 0; i < n; i++) {
+      const s = -total / 2 + i * step
+      mk(alongX ? mid[0] + s : mid[0], alongX ? mid[1] : mid[1] + s, alongX ? 0 : 90)
+    }
+  }
+  if (!out.length) return 0
+  if (out.length > 100) out.length = 100
+  const arr = propsOf(spec, loc)
+  for (const rec of out) arr.push(rec)
+  return out.length
+}
+
+/* ---------------- 父子层级（园区 → 建筑 → 楼层 → 房间/走廊） ---------------- */
+function specB(spec) { return spec.园区 ? spec.园区.建筑 : spec.建筑 } // 兼容新旧格式
+function specSite(spec) { return spec.园区 ? spec.园区.场地 : spec.场地 }
+function floorsOf(b) { return b.楼层 || [] }
+
+function pointInPoly(x, y, poly) {
+  let inside = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+function rectOk(poly, x0, y0, x1, y1, inset = 0.06) {
+  const pts = [[x0 + inset, y0 + inset], [x1 - inset, y0 + inset], [x0 + inset, y1 - inset], [x1 - inset, y1 - inset],
+    [(x0 + x1) / 2, (y0 + y1) / 2], [x0 + inset, (y0 + y1) / 2], [x1 - inset, (y0 + y1) / 2]]
+  return pts.every(([px, py]) => pointInPoly(px, py, poly))
+}
+// 与 migrate_hierarchy.py 同算法：每层楼随意生成 2 房间 + 1 走廊（走廊沿长边居中，矩形自动收缩到轮廓内）
+function defaultFloorRooms(poly) {
+  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1])
+  const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys)
+  const m = 0.3, cw = 1.8
+  const alongX = (xmax - xmin) >= (ymax - ymin)
+  const fit = (rect, axis, dir) => {
+    let [x0, y0, x1, y1] = rect
+    if (rectOk(poly, x0, y0, x1, y1)) return rect
+    if (axis === 'y') {
+      const full = y1 - y0
+      for (let k = 1; k <= 24; k++) {
+        const d = full * 0.02 * k
+        const ny0 = dir === 'up' ? y0 + d : y0, ny1 = dir === 'up' ? y1 : y1 - d
+        if (rectOk(poly, x0, ny0, x1, ny1)) return [x0, ny0, x1, ny1]
+      }
+      for (let k = 1; k <= 39; k++) {
+        const d = (x1 - x0) * 0.02 * k
+        if (rectOk(poly, x0 + d, y0, x1 - d, y1)) return [x0 + d, y0, x1 - d, y1]
+      }
+    } else {
+      const full = x1 - x0
+      for (let k = 1; k <= 24; k++) {
+        const d = full * 0.02 * k
+        const nx0 = dir === 'right' ? x0 + d : x0, nx1 = dir === 'right' ? x1 : x1 - d
+        if (rectOk(poly, nx0, y0, nx1, y1)) return [nx0, y0, nx1, y1]
+      }
+      for (let k = 1; k <= 39; k++) {
+        const d = (y1 - y0) * 0.02 * k
+        if (rectOk(poly, x0, y0 + d, x1, y1 - d)) return [x0, y0 + d, x1, y1 - d]
+      }
+    }
+    return rect
+  }
+  let cor, r1, r2
+  if (alongX) {
+    const cy = (ymin + ymax) / 2
+    cor = [xmin + m, cy - cw / 2, xmax - m, cy + cw / 2]
+    r1 = fit([xmin + m, ymin + m, xmax - m, cy - cw / 2], 'y', 'up')
+    r2 = fit([xmin + m, cy + cw / 2, xmax - m, ymax - m], 'y', 'down')
+  } else {
+    const cx = (xmin + xmax) / 2
+    cor = [cx - cw / 2, ymin + m, cx + cw / 2, ymax - m]
+    r1 = fit([xmin + m, ymin + m, cx - cw / 2, ymax - m], 'x', 'right')
+    r2 = fit([cx + cw / 2, ymin + m, xmax - m, ymax - m], 'x', 'left')
+  }
+  const mk = (name, type, [x0, y0, x1, y1]) => ({
+    名称: name, 类型: type, 定位_x_m: fmt(x0), 定位_y_m: fmt(y0),
+    宽_m: fmt(Math.max(x1 - x0, 0.4)), 深_m: fmt(Math.max(y1 - y0, 0.4)),
+    门洞: { 宽_m: 0.9, 高_m: 2.05 },
+  })
+  return [mk('房间1', '房间', r1), mk('走廊', '走廊', cor), mk('房间2', '房间', r2)]
+}
+const CN_NUM = '零一二三四五六七八九十'
+function defaultFloors(b) {
+  const base = b.墙底标高_m, tops = b.楼板标高_m || [], n = b.层数
+  const arr = []
+  let prev = base
+  for (let i = 0; i < n; i++) {
+    let top = i < tops.length ? tops[i] : b.檐口标高_m
+    if (i === n - 1) top = b.檐口标高_m
+    arr.push({
+      名称: (i + 1 < 11 ? CN_NUM[i + 1] : String(i + 1)) + '层',
+      底标高_m: fmt(prev), 层高_m: fmt(top - prev),
+      房间: defaultFloorRooms(b.轮廓多边形_m),
+    })
+    prev = top
+  }
+  return arr
+}
+// 加载时确保父子层级存在（旧格式文件自动迁移到内存中）
+function ensureHierarchy(spec) {
+  if (!spec.园区) {
+    const park = { 名称: '维纳乐园' }
+    park.建筑 = spec.建筑 || {}
+    if (spec.场地) park.场地 = spec.场地
+    delete spec.建筑; delete spec.场地
+    spec.园区 = park
+  }
+  const B = specB(spec)
+  for (const id of Object.keys(B)) {
+    const b = B[id]
+    if (!b.楼层 || !b.楼层.length) b.楼层 = defaultFloors(b)
+  }
+  return spec
+}
+
+/* ---------------- 标注 ---------------- */
+function makeLabel(text, x, y, z) {
+  const cv = document.createElement('canvas')
+  cv.width = 256; cv.height = 160
+  const ctx = cv.getContext('2d')
+  ctx.fillStyle = 'rgba(20,26,34,0.72)'
+  ctx.beginPath(); ctx.roundRect(28, 20, 200, 120, 26); ctx.fill()
+  ctx.fillStyle = '#fff'
+  ctx.font = 'bold 84px system-ui, sans-serif'
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+  ctx.fillText(text, 128, 84)
+  const tex = new THREE.CanvasTexture(cv)
+  tex.colorSpace = THREE.SRGBColorSpace
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true }))
+  sp.scale.set(4.2, 2.6, 1)
+  sp.position.set(x, y, z)
+  return sp
+}
+const LABEL_POS = {
+  A: [-11.879, 10.2, 51.682], B: [-40.923, 16.9, -40.529], B1: [-38.263, 15.7, -61.316],
+  C: [-2.355, 10.7, -61.21], C1: [26.873, 5.7, -61.2], D: [-50.56, 6.7, 12.8],
+  E1: [14.074, 5.2, 28.457], E2: [22.922, 5.2, 28.457], F: [25.996, 5.6, -16.785],
+}
+
+/* ---------------- 轨道控制（自实现，无依赖） ---------------- */
+function createOrbit(camera, dom) {
+  const target = new THREE.Vector3(-8, 2, -5)
+  const HOME = { pos: camera.position.clone(), tgt: target.clone() }
+  let theta = Math.atan2(camera.position.x - target.x, camera.position.z - target.z)
+  let phi = Math.acos((camera.position.y - target.y) / camera.position.distanceTo(target))
+  let dist = camera.position.distanceTo(target)
+  const MIN_PHI = 0.06, MAX_PHI = Math.PI / 2 - 0.02
+  let dragging = false, panning = false, lx = 0, ly = 0
+  const pointers = new Map()
+  let pinchDist = 0
+  function apply() {
+    phi = Math.min(MAX_PHI, Math.max(MIN_PHI, phi))
+    dist = Math.max(3, Math.min(600, dist))
+    camera.position.set(
+      target.x + dist * Math.sin(phi) * Math.sin(theta),
+      target.y + dist * Math.cos(phi),
+      target.z + dist * Math.sin(phi) * Math.cos(theta),
+    )
+    camera.lookAt(target)
+  }
+  dom.addEventListener('pointerdown', (e) => {
+    dom.setPointerCapture(e.pointerId)
+    pointers.set(e.pointerId, [e.clientX, e.clientY])
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()]
+      pinchDist = Math.hypot(a[0] - b[0], a[1] - b[1])
+    }
+    dragging = true; panning = e.button === 2 || e.shiftKey
+    lx = e.clientX; ly = e.clientY
+  })
+  dom.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return
+    pointers.set(e.pointerId, [e.clientX, e.clientY])
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()]
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1])
+      if (pinchDist > 0) dist *= pinchDist / d
+      pinchDist = d
+      apply()
+      return
+    }
+    const dx = e.clientX - lx, dy = e.clientY - ly
+    lx = e.clientX; ly = e.clientY
+    if (panning) {
+      const s = dist / dom.clientHeight * 1.4
+      const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd)
+      const right = new THREE.Vector3().crossVectors(fwd, camera.up).normalize()
+      target.addScaledVector(right, -dx * s)
+      target.y += dy * s
+      const flat = new THREE.Vector3(fwd.x, 0, fwd.z).normalize()
+      target.addScaledVector(flat, dy * s)
+    } else {
+      theta -= dx * 0.005
+      phi -= dy * 0.005
+    }
+    apply()
+  })
+  const up = (e) => { pointers.delete(e.pointerId); if (!pointers.size) { dragging = false; panning = false } }
+  dom.addEventListener('pointerup', up)
+  dom.addEventListener('pointercancel', up)
+  dom.addEventListener('wheel', (e) => { e.preventDefault(); dist *= Math.pow(1.0011, e.deltaY); apply() }, { passive: false })
+  dom.addEventListener('contextmenu', (e) => e.preventDefault())
+  apply()
+  return {
+    apply, target,
+    home() { camera.position.copy(HOME.pos); target.copy(HOME.tgt); theta = Math.atan2(HOME.pos.x - target.x, HOME.pos.z - target.z); phi = Math.acos((HOME.pos.y - target.y) / HOME.pos.distanceTo(target)); dist = HOME.pos.distanceTo(target); apply() },
+    flyTo(pos, tgt) { camera.position.set(...pos); if (tgt) target.set(...tgt); theta = Math.atan2(camera.position.x - target.x, camera.position.z - target.z); phi = Math.acos(Math.min(1, (camera.position.y - target.y) / camera.position.distanceTo(target))); dist = camera.position.distanceTo(target); apply() },
+  }
+}
+
+/* ---------------- 主程序 ---------------- */
+let renderer, scene, camera, orbit, raycaster, currentSource = ''
+let fileHandle = null // 通过系统选择器/拖入获得的文件句柄（可直接覆盖保存）
+let buildings = [], hoverHelper = null, selectHelper = null
+let propMeshes = [] // 摆件渲染对象扁平列表（拾取用；元素为 Mesh 或 InstancedMesh）
+const instGroups = new Map() // 实例化组：key(locKey|sig) → { ids:[pid], ims:[InstancedMesh], tpl:[{geom,mat}] }
+const propInst = new Map() // 摆件 → 渲染绑定：pid → { inst:false, meshes:[Mesh] } | { inst:true, key, idx }
+const _pwM = new THREE.Matrix4(), _pwV = new THREE.Vector3(), _pwQ = new THREE.Quaternion(), _pwE = new THREE.Euler(), _pwS = new THREE.Vector3(1, 1, 1)
+let selectedProp = null // 选中的摆件 { pid, loc }
+// 父子层级导航状态：park → building → floor → room
+let focus = { level: 'park' }
+
+function toast(msg) {
+  const el = $('toast')
+  el.textContent = msg
+  el.style.opacity = '1'
+  clearTimeout(toast._t)
+  toast._t = setTimeout(() => { el.style.opacity = '0' }, 2500)
+}
+
+function loadSpecFromEmbedded() {
+  const el = document.getElementById('spec-data')
+  return JSON.parse(el.textContent)
+}
+
+// furnish 规则（build.mjs 内嵌 furnish_rules.json）；一键陈设用
+let FURNISH_RULES = null
+function loadFurnishRules() {
+  const el = document.getElementById('furnish-rules')
+  if (!el) return
+  try { FURNISH_RULES = JSON.parse(el.textContent) } catch (e) { console.warn('[furnish] 规则解析失败', e) }
+}
+
+// 素材注册表（build.mjs 内嵌 asset_registry.json）；素材登记与缺口提示
+let ASSET_REG = null
+function loadAssetRegistry() {
+  const el = document.getElementById('asset-registry')
+  if (!el) return
+  try { ASSET_REG = JSON.parse(el.textContent) } catch (e) { console.warn('[asset] 素材注册表解析失败', e) }
+}
+
+// 一键陈设：内嵌 furnish 引擎按房间功能模板摆放（幂等，重跑先清本层 eng- 旧件）
+function runFurnish(style) {
+  const spec = window.__venaSpec
+  if (!spec) return Promise.resolve(0)
+  if (!window.FurnishEngine || !FURNISH_RULES) { toast('陈设引擎未内嵌（需重新构建渲染器）'); return Promise.resolve(0) }
+  if (focus.level !== 'floor' || focus.fidx == null || !focus.bid) { toast('请先进入某个楼层'); return Promise.resolve(0) }
+  pushHistory()
+  let res
+  try {
+    res = window.FurnishEngine.planFloor(spec, FURNISH_RULES, { building: focus.bid, floor: focus.fidx, style: style || 'minimal', apply: true })
+  } catch (e) { toast('陈设失败：' + e.message); return Promise.resolve(0) }
+  markDirty()
+  return rebuild(window.__venaSpec, currentSource).then(() => {
+    applyFocus(false)
+    const lp = style && style['通道取值'] && style['通道取值']['光线']
+    if (lp) applyLightPreset(lp) // 光线通道：风格包日光预设（色温→太阳色）
+    const st = res.style && !res.style.skipped ? ` · 染色 ${res.style.colored}` + (res.style.cleared ? `/恢复 ${res.style.cleared}` : '') : ''
+    const w = res.warnings && res.warnings.length ? ` · ⚠ ${res.warnings.length} 条警告` : ''
+    toast(`✨ 已陈设 ${res.placed} 件（${focus.bid} 栋 · 风格 ${style || 'minimal'}）${st}${w}`)
+    console.log('[furnish]\n' + (res.report || []).join('\n'))
+    for (const ww of (res.warnings || [])) console.warn('[furnish] ⚠ ' + ww)
+    return res.placed
+  })
+}
+// 读取 + 解析（JSON 文本 或 GLB 二进制：取 JSON chunk 里 extras.维纳乐园参数），分段计时（用于状态栏展示读取速度）
+function loadSpecFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const t0 = performance.now()
+    const rd = new FileReader()
+    rd.onload = () => {
+      const readMs = performance.now() - t0
+      const t1 = performance.now()
+      try {
+        const buf = rd.result
+        const head = new Uint8Array(buf, 0, 4)
+        let spec
+        if (head[0] === 0x67 && head[1] === 0x6c && head[2] === 0x54 && head[3] === 0x46) { // 'glTF'
+          const dv = new DataView(buf)
+          const jsonLen = dv.getUint32(12, true)
+          const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)))
+          spec = gltf.extras && gltf.extras.维纳乐园参数
+          if (!spec) { resolve({ glbProp: { buf, name: file.name } }); return } // 非本渲染器导出 → 走摆件导入
+        } else {
+          spec = JSON.parse(new TextDecoder().decode(buf))
+        }
+        resolve({ spec, readMs, parseMs: performance.now() - t1 })
+      } catch (e) { reject(e instanceof Error ? e : new Error('解析失败：' + ((e && e.message) || e))) }
+    }
+    rd.onerror = () => reject(new Error('文件读取失败'))
+    rd.readAsArrayBuffer(file)
+  })
+}
+
+function disposeScene() {
+  scene.traverse((o) => {
+    if (o.isInstancedMesh) o.dispose() // 释放实例矩阵 GPU 缓冲
+    o.geometry && o.geometry.dispose()
+    const mats = [].concat(o.material || [])
+    for (const m of mats) { m.map && m.map.dispose(); m.dispose() }
+  })
+  scene.clear()
+  buildings = []
+  propMeshes = []
+  if (hoverHelper) { scene.remove(hoverHelper); hoverHelper = null }
+  if (selectHelper) { scene.remove(selectHelper); selectHelper = null }
+  $('info').style.display = 'none'
+}
+
+function buildScene(spec, glbMap) {
+  const t0 = performance.now()
+  scene.background = new THREE.Color(0xc7d8e8)
+  scene.fog = new THREE.Fog(0xc7d8e8, 350, 900)
+
+  const hemi = new THREE.HemisphereLight(0xeaf2ff, 0x6a6a58, 1.15)
+  const sun = new THREE.DirectionalLight(0xfff2dd, 2.4)
+  sun.position.set(90, 130, 60)
+  sun.castShadow = true
+  sun.shadow.mapSize.set(4096, 4096)
+  sun.shadow.camera.left = -160; sun.shadow.camera.right = 160
+  sun.shadow.camera.top = 160; sun.shadow.camera.bottom = -160
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 500
+  sun.shadow.camera.updateProjectionMatrix()
+  sun.shadow.normalBias = 0.05
+  scene.add(hemi, sun, sun.target)
+  curSun = sun; curHemi = hemi // 光线通道：日光预设/夜景模式需要句柄
+
+  const M = createMaterials(spec)
+  scene.add(buildSite(spec, M))
+
+  const total = { n: 0, expected: (spec.门窗 && spec.门窗.记录.length) || 0 }
+  const ids = Object.keys(specB(spec))
+  const bgroup = new THREE.Group()
+  bgroup.name = '建筑群'
+  for (const id of ids) {
+    const g = buildBuilding(id, spec, M)
+    const rg = buildRooms(id, spec, M)
+    g.add(rg)
+    g.userData.roomGroup = rg
+    total.n += g.userData.openingCount
+    bgroup.add(g)
+    buildings.push(g)
+  }
+  scene.add(bgroup)
+  window.__venaM = M
+  const pr = buildProps(spec, glbMap) // 摆件：JSON 参数 → 现场编译几何，全层级渲染（GLB 类型走内嵌二进制）
+  scene.add(pr.group)
+  propMeshes = pr.meshes
+
+  const labels = new THREE.Group()
+  labels.name = '楼栋标注'
+  for (const id of ids) {
+    const p = LABEL_POS[id]
+    if (p) labels.add(makeLabel(id, p[0], p[1], p[2]))
+  }
+  labels.visible = $('chk-labels').checked
+  scene.add(labels)
+  window.__venaLabels = labels
+
+  buildLampLights(spec, FURNISH_RULES) // 光线通道：灯具真光源（可见性由聚焦层级+夜景模式控制）
+  applyLightPreset(activeLightPreset) // 重建后恢复日光预设/夜景态
+
+  const ms = Math.round(performance.now() - t0)
+  $('status').textContent = `${ids.length} 栋建筑 · 洞口 ${total.n}/${total.expected} · 构建 ${ms} ms`
+  return ms
+}
+
+function onResize() {
+  const w = window.innerWidth, h = window.innerHeight
+  camera.aspect = w / h
+  camera.updateProjectionMatrix()
+  renderer.setSize(w, h)
+}
+
+// 按当前层级拾取：园区→建筑；建筑→楼板；楼层→房间/走廊
+function pickSel(clientX, clientY) {
+  const rect = renderer.domElement.getBoundingClientRect()
+  const ndc = new THREE.Vector2(
+    ((clientX - rect.left) / rect.width) * 2 - 1,
+    -((clientY - rect.top) / rect.height) * 2 + 1,
+  )
+  raycaster.setFromCamera(ndc, camera)
+  const meshes = []
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.visible || meshState(o) !== 'on') return
+    if (o.userData.isProp) { meshes.push(o); return } // 摆件优先拾取（层级内任意位置）
+    if (focus.level === 'park' && !o.userData.isRoom) meshes.push(o)
+    else if (focus.level === 'building' && o.userData.part === 'slab') meshes.push(o)
+    else if ((focus.level === 'floor' || focus.level === 'room') && o.userData.isRoom) meshes.push(o)
+  })
+  const hits = raycaster.intersectObjects(meshes, false)
+  if (!hits.length) return null
+  const ud = hits[0].object.userData
+  if (ud.isProp) return { kind: 'prop', pid: ud.propId, loc: ud.loc }
+  if (focus.level === 'park') return ud.buildingId ? { kind: 'building', id: ud.buildingId } : null
+  if (focus.level === 'building') return ud.part === 'slab' ? { kind: 'floor', fidx: ud.floorIdx } : null
+  if (ud.isRoom) return { kind: 'room', fidx: ud.floorIdx, ridx: ud.roomIdx }
+  return null
+}
+
+function focusTarget() {
+  if (focus.level === 'park') return null
+  const g = buildings.find((b) => b.userData.buildingId === focus.bid)
+  if (!g) return null
+  if (focus.level === 'building') return g
+  if (focus.level === 'floor') {
+    let slab = null
+    g.traverse((o) => { if (!slab && o.isMesh && o.userData.part === 'slab' && o.userData.floorIdx === focus.fidx) slab = o })
+    return slab || g
+  }
+  const rg = g.userData.roomGroup
+  return (rg && rg.children.find((m) => m.userData.floorIdx === focus.fidx && m.userData.roomIdx === focus.ridx)) || g
+}
+
+// 聚焦状态分类：on 保留实体 / ghost 高强度虚化 / off 隐藏（仅园区级隐藏房间）
+function meshState(o) {
+  const ud = o.userData || {}
+  const L = focus.level
+  if (ud.isSite) return L === 'park' ? 'on' : 'ghost'
+  if (ud.isProp) return propState(ud.loc)
+  if (L === 'park') return ud.isRoom ? 'off' : 'on'
+  if (ud.buildingId !== focus.bid) return 'ghost'
+  if (ud.isRoom) {
+    if (L === 'floor') return ud.floorIdx === focus.fidx ? 'on' : 'ghost'
+    if (L === 'room') return (ud.floorIdx === focus.fidx && ud.roomIdx === focus.ridx) ? 'on' : 'ghost'
+    return 'off' // 建筑级：房间隐藏，由楼板表达
+  }
+  if (ud.part === 'slab') {
+    if (L === 'building') return 'on'
+    if (L === 'floor') return ud.floorIdx === focus.fidx ? 'on' : 'ghost'
+    return 'ghost' // 房间级：楼板作为背景
+  }
+  return L === 'building' ? 'on' : 'ghost' // 外壳/屋面
+}
+
+// 摆件聚焦状态：只保留「当前层级容器内」的摆件为实体，其余按父子规则虚化/隐藏
+function propState(loc) {
+  const L = focus.level
+  if (loc.level === 'park') return L === 'park' ? 'on' : 'ghost' // 园区摆件下钻后作为环境虚化
+  if (loc.bid !== focus.bid) return L === 'park' ? 'off' : 'ghost' // 其他建筑的摆件
+  if (loc.level === 'building') return L === 'building' ? 'on' : (L === 'park' ? 'on' : 'ghost') // 外立面/屋顶装饰：园区可见，本栋内虚化
+  if (L === 'building') return 'off' // 建筑级：楼层/房间摆件随房间隐藏
+  if (loc.level === 'floor') return L === 'floor' && loc.fidx === focus.fidx ? 'on' : (L === 'room' ? 'ghost' : 'off')
+  // loc.level === 'room'
+  if (L === 'floor') return loc.fidx === focus.fidx ? 'ghost' : 'off' // 楼层级：本层房间摆件作环境虚化
+  if (L === 'room') return loc.fidx === focus.fidx && loc.ridx === focus.ridx ? 'on' : 'ghost'
+  return 'off'
+}
+function propPartsMesh(pid) { // 单例摆件的网格（实例化摆件请用 setPropWorld/propBox）
+  const pi = propInst.get(pid)
+  return pi && !pi.inst ? pi.meshes : []
+}
+// 把摆件记录的位置/旋转写到渲染（单例网格 or 实例矩阵）
+function setPropWorld(rec) {
+  const pi = propInst.get(rec.id)
+  if (!pi) return
+  const [x, y, z] = rec.位置 || [0, 0, 0]
+  const rot = ((rec.旋转 || 0) * Math.PI) / 180
+  if (pi.inst) {
+    const g = instGroups.get(pi.key)
+    if (!g) return
+    _pwM.compose(_pwV.set(x, z, -y), _pwQ.setFromEuler(_pwE.set(0, rot, 0)), _pwS)
+    for (const im of g.ims) { im.setMatrixAt(pi.idx, _pwM); im.instanceMatrix.needsUpdate = true }
+  } else {
+    for (const m of pi.meshes) { m.position.set(x, z, -y); m.rotation.y = rot }
+  }
+}
+function propBox(pid) {
+  const pi = propInst.get(pid)
+  if (!pi) return null
+  if (pi.inst) { // 模板几何包围盒 × 实例矩阵
+    const g = instGroups.get(pi.key)
+    if (!g || !g.ims.length) return null
+    const m = new THREE.Matrix4()
+    g.ims[0].getMatrixAt(pi.idx, m)
+    const b = new THREE.Box3()
+    for (const t of g.tpl) {
+      t.geom.boundingBox || t.geom.computeBoundingBox()
+      b.union(t.geom.boundingBox.clone().applyMatrix4(m))
+    }
+    return b
+  }
+  const parts = pi.meshes
+  if (!parts.length) return null
+  const b = new THREE.Box3()
+  for (const m of parts) b.expandByObject(m)
+  return b
+}
+function clearPropSelection() { selectedProp = null }
+
+/* ---------------- 室内漫游（默认关闭，房间面板按钮进入） ---------------- */
+const walk = { active: false, yaw: 0, pitch: 0, rect: null, floorY: 0, keys: {}, dragging: false, lx: 0, ly: 0 }
+const HELP_ORBIT = '左键旋转 · 滚轮缩放 · 右键/Shift 平移 · 点击建筑→楼层→房间下钻 · 点击摆件选中可拖拽 · Esc 回园区'
+const HELP_ROOM = '左键旋转 · 滚轮缩放 · 右键/Shift 平移 · 点击摆件选中可拖拽 · 点面板「室内漫游」进第一人称 · Esc 退出漫游/回园区'
+const HELP_WALK = '室内漫游：拖拽环视 · WASD/方向键移动 · 滚轮前进/后退 · Esc 退出'
+function applyWalkRot() { camera.quaternion.setFromEuler(new THREE.Euler(walk.pitch, walk.yaw, 0, 'YXZ')) }
+function walkEnable() {
+  const spec = window.__venaSpec
+  if (!spec || focus.level !== 'room') return
+  const b = specB(spec)[focus.bid]
+  const f = b && floorsOf(b)[focus.fidx]
+  const r = f && (f.房间 || [])[focus.ridx]
+  if (!r) return
+  const was = walk.active
+  walk.active = true
+  walk.rect = { xmin: r.定位_x_m, xmax: r.定位_x_m + r.宽_m, ymin: r.定位_y_m, ymax: r.定位_y_m + r.深_m }
+  walk.floorY = f.底标高_m
+  const help = $('help')
+  if (help) help.textContent = HELP_WALK
+  if (!was) {
+    walk.keys = {}
+    const cx = (walk.rect.xmin + walk.rect.xmax) / 2, cy = (walk.rect.ymin + walk.rect.ymax) / 2
+    camera.position.set(cx, walk.floorY + 1.6, -cy)
+    const dir = new THREE.Vector3(); camera.getWorldDirection(dir)
+    walk.yaw = Math.atan2(-dir.x, -dir.z)
+    walk.pitch = 0
+    applyWalkRot()
+  }
+}
+function walkDisable() {
+  if (!walk.active) return
+  walk.active = false
+  walk.dragging = false
+  const help = $('help')
+  if (help) help.textContent = focus.level === 'room' ? HELP_ROOM : HELP_ORBIT
+}
+function walkClamp() {
+  const m = 0.25
+  camera.position.x = Math.min(Math.max(camera.position.x, walk.rect.xmin + m), walk.rect.xmax - m)
+  camera.position.z = Math.min(Math.max(camera.position.z, -(walk.rect.ymax - m)), -(walk.rect.ymin + m))
+  camera.position.y = walk.floorY + 1.6
+}
+function walkForward(d) {
+  const f = new THREE.Vector3(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw))
+  camera.position.addScaledVector(f, d)
+  walkClamp()
+}
+function walkUpdate(dt) {
+  const sp = 5 * dt
+  const f = new THREE.Vector3(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw))
+  const rgt = new THREE.Vector3(-f.z, 0, f.x)
+  const mv = new THREE.Vector3()
+  if (walk.keys.KeyW || walk.keys.ArrowUp) mv.add(f)
+  if (walk.keys.KeyS || walk.keys.ArrowDown) mv.sub(f)
+  if (walk.keys.KeyA || walk.keys.ArrowLeft) mv.sub(rgt)
+  if (walk.keys.KeyD || walk.keys.ArrowRight) mv.add(rgt)
+  if (mv.lengthSq() > 0) { camera.position.addScaledVector(mv.normalize(), sp); walkClamp() }
+}
+
+// 应用聚焦状态：保留目标实体，其余高强度虚化，同步高亮框、相机、面板
+function applyFocus(moveCam) {
+  const M = window.__venaM
+  scene.traverse((o) => {
+    if (!o.isMesh) return
+    const st = meshState(o)
+    o.visible = st !== 'off'
+    if (!o.visible) return
+    if (!o.userData.origMat) o.userData.origMat = o.material
+    if (st === 'ghost' && M) { o.material = M.ghost; o.castShadow = false }
+    else { o.material = o.userData.origMat; o.castShadow = true }
+  })
+  if (selectHelper) { scene.remove(selectHelper); selectHelper = null }
+  if (selectedProp) { // 选中摆件：高亮框优先于聚焦目标
+    const fb = propBox(selectedProp.pid)
+    if (fb) { selectHelper = new THREE.Box3Helper(fb, 0xff7043); scene.add(selectHelper) }
+    else selectedProp = null // 摆件已被删除
+  }
+  if (!selectHelper) {
+    const t = focusTarget()
+    if (t && focus.level !== 'park') {
+      selectHelper = new THREE.Box3Helper(new THREE.Box3().setFromObject(t), 0xff7043)
+      scene.add(selectHelper)
+    }
+  }
+  if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked
+  syncLampVisibility() // 光线通道：下钻后点亮当前容器灯具（夜景模式）
+  walkDisable() // 室内漫游默认关闭，仅通过房间面板按钮进入
+  const helpEl = $('help')
+  if (helpEl) helpEl.textContent = focus.level === 'room' ? HELP_ROOM : HELP_ORBIT
+  if (moveCam) frameFocus()
+  renderPanel()
+}
+
+function frameFocus() {
+  if (focus.level === 'park') { orbit.home(); return }
+  const t = focusTarget()
+  if (!t) return
+  const box = new THREE.Box3().setFromObject(t)
+  const c = box.getCenter(new THREE.Vector3())
+  const s = box.getSize(new THREE.Vector3())
+  const r = Math.max(s.x, s.y, s.z, 2)
+  const dir = camera.position.clone().sub(c)
+  if (dir.lengthSq() < 1e-6) dir.set(0.6, 0.65, 0.6)
+  dir.normalize()
+  let dist
+  if (focus.level === 'building') dist = r * 1.15 + 6
+  else if (focus.level === 'room') dist = Math.max(Math.max(s.x, s.z) * 0.9 + 2, 6) // 房间级：近距离斜俯看内部（墙体单面朝内，外部视角呈开顶盒透视）
+  else dist = r * 1.5 + 3
+  orbit.flyTo([c.x + dir.x * dist, c.y + dir.y * dist, c.z + dir.z * dist], [c.x, c.y, c.z])
+}
+
+function enterFocus(sel) {
+  if (!sel) return
+  if (sel.kind === 'prop') { selectedProp = { pid: sel.pid, loc: sel.loc }; applyFocus(false); return }
+  clearPropSelection()
+  if (sel.kind === 'building') focus = { level: 'building', bid: sel.id }
+  else if (sel.kind === 'floor') focus = { level: 'floor', bid: focus.bid, fidx: sel.fidx }
+  else if (sel.kind === 'room') focus = { level: 'room', bid: focus.bid, fidx: sel.fidx, ridx: sel.ridx }
+  applyFocus(true)
+}
+function exitFocus(level) {
+  clearPropSelection()
+  if (level === 'park') focus = { level: 'park' }
+  else if (level === 'building') focus = { level: 'building', bid: focus.bid }
+  else if (level === 'floor') focus = { level: 'floor', bid: focus.bid, fidx: focus.fidx }
+  applyFocus(true)
+}
+
+function setHover(sel) {
+  if (hoverHelper) { scene.remove(hoverHelper); hoverHelper = null }
+  renderer.domElement.style.cursor = sel ? 'pointer' : ''
+  if (!sel) return
+  if (sel.kind === 'prop') {
+    const hb = propBox(sel.pid)
+    if (hb) { hoverHelper = new THREE.Box3Helper(hb, 0xffd54a); scene.add(hoverHelper) }
+    return
+  }
+  let obj = null
+  if (sel.kind === 'building') obj = buildings.find((b) => b.userData.buildingId === sel.id)
+  else if (sel.kind === 'floor' && focus.bid) {
+    const g = buildings.find((b) => b.userData.buildingId === focus.bid)
+    if (g) g.traverse((o) => { if (!obj && o.isMesh && o.userData.part === 'slab' && o.userData.floorIdx === sel.fidx) obj = o })
+  } else if (sel.kind === 'room' && focus.bid) {
+    const g = buildings.find((b) => b.userData.buildingId === focus.bid)
+    const rg = g && g.userData.roomGroup
+    obj = rg && rg.children.find((m) => m.userData.floorIdx === sel.fidx && m.userData.roomIdx === sel.ridx)
+  }
+  if (obj) hoverHelper = new THREE.Box3Helper(new THREE.Box3().setFromObject(obj), 0xffd54a)
+  if (hoverHelper) scene.add(hoverHelper)
+}
+
+/* ---------------- 导出 GLB（几何 BIN + 参数 JSON 内嵌 extras） ---------------- */
+async function buildGLB() {
+  const spec = window.__venaSpec
+  if (!spec) throw new Error('尚未加载 JSON')
+  const exporter = new GLTFExporter()
+  // 全量导出：所有网格恢复可见 + 原始材质；隐藏标注/选择框；剥离 userData 里的 three 对象引用（origMat）
+  const vis = [], matBack = [], udBack = [], expGroups = []
+  scene.traverse((o) => {
+    if (!o.isMesh) return
+    vis.push([o, o.visible]); o.visible = true
+    const om = o.userData.origMat
+    if (om) {
+      delete o.userData.origMat
+      udBack.push([o, om])
+      if (o.material !== om) { matBack.push([o, o.material]); o.material = om }
+    }
+    if (o.isInstancedMesh) { // GLTFExporter 不保留实例化 → 导出前展开为普通网格
+      const g = new THREE.Group()
+      g.name = o.name + ':expanded'
+      const wm = o.matrixWorld.clone(), im = new THREE.Matrix4()
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, im)
+        const mm = new THREE.Mesh(o.geometry, o.material)
+        mm.castShadow = true; mm.receiveShadow = true
+        mm.matrixAutoUpdate = false
+        mm.matrix.multiplyMatrices(wm, im)
+        mm.matrixWorld.copy(mm.matrix)
+        g.add(mm)
+      }
+      scene.add(g); expGroups.push(g)
+      o.visible = false
+    }
+  })
+  const labels = window.__venaLabels
+  const labelsVis = labels ? labels.visible : false
+  if (labels) labels.visible = false
+  const sel = selectHelper, hov = hoverHelper
+  if (sel) scene.remove(sel)
+  if (hov) { scene.remove(hov); hoverHelper = null }
+  const specCopy = JSON.parse(JSON.stringify(spec)) // 深拷贝随 GLB 携带，外部工具可显示，拖回本渲染器可还原
+  try {
+    const glb = await new Promise((resolve, reject) => exporter.parse(scene, resolve, reject, { binary: true }))
+    return injectGLBExtras(glb, specCopy) // glTF 根不保留 scene.userData，直接改写 JSON chunk 写入 extras
+  } finally {
+    for (const g of expGroups) scene.remove(g) // 移除实例展开网格
+    for (const [o, v] of vis) o.visible = v
+    for (const [o, m] of matBack) o.material = m
+    for (const [o, m] of udBack) o.userData.origMat = m
+    if (labels) labels.visible = labelsVis
+    if (sel) scene.add(sel)
+    applyFocus(false) // 恢复当前聚焦层级的虚化/高亮（不动相机）
+  }
+}
+
+// 把参数 JSON 注入 GLB 的 JSON chunk（glTF 根 extras），外部工具可显示模型，拖回本渲染器可还原参数
+function injectGLBExtras(glb, spec) {
+  const dv = new DataView(glb)
+  const jsonLen = dv.getUint32(12, true)
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(glb, 20, jsonLen)))
+  json.extras = Object.assign({}, json.extras, { 维纳乐园参数: spec })
+  const enc = new TextEncoder()
+  const bytes = enc.encode(JSON.stringify(json))
+  const pad = (4 - (bytes.length % 4)) % 4
+  const jsonChunk = new Uint8Array(bytes.length + pad)
+  jsonChunk.set(bytes)
+  for (let i = 0; i < pad; i++) jsonChunk[bytes.length + i] = 0x20
+  const rest = new Uint8Array(glb, 20 + jsonLen) // BIN chunk 头 + 数据（原样保留）
+  const out = new ArrayBuffer(20 + jsonChunk.length + rest.byteLength)
+  const odv = new DataView(out)
+  const ou8 = new Uint8Array(out)
+  ou8.set(new Uint8Array(glb, 0, 12), 0) // 头：magic + version
+  odv.setUint32(8, out.byteLength, true) // 总长度
+  odv.setUint32(12, jsonChunk.length, true)
+  ou8.set(enc.encode('JSON'), 16)
+  ou8.set(jsonChunk, 20)
+  ou8.set(rest, 20 + jsonChunk.length)
+  return out
+}
+
+async function exportGLB(download = true) {
+  if (!window.__venaSpec) { toast('请先加载 JSON 再导出 GLB'); return null }
+  toast('正在导出 GLB…')
+  try {
+    const glb = await buildGLB()
+    if (download) {
+      const blob = new Blob([glb], { type: 'model/gltf-binary' })
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(blob)
+      a.download = '维纳乐园_园区规格.glb'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+      toast('已导出 GLB（几何 BIN + 参数 JSON 内嵌）')
+    }
+    return glb
+  } catch (err) {
+    alert('导出 GLB 失败：' + ((err && err.message) || err))
+    return null
+  }
+}
+
+/* ---------------- 参数操控台 ---------------- */
+const WALL_MATS = ['light', 'red', 'green', 'blue', 'gray', 'top'] // 可选墙身材质
+const ROOF_FORMS = [
+  ['gable', '双坡屋面'], ['hip', '四坡屋面'], ['hip_c', '四坡屋面＋南凸出（C 专用）'],
+  ['shed', '单坡屋面（东高西低）'], ['flat', '平屋顶'], ['container', '集装箱平箱顶'],
+]
+let dirty = false
+function markDirty() { dirty = true; $('btn-export')?.classList.add('dirty') }
+function clearDirty() { dirty = false; $('btn-export')?.classList.remove('dirty') }
+function fmt(v) { return Math.round(v * 100) / 100 }
+
+/* ---------------- 撤销 / 重做（JSON 快照栈，内存态，不落盘） ---------------- */
+const HIST_MAX = 50
+const histUndo = [], histRedo = []
+function pushHistory() { // 在任何「会改 JSON」的操作前调用
+  if (!window.__venaSpec) return
+  histUndo.push(JSON.stringify(window.__venaSpec))
+  if (histUndo.length > HIST_MAX) histUndo.shift()
+  histRedo.length = 0
+  updateHistButtons()
+}
+function updateHistButtons() {
+  const u = $('btn-undo'), r = $('btn-redo')
+  if (u) u.disabled = !histUndo.length
+  if (r) r.disabled = !histRedo.length
+}
+function restoreSpec(json) { // 用快照整体替换当前规格并重建场景（不动磁盘文件）
+  window.__venaSpec = JSON.parse(json)
+  rebuild(window.__venaSpec, currentSource).then(() => applyFocus(false))
+  markDirty()
+}
+function undoHist() {
+  if (!histUndo.length) { toast('没有可撤销的操作'); return }
+  histRedo.push(JSON.stringify(window.__venaSpec))
+  restoreSpec(histUndo.pop())
+  updateHistButtons()
+  toast('已撤销（' + histUndo.length + ' 步可退）')
+}
+function redoHist() {
+  if (!histRedo.length) { toast('没有可重做的操作'); return }
+  histUndo.push(JSON.stringify(window.__venaSpec))
+  restoreSpec(histRedo.pop())
+  updateHistButtons()
+  toast('已重做（' + histRedo.length + ' 步可进）')
+}
+
+function setPath(obj, path, value) {
+  const keys = path.split('.')
+  let o = obj
+  for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]]
+  o[keys[keys.length - 1]] = value
+}
+
+// 切换屋面形式时补齐依赖字段（默认值）
+function switchRoof(b, form) {
+  b.屋面 = b.屋面 || {}
+  b.屋面.形式 = form
+  const name = ROOF_FORMS.find(([f]) => f === form)
+  b.屋面.类型 = name ? name[1] : form
+  if (b.屋面.挑檐_m == null) b.屋面.挑檐_m = 0.3
+  if ((form === 'gable' || form === 'hip' || form === 'hip_c') && b.屋脊标高_m == null) b.屋脊标高_m = fmt(b.檐口标高_m + 1.5)
+  if (form === 'gable' && !b.屋脊走向) b.屋脊走向 = 'X'
+  if (form === 'shed' && b.西侧檐口标高_m == null) b.西侧檐口标高_m = fmt(b.檐口标高_m - 0.6)
+  if ((form === 'flat' || form === 'container') && b.屋面.板厚_m == null) b.屋面.板厚_m = 0.185
+}
+
+function numInput(label, path, value, opts = {}) {
+  if (value == null) return ''
+  return `<div class="row edit"><span>${label}</span><input type="number" step="${opts.step || 0.05}" data-kind="num" data-path="${path}" value="${fmt(value)}"></div>`
+}
+
+/* ---------------- 摆件面板（各级层级通用 + 选中编辑器） ---------------- */
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+function pnum(label, field, val, step, min, max) {
+  if (val == null) return ''
+  const mn = min != null ? ` min="${min}"` : '', mx = max != null ? ` max="${max}"` : ''
+  return `<div class="row edit"><span>${label}</span><input type="number" step="${step || 0.05}"${mn}${mx} data-kind="propnum" data-field="${field}" value="${fmt(val)}"></div>`
+}
+function propSectionHTML(loc) {
+  const spec = window.__venaSpec
+  const list = propsOf(spec, loc)
+  const genOpts = PROP_GENS.filter((g) => !g.manualOnly).map((g) => `<option value="${g.key}">${g.名称}（${g.适用}）</option>`).join('')
+    + `<optgroup label="摆件模板库（GLB→JSON 模板件）">` + Object.values(spec['摆件模板库'] || {}).map((t) => `<option value="${esc(t.名称)}">${esc(t.名称)}${t.来源 && t.来源.通道 ? '·AI' : ''}（${esc(t.适用 || '房间')}）</option>`).join('') + `</optgroup>`
+  let h = `<div class="sec">摆件（${list.length} 个 · 点击选中，3D 中可拖拽）</div>`
+  if (!list.length) h += `<div class="hint">暂无 —— 下方选择类型添加，或用自然语言批量生成</div>`
+  for (const rec of list) {
+    const g = genByName(rec.类型)
+    const selMark = selectedProp && selectedProp.pid === rec.id ? ' ✅' : ''
+    h += `<div class="row nav" data-kind="propnav" data-pid="${rec.id}" title="点击选中该摆件">`
+    h += `<span>${esc(rec.名称 || (g ? g.名称 : rec.类型))}${selMark}</span><b>${g ? g.名称 : esc(rec.类型)}</b>`
+    h += `<button class="mini" data-kind="propdel" data-pid="${rec.id}" title="删除该摆件">✕</button></div>`
+  }
+  h += `<div class="row edit"><span>新增类型</span><select data-kind="propaddsel">${genOpts}</select></div>`
+  h += `<button class="op-add" data-kind="propadd">＋ 添加摆件（落在当前层级中心）</button>`
+  h += `<button class="op-add" data-kind="propimp" style="margin-top:4px">📦 导入 GLB 摆件…（base64 内嵌进 JSON）</button>`
+  h += `<div class="sec">自然语言批量生成（本地规则解析 · 不联网）</div>`
+  h += `<input class="cmdin" id="prop-cmd" data-kind="propcmdin" placeholder="如：沿道路每隔8米放10盏路灯 / C栋四周放8棵树 / 随机5棵树高5米 / 放1张长1.8米的桌子">`
+  h += `<button class="op-add" data-kind="propcmd">生成</button>`
+  h += `<div class="hint">识别：数量＋类型＋高/长/宽/颜色；落位：沿道路、某栋四周、两栋之间、随机、居中一排</div>`
+  return h
+}
+function propEditorHTML(rec) {
+  const gen = genByName(rec.类型) || PROP_GENS[0]
+  const p = Object.assign({}, genDefaults(gen), rec.参数 || {})
+  const genOpts = PROP_GENS.map((g) => `<option value="${g.key}" ${g.key === gen.key ? 'selected' : ''}>${g.名称}</option>`).join('')
+    + Object.values((window.__venaSpec && window.__venaSpec['摆件模板库']) || {}).map((t) => `<option value="${esc(t.名称)}" ${gen.key === 'tpl:' + t.名称 ? 'selected' : ''}>${esc(t.名称)}</option>`).join('')
+  let h = `<div class="sec">选中摆件 · ${esc(rec.名称 || gen.名称)}</div>`
+  h += `<div class="row edit"><span>类型</span><select data-kind="propgen">${genOpts}</select></div>`
+  h += `<div class="row edit"><span>名称</span><input type="text" data-kind="proptext" value="${esc(rec.名称 || '')}"></div>`
+  const pos = rec.位置 || [0, 0, 0]
+  h += pnum('位置 X m', 'x', pos[0])
+  h += pnum('位置 Y m', 'y', pos[1])
+  h += pnum('位置 Z m', 'z', pos[2])
+  h += pnum('旋转 °(0 东 90 北)', 'rot', rec.旋转 || 0, 15)
+  if (rec.吸附) h += `<div class="row"><span>吸附</span><b>${esc(rec.吸附)}</b></div>`
+  for (const pd of gen.params) {
+    if (pd.options) {
+      const o = pd.options.map((op) => `<option value="${op}" ${op === p[pd.k] ? 'selected' : ''}>${op}</option>`).join('')
+      h += `<div class="row edit"><span>${pd.label}</span><select data-kind="propcolor" data-pk="${pd.k}">${o}</select></div>`
+    } else h += pnum(pd.label, '参数.' + pd.k, p[pd.k], pd.step, pd.min, pd.max)
+  }
+  if (gen.key === 'glb') {
+    const kb = rec.数据 && rec.数据.base64 ? Math.round(rec.数据.base64.length * 0.75 / 1024) : 0
+    h += `<div class="note">GLB 数据 ${kb} KB（base64 内嵌于 JSON，文件自包含）；换模型 = 删除本条后重新导入</div>`
+  }
+  h += `<button class="op-del wide" data-kind="propdel">删除该摆件</button>`
+  return h
+}
+
+function renderPanel() {
+  const spec = window.__venaSpec
+  const info = $('info')
+  if (!spec) { info.style.display = 'none'; return }
+  if (focus.level === 'park') {
+    $('info-title').textContent = '园区 · 总览'
+    let html = `<div class="crumbs"><span>园区</span></div>`
+    html += `<div class="hint">点击建筑下钻 · 点击摆件选中（3D 中可拖拽） · Esc 回园区</div>`
+    html += `<div class="row"><span>建筑</span><b>${Object.keys(specB(spec)).length} 栋</b></div>`
+    html += `<div class="row"><span>道路/硬质场地</span><b>${(specSite(spec).道路及硬质空地 || []).length} 块</b></div>`
+    if (selectedProp) { const fp = findProp(spec, selectedProp.loc, selectedProp.pid); if (fp) html += propEditorHTML(fp.rec); else selectedProp = null }
+    html += propSectionHTML({ level: 'park' })
+    $('info-body').innerHTML = html
+    info.style.display = 'block'
+    return
+  }
+  const b = specB(spec)[focus.bid]
+  if (!b) { info.style.display = 'none'; return }
+  const fls = floorsOf(b)
+  const f = focus.fidx != null ? fls[focus.fidx] : null
+  const r = focus.ridx != null && f ? (f.房间 || [])[focus.ridx] : null
+
+  // 面包屑导航
+  const crumbs = [`<span class="crumb" data-kind="crumb" data-level="park">园区</span>`]
+  crumbs.push(`<span class="crumb" data-kind="crumb" data-level="building">${focus.bid} 栋</span>`)
+  if (focus.level === 'floor' || focus.level === 'room') crumbs.push(`<span class="crumb" data-kind="crumb" data-level="floor">${f ? f.名称 : ''}</span>`)
+  if (focus.level === 'room') crumbs.push(`<span>${r ? r.名称 : ''}</span>`)
+  let html = `<div class="crumbs">${crumbs.join('<span class="sep">›</span>')}</div>`
+  html += `<div class="hint">点击下钻 · 面包屑返回 · 点击摆件选中（3D 中可拖拽） · Esc 回园区</div>`
+  if (selectedProp) { const fp = findProp(spec, selectedProp.loc, selectedProp.pid); if (fp) html += propEditorHTML(fp.rec); else selectedProp = null }
+
+  if (focus.level === 'building') {
+    const id = focus.bid
+    const recs = ((spec.门窗 && spec.门窗.记录) || []).filter((rr) => rr.建筑 === id)
+    const roof = b.屋面.形式
+    const matOpts = WALL_MATS.map((k) => `<option value="${k}" ${k === b.墙身材质 ? 'selected' : ''}>${(spec.材质表[k] || {}).名称 || k}</option>`).join('')
+    const roofOpts = ROOF_FORMS.map(([ff, n]) => `<option value="${ff}" ${ff === roof ? 'selected' : ''}>${n}</option>`).join('')
+    html += `<div class="sec">规格</div>`
+    html += `<div class="row"><span>轮廓（规格坐标）</span><b>${b.平面尺寸_m[0]} × ${b.平面尺寸_m[1]} m</b></div>`
+    html += `<div class="row"><span>层数 / 门窗洞口</span><b>${fls.length} 层 · ${recs.length} 条</b></div>`
+    if (b.依据与置信度) html += `<div class="note">依据：${b.依据与置信度.依据}（置信度：${b.依据与置信度.置信度}）</div>`
+    html += `<div class="sec">参数调节（即时生效并同步 JSON）</div>`
+    html += numInput('墙底标高 m', '墙底标高_m', b.墙底标高_m)
+    html += numInput('檐口标高 m', '檐口标高_m', b.檐口标高_m)
+    if (roof === 'gable' || roof === 'hip' || roof === 'hip_c') html += numInput('屋脊标高 m', '屋脊标高_m', b.屋脊标高_m)
+    if (roof === 'gable') html += `<div class="row edit"><span>屋脊走向</span><select data-kind="axis"><option value="X" ${b.屋脊走向 === 'X' ? 'selected' : ''}>东西向（X）</option><option value="Y" ${b.屋脊走向 === 'Y' ? 'selected' : ''}>南北向（Y）</option></select></div>`
+    if (roof === 'shed') html += numInput('西檐口标高 m', '西侧檐口标高_m', b.西侧檐口标高_m)
+    if (roof === 'flat' || roof === 'container') html += numInput('屋面板厚 m', '屋面.板厚_m', b.屋面.板厚_m ?? b.屋面.屋面板厚_m, { step: 0.01 })
+    if (b.顶部浅色墙带起点标高_m != null) html += numInput('顶部墙带起点 m', '顶部浅色墙带起点标高_m', b.顶部浅色墙带起点标高_m)
+    html += numInput('挑檐 m', '屋面.挑檐_m', b.屋面.挑檐_m, { step: 0.01 })
+    html += numInput('屋面板厚 m', '屋面.屋面板厚_m', b.屋面.屋面板厚_m, { step: 0.01 })
+    html += `<div class="row edit"><span>墙身材质</span><select data-kind="matsel">${matOpts}</select></div>`
+    html += `<div class="row edit"><span>屋面形式</span><select data-kind="roofsel">${roofOpts}</select></div>`
+
+    // 楼层列表（点击进入楼层独立呈现）
+    html += `<div class="sec">楼层（${fls.length} 个 · 点击进入）</div>`
+    fls.forEach((fl, i) => {
+      const nr = (fl.房间 || []).length
+      html += `<div class="row nav" data-kind="floornav" data-idx="${i}" title="点击独立呈现该楼层">`
+      html += `<span>▸ ${fl.名称} <i class="mut">· ${nr} 间</i></span><b>底 ${fmt(fl.底标高_m)} · 高 ${fmt(fl.层高_m)} m</b>`
+      html += `<button class="mini" data-kind="fldel" data-idx="${i}" title="删除该楼层">✕</button></div>`
+    })
+    html += `<button class="op-add" data-kind="fladd">＋ 新增楼层</button>`
+
+    // 门窗洞口编辑
+    const fkeys = Object.keys(FACADES).filter((k) => k.startsWith(id + '|')).map((k) => k.slice(id.length + 1))
+    html += `<div class="sec">门窗洞口（${recs.length} 条 · 改动即时同步 JSON）</div>`
+    for (const rr of recs) {
+      const idx = spec.门窗.记录.indexOf(rr)
+      const fopts = fkeys.map((fk) => `<option value="${fk}" ${fk === rr.立面 ? 'selected' : ''}>${fk}</option>`).join('')
+      html += `<div class="op" data-idx="${idx}">`
+      html += `<div class="op-head"><input type="text" data-kind="op" data-idx="${idx}" data-field="构件" value="${rr.构件 || ''}" title="构件名">`
+      html += `<button class="op-del" data-kind="opdel" data-idx="${idx}" title="删除该洞口">✕</button></div>`
+      html += `<div class="op-grid">`
+      html += `<label>宽 m<input type="number" step="0.05" data-kind="op" data-idx="${idx}" data-field="洞口宽_m" value="${fmt(rr.洞口宽_m)}"></label>`
+      html += `<label>高 m<input type="number" step="0.05" data-kind="op" data-idx="${idx}" data-field="洞口高_m" value="${fmt(rr.洞口高_m)}"></label>`
+      html += `<label>水平定位 m<input type="number" step="0.05" data-kind="op" data-idx="${idx}" data-field="水平定位_m" value="${fmt(rr.水平定位_m)}"></label>`
+      html += `<label>底相对道路 m<input type="number" step="0.05" data-kind="op" data-idx="${idx}" data-field="洞口底相对道路标高_m" value="${fmt(rr.洞口底相对道路标高_m)}"></label>`
+      html += `<label>立面<select data-kind="op" data-idx="${idx}" data-field="立面">${fopts}</select></label>`
+      html += `<label>楼层<input type="text" data-kind="op" data-idx="${idx}" data-field="楼层" value="${rr.楼层 || ''}"></label>`
+      html += `</div></div>`
+    }
+    html += `<button class="op-add" data-kind="opadd">＋ 新增洞口</button>`
+    $('info-title').textContent = focus.bid + ' 栋 · 建筑级'
+  } else if (focus.level === 'floor') {
+    html += `<div class="sec">楼层参数（即时生效并同步 JSON）</div>`
+    html += `<div class="row edit"><span>名称</span><input type="text" data-kind="fltext" data-field="名称" value="${f.名称 || ''}"></div>`
+    html += `<div class="row edit"><span>底标高 m</span><input type="number" step="0.05" data-kind="flnum" data-field="底标高_m" value="${fmt(f.底标高_m)}"></div>`
+    html += `<div class="row edit"><span>层高 m</span><input type="number" step="0.05" data-kind="flnum" data-field="层高_m" value="${fmt(f.层高_m)}"></div>`
+    // 一键陈设：风格选择 + 执行（引擎幂等，重跑先清本层 eng- 旧件再按模板摆放）
+    const fstyles = (FURNISH_RULES && FURNISH_RULES.风格包) || []
+    const styleOpts = fstyles.map((s) => `<option value="${s.id}" ${s.id === 'minimal' ? 'selected' : ''}>${s.名称 || s.id}</option>`).join('')
+    html += `<div class="sec">一键陈设（按房间功能模板自动摆放）</div>`
+    html += `<div class="row edit"><span>风格</span><select data-kind="furnishstyle" id="furnish-style">${styleOpts}</select></div>`
+    html += `<button class="op-add" data-kind="furnishrun" title="按各房间「功能」字段匹配模板自动摆放家具，重复执行会先清除本层旧陈设">✨ 一键陈设本层</button>`
+    const rooms = f.房间 || []
+    html += `<div class="hint">提示：在 3D 视图中<b>按住某个房间可拖拽</b>调整位置（自动限制在建筑轮廓内）</div>`
+    html += `<div class="sec">房间 / 走廊（${rooms.length} 个 · 点击进入）</div>`
+    rooms.forEach((rm, i) => {
+      html += `<div class="row nav" data-kind="rmnav" data-idx="${i}" title="点击独立呈现该空间">`
+      html += `<span>${rm.类型 === '走廊' ? '⇄' : '▦'} ${rm.名称 || '房间' + (i + 1)}</span><b>${fmt(rm.宽_m)} × ${fmt(rm.深_m)} m</b>`
+      html += `<button class="mini" data-kind="rmdel" data-idx="${i}" title="删除">✕</button></div>`
+    })
+    html += `<button class="op-add" data-kind="rmadd" data-type="房间">＋ 新增房间</button>`
+    html += `<button class="op-add" data-kind="rmadd" data-type="走廊" style="margin-top:4px">＋ 新增走廊</button>`
+    $('info-title').textContent = focus.bid + ' 栋 · ' + (f.名称 || '')
+  } else if (focus.level === 'room') {
+    const typeOpts = ['房间', '走廊'].map((t) => `<option value="${t}" ${t === r.类型 ? 'selected' : ''}>${t}</option>`).join('')
+    html += `<button class="op-add walkbtn" data-kind="walkbtn" style="font-weight:600">${walk.active ? '⏹ 退出室内漫游' : '🚶 进入室内漫游（第一人称）'}</button>`
+    html += `<div class="sec">房间/走廊参数（即时生效并同步 JSON）</div>`
+    html += `<div class="row edit"><span>名称</span><input type="text" data-kind="rmtext" data-field="名称" value="${r.名称 || ''}"></div>`
+    html += `<div class="row edit"><span>类型</span><select data-kind="rmsel">${typeOpts}</select></div>`
+    html += `<div class="row edit"><span>定位 X m</span><input type="number" step="0.05" data-kind="rmnum" data-field="定位_x_m" value="${fmt(r.定位_x_m)}"></div>`
+    html += `<div class="row edit"><span>定位 Y m</span><input type="number" step="0.05" data-kind="rmnum" data-field="定位_y_m" value="${fmt(r.定位_y_m)}"></div>`
+    html += `<div class="row edit"><span>宽 m</span><input type="number" step="0.05" data-kind="rmnum" data-field="宽_m" value="${fmt(r.宽_m)}"></div>`
+    html += `<div class="row edit"><span>深 m</span><input type="number" step="0.05" data-kind="rmnum" data-field="深_m" value="${fmt(r.深_m)}"></div>`
+    html += `<div class="sec">门洞（开在朝向走廊的一侧）</div>`
+    html += `<div class="row edit"><span>门洞宽 m</span><input type="number" step="0.05" min="0.3" data-kind="rmnum" data-field="门洞.宽_m" value="${fmt((r.门洞 && r.门洞.宽_m) || 0.9)}"></div>`
+    html += `<div class="row edit"><span>门洞高 m</span><input type="number" step="0.05" min="1" data-kind="rmnum" data-field="门洞.高_m" value="${fmt((r.门洞 && r.门洞.高_m) || 2.05)}"></div>`
+    html += `<div class="note">坐标为园区规格坐标（世界坐标），Y 朝北。</div>`
+    $('info-title').textContent = (r.类型 === '走廊' ? '走廊' : '房间') + ' · ' + (r.名称 || '')
+  }
+  html += propSectionHTML(currentLoc())
+  $('info-body').innerHTML = html
+  info.style.display = 'block'
+}
+
+// 楼层变化后同步 楼板标高_m 与 层数，保持数据一致
+function syncBuildingFloors(b) {
+  const fls = floorsOf(b)
+  b.层数 = fls.length
+  b.楼板标高_m = fls.slice(0, -1).map((fl) => fmt(fl.底标高_m + fl.层高_m))
+}
+
+// 面板编辑 → 写回 JSON → 重建场景 → 恢复聚焦状态
+function applyPanelEdit(target) {
+  const spec = window.__venaSpec
+  if (!spec) return
+  const kind = target.dataset.kind
+  // 摆件操作：所有层级通用（含园区级）
+  if (['propnav', 'propdel', 'propadd', 'propimp', 'propcmd', 'propgen', 'proptext', 'propnum', 'propcolor'].includes(kind)) { handlePropEdit(target, kind); return }
+  if (kind === 'propaddsel' || kind === 'propcmdin' || kind === 'furnishstyle') return // 选择器/输入框自身不触发
+  if (focus.level === 'park') return
+  const id = focus.bid
+  const b = specB(spec)[id]
+  if (!b) return
+  const fls = floorsOf(b)
+  const f = focus.fidx != null ? fls[focus.fidx] : null
+  const r = focus.ridx != null && f ? (f.房间 || [])[focus.ridx] : null
+  let structural = false
+  if (kind === 'crumb') { exitFocus(target.dataset.level); return }
+  if (kind === 'floornav') { enterFocus({ kind: 'floor', fidx: Number(target.dataset.idx) }); return }
+  if (kind === 'rmnav') { enterFocus({ kind: 'room', fidx: focus.fidx, ridx: Number(target.dataset.idx) }); return }
+  if (kind === 'walkbtn') {
+    if (walk.active) { walkDisable(); frameFocus() } else walkEnable()
+    renderPanel()
+    return
+  }
+  if (kind === 'furnishrun') { // 一键陈设（自行 pushHistory，见 runFurnish）
+    runFurnish(($('furnish-style') || { value: 'minimal' }).value)
+    return
+  }
+  pushHistory() // 以下分支（num/matsel/roofsel/axis/op/fl*/rm*/…）均会修改 JSON
+  if (kind === 'num') {
+    const v = parseFloat(target.value)
+    if (!Number.isFinite(v)) return
+    setPath(b, target.dataset.path, v)
+  } else if (kind === 'matsel') b.墙身材质 = target.value
+  else if (kind === 'roofsel') switchRoof(b, target.value)
+  else if (kind === 'axis') b.屋脊走向 = target.value
+  else if (kind === 'op') {
+    const rr = spec.门窗.记录[Number(target.dataset.idx)]
+    if (!rr) return
+    const field = target.dataset.field
+    if (field === '构件' || field === '楼层' || field === '立面') rr[field] = target.value
+    else {
+      const v = parseFloat(target.value)
+      if (!Number.isFinite(v)) return
+      rr[field] = v
+    }
+  } else if (kind === 'opdel') {
+    const idx = Number(target.dataset.idx)
+    if (!spec.门窗.记录[idx]) return
+    spec.门窗.记录.splice(idx, 1)
+  } else if (kind === 'opadd') {
+    const fkeys = Object.keys(FACADES).filter((k) => k.startsWith(id + '|')).map((k) => k.slice(id.length + 1))
+    if (!fkeys.length) { toast('该建筑没有立面定位表，无法新增洞口'); return }
+    const segs = FACADES[id + '|' + fkeys[0]]
+    const seg = segs[0]
+    spec.门窗.记录.push({
+      建筑: id, 立面: fkeys[0], 楼层: '一层', 构件: '标准窗',
+      洞口宽_m: 1.5, 洞口高_m: 1.8,
+      水平定位_m: fmt((seg.s0 + seg.s1) / 2), 定位规则: '洞口中心到本立面起点的距离',
+      洞口底相对道路标高_m: 1.0, 依据: '渲染器手动新增', 置信度: '低',
+    })
+  } else if (kind === 'fladd') {
+    const last = fls[fls.length - 1]
+    const base = last ? fmt(last.底标高_m + last.层高_m) : b.墙底标高_m
+    const h = last ? last.层高_m : fmt(b.檐口标高_m - b.墙底标高_m)
+    fls.push({
+      名称: (fls.length + 1 < 11 ? CN_NUM[fls.length + 1] : String(fls.length + 1)) + '层',
+      底标高_m: base, 层高_m: h,
+      房间: defaultFloorRooms(b.轮廓多边形_m),
+    })
+    syncBuildingFloors(b)
+    structural = true
+  } else if (kind === 'fldel') {
+    const idx = Number(target.dataset.idx)
+    if (!fls[idx]) return
+    fls.splice(idx, 1)
+    syncBuildingFloors(b)
+    focus = { level: 'building', bid: id }
+    structural = true
+  } else if (kind === 'fltext') {
+    if (!f) return
+    f[target.dataset.field] = target.value
+  } else if (kind === 'flnum') {
+    if (!f) return
+    const v = parseFloat(target.value)
+    if (!Number.isFinite(v)) return
+    f[target.dataset.field] = v
+    syncBuildingFloors(b)
+  } else if (kind === 'rmadd') {
+    if (!f) return
+    const bb2 = b.包围盒_m
+    const cx = (bb2.xmin + bb2.xmax) / 2, cy = (bb2.ymin + bb2.ymax) / 2
+    const isCorr = target.dataset.type === '走廊'
+    const w = isCorr ? 5 : 3, d = isCorr ? 1.8 : 3
+    f.房间 = f.房间 || []
+    f.房间.push({
+      名称: (isCorr ? '走廊' : '房间') + (f.房间.filter((x) => x.类型 === (isCorr ? '走廊' : '房间')).length + 1),
+      类型: isCorr ? '走廊' : '房间',
+      定位_x_m: fmt(cx - w / 2), 定位_y_m: fmt(cy - d / 2), 宽_m: w, 深_m: d,
+      门洞: { 宽_m: 0.9, 高_m: 2.05 },
+    })
+    structural = true
+  } else if (kind === 'rmdel') {
+    if (!f || !f.房间) return
+    const idx = Number(target.dataset.idx)
+    if (!f.房间[idx]) return
+    f.房间.splice(idx, 1)
+    focus = { level: 'floor', bid: id, fidx: focus.fidx }
+    structural = true
+  } else if (kind === 'rmtext') { if (!r) return; r[target.dataset.field] = target.value }
+  else if (kind === 'rmsel') { if (!r) return; r.类型 = target.value }
+  else if (kind === 'rmnum') {
+    if (!r) return
+    const v = parseFloat(target.value)
+    if (!Number.isFinite(v)) return
+    const field = target.dataset.field
+    if (field.indexOf('.') >= 0) { r.门洞 = r.门洞 || {}; setPath(r, field, v) }
+    else r[field] = v
+  } else return
+  markDirty()
+  void structural
+  rebuild(window.__venaSpec, currentSource).then(() => applyFocus(false))
+}
+
+// 摆件面板操作：选中/删除/添加/自然语言生成/改类型/改参数（即时同步 JSON）
+function handlePropEdit(target, kind) {
+  const spec = window.__venaSpec
+  const loc = currentLoc()
+  const arr = propsOf(spec, loc)
+  if (kind === 'propnav') { selectedProp = { pid: target.dataset.pid, loc }; applyFocus(false); return }
+  if (kind === 'propimp') { // 导入外部 .glb 为当前层级摆件（仅弹对话框，真正快照在 importGLBProp 内）
+    const inp = document.createElement('input')
+    inp.type = 'file'
+    inp.accept = '.glb,model/gltf-binary'
+    inp.onchange = async () => {
+      const f = inp.files[0]
+      if (!f) return
+      try { await importGLBProp(await f.arrayBuffer(), f.name) } catch (e) { alert('导入 GLB 失败：' + ((e && e.message) || e)) }
+    }
+    inp.click()
+    return
+  }
+  pushHistory() // 以下分支均会修改 JSON
+  if (kind === 'propdel') {
+    const pid = target.dataset.pid || (selectedProp && selectedProp.pid)
+    const i = arr.findIndex((r) => r.id === pid)
+    if (i < 0) return
+    arr.splice(i, 1)
+    if (selectedProp && selectedProp.pid === pid) selectedProp = null
+    markDirty(); rebuild(spec, currentSource).then(() => applyFocus(false)); return
+  }
+  if (kind === 'propadd') {
+    const sel = document.querySelector('#info-body [data-kind="propaddsel"]')
+    const gen = genByName(sel ? sel.value : '') || PROP_GENS[0]
+    const rect = containerRect(spec, loc), z0 = containerFloorZ(spec, loc)
+    arr.push({
+      id: newPropId(), 名称: gen.名称 + (arr.length + 1), 类型: gen.名称,
+      位置: [fmt((rect.xmin + rect.xmax) / 2), fmt((rect.ymin + rect.ymax) / 2), fmt(z0)],
+      旋转: 0, 参数: genDefaults(gen),
+    })
+    markDirty(); rebuild(spec, currentSource).then(() => applyFocus(false)); return
+  }
+  if (kind === 'propcmd') {
+    const input = $('prop-cmd')
+    const n = runPropCommand(input ? input.value : '', loc)
+    if (n > 0) markDirty()
+    rebuild(spec, currentSource).then(() => { applyFocus(false); if (n > 0) toast('已生成 ' + n + ' 个摆件（已同步 JSON）') })
+    return
+  }
+  const fp = selectedProp && findProp(spec, selectedProp.loc, selectedProp.pid)
+  if (!fp) return
+  const rec = fp.rec
+  if (kind === 'propgen') {
+    const gen = genByName(target.value)
+    if (!gen) return
+    rec.类型 = gen.名称; rec.参数 = genDefaults(gen)
+    if (gen.key !== 'glb') delete rec.数据 // 离开 GLB 类型时清理内嵌数据
+  } else if (kind === 'proptext') rec.名称 = target.value
+  else if (kind === 'propcolor') { rec.参数 = rec.参数 || {}; rec.参数[target.dataset.pk] = target.value }
+  else if (kind === 'propnum') {
+    const v = parseFloat(target.value)
+    if (!Number.isFinite(v)) return
+    const fld = target.dataset.field
+    if (fld === 'x' || fld === 'y' || fld === 'z') { rec.位置 = rec.位置 || [0, 0, 0]; rec.位置['xyz'.indexOf(fld)] = v }
+    else if (fld === 'rot') rec.旋转 = v
+    else if (fld.startsWith('参数.')) { rec.参数 = rec.参数 || {}; rec.参数[fld.slice(3)] = v }
+  }
+  markDirty(); rebuild(spec, currentSource).then(() => applyFocus(false))
+}
+
+function setSelected(id) { // 兼容旧调用/测试钩子：等同点击该建筑
+  if (!id) { clearPropSelection(); focus = { level: 'park' }; applyFocus(true); return }
+  enterFocus({ kind: 'building', id })
+}
+
+async function rebuild(spec, sourceLabel, timing = {}) {
+  const tTotal = performance.now()
+  ensureHierarchy(spec) // 旧格式文件自动迁移出 园区→建筑→楼层 结构
+  window.__venaSpec = spec
+  disposeScene()
+  const glbMap = await collectPropGLBs(spec) // GLB 摆件异步解析（并行，全部层级）
+  const ms = buildScene(spec, glbMap)
+  const tR = performance.now()
+  renderer.render(scene, camera) // 强制一帧，计时首帧
+  const firstMs = performance.now() - tR
+  $('src').textContent = sourceLabel
+  currentSource = sourceLabel
+  $('welcome').style.display = 'none'
+  const parts = []
+  if (timing.readMs != null) parts.push('读取 ' + Math.round(timing.readMs) + ' ms')
+  if (timing.parseMs != null) parts.push('解析 ' + Math.round(timing.parseMs) + ' ms')
+  parts.push('构建 ' + ms + ' ms', '首帧 ' + Math.round(firstMs) + ' ms')
+  parts.push('共 ' + Math.round(performance.now() - tTotal) + ' ms')
+  $('status').textContent = parts.join(' · ')
+  console.log('[渲染器] 构建完成：', parts.join(' · '), '来源：' + sourceLabel)
+  applyFocus(false) // 重建后恢复当前聚焦层级的可见性与面板
+}
+
+function boot() {
+  renderer = new THREE.WebGLRenderer({ antialias: true })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  document.body.appendChild(renderer.domElement)
+
+  scene = new THREE.Scene()
+  camera = new THREE.PerspectiveCamera(45, 1, 0.5, 2000)
+  camera.position.set(85, 42, 55)
+  raycaster = new THREE.Raycaster()
+  orbit = createOrbit(camera, renderer.domElement)
+  window.addEventListener('resize', onResize)
+  onResize()
+
+  // 默认空状态：不自动加载，等待用户打开/拖入 JSON
+  let spec = null
+  try { spec = loadSpecFromEmbedded() } catch (e) { /* 无内嵌数据 */ }
+  window.__venaEmbedded = spec
+  loadFurnishRules()
+  loadAssetRegistry()
+  $('status').textContent = '未加载 JSON · 请打开文件或拖入 .json'
+  $('welcome').style.display = 'flex'
+
+  // 交互：点击下钻（园区→建筑→楼层→房间），Esc 回园区
+  let downX = 0, downY = 0, moved = false, suppressDrill = false
+  renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; moved = false; suppressDrill = false; roomClickCand = false })
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (walk.active) return
+    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 5) moved = true
+    if (!moved) setHover(pickSel(e.clientX, e.clientY))
+  })
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    const cand = roomClickCand, dragged = suppressDrill
+    roomClickCand = false; suppressDrill = false
+    if (walk.active || dragged) return
+    if (moved && !cand) return // 空白处旋转/平移手势后不下钻；点在房间上的小位移仍视为点击
+    if (e.button === 0) enterFocus(pickSel(e.clientX, e.clientY))
+  })
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (walk.active) { walkDisable(); frameFocus(); renderPanel() } // 漫游中先退出漫游（留在房间），再按一次回园区
+      else exitFocus('park')
+      return
+    }
+    if (walk.active && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) {
+      walk.keys[e.code] = true
+      if (e.code.startsWith('Arrow') || e.code.startsWith('Key')) e.preventDefault()
+    }
+  })
+  window.addEventListener('keyup', (e) => { walk.keys[e.code] = false })
+  window.addEventListener('blur', () => { walk.keys = {} })
+
+  // 室内漫游视角控制（capture 优先于轨道控制器）
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (!walk.active || e.button !== 0) return
+    walk.dragging = true; walk.lx = e.clientX; walk.ly = e.clientY
+    e.stopImmediatePropagation(); e.preventDefault()
+  }, true)
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (!walk.active || !walk.dragging) return
+    walk.yaw -= (e.clientX - walk.lx) * 0.0045
+    walk.pitch = Math.min(1.35, Math.max(-1.35, walk.pitch - (e.clientY - walk.ly) * 0.0045))
+    walk.lx = e.clientX; walk.ly = e.clientY
+    applyWalkRot()
+    e.stopImmediatePropagation()
+  }, true)
+  const walkUp = () => { walk.dragging = false }
+  renderer.domElement.addEventListener('pointerup', walkUp, true)
+  renderer.domElement.addEventListener('pointercancel', walkUp, true)
+  window.addEventListener('pointerup', walkUp) // 在控制面板等区域松开同样结束拖拽，避免视角继续跟随鼠标
+  window.addEventListener('pointercancel', walkUp)
+  window.addEventListener('blur', walkUp)
+  renderer.domElement.addEventListener('wheel', (e) => {
+    if (!walk.active) return
+    e.preventDefault()
+    walkForward(-e.deltaY * 0.008)
+    e.stopImmediatePropagation()
+  }, { passive: false, capture: true })
+
+  // 摆件拖拽（capture 优先于房间拖拽/轨道控制）：按住「当前层级 on 的摆件」在水平面内移动
+  let dragProp = null, dragPropCand = null
+  const PROP_DRAG_PX = 10
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || walk.active) return
+    const cands = propMeshes.filter((m) => m.visible && meshState(m) === 'on')
+    if (!cands.length) return
+    const rect = renderer.domElement.getBoundingClientRect()
+    dragNdc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
+    raycaster.setFromCamera(dragNdc, camera)
+    const hits = raycaster.intersectObjects(cands, false)
+    if (!hits.length) return
+    const h0 = hits[0], ud = h0.object.userData
+    const pid = ud.isInstanced ? ud.ids[h0.instanceId] : ud.propId // 实例化命中 → instanceId 反查摆件
+    if (!pid) return
+    const found = findProp(window.__venaSpec, ud.loc, pid)
+    if (!found) return
+    selectedProp = { pid, loc: ud.loc }
+    dragPropCand = { rec: found.rec, loc: ud.loc }
+    downX = e.clientX; downY = e.clientY; moved = false; suppressDrill = false
+    renderPanel() // 立刻在面板显示该摆件的编辑器
+    e.stopImmediatePropagation()
+    e.preventDefault()
+  }, true)
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (walk.active) return
+    if (dragPropCand && !dragProp) {
+      if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) <= PROP_DRAG_PX) return
+      pushHistory() // 拖拽开始前快照，撤销一步回到拖前位置
+      dragProp = dragPropCand; dragPropCand = null
+      renderer.domElement.style.cursor = 'grabbing'
+    }
+    if (!dragProp) return
+    const spec2 = window.__venaSpec
+    const bld = dragProp.loc.level === 'building' ? specB(spec2)[dragProp.loc.bid] : null
+    let x, y, z, snapTag = null, newRot = null
+    if (bld) {
+      // 建筑级：吸附式拖动 —— 屋面（网格命中，法线朝上）/ 立面（包围盒墙面解析求交：单面朝内墙体外侧无法网格命中）/ 地面（墙底标高）
+      const rect = renderer.domElement.getBoundingClientRect()
+      dragNdc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
+      raycaster.setFromCamera(dragNdc, camera)
+      const bb = bld.包围盒_m
+      const zb = bld.墙底标高_m || 0, zt = bld.檐口标高_m
+      let best = null // { d, x, y, z, kind, nx, ny }（规格坐标，n 为外法线）
+      const bg = buildings.find((g) => g.userData.buildingId === dragProp.loc.bid)
+      const targets = []
+      if (bg) bg.traverse((o) => { if (o.isMesh && o.visible && o.userData.part !== 'slab' && !o.userData.isRoom && !o.userData.isProp) targets.push(o) })
+      const hits = raycaster.intersectObjects(targets, false)
+      if (hits[0] && hits[0].face) {
+        const h = hits[0]
+        const n = h.face.normal.clone().transformDirection(h.object.matrixWorld)
+        if (Math.abs(n.y) > 0.6) best = { d: h.distance, x: h.point.x, y: -h.point.z, z: h.point.y, kind: 'roof', nx: 0, ny: 0 }
+        else best = { d: h.distance, x: h.point.x, y: -h.point.z, z: null, kind: 'wall', nx: n.x, ny: -n.z }
+      }
+      const O = raycaster.ray.origin, D = raycaster.ray.direction // 规格坐标求交：y规格 = -zThree
+      for (const [nx, ny, c] of [[1, 0, bb.xmax], [-1, 0, -bb.xmin], [0, 1, bb.ymax], [0, -1, -bb.ymin]]) { // 平面方程 nx·x + ny·y = c（外法线）
+        const denom = nx * D.x - ny * D.z
+        if (Math.abs(denom) < 1e-8) continue
+        const t = (c - (nx * O.x - ny * O.z)) / denom
+        if (t <= 0 || (best && t >= best.d)) continue
+        const pxw = O.x + D.x * t, pyw = -(O.z + D.z * t), pzw = O.y + D.y * t
+        if (pxw < bb.xmin - 0.01 || pxw > bb.xmax + 0.01 || pyw < bb.ymin - 0.01 || pyw > bb.ymax + 0.01) continue
+        if (pzw < zb - 0.05 || pzw > zt + 0.35) continue // 仅墙高范围内有效
+        best = { d: t, x: pxw, y: pyw, z: null, kind: 'wall', nx, ny }
+      }
+      if (best && best.kind === 'roof') {
+        x = best.x; y = best.y; z = best.z; snapTag = '屋面'
+      } else if (best && best.kind === 'wall') { // 立面：贴墙滑动，首次给默认高度，旋转自动朝外
+        x = best.x; y = best.y
+        z = dragProp.rec.位置[2]
+        snapTag = '立面:' + (best.nx > 0 ? '东' : best.nx < 0 ? '西' : best.ny > 0 ? '北' : '南')
+        { // 旋转按正面轴换算：上墙件正面朝外，落地件正面朝室内（背靠墙）；无正面轴维持原罗盘角
+          const faceOut = best.nx > 0 ? 'E' : best.nx < 0 ? 'W' : best.ny > 0 ? 'N' : 'S'
+          const front = genFront(dragProp.rec)
+          const mount = front && GEN_WALL_MOUNT.has(genByName(dragProp.rec.类型)?.key)
+          const face = mount ? faceOut : { E: 'W', W: 'E', N: 'S', S: 'N' }[faceOut]
+          newRot = front ? rotForFacing(front, face) : Math.round((Math.atan2(best.ny, best.nx) * 180) / Math.PI)
+        }
+        if (dragProp.rec.吸附 !== snapTag) z = fmt(zb + (zt - zb) * 0.55)
+      } else { // 地面：水平面 at 墙底标高，限制在建筑周边 3 m 内
+        const p = rayOnFloorPlane(e, zb)
+        if (!p) return
+        x = Math.min(Math.max(p.x, bb.xmin - 3), bb.xmax + 3)
+        y = Math.min(Math.max(-p.z, bb.ymin - 3), bb.ymax + 3)
+        z = zb
+        snapTag = '地面'
+      }
+    } else {
+      const p = rayOnFloorPlane(e, dragProp.rec.位置[2])
+      if (!p) return
+      const rrect = containerRect(spec2, dragProp.loc)
+      const inset = dragProp.loc.level === 'park' ? 0.5 : 0.08
+      x = Math.min(Math.max(p.x, rrect.xmin + inset), rrect.xmax - inset)
+      y = Math.min(Math.max(-p.z, rrect.ymin + inset), rrect.ymax - inset)
+      z = dragProp.rec.位置[2]
+    }
+    dragProp.rec.位置[0] = fmt(x)
+    dragProp.rec.位置[1] = fmt(y)
+    dragProp.rec.位置[2] = fmt(z)
+    if (newRot != null) dragProp.rec.旋转 = fmt(newRot)
+    if (snapTag) dragProp.rec.吸附 = snapTag
+    setPropWorld(dragProp.rec)
+    if (selectHelper && selectedProp && selectedProp.pid === dragProp.rec.id) {
+      const fb = propBox(dragProp.rec.id)
+      if (fb) { selectHelper.box.copy(fb); selectHelper.updateMatrixWorld(true) }
+    }
+    markDirty()
+    e.stopImmediatePropagation()
+  }, true)
+  const endPropDrag = () => {
+    const was = !!dragProp
+    const snapTag = was && dragProp ? dragProp.rec.吸附 : null
+    const wasBuilding = was && dragProp && dragProp.loc.level === 'building'
+    dragProp = null; dragPropCand = null
+    if (!was) return
+    renderer.domElement.style.cursor = ''
+    suppressDrill = true
+    renderPanel()
+    toast(wasBuilding && snapTag ? '已吸附到「' + snapTag + '」（已同步 JSON）' : '摆件位置已更新（已同步 JSON）')
+  }
+  renderer.domElement.addEventListener('pointerup', endPropDrag, true)
+  renderer.domElement.addEventListener('pointercancel', endPropDrag, true)
+
+  // 楼层面：按住房间/走廊拖拽移动位置（capture 阶段优先于轨道控制器）
+  let dragRoom = null, dragCand = null, roomClickCand = false, dragMoved = false
+  const DRAG_PX = 10 // 位移超过该阈值才算拖拽，否则视为点击下钻
+  const dragNdc = new THREE.Vector2(), dragPlane = new THREE.Plane(), dragHit = new THREE.Vector3()
+  const rayOnFloorPlane = (e, planeY) => {
+    const rect = renderer.domElement.getBoundingClientRect()
+    dragNdc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
+    raycaster.setFromCamera(dragNdc, camera)
+    dragPlane.set(new THREE.Vector3(0, 1, 0), -planeY)
+    return raycaster.ray.intersectPlane(dragPlane, dragHit) ? dragHit : null
+  }
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || focus.level !== 'floor') return
+    const sel = pickSel(e.clientX, e.clientY)
+    if (!sel || sel.kind !== 'room') return
+    const b = specB(window.__venaSpec)[focus.bid]
+    const f = floorsOf(b)[focus.fidx]
+    const r = f.房间[sel.ridx]
+    const g = buildings.find((x) => x.userData.buildingId === focus.bid)
+    const roomMeshes = g ? g.userData.roomGroup.children.filter((m) => m.userData.floorIdx === focus.fidx && m.userData.roomIdx === sel.ridx) : []
+    const mesh = roomMeshes.find((m) => !m.userData.isFurn)
+    if (!mesh) return
+    const p = rayOnFloorPlane(e, f.底标高_m + 0.6)
+    dragCand = { mesh, roomMeshes, r, f, rooms: f.房间, bb: b.包围盒_m,
+      offX: p ? p.x - (r.定位_x_m + r.宽_m / 2) : 0,
+      offZ: p ? p.z + (r.定位_y_m + r.深_m / 2) : 0 }
+    downX = e.clientX; downY = e.clientY; moved = false; suppressDrill = false
+    roomClickCand = true
+    e.stopImmediatePropagation()
+    e.preventDefault()
+  }, true)
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (dragCand && !dragRoom) {
+      if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) <= DRAG_PX) return
+      pushHistory() // 房间拖拽前快照
+      dragRoom = dragCand; dragCand = null; roomClickCand = false
+      renderer.domElement.style.cursor = 'grabbing'
+    }
+    if (!dragRoom) return
+    const p = rayOnFloorPlane(e, dragRoom.f.底标高_m + 0.6)
+    if (!p) return
+    const { r, bb } = dragRoom
+    const cx = Math.min(Math.max(p.x - dragRoom.offX, bb.xmin + r.宽_m / 2 + 0.1), bb.xmax - r.宽_m / 2 - 0.1)
+    const cy = Math.min(Math.max(-(p.z - dragRoom.offZ), bb.ymin + r.深_m / 2 + 0.1), bb.ymax - r.深_m / 2 - 0.1)
+    r.定位_x_m = fmt(cx - r.宽_m / 2)
+    r.定位_y_m = fmt(cy - r.深_m / 2)
+    dragMoved = true
+    const parts = roomGeoms(dragRoom.f, r, dragRoom.rooms)
+    for (const m of dragRoom.roomMeshes) {
+      const src = m.userData.part === 'roomFloor' ? parts.floor : m.userData.part === 'roomWall' ? parts.wall : m.userData.part === 'roomCeil' ? parts.ceil : m.userData.isFurn === 'frame' ? parts.frame : parts.leaf
+      m.geometry.dispose()
+      m.geometry = mergeGeoms(src)
+    }
+    if (selectHelper) { selectHelper.box.setFromObject(dragRoom.mesh); selectHelper.updateMatrixWorld(true) }
+    markDirty()
+    e.stopImmediatePropagation()
+  }, true)
+  const endRoomDrag = () => {
+    const wasDrag = !!dragRoom
+    dragRoom = null; dragCand = null
+    if (!wasDrag) return
+    renderer.domElement.style.cursor = ''
+    suppressDrill = true
+    if (dragMoved) toast('房间位置已更新（已同步 JSON）')
+    dragMoved = false
+  }
+  renderer.domElement.addEventListener('pointerup', endRoomDrag, true)
+  renderer.domElement.addEventListener('pointercancel', endRoomDrag, true)
+
+  // 工具栏
+  const acceptSpec = { types: [{ description: '园区规格 JSON / GLB', accept: { 'application/json': ['.json'], 'model/gltf-binary': ['.glb'] } }] }
+  const loadFromFile = async (f) => {
+    if (!f) return
+    try {
+      const r = await loadSpecFromFile(f)
+      if (r.glbProp) { await importGLBProp(r.glbProp.buf, r.glbProp.name); return } // 外部 GLB → 导入为当前层级摆件
+      await rebuild(r.spec, f.name, r); clearDirty()
+    } catch (err) { alert(err.message) }
+  }
+  // 打开：优先系统文件选择器（拿到句柄，后续可直接覆盖保存）
+  async function openViaPicker() {
+    if (!window.showOpenFilePicker) { $('file').click(); return }
+    try {
+      const [h] = await window.showOpenFilePicker(acceptSpec)
+      const f = await h.getFile()
+      const r = await loadSpecFromFile(f)
+      if (r.glbProp) { await importGLBProp(r.glbProp.buf, r.glbProp.name); return } // 外部 GLB → 导入为摆件（不覆盖保存句柄）
+      await rebuild(r.spec, f.name, r)
+      fileHandle = h
+      clearDirty()
+      toast('已打开（可直接保存覆盖）：' + f.name)
+    } catch (e) {
+      if (e && e.name === 'AbortError') return
+      // 系统选择器在当前环境不可用（嵌入页面/权限限制等），自动回退普通文件输入框，保证总能打开
+      console.warn('[渲染器] 系统选择器打开失败，回退普通方式：', e && e.name, e && e.message)
+      window.__lastOpenError = (e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e))
+      toast('系统选择器不可用（' + (e && e.name || 'Error') + '），已改用普通打开方式')
+      $('file').click()
+    }
+  }
+  // 保存：直接覆盖原文件（需要经选择器/拖入获得的句柄与写权限）
+  async function saveToOriginal() {
+    if (!window.__venaSpec) return
+    if (!fileHandle) { toast('当前文件未经系统选择器打开，无法直接覆盖——请用「另存为…」'); return }
+    try {
+      if (await fileHandle.queryPermission({ mode: 'readwrite' }) !== 'granted'
+          && await fileHandle.requestPermission({ mode: 'readwrite' }) !== 'granted') {
+        toast('没有该文件的写入权限'); return
+      }
+      const w = await fileHandle.createWritable()
+      await w.write(JSON.stringify(window.__venaSpec, null, 1))
+      await w.close()
+      clearDirty()
+      toast('已保存（覆盖原文件）：' + currentSource)
+    } catch (e) { alert('保存失败：' + (e && e.message ? e.message : e)) }
+  }
+  // 另存为：系统保存对话框；不支持则回退为下载
+  async function saveAs() {
+    if (!window.__venaSpec) return
+    const json = JSON.stringify(window.__venaSpec, null, 1)
+    if (window.showSaveFilePicker) {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: '维纳乐园_园区规格_修改.json', ...acceptSpec })
+        const w = await h.createWritable()
+        await w.write(json)
+        await w.close()
+        clearDirty()
+        toast('已另存到所选位置')
+        return
+      } catch (e) { if (e && e.name === 'AbortError') return }
+    }
+    const blob = new Blob([json], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = '维纳乐园_园区规格_修改.json'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    clearDirty()
+  }
+  $('btn-open').addEventListener('click', openViaPicker)
+  $('btn-glb').addEventListener('click', () => exportGLB(true))
+  $('file').addEventListener('change', async (e) => {
+    fileHandle = null // 经普通 input 打开，无句柄
+    await loadFromFile(e.target.files[0]); e.target.value = ''
+  })
+  const dz = $('dropzone')
+  window.addEventListener('dragover', (e) => { e.preventDefault(); dz.style.display = 'flex' })
+  window.addEventListener('dragleave', (e) => { if (e.relatedTarget == null) dz.style.display = 'none' })
+  window.addEventListener('drop', async (e) => {
+    e.preventDefault(); dz.style.display = 'none'
+    // 优先取文件系统句柄（可覆盖保存），失败回退普通 File
+    try {
+      const item = e.dataTransfer.items && e.dataTransfer.items[0]
+      if (item && item.getAsFileSystemHandle) {
+        const h = await item.getAsFileSystemHandle()
+        if (h && h.kind === 'file') {
+          const f = await h.getFile()
+          const r = await loadSpecFromFile(f)
+          if (r.glbProp) { await importGLBProp(r.glbProp.buf, r.glbProp.name); return }
+          await rebuild(r.spec, f.name, r)
+          fileHandle = h
+          clearDirty()
+          toast('已打开（可直接保存覆盖）：' + f.name)
+          return
+        }
+      }
+    } catch (err) { /* 回退 */ }
+    fileHandle = null
+    await loadFromFile(e.dataTransfer.files[0])
+  })
+  $('btn-demo').addEventListener('click', async () => {
+    if (!window.__venaEmbedded) return
+    fileHandle = null
+    await rebuild(window.__venaEmbedded, '内嵌示例 JSON'); clearDirty()
+  })
+  $('btn-save').addEventListener('click', saveToOriginal)
+  $('btn-export').addEventListener('click', saveAs)
+  // 面板委托：任意参数控件 change → 写回 JSON 并重建；导航/增删走 click
+  $('info-body').addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.kind) applyPanelEdit(e.target) })
+  $('info-body').addEventListener('click', (e) => {
+    const k = e.target.dataset && e.target.dataset.kind
+    if (k && k !== 'num' && k !== 'op' && !['fltext', 'flnum', 'rmtext', 'rmnum', 'rmsel', 'matsel', 'roofsel', 'axis', 'floors', 'proptext', 'propnum', 'propcolor', 'propgen', 'propaddsel', 'propcmdin'].includes(k)) applyPanelEdit(e.target)
+  })
+  $('info-body').addEventListener('keydown', (e) => { // 自然语言控制台回车即生成
+    if (e.target && e.target.id === 'prop-cmd' && e.key === 'Enter') { e.preventDefault(); applyPanelEdit({ dataset: { kind: 'propcmd' } }) }
+  })
+  $('chk-labels').addEventListener('change', () => { if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked })
+  $('btn-reset').addEventListener('click', () => orbit.home())
+  $('btn-night').addEventListener('click', () => { // 夜景模式：熄日光、点灯具真光源
+    setNightMode(!nightMode)
+    const btn = $('btn-night')
+    btn.textContent = nightMode ? '☀ 日间' : '🌙 夜景'
+    btn.classList.toggle('on', nightMode)
+    toast(nightMode ? '🌙 夜景模式：灯具真光源已点亮（下钻楼栋/楼层点亮对应灯具）' : '☀ 已切回日间模式')
+  })
+  $('btn-undo').addEventListener('click', undoHist)
+  $('btn-redo').addEventListener('click', redoHist)
+  window.addEventListener('keydown', (e) => { // Ctrl/⌘+Z 撤销，+Shift 或 Ctrl+Y 重做（输入框内不拦截）
+    const t = e.target
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return
+    const k = (e.key || '').toLowerCase()
+    if (k === 'z' && e.shiftKey) { e.preventDefault(); redoHist() }
+    else if (k === 'z') { e.preventDefault(); undoHist() }
+    else if (k === 'y') { e.preventDefault(); redoHist() }
+  })
+  updateHistButtons()
+
+  // 渲染循环
+  renderer.setAnimationLoop(() => { if (walk.active) walkUpdate(1 / 60); renderer.render(scene, camera) })
+
+  const bootMs = Math.round(performance.now() - T0)
+  console.log(`[渲染器] 启动完成 ${bootMs} ms（含库初始化）`)
+  window.__vena = {
+    get scene() { return scene }, get camera() { return camera }, get renderer() { return renderer },
+    spec: () => window.__venaSpec,
+    setView: (pos, tgt) => orbit.flyTo(pos, tgt),
+    home: () => orbit.home(),
+    pickAt: (x, y) => pickSel(x, y), // 测试钩子：拾取判别（不改焦点）
+    clickAt: (x, y) => { const sel = pickSel(x, y); if (sel) enterFocus(sel); return sel }, // 测试钩子：拾取并下钻
+    focusTo: (sel) => { // 测试钩子：确定性导航（回归截图用）{level:'park'|'building'|'floor'|'room', bid?, fidx?, ridx?}
+      if (!sel || sel.level === 'park') { exitFocus('park'); return }
+      if (sel.level === 'building') { enterFocus({ kind: 'building', id: sel.bid }); return }
+      enterFocus({ kind: 'building', id: sel.bid })
+      enterFocus({ kind: 'floor', fidx: sel.fidx || 0 })
+      if (sel.level === 'floor') return
+      enterFocus({ kind: 'room', fidx: sel.fidx || 0, ridx: sel.ridx ?? 0 })
+    },
+    select: (id) => setSelected(id),
+    loadFile: (f) => loadFromFile(f), // 测试钩子：模拟手动上传
+    get walk() { return walk }, // 调试钩子：室内漫游状态
+    walkUpdate, // 调试钩子：手动驱动漫游步进
+    get dbg() { return { focus, downX, downY, moved, dragRoom: !!dragRoom, dragCand: !!dragCand, roomClickCand, dragProp: !!dragProp } }, // 调试钩子：点击/拖拽判别状态
+    exportGLB, // 测试钩子：传 false 返回 ArrayBuffer 不触发下载
+    undo: undoHist, redo: redoHist, pushHistory, // 测试钩子：撤销重做
+    instInfo: () => ({ groups: instGroups.size, instancedProps: [...propInst.values()].filter((v) => v.inst).length, meshes: propMeshes.length }), // 实例化诊断
+    runPropCommand: (text, loc) => { // 测试钩子：完整流程（含重建），返回 Promise<number>
+      const n = runPropCommand(text, loc || currentLoc())
+      if (n > 0) { markDirty(); return rebuild(window.__venaSpec, currentSource).then(() => { applyFocus(false); return n }) }
+      return Promise.resolve(n)
+    },
+    propLoc: () => currentLoc(),
+    rotForFacing, genFront, GEN_FRONT, // 测试钩子：正面轴换算
+    get selectedProp() { return selectedProp },
+    propCount: (loc) => propsOf(window.__venaSpec, loc || currentLoc()).length,
+    furnish: (style) => runFurnish(style || 'minimal'), // 测试钩子：一键陈设，返回 Promise<件数>
+    get furnishRules() { return FURNISH_RULES }, // 调试钩子：内嵌规则
+    setNight: (on) => setNightMode(on), // 测试钩子：夜景模式
+    get night() { return nightMode },
+    lampInfo: () => ({ total: lampLights.length, visible: lampLights.filter((l) => l.visible).length }), // 灯具真光源诊断
+    get assetReg() { return ASSET_REG }, // 调试钩子：素材注册表
+    proceduralTexture, texCacheSize: () => procTexCache.size, // 测试钩子：程序化纹理器
+    applyLightPreset, // 测试钩子：日光预设（色温→太阳色）
+    bootMs,
+  }
+}
+
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot()
+})()

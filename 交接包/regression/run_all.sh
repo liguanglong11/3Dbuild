@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# 全回归一键跑：引擎 13 层重应用 → 重建单文件渲染器 → 主套件 15 机位像素对比 → orient_matrix 双闸门
+# 用法：bash regression/run_all.sh [--skip-apply] [--save-baseline]
+#   --skip-apply      跳过引擎重应用（只改了渲染器/朝向表时用）
+#   --save-baseline   把本轮采集存档为新基线（确认差异是预期变更后用；主套件与 orient 套件同时生效）
+# 中段需人工配合：脚本提示后，在渲染器页面内粘贴对应采集 JS（regression/capture.js → regression/orient_matrix/capture_orient.js），
+#   脚本自动轮询 /tmp 产物（.raw 原始字节 + .b64 文本信标）并继续；180s 超时则该相位标记 TIMEOUT；
+#   页面内采集报错会先收到 __caperror.b64 信标，脚本打印报错详情并提前结束该相位（标记 FAIL(2)）。
+# 关键前提：采集期间渲染器页签必须在面板中可见且系统不休眠——隐藏页签的画布背面会被 Chromium 回收，
+#   表现为首帧正常、后续帧全黑（采集器检测到会报「采集全黑」）。脚本已自动 caffeinate 600s 防休眠；
+#   若你在远程/合盖环境跑，请先把渲染器页签切到面板前台。
+# 前置：渲染器页签已打开（http://localhost:8937/维纳乐园_离线渲染器.html）且相位①前载入的是正式 JSON。
+# 退出码：0=全部 PASS；1=任一相位 FAIL/TIMEOUT（引擎/重建失败直接中断）。
+set -uo pipefail
+cd "$(dirname "$0")/.."
+ROOT=$PWD
+SKIP_APPLY=0
+SAVE_BASE=""
+for a in "$@"; do
+  case "$a" in
+    --skip-apply) SKIP_APPLY=1 ;;
+    --save-baseline) SAVE_BASE="--save-baseline" ;;
+  esac
+done
+
+# ---- 防休眠：采集窗口约 2-3 分钟，防 App Nap 冻结渲染进程（caffeinate -u 模拟用户活动） ----
+( nohup caffeinate -u -t 600 >/dev/null 2>&1 & disown ) 2>/dev/null || true
+
+# ---- 风格映射（canonical，源自待办 P2~P5 全量应用史 + P13 侘寂；换风格改这里） ----
+# B1 全 4 层 = chinese-garden，C 2 层 = wabi-sabi，F = prairie（首陈设），其余 7 层 = minimal，共 14 层
+# 注意：--floor 是 0 起楼层序（0=一层），本表已换算
+LAYERS=("A:0:minimal" "A:1:minimal" "B:0:minimal" "B:1:minimal" "B:2:minimal" "B:3:minimal" \
+        "C:0:wabi-sabi" "C:1:wabi-sabi" "D:0:minimal" "F:0:prairie" \
+        "B1:0:chinese-garden" "B1:1:chinese-garden" "B1:2:chinese-garden" "B1:3:chinese-garden")
+
+say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
+
+# ---- ① 引擎重应用（幂等，先清旧 eng- 再写回） ----
+if [ $SKIP_APPLY -eq 0 ]; then
+  say "① 引擎重应用 ${#LAYERS[@]} 层"
+  : > regression/last_apply.log
+  for L in "${LAYERS[@]}"; do
+    B=${L%%:*}; REST=${L#*:}; F=${REST%%:*}; S=${REST#*:}
+    printf '  %-4s %s层  %-15s ... ' "$B" "$((F + 1))" "$S"
+    if node furnish_engine.mjs 维纳乐园_园区规格.json furnish_rules.json \
+         --building "$B" --floor "$F" --style "$S" --apply >> regression/last_apply.log 2>&1; then
+      echo OK
+    else
+      echo "FAIL（详见 regression/last_apply.log）"; exit 1
+    fi
+  done
+  WARNS=$(grep -ci "warn\|告警\|重叠" regression/last_apply.log || true)
+  echo "  告警行数：$WARNS（非零不阻断，但应人工确认是否预期）"
+else
+  say "① 引擎重应用：跳过（--skip-apply）"
+fi
+
+# ---- ② 重建单文件渲染器 ----
+say "② 重建单文件渲染器（node viewer/build.mjs）"
+if ! node viewer/build.mjs; then echo "构建 FAIL"; exit 1; fi
+
+# ---- ③ 服务自检 ----
+say "③ 本地服务自检"
+# 8937 静态服务（工作区根）；8938 截图接收（regression/shot_server.py，勿用 /tmp 副本——macOS 会清理 /tmp）
+start_srv() { # $1=端口 $2=启动命令
+  if lsof -nP -iTCP:$1 -sTCP:LISTEN >/dev/null 2>&1; then return 0; fi
+  # nohup+disown：服务脱离 run_all.sh 进程组，脚本被中断/超时不连坐
+  ( nohup $2 >/dev/null 2>&1 & disown ) 2>/dev/null || { nohup $2 >/dev/null 2>&1 & }
+  sleep 1.5
+  lsof -nP -iTCP:$1 -sTCP:LISTEN >/dev/null 2>&1
+}
+for PORT in 8937 8938; do
+  if [ $PORT = 8937 ]; then CMD="python3 -m http.server 8937"; else CMD="python3 regression/shot_server.py"; fi
+  if ! start_srv $PORT "$CMD"; then
+    echo "  端口 $PORT 拉起失败（重试一次）"
+    sleep 2
+    start_srv $PORT "$CMD" || { echo "  端口 $PORT 无法启动，中止（请先手动排查）"; exit 1; }
+  fi
+done
+curl -sf -o /dev/null "http://localhost:8937/regression/shots.json" || { echo "  8937 上 regression/shots.json 不可达，中止"; exit 1; }
+echo "  8937/8938 就绪"
+
+# ---- 产物轮询 ----
+# 返回码：0=产物到齐；1=超时；2=页面采集报错（__caperror.b64 信标，含详情）
+wait_artifacts() { # $1=期望产物总数（.raw+.b64）  $2=超时秒
+  local want=$1 limit=$2 n=0 c c2
+  while [ $n -lt $limit ]; do
+    if [ -f /tmp/__caperror.b64 ]; then
+      echo "  ✗ 页面内采集报错：$(head -c 300 /tmp/__caperror.b64)"
+      return 2
+    fi
+    c=$(ls /tmp/*.raw /tmp/*.b64 2>/dev/null | wc -l | tr -d ' ')
+    if [ "$c" -ge "$want" ]; then
+      sleep 3
+      c2=$(ls /tmp/*.raw /tmp/*.b64 2>/dev/null | wc -l | tr -d ' ')
+      [ "$c2" -ge "$want" ] && return 0
+    fi
+    sleep 2; n=$((n+2))
+  done
+  return 1
+}
+
+# ---- ④ 主套件：15 机位像素对比 ----
+MAIN_RC=0
+say "④ 主套件（正式 JSON 机位）"
+rm -f /tmp/*.raw /tmp/*.b64
+echo "  → 请在渲染器页面内粘贴 regression/capture.js 全文（约 25s），脚本自动等待产物"
+N_MAIN=$(python3 -c "import json;print(len(json.load(open('regression/shots.json'))['shots']))")
+if wait_artifacts "$N_MAIN" 180; then
+  python3 regression/diff.py $SAVE_BASE || MAIN_RC=$?
+  [ $MAIN_RC -eq 0 ] || echo "  （主套件有差异：先目检 regression/baseline/diff-*.png 判断是预期变更还是回归）"
+else
+  rc=$?
+  [ $rc -eq 2 ] && MAIN_RC=2 || { echo "  TIMEOUT：未等到 $N_MAIN 个产物"; MAIN_RC=1; }
+fi
+
+# ---- ⑤ 子套件：orient_matrix 双闸门 ----
+ORIENT_RC=0
+say "⑤ orient_matrix（朝向矩阵）"
+rm -f /tmp/*.raw /tmp/*.b64
+echo "  → 请在渲染器页面内粘贴 regression/orient_matrix/capture_orient.js 全文（约 30s）"
+if wait_artifacts 15 180; then
+  python3 regression/orient_matrix/check.py $SAVE_BASE || ORIENT_RC=$?
+else
+  rc=$?
+  [ $rc -eq 2 ] && ORIENT_RC=2 || { echo "  TIMEOUT：未等到 15 个产物"; ORIENT_RC=1; }
+fi
+
+# ---- 汇总 ----
+say "汇总"
+printf '  主套件 21 机位：%s\n' "$([ $MAIN_RC -eq 0 ] && echo PASS || echo "FAIL($MAIN_RC)")"
+printf '  orient_matrix：  %s\n' "$([ $ORIENT_RC -eq 0 ] && echo PASS || echo "FAIL($ORIENT_RC)")"
+if [ $MAIN_RC -eq 0 ] && [ $ORIENT_RC -eq 0 ]; then
+  echo "  → 全部 PASS"; exit 0
+else
+  echo "  → 存在 FAIL，按上方指引目检后再决定是否 --save-baseline / 修码"; exit 1
+fi
