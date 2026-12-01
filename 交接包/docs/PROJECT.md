@@ -73,5 +73,6 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 - SwiftShader 下单帧 50–80s（GTAO 全屏 16 采样），真机 GPU 是毫秒级；首帧因着色器编译在这台机器上是 12–15s，**Mac 上需要实测**（若 >2s 考虑把 GTAO 改成延迟启用）。
 
 **首帧性能（2026-12-01 真机实测后修正）**：接上 composer 后真机首帧从 ~740ms 涨到 2581ms——原因不是 GTAO（软件光栅上 GTAO 只占 8ms/帧），而是**走渲染目标管线时每个材质都要额外编译一套 linear/no-tonemap 着色器变体**。处置：①`prewarmPipeline()` 启动期预编译 pass 着色器；②**首帧走直渲**（`fastFrame`），下一帧（双 rAF）再切到画质链并挂回 IBL——用户先看到画面，编译代价落在已经出图之后；③GTAO 采样 16→8。稳定态实测（SwiftShader）：直渲 4.06ms/帧、composer 无 GTAO 4.24ms、带 GTAO 12ms/帧。
+真机复测（Mac）：**首帧 2581ms → 1032ms、共 2822ms → 1250ms**（改动前基线 ~740ms / ~1061ms），剩余 ~290ms 属一次性 RT 初始化成本，可接受。
 
 **还没做**：像素基线仍是 GPU 上的 v24。这次改动后 21 机位必然大差异，需在真机走一次 `run_all.sh` → 目检 `diff-*.png` → `--save-baseline` → 终验全 0.0（记为基线 v25）。
