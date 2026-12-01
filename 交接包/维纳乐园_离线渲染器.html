@@ -119474,7 +119474,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
     if (envRT && scene.environment) scene.environment = envRT.night // 换成夜空版环境贴图
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
-    if (bloomPass) bloomPass.enabled = fxEnabled // 辉光只在夜景开：灯具 emissive 才有出圈光晕
+    if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady // 辉光只在夜景开：灯具 emissive 才有出圈光晕
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
@@ -120828,8 +120828,31 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   const glbMap = await collectPropGLBs(spec) // GLB 摆件异步解析（并行，全部层级）
   const ms = buildScene(spec, glbMap)
   const tR = performance.now()
+  // 首帧只跑轻量链（RenderPass→OutputPass）：GTAO 要给整个场景再渲一遍深度+法线，
+  // 在 500+ 件实例的场景上首帧会多出 2s+（Mac 实测 2.58s）。先让用户看到画面，
+  // 下一帧再解锁重 pass，代价摊到"已经看见内容之后"。
+  // 首帧直渲（不走 composer）：走 RT 管线时每个材质要再编译一套 linear/no-tonemap 变体，
+  // 实测 Mac 首帧 2.58s、本机 2.2s，而直渲只要 0.73s。先把画面给用户，下一帧再升级到画质链。
+  const hotFirst = !heavyReady
+  const envSaved = scene.environment
+  if (hotFirst) {
+    fastFrame = true
+    if (gtaoPass) gtaoPass.enabled = false
+    if (bloomPass) bloomPass.enabled = false
+    scene.environment = null
+  }
   renderFrame() // 强制一帧，计时首帧（走后处理链，和用户所见一致）
   const firstMs = performance.now() - tR
+  if (hotFirst) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      heavyReady = true
+      fastFrame = false
+      scene.environment = envSaved || (envRT ? (nightMode ? envRT.night : envRT.day) : null)
+      if (gtaoPass) gtaoPass.enabled = fxEnabled
+      if (bloomPass) bloomPass.enabled = fxEnabled && nightMode
+      renderFrame()
+    }))
+  }
   $('src').textContent = sourceLabel
   currentSource = sourceLabel
   $('welcome').style.display = 'none'
@@ -120850,7 +120873,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
  * ②OutputPass 必须在链尾，否则色彩空间/ACES 会在多 pass 之间丢一次（画面发灰发暗）；
  * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
 let composer = null, gtaoPass = null, bloomPass = null
-let fxEnabled = true, envRT = null
+let fxEnabled = true, envRT = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
 const ENV_DAY = 0.14, ENV_NIGHT = 0.06
 
 // 程序化天光环境贴图（equirect 64×32）：天顶→地平→地面三段渐变，零外部文件、可随昼夜换色。
@@ -120918,8 +120941,8 @@ function setupComposer() {
     if (A.GTAOPass) {
       gtaoPass = new A.GTAOPass(scene, camera, size.x, size.y)
       // 场景尺度=米：半径 0.5m 抓家具/墙角接触阴影；过大会把整面墙压暗
-      gtaoPass.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 16 })
-      gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 16 })
+      gtaoPass.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 })
+      gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 8 })
       gtaoPass.blendIntensity = 0.65
       composer.addPass(gtaoPass)
     }
@@ -120937,9 +120960,34 @@ function setupComposer() {
   }
 }
 
+// 启动期预编译：后处理 pass 的着色器编译很贵（Mac 实测 GTAO 一项 ~1.8s），
+// 若留到"加载数据后的首帧"就变成用户可感知的卡顿；这里在空场景上先跑一帧把它吃掉。
+function prewarmPipeline() {
+  if (!composer || !fxEnabled) return 0
+  const t0 = performance.now()
+  const mainPass = composer.passes[0] // RenderPass
+  const savedScene = mainPass.scene, savedCamera = mainPass.camera
+  const savedGtao = gtaoPass && gtaoPass.scene, savedGtaoC = gtaoPass && gtaoPass.camera
+  try {
+    const tmp = new THREE.Scene()
+    tmp.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x808080 })))
+    const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 20)
+    cam.position.set(2, 2, 3); cam.lookAt(0, 0, 0)
+    mainPass.scene = tmp; mainPass.camera = cam
+    if (gtaoPass) { gtaoPass.scene = tmp; gtaoPass.camera = cam }
+    composer.render()
+  } catch (e) {
+    console.warn('[画质] 预编译失败（不影响功能）：', e && e.message)
+  } finally {
+    mainPass.scene = savedScene; mainPass.camera = savedCamera
+    if (gtaoPass) { gtaoPass.scene = savedGtao; gtaoPass.camera = savedGtaoC }
+  }
+  return Math.round(performance.now() - t0)
+}
+
 // 唯一出图入口：动画循环 / 首帧 / 回归采集都必须走这里
 function renderFrame() {
-  if (composer && fxEnabled) {
+  if (composer && fxEnabled && !fastFrame) {
     const s = renderer.getSize(new THREE.Vector2())
     const c = composer.renderTarget1 ? composer.renderTarget1 : null
     if (c && (c.width !== Math.round(s.x * renderer.getPixelRatio()) || c.height !== Math.round(s.y * renderer.getPixelRatio()))) {
@@ -120953,8 +121001,8 @@ function renderFrame() {
 
 function setFxEnabled(on) {
   fxEnabled = !!on
-  if (gtaoPass) gtaoPass.enabled = fxEnabled
-  if (bloomPass) bloomPass.enabled = fxEnabled && nightMode
+  if (gtaoPass) gtaoPass.enabled = fxEnabled && heavyReady
+  if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady && nightMode
   const b = $('btn-fx')
   if (b) { b.classList.toggle('on', fxEnabled); b.textContent = fxEnabled ? '✨ 画质' : '✨ 画质（关）' }
   if (scene.environment) scene.environmentIntensity = fxEnabled ? (nightMode ? ENV_NIGHT : ENV_DAY) : 0
@@ -121382,8 +121430,9 @@ function boot() {
   // 渲染循环
   renderer.setAnimationLoop(() => { if (walk.active) walkUpdate(1 / 60); renderFrame() })
 
+  const prewarmMs = prewarmPipeline()
   const bootMs = Math.round(performance.now() - T0)
-  console.log(`[渲染器] 启动完成 ${bootMs} ms（含库初始化）`)
+  console.log(`[渲染器] 启动完成 ${bootMs} ms（含库初始化；后处理预编译 ${prewarmMs} ms）`)
   window.__vena = {
     get scene() { return scene }, get camera() { return camera }, get renderer() { return renderer },
     spec: () => window.__venaSpec,
