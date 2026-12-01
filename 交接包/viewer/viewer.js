@@ -1580,7 +1580,11 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
     if (envRT && scene.environment) scene.environment = envRT.night // 换成夜空版环境贴图
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
-    // 辉光暂时不自动开（过曝问题未解），需要时用 __vena.fxTune({bloom:true}) 手动试
+    // 辉光默认仍关：实测本场景夜景大面积天棚/墙面本来就在阈值之上，UnrealBloomPass 的低频 mip
+    // 会把它们抹成整屏雾（strength 0.02 即均值 +9；radius 0.0 与 0.3 结果完全相同）。参数解不掉，
+    // 需先重做夜间光比。机制保留：__vena.fxTune({bloom:true, bloomClamp:1, bloomThreshold:0.8, bloomStrength:0.3})
+    if (bloomClampPass) bloomClampPass.enabled = false
+    if (bloomPass) bloomPass.enabled = false
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
@@ -1588,6 +1592,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     scene.background.set(0xc7d8e8); scene.fog.color.set(0xc7d8e8)
     if (envRT && scene.environment) scene.environment = envRT.day
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
+    if (bloomClampPass) bloomClampPass.enabled = false
     if (bloomPass) bloomPass.enabled = false
   }
   syncLampVisibility()
@@ -2944,6 +2949,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   if (hotFirst) {
     fastFrame = true
     if (gtaoPass) gtaoPass.enabled = false
+    if (bloomClampPass) bloomClampPass.enabled = false
     if (bloomPass) bloomPass.enabled = false
     scene.environment = null
   }
@@ -2955,6 +2961,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
       fastFrame = false
       scene.environment = envSaved || (envRT ? (nightMode ? envRT.night : envRT.day) : null)
       if (gtaoPass) gtaoPass.enabled = fxEnabled
+      if (bloomClampPass) bloomClampPass.enabled = false
       if (bloomPass) bloomPass.enabled = false
       renderFrame()
     }))
@@ -2978,9 +2985,12 @@ async function rebuild(spec, sourceLabel, timing = {}) {
  * 设计约束：①任一环节不可用（老浏览器/加载失败）必须静默降级为直渲，不能白屏；
  * ②OutputPass 必须在链尾，否则色彩空间/ACES 会在多 pass 之间丢一次（画面发灰发暗）；
  * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
-let composer = null, gtaoPass = null, bloomPass = null
+let composer = null, gtaoPass = null, bloomPass = null, bloomClampPass = null
 let fxEnabled = true, envRT = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
 const ENV_DAY = 0.14, ENV_NIGHT = 0.06
+// 夜景辉光参数：先钳位到 BLOOM_CLAMP 再进 UnrealBloomPass，阈值/强度才有意义
+// （裸 HDR 下 strength 0.02 已整屏雾，半径 0.0 与 0.3 结果完全相同 —— 见待办 P32 实测）
+const BLOOM_CLAMP = 1.0, BLOOM_STRENGTH = 0.35, BLOOM_RADIUS = 0.3, BLOOM_THRESHOLD = 0.8
 
 // 程序化天光环境贴图（equirect 64×32）：天顶→地平→地面三段渐变，零外部文件、可随昼夜换色。
 // 比 RoomEnvironment（影棚盒子）更贴合「室外园区」：上方天空亮、下方地面暗，家具顶面/立面才有自然的天光层次。
@@ -3057,8 +3067,23 @@ function setupComposer() {
       composer.addPass(gtaoPass)
     }
     if (A.UnrealBloomPass) {
-      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.35, 0.5, 0.85)
-      bloomPass.enabled = false // 默认关：夜景近距离点光 HDR 远超阈值，实测整屏过曝（见待办 P30），留待重调阈值后启用
+      // 高光钳位 pass：Bloom 必须夹在它后面。
+      // 夜景灯芯 HDR 远大于 1（实测 strength 0.02 就把均值抬 +9），UnrealBloomPass 的
+      // threshold 只挡中亮度像素、通过了就按原始亮度进模糊，所以调阈值/半径都压不住整屏雾。
+      // 先把颜色压到 maxV（默认 1.0）再模糊：模糊源有上界，strength 才真正可控。
+      // 注意：该 pass 会同时压暗被钳位的基准像素（本来也已过曝），属预期。
+      if (A.ShaderPass) {
+        bloomClampPass = new A.ShaderPass({
+          uniforms: { tDiffuse: { value: null }, maxV: { value: BLOOM_CLAMP } },
+          vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+          fragmentShader: 'uniform sampler2D tDiffuse; uniform float maxV; varying vec2 vUv;' +
+            'void main() { vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(min(c.rgb, vec3(maxV)), c.a); }',
+        })
+        bloomClampPass.enabled = false
+        composer.addPass(bloomClampPass)
+      }
+      bloomPass = new A.UnrealBloomPass(new THREE.Vector2(size.x, size.y), BLOOM_STRENGTH, BLOOM_RADIUS, BLOOM_THRESHOLD)
+      bloomPass.enabled = false // 默认关（光比未重做，见 applyLightPreset 注释）；需要时 fxTune 手动开
       composer.addPass(bloomPass)
     }
     composer.addPass(new A.OutputPass())
@@ -3112,7 +3137,8 @@ function renderFrame() {
 function setFxEnabled(on) {
   fxEnabled = !!on
   if (gtaoPass) gtaoPass.enabled = fxEnabled && heavyReady
-  if (bloomPass) bloomPass.enabled = false // 同上：Bloom 先不参与默认链路
+  if (bloomClampPass) bloomClampPass.enabled = false // 辉光默认关（见 applyLightPreset 注释）
+  if (bloomPass) bloomPass.enabled = false
   const b = $('btn-fx')
   if (b) { b.classList.toggle('on', fxEnabled); b.textContent = fxEnabled ? '✨ 画质' : '✨ 画质（关）' }
   if (scene.environment) scene.environmentIntensity = fxEnabled ? (nightMode ? ENV_NIGHT : ENV_DAY) : 0
@@ -3588,12 +3614,20 @@ function boot() {
       if (o.exposure !== undefined) renderer.toneMappingExposure = o.exposure
       if (o.gtao !== undefined && gtaoPass) gtaoPass.enabled = !!o.gtao
       if (o.gtaoIntensity !== undefined && gtaoPass) gtaoPass.blendIntensity = o.gtaoIntensity
-      if (o.bloom !== undefined && bloomPass) bloomPass.enabled = !!o.bloom
+      if (o.bloom !== undefined && bloomPass) {
+        bloomPass.enabled = !!o.bloom
+        if (!o.bloom && o.bloomClamp === undefined && bloomClampPass) bloomClampPass.enabled = false // 关 bloom 时别留着裸钳位改画面
+      }
       if (o.bloomStrength !== undefined && bloomPass) bloomPass.strength = o.bloomStrength
       if (o.bloomThreshold !== undefined && bloomPass) bloomPass.threshold = o.bloomThreshold
+      if (o.bloomRadius !== undefined && bloomPass) bloomPass.radius = o.bloomRadius
+      if (o.bloomClamp !== undefined && bloomClampPass) {
+        bloomClampPass.uniforms.maxV.value = o.bloomClamp
+        bloomClampPass.enabled = true // 手动调钳位时确保 pass 在链上
+      }
       if (redraw !== false) renderFrame()
     },
-    fxInfo: () => ({ composer: !!composer, gtao: !!(gtaoPass && gtaoPass.enabled), bloom: !!(bloomPass && bloomPass.enabled), env: !!scene.environment, intensity: scene.environmentIntensity, enabled: fxEnabled }), // 调试钩子：画质诊断
+    fxInfo: () => ({ composer: !!composer, gtao: !!(gtaoPass && gtaoPass.enabled), bloom: !!(bloomPass && bloomPass.enabled), clamp: bloomClampPass ? bloomClampPass.uniforms.maxV.value : null, env: !!scene.environment, intensity: scene.environmentIntensity, enabled: fxEnabled }), // 调试钩子：画质诊断
     get night() { return nightMode },
     lampInfo: () => ({ total: lampLights.length, visible: lampLights.filter((l) => l.visible).length }), // 灯具真光源诊断
     get assetReg() { return ASSET_REG }, // 调试钩子：素材注册表
