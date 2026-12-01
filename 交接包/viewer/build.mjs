@@ -1,12 +1,13 @@
 // 构建单文件离线渲染器：内联 three.js（core+module 拼接去 ESM 壳）+ 园区 JSON + 渲染器源码。
 // 产物：工作区根目录 维纳乐园_离线渲染器.html（双击即开，无需联网/服务/AI）。
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
+import { dirname, join, posix } from 'node:path'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const threeDir = join(root, 'vena-park/node_modules/three/build')
-const out = join(root, '维纳乐园_离线渲染器.html')
+const outArg = process.argv.find(a => a.startsWith('--out='))
+const out = outArg ? outArg.slice('--out='.length) : join(root, '维纳乐园_离线渲染器.html')
 
 // ---- three.core.js：末尾 export 改 return，包一层 IIFE ----
 let core = readFileSync(join(threeDir, 'three.core.js'), 'utf8')
@@ -74,6 +75,61 @@ const loaderIife = 'window.GLTFLoader = (function () {\n'
   + 'const __loader = (function () {\n' + moduleToIifeBody(loaderSrc, 'GLTFLoader') + '\n})();\n'
   + 'return __loader.GLTFLoader;\n})();'
 
+// ---- vendored three addons（三期 S1 环境光 / S2 后处理）：默认不内联，--addons 时才打进 window.THREE_ADDONS ----
+// 源码在 vena-park/vendor/three-addons/（由 tools/vendor_three_addons.mjs 从官方 r186 tarball vendored），
+// 与 node_modules/three 的裁剪版解耦：升级 three 时重新 vendor 一次即可。
+const WITH_ADDONS = process.argv.includes('--addons')
+
+function buildAddonsIife() {
+  const dir = join(root, 'vena-park/vendor/three-addons')
+  const manifestPath = join(dir, 'MANIFEST.json')
+  if (!existsSync(manifestPath)) throw new Error('缺 vendor/three-addons/MANIFEST.json，先跑 node tools/vendor_three_addons.mjs')
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  const known = new Set(manifest.files)
+  const impRe = /^import\s*\{([\s\S]*?)\}\s*from\s*'([^']+)';?\s*$/gm
+  const body = new Map()
+  const order = []
+  const visiting = new Set()
+
+  function visit(rel) {
+    if (body.has(rel)) return
+    if (!known.has(rel)) throw new Error(`MANIFEST 未声明 ${rel}（重新 vendor）`)
+    if (visiting.has(rel)) throw new Error(`addon 循环依赖: ${rel}`)
+    visiting.add(rel)
+    let src = readFileSync(join(dir, rel), 'utf8')
+    const deps = []
+    src = src.replace(impRe, (_m, names, spec) => {
+      if (spec === 'three') return `const {${names}} = THREE;`
+      if (!spec.startsWith('.')) throw new Error(`${rel} 依赖了非 three 的包: ${spec}（vendored addon 必须自包含）`)
+      const target = posix.normalize(posix.join(posix.dirname(rel), spec))
+      deps.push(target)
+      return `const {${names}} = __mod[${JSON.stringify(target)}];`
+    })
+    const ex = src.match(/export\s*\{([\s\S]*?)\}\s*;\s*$/)
+    if (!ex) throw new Error(`${rel} 的 export 未找到`)
+    src = src.slice(0, ex.index) + 'return {' + ex[1] + '};'
+    for (const d of deps) visit(d) // 先保证依赖排在前面
+    body.set(rel, src)
+    order.push(rel)
+    visiting.delete(rel)
+  }
+  for (const e of manifest.entries) visit(e)
+
+  let code = '// three r' + manifest.version + ' addons（vendored，按依赖拓扑序内联）\n'
+    + 'window.THREE_ADDONS = (function () {\nconst __mod = Object.create(null);\n'
+  for (const rel of order) {
+    code += '\n// ---- ' + rel + ' ----\n'
+      + `__mod[${JSON.stringify(rel)}] = (function () {\n${body.get(rel)}\n})();\n`
+  }
+  code += '\nconst __exports = {};\n'
+    + order.map(r => `Object.assign(__exports, __mod[${JSON.stringify(r)}]);`).join('\n')
+    + '\nreturn __exports;\n})();'
+  return code
+}
+
+const addonsIife = WITH_ADDONS ? buildAddonsIife() : ''
+const addonsScript = WITH_ADDONS ? '<script>\n' + addonsIife + '\n</script>\n' : ''
+
 // ---- furnish 规则 JSON（内嵌为 script 标签，viewer 启动时解析）----
 const furnishRules = readFileSync(join(root, 'furnish_rules.json'), 'utf8')
 const assetReg = readFileSync(join(root, 'asset_registry.json'), 'utf8')
@@ -95,7 +151,7 @@ const engineIife = 'window.FurnishEngine = (function () {\n' + engineSrc + '\n})
 const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
 const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
 
-for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife]]) {
+for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['addons', addonsIife]]) {
   if (src.includes('</script')) throw new Error(name + ' 含 </script，需改用 base64 内联')
 }
 
@@ -228,7 +284,7 @@ ${exporterIife}
 <script>
 ${loaderIife}
 </script>
-<script>
+${addonsScript}<script>
 ${viewer}
 </script>
 </body>

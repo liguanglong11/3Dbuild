@@ -17,8 +17,7 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# 回归采集临时文件（真基线在 regression/baseline/，tmpshot 产物不提交）
-regression/tmp/
 # 回归 diff 诊断图（每次 FAIL 轮生成，属临时产物；需要留档时手动 `git add -f`）
-regression/baseline/diff-*.png
-regression/orient_matrix/baseline/diff-*.png
+# 注意：仓库根在上一层，路径要带 交接包/ 前缀，否则 pattern 不生效
+交接包/regression/baseline/diff-*.png
+交接包/regression/tmp/

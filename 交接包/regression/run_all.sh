@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # 全回归一键跑：引擎 13 层重应用 → 重建单文件渲染器 → 主套件 15 机位像素对比 → orient_matrix 双闸门
-# 用法：bash regression/run_all.sh [--skip-apply] [--save-baseline]
+# 用法：bash regression/run_all.sh [--skip-apply] [--save-baseline] [--fast]
 #   --skip-apply      跳过引擎重应用（只改了渲染器/朝向表时用）
 #   --save-baseline   把本轮采集存档为新基线（确认差异是预期变更后用；主套件与 orient 套件同时生效）
+#   --fast            快闸门：引擎重应用 → 重建 → orient 数值闸门（headless，无需人工粘贴，约 40s）
+#                     只验「朝向表/引擎/构建」没坏，不验像素；提交前随手跑，真基线仍走全量的像素套件。
 # 中段需人工配合：脚本提示后，在渲染器页面内粘贴对应采集 JS（regression/capture.js → regression/orient_matrix/capture_orient.js），
 #   脚本自动轮询 /tmp 产物（.raw 原始字节 + .b64 文本信标）并继续；180s 超时则该相位标记 TIMEOUT；
 #   页面内采集报错会先收到 __caperror.b64 信标，脚本打印报错详情并提前结束该相位（标记 FAIL(2)）。
@@ -16,10 +18,12 @@ cd "$(dirname "$0")/.."
 ROOT=$PWD
 SKIP_APPLY=0
 SAVE_BASE=""
+FAST=0
 for a in "$@"; do
   case "$a" in
     --skip-apply) SKIP_APPLY=1 ;;
     --save-baseline) SAVE_BASE="--save-baseline" ;;
+    --fast) FAST=1 ;;
   esac
 done
 
@@ -62,12 +66,14 @@ if ! node viewer/build.mjs; then echo "构建 FAIL"; exit 1; fi
 # ---- ③ 服务自检 ----
 say "③ 本地服务自检"
 # 8937 静态服务（工作区根）；8938 截图接收（regression/shot_server.py，勿用 /tmp 副本——macOS 会清理 /tmp）
+# 端口探活：用 bash /dev/tcp（不依赖 lsof，Linux/macOS 通用；原来 lsof 在容器里不存在会误判未启动）
+port_up() { (exec 3<>/dev/tcp/127.0.0.1/"$1") 2>/dev/null || return 1; exec 3<&- 3>&-; return 0; }
 start_srv() { # $1=端口 $2=启动命令
-  if lsof -nP -iTCP:$1 -sTCP:LISTEN >/dev/null 2>&1; then return 0; fi
+  if port_up "$1"; then return 0; fi
   # nohup+disown：服务脱离 run_all.sh 进程组，脚本被中断/超时不连坐
   ( nohup $2 >/dev/null 2>&1 & disown ) 2>/dev/null || { nohup $2 >/dev/null 2>&1 & }
   sleep 1.5
-  lsof -nP -iTCP:$1 -sTCP:LISTEN >/dev/null 2>&1
+  port_up "$1"
 }
 for PORT in 8937 8938; do
   if [ $PORT = 8937 ]; then CMD="python3 -m http.server 8937"; else CMD="python3 regression/shot_server.py"; fi
@@ -79,6 +85,23 @@ for PORT in 8937 8938; do
 done
 curl -sf -o /dev/null "http://localhost:8937/regression/shots.json" || { echo "  8937 上 regression/shots.json 不可达，中止"; exit 1; }
 echo "  8937/8938 就绪"
+
+# ---- ③.5 快闸门（--fast）：headless orient 数值闸门，108 件朝向，无需人工粘贴 ----
+if [ $FAST -eq 1 ]; then
+  say "③.5 orient 数值闸门（headless，替代人工粘贴；只验朝向不验像素）"
+  rm -f /tmp/orient-thetas.* /tmp/*.raw /tmp/*.b64
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/../.pw-browsers}"
+  if node regression/headless/orient_numeric.mjs; then
+    if python3 regression/orient_matrix/check.py; then
+      echo "  → 快闸门 PASS（引擎/构建/朝向表未退化；像素套件未跑，提交前仍建议全量一轮）"
+      exit 0
+    fi
+    echo "  → 快闸门 FAIL：朝向数值不符（若为预期改动，按全量流程 FAIL→目检→--save-baseline）"
+    exit 1
+  fi
+  echo "  → 快闸门无法运行：headless 驱动失败（检查 playwright 浏览器），可行时改用全量模式"
+  exit 1
+fi
 
 # ---- 产物轮询 ----
 # 返回码：0=产物到齐；1=超时；2=页面采集报错（__caperror.b64 信标，含详情）
