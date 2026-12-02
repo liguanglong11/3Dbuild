@@ -21,7 +21,8 @@
       }
       // 可选机位过滤（局部重采基线用）：window.__CAP_FILTER = ['07-b1f1-room2-night', ...]
       if (window.__CAP_FILTER && window.__CAP_FILTER.length) shots = shots.filter(s => window.__CAP_FILTER.includes(s.name))
-      const W = 1280, H = 720
+      // 基线口径 1280×720；迭代期可由 driver 注入 __CAP_W/__CAP_H 降分辨率提速（不得用于存基线）
+      const W = window.__CAP_W || 1280, H = window.__CAP_H || 720
       // 画布补丁：固定输出尺寸（in-app 浏览器面板收起时 innerWidth=0）
       const r = v.renderer
       r.domElement.getBoundingClientRect = function () { return { x: 0, y: 0, width: W, height: H, top: 0, right: W, bottom: H, left: 0 } }
@@ -29,6 +30,11 @@
       v.camera.aspect = W / H
       v.camera.updateProjectionMatrix()
       const gl = r.getContext()
+      // 迭代模式（__CAP_FAST）：只关后处理链，不碰阴影。
+      // 实测结论（2026-12-03）：关 shadowMap.enabled 会触发全场景材质重编译，而每张机位导航又要重建网格，
+      // 净效果 60s/张 → 125s/张，**更慢**；分辨率 1280→960 只快 8%。真正的成本是「每机位重建 + 着色器编译」，
+      // 软件渲染下没有便宜的捷径 —— 要快只能上 GPU 或减少机位。
+      if (window.__CAP_FAST) v.setFX(false)
       const wait = (ms) => new Promise(res => setTimeout(res, ms))
       const out = []
       for (const s of shots) {

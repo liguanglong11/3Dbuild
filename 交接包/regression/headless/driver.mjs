@@ -9,6 +9,9 @@ import { dirname, join } from 'node:path'
 const here = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(here, '..', '..')
 const mode = process.argv[2] || 'both'
+// CAP_SIZE=960x540：迭代期低分辨率采集（快 ~1.8×，只能看趋势，不可用于存基线）
+const _sz = (process.env.CAP_SIZE || '1280x720').split('x').map(Number)
+const CAP_W = _sz[0] || 1280, CAP_H = _sz[1] || 720
 
 const args = [
   '--enable-unsafe-swiftshader',
@@ -24,7 +27,7 @@ const orientPath = join(ROOT, 'regression', 'orient_matrix', 'capture_orient.js'
 
 const browser = await chromium.launch({ headless: true, args })
 const ctx = await browser.newContext({
-  viewport: { width: 1280, height: 720 },
+  viewport: { width: CAP_W, height: CAP_H },
   deviceScaleFactor: 1, // 基线在本机（SwiftShader）生成：DPR 1 = 1280×720，软件光栅下成本降 4 倍
 })
 const page = await ctx.newPage()
@@ -80,7 +83,10 @@ if (mode === 'main' || mode === 'both') {
     await page.evaluate(f => { window.__CAP_FILTER = f }, filt)
     console.log('→ 局部重采机位:', filt.join(','))
   }
-  console.log('→ 注入 capture.js（主套件机位）')
+  await page.evaluate(({ w, h, fast }) => { window.__CAP_W = w; window.__CAP_H = h; window.__CAP_FAST = fast },
+    { w: CAP_W, h: CAP_H, fast: !!process.env.CAP_FAST })
+  if (process.env.CAP_FAST) console.log('  ⚡ 迭代模式：已关后处理 + 关阴影（约 8s/帧，不可用于存基线）')
+  console.log(`→ 注入 capture.js（主套件机位，采集尺寸 ${CAP_W}×${CAP_H}${CAP_W !== 1280 ? ' · 迭代模式，不可存基线' : ''}）`)
   const mainSrc = readFileSync(capPath, 'utf8')
   await page.evaluate(src => { (0, eval)(src) }, mainSrc)
   const doneMain = await waitCapDone('主套件', 5400000)
