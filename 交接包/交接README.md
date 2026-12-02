@@ -19,6 +19,7 @@
 | `furnish_engine.mjs` | 陈设引擎（node、零依赖、同构）：模板匹配/公式求值/落位算子/7 张布局卡片/五通道/增补家具机制 | 陈设逻辑开发 |
 | `furnish_rules.json` | 规则库：12 维度通道/7 全局约束/5 功能模板/7 设计模式卡片/4 风格包（minimal/chinese-garden/wabi-sabi/prairie）/增补家具 | 风格与规则调参（**纯数据即可新增风格包**） |
 | `asset_registry.json` | 素材登记处（33 条：类别/正面轴/体积预算/缺口清单），渲染器与引擎按 id 引用 | 新增素材类型时登记 |
+| `tools/audit.mjs` | **陈设体检**（CLI）：出界/未贴墙/柜面朝墙/窗前遮挡/重叠 → `04-陈设体检.csv`；尺寸来自 `tools/prop_sizes.json` | 增删检查规则 |
 | `tools/schedule.mjs` | **陈设清单导出**（节点 CLI + 浏览器同构）：房间面积表 / 陈设清单 / 类型汇总 → CSV | 导出格式或统计口径变更 |
 | `tools/glb2tpl.py` | GLB→JSON 模板件转换器：rev 旋转体拟合 / box-v2 聚类 / **box-v3 圆柱拟合**；纹理均值取色 | AI 件入库时 |
 | `props/` + `props/styles/` | AI 生成 GLB 原件 + 风格重贴变体 + 预览图（Tripo API 产物，勿删——模板重转依赖） | — |
