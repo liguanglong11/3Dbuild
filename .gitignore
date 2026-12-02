@@ -24,3 +24,6 @@ __pycache__/
 
 # 构建产物：由 node viewer/build.mjs 从 viewer/viewer.js + 数据重建，不入库（正源见项目铁律 #2）
 交接包/维纳乐园_离线渲染器.html
+
+# 导出产物（清单/体检 CSV，随时可由 tools/ 重新生成）
+交接包/导出/
