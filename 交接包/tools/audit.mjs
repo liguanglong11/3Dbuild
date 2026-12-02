@@ -10,8 +10,9 @@ import { resolve, dirname as dn } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { FRONT, FRONT_ROT } from '../furnish_engine.mjs'
 
-const HERE = dn(fileURLToPath(import.meta.url))
-const SIZES = JSON.parse(readFileSync(resolve(HERE, 'prop_sizes.json'), 'utf8')).尺寸
+// 尺寸表由外部注入：node 侧读 tools/prop_sizes.json，浏览器侧传 furnish_rules.家具尺寸.尺寸
+let SIZES = {}
+function setSizes(s) { SIZES = s || {} }
 
 // ---------- 基础几何 ----------
 const TOL = 0.06          // 出界容差（米）
@@ -135,7 +136,7 @@ function mapWindowsToRooms(spec) {
 }
 
 // ---------- 主分析 ----------
-export function auditSpec(spec) {
+function auditSpec(spec) {
   const issues = []
   const add = (sev, 建筑, 楼层, 房间, 类型, 名称, 规则, 详情, 建议) =>
     issues.push({ 严重度: sev, 建筑, 楼层, 房间, 类型, 名称, 规则, 详情, 建议 })
@@ -225,15 +226,17 @@ export function auditSpec(spec) {
   return { issues, stat: { 房间: stat.房间, 摆件: stat.摆件, 无尺寸类型: [...stat.无尺寸类型] } }
 }
 
-export const AUDIT_COLUMNS = ['严重度', '建筑', '楼层', '房间', '类型', '名称', '规则', '详情', '建议']
+const AUDIT_COLUMNS = ['严重度', '建筑', '楼层', '房间', '类型', '名称', '规则', '详情', '建议']
 
-export function toCSV(rows, columns) {
+function toCSV(rows, columns) {
   const esc = (v) => {
     const s = v === null || v === undefined ? '' : String(v)
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s
   }
   return [columns.map(esc).join(','), ...rows.map((r) => columns.map((c) => esc(r[c])).join(','))].join('\r\n') + '\r\n'
 }
+
+export { auditSpec, toCSV, AUDIT_COLUMNS, setSizes }
 
 // ---------------- node CLI ----------------
 const isNodeCli =
@@ -249,7 +252,9 @@ if (isNodeCli) {
   const minIdx = argv.indexOf('--min')
   const minSev = minIdx >= 0 ? argv[minIdx + 1] : '低'
   const rank = { 高: 3, 中: 2, 低: 1 }
+  const HERE = dn(fileURLToPath(import.meta.url))
   const spec = JSON.parse(readFileSync(input, 'utf8'))
+  setSizes(JSON.parse(readFileSync(resolve(HERE, 'prop_sizes.json'), 'utf8')).尺寸)
   const { issues, stat } = auditSpec(spec)
   const rows = issues
     .filter((i) => rank[i.严重度] >= rank[minSev])

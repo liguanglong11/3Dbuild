@@ -3587,6 +3587,27 @@ function boot() {
     toast(`清单已导出：${S.房间数} 间 · ${S.总面积_m2} m² · ${S.摆件总数} 件（3 个 CSV）`)
   }
   if ($('btn-sheet')) $('btn-sheet').addEventListener('click', exportSchedule)
+  // 陈设体检：复用 tools/audit.mjs 的同构逻辑（尺寸取自规则库，朝向表取自引擎）
+  function runAuditExport() {
+    const AT = window.AuditTool
+    if (!AT) { toast('体检模块未内嵌：请用 node viewer/build.mjs 重新构建'); return }
+    const spec = window.__venaSpec
+    if (!spec) { toast('请先载入园区规格 JSON'); return }
+    const sizes = FURNISH_RULES && FURNISH_RULES['家具尺寸'] ? FURNISH_RULES['家具尺寸']['尺寸'] : {}
+    AT.setSizes(sizes)
+    const res = AT.auditSpec(spec)
+    const rows = res.issues.slice().sort((a, b) => ({ 高: 3, 中: 2, 低: 1 }[b.严重度] - { 高: 3, 中: 2, 低: 1 }[a.严重度]))
+    const csv = '\ufeff' + AT.toCSV(rows, AT.AUDIT_COLUMNS) // BOM：Excel 不乱码
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    a.download = '04-陈设体检.csv'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    const hi = rows.filter(r => r.严重度 === '高').length, mid = rows.filter(r => r.严重度 === '中').length
+    toast(`体检完成：${rows.length} 条（高 ${hi} · 中 ${mid}）· ${res.stat.房间} 间 / ${res.stat.摆件} 件`)
+  }
+  if ($('btn-audit')) $('btn-audit').addEventListener('click', runAuditExport)
+
 
   $('btn-open').addEventListener('click', openViaPicker)
   $('btn-glb').addEventListener('click', () => exportGLB(true))
