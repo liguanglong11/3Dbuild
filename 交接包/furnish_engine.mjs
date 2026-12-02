@@ -497,13 +497,20 @@ function resolveGeometry(list, rect, sizes, bands) {
   }
 
   // ②.5 窗前带避让：高且体量大的柜类不要挡在窗前（采光）
+  // 兜底找位：先前只试「四角 + 0.9m 环带」，位置太粗（1.8m 书架在短墙上就找不到位）。
+  // 改成按 0.45m 模数网格铺满房间，按「离原位置近」优先试。
+  const spotGrid = () => {
+    const pts = []
+    for (let x = rect.x0 + 0.45; x <= rect.x1 - 0.45 + 1e-6; x += 0.45)
+      for (let y = rect.y0 + 0.45; y <= rect.y1 - 0.45 + 1e-6; y += 0.45) pts.push({ x, y })
+    return pts
+  }
   const freeSpot = (mv) => {
     const cs = [{ x: rect.x0 + 0.45, y: rect.y0 + 0.45 }, { x: rect.x1 - 0.45, y: rect.y0 + 0.45 },
                 { x: rect.x0 + 0.45, y: rect.y1 - 0.45 }, { x: rect.x1 - 0.45, y: rect.y1 - 0.45 }]
-    const ring = []
-    for (let t = rect.x0 + 1.3; t <= rect.x1 - 1.3 + 1e-6; t += 0.9) { ring.push({ x: t, y: rect.y0 + 0.45 }); ring.push({ x: t, y: rect.y1 - 0.45 }) }
-    for (let t = rect.y0 + 1.3; t <= rect.y1 - 1.3 + 1e-6; t += 0.9) { ring.push({ x: rect.x0 + 0.45, y: t }); ring.push({ x: rect.x1 - 0.45, y: t }) }
-    for (const c of cs.concat(ring)) {
+    const all = cs.concat(spotGrid()).sort((a, b) =>
+      Math.hypot(a.x - mv['位置'][0], a.y - mv['位置'][1]) - Math.hypot(b.x - mv['位置'][0], b.y - mv['位置'][1]))
+    for (const c of all) {
       const keep = [mv['位置'][0], mv['位置'][1]]
       mv['位置'][0] = r2(c.x); mv['位置'][1] = r2(c.y)
       const fp = footprintOf(mv, sizes)
