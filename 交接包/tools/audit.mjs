@@ -15,7 +15,9 @@ const SIZES = JSON.parse(readFileSync(resolve(HERE, 'prop_sizes.json'), 'utf8'))
 
 // ---------- 基础几何 ----------
 const TOL = 0.06          // 出界容差（米）
-const WALL_TOL = 0.30     // 挂墙件离墙容差
+// 挂墙件离墙容差：壁灯的锚点在灯罩中心（离墙 0.06 + 悬臂半长 ≈0.26），挂画锚点在板中心，
+// 所以不能用「贴墙 0.06」去判；只抓明显悬空的（目检确认 0.32 属正常安装，见 P37）
+const WALL_TOL = 0.45
 const CAB_WALL = 0.35     // 柜面朝墙判定
 const WIN_BAND = 1.5      // 窗前遮挡带深度
 const OVERLAP_MIN = 0.05  // 重叠面积阈值（m²）
@@ -30,13 +32,20 @@ const DESIGN_ADJ = new Set([
 const pairKey = (a, b) => ([a, b].sort().join('|'))
 
 function sizeOf(type, params) {
-  const s = SIZES[type]
+  // 尺寸优先级：① 目标尺寸_m（GLB 归一化）→ ② 长_m+宽_m 同时存在（生成器口径：长=局部X，宽=局部Z）
+  //              → ③ 实测表 tools/prop_sizes.json（生成器默认值）
+  // 只用宽_m 单独出现的记录不可信（历史数据里「宽_m」有时当长度用），一律回落实测表。
+  const t = SIZES[type]
   const p = params || {}
-  const w = Number(p['宽_m']) || (s && s.宽) || 0
-  const d = Number(p['深_m']) || (s && s.深) || 0
-  const h = Number(p['高_m']) || (s && s.高) || 0
-  if (!w || !d) return null
-  return { w, d, h: h || 0.5 }
+  const target = Number(p['目标尺寸_m'])
+  if (target > 0 && t) {
+    const k = target / Math.max(t.宽, t.深, t.高 || target)
+    return { w: t.宽 * k, d: t.深 * k, h: t.高 * k }
+  }
+  const L = Number(p['长_m']), Wd = Number(p['宽_m'])
+  if (L > 0 && Wd > 0) return { w: L, d: Wd, h: Number(p['高_m']) || (t && t.高) || 0.5 }
+  if (!t) return null
+  return { w: t.宽, d: t.深, h: t.高 }
 }
 
 /** 摆件在平面上的轴对齐外接矩形（任意角用外接正方形保守估计） */
@@ -187,6 +196,8 @@ export function auditSpec(spec) {
           for (const { p, fp } of fps) {
             if (fp.h < TALL) continue
             if (p['类型'] === '地毯') continue
+            // 只有「体量大」的件才真挡光：落地灯/台灯细高但基本不挡，别当缺陷报
+            if (Math.max(fp.w, fp.d) < 0.8) continue
             const ov = overlapArea(fp, band)
             if (ov > 0.05) add('中', bid, fname, rname, p['类型'], p['名称'], '窗前遮挡', `${w.face} 立面窗前 ${WIN_BAND}m 带内（高 ${fp.h.toFixed(2)} m）`, '移到窗侧或换矮家具，保住采光')
           }
@@ -245,6 +256,21 @@ if (isNodeCli) {
     .sort((a, b) => rank[b.严重度] - rank[a.严重度])
   mkdirSync(outDir, { recursive: true })
   writeFileSync(resolve(outDir, '04-陈设体检.csv'), '\ufeff' + toCSV(rows, AUDIT_COLUMNS), 'utf8')
+  // 人读摘要：按规则分组 + 严重度分布 + 例证（供「先看报告再决定修不修」）
+  {
+    const groups = new Map()
+    for (const i of rows) { if (!groups.has(i.规则)) groups.set(i.规则, []); groups.get(i.规则).push(i) }
+    const lines = ['# 陈设体检摘要', '', `房间 ${stat.房间} 间 · 摆件 ${stat.摆件} 件 · 问题 **${rows.length}** 条`, '']
+    for (const [rule, list] of [...groups.entries()].sort((a, b) => b[1].length - a[1].length)) {
+      const sev = { 高: 0, 中: 0, 低: 0 }; for (const i of list) sev[i.严重度]++
+      lines.push(`## ${rule}（${list.length} 条：高 ${sev.高} / 中 ${sev.中} / 低 ${sev.低}）`, '')
+      lines.push('| 位置 | 类型 | 详情 |', '|---|---|---|')
+      for (const i of list.slice(0, 8)) lines.push(`| ${i.建筑} ${i.楼层} ${i.房间} | ${i.类型} | ${i.详情} |`)
+      if (list.length > 8) lines.push(`| … | | 其余 ${list.length - 8} 条见 CSV |`)
+      lines.push('')
+    }
+    writeFileSync(resolve(outDir, '体检摘要.md'), lines.join('\n'), 'utf8')
+  }
 
   const byRule = new Map()
   for (const i of rows) byRule.set(i.规则, (byRule.get(i.规则) || 0) + 1)
