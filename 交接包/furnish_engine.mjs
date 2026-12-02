@@ -141,7 +141,7 @@ const OP = {
 
 // ---------- 布局卡片解释器（二期：风格包「布局.引用卡片 − 禁用卡片」→ 确定性落位修正） ----------
 // 管线顺序固定：贴墙服务 → 门洞净区 → 中央留白 → 对称校核 → 走廊对景 → 模数取整（取整永远最后）
-const CARD_PIPELINE = ['svc-wall-01', 'flow-01', 'void-01', 'axis-sym-01', 'vista-seq-01', 'frame-view-01', 'modular-01']
+const CARD_PIPELINE = ['svc-wall-01', 'flow-01', 'void-01', 'axis-sym-01', 'vista-seq-01', 'frame-view-01', 'kahn-servant-01', 'scarpa-joint-01', 'andon-light-01', 'modular-01']
 function nearestWallOf(rect, x, y) {
   const d = { S: y - rect.y0, N: rect.y1 - y, W: x - rect.x0, E: rect.x1 - x }
   let best = 'S', bv = d.S
@@ -315,6 +315,94 @@ const CARD_OP = {
     out.push({ id: `eng-${room['名称']}-frame-1`, 名称: `框景${t}`, 类型: t, 位置: [pos[0], pos[1], floorZ], 旋转: rotOf(t, face) })
     return `开门见景 +1（${t}，对位门轴朝门）`
   },
+  // 路易·康 服务/被服务：服务件聚到「离门最远的那面墙」成带（与 svc-wall-01 各贴最近墙互补）
+  'kahn-servant-01'(out, rect, door, card, env) {
+    if (!door || !door.side) return '非房间（无门）跳过'
+    const 物 = new Set(card['物'] || [])
+    const wall = FACE_OPP[door.side]
+    // 只重排「本来就在服务墙那一侧」的件：跨房间搬家会撞上主家具（A 大厅书架被搬到沙发墙的教训）
+    const list = out.filter((p) => 物.has(p['类型']) && nearestWallOf(rect, p['位置'][0], p['位置'][1]) === wall)
+    if (!list.length) return `服务墙 ${wall} 侧无服务件，跳过`
+    const off = card['参数']?.['离墙_m'] ?? 0.06
+    const along = (wall === 'S' || wall === 'N') ? rect.w : rect.d
+    const n = list.length
+    let moved = 0
+    list.forEach((p, i) => {
+      const half = ((p['参数']?.['深_m'] ?? p['参数']?.['宽_m']) || 0.5) / 2
+      const dist = 0.08 + half + off
+      const keep = [p['位置'][0], p['位置'][1]]
+      if (wall === 'S') p['位置'][1] = rect.y0 + dist
+      else if (wall === 'N') p['位置'][1] = rect.y1 - dist
+      else if (wall === 'W') p['位置'][0] = rect.x0 + dist
+      else p['位置'][0] = rect.x1 - dist
+      const t = n === 1 ? 0.5 : (i + 0.5) / n
+      if (wall === 'S' || wall === 'N') p['位置'][0] = Math.round((rect.x0 + along * t) * 100) / 100
+      else p['位置'][1] = Math.round((rect.y0 + along * t) * 100) / 100
+      // 目标位被别人占了就不动它——否则会被后续消解推到房间中部、反而堵门轴
+      const fp = footprintOf(p, env.sizes)
+      const hit = fp && out.some((o) => o !== p && (() => {
+        const fo = footprintOf(o, env.sizes)
+        if (!fo) return false
+        return Math.min(fp.x1, fo.x1) - Math.max(fp.x0, fo.x0) > 0.02 && Math.min(fp.y1, fo.y1) - Math.max(fp.y0, fo.y0) > 0.02
+      })())
+      if (hit) { p['位置'][0] = keep[0]; p['位置'][1] = keep[1]; return }
+      p['旋转'] = rotOf(p['类型'], FACE_OPP[wall])
+      moved++
+    })
+    return `服务带聚至 ${wall} 墙 ×${moved}/${n}`
+  },
+
+  // 卡洛·斯卡帕 节点缝：贴墙件统一退到「缝宽」，形成连续阴影缝
+  'scarpa-joint-01'(out, rect, card) {
+    const gap = card['参数']?.['缝宽_m'] ?? 0.10
+    const trig = card['参数']?.['触发距离_m'] ?? 0.30
+    let n = 0
+    for (const p of out) {
+      if (p['类型'] === '地毯') continue
+      if (p['类型'] === '挂画' || p['类型'] === '壁灯') continue // 上墙件的安装面就是墙面，没有落地缝
+      // 只对「柜类/小件」做节点缝：床/沙发/长椅这类软家具本来就该flush贴墙，退开反而堵通道
+      if (!['橱柜', '书架', '电视柜', '边几', '垃圾桶', '接待台'].includes(p['类型'])) continue
+      const half = ((p['参数']?.['深_m'] ?? p['参数']?.['宽_m']) || 0.5) / 2
+      const w = nearestWallOf(rect, p['位置'][0], p['位置'][1])
+      const cur = p['位置'][w === 'W' || w === 'E' ? 0 : 1]
+      const dist = w === 'S' ? cur - rect.y0 : w === 'N' ? rect.y1 - cur : w === 'W' ? cur - rect.x0 : rect.x1 - cur
+      if (dist - half > trig) continue
+      const target = 0.08 + half + gap
+      if (w === 'S') p['位置'][1] = rect.y0 + target
+      else if (w === 'N') p['位置'][1] = rect.y1 - target
+      else if (w === 'W') p['位置'][0] = rect.x0 + target
+      else p['位置'][0] = rect.x1 - target
+      n++
+    }
+    return `节点缝 ${gap}m ×${n}`
+  },
+
+  // 安藤 留白承光：正对门的墙面留出净区（不放挂画/高柜），只留光
+  'andon-light-01'(out, rect, door, card) {
+    if (!door || !door.side) return '非房间（无门）跳过'
+    const W = FACE_OPP[door.side]
+    const bw = card['参数']?.['净宽_m'] ?? 1.8
+    const bd = card['参数']?.['净深_m'] ?? 0.9
+    const half = bw / 2
+    let zone
+    if (W === 'S') zone = { x0: door.c - half, x1: door.c + half, y0: rect.y0, y1: rect.y0 + bd }
+    else if (W === 'N') zone = { x0: door.c - half, x1: door.c + half, y0: rect.y1 - bd, y1: rect.y1 }
+    else if (W === 'W') zone = { x0: rect.x0, x1: rect.x0 + bd, y0: door.c - half, y1: door.c + half }
+    else zone = { x0: rect.x1 - bd, x1: rect.x1, y0: door.c - half, y1: door.c + half }
+    const 物 = new Set(card['物'] || [])
+    let n = 0
+    for (const p of out) {
+      if (!物.has(p['类型'])) continue
+      const [x, y] = p['位置']
+      if (x < zone.x0 || x > zone.x1 || y < zone.y0 || y > zone.y1) continue
+      const shift = half + 0.6
+      if (W === 'S' || W === 'N') p['位置'][0] = Math.round((x + (x >= door.c ? shift : -shift)) * 100) / 100
+      else p['位置'][1] = Math.round((y + (y >= door.c ? shift : -shift)) * 100) / 100
+      n++
+    }
+    return `对景墙留白 ${bw}×${bd}m，移开 ${n} 件`
+  },
+
   // 柯布西耶 模度：全部件 x/y 与尺寸参数向 env.mod 取整（管线末位，最终落格）
   'modular-01'(out, env) {
     const rm = env.roundMod
@@ -347,6 +435,9 @@ function applyLayoutCards(out, room, rect, door, env, isCorr, floorZ) {
     else if (id === 'void-01') line = CARD_OP[id](out, rect, card, floorZ)
     else if (id === 'axis-sym-01') line = CARD_OP[id](out, room, rect, card)
     else if (id === 'frame-view-01') line = CARD_OP[id](out, room, rect, door, card, floorZ)
+    else if (id === 'kahn-servant-01') line = CARD_OP[id](out, rect, door, card, env)
+    else if (id === 'scarpa-joint-01') line = CARD_OP[id](out, rect, card)
+    else if (id === 'andon-light-01') line = CARD_OP[id](out, rect, door, card)
     else line = CARD_OP[id](out, rect, card)
     env.cardLog.push(`  [布局卡片 ${id}] ${line}`)
   }
@@ -476,6 +567,35 @@ function resolveGeometry(list, rect, sizes, bands, circ) {
                           fp.y0 >= rect.y0 + EDGE - 1e-6 && fp.y1 <= rect.y1 - EDGE + 1e-6
   const r2 = (v) => Math.round(v * 100) / 100
 
+  // 兜底找位：先前只试「四角 + 0.9m 环带」，位置太粗（1.8m 书架在短墙上就找不到位）。
+  // 改成按 0.45m 模数网格铺满房间，按「离原位置近」优先试。
+  const spotGrid = () => {
+    const pts = []
+    for (let x = rect.x0 + 0.45; x <= rect.x1 - 0.45 + 1e-6; x += 0.45)
+      for (let y = rect.y0 + 0.45; y <= rect.y1 - 0.45 + 1e-6; y += 0.45) pts.push({ x, y })
+    return pts
+  }
+
+
+  const freeSpot = (mv) => {
+    const cs = [{ x: rect.x0 + 0.45, y: rect.y0 + 0.45 }, { x: rect.x1 - 0.45, y: rect.y0 + 0.45 },
+                { x: rect.x0 + 0.45, y: rect.y1 - 0.45 }, { x: rect.x1 - 0.45, y: rect.y1 - 0.45 }]
+    const all = cs.concat(spotGrid()).sort((a, b) =>
+      Math.hypot(a.x - mv['位置'][0], a.y - mv['位置'][1]) - Math.hypot(b.x - mv['位置'][0], b.y - mv['位置'][1]))
+    for (const c of all) {
+      const keep = [mv['位置'][0], mv['位置'][1]]
+      mv['位置'][0] = r2(c.x); mv['位置'][1] = r2(c.y)
+      const fp = footprintOf(mv, sizes)
+      const inBand = bands && bands.some((bd) => fp && Math.min(fp.x1, bd.x1) - Math.max(fp.x0, bd.x0) > 0.05 && Math.min(fp.y1, bd.y1) - Math.max(fp.y0, bd.y0) > 0.05)
+      // 也要避开动线带：否则会把挡道的件挪到轴线上的另一个点，等于没挪
+      const inCirc = circ && fp && Math.min(fp.x1, circ.x1) - Math.max(fp.x0, circ.x0) > 0.05 && Math.min(fp.y1, circ.y1) - Math.max(fp.y0, circ.y0) > 0.05
+      const ok = fp && inside(fp) && !inBand && !inCirc && !list.some((o) => o !== mv && conflictOf(mv, fp, o, fpOf.get(o)))
+      if (ok) { fpOf.set(mv, fp); return true }
+      mv['位置'][0] = keep[0]; mv['位置'][1] = keep[1]
+    }
+    return false
+  }
+
   // ① 收进房间
   for (const rec of list) {
     const fp = fpOf.get(rec)
@@ -496,8 +616,13 @@ function resolveGeometry(list, rect, sizes, bands, circ) {
         // 只处理「i 比 j 小或同等」的一次，避免来回推
         if (i > j) continue
         if (!movable(A) && !movable(B)) continue
-        const mv = movable(A) ? A : B
-        const ref = mv === A ? B : A
+        // 软家具（床/沙发/长椅）优先「不动」——它们贴墙/成组，被推开就会堵通道或破组
+        const SOFT = new Set(['床', '沙发', '长椅'])
+        let mv, ref
+        if (SOFT.has(A['类型']) && !SOFT.has(B['类型'])) { mv = B; ref = A }
+        else if (SOFT.has(B['类型']) && !SOFT.has(A['类型'])) { mv = A; ref = B }
+        else { mv = movable(A) ? A : B; ref = mv === A ? B : A }
+        if (!movable(mv)) continue
         const fmv = fpOf.get(mv), fref = fpOf.get(ref)
         const others = list.filter((x) => x !== mv && x !== ref)
         // 贴住参考件边缘的四个候选位（不是「移一个重叠量」——整体落在对方内部时那样移不够）
@@ -529,7 +654,9 @@ function resolveGeometry(list, rect, sizes, bands, circ) {
       if (rec['类型'] === '地毯' || rec['类型'] === '挂画' || rec['类型'] === '壁灯') continue
       if (fp.h < 0.7) continue // 矮件（茶几级）可绕行
       const toWall = Math.min(fp.x0 - rect.x0, rect.x1 - fp.x1, fp.y0 - rect.y0, rect.y1 - fp.y1)
-      if (toWall < 0.35) continue // 靠墙件不挡路
+      // 靠墙件不挡路——除非它正贴在「门所在的那面墙」上（挡的是门口，不是通道）
+      const onDoorWall = nearestWallOf(rect, fp.x0 + fp.w / 2, fp.y0 + fp.d / 2) === circ.side
+      if (toWall < 0.35 && !onDoorWall) continue
       const ox = Math.min(fp.x1, circ.x1) - Math.max(fp.x0, circ.x0)
       const oy = Math.min(fp.y1, circ.y1) - Math.max(fp.y0, circ.y0)
       if (ox <= 0.05 || oy <= 0.05) continue
@@ -539,30 +666,6 @@ function resolveGeometry(list, rect, sizes, bands, circ) {
   }
 
   // ②.5 窗前带避让：高且体量大的柜类不要挡在窗前（采光）
-  // 兜底找位：先前只试「四角 + 0.9m 环带」，位置太粗（1.8m 书架在短墙上就找不到位）。
-  // 改成按 0.45m 模数网格铺满房间，按「离原位置近」优先试。
-  const spotGrid = () => {
-    const pts = []
-    for (let x = rect.x0 + 0.45; x <= rect.x1 - 0.45 + 1e-6; x += 0.45)
-      for (let y = rect.y0 + 0.45; y <= rect.y1 - 0.45 + 1e-6; y += 0.45) pts.push({ x, y })
-    return pts
-  }
-  const freeSpot = (mv) => {
-    const cs = [{ x: rect.x0 + 0.45, y: rect.y0 + 0.45 }, { x: rect.x1 - 0.45, y: rect.y0 + 0.45 },
-                { x: rect.x0 + 0.45, y: rect.y1 - 0.45 }, { x: rect.x1 - 0.45, y: rect.y1 - 0.45 }]
-    const all = cs.concat(spotGrid()).sort((a, b) =>
-      Math.hypot(a.x - mv['位置'][0], a.y - mv['位置'][1]) - Math.hypot(b.x - mv['位置'][0], b.y - mv['位置'][1]))
-    for (const c of all) {
-      const keep = [mv['位置'][0], mv['位置'][1]]
-      mv['位置'][0] = r2(c.x); mv['位置'][1] = r2(c.y)
-      const fp = footprintOf(mv, sizes)
-      const inBand = bands && bands.some((bd) => fp && Math.min(fp.x1, bd.x1) - Math.max(fp.x0, bd.x0) > 0.05 && Math.min(fp.y1, bd.y1) - Math.max(fp.y0, bd.y0) > 0.05)
-      const ok = fp && inside(fp) && !inBand && !list.some((o) => o !== mv && conflictOf(mv, fp, o, fpOf.get(o)))
-      if (ok) { fpOf.set(mv, fp); return true }
-      mv['位置'][0] = keep[0]; mv['位置'][1] = keep[1]
-    }
-    return false
-  }
   if (bands && bands.length) {
     for (const rec of list) {
       const fp = footprintOf(rec, sizes)

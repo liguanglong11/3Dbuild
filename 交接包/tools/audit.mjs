@@ -224,7 +224,11 @@ function auditSpec(spec) {
             if (WALL_MOUNTED.has(p['类型'])) continue // 上墙件（挂画/壁灯）在头顶高度，不挡通行
             // 靠墙摆放的家具不算挡道（人从中间走）；只有落在房间中部的实体才计
             const toWall = Math.min(fp.x0 - rect.x0, rect.x1 - fp.x1, fp.y0 - rect.y0, rect.y1 - fp.y1)
-            if (toWall < 0.35) continue
+            // 通行带的「终点」是对面墙：贴在那面墙上的件是目的地（书架/柜），不是路障
+            const farWall = { S: 'N', N: 'S', W: 'E', E: 'W' }[door.side]
+            const toFar = farWall === 'S' ? fp.y0 - rect.y0 : farWall === 'N' ? rect.y1 - fp.y1
+              : farWall === 'W' ? fp.x0 - rect.x0 : rect.x1 - fp.x1
+            if (toWall < 0.35 || toFar < 0.35) continue
             const ov = overlapArea(fp, band)
             if (ov <= 0.02) continue
             // 通行带内被占的横向净宽：按带宽减去占用段
