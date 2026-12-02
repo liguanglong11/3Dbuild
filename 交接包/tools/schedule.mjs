@@ -15,6 +15,11 @@ import { resolve } from 'node:path'
 //   摆件：名称/类型/颜色/材质覆盖{纹理id,粗糙度}；园区级摆件（园区.摆件）单列
 //   面积：宽_m × 深_m（矩形房型；非矩形房型尚无数据支持，出现时按外接矩形记并标 ⚠）
 
+// 单价表由外部注入（node 读 asset_registry.单价表，浏览器同样从内嵌注册表取）
+let PRICES = {}
+function setPrices(p) { PRICES = p || {} }
+const priceOf = (t) => { const v = PRICES[t]; return (v && v[0] >= 0) ? v : [0, 0] }
+
 /** 取「纹理id」或「颜色」的可读标签 */
 function surfLabel(def) {
   if (!def) return '默认半透明壳'
@@ -69,7 +74,11 @@ function buildSchedule(spec) {
           typeCount.set(t, (typeCount.get(t) || 0) + 1)
         }
         for (const [t, e] of byType) {
-          lines.push({ 建筑: bid, 楼层: fname, 房间: r['名称'] || '', 类型: t, 数量: e.n, 颜色: e.color || '—', 材质: e.mat || '—' })
+          const [pl, ph] = priceOf(t)
+          lines.push({
+            建筑: bid, 楼层: fname, 房间: r['名称'] || '', 类型: t, 数量: e.n, 颜色: e.color || '—', 材质: e.mat || '—',
+            单价低: pl, 单价高: ph, 金额低: pl * e.n, 金额高: ph * e.n,
+          })
         }
       }
     })
@@ -87,15 +96,42 @@ function buildSchedule(spec) {
   const totalProps = sessionCount + outdoorCount
   const pct = (n) => (totalProps ? Math.round((n / totalProps) * 1000) / 10 + '%' : '0%')
   const byType = [...typeCount.entries()]
-    .map(([类型, 数量]) => ({ 类型, 数量, 占比: pct(数量) }))
+    .map(([类型, 数量]) => { const [pl, ph] = priceOf(类型); return { 类型, 数量, 占比: pct(数量), 金额低: pl * 数量, 金额高: ph * 数量 } })
     .sort((a, b) => b.数量 - a.数量)
   const outdoorRows = [...outdoor.entries()]
     .map(([类型, 数量]) => ({ 类型: 类型 + '（园区级）', 数量, 占比: pct(数量) }))
     .sort((a, b) => b.数量 - a.数量)
 
+  // 造价汇总：按 建筑×楼层 聚合
+  const cost = new Map()
+  for (const L of lines) {
+    const k = L.建筑 + '|' + L.楼层
+    const e = cost.get(k) || { 建筑: L.建筑, 楼层: L.楼层, 房间数: 0, 件数: 0, 面积_m2: 0, 金额低: 0, 金额高: 0 }
+    e.件数 += L.数量; e.金额低 += L.金额低; e.金额高 += L.金额高
+    cost.set(k, e)
+  }
+  for (const r of rooms) {
+    const k = r.建筑 + '|' + r.楼层
+    const e = cost.get(k) || { 建筑: r.建筑, 楼层: r.楼层, 房间数: 0, 件数: 0, 面积_m2: 0, 金额低: 0, 金额高: 0 }
+    e.房间数 += 1; e.面积_m2 += r.面积_m2
+    cost.set(k, e)
+  }
+  // 园区级摆件（路灯/树/花坛…）不属于任何建筑楼层，单独一行
+  if (outdoor.size) {
+    let n = 0, low = 0, high = 0
+    for (const [t, c] of outdoor) { const [pl, ph] = priceOf(t); n += c; low += pl * c; high += ph * c }
+    cost.set('园区|室外', { 建筑: '园区', 楼层: '室外（场地）', 房间数: 1, 件数: n, 面积_m2: 0, 金额低: low, 金额高: high })
+  }
+  const costRows = [...cost.values()]
+    .map((r) => ({ ...r, 面积_m2: Math.round(r.面积_m2 * 100) / 100 }))
+    .sort((a, b) => (a.建筑 + a.楼层).localeCompare(b.建筑 + b.楼层))
+  const totalLow = costRows.reduce((s, r) => s + r.金额低, 0)
+  const totalHigh = costRows.reduce((s, r) => s + r.金额高, 0)
+
   return {
     房间: rooms,
     陈设: lines,
+    造价: costRows,
     园区陈设: outdoorRows,
     汇总: {
       建筑数: bidList.length,
@@ -105,6 +141,8 @@ function buildSchedule(spec) {
       园区摆件数: outdoorCount,
       摆件总数: totalProps,
       类型数: byType.length,
+      造价低: totalLow,
+      造价高: totalHigh,
       按类型: byType,
     },
   }
@@ -129,11 +167,15 @@ const TABLES = {
   },
   '02-陈设清单.csv': {
     rows: (s) => s.陈设,
-    columns: ['建筑', '楼层', '房间', '类型', '数量', '颜色', '材质'],
+    columns: ['建筑', '楼层', '房间', '类型', '数量', '颜色', '材质', '单价低', '单价高', '金额低', '金额高'],
   },
   '03-类型汇总.csv': {
     rows: (s) => [...s.汇总.按类型, ...s.园区陈设],
-    columns: ['类型', '数量', '占比'],
+    columns: ['类型', '数量', '占比', '金额低', '金额高'],
+  },
+  '05-造价汇总.csv': {
+    rows: (s) => s.造价,
+    columns: ['建筑', '楼层', '房间数', '面积_m2', '件数', '金额低', '金额高'],
   },
 }
 
@@ -144,7 +186,7 @@ function buildAllCSV(schedule) {
   return out
 }
 
-export { buildSchedule, toCSV, TABLES, buildAllCSV }
+export { buildSchedule, toCSV, TABLES, buildAllCSV, setPrices }
 
 // ---------------- node CLI 守卫（浏览器构建时此块不进） ----------------
 const isNodeCli =
@@ -164,6 +206,9 @@ if (isNodeCli) {
   const outIdx = argv.indexOf('--out')
   const outDir = outIdx >= 0 ? argv[outIdx + 1] : '导出'
   const spec = JSON.parse(readFileSync(input, 'utf8'))
+  const regIdx = argv.indexOf('--registry')
+  const regPath = regIdx >= 0 ? argv[regIdx + 1] : 'asset_registry.json'
+  try { setPrices(JSON.parse(readFileSync(regPath, 'utf8'))['单价表']['单价']) } catch (e) { console.warn('[清单] 未读到单价表，造价列按 0 计：', e.message) }
   const sched = buildSchedule(spec)
   const files = buildAllCSV(sched)
   if (argv.includes('--stdout')) {
@@ -182,5 +227,6 @@ if (isNodeCli) {
   console.log(
     `[清单] ${S.建筑数} 栋 · ${S.房间数} 间 · ${S.总面积_m2} m² · 摆件 ${S.摆件总数} 件（室内 ${S.室内摆件数} + 园区 ${S.园区摆件数}）· ${S.类型数} 类`
   )
+  console.log(`[清单] 造价估算 ${(S.造价低 / 10000).toFixed(1)} 万 ~ ${(S.造价高 / 10000).toFixed(1)} 万元（区间，按 asset_registry.单价表）`)
   if (!argv.includes('--stdout')) console.log('[清单] 已写入 ' + resolve(outDir))
 }

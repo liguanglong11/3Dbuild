@@ -3571,6 +3571,8 @@ function boot() {
     if (!SE) { toast('清单模块未内嵌：请用 node viewer/build.mjs 重新构建'); return }
     const spec = window.__venaSpec
     if (!spec) { toast('请先载入园区规格 JSON'); return }
+    // 单价表来自素材注册表（asset_registry.单价表.单价），与 CLI 同源
+    if (SE.setPrices && ASSET_REG && ASSET_REG['单价表']) SE.setPrices(ASSET_REG['单价表']['单价'])
     const sched = SE.buildSchedule(spec)
     const files = SE.buildAllCSV(sched)
     Object.entries(files).forEach(([name, text], i) => {
@@ -3584,7 +3586,7 @@ function boot() {
       }, i * 350) // 错开，避免浏览器把连续下载当弹窗拦截
     })
     const S = sched.汇总
-    toast(`清单已导出：${S.房间数} 间 · ${S.总面积_m2} m² · ${S.摆件总数} 件（3 个 CSV）`)
+    toast(`清单已导出：${S.房间数} 间 · ${S.摆件总数} 件 · 造价 ${(S.造价低 / 10000).toFixed(1)}~${(S.造价高 / 10000).toFixed(1)} 万元`)
   }
   if ($('btn-sheet')) $('btn-sheet').addEventListener('click', exportSchedule)
   // 陈设体检：复用 tools/audit.mjs 的同构逻辑（尺寸取自规则库，朝向表取自引擎）
