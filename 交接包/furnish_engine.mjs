@@ -347,6 +347,201 @@ function matchTemplate(room, lib) {
 }
 
 // ---------- 单房间生成 ----------
+// ---------- 窗前带（P38）：门窗记录 → 房间墙内 1.5m 带，供「别把高柜挡在窗前」用 ----------
+// 映射口径与 tools/audit.mjs 一致：南/北立面沿 x 量、东/西沿 y 量，水平定位从建筑包围盒起算
+function windowBandsOf(spec, bid, floorObj) {
+  const out = new Map()
+  const b = spec['园区'] && spec['园区']['建筑'] && spec['园区']['建筑'][bid]
+  if (!b) return out
+  const bb = b['包围盒_m'] || {}
+  const recs = (spec['门窗'] && spec['门窗']['记录']) || []
+  const BAND = 1.5
+  for (const w of recs) {
+    if (w['建筑'] !== bid) continue
+    if (String(w['楼层'] || '').trim() !== String(floorObj['名称'] || '').trim()) continue
+    const face = String(w['立面'] || '').trim()
+    const f2 = face === '南' ? 'S' : face === '北' ? 'N' : face === '东' ? 'E' : face === '西' ? 'W' : null
+    if (!f2) continue
+    const isNS = f2 === 'S' || f2 === 'N'
+    const c = (isNS ? Number(bb.xmin) : Number(bb.ymin)) + (Number(w['水平定位_m']) || 0)
+    const ww = Number(w['洞口宽_m']) || 1.2
+    let best = null
+    for (const r of floorObj['房间'] || []) {
+      const rect = rectOf(r)
+      const lo = isNS ? rect.x0 : rect.y0, hi = isNS ? rect.x1 : rect.y1
+      if (c < lo - 0.5 || c > hi + 0.5) continue
+      const edge = f2 === 'S' ? Math.abs(rect.y0 - Number(bb.ymin)) : f2 === 'N' ? Math.abs(rect.y1 - Number(bb.ymax))
+        : f2 === 'W' ? Math.abs(rect.x0 - Number(bb.xmin)) : Math.abs(rect.x1 - Number(bb.xmax))
+      if (!best || edge < best.edge) best = { rect, edge, face: f2, name: r['名称'] || '' }
+    }
+    if (!best) continue
+    const rect = best.rect, m = ww / 2 + 0.3
+    let band
+    if (f2 === 'S') band = { x0: c - m, x1: c + m, y0: rect.y0, y1: rect.y0 + BAND }
+    else if (f2 === 'N') band = { x0: c - m, x1: c + m, y0: rect.y1 - BAND, y1: rect.y1 }
+    else if (f2 === 'W') band = { x0: rect.x0, x1: rect.x0 + BAND, y0: c - m, y1: c + m }
+    else band = { x0: rect.x1 - BAND, x1: rect.x1, y0: c - m, y1: c + m }
+    if (!out.has(best.name)) out.set(best.name, [])
+    out.get(best.name).push(band)
+  }
+  return out
+}
+
+// ---------- 几何后处理（P38）：实测尺寸 → 收进房间 + 重叠消解 ----------
+// 动机：模板落位按「未旋转的半尺寸」留偏移，家具转 90° 后深度变大就顶出墙；
+//       不同模板各管各的，也会互相插入（落地灯×接待台、书架×接待台、床头柜×床）。
+// 这里用统一的「旋转后外接矩形」做一次收尾：先夹进房间，再按重叠面积成对推开。
+const DESIGN_ADJACENT = new Set(['桌子|椅子', '接待台|吧椅', '椅子|桌子', '吧椅|接待台']) // 椅子/吧椅塞进桌台属设计
+function pairKey(a, b) { return [a, b].sort().join('|') }
+
+function sizeOfProp(rec, sizes) {
+  const t = sizes && sizes[rec['类型']]
+  const p = rec['参数'] || {}
+  const target = Number(p['目标尺寸_m'])
+  if (target > 0 && t) { // GLB 件按目标尺寸把最长边归一化
+    const k = target / Math.max(t['宽'], t['深'], t['高'] || target)
+    return { 宽: t['宽'] * k, 深: t['深'] * k, 高: t['高'] * k }
+  }
+  const L = Number(p['长_m']), W = Number(p['宽_m'])
+  if (L > 0 && W > 0) return { 宽: L, 深: W, 高: Number(p['高_m']) || (t && t['高']) || 0.5 }
+  return t ? { 宽: t['宽'], 深: t['深'], 高: t['高'] } : null
+}
+
+function footprintOf(rec, sizes) {
+  const s = sizeOfProp(rec, sizes)
+  if (!s) return null
+  const rot = ((Math.round(Number(rec['旋转'] || 0)) % 360) + 360) % 360
+  let w = s['宽'], d = s['深']
+  if (rot % 90 === 0) { if (rot === 90 || rot === 270) { const t = w; w = d; d = t } }
+  else { const m = Math.max(w, d); w = d = m } // 斜放：保守外接
+  const [x, y] = rec['位置'] || [0, 0]
+  return { x0: x - w / 2, x1: x + w / 2, y0: y - d / 2, y1: y + d / 2, w, d, h: s['高'] }
+}
+
+const GAP = 0.03, EDGE = 0.005
+function clampInto(rec, fp, rect) {
+  let dx = 0, dy = 0
+  if (fp.x0 < rect.x0 + EDGE) dx = rect.x0 + EDGE - fp.x0
+  else if (fp.x1 > rect.x1 - EDGE) dx = rect.x1 - EDGE - fp.x1
+  if (fp.y0 < rect.y0 + EDGE) dy = rect.y0 + EDGE - fp.y0
+  else if (fp.y1 > rect.y1 - EDGE) dy = rect.y1 - EDGE - fp.y1
+  if (!dx && !dy) return 0
+  rec['位置'][0] = Math.round((rec['位置'][0] + dx) * 100) / 100
+  rec['位置'][1] = Math.round((rec['位置'][1] + dy) * 100) / 100
+  return Math.hypot(dx, dy)
+}
+
+function conflictOf(A, fa, B, fb, sizes) {
+  if (!fa || !fb) return null
+  if (A['类型'] === '地毯' || B['类型'] === '地毯') return null
+  if (DESIGN_ADJACENT.has(pairKey(A['类型'], B['类型']))) return null
+  if (Math.abs((A['位置'][2] || 0) - (B['位置'][2] || 0)) > 0.3) return null
+  const ox = Math.min(fa.x1, fb.x1) - Math.max(fa.x0, fb.x0)
+  const oy = Math.min(fa.y1, fb.y1) - Math.max(fa.y0, fb.y0)
+  return (ox > 0.01 && oy > 0.01) ? { ox, oy } : null
+}
+
+function resolveGeometry(list, rect, sizes, bands) {
+  const log = []
+  const fpOf = new Map()
+  const refresh = (rec) => { const fp = footprintOf(rec, sizes); if (fp) fpOf.set(rec, fp); return fp }
+  for (const rec of list) refresh(rec)
+  const movable = (rec) => rec['类型'] !== '挂画' && rec['类型'] !== '壁灯'
+  const inside = (fp) => fp.x0 >= rect.x0 + EDGE - 1e-6 && fp.x1 <= rect.x1 - EDGE + 1e-6 &&
+                          fp.y0 >= rect.y0 + EDGE - 1e-6 && fp.y1 <= rect.y1 - EDGE + 1e-6
+  const r2 = (v) => Math.round(v * 100) / 100
+
+  // ① 收进房间
+  for (const rec of list) {
+    const fp = fpOf.get(rec)
+    if (!fp || !movable(rec)) continue
+    const moved = clampInto(rec, fp, rect)
+    if (moved > 0.005) { refresh(rec); log.push(`收进房间 ${rec['名称']}(+${moved.toFixed(2)}m)`) }
+  }
+
+  // ② 重叠消解：四方向候选位 + 净空校验（撞墙/撞别的件就换方向）
+  for (let iter = 0; iter < 6; iter++) {
+    let fixed = 0
+    for (let i = 0; i < list.length; i++) {
+      for (let j = 0; j < list.length; j++) {
+        if (i === j) continue
+        const A = list[i], B = list[j]
+        const c = conflictOf(A, fpOf.get(A), B, fpOf.get(B))
+        if (!c) continue
+        // 只处理「i 比 j 小或同等」的一次，避免来回推
+        if (i > j) continue
+        if (!movable(A) && !movable(B)) continue
+        const mv = movable(A) ? A : B
+        const ref = mv === A ? B : A
+        const fmv = fpOf.get(mv), fref = fpOf.get(ref)
+        const others = list.filter((x) => x !== mv && x !== ref)
+        // 贴住参考件边缘的四个候选位（不是「移一个重叠量」——整体落在对方内部时那样移不够）
+        const xR = fref.x1 + GAP + fmv.w / 2, xL = fref.x0 - GAP - fmv.w / 2
+        const yT = fref.y1 + GAP + fmv.d / 2, yB = fref.y0 - GAP - fmv.d / 2
+        const cands = [
+          [xR, mv['位置'][1]], [xL, mv['位置'][1]], [mv['位置'][0], yT], [mv['位置'][0], yB],
+        ].sort((p, q) => Math.hypot(p[0] - mv['位置'][0], p[1] - mv['位置'][1]) - Math.hypot(q[0] - mv['位置'][0], q[1] - mv['位置'][1]))
+        let done = false
+        for (const [nx, ny] of cands) {
+          const keep = [mv['位置'][0], mv['位置'][1]]
+          mv['位置'][0] = r2(nx); mv['位置'][1] = r2(ny)
+          const fp = footprintOf(mv, sizes)
+          const hits = fp && inside(fp) && others.some((o) => conflictOf(mv, fp, o, fpOf.get(o)))
+          if (fp && inside(fp) && !hits) { fpOf.set(mv, fp); log.push(`消解 ${mv['名称']} × ${ref['名称']}`); done = true; fixed++; break }
+          mv['位置'][0] = keep[0]; mv['位置'][1] = keep[1]
+        }
+        if (!done) { /* 留给残留告警 */ }
+      }
+    }
+    if (!fixed) break
+  }
+
+  // ②.5 窗前带避让：高且体量大的柜类不要挡在窗前（采光）
+  const freeSpot = (mv) => {
+    const cs = [{ x: rect.x0 + 0.45, y: rect.y0 + 0.45 }, { x: rect.x1 - 0.45, y: rect.y0 + 0.45 },
+                { x: rect.x0 + 0.45, y: rect.y1 - 0.45 }, { x: rect.x1 - 0.45, y: rect.y1 - 0.45 }]
+    const ring = []
+    for (let t = rect.x0 + 1.3; t <= rect.x1 - 1.3 + 1e-6; t += 0.9) { ring.push({ x: t, y: rect.y0 + 0.45 }); ring.push({ x: t, y: rect.y1 - 0.45 }) }
+    for (let t = rect.y0 + 1.3; t <= rect.y1 - 1.3 + 1e-6; t += 0.9) { ring.push({ x: rect.x0 + 0.45, y: t }); ring.push({ x: rect.x1 - 0.45, y: t }) }
+    for (const c of cs.concat(ring)) {
+      const keep = [mv['位置'][0], mv['位置'][1]]
+      mv['位置'][0] = r2(c.x); mv['位置'][1] = r2(c.y)
+      const fp = footprintOf(mv, sizes)
+      const inBand = bands && bands.some((bd) => fp && Math.min(fp.x1, bd.x1) - Math.max(fp.x0, bd.x0) > 0.05 && Math.min(fp.y1, bd.y1) - Math.max(fp.y0, bd.y0) > 0.05)
+      const ok = fp && inside(fp) && !inBand && !list.some((o) => o !== mv && conflictOf(mv, fp, o, fpOf.get(o)))
+      if (ok) { fpOf.set(mv, fp); return true }
+      mv['位置'][0] = keep[0]; mv['位置'][1] = keep[1]
+    }
+    return false
+  }
+  if (bands && bands.length) {
+    for (const rec of list) {
+      const fp = footprintOf(rec, sizes)
+      if (!fp) continue
+      if (fp.h < 1.2 || Math.max(fp.w, fp.d) < 0.8) continue
+      const cover = bands.filter((bd) => Math.min(fp.x1, bd.x1) - Math.max(fp.x0, bd.x0) > 0.05 && Math.min(fp.y1, bd.y1) - Math.max(fp.y0, bd.y0) > 0.05)
+      if (!cover.length) continue
+      if (freeSpot(rec)) log.push(`避窗移开 ${rec['名称']}`)
+      else log.push(`⚠挡窗未解 ${rec['名称']}`)
+    }
+  }
+
+  // ③ 仍冲突的「装饰件」：先按兜底落位找空位（四角 + 沿墙环带 0.9m），实在没有才跳过
+  const DECOR = new Set(['落地灯', '边几', '仙人掌盆栽', '青瓷梅瓶', '仙鹤铜塑', '石灯笼', '原木边几', '垃圾桶', '台灯'])
+  for (let i = list.length - 1; i >= 0; i--) {
+    const mv = list[i]
+    if (!DECOR.has(mv['类型'])) continue
+    const fmv = fpOf.get(mv)
+    if (!fmv) continue
+    if (!list.some((o) => o !== mv && conflictOf(mv, fmv, o, fpOf.get(o)))) continue
+    if (freeSpot(mv)) { log.push(`移到空位 ${mv['名称']}`); continue }
+    list.splice(i, 1)
+    fpOf.delete(mv)
+    log.push(`跳过 ${mv['名称']}（无净空）`)
+  }
+  return log
+}
+
 function furnishRoom(room, floorZ, env) {
   const { tpl, rect, name: tplName } = matchTemplate(room, env.lib)
   if (!tpl) return []
@@ -599,7 +794,25 @@ function furnishRoom(room, floorZ, env) {
   }
   if (add.length) tpl['家具'].splice(tpl['家具'].length - add.length, add.length) // 增补是临时并表，用完即还原（env.lib 跨房间共享）
   applyLayoutCards(out, room, rect, door, env, isCorr, floorZ) // 二期：风格包布局卡片（在重叠粗检前应用）
-  return out.filter(p => p.位置.every(Number.isFinite))
+  const geoLog = resolveGeometry(out, rect, env.sizes, env.windowBands ? env.windowBands.get(room['名称'] || '') : null) // P38：统一几何后处理（收进房间 + 重叠消解）
+  if (geoLog.length && env.cardLog) {
+    env.cardLog.push(`[几何] ${geoLog.length} 次修正`)
+    env.geoDetail.push(...geoLog.slice(0, 12))
+  }
+  const clean = out.filter(p => p.位置.every(Number.isFinite))
+  // 消解后仍冲突的，进告警（用真实尺寸，不再用「点位间距<0.5」的粗检）
+  for (let i = 0; i < clean.length; i++) for (let j = i + 1; j < clean.length; j++) {
+    const A = clean[i], B = clean[j]
+    if (A['类型'] === '地毯' || B['类型'] === '地毯') continue
+    if (DESIGN_ADJACENT.has(pairKey(A['类型'], B['类型']))) continue
+    if (Math.abs((A['位置'][2] || 0) - (B['位置'][2] || 0)) > 0.3) continue
+    const fa = footprintOf(A, env.sizes), fb = footprintOf(B, env.sizes)
+    if (!fa || !fb) continue
+    const ox = Math.min(fa.x1, fb.x1) - Math.max(fa.x0, fb.x0)
+    const oy = Math.min(fa.y1, fb.y1) - Math.max(fa.y0, fb.y0)
+    if (ox > 0.02 && oy > 0.02) env.clash.push(`残留重叠: ${A['名称']} × ${B['名称']} ${(ox * oy).toFixed(2)}m² @${room['名称']}`)
+  }
+  return clean
 }
 
 // ---------- 楼层规划（幂等：先清目标容器内旧 eng-） ----------
@@ -621,9 +834,14 @@ function planFloor(spec, rules, opt) {
     cardDefs: new Map((rules['设计模式卡片'] || []).map(c => [c.id, c])),
     styleVal: style['通道取值'] || {},
     globals: rules['全局约束'] || {},
+    sizes: rules['家具尺寸'] ? rules['家具尺寸']['尺寸'] : null, // P38：实测家具尺寸（规则数据）
+    windowBands: null, // P38：每层「房间名 → 窗前带」，planFloor 里按层计算
+    clash: [],
+    geoDetail: [],
     cardLog: [],
   }
   const floorZ = fl['底标高_m']
+  env.windowBands = windowBandsOf(spec, opt.building, fl) // P38：窗前带（采光避让用）
   const ys = (fl['房间'] || []).map(r => rectOf(r).cy)
   const layerCy = ys.length ? ys.reduce((a, c2) => a + c2, 0) / ys.length : 0
   const corr = (fl['房间'] || []).find(r => r['类型'] === '走廊') // 走廊矩形：门侧按「哪面墙贴走廊」推断（x 长条与 y 长条通用）
@@ -652,7 +870,7 @@ function planFloor(spec, rules, opt) {
   const styleRes = opt.apply ? applyFloorStyle(spec, rules, opt) : { colored: 0, cleared: 0, skipped: true }
   const matRes = opt.apply ? applyFloorMaterial(spec, rules, opt) : { coated: 0, cleared: 0, skipped: true }
   const surfRes = opt.apply ? applyRoomSurface(spec, rules, opt) : { set: 0, cleared: 0, skipped: true }
-  return { placed, report, warnings, 密度系数: env.densityCoef, 模数: env.mod, style: styleRes, material: matRes, surface: surfRes, cardLog: env.cardLog }
+  return { placed, report, warnings, clash: env.clash, geoDetail: env.geoDetail, 密度系数: env.densityCoef, 模数: env.mod, style: styleRes, material: matRes, surface: surfRes, cardLog: env.cardLog }
 }
 
 // ---------- 色彩通道：风格包色彩板 → 摆件「颜色」字段（幂等；渲染器乘性染色） ----------
@@ -726,7 +944,7 @@ function applyRoomSurface(spec, rules, opt) {
 }
 
 // 浏览器构建时 export 块被 IIFE 化为 return；node 下为正常 ESM 导出
-export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula }
+export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf }
 
 // ==================== CLI（node 专用；浏览器 IIFE 构建时以上行为全部本体，此块被剥除） ====================
 const __isNodeCli = typeof process !== 'undefined' && !!process.versions?.node && typeof window === 'undefined' && !!process.argv?.[1] && process.argv[1].endsWith('furnish_engine.mjs')
@@ -752,6 +970,8 @@ if (__isNodeCli) {
   console.log(res.report.join('\n'))
   if (res.cardLog && res.cardLog.length) console.log('布局卡片效果：\n' + res.cardLog.join('\n'))
   for (const w of res.warnings) console.warn('  ⚠ ' + w)
+  if (res.clash && res.clash.length) for (const c of res.clash) console.warn('  ⚠ ' + c)
+  if (res.geoDetail && res.geoDetail.length) console.log('几何修正明细：\n  ' + res.geoDetail.join('\n  '))
   if (res.style && !res.style.skipped) console.log(`色彩通道：染色 ${res.style.colored} 件 · 恢复 ${res.style.cleared} 件`)
   if (res.material && !res.material.skipped) console.log(`材质通道：涂饰 ${res.material.coated} 件 · 恢复 ${res.material.cleared} 件`)
   if (res.surface && !res.surface.skipped) console.log(`空间材质通道：写入 ${res.surface.set} 间 · 恢复 ${res.surface.cleared} 间`)
