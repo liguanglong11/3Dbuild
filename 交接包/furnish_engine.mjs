@@ -44,7 +44,32 @@ function rectOf(room) {
   return { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: room['宽_m'], d: room['深_m'], 面积: room['宽_m'] * room['深_m'], 墙长: Math.max(room['宽_m'], room['深_m']), 深: Math.min(room['宽_m'], room['深_m']) }
 }
 // 门假设：位于面向走廊一侧长墙的中点（规格未给房间内门定位，MVP 假设）
-function doorOf(room) { return null } // 由调用方按层内位置指定
+// 门心推导（规范实现，与 viewer.js roomDoorSpec 逐行同规则）：朝走廊中心、钳在洞口半宽内。
+// 曾经"引擎与渲染器各写一套"导致静默漂移（P18 教训），这里收成唯一实现，audit 也从这里 import。
+function doorCenterOf(room, rooms) {
+  const corr = (rooms || []).find((x) => x !== room && x['类型'] === '走廊')
+  const cx = Number(room['定位_x_m']) + Number(room['宽_m']) / 2
+  const cy = Number(room['定位_y_m']) + Number(room['深_m']) / 2
+  const dw = Math.max(0.3, Math.min((room['门洞'] && room['门洞']['宽_m']) || 0.9, Number(room['宽_m']) - 0.2, Number(room['深_m']) - 0.2))
+  if (!corr) return { side: 'S', c: cx, w: dw }
+  const ccx = Number(corr['定位_x_m']) + Number(corr['宽_m']) / 2
+  const ccy = Number(corr['定位_y_m']) + Number(corr['深_m']) / 2
+  const dx = ccx - cx, dy = ccy - cy
+  if (Math.abs(dy) >= Math.abs(dx)) {
+    const side = dy > 0 ? 'N' : 'S'
+    return { side, c: Math.min(Math.max(ccx, Number(room['定位_x_m']) + dw / 2 + 0.25), Number(room['定位_x_m']) + Number(room['宽_m']) - dw / 2 - 0.25), w: dw }
+  }
+  const side = dx > 0 ? 'E' : 'W'
+  return { side, c: Math.min(Math.max(ccy, Number(room['定位_y_m']) + dw / 2 + 0.25), Number(room['定位_y_m']) + Number(room['深_m']) - dw / 2 - 0.25), w: dw }
+}
+
+/** 动线带：门 → 对面墙的通行走廊，宽度 max(1.0, 门宽+0.3)，贯穿房间 */
+function circulationBandOf(room, rooms, rect) {
+  const d = doorCenterOf(room, rooms)
+  const w = Math.max(1.0, d.w + 0.3)
+  if (d.side === 'N' || d.side === 'S') return { x0: d.c - w / 2, x1: d.c + w / 2, y0: rect.y0, y1: rect.y1, w, side: d.side }
+  return { x0: rect.x0, x1: rect.x1, y0: d.c - w / 2, y1: d.c + w / 2, w, side: d.side }
+}
 
 // ---------- 朝向体系（与 viewer.js GEN_FRONT / FRONT_ROT 严格同约定） ----------
 // 渲染器旋转语义：mesh.rotation.y = rot·π/180（世界系，x东/z南，因 spec y北→world −z）
@@ -441,7 +466,7 @@ function conflictOf(A, fa, B, fb, sizes) {
   return (ox > 0.01 && oy > 0.01) ? { ox, oy } : null
 }
 
-function resolveGeometry(list, rect, sizes, bands) {
+function resolveGeometry(list, rect, sizes, bands, circ) {
   const log = []
   const fpOf = new Map()
   const refresh = (rec) => { const fp = footprintOf(rec, sizes); if (fp) fpOf.set(rec, fp); return fp }
@@ -494,6 +519,23 @@ function resolveGeometry(list, rect, sizes, bands) {
       }
     }
     if (!fixed) break
+  }
+
+  // ②.4 动线避让：门 → 对面墙的通行带内不要放「会绊人的实体」（矮件/靠墙件/上墙件不算）
+  if (circ) {
+    for (const rec of list) {
+      const fp = footprintOf(rec, sizes)
+      if (!fp) continue
+      if (rec['类型'] === '地毯' || rec['类型'] === '挂画' || rec['类型'] === '壁灯') continue
+      if (fp.h < 0.7) continue // 矮件（茶几级）可绕行
+      const toWall = Math.min(fp.x0 - rect.x0, rect.x1 - fp.x1, fp.y0 - rect.y0, rect.y1 - fp.y1)
+      if (toWall < 0.35) continue // 靠墙件不挡路
+      const ox = Math.min(fp.x1, circ.x1) - Math.max(fp.x0, circ.x0)
+      const oy = Math.min(fp.y1, circ.y1) - Math.max(fp.y0, circ.y0)
+      if (ox <= 0.05 || oy <= 0.05) continue
+      if (freeSpot(rec)) log.push(`避让动线 ${rec['名称']}`)
+      else log.push(`⚠动线未解 ${rec['名称']}`)
+    }
   }
 
   // ②.5 窗前带避让：高且体量大的柜类不要挡在窗前（采光）
@@ -801,7 +843,8 @@ function furnishRoom(room, floorZ, env) {
   }
   if (add.length) tpl['家具'].splice(tpl['家具'].length - add.length, add.length) // 增补是临时并表，用完即还原（env.lib 跨房间共享）
   applyLayoutCards(out, room, rect, door, env, isCorr, floorZ) // 二期：风格包布局卡片（在重叠粗检前应用）
-  const geoLog = resolveGeometry(out, rect, env.sizes, env.windowBands ? env.windowBands.get(room['名称'] || '') : null) // P38：统一几何后处理（收进房间 + 重叠消解）
+  const circBand = isCorr ? null : circulationBandOf(room, env.rooms || [], rect)
+  const geoLog = resolveGeometry(out, rect, env.sizes, env.windowBands ? env.windowBands.get(room['名称'] || '') : null, circBand) // P38：统一几何后处理（收进房间 + 重叠消解）
   if (geoLog.length && env.cardLog) {
     env.cardLog.push(`[几何] ${geoLog.length} 次修正`)
     env.geoDetail.push(...geoLog.slice(0, 12))
@@ -849,6 +892,7 @@ function planFloor(spec, rules, opt) {
   }
   const floorZ = fl['底标高_m']
   env.windowBands = windowBandsOf(spec, opt.building, fl) // P38：窗前带（采光避让用）
+  env.rooms = fl['房间'] || [] // P38/P42：门心与动线带需要同层房间（找走廊）
   const ys = (fl['房间'] || []).map(r => rectOf(r).cy)
   const layerCy = ys.length ? ys.reduce((a, c2) => a + c2, 0) / ys.length : 0
   const corr = (fl['房间'] || []).find(r => r['类型'] === '走廊') // 走廊矩形：门侧按「哪面墙贴走廊」推断（x 长条与 y 长条通用）
@@ -951,7 +995,7 @@ function applyRoomSurface(spec, rules, opt) {
 }
 
 // 浏览器构建时 export 块被 IIFE 化为 return；node 下为正常 ESM 导出
-export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf }
+export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf, doorCenterOf, circulationBandOf }
 
 // ==================== CLI（node 专用；浏览器 IIFE 构建时以上行为全部本体，此块被剥除） ====================
 const __isNodeCli = typeof process !== 'undefined' && !!process.versions?.node && typeof window === 'undefined' && !!process.argv?.[1] && process.argv[1].endsWith('furnish_engine.mjs')

@@ -8,7 +8,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve, dirname as dn } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { FRONT, FRONT_ROT } from '../furnish_engine.mjs'
+import { FRONT, FRONT_ROT, doorCenterOf } from '../furnish_engine.mjs'
 
 // 尺寸表由外部注入：node 侧读 tools/prop_sizes.json，浏览器侧传 furnish_rules.家具尺寸.尺寸
 let SIZES = {}
@@ -90,23 +90,8 @@ function frontFace(type, rot) {
   for (const [face, v] of Object.entries(m)) if (((v % 360) + 360) % 360 === r) return face
   return null
 }
-// 门位推导：与渲染器 viewer.js roomDoorSpec 完全同规则（朝走廊中心、钳在洞口半宽内）
-function doorOf(room, rooms) {
-  const corr = (rooms || []).find((x) => x !== room && x['类型'] === '走廊')
-  const cx = Number(room['定位_x_m']) + Number(room['宽_m']) / 2
-  const cy = Number(room['定位_y_m']) + Number(room['深_m']) / 2
-  const dw = Math.max(0.3, Math.min((room['门洞'] && room['门洞']['宽_m']) || 0.9, Number(room['宽_m']) - 0.2, Number(room['深_m']) - 0.2))
-  if (!corr) return { side: 'S', c: cx, w: dw }
-  const ccx = Number(corr['定位_x_m']) + Number(corr['宽_m']) / 2
-  const ccy = Number(corr['定位_y_m']) + Number(corr['深_m']) / 2
-  const dx = ccx - cx, dy = ccy - cy
-  if (Math.abs(dy) >= Math.abs(dx)) {
-    const side = dy > 0 ? 'N' : 'S'
-    return { side, c: Math.min(Math.max(ccx, Number(room['定位_x_m']) + dw / 2 + 0.25), Number(room['定位_x_m']) + Number(room['宽_m']) - dw / 2 - 0.25), w: dw }
-  }
-  const side = dx > 0 ? 'E' : 'W'
-  return { side, c: Math.min(Math.max(ccy, Number(room['定位_y_m']) + dw / 2 + 0.25), Number(room['定位_y_m']) + Number(room['深_m']) - dw / 2 - 0.25), w: dw }
-}
+// 门心：直接用引擎的规范实现（曾经引擎/渲染器/体检三处各写一套 → 必然漂移）
+const doorOf = (room, rooms) => doorCenterOf(room, rooms)
 
 /** 动线带：从门到对面墙的通行走廊（宽度 max(1.0, 门宽+0.3)），贯穿整个房间 */
 function circulationBand(rect, door) {
