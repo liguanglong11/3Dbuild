@@ -90,6 +90,31 @@ function frontFace(type, rot) {
   for (const [face, v] of Object.entries(m)) if (((v % 360) + 360) % 360 === r) return face
   return null
 }
+// 门位推导：与渲染器 viewer.js roomDoorSpec 完全同规则（朝走廊中心、钳在洞口半宽内）
+function doorOf(room, rooms) {
+  const corr = (rooms || []).find((x) => x !== room && x['类型'] === '走廊')
+  const cx = Number(room['定位_x_m']) + Number(room['宽_m']) / 2
+  const cy = Number(room['定位_y_m']) + Number(room['深_m']) / 2
+  const dw = Math.max(0.3, Math.min((room['门洞'] && room['门洞']['宽_m']) || 0.9, Number(room['宽_m']) - 0.2, Number(room['深_m']) - 0.2))
+  if (!corr) return { side: 'S', c: cx, w: dw }
+  const ccx = Number(corr['定位_x_m']) + Number(corr['宽_m']) / 2
+  const ccy = Number(corr['定位_y_m']) + Number(corr['深_m']) / 2
+  const dx = ccx - cx, dy = ccy - cy
+  if (Math.abs(dy) >= Math.abs(dx)) {
+    const side = dy > 0 ? 'N' : 'S'
+    return { side, c: Math.min(Math.max(ccx, Number(room['定位_x_m']) + dw / 2 + 0.25), Number(room['定位_x_m']) + Number(room['宽_m']) - dw / 2 - 0.25), w: dw }
+  }
+  const side = dx > 0 ? 'E' : 'W'
+  return { side, c: Math.min(Math.max(ccy, Number(room['定位_y_m']) + dw / 2 + 0.25), Number(room['定位_y_m']) + Number(room['深_m']) - dw / 2 - 0.25), w: dw }
+}
+
+/** 动线带：从门到对面墙的通行走廊（宽度 max(1.0, 门宽+0.3)），贯穿整个房间 */
+function circulationBand(rect, door) {
+  const w = Math.max(1.0, door.w + 0.3)
+  if (door.side === 'N' || door.side === 'S') return { x0: door.c - w / 2, x1: door.c + w / 2, y0: rect.y0, y1: rect.y1, w }
+  return { x0: rect.x0, x1: rect.x1, y0: door.c - w / 2, y1: door.c + w / 2, w }
+}
+
 function overlapArea(a, b) {
   const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)
   const h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0)
@@ -130,7 +155,7 @@ function mapWindowsToRooms(spec) {
     if (!best) continue
     const key = w['建筑'] + '|' + floorName + '|' + (best.room['名称'] || '')
     if (!out.has(key)) out.set(key, [])
-    out.get(key).push({ face: best.face, center: coord, width: ww })
+    out.get(key).push({ face: best.face, center: coord, width: ww, height: Number(w['洞口高_m']) || 1.5 })
   }
   return out
 }
@@ -201,6 +226,56 @@ function auditSpec(spec) {
             if (Math.max(fp.w, fp.d) < 0.8) continue
             const ov = overlapArea(fp, band)
             if (ov > 0.05) add('中', bid, fname, rname, p['类型'], p['名称'], '窗前遮挡', `${w.face} 立面窗前 ${WIN_BAND}m 带内（高 ${fp.h.toFixed(2)} m）`, '移到窗侧或换矮家具，保住采光')
+          }
+        }
+
+        // 规则 6：动线受阻（门→对面墙的通行带被家具占用）
+        const door = doorOf(r, f['房间'] || [])
+        const band = circulationBand(rect, door)
+        {
+          let worst = null
+          for (const { p, fp } of fps) {
+            if (p['类型'] === '地毯') continue
+            if (WALL_MOUNTED.has(p['类型'])) continue // 上墙件（挂画/壁灯）在头顶高度，不挡通行
+            // 靠墙摆放的家具不算挡道（人从中间走）；只有落在房间中部的实体才计
+            const toWall = Math.min(fp.x0 - rect.x0, rect.x1 - fp.x1, fp.y0 - rect.y0, rect.y1 - fp.y1)
+            if (toWall < 0.35) continue
+            const ov = overlapArea(fp, band)
+            if (ov <= 0.02) continue
+            // 通行带内被占的横向净宽：按带宽减去占用段
+            const laneLo = (door.side === 'N' || door.side === 'S') ? band.x0 : band.y0
+            const laneHi = (door.side === 'N' || door.side === 'S') ? band.x1 : band.y1
+            const lo = (door.side === 'N' || door.side === 'S') ? fp.x0 : fp.y0
+            const hi = (door.side === 'N' || door.side === 'S') ? fp.x1 : fp.y1
+            const free = Math.max(lo - laneLo, laneHi - hi, 0)
+            if (!worst || free < worst.free) worst = { p, free, h: fp.h }
+          }
+          if (worst && worst.free < 0.9) {
+            // 高度分级：矮件（茶几/地毯级）可绕行，只记信息；高家具才算真挡道
+            const h = worst.h || 0
+            const sev = h < 0.7 ? '低' : (worst.free < 0.6 ? '高' : '中')
+            add(sev, bid, fname, rname, worst.p['类型'], worst.p['名称'], '动线受阻',
+              `门(${door.side})→对面墙通行带宽 ${band.w.toFixed(2)}m，${worst.p['名称']} 占用后仅剩 ${worst.free.toFixed(2)}m`,
+              '移到门轴线两侧，或把通道净宽留到 ≥0.9m')
+          }
+        }
+
+        // 规则 7：窗墙比（信息项，只报异常）
+        {
+          const wins = winMap.get(bid + '|' + fname + '|' + rname) || []
+          if (wins.length) {
+            const floorH = Number(f['层高_m']) || 3
+            const byFace = new Map()
+            for (const w of wins) byFace.set(w.face, (byFace.get(w.face) || 0) + w.width * w.height)
+            for (const [face, area] of byFace) {
+              const len = (face === 'N' || face === 'S') ? (rect.x1 - rect.x0) : (rect.y1 - rect.y0)
+              const wwr = area / (len * floorH)
+              if (wwr < 0.10 || wwr > 0.60) {
+                add('低', bid, fname, rname, '窗墙比', `${face} 立面`, '窗墙比',
+                  `${(wwr * 100).toFixed(0)}%（洞口 ${area.toFixed(1)}m² / 立面 ${(len * floorH).toFixed(1)}m²）`,
+                  wwr < 0.10 ? '采光偏弱，可考虑加窗或浅色化' : '采光强，注意家具与屏幕反光')
+              }
+            }
           }
         }
 
