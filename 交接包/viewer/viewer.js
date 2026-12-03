@@ -865,6 +865,71 @@ const PROP_GENS = [
     },
   },
   {
+    key: 'parasol', 名称: '遮阳伞', 适用: '园区/广场', aliases: ['遮阳伞', '阳伞', '太阳伞'],
+    params: [{ k: '直径_m', label: '伞面直径 m', def: 2.5, min: 1.6, max: 4.0, step: 0.1 }, { k: '高_m', label: '高 m', def: 2.4, min: 2.0, max: 3.2, step: 0.1 }],
+    defSize: 2.5,
+    build(p, PM) { // 阳伞：金属伞杆 + 八边形伞面 + 顶珠（轴对称，无正面轴）
+      const D = p.直径_m, H = p.高_m, parts = []
+      parts.push({ geom: pcyl(0.035, 0.045, H - 0.35, 0, (H - 0.35) / 2, 0, 10), mat: PM.metalGalv })
+      parts.push({ geom: pcyl(0.22, 0.26, 0.06, 0, 0.03, 0, 12), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.02, D / 2, 0.42, 0, H - 0.32, 0, 8), mat: PM.kayCream })
+      parts.push({ geom: pcyl(0.02, D / 2, 0.20, 0, H - 0.52, 0, 8), mat: PM.terra })
+      parts.push({ geom: psph(0.05, 0, H - 0.08, 0), mat: PM.metalDark })
+      return parts
+    },
+  },
+  {
+    key: 'picnicTable', 名称: '户外桌', 适用: '园区/广场', aliases: ['户外桌', '野餐桌', '条桌'],
+    params: [{ k: '长_m', label: '长 m', def: 1.8, min: 1.2, max: 2.6, step: 0.1 }, { k: '宽_m', label: '宽 m', def: 0.8, min: 0.6, max: 1.2, step: 0.1 }, { k: '高_m', label: '高 m', def: 0.75, min: 0.65, max: 0.85, step: 0.05 }],
+    defSize: 1.8,
+    build(p, PM) { // 户外桌：厚桌面 + 两侧长凳 + 交叉腿（轴对称）
+      const L = p.长_m, W = p.宽_m, H = p.高_m, parts = []
+      const t = 0.08
+      parts.push({ geom: pkbox(L, t, W, 0, H - t / 2, 0, 0.015), mat: PM.wood })
+      for (const sz of [1, -1]) {
+        parts.push({ geom: pkbox(L, 0.06, 0.28, 0, 0.45, sz * (W / 2 + 0.30), 0.012), mat: PM.wood }) // 长凳
+        for (const sx of [1, -1]) parts.push({ geom: pkbox(0.08, 0.45, 0.08, sx * (L / 2 - 0.15), 0.225, sz * (W / 2 + 0.30), 0.01), mat: PM.woodDark })
+      }
+      for (const sx of [1, -1]) {
+        parts.push({ geom: pkbox(0.09, H - t, 0.09, sx * (L / 2 - 0.22), (H - t) / 2, W / 2 - 0.12, 0.01), mat: PM.woodDark })
+        parts.push({ geom: pkbox(0.09, H - t, 0.09, sx * (L / 2 - 0.22), (H - t) / 2, -W / 2 + 0.12, 0.01), mat: PM.woodDark })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'planterBox', 名称: '花箱', 适用: '园区/道路', aliases: ['花箱', '种植箱', '花槽'],
+    params: [{ k: '长_m', label: '长 m', def: 1.2, min: 0.8, max: 2.0, step: 0.1 }, { k: '宽_m', label: '宽 m', def: 0.5, min: 0.35, max: 0.8, step: 0.05 }, { k: '高_m', label: '高 m', def: 0.6, min: 0.4, max: 0.9, step: 0.05 }],
+    defSize: 1.2,
+    build(p, PM) { // 花箱：木箱体 + 土面 + 三丛灌木 + 点状花（轴对称）
+      const L = p.长_m, W = p.宽_m, H = p.高_m, parts = []
+      const t = 0.05
+      parts.push({ geom: pkbox(L, H, t, 0, H / 2, W / 2 - t / 2, 0.012), mat: PM.woodDark })
+      parts.push({ geom: pkbox(L, H, t, 0, H / 2, -W / 2 + t / 2, 0.012), mat: PM.woodDark })
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, W - 2 * t, sx * (L / 2 - t / 2), H / 2, 0, 0.012), mat: PM.woodDark })
+      parts.push({ geom: pkbox(L - 2 * t, 0.06, W - 2 * t, 0, H - 0.1, 0, 0.01), mat: PM.soil })
+      for (let i = 0; i < 3; i++) {
+        const x = -L / 2 + L * (0.22 + i * 0.28)
+        parts.push({ geom: psph(0.16 + (i % 2) * 0.04, x, H + 0.04, 0), mat: PM.leaf })
+        parts.push({ geom: psph(0.05, x + 0.06, H + 0.14, 0.03), mat: i % 2 ? PM.flowerRed : PM.flowerYellow })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'signpost', 名称: '指示牌', 适用: '园区/道路', aliases: ['指示牌', '标识牌', '导视牌'],
+    params: [{ k: '高_m', label: '高 m', def: 2.2, min: 1.6, max: 3.0, step: 0.1 }, { k: '牌宽_m', label: '牌宽 m', def: 0.9, min: 0.5, max: 1.4, step: 0.1 }],
+    defSize: 2.2,
+    build(p, PM) { // 指示牌：双立柱 + 横牌面 + 顶部色带（+Z 正面）
+      const H = p.高_m, W = p.牌宽_m, parts = []
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(0.06, H, 0.06, sx * (W / 2 - 0.04), H / 2, 0, 0.01), mat: PM.metalGalv })
+      parts.push({ geom: pkbox(W, 0.55, 0.05, 0, H - 0.42, 0, 0.012), mat: PM.white })
+      parts.push({ geom: pkbox(W, 0.12, 0.055, 0, H - 0.16, 0, 0.012), mat: PM.terra })
+      parts.push({ geom: pkbox(W * 0.6, 0.06, 0.06, 0, H - 0.52, 0, 0.012), mat: PM.metalDark })
+      return parts
+    },
+  },
+  {
     key: 'hedge', 名称: '绿篱', 适用: '园区', aliases: ['绿篱', '围篱', '树篱'],
     params: [{ k: '长_m', label: '段长 m', def: 2.0, min: 1.0, max: 4.0, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.2, min: 0.6, max: 2.0, step: 0.1 }, { k: '深_m', label: '深 m', def: 0.5, min: 0.3, max: 0.9, step: 0.05 }],
     defSize: 2.0,
@@ -1360,7 +1425,7 @@ function tplGen(t) {
  * 注意与 furnish_engine.mjs 的 rotFrontX/rotFrontZ 保持一致（引擎独立可跑 node，约定相同）。 */
 const GEN_FRONT = {
   streetLamp: '+X', wallPicture: '+X', wallLamp: '+X', // 灯臂 / 画面 / 壁灯挑臂朝 +X
-  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', entranceSteps: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
+  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', entranceSteps: '+Z', signpost: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
 }
 const GEN_WALL_MOUNT = new Set(['wallPicture', 'wallLamp']) // 上墙件：贴墙吸附时正面朝外；其余落地件正面朝内（背靠墙、面朝室内）
 const FRONT_ROT = { // 正面轴 × 面朝方向 → rotation.y（世界 +X东/+Z南；+X 正面件 rot=罗盘角，±Z 正面件 rot=90+罗盘角——2026-11-28 修正：±Z 行 E/W 原值写反致 E/W 朝向镜像两天，勿回退）

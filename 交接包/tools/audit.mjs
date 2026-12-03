@@ -150,7 +150,7 @@ function pointInPoly(x, y, poly) {
   return inside
 }
 // 允许出现在草坪/广场上的「街道家具与景观件」；其余落在草坪算压草、落在广场算侵占
-const STREET_OK = new Set(['树', '灌木丛', '绿篱', '花坛', '石灯笼', '石灯笼·极简', '长椅', '垃圾桶', '仙人掌盆栽', '路灯', '异形雕塑', 'GLB模型', '入口台阶'])
+const STREET_OK = new Set(['树', '灌木丛', '绿篱', '花坛', '石灯笼', '石灯笼·极简', '长椅', '垃圾桶', '仙人掌盆栽', '路灯', '异形雕塑', 'GLB模型', '入口台阶', '户外桌', '遮阳伞', '花箱', '指示牌'])
 const VEHICLE = new Set(['小汽车'])
 
 function auditPark(spec, add, sizes) {
