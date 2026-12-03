@@ -141,7 +141,7 @@ const OP = {
 
 // ---------- 布局卡片解释器（二期：风格包「布局.引用卡片 − 禁用卡片」→ 确定性落位修正） ----------
 // 管线顺序固定：贴墙服务 → 门洞净区 → 中央留白 → 对称校核 → 走廊对景 → 模数取整（取整永远最后）
-const CARD_PIPELINE = ['svc-wall-01', 'flow-01', 'void-01', 'axis-sym-01', 'vista-seq-01', 'frame-view-01', 'kahn-servant-01', 'scarpa-joint-01', 'andon-light-01', 'modular-01']
+const CARD_PIPELINE = ['svc-wall-01', 'flow-01', 'void-01', 'axis-sym-01', 'vista-seq-01', 'frame-view-01', 'kahn-servant-01', 'scarpa-joint-01', 'andon-light-01', 'mies-flow-01', 'wright-hearth-01', 'masuno-stones-01', 'modular-01']
 function nearestWallOf(rect, x, y) {
   const d = { S: y - rect.y0, N: rect.y1 - y, W: x - rect.x0, E: rect.x1 - x }
   let best = 'S', bv = d.S
@@ -403,6 +403,72 @@ const CARD_OP = {
     return `对景墙留白 ${bw}×${bd}m，移开 ${n} 件`
   },
 
+  // 密斯 流动空间：房间长轴中线留出「流动带」，非边缘家具让开（让视线与动线穿过）
+  'mies-flow-01'(out, rect, card, env) {
+    const ratio = card['参数']?.['中线宽比'] ?? 0.35
+    const long = rect.w >= rect.d ? 'x' : 'y'
+    const band = Math.min(rect.w, rect.d) * ratio
+    const c = long === 'x' ? (rect.y0 + rect.y1) / 2 : (rect.x0 + rect.x1) / 2
+    let n = 0
+    for (const p of out) {
+      if (!(card['物'] || []).includes(p['类型'])) continue
+      const fp = footprintOf(p, env.sizes)
+      if (!fp) continue
+      const lo = long === 'x' ? fp.y0 : fp.x0, hi = long === 'x' ? fp.y1 : fp.x1
+      if (hi < c - band / 2 || lo > c + band / 2) continue // 不在中线带
+      const keep = [p['位置'][0], p['位置'][1]]
+      const shift = band / 2 + (hi - lo) / 2 + 0.05
+      p['位置'][long === 'x' ? 1 : 0] = Math.round(((lo + hi) / 2 >= c ? c + shift : c - shift) * 100) / 100
+      if (!insideRoom(p, rect, env.sizes) || conflictsWith(p, out, env.sizes)) { p['位置'][0] = keep[0]; p['位置'][1] = keep[1]; continue }
+      n++
+    }
+    return `中线流动带让开 ×${n}`
+  },
+
+  // 赖特 向心围合：以最大柜类为核心，座具转向它（只改朝向）
+  'wright-hearth-01'(out, rect, card, env) {
+    const 核心物 = new Set(card['核心物'] || [])
+    let core = null, best = 0
+    for (const p of out) {
+      if (!核心物.has(p['类型'])) continue
+      const fp = footprintOf(p, env.sizes)
+      if (fp && fp.w * fp.d > best) { best = fp.w * fp.d; core = p }
+    }
+    if (!core) return '无核心件（柜类）跳过'
+    let n = 0
+    for (const p of out) {
+      if (p === core || !(card['物'] || []).includes(p['类型'])) continue
+      const dx = core['位置'][0] - p['位置'][0], dy = core['位置'][1] - p['位置'][1]
+      if (Math.hypot(dx, dy) < 0.6) continue
+      const face = compassOf(dx, dy)
+      p['旋转'] = rotOf(p['类型'], face)
+      n++
+    }
+    return `向心围合朝 ${core['名称']} ×${n}`
+  },
+
+  // 枡野俊明 石组三数：石/盆栽按 3 件一组沿对角线布置、间距递增
+  'masuno-stones-01'(out, rect, card, env) {
+    const list = out.filter((p) => (card['物'] || []).includes(p['类型']))
+    if (!list.length) return '无石/盆栽件跳过'
+    const gap = card['参数']?.['间距_m'] ?? 0.7
+    const grow = card['参数']?.['递增'] ?? 1.4
+    const cx = rect.x0 + 1.2, cy = rect.y1 - 1.2 // 从「左上角」向内铺
+    let n = 0, d = 0
+    for (let i = 0; i < list.length; i++) {
+      const p = list[i]
+      if (i % 3 === 0) d = 0 // 每 3 件起一组
+      const step = gap * Math.pow(grow, d)
+      const nx = cx + step, ny = cy - step
+      const keep = [p['位置'][0], p['位置'][1]]
+      p['位置'][0] = Math.round(nx * 100) / 100
+      p['位置'][1] = Math.round(ny * 100) / 100
+      if (!insideRoom(p, rect, env.sizes) || conflictsWith(p, out, env.sizes)) { p['位置'][0] = keep[0]; p['位置'][1] = keep[1]; continue }
+      n++; d++
+    }
+    return `石组三数 ×${n}`
+  },
+
   // 柯布西耶 模度：全部件 x/y 与尺寸参数向 env.mod 取整（管线末位，最终落格）
   'modular-01'(out, env) {
     const rm = env.roundMod
@@ -438,6 +504,9 @@ function applyLayoutCards(out, room, rect, door, env, isCorr, floorZ) {
     else if (id === 'kahn-servant-01') line = CARD_OP[id](out, rect, door, card, env)
     else if (id === 'scarpa-joint-01') line = CARD_OP[id](out, rect, card)
     else if (id === 'andon-light-01') line = CARD_OP[id](out, rect, door, card)
+    else if (id === 'mies-flow-01') line = CARD_OP[id](out, rect, card, env)
+    else if (id === 'wright-hearth-01') line = CARD_OP[id](out, rect, card, env)
+    else if (id === 'masuno-stones-01') line = CARD_OP[id](out, rect, card, env)
     else line = CARD_OP[id](out, rect, card)
     env.cardLog.push(`  [布局卡片 ${id}] ${line}`)
   }
@@ -555,6 +624,24 @@ function conflictOf(A, fa, B, fb, sizes) {
   const ox = Math.min(fa.x1, fb.x1) - Math.max(fa.x0, fb.x0)
   const oy = Math.min(fa.y1, fb.y1) - Math.max(fa.y0, fb.y0)
   return (ox > 0.01 && oy > 0.01) ? { ox, oy } : null
+}
+
+// 卡片写入前的安全校验（避免"改了又撞上"的连锁）
+function insideRoom(p, rect, sizes) {
+  const fp = footprintOf(p, sizes)
+  if (!fp) return false
+  return fp.x0 >= rect.x0 + 0.02 && fp.x1 <= rect.x1 - 0.02 && fp.y0 >= rect.y0 + 0.02 && fp.y1 <= rect.y1 - 0.02
+}
+function conflictsWith(p, out, sizes) {
+  const fp = footprintOf(p, sizes)
+  if (!fp) return false
+  return out.some((o) => {
+    if (o === p) return false
+    if (Math.abs((o['位置'][2] || 0) - (p['位置'][2] || 0)) > 0.3) return false
+    const fo = footprintOf(o, sizes)
+    if (!fo) return false
+    return Math.min(fp.x1, fo.x1) - Math.max(fp.x0, fo.x0) > 0.02 && Math.min(fp.y1, fo.y1) - Math.max(fp.y0, fo.y0) > 0.02
+  })
 }
 
 function resolveGeometry(list, rect, sizes, bands, circ) {
