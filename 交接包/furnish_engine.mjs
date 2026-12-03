@@ -627,7 +627,32 @@ function overlapsOf(a, b, min = TOLERANCE['重叠最小_m2']) { return overlapAr
 // ---- 托管（ownership）契约：一条判据，不再到处 startsWith('eng-') ----
 // 引擎只生成/回收 托管=引擎 的件；手工件是「地形」，求解期间不可动、且必须被避让。
 const OWNED_PREFIX = 'eng-'
-function isManaged(p) { return String(p && p.id || '').startsWith(OWNED_PREFIX) }
+// 判据优先级：显式「托管」字段 > id 前缀（历史数据兼容）。写回断言以此为准。
+function isManaged(p) {
+  if (p && p['托管'] != null) return p['托管'] === '引擎'
+  return String(p && p.id || '').startsWith(OWNED_PREFIX)
+}
+function stampManaged(list) { for (const p of list) if (p['托管'] == null) p['托管'] = '引擎'; return list }
+// 手工件「指纹」：位置 / 旋转 / 参数 / 类型，任一变化都算被篡改
+function fingerprintOf(p) {
+  return JSON.stringify({ 类型: p['类型'], 位置: p['位置'], 旋转: p['旋转'] ?? 0, 参数: p['参数'] ?? null })
+}
+function snapshotManual(room) {
+  const m = new Map()
+  for (const p of manualPropsOf(room)) m.set(p.id, fingerprintOf(p))
+  return m
+}
+function assertManualIntact(room, snap) {
+  const now = new Map(manualPropsOf(room).map((p) => [p.id, fingerprintOf(p)]))
+  const bad = []
+  for (const [id, sig] of snap) {
+    if (!now.has(id)) bad.push(`✗ 手工件被删除: ${id}`)
+    else if (now.get(id) !== sig) bad.push(`✗ 手工件被改动: ${id}`)
+  }
+  if (bad.length) {
+    throw new Error(`手工件完整性校验失败（托管=手工 的件不允许被引擎改动，共 ${bad.length} 处）：\n  ` + bad.join('\n  '))
+  }
+}
 function manualPropsOf(room) { return (room && room['摆件'] || []).filter((x) => !isManaged(x)) }
 
 // 当前房间求解期间的障碍集（手工件）。引擎同步执行，用模块级变量而不是层层传参。
@@ -1227,9 +1252,11 @@ function planFloor(spec, rules, opt) {
   let placed = 0
   const report = [], warnings = []
   for (const room of fl['房间'] || []) {
-    const props = furnishRoom(room, floorZ, env)
+    const manualSnap = snapshotManual(room) // L3：写回前给手工件拍指纹
+    const props = stampManaged(furnishRoom(room, floorZ, env))
     room['摆件'] = (room['摆件'] || []).filter(p => !isManaged(p))
     if (opt.apply) room['摆件'].push(...props)
+    if (opt.apply) assertManualIntact(room, manualSnap) // L3：手工件被改/被删 → 直接抛错，不静默覆盖
     placed += props.length
     report.push(`  ${room['名称']}(${room['类型']}) ${props.length} 件: ` + props.map(p => `${p.名称}@[${p.位置.join(',')}]r${p.旋转}`).join(' '))
     // 重叠粗检（同房间 2D AABB 近似：点位间距 < 0.5m 告警；地毯豁免）
@@ -1321,7 +1348,7 @@ function applyRoomSurface(spec, rules, opt) {
 }
 
 // 浏览器构建时 export 块被 IIFE 化为 return；node 下为正常 ESM 导出
-export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf, doorCenterOf, circulationBandOf, footprintOf, overlapAreaOf, overlapsOf, TOLERANCE, nearestWallOf, sizeOfProp, DESIGN_ADJACENT }
+export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf, doorCenterOf, circulationBandOf, footprintOf, overlapAreaOf, overlapsOf, TOLERANCE, nearestWallOf, sizeOfProp, DESIGN_ADJACENT, assertManualIntact, snapshotManual, isManaged, manualPropsOf }
 
 // ==================== CLI（node 专用；浏览器 IIFE 构建时以上行为全部本体，此块被剥除） ====================
 const __isNodeCli = typeof process !== 'undefined' && !!process.versions?.node && typeof window === 'undefined' && !!process.argv?.[1] && process.argv[1].endsWith('furnish_engine.mjs')

@@ -98,6 +98,11 @@ echo "  8937/8938 就绪"
 
 # ---- ③.5 快闸门（--fast）：headless orient 数值闸门，108 件朝向，无需人工粘贴 ----
 if [ $FAST -eq 1 ]; then
+  say "③.4 托管契约自测（手工件不得被引擎改动）"
+  if ! node tools/test_ownership.mjs; then
+    echo "  → 快闸门 FAIL：托管契约被破坏（引擎改动了 托管=手工 的件）"
+    exit 1
+  fi
   say "③.5 orient 数值闸门（headless，替代人工粘贴；只验朝向不验像素）"
   rm -f "$REG_ARTIFACTS"/orient-thetas.* "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
   export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/../.pw-browsers}"
