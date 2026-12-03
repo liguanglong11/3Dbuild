@@ -343,7 +343,7 @@ const CARD_OP = {
       const hit = fp && out.some((o) => o !== p && (() => {
         const fo = footprintOf(o, env.sizes)
         if (!fo) return false
-        return Math.min(fp.x1, fo.x1) - Math.max(fp.x0, fo.x0) > 0.02 && Math.min(fp.y1, fo.y1) - Math.max(fp.y0, fo.y0) > 0.02
+        return overlapsOf(fp, fo)
       })())
       if (hit) { p['位置'][0] = keep[0]; p['位置'][1] = keep[1]; return }
       p['旋转'] = rotOf(p['类型'], FACE_OPP[wall])
@@ -576,7 +576,19 @@ function windowBandsOf(spec, bid, floorObj) {
 // 动机：模板落位按「未旋转的半尺寸」留偏移，家具转 90° 后深度变大就顶出墙；
 //       不同模板各管各的，也会互相插入（落地灯×接待台、书架×接待台、床头柜×床）。
 // 这里用统一的「旋转后外接矩形」做一次收尾：先夹进房间，再按重叠面积成对推开。
-const DESIGN_ADJACENT = new Set(['桌子|椅子', '接待台|吧椅', '椅子|桌子', '吧椅|接待台']) // 椅子/吧椅塞进桌台属设计
+// 刻意相邻（重叠属设计）：座具塞进桌台、边几贴身沙发、床头柜贴床、台灯放桌面。
+// 注意 pairKey 会先排序（中文按码位），所以这里两种顺序都登记，避免"写了却匹配不上"的坑。
+const DESIGN_ADJACENT = new Set([
+  '桌子|椅子', '椅子|桌子',
+  '接待台|吧椅', '吧椅|接待台',
+  '吧台|吧椅', '吧椅|吧台',
+  '书桌|椅子', '椅子|书桌',
+  '沙发|边几', '边几|沙发',
+  '沙发|电视柜', '电视柜|沙发',
+  '床|床头柜', '床头柜|床',
+  '台灯|床头柜', '床头柜|台灯',
+  '台灯|桌子', '桌子|台灯',
+])
 function pairKey(a, b) { return [a, b].sort().join('|') }
 
 function sizeOfProp(rec, sizes) {
@@ -604,6 +616,23 @@ function footprintOf(rec, sizes) {
 }
 
 const GAP = 0.03, EDGE = 0.005
+// ---- 几何判定口径（唯一真相；体检 audit.mjs 也从这里 import，避免两套规则打架）----
+const TOLERANCE = { 接触_m: 0.02, 重叠最小_m2: 0.02, 贴墙_m: 0.45, 柜面朝墙_m: 0.35, 窗前带_m: 1.5, 高家具_m: 1.2 }
+function overlapAreaOf(a, b) {
+  if (!a || !b) return 0
+  return Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0))
+}
+function overlapsOf(a, b, min = TOLERANCE['重叠最小_m2']) { return overlapAreaOf(a, b) >= min }
+
+// ---- 托管（ownership）契约：一条判据，不再到处 startsWith('eng-') ----
+// 引擎只生成/回收 托管=引擎 的件；手工件是「地形」，求解期间不可动、且必须被避让。
+const OWNED_PREFIX = 'eng-'
+function isManaged(p) { return String(p && p.id || '').startsWith(OWNED_PREFIX) }
+function manualPropsOf(room) { return (room && room['摆件'] || []).filter((x) => !isManaged(x)) }
+
+// 当前房间求解期间的障碍集（手工件）。引擎同步执行，用模块级变量而不是层层传参。
+let FIXED_OBSTACLES = []
+function obstaclePool(list) { return FIXED_OBSTACLES.length ? list.concat(FIXED_OBSTACLES) : list }
 function clampInto(rec, fp, rect) {
   let dx = 0, dy = 0
   if (fp.x0 < rect.x0 + EDGE) dx = rect.x0 + EDGE - fp.x0
@@ -635,12 +664,12 @@ function insideRoom(p, rect, sizes) {
 function conflictsWith(p, out, sizes) {
   const fp = footprintOf(p, sizes)
   if (!fp) return false
-  return out.some((o) => {
+  return obstaclePool(out).some((o) => {
     if (o === p) return false
     if (Math.abs((o['位置'][2] || 0) - (p['位置'][2] || 0)) > 0.3) return false
     const fo = footprintOf(o, sizes)
     if (!fo) return false
-    return Math.min(fp.x1, fo.x1) - Math.max(fp.x0, fo.x0) > 0.02 && Math.min(fp.y1, fo.y1) - Math.max(fp.y0, fo.y0) > 0.02
+    return overlapsOf(fp, fo)
   })
 }
 
@@ -676,7 +705,7 @@ function resolveGeometry(list, rect, sizes, bands, circ) {
       const inBand = bands && bands.some((bd) => fp && Math.min(fp.x1, bd.x1) - Math.max(fp.x0, bd.x0) > 0.05 && Math.min(fp.y1, bd.y1) - Math.max(fp.y0, bd.y0) > 0.05)
       // 也要避开动线带：否则会把挡道的件挪到轴线上的另一个点，等于没挪
       const inCirc = circ && fp && Math.min(fp.x1, circ.x1) - Math.max(fp.x0, circ.x0) > 0.05 && Math.min(fp.y1, circ.y1) - Math.max(fp.y0, circ.y0) > 0.05
-      const ok = fp && inside(fp) && !inBand && !inCirc && !list.some((o) => o !== mv && conflictOf(mv, fp, o, fpOf.get(o)))
+      const ok = fp && inside(fp) && !inBand && !inCirc && !obstaclePool(list).some((o) => o !== mv && conflictOf(mv, fp, o, fpOf.get(o) || footprintOf(o, sizes)))
       if (ok) { fpOf.set(mv, fp); return true }
       mv['位置'][0] = keep[0]; mv['位置'][1] = keep[1]
     }
@@ -794,6 +823,7 @@ function furnishRoom(room, floorZ, env) {
     else if (rect.y0 >= c.y1 - 1e-6) doorSide = 'S'
   }
   if (!doorSide) doorSide = rect.cy < (room.__layerCy ?? 0) ? 'N' : 'S' // 无走廊信息时按层均值回退（旧行为）
+  FIXED_OBSTACLES = manualPropsOf(room) // L1：手工件是本房间的硬障碍（引擎看不见它们才会反复撞）
   const door = { side: isCorr ? null : doorSide }
   const out = []
   const ctx = { 面积: rect.面积, 墙长: rect.墙长, 深: rect.深, 宽: rect.w, 长度: rect.w, 房间宽: rect.w, 房间深: rect.d, 密度: env.densityCoef } // P22：密度系数入公式上下文（增补家具「密度>x?1:0」过滤用）
@@ -1141,7 +1171,7 @@ function furnishRoom(room, floorZ, env) {
   }
   // 兜底：与任何同基面家具仍重叠的展示柜直接移除（含房间里的手工 seed 件——引擎看不见它们，
   // 但用户看得见，所以必须一起算）
-  const manual = (room['摆件'] || []).filter((x) => !String(x.id).startsWith('eng-'))
+  const manual = manualPropsOf(room)
   const obst = clean.concat(manual)
   for (let i = clean.length - 1; i >= 0; i--) {
     const it = clean[i]
@@ -1153,10 +1183,11 @@ function furnishRoom(room, floorZ, env) {
       if (Math.abs((o['位置'][2] || 0) - (it['位置'][2] || 0)) > 0.3) return false
       const fo = footprintOf(o, env.sizes)
       if (!fo) return false
-      return Math.min(fp.x1, fo.x1) - Math.max(fp.x0, fo.x0) > 0.02 && Math.min(fp.y1, fo.y1) - Math.max(fp.y0, fo.y0) > 0.02
+      return overlapsOf(fp, fo)
     })
     if (hit) clean.splice(i, 1)
   }
+  FIXED_OBSTACLES = [] // 房间结束即清空，避免跨房间串味
   return clean
 }
 
@@ -1197,7 +1228,7 @@ function planFloor(spec, rules, opt) {
   const report = [], warnings = []
   for (const room of fl['房间'] || []) {
     const props = furnishRoom(room, floorZ, env)
-    room['摆件'] = (room['摆件'] || []).filter(p => !String(p.id).startsWith('eng-'))
+    room['摆件'] = (room['摆件'] || []).filter(p => !isManaged(p))
     if (opt.apply) room['摆件'].push(...props)
     placed += props.length
     report.push(`  ${room['名称']}(${room['类型']}) ${props.length} 件: ` + props.map(p => `${p.名称}@[${p.位置.join(',')}]r${p.旋转}`).join(' '))
@@ -1290,7 +1321,7 @@ function applyRoomSurface(spec, rules, opt) {
 }
 
 // 浏览器构建时 export 块被 IIFE 化为 return；node 下为正常 ESM 导出
-export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf, doorCenterOf, circulationBandOf }
+export { planFloor, applyFloorStyle, applyFloorMaterial, applyRoomSurface, FRONT, FRONT_ROT, rotForFacing, faceOfOrient, compileFormula, windowBandsOf, doorCenterOf, circulationBandOf, footprintOf, overlapAreaOf, overlapsOf, TOLERANCE, nearestWallOf, sizeOfProp, DESIGN_ADJACENT }
 
 // ==================== CLI（node 专用；浏览器 IIFE 构建时以上行为全部本体，此块被剥除） ====================
 const __isNodeCli = typeof process !== 'undefined' && !!process.versions?.node && typeof window === 'undefined' && !!process.argv?.[1] && process.argv[1].endsWith('furnish_engine.mjs')

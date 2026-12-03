@@ -8,7 +8,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve, dirname as dn } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { FRONT, FRONT_ROT, doorCenterOf } from '../furnish_engine.mjs'
+import { FRONT, FRONT_ROT, doorCenterOf, footprintOf, overlapAreaOf, overlapsOf, TOLERANCE, DESIGN_ADJACENT } from '../furnish_engine.mjs'
 
 // 尺寸表由外部注入：node 侧读 tools/prop_sizes.json，浏览器侧传 furnish_rules.家具尺寸.尺寸
 let SIZES = {}
@@ -18,18 +18,14 @@ function setSizes(s) { SIZES = s || {} }
 const TOL = 0.06          // 出界容差（米）
 // 挂墙件离墙容差：壁灯的锚点在灯罩中心（离墙 0.06 + 悬臂半长 ≈0.26），挂画锚点在板中心，
 // 所以不能用「贴墙 0.06」去判；只抓明显悬空的（目检确认 0.32 属正常安装，见 P37）
-const WALL_TOL = 0.45
-const CAB_WALL = 0.35     // 柜面朝墙判定
-const WIN_BAND = 1.5      // 窗前遮挡带深度
-const OVERLAP_MIN = 0.05  // 重叠面积阈值（m²）
-const TALL = 1.2          // 「高家具」高度阈值（挡光）
+// 阈值统一取自引擎 TOLERANCE（唯一真相），体检不再自带一套
+const WALL_TOL = TOLERANCE['贴墙_m']
+const CAB_WALL = TOLERANCE['柜面朝墙_m']
+const WIN_BAND = TOLERANCE['窗前带_m']
+const OVERLAP_MIN = TOLERANCE['重叠最小_m2']
+const TALL = TOLERANCE['高家具_m']
 const WALL_MOUNTED = new Set(['挂画', '壁灯']) // 安装面在墙面上的件：几何本就跨墙面，不算出界
-// 设计与引擎「刻意相邻」的组合（引擎 furnishRoom 的重叠豁免 + 模板里的固定偏移摆放）：
-// 它们重叠属既定设计，降级为「低」保留信息，避免淹没真问题
-const DESIGN_ADJ = new Set([
-  '桌子|椅子', '接待台|吧椅', '沙发|电视柜', '沙发|边几', '床|床头柜',
-  '床头柜|台灯', '桌子|台灯', '书桌|椅子', '吧台|吧椅',
-])
+// 刻意相邻的组合直接用引擎的 DESIGN_ADJACENT（两侧顺序都登记过），体检不再自带一份
 const pairKey = (a, b) => ([a, b].sort().join('|'))
 
 function sizeOf(type, params) {
@@ -100,11 +96,7 @@ function circulationBand(rect, door) {
   return { x0: rect.x0, x1: rect.x1, y0: door.c - w / 2, y1: door.c + w / 2, w }
 }
 
-function overlapArea(a, b) {
-  const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)
-  const h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0)
-  return w > 0 && h > 0 ? w * h : 0
-}
+const overlapArea = overlapAreaOf // 委托引擎（面积制）
 
 // ---------- 采光：把门窗记录投影到「哪面墙的哪间房」 ----------
 // 立面坐标：南/北立面沿 x 量，水平定位 = 目标点 − 建筑包围盒 xmin；东/西同理沿 y。
@@ -278,7 +270,7 @@ function auditSpec(spec) {
             if (Math.abs((Number(A.p['位置'][2]) || 0) - (Number(B.p['位置'][2]) || 0)) > 0.3) continue
             const ov = overlapArea(A.fp, B.fp)
             if (ov <= OVERLAP_MIN) continue
-            const designed = DESIGN_ADJ.has(pairKey(A.p['类型'], B.p['类型']))
+            const designed = DESIGN_ADJACENT.has(pairKey(A.p['类型'], B.p['类型']))
             add(designed ? '低' : '高', bid, fname, rname, A.p['类型'] + '×' + B.p['类型'], A.p['名称'] + ' / ' + B.p['名称'],
               designed ? '相邻(设计)' : '重叠', `重叠 ${ov.toFixed(2)} m²`,
               designed ? '设计邻接件，确认无穿插即可' : '拉开间距或换小件')

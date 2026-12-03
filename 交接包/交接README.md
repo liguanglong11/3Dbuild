@@ -86,3 +86,10 @@ bash regression/run_all.sh [--skip-apply] [--save-baseline]
 按优先级：① 视觉质量升级（S1 光照环境 PMREM+ACES+阴影 / S2 后处理 GTAO+SMAA+bloom / S3 材质法线粗糙度 / S4 几何倒角——注意回归大基线策略）；② 陈设方法论：定量→动线计算/采光分析/户型自适应；③ 大师理念结构化全维度；④ 渲染器内 AI 入口；⑤ 摆件库规模化；⑥ BIM 化导出。
 
 **接手建议：先跑一次 `bash regression/run_all.sh --skip-apply` 走通回归全链路（确认环境 OK），再从三期方向选题开工。**
+
+## 架构约定（P49）
+
+- **托管契约**：`isManaged(p)` 是判断「谁拥有这件摆件」的唯一判据（引擎件 `eng-` 前缀）。引擎只生成/回收托管件。
+- **手工件是地形**：房间里的手工件在求解期间进 `FIXED_OBSTACLES`，所有落位、消解、兜底都必须避让——**不要再手工挪手工件去迁就引擎**。
+- **判定同源**：几何阈值与判定函数只在 `furnish_engine.mjs` 定义并导出（`TOLERANCE`/`overlapAreaOf`/`overlapsOf`/`DESIGN_ADJACENT`），体检 `tools/audit.mjs` 与渲染器都调这一份，禁止各写一套。
+
