@@ -56,6 +56,14 @@ await page.goto('http://localhost:8937/%E7%BB%B4%E7%BA%B3%E4%B9%90%E5%9B%AD_%E7%
 })
 await page.waitForFunction(() => !!window.__vena, null, { timeout: 60000 })
 console.log('  __vena 就绪')
+// 护栏（P56）：渲染器把构建异常吞进 alert()，headless 下完全不可见——
+// 曾经因为一个未定义材质（PM.stone）导致整层摆件不渲染，却照样拍出"空房间"并通过 diff。
+// 这里接管 alert + 收集 pageerror，一旦有错就让本轮失败，避免产出假基线。
+await page.evaluate(() => {
+  window.__capAlerts = []
+  const orig = window.alert
+  window.alert = (m) => { window.__capAlerts.push(String(m)); if (orig) try { orig.call(window, m) } catch (e) {} }
+})
 
 // 与 README「采集注意」同款：先载入正式 JSON（渲染器默认不载数据）
 async function loadSpec() {
@@ -63,6 +71,8 @@ async function loadSpec() {
     const blob = await (await fetch('/维纳乐园_园区规格.json?ts=' + Date.now())).blob()
     await window.__vena.loadFile(new File([blob], '维纳乐园_园区规格.json', { type: 'application/json' }))
   })
+  const alerts = await page.evaluate(() => window.__capAlerts || [])
+  if (alerts.length) throw new Error('规格载入时抛出异常（渲染器 alert 捕获）：' + alerts.join(' | ').slice(0, 300))
   console.log('  正式规格 JSON 已载入')
 }
 
@@ -71,12 +81,20 @@ console.log('  document.visibilityState =', vis)
 
 if (mode === 'main' || mode === 'both') {
   await loadSpec()
-  // 记录载入后的摆件计数，防「喂错数据」类假 PASS
+  // 防「喂错数据」类假 PASS：只用 window.__venaSpec（渲染器真正持有的规格），
+  // 并断言摆件数不为 0——曾经页面构建失败却照样拍出空房间、diff 也"通过"过。
   const meta = await page.evaluate(() => {
-    const d = window.__vena.data || window.__vena.spec
-    return d ? Object.keys(d) : null
+    const d = window.__venaSpec
+    if (!d) return null
+    let props = 0
+    for (const b of Object.values(d['园区']?.['建筑'] || {}))
+      for (const f of b['楼层'] || []) for (const r of f['房间'] || []) props += (r['摆件'] || []).length
+    props += (d['园区']?.['摆件'] || []).length
+    return { keys: Object.keys(d), props }
   })
-  console.log('  规格顶层键:', meta ? meta.join(',') : '(取不到)')
+  if (!meta) throw new Error('规格未进入渲染器（window.__venaSpec 为空）')
+  console.log(`  规格顶层键: ${meta.keys.join(',')} · 摆件 ${meta.props} 件`)
+  if (meta.props < 100) throw new Error(`摆件数异常偏少（${meta.props} 件），疑似数据未正确载入——拒绝出图`)
 
   const filt = process.env.CAP_FILTER ? process.env.CAP_FILTER.split(',').map(x => x.trim()).filter(Boolean) : null
   if (filt) {

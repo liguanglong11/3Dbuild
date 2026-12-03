@@ -690,6 +690,7 @@ function createPropMaterials() {
     tire: std(0x1c1c1c, 0.95),
     glass: new THREE.MeshStandardMaterial({ color: 0xbfd8e8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.55 }),
     soil: std(0x5a4632, 1),
+    stone: std(0x9b968c, 0.85), // 石材（入口台阶等）：此前被 P56 的台阶生成器引用但未定义，导致 PM.stone=undefined → 构建整层崩
     terra: std(0xb56a4a, 0.9), // 陶土花盆
     ceramic: std(0xdfe8e4, 0.25), // 瓷器（P19 模板件默认族）
     flowerRed: std(0xd85a6a, 0.8),
@@ -841,6 +842,40 @@ const PROP_GENS = [
         parts.push({ geom: psph(c * 0.5, 0, h * 0.72, 0), mat: PM.leaf })
         parts.push({ geom: psph(c * 0.34, c * 0.3, h * 0.6, c * 0.18), mat: PM.leafDark })
         parts.push({ geom: psph(c * 0.3, -c * 0.28, h * 0.62, -c * 0.15), mat: PM.leafDark })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'entranceSteps', 名称: '入口台阶', 适用: '园区/建筑入口', aliases: ['入口台阶', '台阶', '踏步'],
+    params: [{ k: '宽_m', label: '宽 m', def: 1.8, min: 1.0, max: 4.0, step: 0.1 }, { k: '级数', label: '级数', def: 3, min: 1, max: 6, step: 1 }, { k: '踏步深_m', label: '踏步深 m', def: 0.30, min: 0.2, max: 0.45, step: 0.05 }, { k: '最下深_m', label: '最下一级深 m', def: 0.90, min: 0.3, max: 1.5, step: 0.1 }],
+    defSize: 1.8,
+    build(p, PM) { // 实心台阶：由外向内叠高，+Z 为向外的踏步方向（正面轴 +Z）
+      const W = p.宽_m, n = Math.round(p.级数), d0 = p.最下深_m, dT = p.踏步深_m, h = 0.15, parts = []
+      // 以原点对称建模（-总深/2 ~ +总深/2）：footprintOf 按对称足迹算，非对称会让体检误判穿墙
+      const total = d0 + (n - 1) * dT
+      let cum = -total / 2
+      for (let i = 0; i < n; i++) {
+        const d = i === 0 ? d0 : dT
+        const H = (i + 1) * h
+        parts.push({ geom: pkbox(W, H, d, 0, H / 2, cum + d / 2, 0.012), mat: PM.stone })
+        cum += d
+      }
+      return parts
+    },
+  },
+  {
+    key: 'hedge', 名称: '绿篱', 适用: '园区', aliases: ['绿篱', '围篱', '树篱'],
+    params: [{ k: '长_m', label: '段长 m', def: 2.0, min: 1.0, max: 4.0, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.2, min: 0.6, max: 2.0, step: 0.1 }, { k: '深_m', label: '深 m', def: 0.5, min: 0.3, max: 0.9, step: 0.05 }],
+    defSize: 2.0,
+    build(p, PM) { // 修剪绿篱段：主矩形 + 顶部微起伏 + 底部深色压边（无正面轴，轴对称）
+      const L = p.长_m, H = p.高_m, D = p.深_m, parts = []
+      parts.push({ geom: pkbox(L, H - 0.10, D, 0, (H - 0.10) / 2 + 0.02, 0, 0.02), mat: PM.leafDark })
+      parts.push({ geom: pkbox(L - 0.06, 0.10, D - 0.06, 0, H - 0.03, 0, 0.03), mat: PM.leaf })
+      parts.push({ geom: pkbox(L - 0.10, 0.16, D + 0.04, 0, 0.08, 0, 0.02), mat: PM.leafDark })
+      for (let i = 0; i < 3; i++) { // 顶部三处起伏（确定性，不用随机）
+        const x = -L / 2 + L * (0.25 + i * 0.25)
+        parts.push({ geom: psph(0.22 + (i % 2) * 0.06, x, H - 0.04, 0), mat: PM.leaf })
       }
       return parts
     },
@@ -1325,7 +1360,7 @@ function tplGen(t) {
  * 注意与 furnish_engine.mjs 的 rotFrontX/rotFrontZ 保持一致（引擎独立可跑 node，约定相同）。 */
 const GEN_FRONT = {
   streetLamp: '+X', wallPicture: '+X', wallLamp: '+X', // 灯臂 / 画面 / 壁灯挑臂朝 +X
-  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
+  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', entranceSteps: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
 }
 const GEN_WALL_MOUNT = new Set(['wallPicture', 'wallLamp']) // 上墙件：贴墙吸附时正面朝外；其余落地件正面朝内（背靠墙、面朝室内）
 const FRONT_ROT = { // 正面轴 × 面朝方向 → rotation.y（世界 +X东/+Z南；+X 正面件 rot=罗盘角，±Z 正面件 rot=90+罗盘角——2026-11-28 修正：±Z 行 E/W 原值写反致 E/W 朝向镜像两天，勿回退）
