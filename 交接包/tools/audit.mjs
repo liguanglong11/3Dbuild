@@ -250,7 +250,8 @@ function auditSpec(spec) {
 
         // 规则 3：柜类正面朝墙（开门/取物受阻）
         for (const { p, fp } of fps) {
-          if (!['书架', '电视柜', '橱柜', '接待台'].includes(p['类型'])) continue
+          // 展示柜/扶手椅同样有正面语义（P53 补 FRONT 后才真正生效）：面朝墙就是错的
+          if (!['书架', '电视柜', '橱柜', '接待台', '展示柜', '扶手椅'].includes(p['类型'])) continue
           const face = frontFace(p['类型'], p['旋转'])
           if (!face) continue
           const d = wallDist(rect, face, fp.cx, fp.cy)
