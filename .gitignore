@@ -27,3 +27,4 @@ __pycache__/
 
 # 导出产物（清单/体检 CSV，随时可由 tools/ 重新生成）
 交接包/导出/
+交接包/regression/preview/

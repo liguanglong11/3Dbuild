@@ -55,6 +55,20 @@ python3 regression/diff.py                   # 对比，CHANGED 即回归（退�
 2. **WebGLRenderTarget 读回不可比**：three r186 对非 XR RT **跳过 ACES 色调映射与 sRGB 输出变换**（`WebGLPrograms` 7482/7514 行：仅 `currentRenderTarget === null || isXRRenderTarget` 时施加）。实测 RT 读回与基线差异 42~96%；XR 标记 hack 则渲染全黑。默认帧缓冲 `render → readPixels` 与建基线路径一致，逐像素可复现（probe 实测 3686400/3686400 全等）。
 3. **隐藏页签readPixels也会黑**：默认帧缓冲的画布背面在页签隐藏时同样被回收（首帧正常、后续全黑）。对策 = caffeinate 防休眠 + 页签可见 + 黑帧守卫显式报错，不静默出黑图。
 
+## 户外快速预览（`bash regression/preview.sh [--fast]`）
+
+只跑 4 个户外机位（`01-park-overview` / `p1-plaza-eye` / `p2-road-eye` / `p3-entrance-eye`），产出可直接打开的 PNG 到 `regression/preview/`，**不比对基线、不写基线**。
+
+| 模式 | 耗时 | 用途 |
+|---|---|---|
+| `--fast`（关后处理） | ≈ 4 分钟 | 迭代期看构图 |
+| 默认（全画质） | ≈ 8 分钟 | 需要看真实观感时 |
+| 全量 24 机位 | ≈ 70 分钟 | **只有定基线才跑** |
+
+配 `regression/raw2png.py` 单独转图（`python3 regression/raw2png.py [前缀...]`）。
+
+**为什么单独做**：户外场景 1300+ 摆件，单张比室内慢；迭代期只需要看那几个户外机位。
+
 ## 跑一轮要多久（本机实测，2026-12-03）
 
 软件渲染（SwiftShader）下，一次 21 机位全量采集约 **20 分钟**。分项实测：
