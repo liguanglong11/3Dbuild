@@ -138,6 +138,75 @@ function mapWindowsToRooms(spec) {
 }
 
 // ---------- 主分析 ----------
+// ---------------- 户外（园区级）规则 ----------------
+// 数据来源：场地.道路及硬质空地（按名称区分「路」与「广场」）、场地.草坪基底（多边形）、建筑.包围盒_m
+// 判定口径与室内同源：footprintOf + overlapAreaOf/TOLERANCE
+function pointInPoly(x, y, poly) {
+  let inside = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j]
+    if (((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi || 1e-9) + xi)) inside = !inside
+  }
+  return inside
+}
+// 允许出现在草坪/广场上的「街道家具与景观件」；其余落在草坪算压草、落在广场算侵占
+const STREET_OK = new Set(['树', '灌木丛', '花坛', '石灯笼', '石灯笼·极简', '长椅', '垃圾桶', '仙人掌盆栽', '路灯', '异形雕塑', 'GLB模型'])
+const VEHICLE = new Set(['小汽车'])
+
+function auditPark(spec, add, sizes) {
+  const park = spec['园区'] || {}
+  const site = park['场地'] || {}
+  const props = park['摆件'] || []
+  if (!props.length) return { 件数: 0 }
+  const areas = (site['道路及硬质空地'] || [])
+    .filter((r) => Array.isArray(r['矩形_m']) && r['矩形_m'].length === 4)
+    .map((r) => ({ 名称: r['名称'] || '', rect: r['矩形_m'], 是路: /路/.test(r['名称'] || '') }))
+  const roads = areas.filter((a) => a.是路)
+  const plazas = areas.filter((a) => !a.是路)
+  const lawns = (site['草坪基底'] || []).map((g) => g['多边形_m'] || []).filter((p) => p.length >= 3)
+  const boxes = Object.entries(park['建筑'] || {}).map(([bid, b]) => ({ bid, box: b['包围盒_m'] })).filter((x) => x.box)
+  const allPts = [...lawns.flat(), ...areas.flatMap((a) => [[a.rect[0], a.rect[1]], [a.rect[2], a.rect[3]]])]
+  const bounds = allPts.length
+    ? { x0: Math.min(...allPts.map((p) => p[0])), x1: Math.max(...allPts.map((p) => p[0])), y0: Math.min(...allPts.map((p) => p[1])), y1: Math.max(...allPts.map((p) => p[1])) }
+    : null
+  const inRect = (a, x, y) => x >= a.rect[0] && x <= a.rect[2] && y >= a.rect[1] && y <= a.rect[3]
+
+  for (const p of props) {
+    const fp = footprintOf(p, sizes)
+    if (!fp) continue
+    const cx = (fp.x0 + fp.x1) / 2, cy = (fp.y0 + fp.y1) / 2
+    const t = p['类型']
+    // 1 占路：中心落在「道路」（名称含「路」）内。车辆另判（需确认是否为停车位）
+    const road = roads.find((a) => inRect(a, cx, cy))
+    if (road) {
+      if (VEHICLE.has(t)) add('中', '园区', '室外', road.名称, t, p['名称'], '占路', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 在「${road.名称}」上；若为路边停车请补停车位数据`, '补停车位或移入场地内停车区')
+      else add('高', '园区', '室外', road.名称, t, p['名称'], '占路', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 落在「${road.名称}」内`, '移到路侧')
+    }
+    // 2 广场侵占：非街道家具/车辆落在硬质空地上
+    if (!road && !STREET_OK.has(t)) {
+      const plaza = plazas.find((a) => inRect(a, cx, cy))
+      if (plaza) add('中', '园区', '室外', plaza.名称, t, p['名称'], '广场侵占', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 在「${plaza.名称}」上，该件不属于街道家具`, '移到专用场地或改为街道家具')
+    }
+    // 3 压草：非景观件落在草坪内 —— 注意「路面/广场画在草坪之上」是数据层叠方式，
+    //    中心落在任何硬质面上就不算压草（否则整个东区都会被判压草）
+    const onHard = areas.some((a) => inRect(a, cx, cy))
+    if (!STREET_OK.has(t) && !onHard && lawns.some((poly) => pointInPoly(cx, cy, poly))) {
+      add('中', '园区', '室外', '草坪', t, p['名称'], '压草', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 在草坪内`, '移到硬质铺装，或改为景观件')
+    }
+    // 4 穿建筑
+    for (const { bid, box } of boxes) {
+      const ox = Math.min(fp.x1, box.xmax) - Math.max(fp.x0, box.xmin)
+      const oy = Math.min(fp.y1, box.ymax) - Math.max(fp.y0, box.ymin)
+      if (ox > 0 && oy > 0) add('高', '园区', '室外', bid, t, p['名称'], '穿建筑', `与 ${bid} 轮廓重叠 ${(ox * oy).toFixed(2)} m²`, '让开建筑轮廓（含挑檐）')
+    }
+    // 5 出场地
+    if (bounds && (fp.x0 < bounds.x0 - 0.01 || fp.x1 > bounds.x1 + 0.01 || fp.y0 < bounds.y0 - 0.01 || fp.y1 > bounds.y1 + 0.01)) {
+      add('中', '园区', '室外', '场地边界', t, p['名称'], '出场地', `足迹 x[${fp.x0.toFixed(1)},${fp.x1.toFixed(1)}] y[${fp.y0.toFixed(1)},${fp.y1.toFixed(1)}]`, '收回场地范围内')
+    }
+  }
+  return { 件数: props.length }
+}
+
 function auditSpec(spec) {
   const issues = []
   const add = (sev, 建筑, 楼层, 房间, 类型, 名称, 规则, 详情, 建议) =>
@@ -279,7 +348,9 @@ function auditSpec(spec) {
       }
     }
   }
-  return { issues, stat: { 房间: stat.房间, 摆件: stat.摆件, 无尺寸类型: [...stat.无尺寸类型] } }
+  // 户外规则（园区级摆件）——与室内同一套判定口径
+  const parkStat = auditPark(spec, add, SIZES)
+  return { issues, stat: { 房间: stat.房间, 摆件: stat.摆件, 园区摆件: parkStat.件数 || 0, 无尺寸类型: [...stat.无尺寸类型] } }
 }
 
 const AUDIT_COLUMNS = ['严重度', '建筑', '楼层', '房间', '类型', '名称', '规则', '详情', '建议']
