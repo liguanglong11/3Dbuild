@@ -766,7 +766,7 @@ function resolveGeometry(list, rect, sizes, bands, circ) {
   }
 
   // ③ 仍冲突的「装饰件」：先按兜底落位找空位（四角 + 沿墙环带 0.9m），实在没有才跳过
-  const DECOR = new Set(['落地灯', '边几', '仙人掌盆栽', '青瓷梅瓶', '仙鹤铜塑', '石灯笼', '原木边几', '垃圾桶', '台灯'])
+  const DECOR = new Set(['落地灯', '边几', '仙人掌盆栽', '青瓷梅瓶', '仙鹤铜塑', '石灯笼', '原木边几', '垃圾桶', '台灯', '展示柜'])
   for (let i = list.length - 1; i >= 0; i--) {
     const mv = list[i]
     if (!DECOR.has(mv['类型'])) continue
@@ -925,12 +925,12 @@ function furnishRoom(room, floorZ, env) {
             const sf = focusOf['沙发']
             x = stickX(opp, 0.3); y = sf ? sf[Math.min(i, sf.length - 1)].y : tN(n)
           }
-          else if (item['类型'] === '书架') { // 端墙（短墙 E/W）交错均分，面朝室内；n 按进深封顶防端头相碰；窄间跳过（无沿墙容身带）
+          else if (item['类型'] === '书架' || item['类型'] === '展示柜') { // 端墙（短墙 E/W）交错均分，面朝室内；n 按进深封顶防端头相碰；窄间跳过（无沿墙容身带）
             const nCap = Math.min(n, Math.max(1, Math.floor(rect.d / 2.7)))
             if (i >= nCap || narrow) continue
             const west = i % 2 === 0
             x = west ? rect.x0 + 0.25 : rect.x1 - 0.25
-            y = tN(nCap); rot = rotOf('书架', west ? 'E' : 'W')
+            y = tN(nCap); rot = rotOf(item['类型'] === '展示柜' ? '展示柜' : '书架', west ? 'E' : 'W')
           }
           else if (item['类型'] === '边几') { // 沙发旁 +0.8（同序位、贴沙发同墙）；窄间跳过
             if (narrow) continue
@@ -970,7 +970,22 @@ function furnishRoom(room, floorZ, env) {
           const p = g.pts[i]; x = p.x; y = g.wall === 'S' ? rect.y0 + 0.115 : rect.y1 - 0.115; z = floorZ + 1.4
           rot = rotOf('挂画', faceOfOrient(ori, g.wall))
         }
-        else if (item['类型'] === '书架') { // 两端墙（E/W）交错均分，面朝室内；n 按进深封顶防端头相碰；西端吧台区让位挪东端
+        else if (item['类型'] === '展示柜' && item['落位'] === '两侧墙交错') {
+          // 只在大空间做「长墙节奏」：小房间里展示柜会怼到镜头前、挡住整个房间（B1 48㎡ 实测）
+          if (rect.面积 < 200) continue
+          // 沿两道长墙（S/N）交错成排、面朝室内——把 76m 长墙「撑起来」的关键
+          const pair = OP['两侧墙交错'](rect, n)
+          const p2 = pair[i % pair.length]
+          const halfD = 0.42 / 2
+          if (p2.south) { y = rect.y0 + 0.08 + halfD + 0.06; rot = rotOf('展示柜', 'N') }
+          else { y = rect.y1 - 0.08 - halfD - 0.06; rot = rotOf('展示柜', 'S') }
+          x = p2.x
+          // 落位前校验：与既有家具相撞就跳过（长墙上常有机柜/桌，硬塞会重叠）
+          const probe = { 类型: '展示柜', 位置: [x, y, floorZ], 参数: {} }
+          if (conflictsWith(probe, out, env.sizes)) continue
+        }
+
+        else if (item['类型'] === '书架' || item['类型'] === '展示柜') { // 两端墙（E/W）交错均分，面朝室内；n 按进深封顶防端头相碰；西端吧台区让位挪东端
           const nCap = Math.min(n, Math.max(1, Math.floor(rect.d / 2.7)))
           if (i >= nCap) continue
           let west = i % 2 === 0
@@ -978,7 +993,7 @@ function furnishRoom(room, floorZ, env) {
           if (west && Math.abs(yy - rect.cy) < 1.1) { west = false; yy = Math.min(rect.y1 - 0.9, rect.cy + 1.35) } // 西端让吧台，挪东端近北角、避开端头仙人掌
           x = west ? rect.x0 + 0.25 : rect.x1 - 0.25
           y = yy
-          rot = rotOf('书架', west ? 'E' : 'W')
+          rot = rotOf(item['类型'] === '展示柜' ? '展示柜' : '书架', west ? 'E' : 'W')
         }
         else if (item['类型'] === '边几') { // 沙发旁 +0.8，深度与沙发齐平、向室内 0.15
           const sf = focusOf['沙发']
@@ -1016,7 +1031,7 @@ function furnishRoom(room, floorZ, env) {
         }
         else if (item['类型'] === '台灯') { x = deskPos.x + deskPos.L / 2 - 0.25; y = deskPos.y; z = floorZ + 0.75 }
         else if (item['类型'] === '橱柜') { const p = OP['端头'](rect, 1)[0]; x = p.x; y = p.y; rot = rotOf('橱柜', faceOfOrient(ori, p.x > rect.cx ? 'E' : 'W')) }
-        else if (item['类型'] === '书架') { if (Math.min(rect.w, rect.d) < 1.5) continue; const p = OP['端头'](rect, 2)[1]; x = p.x; y = p.y; rot = rotOf('书架', 'E') } // 端头[1]=西端，与东端橱柜对置；过窄间（如0.4m设备夹道）跳过
+        else if (item['类型'] === '书架' || item['类型'] === '展示柜') { if (Math.min(rect.w, rect.d) < 1.5) continue; const p = OP['端头'](rect, 2)[1]; x = p.x; y = p.y; rot = rotOf(item['类型'] === '展示柜' ? '展示柜' : '书架', 'E') } // 端头[1]=西端，与东端橱柜对置；过窄间（如0.4m设备夹道）跳过
         else if (item['类型'] === '落地灯') { const p = OP['角部'](rect, n)[i]; x = p.x; y = p.y }
       } else if (tpl === env.lib['卧室']) {
         const yLong = rect.d > rect.w
@@ -1123,6 +1138,24 @@ function furnishRoom(room, floorZ, env) {
     const ox = Math.min(fa.x1, fb.x1) - Math.max(fa.x0, fb.x0)
     const oy = Math.min(fa.y1, fb.y1) - Math.max(fa.y0, fb.y0)
     if (ox > 0.02 && oy > 0.02) env.clash.push(`残留重叠: ${A['名称']} × ${B['名称']} ${(ox * oy).toFixed(2)}m² @${room['名称']}`)
+  }
+  // 兜底：与任何同基面家具仍重叠的展示柜直接移除（含房间里的手工 seed 件——引擎看不见它们，
+  // 但用户看得见，所以必须一起算）
+  const manual = (room['摆件'] || []).filter((x) => !String(x.id).startsWith('eng-'))
+  const obst = clean.concat(manual)
+  for (let i = clean.length - 1; i >= 0; i--) {
+    const it = clean[i]
+    if (it['类型'] !== '展示柜') continue
+    const fp = footprintOf(it, env.sizes)
+    if (!fp) continue
+    const hit = obst.some((o) => {
+      if (o === it) return false
+      if (Math.abs((o['位置'][2] || 0) - (it['位置'][2] || 0)) > 0.3) return false
+      const fo = footprintOf(o, env.sizes)
+      if (!fo) return false
+      return Math.min(fp.x1, fo.x1) - Math.max(fp.x0, fo.x0) > 0.02 && Math.min(fp.y1, fo.y1) - Math.max(fp.y0, fo.y0) > 0.02
+    })
+    if (hit) clean.splice(i, 1)
   }
   return clean
 }

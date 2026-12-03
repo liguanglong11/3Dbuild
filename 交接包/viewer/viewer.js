@@ -1172,6 +1172,59 @@ const PROP_GENS = [
     },
   },
   {
+    key: 'displayCase', 名称: '展示柜', 适用: '房间/楼层', aliases: ['展示柜', '陈列柜', '博古架'],
+    params: [{ k: '长_m', label: '长 m', def: 1.4, min: 0.8, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 2.0, min: 1.4, max: 2.4, step: 0.1 }, { k: '层数', label: '层数', def: 3, min: 2, max: 5, step: 1 }],
+    defSize: 1.4,
+    build(p, PM) { // 立面元素：柜体 + 层板 + 玻璃门（+Z 正面）+ 金属拉手
+      const L = p.长_m, H = p.高_m, D = 0.42, n = Math.round(p.层数), t = 0.04, parts = []
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, D, sx * (L / 2 - t / 2), H / 2, 0, 0.012), mat: PM.woodDark })
+      parts.push({ geom: pkbox(L, t, D, 0, H - t / 2, 0, 0.012), mat: PM.wood })
+      parts.push({ geom: pkbox(L, 0.08, D, 0, 0.04, 0, 0.012), mat: PM.woodDark })
+      parts.push({ geom: pkbox(L - 2 * t, H - 0.08 - t, 0.02, 0, (H + 0.08 - t) / 2, -D / 2 + 0.02, 0.006), mat: PM.woodDark })
+      const inner = H - 0.08 - t
+      for (let i = 1; i < n; i++) parts.push({ geom: pkbox(L - 2 * t - 0.02, 0.03, D - 0.06, 0, 0.08 + (inner / n) * i, 0, 0.008), mat: PM.wood })
+      for (const sx of [1, -1]) { // 双开玻璃门
+        parts.push({ geom: pbox((L - 2 * t) / 2 - 0.01, inner - 0.02, 0.015, sx * (L / 4), 0.08 + inner / 2, D / 2 - 0.03), mat: PM.glass })
+        parts.push({ geom: pkbox(0.16, 0.022, 0.028, sx * (L / 4 - 0.12), 0.08 + inner / 2, D / 2 - 0.012, 0.006), mat: PM.metalDark })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'armchair', 名称: '扶手椅', 适用: '房间/楼层', aliases: ['扶手椅', '单人沙发', '圈椅'],
+    params: [{ k: '长_m', label: '长 m', def: 0.85, min: 0.65, max: 1.1, step: 0.05 }, { k: '宽_m', label: '宽 m(深)', def: 0.85, min: 0.65, max: 1.1, step: 0.05 }, { k: '高_m', label: '高 m', def: 0.95, min: 0.7, max: 1.2, step: 0.05 }],
+    defSize: 0.85,
+    build(p, PM) { // KayKit 扶手椅：厚座体 + 靠背体 + 双扶手 + 四短腿（+Z 靠背）
+      const L = p.长_m, W = p.宽_m, H = p.高_m, parts = []
+      const footH = 0.09, seatT = 0.22, armW = 0.13
+      for (const sx of [1, -1]) for (const sz of [1, -1]) parts.push({ geom: pkbox(0.08, footH, 0.08, sx * (L / 2 - 0.08), footH / 2, sz * (W / 2 - 0.08), 0.012), mat: PM.woodDark })
+      parts.push({ geom: pkbox(L, seatT, W, 0, footH + seatT / 2, 0, 0.035), mat: PM.kayFabric })
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(armW, H * 0.42, W, sx * (L / 2 - armW / 2), footH + seatT + H * 0.21, 0, 0.03), mat: PM.kayFabric })
+      parts.push({ geom: pkbox(L, H * 0.55, 0.16, 0, footH + seatT + H * 0.30, -W / 2 + 0.08, 0.03), mat: PM.kayFabric })
+      parts.push({ geom: pkbox(L - 2 * armW, 0.10, W - 0.1, 0, footH + seatT + 0.05, 0.02, 0.02), mat: PM.kayCream })
+      return parts
+    },
+  },
+  {
+    key: 'screen', 名称: '屏风', 适用: '房间/楼层', aliases: ['屏风', '隔断', '折屏'],
+    params: [{ k: '宽_m', label: '总宽 m', def: 1.8, min: 1.2, max: 3.0, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.8, min: 1.4, max: 2.2, step: 0.1 }, { k: '折数', label: '折数', def: 3, min: 2, max: 5, step: 1 }],
+    defSize: 1.8,
+    build(p, PM) { // 三折屏：每折一块薄板 + 上下横档 + 细边框（轴对称，无正面）
+      const W = p.宽_m, H = p.高_m, n = Math.round(p.折数), parts = []
+      const panelW = W / n, th = 0.025, ang = 0.22 // 折角（弧度）
+      for (let i = 0; i < n; i++) {
+        const t = (i - (n - 1) / 2) * panelW
+        const zoff = Math.abs(i - (n - 1) / 2) * panelW * Math.sin(ang)
+        const rot = (i - (n - 1) / 2) * ang
+        parts.push({ geom: pkbox(panelW - 0.03, H - 0.1, th, t, H / 2, zoff, 0.008), mat: PM.wood })
+        parts.push({ geom: pkbox(panelW - 0.02, 0.06, th + 0.02, t, H - 0.06, zoff, 0.006), mat: PM.woodDark })
+        parts.push({ geom: pkbox(panelW - 0.02, 0.06, th + 0.02, t, 0.05, zoff, 0.006), mat: PM.woodDark })
+        if (Math.abs(rot) > 0.01) parts[parts.length - 1].geom = parts[parts.length - 1].geom // 折角用位置近似，不做旋转（保持几何简单）
+      }
+      return parts
+    },
+  },
+  {
     key: 'tvStand', 名称: '电视柜', 适用: '房间/楼层', aliases: ['电视柜', '影音柜'],
     params: [{ k: '长_m', label: '长 m', def: 1.5, min: 0.9, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 0.45, min: 0.35, max: 0.6, step: 0.05 }],
     defSize: 1.5,
@@ -1272,7 +1325,7 @@ function tplGen(t) {
  * 注意与 furnish_engine.mjs 的 rotFrontX/rotFrontZ 保持一致（引擎独立可跑 node，约定相同）。 */
 const GEN_FRONT = {
   streetLamp: '+X', wallPicture: '+X', wallLamp: '+X', // 灯臂 / 画面 / 壁灯挑臂朝 +X
-  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
+  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
 }
 const GEN_WALL_MOUNT = new Set(['wallPicture', 'wallLamp']) // 上墙件：贴墙吸附时正面朝外；其余落地件正面朝内（背靠墙、面朝室内）
 const FRONT_ROT = { // 正面轴 × 面朝方向 → rotation.y（世界 +X东/+Z南；+X 正面件 rot=罗盘角，±Z 正面件 rot=90+罗盘角——2026-11-28 修正：±Z 行 E/W 原值写反致 E/W 朝向镜像两天，勿回退）
