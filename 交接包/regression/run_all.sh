@@ -98,6 +98,12 @@ echo "  8937/8938 就绪"
 
 # ---- ③.5 快闸门（--fast）：headless orient 数值闸门，108 件朝向，无需人工粘贴 ----
 if [ $FAST -eq 1 ]; then
+  say "③.3 朝向表一致性（FRONT ↔ 素材注册表，不一致直接修）"
+  node tools/check_orientation.mjs || true
+  if ! node tools/check_orientation.mjs --check; then
+    echo "  → 快闸门 FAIL：朝向表仍不一致（自动修复未生效）"
+    exit 1
+  fi
   say "③.4 托管契约自测（手工件不得被引擎改动）"
   if ! node tools/test_ownership.mjs; then
     echo "  → 快闸门 FAIL：托管契约被破坏（引擎改动了 托管=手工 的件）"

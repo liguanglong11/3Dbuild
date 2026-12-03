@@ -79,6 +79,8 @@ const FRONT = { // 类型 → 正面轴（未登记者=轴对称/180°对称，r
   '挂画': '+X', '路灯': '+X', '壁灯': '+X',
   '小汽车': '+X', // 车头朝 +X（与 asset_registry.正面轴 一致；两表曾不一致，见 P53）
   '展示柜': '+Z', '扶手椅': '+Z', // P48 新增类型，补齐朝向语义（此前缺失 → rot 恒 0，转不动）
+  // AUTO-SYNC-START（由 tools/check_orientation.mjs 维护：素材注册表声明了正面轴、但这里漏登记的类型会写在这）
+  // AUTO-SYNC-END
 }
 const FRONT_ROT = {
   '+X': { E: 0, S: -90, W: 180, N: 90 },
