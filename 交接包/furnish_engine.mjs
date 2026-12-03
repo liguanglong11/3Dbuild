@@ -820,6 +820,42 @@ function furnishRoom(room, floorZ, env) {
     for (const [k, v] of Object.entries(item['参数'] || {})) P[k] = typeof v === 'string' ? compileFormula(v)(ctx2) : v
     for (let i = 0; i < n; i++) {
       let x, y, z = floorZ, rot = null
+      // 分段成组（P47）：长廊按 longEdge/9 切「开间」，家具在开间内交替南北侧成组，中轴留通廊
+      if (!isCorr && item['落位'] === '分段成组') {
+        const longX = rect.w >= rect.d
+        const longLen = longX ? rect.w : rect.d
+        const N = Math.max(2, Math.floor(longLen / 9))
+        const bayLen = longLen / N
+        // 沙发：每开间 2 张对坐（i%2 决定南北侧）；其余件每开间 1 件
+        const isSofa = item['类型'] === '沙发'
+        const twoPerBay = isSofa || item['类型'] === '边几' || item['类型'] === '仙人掌盆栽'
+        const gi = twoPerBay ? Math.floor(i / 2) % N : i % N
+        const bayC = (longX ? rect.x0 : rect.y0) + bayLen * (gi + 0.5)
+        const sideN = isSofa ? (i % 2 === 0) : (gi % 2 === 0)
+        const depth = longX ? rect.d : rect.w
+        const t = item['类型']
+        let along = bayC, across
+        const near = sideN ? (longX ? rect.y1 : rect.x1) : (longX ? rect.y0 : rect.x0)
+        const sign = sideN ? -1 : 1
+        if (t === '沙发') across = near + sign * 2.4
+        else if (t === '茶几') across = (longX ? rect.cy : rect.cx)   // 两张沙发之间
+        else if (t === '地毯') across = (longX ? rect.cy : rect.cx)
+        else if (t === '边几') across = near + sign * 2.4
+        else if (t === '落地灯') across = near + sign * 2.4
+        else across = near + sign * 1.1 // 盆栽贴墙
+        if (t === '边几') along = bayC + (i % 2 === 0 ? 2.2 : -2.2)
+        if (t === '仙人掌盆栽') along = bayC + (i % 2 === 0 ? bayLen * 0.38 : -bayLen * 0.38)
+        if (t === '落地灯') along = bayC - 1.6
+        if (t === '沙发') rot = rotOf('沙发', sideN ? 'S' : 'N')
+        else rot = 0
+        const px = longX ? along : across
+        const py = longX ? across : along
+        const rec = { 类型: t, 位置: [px, py, floorZ], 参数: P }
+        if (!insideRoom(rec, rect, env.sizes) || conflictsWith(rec, out, env.sizes)) continue
+        out.push({ id: `eng-${room['名称'] || '房间'}-${t}-${i + 1}`, 名称: `${t}${String(i + 1).padStart(2, '0')}`, 类型: t, 位置: [round2(px), round2(py), z], 旋转: rot })
+        continue
+      }
+
       // 中部岛式（P46）：沙发/茶几/地毯围绕「偏离中线」的岛心成组——给密斯的流动卡留出长轴
       if (!isCorr && (item['落位'] === '中部岛式' || item['落位'] === '中部岛心')) {
         const groups = Math.max(1, Math.min(3, Math.round(rect.面积 / 200)))
