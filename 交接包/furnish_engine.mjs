@@ -1019,6 +1019,31 @@ function furnishRoom(room, floorZ, env) {
           x = sf ? sf[Math.min(i, sf.length - 1)].x : OP['靠墙均分'](rect, { side: sofaWall || grp.wall }, n, 0.6).pts[i].x
           y = OP['贴墙Y'](rect, opp, 0.3)
         }
+        else if (item['类型'] === '扶手椅') {
+          // 沙发旁 0.95m、与沙发同朝向，构成「主沙发 + 单椅」的围合组
+          const sf = focusOf['沙发']
+          if (!sf || !sf.length) continue
+          const s0 = sf[i % sf.length]
+          const w = sofaWall || grp.wall
+          const into = { S: [0, 1], N: [0, -1], W: [1, 0], E: [-1, 0] }[w] || [0, 1]
+          const along = [-into[1], into[0]]
+          // 偏移 = 沙发半长 + 扶手椅半宽 + 缝；按实测尺寸算，写死 0.95 会压进沙发（A 大厅实测 0.34m²）
+          const sS = sizeOfProp({ 类型: '沙发', 参数: {} }, env.sizes) || { 宽: 1.9, 深: 0.9 }
+          const aS = sizeOfProp({ 类型: '扶手椅', 参数: {} }, env.sizes) || { 宽: 0.85, 深: 0.85 }
+          const dOff = sS['宽'] / 2 + aS['宽'] / 2 + 0.08
+          x = s0.x + along[0] * dOff + into[0] * 0.10
+          y = s0.y + along[1] * dOff + into[1] * 0.10
+          if (x < rect.x0 + 0.5 || x > rect.x1 - 0.5 || y < rect.y0 + 0.5 || y > rect.y1 - 0.5) continue
+          rot = rotOf('扶手椅', FACE_OPP[w])
+        }
+        else if (item['类型'] === '屏风') {
+          // 隔断：靠长墙、垂直于墙面向内伸出；只在大空间（<250㎡ 会挤，且挡镜头）
+          if (rect.面积 < 250) continue
+          const g = OP['靠墙均分'](rect, { side: 'N' }, n, 0.08)
+          const p = g.pts[i]
+          x = p.x; y = rect.y1 - 0.20 - 0.09
+          rot = 90 // 垂直于长墙（+X 面），形成「一道」而非「一面」
+        }
         else if (item['类型'] === '落地灯') { const p = OP['角部'](rect, n)[i]; x = p.x; y = p.y }
         else if (item['类型'] === '挂画') {
           const g = OP['靠墙均分'](rect, door, n, 0.04)

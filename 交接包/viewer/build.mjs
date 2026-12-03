@@ -158,15 +158,28 @@ schedSrc = schedSrc.slice(0, schedExport.index) + 'return {' + schedExport[1] + 
 const scheduleIife = 'window.ScheduleExport = (function () {\n' + schedSrc + '\n})();'
 
 // ---- 陈设体检（浏览器侧）：剥 node 依赖，朝向表从已内联的 FurnishEngine 取，尺寸从规则库取 ----
-let auditSrc = readFileSync(join(root, 'tools/audit.mjs'), 'utf8')
+const auditRaw = readFileSync(join(root, 'tools/audit.mjs'), 'utf8') // 原文：剥 import 前先留一份，用来生成注入表
+let auditSrc = auditRaw
 auditSrc = auditSrc.replace(/^import \{[^}]*\} from 'node:(fs|path|url)';?\n/gm, '')
 auditSrc = auditSrc.replace(/^import \{[^}]*\} from '\.\.\/furnish_engine\.mjs';?\n/gm, '')
 auditSrc = auditSrc.replace(/import\.meta\.url/g, "'file:///browser'") // CLI 块在浏览器不可达，但 import.meta 是语法错误
 const audExport = auditSrc.match(/export\s*\{([\s\S]*?)\}\s*;?/)
 if (!audExport) throw new Error('tools/audit.mjs 的 export 未找到')
 auditSrc = auditSrc.slice(0, audExport.index) + 'return {' + audExport[1] + '};' + auditSrc.slice(audExport.index + audExport[0].length)
+// 注入的引擎符号：直接从引擎的 export 表生成，避免「引擎加了导出、这里忘了补」导致浏览器端 ReferenceError
+const engineExports = (() => {
+  // 注意：engineSrc 此时已把 export 改成了 return，所以要从磁盘重读原始文件取导出表
+  const engineRaw = readFileSync(join(root, 'furnish_engine.mjs'), 'utf8')
+  const m = engineRaw.match(/export\s*\{([\s\S]*?)\}/)
+  if (!m) throw new Error('furnish_engine.mjs 的 export 未找到')
+  return m[1].split(',').map((x) => x.trim()).filter(Boolean)
+})()
+const auditEngineImports = (auditRaw.match(/import \{([^}]*)\} from '\.\.\/furnish_engine\.mjs'/) || [, ''])[1]
+  .split(',').map((x) => x.trim()).filter(Boolean)
+const missing = auditEngineImports.filter((n) => !engineExports.includes(n))
+if (missing.length) throw new Error('audit.mjs 引用了引擎未导出的符号: ' + missing.join(', '))
 const auditIife = 'window.AuditTool = (function () {\n'
-  + 'const { FRONT, FRONT_ROT } = window.FurnishEngine;\n'
+  + `const { ${auditEngineImports.join(', ')} } = window.FurnishEngine;\n`
   + auditSrc + '\n})();'
 
 // ---- 数据与渲染器源码 ----
