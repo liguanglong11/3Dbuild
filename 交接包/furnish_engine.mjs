@@ -820,6 +820,42 @@ function furnishRoom(room, floorZ, env) {
     for (const [k, v] of Object.entries(item['参数'] || {})) P[k] = typeof v === 'string' ? compileFormula(v)(ctx2) : v
     for (let i = 0; i < n; i++) {
       let x, y, z = floorZ, rot = null
+      // 中部岛式（P46）：沙发/茶几/地毯围绕「偏离中线」的岛心成组——给密斯的流动卡留出长轴
+      if (!isCorr && (item['落位'] === '中部岛式' || item['落位'] === '中部岛心')) {
+        const groups = Math.max(1, Math.min(3, Math.round(rect.面积 / 200)))
+        const gi = Math.min(Math.floor(i / Math.max(1, n / groups)), groups - 1)
+        const long = rect.w >= rect.d ? 'x' : 'y'
+        const off = (long === 'x' ? rect.d : rect.w) * 0.18 // 偏离中线
+        const gx = long === 'x' ? rect.x0 + rect.w * (gi + 0.5) / groups : rect.cx + off
+        const gy = long === 'x' ? rect.cy + off : rect.y0 + rect.d * (gi + 0.5) / groups
+        const per = Math.max(1, Math.round(n / groups))
+        const k = i % per
+        const R = Math.min(rect.w, rect.d) * 0.16
+        if (item['落位'] === '中部岛心') { x = gx; y = gy }
+        else {
+          const ang = (k / per) * Math.PI * 2 + Math.PI / 2
+          x = gx + Math.cos(ang) * R
+          y = gy + Math.sin(ang) * R
+        }
+        const keep = { x, y }
+        const rec = { 类型: item['类型'], 位置: [x, y, floorZ], 参数: P }
+        if (!insideRoom(rec, rect, env.sizes) || conflictsWith(rec, out, env.sizes)) {
+          // 组内放大半径再试一次，仍不行就跳过这件
+          const R2 = R * 1.5
+          const ang2 = (k / per) * Math.PI * 2 + Math.PI / 2
+          const x2 = item['落位'] === '中部岛心' ? keep.x : gx + Math.cos(ang2) * R2
+          const y2 = item['落位'] === '中部岛心' ? keep.y : gy + Math.sin(ang2) * R2
+          rec.位置 = [x2, y2, floorZ]
+          if (!insideRoom(rec, rect, env.sizes) || conflictsWith(rec, out, env.sizes)) continue
+          x = x2; y = y2
+        }
+        if (item['落位'] === '中部岛式') rot = rotOf(item['类型'], compassOf(gx - x, gy - y))
+        else rot = 0
+        const p2 = { id: `eng-${room['名称'] || '房间'}-${item['类型']}-${i + 1}`, 名称: `${item['类型']}${String(i + 1).padStart(2, '0')}`, 类型: item['类型'], 位置: [round2(x), round2(y), z], 旋转: rot }
+        if (P && Object.keys(P).length) p2['参数'] = P
+        out.push(p2)
+        continue
+      }
       if (isCorr) {
         if (item['类型'] === '挂画') {
           const p = OP['两侧墙交错'](rect, n)[i]
