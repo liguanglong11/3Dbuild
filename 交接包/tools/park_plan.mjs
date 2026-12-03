@@ -1,0 +1,101 @@
+// 园区总平面生成（P57）：沿园路布置路灯/行道树、广场布置坐凳——把「手放」变成「确定性生成」。
+// 规则要点：
+//   ① 沿「道路」（名称含「路」）两侧交错布灯与树，间距取自参数；
+//   ② 广场（硬质空地）沿朝建筑一侧布坐凳，成对朝向建筑；
+//   ③ **避让**：与已有手工件（同类型 6m 内）、建筑包围盒、场地边界冲突的位不生成——只填空隙，不覆盖人工布置；
+//   ④ 幂等：先清 园区级 且 id 以 eng-park- 开头 的同类件，再重新生成。
+//
+// 用法：node tools/park_plan.mjs <规格.json> [--apply] [--lamp 12] [--tree 12] [--bench 14]
+import { readFileSync, writeFileSync } from 'node:fs'
+import { footprintOf, overlapsOf, sizeOfProp } from '../furnish_engine.mjs'
+
+const argv = process.argv.slice(2)
+const input = argv.find((a) => !a.startsWith('-'))
+const APPLY = argv.includes('--apply')
+const num = (k, def) => { const i = argv.indexOf(k); return i >= 0 ? Number(argv[i + 1]) : def }
+const LAMP_GAP = num('--lamp', 12), TREE_GAP = num('--tree', 12), BENCH_GAP = num('--bench', 14)
+if (!input) { console.error('用法: node tools/park_plan.mjs <规格.json> [--apply]'); process.exit(2) }
+
+const spec = JSON.parse(readFileSync(input, 'utf8'))
+const rules = JSON.parse(readFileSync('furnish_rules.json', 'utf8'))
+const SIZES = rules['家具尺寸']['尺寸']
+const park = spec['园区']
+const site = park['场地'] || {}
+const props = park['摆件'] || []
+const areas = (site['道路及硬质空地'] || []).filter((a) => Array.isArray(a['矩形_m']))
+const roads = areas.filter((a) => /路/.test(a['名称'] || ''))
+const plazas = areas.filter((a) => !/路/.test(a['名称'] || ''))
+const boxes = Object.entries(park['建筑'] || {}).map(([, b]) => b['包围盒_m']).filter(Boolean)
+
+const manual = props.filter((p) => !String(p.id).startsWith('eng-park-'))
+const near = (x, y, types, d) => {
+  for (const p of manual) {
+    if (types && !types.includes(p['类型'])) continue
+    const [px, py] = p['位置']
+    if (Math.hypot(px - x, py - y) < d) return true
+  }
+  return false
+}
+const inBuilding = (x, y, pad = 2.5) => boxes.some((b) => x > b.xmin - pad && x < b.xmax + pad && y > b.ymin - pad && y < b.ymax + pad)
+const fits = (type, x, y, rot, others) => {
+  const rec = { 类型: type, 位置: [x, y, 0.03], 参数: {}, 旋转: rot }
+  const fp = footprintOf(rec, SIZES)
+  if (!fp) return false
+  return !others.some((o) => { const fo = footprintOf(o, SIZES); return fo && overlapsOf(fp, fo) })
+}
+
+const out = []
+const onRoad = (x, y, pad = 0.5) => roads.some((r) => { const [x0, y0, x1, y1] = r['矩形_m']; return x > x0 - pad && x < x1 + pad && y > y0 - pad && y < y1 + pad })
+const put = (type, x, y, rot, extra = {}) => {
+  if (inBuilding(x, y)) return false
+  if (onRoad(x, y)) return false // 路口/路面上一律不放（交叉处最容易漏）
+  if (!fits(type, x, y, rot, out)) return false
+  out.push({ id: `eng-park-${type}-${out.length + 1}`, 名称: `${type}${String(out.length + 1).padStart(2, '0')}`, 类型: type,
+    位置: [Math.round(x * 100) / 100, Math.round(y * 100) / 100, 0.03], 旋转: rot, 参数: extra, 托管: '引擎' })
+  return true
+}
+
+// ① 沿路布灯（北侧，向外 2.0m）与树（南侧，向外 3.0m）——两侧交错，形成街道断面
+for (const r of roads) {
+  const [x0, y0, x1, y1] = r['矩形_m']
+  const longX = (x1 - x0) >= (y1 - y0)
+  const L = longX ? x1 - x0 : y1 - y0
+  const nl = Math.max(1, Math.floor(L / LAMP_GAP))
+  // 垂直道路走向向外偏移：东西走向 → 灯在北、树在南；南北走向 → 灯在东、树在西
+  for (let i = 0; i < nl; i++) {
+    const t = (i + 0.5) / nl
+    const x = longX ? x0 + L * t : x1 + 2.0
+    const y = longX ? y1 + 2.0 : y0 + (y1 - y0) * t
+    if (near(x, y, ['路灯'], 6)) continue // 已有手工灯 6m 内不重复
+    put('路灯', x, y, longX ? 180 : 90)
+  }
+  const nt = Math.max(0, Math.floor(L / TREE_GAP) - 1)
+  for (let i = 0; i < nt; i++) {
+    const t = (i + 1) / (nt + 1)
+    const x = longX ? x0 + L * t : x0 - 3.0
+    const y = longX ? y0 - 3.0 : y0 + (y1 - y0) * t
+    if (near(x, y, ['树'], 6)) continue
+    put('树', x, y, 0, { 高_m: 4.2 })
+  }
+}
+
+// ② 广场布坐凳：沿朝建筑（北）一侧，成排朝向建筑
+for (const pl of plazas) {
+  const [x0, y0, x1, y1] = pl['矩形_m']
+  const L = x1 - x0
+  const nb = Math.max(1, Math.floor(L / BENCH_GAP))
+  for (let i = 0; i < nb; i++) {
+    const x = x0 + L * (i + 0.5) / nb
+    const y = y0 + 1.6
+    if (near(x, y, ['长椅'], 5)) continue
+    put('长椅', x, y, 180) // 面朝北（建筑方向）
+  }
+}
+
+park['摆件'] = props.filter((p) => !(String(p.id).startsWith('eng-park-') && ['路灯', '树', '长椅'].includes(p['类型'])))
+park['摆件'].push(...out)
+const byType = out.reduce((m, p) => (m[p['类型']] = (m[p['类型']] || 0) + 1, m), {})
+console.log(`[园区总平面] 生成 ${out.length} 件`, JSON.stringify(byType), `（间距 灯${LAMP_GAP}/树${TREE_GAP}/凳${BENCH_GAP} m）`)
+console.log(`  园区摆件 ${props.length} → ${park['摆件'].length}`)
+if (APPLY) { writeFileSync(input, JSON.stringify(spec, null, 1), 'utf8'); console.log('  → 已写回') }
+else console.log('  → dry-run（--apply 写入）')
