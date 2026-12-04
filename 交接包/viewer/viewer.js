@@ -2332,6 +2332,67 @@ function runFurnish(style) {
     return res.placed
   })
 }
+// 园区工具（P69）：总平面 / 边界围合 / 入口台阶 / 几何归一化
+// 与 node CLI 共用 tools/park_tools.mjs（构建时内联为 window.ParkTools），保证 UI 与命令行结果一致
+function runParkTool(kind) {
+  const spec = window.__venaSpec
+  if (!spec) { toast('请先载入园区数据'); return Promise.resolve() }
+  const T = window.ParkTools
+  if (!T) { toast('园区工具未内嵌：请用 node viewer/build.mjs 重新构建'); return Promise.resolve() }
+  const rules = FURNISH_RULES
+  pushHistory()
+  let label = ''
+  try {
+    if (kind === 'parkplan') {
+      const r = T.parkPlan(spec, rules, {})
+      label = `总平面 +${r.生成} 件（园区共 ${r.总数}）`
+    } else if (kind === 'parkedge') {
+      const st = ($('park-style') || {}).value || 'minimal'
+      const r = T.parkEdge(spec, rules, { style: st })
+      label = r.跳过 ? `边界围合跳过：${r.原因}` : `绿篱 +${r.生成} 段（${st}，视线高 ${r.视线高度}m）`
+    } else if (kind === 'parksteps') {
+      const r = T.parkSteps(spec, rules)
+      label = `入口台阶 +${r.生成} 处`
+    } else if (kind === 'parknorm') {
+      // 归一化会改动「已有件」的位置，先确认再跑（其余三项只增不改）
+      if (!window.confirm('几何归一化会把园区摆件对齐模数、收进场地边界并消解重叠——\n会移动已有摆件（可用撤销回退）。继续？')) { return Promise.resolve() }
+      const r = T.parkNormalize(spec, rules, {})
+      label = `几何归一化：${r.改动} 处调整`
+    }
+  } catch (e) { toast('园区工具失败：' + e.message); return Promise.resolve() }
+  markDirty()
+  return rebuild(window.__venaSpec, currentSource).then(() => {
+    applyFocus(false)
+    toast('🏞 ' + label)
+  })
+}
+
+// 数据自检（P69）：朝向表一致性 + 尺寸覆盖 + 托管构成，全部只读
+function runSelfCheck() {
+  const spec = window.__venaSpec
+  if (!spec) { toast('请先载入园区数据'); return }
+  const F = (window.FurnishEngine && window.FurnishEngine.FRONT) || {}
+  const reg = window.__vena.assetReg || {}
+  const norm = (v) => String(v || '').replace(/[（(][^)）]*[)）]/g, '').trim()
+  const sizes = (FURNISH_RULES && FURNISH_RULES['家具尺寸'] && FURNISH_RULES['家具尺寸']['尺寸']) || {}
+  let 不一致 = 0, 未登记 = 0
+  for (const x of reg['素材'] || []) {
+    const f = norm(x['正面轴'])
+    if (!f) continue
+    if (!sizes[x['名称']]) continue // 只比对真实摆件类型（跳过「GLB 导入通道」这类说明项）
+    if (!F[x['名称']]) 未登记++
+    else if (F[x['名称']] !== f) 不一致++
+  }
+  const types = new Set(); let manual = 0, eng = 0, total = 0
+  const walk = (arr) => { for (const p of arr || []) { total++; types.add(p['类型']); String(p.id || '').startsWith('eng-') ? eng++ : manual++ } }
+  walk(spec['园区']['摆件'])
+  for (const b of Object.values(spec['园区']['建筑'] || {})) for (const f of b['楼层'] || []) for (const r of f['房间'] || []) walk(r['摆件'])
+  const 缺尺寸 = [...types].filter((t) => !sizes[t])
+  const ok = 不一致 === 0 && 未登记 === 0 && 缺尺寸.length === 0
+  toast(`${ok ? '✅ 自检通过' : '⚠ 自检有问题'}：朝向不一致 ${不一致} · FRONT 未登记 ${未登记} · 缺尺寸 ${缺尺寸.length} 类 · 摆件 ${total}（引擎 ${eng} / 手工 ${manual}）`)
+  console.log('[自检]', { 朝向不一致: 不一致, FRONT未登记: 未登记, 缺尺寸, 摆件: { 总: total, 引擎: eng, 手工: manual } })
+}
+
 // 读取 + 解析（JSON 文本 或 GLB 二进制：取 JSON chunk 里 extras.维纳乐园参数），分段计时（用于状态栏展示读取速度）
 function loadSpecFromFile(file) {
   return new Promise((resolve, reject) => {
@@ -2964,6 +3025,15 @@ function renderPanel() {
     html += `<div class="hint">点击建筑下钻 · 点击摆件选中（3D 中可拖拽） · Esc 回园区</div>`
     html += `<div class="row"><span>建筑</span><b>${Object.keys(specB(spec)).length} 栋</b></div>`
     html += `<div class="row"><span>道路/硬质场地</span><b>${(specSite(spec).道路及硬质空地 || []).length} 块</b></div>`
+    // 园区工具（P69）：与命令行 tools/park_* 共用同一份实现（window.ParkTools）
+    html += `<div class="sec">园区工具</div>`
+    html += `<div class="hint">与命令行 ` + '`tools/park_*`' + ` 同一套代码；生成物一律 ` + '`eng-park-`' + ` 前缀，可反复重跑</div>`
+    const parkStyles = (FURNISH_RULES && FURNISH_RULES['风格包'] || []).map((x) => x.id)
+    html += `<div class="row edit"><span>绿篱风格</span><select data-kind="parkstyle" id="park-style">${parkStyles.map((x) => `<option value="${x}">${x}</option>`).join('')}</select></div>`
+    html += `<button class="op-add" data-kind="parkplan" title="沿园路布灯与行道树、广场布坐凳/桌伞/花箱/指示牌、车位标线、山顶树、景观构件">🏞 生成总平面</button>`
+    html += `<button class="op-add" data-kind="parkedge" title="按风格「边界围合.视线高度」沿场地四边布绿篱（建筑与路口自动断开）">🌿 生成边界围合</button>`
+    html += `<button class="op-add" data-kind="parksteps" title="按「场地.入口台阶」规则在建筑入口生成台阶">🪜 生成入口台阶</button>`
+    html += `<button class="op-add" data-kind="parknorm" title="园区摆件对齐模数 + 收进场地边界 + 两两重叠消解">📐 几何归一化</button>`
     if (selectedProp) { const fp = findProp(spec, selectedProp.loc, selectedProp.pid); if (fp) html += propEditorHTML(fp.rec); else selectedProp = null }
     html += propSectionHTML({ level: 'park' })
     $('info-body').innerHTML = html
@@ -3094,6 +3164,7 @@ function applyPanelEdit(target) {
   if (!spec) return
   const kind = target.dataset.kind
   // 摆件操作：所有层级通用（含园区级）
+  if (['parkplan', 'parkedge', 'parksteps', 'parknorm'].includes(kind)) { runParkTool(kind); return }
   if (['propnav', 'propdel', 'propadd', 'propimp', 'propcmd', 'propgen', 'proptext', 'propnum', 'propcolor'].includes(kind)) { handlePropEdit(target, kind); return }
   if (kind === 'propaddsel' || kind === 'propcmdin' || kind === 'furnishstyle') return // 选择器/输入框自身不触发
   if (focus.level === 'park') return
@@ -3919,6 +3990,7 @@ function boot() {
     const hi = rows.filter(r => r.严重度 === '高').length, mid = rows.filter(r => r.严重度 === '中').length
     toast(`体检完成：${rows.length} 条（高 ${hi} · 中 ${mid}）· ${res.stat.房间} 间 / ${res.stat.摆件} 件`)
   }
+  if ($('btn-check')) $('btn-check').addEventListener('click', runSelfCheck)
   if ($('btn-audit')) $('btn-audit').addEventListener('click', runAuditExport)
 
 

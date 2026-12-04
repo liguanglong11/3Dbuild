@@ -182,11 +182,27 @@ const auditIife = 'window.AuditTool = (function () {\n'
   + `const { ${auditEngineImports.join(', ')} } = window.FurnishEngine;\n`
   + auditSrc + '\n})();'
 
+
+// ---- 园区工具（浏览器侧）：与 CLI 共用 tools/park_tools.mjs（多具名导出 → 末尾返回对象）----
+const parkRaw = readFileSync(join(root, 'tools/park_tools.mjs'), 'utf8')
+let parkSrc = parkRaw
+parkSrc = parkSrc.replace(/^import [^\n]*from 'node:[^']*';?\n/gm, '')
+parkSrc = parkSrc.replace(/^import \{[^}]*\} from '\.\.\/furnish_engine\.mjs';?\n/gm, '')
+parkSrc = parkSrc.replace(/(^|\n)export function /g, '$1function ')
+const parkExports = [...parkRaw.matchAll(/export function (\w+)/g)].map((m) => m[1])
+const parkEngineImports = (parkRaw.match(/import \{([^}]*)\} from '\.\.\/furnish_engine\.mjs'/) || [, ''])[1]
+  .split(',').map((x) => x.trim()).filter(Boolean)
+const parkMissing = parkEngineImports.filter((n) => !engineExports.includes(n))
+if (parkMissing.length) throw new Error('park_tools.mjs 引用了引擎未导出的符号: ' + parkMissing.join(', '))
+const parkIife = 'window.ParkTools = (function () {\n'
+  + `const { ${parkEngineImports.join(', ')} } = window.FurnishEngine;\n`
+  + parkSrc + `\nreturn { ${parkExports.join(', ')} };\n})();`
+
 // ---- 数据与渲染器源码 ----
 const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
 const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
 
-for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['schedule', scheduleIife], ['audit', auditIife], ['addons', addonsIife]]) {
+for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['schedule', scheduleIife], ['audit', auditIife], ['park-tools', parkIife], ['addons', addonsIife]]) {
   if (src.includes('</script')) throw new Error(name + ' 含 </script，需改用 base64 内联')
 }
 
@@ -209,6 +225,9 @@ const html = `<!DOCTYPE html>
   #toolbar button:disabled { background: #4a5568; color: #8fa3bd; cursor: default; }
   #toolbar .chk { display: flex; gap: 4px; align-items: center; cursor: pointer; user-select: none; }
   #toolbar #status { color: #9fd08a; font-size: 12px; }
+  #toolbar .grp { display: flex; gap: 6px; align-items: center; padding-left: 8px; margin-left: 2px;
+    border-left: 1px solid rgba(255,255,255,.22); }
+  #toolbar .grp:first-child { border-left: 0; padding-left: 0; }
   #toolbar #src { color: #8fa3bd; font-size: 12px; }
   #info { position: fixed; top: 64px; right: 10px; z-index: 10; width: 280px; display: none;
     max-height: calc(100vh - 90px); overflow-y: auto;
@@ -273,20 +292,29 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <div id="toolbar">
-  <button id="btn-open">打开 JSON…</button>
-  <input id="file" type="file" accept=".json,.glb,application/json,model/gltf-binary">
-  <button id="btn-demo">载入内置示例</button>
-  <button id="btn-save">保存</button>
-  <button id="btn-export">另存为…</button>
-  <button id="btn-glb">导出 GLB</button>
-  <button id="btn-sheet" title="房间面积表 / 陈设清单 / 类型汇总，三份 CSV（Excel 可直接打开）">📊 导出清单</button>
-  <button id="btn-audit" title="检查出界/缝隙/挡窗/重叠，导出问题清单 CSV">🔍 陈设体检</button>
-  <button id="btn-night" title="切换夜间光照：熄日光、点亮灯具真光源">🌙 夜景</button>
-  <button id="btn-undo" title="Ctrl+Z">↶ 撤销</button>
-  <button id="btn-redo" title="Ctrl+Shift+Z / Ctrl+Y">↷ 重做</button>
-  <button id="btn-fx" title="画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比">✨ 画质</button>
-  <button id="btn-reset">复位视角</button>
-  <label class="chk"><input id="chk-labels" type="checkbox" checked>楼栋标注</label>
+  <span class="grp">
+    <button id="btn-open">打开 JSON…</button>
+    <input id="file" type="file" accept=".json,.glb,application/json,model/gltf-binary">
+    <button id="btn-demo">示例</button>
+    <button id="btn-save">保存</button>
+    <button id="btn-export">另存为…</button>
+  </span>
+  <span class="grp">
+    <button id="btn-fx" title="画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比">✨ 画质</button>
+    <button id="btn-night" title="切换夜间光照：熄日光、点亮灯具真光源、点亮建筑窗">🌙 夜景</button>
+    <button id="btn-reset" title="回到初始视角">复位视角</button>
+    <label class="chk"><input id="chk-labels" type="checkbox" checked>标注</label>
+  </span>
+  <span class="grp">
+    <button id="btn-check" title="只读自检：朝向表一致性 / 尺寸覆盖 / 引擎件与手工件构成">✅ 自检</button>
+    <button id="btn-audit" title="陈设体检（室内 7 条 + 户外 5 条），导出问题清单 CSV">🔍 体检</button>
+    <button id="btn-sheet" title="房间面积 / 陈设清单 / 类型汇总 / 造价汇总，4 份 CSV">📊 清单造价</button>
+    <button id="btn-glb">导出 GLB</button>
+  </span>
+  <span class="grp">
+    <button id="btn-undo" title="Ctrl+Z">↶</button>
+    <button id="btn-redo" title="Ctrl+Shift+Z / Ctrl+Y">↷</button>
+  </span>
   <span id="status">初始化…</span>
   <span id="src"></span>
 </div>
@@ -314,6 +342,7 @@ ${assetReg.trim()}
 ${engineIife}
 ${scheduleIife}
 ${auditIife}
+${parkIife}
 </script>
 <script>
 ${threeIife}
