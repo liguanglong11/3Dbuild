@@ -917,6 +917,19 @@ const PROP_GENS = [
     },
   },
   {
+    key: 'parkingBay', 名称: '停车位', 适用: '园区/道路', aliases: ['停车位', '车位', '车位线'],
+    params: [{ k: '长_m', label: '长 m', def: 5.5, min: 4.5, max: 6.5, step: 0.1 }, { k: '宽_m', label: '宽 m', def: 2.5, min: 2.0, max: 3.2, step: 0.1 }],
+    defSize: 5.5,
+    build(p, PM) { // 车位标线：三面白线（临路一侧留开口），高 0.01 贴合地面
+      const L = p.长_m, W = p.宽_m, t = 0.08, h = 0.012, parts = []
+      const line = (w, d, x, z) => parts.push({ geom: pkbox(w, h, d, x, h / 2, z, 0.004), mat: PM.white })
+      line(t, W, -L / 2 + t / 2, 0)      // 左线
+      line(t, W, L / 2 - t / 2, 0)       // 右线
+      line(L, t, 0, -W / 2 + t / 2)      // 后线（临路一侧开口）
+      return parts
+    },
+  },
+  {
     key: 'signpost', 名称: '指示牌', 适用: '园区/道路', aliases: ['指示牌', '标识牌', '导视牌'],
     params: [{ k: '高_m', label: '高 m', def: 2.2, min: 1.6, max: 3.0, step: 0.1 }, { k: '牌宽_m', label: '牌宽 m', def: 0.9, min: 0.5, max: 1.4, step: 0.1 }],
     defSize: 2.2,

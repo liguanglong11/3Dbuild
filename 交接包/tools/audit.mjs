@@ -170,6 +170,15 @@ function auditPark(spec, add, sizes) {
     ? { x0: Math.min(...allPts.map((p) => p[0])), x1: Math.max(...allPts.map((p) => p[0])), y0: Math.min(...allPts.map((p) => p[1])), y1: Math.max(...allPts.map((p) => p[1])) }
     : null
   const inRect = (a, x, y) => x >= a.rect[0] && x <= a.rect[2] && y >= a.rect[1] && y <= a.rect[3]
+  // 停车位：中心 ± 半长/半宽（朝向 0 时长边沿 x、90 时沿 y）
+  const bays = (site['停车位'] && site['停车位']['列表'] || []).map((b) => {
+    const [cx, cy] = b['中心_m'] || [0, 0]
+    const L = Number(b['长_m']) || 5.5, W = Number(b['宽_m']) || 2.5
+    const alongX = Math.abs(((Number(b['朝向']) || 0) % 180)) < 45
+    const hx = (alongX ? L : W) / 2, hy = (alongX ? W : L) / 2
+    return { 名称: b['名称'] || '车位', rect: [cx - hx, cy - hy, cx + hx, cy + hy] }
+  })
+  const inBay = (x, y) => bays.find((b) => inRect(b, x, y))
 
   for (const p of props) {
     const fp = footprintOf(p, sizes)
@@ -178,8 +187,9 @@ function auditPark(spec, add, sizes) {
     const t = p['类型']
     // 1 占路：中心落在「道路」（名称含「路」）内。车辆另判（需确认是否为停车位）
     const road = roads.find((a) => inRect(a, cx, cy))
-    if (road) {
-      if (VEHICLE.has(t)) add('中', '园区', '室外', road.名称, t, p['名称'], '占路', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 在「${road.名称}」上；若为路边停车请补停车位数据`, '补停车位或移入场地内停车区')
+    const bay = VEHICLE.has(t) ? inBay(cx, cy) : null
+    if (road && !bay && t !== '停车位') { // 车位标线本就画在路面上
+      if (VEHICLE.has(t)) add('中', '园区', '室外', road.名称, t, p['名称'], '未入位', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 在「${road.名称}」上，不在任何车位框内`, '停进车位，或补/调整 场地.停车位')
       else add('高', '园区', '室外', road.名称, t, p['名称'], '占路', `中心 (${cx.toFixed(1)}, ${cy.toFixed(1)}) 落在「${road.名称}」内`, '移到路侧')
     }
     // 2 广场侵占：非街道家具/车辆落在硬质空地上

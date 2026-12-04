@@ -142,7 +142,16 @@ for (const r of roads) {
   }
 }
 
-park['摆件'] = props.filter((p) => !(String(p.id).startsWith('eng-park-') && ['路灯', '树', '长椅', '户外桌', '遮阳伞', '花箱', '指示牌'].includes(p['类型'])))
+// ⑥ 停车位标线：按 场地.停车位.列表 铺（与体检的车位判定同源数据）
+for (const b of (site['停车位'] && site['停车位']['列表']) || []) {
+  const [cx, cy] = b['中心_m'] || [0, 0]
+  const rot = Number(b['朝向']) || 0
+  out.push({ id: `eng-park-停车位-${b['名称'] || out.length}`, 名称: b['名称'] || `停车位${out.length + 1}`, 类型: '停车位',
+    位置: [Math.round(cx * 100) / 100, Math.round(cy * 100) / 100, 0.02], 旋转: rot,
+    参数: { 长_m: Number(b['长_m']) || 5.5, 宽_m: Number(b['宽_m']) || 2.5 }, 托管: '引擎' })
+}
+
+park['摆件'] = props.filter((p) => !(String(p.id).startsWith('eng-park-') && ['路灯', '树', '长椅', '户外桌', '遮阳伞', '花箱', '指示牌', '停车位'].includes(p['类型'])))
 park['摆件'].push(...out)
 const byType = out.reduce((m, p) => (m[p['类型']] = (m[p['类型']] || 0) + 1, m), {})
 console.log(`[园区总平面] 生成 ${out.length} 件`, JSON.stringify(byType), `（间距 灯${LAMP_GAP}/树${TREE_GAP}/凳${BENCH_GAP} m）`)
