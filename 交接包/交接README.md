@@ -93,3 +93,6 @@ bash regression/run_all.sh [--skip-apply] [--save-baseline]
 - **手工件是地形**：房间里的手工件在求解期间进 `FIXED_OBSTACLES`，所有落位、消解、兜底都必须避让——**不要再手工挪手工件去迁就引擎**。
 - **判定同源**：几何阈值与判定函数只在 `furnish_engine.mjs` 定义并导出（`TOLERANCE`/`overlapAreaOf`/`overlapsOf`/`DESIGN_ADJACENT`），体检 `tools/audit.mjs` 与渲染器都调这一份，禁止各写一套。
 
+---
+
+> **要做交付/交接，先看 [交付说明.md](交付说明.md)**：一页纸讲清产品是什么、能干什么、怎么跑、当前数据快照、架构契约、已知边界与接手建议。
