@@ -610,6 +610,61 @@ function buildRooms(id, spec, M) {
   return group
 }
 
+/* ---------------- 地形（P63）：局部坡面 ---------------- */
+// 高度剖面：余弦钟形，边缘收敛到 0，保证与平地无缝衔接
+function terrainMounds(spec) {
+  const t = (specSite(spec) && specSite(spec)['地形']) || {}
+  return Array.isArray(t['土丘']) ? t['土丘'] : []
+}
+function terrainHeightAt(spec, x, y) {
+  let h = 0
+  for (const m of terrainMounds(spec)) {
+    const [cx, cy] = m['中心_m'] || [0, 0]
+    const R = Number(m['半径_m']) || 5, H = Number(m['高_m']) || 1
+    const d = Math.hypot(x - cx, y - cy)
+    if (d >= R) continue
+    h += H * 0.5 * (1 + Math.cos(Math.PI * d / R))
+  }
+  return h
+}
+// 圆形坡面网格：按 网格_m 细分，逐点抬升；中心密边缘疏（这里用均匀网格，网格 1m 足够顺滑）
+function buildTerrainMesh(spec, mat) {
+  const t = (specSite(spec) && specSite(spec)['地形']) || {}
+  const grid = Number(t['网格_m']) || 1.0
+  const mounds = terrainMounds(spec)
+  const pos = [], idx = []
+  for (const m of mounds) {
+    const [cx, cy] = m['中心_m'] || [0, 0]
+    const R = Number(m['半径_m']) || 5
+    const n = Math.max(8, Math.ceil((2 * R) / grid))
+    const base = pos.length / 3
+    const insideAt = (i, j) => {
+      const x = cx - R + (2 * R) * (i / n), y = cy - R + (2 * R) * (j / n)
+      return Math.hypot(x - cx, y - cy) <= R
+    }
+    for (let j = 0; j <= n; j++) {
+      for (let i = 0; i <= n; i++) {
+        const x = cx - R + (2 * R) * (i / n)
+        const y = cy - R + (2 * R) * (j / n)
+        pos.push(x, insideAt(i, j) ? terrainHeightAt(spec, x, y) : 0, -y)
+      }
+    }
+    // 只发射「四个角都在圆内」的四边形：否则补丁的方形边界会与平地共面 → z-fighting 花边
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        if (!insideAt(i, j) || !insideAt(i + 1, j) || !insideAt(i, j + 1) || !insideAt(i + 1, j + 1)) continue
+        const a = base + j * (n + 1) + i, b = a + 1, c = a + (n + 1), d2 = c + 1
+        idx.push(a, b, c, b, d2, c) // 逆时针（面朝上），否则法线朝下整座山发暗
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
+}
+
 /* ---------------- 场地 ---------------- */
 const STEPS = [
   { cx: -29.4138, cz: -40.5303, width: 6.8, dir: [1, 0] },
@@ -625,6 +680,7 @@ function buildSite(spec, M) {
   for (const lawn of specSite(spec).草坪基底) {
     buckets.grass.push(extrudePolygon(lawn.多边形_m, lawn.底标高_m, lawn.顶标高_m))
   }
+  if (terrainMounds(spec).length) buckets.grass.push(buildTerrainMesh(spec, M.grass)) // 局部坡面（真几何）
   for (const rd of specSite(spec).道路及硬质空地) {
     const [xmin, ymin, xmax, ymax] = rd.矩形_m
     const top = rd.顶标高_m
@@ -2467,10 +2523,24 @@ function propPartsMesh(pid) { // 单例摆件的网格（实例化摆件请用 s
   return pi && !pi.inst ? pi.meshes : []
 }
 // 把摆件记录的位置/旋转写到渲染（单例网格 or 实例矩阵）
+// 摆件坐坡（P63）：落在局部地形坡面上的件，z 加地形高度（道路/广场上的不加）
+function propGroundZ(spec, x, y, z) {
+  if (!spec || !terrainMounds(spec).length) return z
+  const h = terrainHeightAt(spec, x, y)
+  if (h <= 0.001) return z
+  // 落在硬质铺装上时不抬（路面/广场是平的，且已在自己的标高上）
+  const areas = (specSite(spec)['道路及硬质空地'] || []).filter((a) => Array.isArray(a['矩形_m']))
+  for (const a of areas) {
+    const [x0, y0, x1, y1] = a['矩形_m']
+    if (x >= x0 - 0.2 && x <= x1 + 0.2 && y >= y0 - 0.2 && y <= y1 + 0.2) return z
+  }
+  return z + h
+}
 function setPropWorld(rec) {
   const pi = propInst.get(rec.id)
   if (!pi) return
-  const [x, y, z] = rec.位置 || [0, 0, 0]
+  const [x, y, z0] = rec.位置 || [0, 0, 0]
+  const z = propGroundZ(window.__venaSpec, x, y, z0)
   const rot = ((rec.旋转 || 0) * Math.PI) / 180
   if (pi.inst) {
     const g = instGroups.get(pi.key)

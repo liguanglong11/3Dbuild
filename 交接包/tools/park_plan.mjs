@@ -151,11 +151,21 @@ for (const b of (site['停车位'] && site['停车位']['列表']) || []) {
     参数: { 长_m: Number(b['长_m']) || 5.5, 宽_m: Number(b['宽_m']) || 2.5 }, 托管: '引擎' })
 }
 
+// ⑥.5 山顶树：在每个地形土丘中心放一棵（同时验证「摆件坐坡」是否生效）
+for (const m of (site['地形'] && site['地形']['土丘']) || []) {
+  const [cx, cy] = m['中心_m'] || [0, 0]
+  const rec = { 类型: '树', 位置: [cx, cy, 0.03], 参数: { 高_m: 5.0 }, 旋转: 0 }
+  if (inBuilding(cx, cy, 1.0) || onRoad(cx, cy)) continue
+  const fp = footprintOf(rec, SIZES)
+  if (!fp || out.some((o) => { const fo = footprintOf(o, SIZES); return fo && overlapsOf(fp, fo) })) continue
+  out.push({ id: `eng-park-山顶树-${out.length + 1}`, 名称: `山顶树${String(out.length + 1).padStart(2, '0')}`, 类型: '树',
+    位置: [cx, cy, 0.03], 旋转: 0, 参数: { 高_m: 5.0 }, 托管: '引擎' })
+}
+
 // ⑦ 景观构件：水池 / 土丘 / 坡道（位置为本版写死的意向点，后续可挪到场地数据里）
 const LANDMARKS = [
   { 类型: '水池', x: -20, y: 15, rot: 0, 参数: { 直径_m: 6.0, 深_m: 0.45 } },
-  { 类型: '土丘', x: -56, y: 30, rot: 0, 参数: { 直径_m: 9.0, 高_m: 2.0 } }, // 西草坪（避开了 B/B1 包围盒）
-  { 类型: '土丘', x: 45, y: 8, rot: 0, 参数: { 直径_m: 11.0, 高_m: 2.4 } },
+  // 土丘已改由「场地.地形」的真几何坡面承担（P63），此处不再放构件，避免叠两层
   // B 东门台阶旁的无障碍坡道：建筑在西，坡道向东延伸并「向西升高」→ rot 270
   { 类型: '坡道', x: -31.9, y: 37.4, rot: 270, 参数: { 长_m: 3.6, 宽_m: 1.4, 高_m: 0.45 } },
 ]
