@@ -1906,7 +1906,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
   if (nightMode) {
     curSun.intensity = 0.22; curSun.color.set(0x8fa8d8) // 月光
     curHemi.intensity = NIGHT_HEMI // 夜景光比：半球光再压（原 0.28 → 0.15 → 0.08）
-    scene.background.set(0x131b29); scene.fog.color.set(0x131b29)
+    scene.background = (skyTex && skyTex.night) || SKY_FALLBACK_NIGHT; scene.fog.color.set(0x131b29)
     if (envRT && scene.environment) scene.environment = envRT.night // 换成夜空版环境贴图
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_NIGHT : 0 // 夜里环境光压到很低，否则窗洞像白天
     // 辉光默认仍关：实测本场景夜景大面积天棚/墙面本来就在阈值之上，UnrealBloomPass 的低频 mip
@@ -1922,7 +1922,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
     curHemi.intensity = 0.85 // 原 1.15：少掉的补光交给程序化天光环境贴图（上亮下暗，比半球光更有体积感）
-    scene.background.set(0xc7d8e8); scene.fog.color.set(0xc7d8e8)
+    scene.background = (skyTex && skyTex.day) || SKY_FALLBACK_DAY; scene.fog.color.set(0xc7d8e8)
     if (envRT && scene.environment) scene.environment = envRT.day
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
     applyCeilEmissive(CEIL_EMIS_DAY)
@@ -3496,8 +3496,9 @@ async function rebuild(spec, sourceLabel, timing = {}) {
  * ③回归采集脚本必须走 renderFrame()，否则拍到的是没接后处理的直渲，与用户所见不一致。 */
 let composer = null, gtaoPass = null, bloomPass = null, bloomClampPass = null
 let bloomComposer = null, combinePass = null // 选择性辉光：独立 bloom composer + 主链叠加 pass
-let fxEnabled = true, envRT = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
+let fxEnabled = true, envRT = null, skyTex = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
 const ENV_DAY = 0.14, ENV_NIGHT = 0.04
+const SKY_FALLBACK_DAY = new THREE.Color(0xc7d8e8), SKY_FALLBACK_NIGHT = new THREE.Color(0x131b29)
 // 夜景光比（P34）：夜里「光源亮、照明暗」——灯具真光源降强度、灯罩自发光提亮，
 // 让灯成为画面里唯一的亮部，而不是把整个房间刷白（原 170 均值 / 7.6% 过曝）。
 const NIGHT_LAMP_K = 0.4, NIGHT_LAMP_EMIS_K = 1.5, NIGHT_HEMI = 0.08
@@ -3512,11 +3513,24 @@ const BLOOM_CLAMP = 1.0
 
 // 程序化天光环境贴图（equirect 64×32）：天顶→地平→地面三段渐变，零外部文件、可随昼夜换色。
 // 比 RoomEnvironment（影棚盒子）更贴合「室外园区」：上方天空亮、下方地面暗，家具顶面/立面才有自然的天光层次。
+// 天空贴图（A2）：equirect 256×128，天顶→地平→天底三段渐变 + 太阳盘与光晕。
+// ⚠ 行序：three.js 的 equirect 约定是 v = asin(dir.y)/π + 0.5（v=0 天底、v=1 天顶），
+//   而 DataTexture 第 0 行对应 v=0——所以第 0 行必须画「天底」。旧版从第 0 行画天顶，
+//   等于整张环境贴图上下颠倒（PMREM 反射里天空从下面来），这次一并修正。
+const clamp255 = (v) => (v <= 0 ? 0 : v >= 255 ? 255 : v | 0)
+const SKY_SUN_DIR = new THREE.Vector3(90, 130, 60).normalize() // 与 buildScene 的平行光同向
 function makeSkyTexture(night) {
-  const W = 64, H = 32
+  const W = 1024, H = 512
   const data = new Uint8Array(W * H * 4)
-  const dayStops = [[0.00, [122, 158, 204]], [0.42, [198, 216, 232]], [0.50, [216, 224, 228]], [0.56, [128, 122, 110]], [1.00, [86, 82, 74]]]
-  const nightStops = [[0.00, [10, 14, 26]], [0.42, [26, 32, 48]], [0.50, [30, 36, 50]], [0.56, [18, 20, 26]], [1.00, [8, 9, 12]]]
+  // stops 的 t：0=天顶、0.5=地平、1=天底（沿用旧语义，内部换算行序）
+  const dayStops = [
+    [0.00, [72, 122, 188]], [0.34, [128, 172, 220]], [0.46, [206, 224, 240]],
+    [0.50, [238, 244, 248]], [0.56, [150, 144, 132]], [1.00, [96, 92, 84]],
+  ]
+  const nightStops = [
+    [0.00, [8, 11, 22]], [0.34, [18, 24, 40]], [0.46, [30, 38, 54]],
+    [0.50, [36, 44, 60]], [0.56, [16, 18, 24]], [1.00, [6, 7, 10]],
+  ]
   const stops = night ? nightStops : dayStops
   const sample = (t) => {
     for (let i = 0; i < stops.length - 1; i++) {
@@ -3528,11 +3542,58 @@ function makeSkyTexture(night) {
     }
     return stops[stops.length - 1][1]
   }
+  const sunU = Math.atan2(SKY_SUN_DIR.z, SKY_SUN_DIR.x) / (Math.PI * 2) + 0.5
+  const sunV = Math.asin(SKY_SUN_DIR.y) / Math.PI + 0.5
+  // 云层（仅白天）：三档值噪声（8/16/32 网格、经度环绕）× 高度带遮罩。
+  // 固定的 mulberry32 种子 → 每次构建的云完全一致（符合"确定性、无随机"铁律）。
+  let cloudAt = null
+  if (!night) {
+    const rnd = mulberry32(20261205)
+    const grid = (N) => { const g = new Float32Array(N * N); for (let i = 0; i < g.length; i++) g[i] = rnd(); return g }
+    const OCT = [16, 32, 64, 128, 256].map((N) => ({ N, g: grid(N) }))
+    const vn = (g, N, u, v) => {
+      const x = u * N, y = v * N
+      const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0
+      const at = (i, j) => g[(((j % N) + N) % N) * N + (((i % N) + N) % N)]
+      const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy)
+      const a = at(x0, y0), b2 = at(x0 + 1, y0), c = at(x0, y0 + 1), d = at(x0 + 1, y0 + 1)
+      return (a * (1 - sx) + b2 * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy
+    }
+    cloudAt = (u, v) => {
+      if (v < 0.5 || v > 0.98) return 0 // 只在地平线以上、天顶以下
+      const band = Math.min(1, (v - 0.50) / 0.07) * Math.min(1, (0.98 - v) / 0.14)
+      let a = 0.5, sum = 0, norm = 0
+      for (const { N, g } of OCT) { sum += a * vn(g, N, u, v); norm += a; a *= 0.55 }
+      const f = sum / norm
+      return Math.max(0, Math.min(1, (f - 0.545) / 0.115)) * band // 稀疏：约 30% 覆盖
+    }
+  }
   for (let y = 0; y < H; y++) {
-    const rgb = sample(y / (H - 1))
+    const v = y / (H - 1)
+    const base = sample(1 - v) // 行 0 = 天底
     for (let x = 0; x < W; x++) {
+      let r = base[0], g = base[1], b = base[2]
+      if (cloudAt) {
+        const c = cloudAt(x / (W - 1), v)
+        if (c > 0) { // 云：偏白的软块，带一点下半阴影
+          const k = c * 0.96, tone = c > 0.55 ? 252 : 238 // 浓处白、边缘灰（云底感）
+          r = r * (1 - k) + tone * k; g = g * (1 - k) + (tone + 2) * k; b = b * (1 - k) + (tone + 5) * k
+        }
+      }
+      if (!night) {
+        const u = x / (W - 1)
+        let du = Math.abs(u - sunU); if (du > 0.5) du = 1 - du // 经度环绕
+        const d = Math.hypot(du * 2, v - sunV) // 2:1 经纬比 → d 以「半程」为单位（1 = 180°）
+        if (d < 0.075) { // ≈13.5° 光晕
+          const halo = Math.pow(1 - d / 0.075, 2.4) * 78
+          const disk = d < 0.0075 ? 120 : 0 // ≈1.35° 太阳盘
+          const add = halo + disk
+          r = Math.min(255, r + add); g = Math.min(255, g + add * 0.93); b = Math.min(255, b + add * 0.70)
+        }
+      }
       const i = (y * W + x) * 4
-      data[i] = rgb[0] | 0; data[i + 1] = rgb[1] | 0; data[i + 2] = rgb[2] | 0; data[i + 3] = 255
+      // ⚠ 必须钳到 0..255：云的白值叠加后可能到 256，写进 Uint8Array 会回绕成 0（曾拍出纯黄斑点）
+      data[i] = clamp255(r); data[i + 1] = clamp255(g); data[i + 2] = clamp255(b); data[i + 3] = 255
     }
   }
   const tex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.UnsignedByteType)
@@ -3547,12 +3608,15 @@ function setupEnvironment() {
   if (!A || !A.EffectComposer) { console.warn('[画质] 无 THREE_ADDONS（用 node viewer/build.mjs --addons 构建可启用画质链）'); return false }
   try {
     const pmrem = new THREE.PMREMGenerator(renderer)
+    const daySky = makeSkyTexture(false), nightSky = makeSkyTexture(true)
+    skyTex = { day: daySky, night: nightSky } // A2：天空同时用作背景（PMREM 之前/之后都可直接当 background 用）
     envRT = {
-      day: pmrem.fromEquirectangular(makeSkyTexture(false)).texture,
-      night: pmrem.fromEquirectangular(makeSkyTexture(true)).texture,
+      day: pmrem.fromEquirectangular(daySky).texture,
+      night: pmrem.fromEquirectangular(nightSky).texture,
     }
     scene.environment = nightMode ? envRT.night : envRT.day
     scene.environmentIntensity = nightMode ? ENV_NIGHT : ENV_DAY
+    scene.background = nightMode ? nightSky : daySky
     pmrem.dispose()
     return true
   } catch (e) {
