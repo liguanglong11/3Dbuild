@@ -2367,6 +2367,35 @@ function runParkTool(kind) {
   })
 }
 
+// 全园一键陈设（P69）：遍历所有建筑/楼层执行 planFloor，等价于命令行跑 14 层
+function runFurnishAll(style) {
+  const spec = window.__venaSpec
+  if (!spec) { toast('请先载入园区数据'); return Promise.resolve() }
+  if (!window.FurnishEngine || !FURNISH_RULES) { toast('陈设引擎未内嵌（需重新构建渲染器）'); return Promise.resolve() }
+  pushHistory()
+  // 每栋按「风格分配」取风格（未列出的建筑不陈设，如 C1/E1/E2 设备夹道）；
+  // 显式传 style 时则全园统一覆盖
+  const assign = (FURNISH_RULES && FURNISH_RULES['风格分配'] && FURNISH_RULES['风格分配']['建筑风格']) || {}
+  let total = 0, layers = 0, failed = 0, skipped = 0
+  for (const bid of Object.keys(specB(spec) || {})) {
+    const st = style || assign[bid]
+    if (!st) { skipped++; continue }
+    const b = specB(spec)[bid]
+    ;(floorsOf(b) || []).forEach((f, fidx) => {
+      try {
+        const r = window.FurnishEngine.planFloor(spec, FURNISH_RULES, { building: bid, floor: fidx, style: st, apply: true })
+        total += r.placed || 0
+        layers++
+      } catch (e) { failed++; console.warn('[furnish-all] 跳过', bid, fidx, e.message) }
+    })
+  }
+  markDirty()
+  return rebuild(window.__venaSpec, currentSource).then(() => {
+    applyFocus(false)
+    toast(`✨ 全园 ${layers} 层已陈设 ${total} 件（${style ? '统一风格 ' + style : '按建筑风格分配'}${skipped ? ` · ${skipped} 栋未陈设` : ''}${failed ? ` · ${failed} 层跳过` : ''}）`)
+  })
+}
+
 // 数据自检（P69）：朝向表一致性 + 尺寸覆盖 + 托管构成，全部只读
 function runSelfCheck() {
   const spec = window.__venaSpec
@@ -3034,6 +3063,9 @@ function renderPanel() {
     html += `<button class="op-add" data-kind="parkedge" title="按风格「边界围合.视线高度」沿场地四边布绿篱（建筑与路口自动断开）">🌿 生成边界围合</button>`
     html += `<button class="op-add" data-kind="parksteps" title="按「场地.入口台阶」规则在建筑入口生成台阶">🪜 生成入口台阶</button>`
     html += `<button class="op-add" data-kind="parknorm" title="园区摆件对齐模数 + 收进场地边界 + 两两重叠消解">📐 几何归一化</button>`
+    html += `<div class="sec">全园陈设</div>`
+    html += `<div class="row edit"><span>风格</span><select data-kind="furnishallstyle" id="furnish-all-style"><option value="">按建筑风格分配</option>${parkStyles.map((x) => `<option value="${x}">${x}</option>`).join('')}</select></div>`
+    html += `<button class="op-add" data-kind="furnishall" title="对全部建筑的全部楼层依次执行「一键陈设」（幂等，可撤销）">🏢 全园一键陈设</button>`
     if (selectedProp) { const fp = findProp(spec, selectedProp.loc, selectedProp.pid); if (fp) html += propEditorHTML(fp.rec); else selectedProp = null }
     html += propSectionHTML({ level: 'park' })
     $('info-body').innerHTML = html
@@ -3165,6 +3197,7 @@ function applyPanelEdit(target) {
   const kind = target.dataset.kind
   // 摆件操作：所有层级通用（含园区级）
   if (['parkplan', 'parkedge', 'parksteps', 'parknorm'].includes(kind)) { runParkTool(kind); return }
+  if (kind === 'furnishall') { runFurnishAll(($('furnish-all-style') || {}).value || ''); return }
   if (['propnav', 'propdel', 'propadd', 'propimp', 'propcmd', 'propgen', 'proptext', 'propnum', 'propcolor'].includes(kind)) { handlePropEdit(target, kind); return }
   if (kind === 'propaddsel' || kind === 'propcmdin' || kind === 'furnishstyle') return // 选择器/输入框自身不触发
   if (focus.level === 'park') return
