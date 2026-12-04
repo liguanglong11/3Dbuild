@@ -596,6 +596,9 @@ const DESIGN_ADJACENT = new Set([
   '台灯|床头柜', '床头柜|台灯',
   '台灯|桌子', '桌子|台灯',
   '户外桌|遮阳伞', '遮阳伞|户外桌', // 伞在桌上方（伞杆穿桌面），平面足迹必然重叠属设计
+  // 地毯是地面层：压在茶几/沙发/扶手椅/边几下面属正常，不该判重叠（否则地毯永远放不下）
+  '地毯|茶几', '茶几|地毯', '地毯|沙发', '沙发|地毯',
+  '地毯|扶手椅', '扶手椅|地毯', '地毯|边几', '边几|地毯',
 ])
 function pairKey(a, b) { return [a, b].sort().join('|') }
 
@@ -699,6 +702,9 @@ function conflictsWith(p, out, sizes) {
   if (!fp) return false
   return obstaclePool(out).some((o) => {
     if (o === p) return false
+    // 设计邻接（地毯压桌下、椅子塞桌里、伞罩桌上）不算冲突——此前只有消解器查这张表，
+    // 导致卡片落位时「地毯永远放不下」这类静默丢件
+    if (DESIGN_ADJACENT.has([p['类型'], o['类型']].sort().join('|'))) return false
     if (Math.abs((o['位置'][2] || 0) - (p['位置'][2] || 0)) > 0.3) return false
     const fo = footprintOf(o, sizes)
     if (!fo) return false
@@ -889,9 +895,10 @@ function furnishRoom(room, floorZ, env) {
         const longLen = longX ? rect.w : rect.d
         const N = Math.max(2, Math.floor(longLen / 9))
         const bayLen = longLen / N
-        // 沙发：每开间 2 张对坐（i%2 决定南北侧）；其余件每开间 1 件
+        // 沙发/扶手椅：每开间各 2 件对坐（i%2 决定南北侧）；其余件每开间 1 件
         const isSofa = item['类型'] === '沙发'
-        const twoPerBay = isSofa || item['类型'] === '边几' || item['类型'] === '仙人掌盆栽'
+        const isArm = item['类型'] === '扶手椅'
+        const twoPerBay = isSofa || isArm || item['类型'] === '边几' || item['类型'] === '仙人掌盆栽'
         const gi = twoPerBay ? Math.floor(i / 2) % N : i % N
         const bayC = (longX ? rect.x0 : rect.y0) + bayLen * (gi + 0.5)
         const sideN = isSofa ? (i % 2 === 0) : (gi % 2 === 0)
@@ -900,16 +907,22 @@ function furnishRoom(room, floorZ, env) {
         let along = bayC, across
         const near = sideN ? (longX ? rect.y1 : rect.x1) : (longX ? rect.y0 : rect.x0)
         const sign = sideN ? -1 : 1
-        if (t === '沙发') across = near + sign * 2.4
-        else if (t === '茶几') across = (longX ? rect.cy : rect.cx)   // 两张沙发之间
-        else if (t === '地毯') across = (longX ? rect.cy : rect.cx)
-        else if (t === '边几') across = near + sign * 2.4
-        else if (t === '落地灯') across = near + sign * 2.4
-        else across = near + sign * 1.1 // 盆栽贴墙
-        if (t === '边几') along = bayC + (i % 2 === 0 ? 2.2 : -2.2)
-        if (t === '仙人掌盆栽') along = bayC + (i % 2 === 0 ? bayLen * 0.38 : -bayLen * 0.38)
-        if (t === '落地灯') along = bayC - 1.6
+        // 座组整体**偏离房间中线**（给密斯的流动带留轴线），组内紧凑：沙发/扶手椅距茶几 ~1.9m
+        const axisC = longX ? rect.cy : rect.cx
+        const halfDepth = (longX ? rect.d : rect.w) / 2
+        const gC = axisC + Math.min(2.2, halfDepth * 0.20)
+        if (t === '沙发' || t === '扶手椅' || t === '边几') across = gC + (sideN ? -1.9 : 1.9)
+        else if (t === '茶几' || t === '地毯') across = gC
+        else if (t === '落地灯') across = gC + (sideN ? -2.7 : 2.7)
+        else if (t === '花箱') across = near + sign * 0.85            // 贴墙
+        else across = near + sign * 0.85                              // 盆栽贴墙
+        if (t === '扶手椅') along = bayC + (i % 2 === 0 ? -2.55 : 2.55) // 沙发两侧
+        if (t === '边几') along = bayC + (i % 2 === 0 ? -3.95 : 3.95)   // 再外侧
+        if (t === '仙人掌盆栽') along = bayC + (i % 2 === 0 ? -2.0 : 2.0) // 靠墙线，与花箱错开
+        if (t === '花箱') along = bayC
+        if (t === '落地灯') along = bayC + 1.9
         if (t === '沙发') rot = rotOf('沙发', sideN ? 'S' : 'N')
+        else if (t === '扶手椅') rot = rotOf('扶手椅', sideN ? 'S' : 'N')
         else rot = 0
         const px = longX ? along : across
         const py = longX ? across : along
