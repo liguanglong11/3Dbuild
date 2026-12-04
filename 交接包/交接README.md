@@ -16,19 +16,23 @@
 | `viewer/build.mjs` | 构建器：three core+module 拼 IIFE + GLTFLoader/Exporter + viewer.js + 园区 JSON + furnish_rules + asset_registry + furnish 引擎 → 单文件 HTML | 新增内嵌资源时 |
 | `vena-park/node_modules/three/` | three.js r186 依赖（build 用，保留许可文件） | 升级 three 时 |
 | `维纳乐园_园区规格.json`（3.6MB） | **数据唯一真理**：园区规格 + 全部陈设结果 + 摆件模板库（12 模板）+ AI 溯源字段 | 数据变更的唯一落点（经引擎/渲染器写回） |
-| `furnish_engine.mjs` | 陈设引擎（node、零依赖、同构）：模板匹配/公式求值/落位算子/7 张布局卡片/五通道/增补家具机制 | 陈设逻辑开发 |
-| `furnish_rules.json` | 规则库：12 维度通道/7 全局约束/5 功能模板/7 设计模式卡片/4 风格包（minimal/chinese-garden/wabi-sabi/prairie）/增补家具 | 风格与规则调参（**纯数据即可新增风格包**） |
-| `asset_registry.json` | 素材登记处（33 条：类别/正面轴/体积预算/缺口清单），渲染器与引擎按 id 引用 | 新增素材类型时登记 |
+| `furnish_engine.mjs` | 陈设引擎（node、零依赖、同构）：模板匹配/公式求值/落位算子/**13 张布局卡片**/五通道/增补家具机制；**几何判定与阈值的唯一来源**（`TOLERANCE`/`overlapAreaOf`/`overlapsOf`/`DESIGN_ADJACENT`），体检与渲染器都调这一份 | 陈设逻辑开发 |
+| `furnish_rules.json` | 规则库：12 维度通道/全局约束/**6 功能模板**（含会客区，当前未启用）/**13 设计模式卡片**/**4 风格包**/增补家具/**家具尺寸表（48 类）**/**灯具光源** | 风格与规则调参（**纯数据即可新增风格包**） |
+| `asset_registry.json` | 素材登记处（**46 条**：类别/正面轴/体积预算/缺口清单）＋ **单价表（48 项，造价估算基准）**；渲染器与引擎按 id 引用 | 新增素材类型时登记 |
 | `tools/audit.mjs` | **陈设体检**（CLI + 渲染器按钮「🔍 陈设体检」）：室内 5 条（出界/未贴墙/柜面朝墙/窗前遮挡/重叠/动线/窗墙比）+ **户外 5 条**（占路/广场侵占/压草/穿建筑/出场地）→ `04-陈设体检.csv`；判定与阈值全部取自引擎 | 增删检查规则 |
 | `tools/schedule.mjs` | **陈设清单导出**（CLI + 渲染器按钮）：房间面积表 / 陈设清单 / 类型汇总 / 造价汇总 → CSV；单价来自 `asset_registry.单价表` | 导出格式或统计口径变更 |
+| `tools/park_plan.mjs` | **园区总平面生成**：沿路布灯 12m / 对侧行道树 / 广场坐凳 / 桌伞成组 / 花箱 / 指示牌 / 车位标线 / 景观构件 / 山顶树 | 户外布置规则变更 |
+| `tools/park_edge.mjs` / `park_steps.mjs` / `park_normalize.mjs` | 边界围合绿篱 / 入口台阶 / 园区摆件几何归一化（模数·边界·重叠） | 户外几何规则变更 |
+| `tools/check_orientation.mjs` / `test_ownership.mjs` | 两道契约闸门：朝向表一致性（默认自动修）/ 托管契约自测 | 已并入 `run_all.sh --fast` |
+| `交付说明.md` | **一页纸交付**：能力清单/命令/数据快照/架构契约/已知边界/接手建议 | 交付或交接时先读这份 |
 | `tools/glb2tpl.py` | GLB→JSON 模板件转换器：rev 旋转体拟合 / box-v2 聚类 / **box-v3 圆柱拟合**；纹理均值取色 | AI 件入库时 |
 | `props/` + `props/styles/` | AI 生成 GLB 原件 + 风格重贴变体 + 预览图（Tripo API 产物，勿删——模板重转依赖） | — |
 | `regression/` | 回归体系（见第五节） | — |
-| `docs/` | `AI生成通道_立项.md`（AI 通道规格）、`能力总览_三期方向.md`（**三期方向 6 条，接手后从这里选题**） | — |
-| `待办.md` | 全部 P1–P27 战史 + 沉淀教训（每条末尾的「沉淀：」是踩坑记录，务必读） | 完成新任务时追加条目 |
+| `docs/` | `AI生成通道_立项.md`（AI 通道规格）、`能力总览_三期方向.md`（**能力地图 + 三期六方向完成度对照**）、`PROJECT.md`（环境事实与决策记录，含 2026-12-04 校正节） | 能力或方向变化时同步 |
+| `待办.md` | 全部 **P1–P65** 战史 + 沉淀教训（每条末尾的「沉淀：」是踩坑记录，务必读） | 完成新任务时追加条目 |
 | `furnish_engine_立项书.md` | 引擎一期立项书（schema v1 设计意图） | 参考 |
 | `seed_furnishing.py` / `seed_props.py` / `migrate_hierarchy.py` / `gen_test_glb.mjs` | 历史一次性脚本（幂等，可参考写法） | — |
-| `assets/kaykit/` | KayKit Furniture Bits（CC0，107 gltf）——13 种参数化生成器的造型来源 | — |
+| `assets/kaykit/` | KayKit Furniture Bits（CC0，107 gltf）——参数化生成器的造型来源 | — |
 | `维纳乐园_园区规格_备份.json` | 数据备份 | — |
 
 ## 三、快速开始

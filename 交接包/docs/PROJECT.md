@@ -16,7 +16,7 @@
 | python | 3.11 + Pillow 9.4（`diff.py` / `check.py` 依赖） |
 | playwright | 1.65.1，浏览器在 `/root/3D建模/.pw-browsers`（chromium 1255），需 `PLAYWRIGHT_BROWSERS_PATH` 指向它 |
 | three | r186（0.186.0），裁剪包；addons 见 `vena-park/vendor/three-addons/` |
-| 回归基线 | v24（主套件 21 机位 + orient 双闸门）；数据 JSON md5 `dad056b4…`、构建产物 md5 `f8ec5b62…` |
+| 回归基线 | **v43（主套件 26 机位 + orient 双闸门）**；机位含 5 个户外人视 + 1 个园路夜景（v24 时代只有 21 个、无户外人视） |
 
 > 渲染器交付物 = `维纳乐园_离线渲染器.html`（构建产物，**不要手改**）；正源 `viewer/viewer.js`。
 
@@ -36,8 +36,22 @@ PLAYWRIGHT_BROWSERS_PATH=/root/3D建模/.pw-browsers \
 # 快闸门（约 40s，全自动，无需人工粘贴）：引擎14层重应用 → 重建 → orient 108 件数值闸门
 bash regression/run_all.sh --fast
 
-# 全量回归（需真机浏览器页签 + 人工粘贴两段 JS，约 15min）
+# 全量回归（headless 自动注入，无需人工粘贴；26 机位约 70min）
 bash regression/run_all.sh [--skip-apply] [--save-baseline]
+
+# 户外/室内局部快速预览（≈4-8 分钟出 PNG，不比对基线，**不可用于存基线**）
+bash regression/preview.sh --fast
+PREVIEW_SHOTS="06-a-f1-hall,03-b1f1-room1" bash regression/preview.sh --fast
+
+# 园区相关工具
+node tools/park_plan.mjs   维纳乐园_园区规格.json --apply   # 总平面：灯/树/凳/桌伞/花箱/指示牌/车位/景观
+node tools/park_edge.mjs   维纳乐园_园区规格.json furnish_rules.json --style minimal --apply
+node tools/park_steps.mjs  维纳乐园_园区规格.json --apply
+node tools/park_normalize.mjs 维纳乐园_园区规格.json --apply # 园区几何归一化（模数/边界/重叠）
+
+# 契约闸门（已并入 --fast）
+node tools/check_orientation.mjs [--check]   # FRONT ↔ 素材注册表一致性（默认自动修）
+node tools/test_ownership.mjs                # 托管契约自测（手工件不得被引擎改动）
 
 # 重新 vendor three addons（升级 three 时）
 npm pack three@0.186.0 && tar xzf three-0.186.0.tgz -C /tmp/three186
@@ -80,3 +94,18 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 **P30 Bloom 过曝（已知问题，暂关）**：夜景开 `UnrealBloomPass` 会把整屏刷白——近距离点光（床头灯 80cd、台灯 160cd）在 HDR 里远超阈值 0.85，bloom 把大面积亮面当高光累加。第一版基线就拍出了 231 均值纯白图。处置：**默认关 bloom**（pass 保留，`__vena.fxTune({bloom:true})` 可手动试），待阈值调到 2–4 或改成"只对灯具 emissive 做选择性 bloom"再启用。
 
 **采集提速（软件光栅专用）**：GTAO 半分辨率（1/4 成本）、采集 DPR 2→1（1/4 像素）、`regression/capture.js` 支持 `window.__CAP_FILTER` 局部重采、`driver.mjs` 认 `CAP_FILTER` 环境变量。21 机位一轮约 15 分钟、6 张夜景局部重采约 5 分钟。这次改动后 21 机位必然大差异，需在真机走一次 `run_all.sh` → 目检 `diff-*.png` → `--save-baseline` → 终验全 0.0（记为基线 v25）。
+
+---
+
+## 七、2026-12-04 现状校正（覆盖上文过期描述）
+
+> 上文第五、六节写于 2026-12-01（v24/v25 时代）。以下为当前事实，**冲突时以本节为准**。
+
+- **基线 v43 / 26 机位**：21 个室内+全景 + 5 个户外人视（广场/园路/入口/夜景/坡地）。全量一轮约 70 分钟（软件光栅，单张 40–70s）。
+- **回归全自动**：`driver.mjs` headless 直接注入采集脚本，**不再需要人工粘贴**；`run_all.sh --fast` 约 40 秒跑完三道路径。
+- **bloom 已启用**（选择性辉光）：只对 `lampGlow` 灯罩（`BLOOM_LAYER`）做半分辨率 pass，主链 `combinePass` 加性合成；P30 的"整屏刷白"问题已由图层隔离解决，不再是"默认关"。
+- **新增户外整条线**（P52–P63）：园区体检 6 条、园区几何归一化、边界围合绿篱、入口台阶、总平面生成（灯/树/凳/桌伞/花箱/指示牌/车位标线）、景观构件（水池/土丘/坡道）、夜景亮窗、**局部真地形 + 摆件坐坡**。
+- **两条架构契约**（P49/P50）：判定同源（`TOLERANCE`/`overlapAreaOf`/`overlapsOf`/`DESIGN_ADJACENT` 只在引擎定义，体检与渲染器都调这一份）；托管契约（`isManaged` 唯一判据，手工件在求解期间是不可动地形，写回时 `assertManualIntact` 直接抛错）。
+- **三道快闸门**：朝向表一致性（自动修）、托管契约自测、108 件朝向数值闸门。
+- **户外快速预览** `regression/preview.sh [--fast]`：4–8 分钟出 PNG，迭代期用它，**不要**用它存基线（P55 踩过：过滤态页面上下文不同，会把基线存坏）。
+- 完整交付口径见 **`交付说明.md`**；最新变更与踩坑见 **`待办.md` P52–P65**。
