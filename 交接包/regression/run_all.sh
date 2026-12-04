@@ -104,6 +104,11 @@ if [ $FAST -eq 1 ]; then
     echo "  → 快闸门 FAIL：朝向表仍不一致（自动修复未生效）"
     exit 1
   fi
+  say "③.35 diff 分类器自测（全局/局部/采样三类能否正确归类）"
+  if ! python3 regression/diff.py --selftest; then
+    echo "  → 快闸门 FAIL：diff 分类器判错（会造成误跳过目检）"
+    exit 1
+  fi
   say "③.4 托管契约自测（手工件不得被引擎改动）"
   if ! node tools/test_ownership.mjs; then
     echo "  → 快闸门 FAIL：托管契约被破坏（引擎改动了 托管=手工 的件）"
