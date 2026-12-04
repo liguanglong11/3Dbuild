@@ -712,6 +712,7 @@ function createPropMaterials() {
     glass: new THREE.MeshStandardMaterial({ color: 0xbfd8e8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.55 }),
     soil: std(0x5a4632, 1),
     stone: std(0x9b968c, 0.85), // 石材（入口台阶等）：此前被 P56 的台阶生成器引用但未定义，导致 PM.stone=undefined → 构建整层崩
+    water: new THREE.MeshStandardMaterial({ name: '水面', color: 0x2f6b7d, roughness: 0.06, metalness: 0.35, transparent: true, opacity: 0.86 }), // 池水（低粗糙度=有反光）
     terra: std(0xb56a4a, 0.9), // 陶土花盆
     ceramic: std(0xdfe8e4, 0.25), // 瓷器（P19 模板件默认族）
     flowerRed: std(0xd85a6a, 0.8),
@@ -934,6 +935,57 @@ const PROP_GENS = [
         parts.push({ geom: psph(0.16 + (i % 2) * 0.04, x, H + 0.04, 0), mat: PM.leaf })
         parts.push({ geom: psph(0.05, x + 0.06, H + 0.14, 0.03), mat: i % 2 ? PM.flowerRed : PM.flowerYellow })
       }
+      return parts
+    },
+  },
+  {
+    key: 'pond', 名称: '水池', 适用: '园区', aliases: ['水池', '水景', '池塘', '水塘'],
+    params: [{ k: '直径_m', label: '水面直径 m', def: 5.0, min: 2.5, max: 12.0, step: 0.5 }, { k: '深_m', label: '池深 m', def: 0.45, min: 0.2, max: 0.9, step: 0.05 }],
+    defSize: 5.0,
+    build(p, PM) { // 水池：石砌池壁（分段砌块，别做成实心圆柱，否则会把水面盖住）+ 池底 + 水面
+      const D = p.直径_m, H = p.深_m, parts = []
+      const rimT = 0.20, N = Math.max(16, Math.round(D * 6))
+      parts.push({ geom: pcyl(D / 2, D / 2, 0.10, 0, 0.05, 0, 28), mat: PM.stone })          // 池底
+      parts.push({ geom: pcyl(D / 2 - 0.04, D / 2 - 0.04, 0.04, 0, H - 0.06, 0, 28), mat: PM.water }) // 水面
+      for (let i = 0; i < N; i++) { // 池壁砌块
+        const a = (i / N) * Math.PI * 2
+        const segW = (2 * Math.PI * D / 2) / N * 1.03
+        const bx = Math.cos(a) * (D / 2 + rimT / 2), bz = Math.sin(a) * (D / 2 + rimT / 2)
+        const g = pkbox(segW, H, rimT, 0, H / 2, 0, 0.012)
+        g.rotateY(-a)
+        g.translate(bx, 0, bz)
+        parts.push({ geom: g, mat: PM.stone })
+      }
+      return parts
+    },
+  },
+  {
+    key: 'mound', 名称: '土丘', 适用: '园区', aliases: ['土丘', '土山', '缓坡', '丘'],
+    params: [{ k: '直径_m', label: '底径 m', def: 7.0, min: 3.0, max: 16.0, step: 0.5 }, { k: '高_m', label: '高 m', def: 1.6, min: 0.4, max: 3.5, step: 0.1 }],
+    defSize: 7.0,
+    build(p, PM) { // 土丘：扁球体压在地面上（草面），顶上加几块石与一丛灌木
+      const D = p.直径_m, H = p.高_m, parts = []
+      const g = new THREE.SphereGeometry(D / 2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2)
+      g.scale(1, H / (D / 2), 1)
+      parts.push({ geom: g, mat: PM.leaf })
+      parts.push({ geom: psph(0.36, D * 0.16, H * 0.82, D * 0.10), mat: PM.stone })
+      parts.push({ geom: psph(0.26, -D * 0.20, H * 0.72, -D * 0.14), mat: PM.stone })
+      parts.push({ geom: psph(0.5, -D * 0.10, H * 0.62, D * 0.22), mat: PM.leafDark })
+      return parts
+    },
+  },
+  {
+    key: 'ramp', 名称: '坡道', 适用: '园区/建筑入口', aliases: ['坡道', '无障碍坡道', '斜坡'],
+    params: [{ k: '长_m', label: '长 m', def: 3.6, min: 2.0, max: 8.0, step: 0.2 }, { k: '宽_m', label: '宽 m', def: 1.4, min: 1.0, max: 2.4, step: 0.1 }, { k: '高_m', label: '高差 m', def: 0.45, min: 0.15, max: 1.2, step: 0.05 }],
+    defSize: 3.6,
+    build(p, PM) { // 无障碍坡道：楔形坡面 + 两侧矮挡边（+Z 为上行方向）
+      const L = p.长_m, W = p.宽_m, H = p.高_m, parts = []
+      const shape = new THREE.Shape()
+      shape.moveTo(-L / 2, 0); shape.lineTo(L / 2, 0); shape.lineTo(L / 2, H); shape.closePath()
+      const g = new THREE.ExtrudeGeometry(shape, { depth: W, bevelEnabled: false })
+      g.translate(0, 0, -W / 2); g.rotateY(0)
+      parts.push({ geom: g, mat: PM.stone })
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(L, 0.12, 0.08, 0, 0.06, sx * (W / 2 - 0.04), 0.01), mat: PM.stone })
       return parts
     },
   },
@@ -1459,7 +1511,7 @@ function tplGen(t) {
  * 注意与 furnish_engine.mjs 的 rotFrontX/rotFrontZ 保持一致（引擎独立可跑 node，约定相同）。 */
 const GEN_FRONT = {
   streetLamp: '+X', wallPicture: '+X', wallLamp: '+X', // 灯臂 / 画面 / 壁灯挑臂朝 +X
-  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', entranceSteps: '+Z', signpost: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
+  bench: '+Z', chair: '+Z', bed: '+Z', sofa: '+Z', cabinet: '+Z', photoFrame: '+Z', bookshelf: '+Z', tvStand: '+Z', barStool: '+Z', displayCase: '+Z', armchair: '+Z', entranceSteps: '+Z', signpost: '+Z', ramp: '+Z', // 靠背/床头/柜门/书脊/椅背朝 +Z（背在 −Z）
 }
 const GEN_WALL_MOUNT = new Set(['wallPicture', 'wallLamp']) // 上墙件：贴墙吸附时正面朝外；其余落地件正面朝内（背靠墙、面朝室内）
 const FRONT_ROT = { // 正面轴 × 面朝方向 → rotation.y（世界 +X东/+Z南；+X 正面件 rot=罗盘角，±Z 正面件 rot=90+罗盘角——2026-11-28 修正：±Z 行 E/W 原值写反致 E/W 朝向镜像两天，勿回退）

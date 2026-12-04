@@ -151,7 +151,25 @@ for (const b of (site['停车位'] && site['停车位']['列表']) || []) {
     参数: { 长_m: Number(b['长_m']) || 5.5, 宽_m: Number(b['宽_m']) || 2.5 }, 托管: '引擎' })
 }
 
-park['摆件'] = props.filter((p) => !(String(p.id).startsWith('eng-park-') && ['路灯', '树', '长椅', '户外桌', '遮阳伞', '花箱', '指示牌', '停车位'].includes(p['类型'])))
+// ⑦ 景观构件：水池 / 土丘 / 坡道（位置为本版写死的意向点，后续可挪到场地数据里）
+const LANDMARKS = [
+  { 类型: '水池', x: -20, y: 15, rot: 0, 参数: { 直径_m: 6.0, 深_m: 0.45 } },
+  { 类型: '土丘', x: -56, y: 30, rot: 0, 参数: { 直径_m: 9.0, 高_m: 2.0 } }, // 西草坪（避开了 B/B1 包围盒）
+  { 类型: '土丘', x: 45, y: 8, rot: 0, 参数: { 直径_m: 11.0, 高_m: 2.4 } },
+  // B 东门台阶旁的无障碍坡道：建筑在西，坡道向东延伸并「向西升高」→ rot 270
+  { 类型: '坡道', x: -31.9, y: 37.4, rot: 270, 参数: { 长_m: 3.6, 宽_m: 1.4, 高_m: 0.45 } },
+]
+for (const L of LANDMARKS) {
+  // 景观构件允许贴建筑（坡道本就该接门口、水池土丘可做建筑前景观），故只挡 0.3m
+  if (inBuilding(L.x, L.y, 0.3) || onRoad(L.x, L.y)) continue
+  const rec = { 类型: L.类型, 位置: [L.x, L.y, 0.03], 参数: L.参数, 旋转: L.rot }
+  const fp = footprintOf(rec, SIZES)
+  if (!fp || out.some((o) => { const fo = footprintOf(o, SIZES); return fo && overlapsOf(fp, fo) })) continue
+  out.push({ id: `eng-park-${L.类型}-${out.length + 1}`, 名称: `${L.类型}${String(out.length + 1).padStart(2, '0')}`, 类型: L.类型,
+    位置: [L.x, L.y, 0.03], 旋转: L.rot, 参数: L.参数, 托管: '引擎' })
+}
+
+park['摆件'] = props.filter((p) => !(String(p.id).startsWith('eng-park-') && ['路灯', '树', '长椅', '户外桌', '遮阳伞', '花箱', '指示牌', '停车位', '水池', '土丘', '坡道'].includes(p['类型'])))
 park['摆件'].push(...out)
 const byType = out.reduce((m, p) => (m[p['类型']] = (m[p['类型']] || 0) + 1, m), {})
 console.log(`[园区总平面] 生成 ${out.length} 件`, JSON.stringify(byType), `（间距 灯${LAMP_GAP}/树${TREE_GAP}/凳${BENCH_GAP} m）`)
