@@ -7,7 +7,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
-SHOTS="01-park-overview,p1-plaza-eye,p2-road-eye,p3-entrance-eye"
+SHOTS="${PREVIEW_SHOTS:-01-park-overview,p1-plaza-eye,p2-road-eye,p3-entrance-eye,p4-road-night}"
 FAST=""
 for a in "$@"; do [ "$a" = "--fast" ] && FAST=1; done
 

@@ -282,7 +282,13 @@ function buildBuilding(id, spec, M) {
     const add = (key, g) => { g.applyMatrix4(m); put(key, g) }
     const isDoor = r.构件.includes('门')
     const frameKey = id === 'D' || id === 'E1' || id === 'E2' ? 'dark_frame' : 'frame'
-    const leafKey = r.构件.includes('木') ? 'wood' : r.构件.includes('玻璃') ? 'glass' : 'door'
+    let leafKey = r.构件.includes('木') ? 'wood' : r.构件.includes('玻璃') ? 'glass' : 'door'
+    if (!isDoor) { // 窗：确定性决定亮/暗（无随机源，同数据必得同结果）
+      let hsh = 0
+      const sig = `${id}|${r.立面}|${r.水平定位_m}`
+      for (let i = 0; i < sig.length; i++) hsh = (hsh * 31 + sig.charCodeAt(i)) % 100000
+      leafKey = hsh % 3 === 0 ? 'win_dim' : 'win_lit'
+    }
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
     leaf.translate(0, sill + h / 2, -0.055); add(leafKey, leaf)
@@ -545,6 +551,13 @@ function applyLampIntensity(k) {
     if (base !== undefined) li.intensity = base * k
   }
 }
+// 夜间亮窗倍率（k=0 白天全暗；k>0 夜里按 k 点亮，亮窗比暗窗强）
+function applyWindowGlow(k) {
+  const set = (m, v) => { if (m) m.emissiveIntensity = v }
+  set(window_mat_lit, 1.65 * k)
+  set(window_mat_dim, 0.30 * k)
+}
+let window_mat_lit = null, window_mat_dim = null
 // 灯罩自发光倍率：夜里提亮让灯罩成为唯一亮部（bloom 若启用也只该抓它）
 function applyLampGlow(k) {
   scene.traverse((o) => {
@@ -658,6 +671,14 @@ function createMaterials(spec) {
   M.room = new THREE.MeshStandardMaterial({ name: '房间', color: 0x8fb8dc, roughness: 0.85, transparent: true, opacity: 0.62 })
   M.corridor = new THREE.MeshStandardMaterial({ name: '走廊', color: 0xd8c49a, roughness: 0.85, transparent: true, opacity: 0.58 })
   M.ghost = new THREE.MeshStandardMaterial({ name: '透视壳', color: 0xaec6d8, roughness: 0.9, transparent: true, opacity: 0.13, depthWrite: false })
+  // 夜间亮窗（P61）：分「有人/无人」两档，白天 emissiveIntensity=0，夜里按倍率点亮
+  // 白天要像玻璃（半透明 + 微弱反光），夜里靠 emissive 发光——两者兼顾
+  const winMat = (name, opacity) => new THREE.MeshStandardMaterial({
+    name, color: 0x9fb8cc, roughness: 0.22, metalness: 0.06,
+    transparent: true, opacity, emissive: new THREE.Color(0xffd9a6), emissiveIntensity: 0,
+  })
+  M.win_lit = winMat('亮窗', 0.74)
+  M.win_dim = winMat('暗窗', 0.80)
   return M
 }
 
@@ -1784,6 +1805,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     // 会把它们抹成整屏雾（strength 0.02 即均值 +9；radius 0.0 与 0.3 结果完全相同）。参数解不掉，
     // 需先重做夜间光比。机制保留：__vena.fxTune({bloom:true, bloomClamp:1, bloomThreshold:0.8, bloomStrength:0.3})
     applyCeilEmissive(CEIL_EMIS_NIGHT) // 夜色：天棚不再自发光，只吃灯具直射
+    applyWindowGlow(1); applyWindowGlow(1) // 窗户点亮（两处调用点都覆盖）
     applyLampIntensity(NIGHT_LAMP_K) // 灯具照明降下来
     applyLampGlow(NIGHT_LAMP_EMIS_K) // 灯罩自发光提上去
     if (bloomClampPass) bloomClampPass.enabled = false
@@ -2265,6 +2287,7 @@ function buildScene(spec, glbMap) {
   curSun = sun; curHemi = hemi // 光线通道：日光预设/夜景模式需要句柄
 
   const M = createMaterials(spec)
+  window_mat_lit = M.win_lit || null; window_mat_dim = M.win_dim || null
   scene.add(buildSite(spec, M))
 
   const total = { n: 0, expected: (spec.门窗 && spec.门窗.记录.length) || 0 }
@@ -3185,9 +3208,9 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   console.log('[渲染器] 构建完成：', parts.join(' · '), '来源：' + sourceLabel)
   // 重建会重建材质/灯光，夜景光比与吊顶自发光必须按当前昼夜态重新施加（否则机位间状态不一致）
   if (nightMode) {
-    applyCeilEmissive(CEIL_EMIS_NIGHT); applyLampIntensity(NIGHT_LAMP_K); applyLampGlow(NIGHT_LAMP_EMIS_K)
+    applyCeilEmissive(CEIL_EMIS_NIGHT); applyLampIntensity(NIGHT_LAMP_K); applyLampGlow(NIGHT_LAMP_EMIS_K); applyWindowGlow(1)
   } else {
-    applyCeilEmissive(CEIL_EMIS_DAY); applyLampIntensity(1); applyLampGlow(1)
+    applyCeilEmissive(CEIL_EMIS_DAY); applyLampIntensity(1); applyLampGlow(1); applyWindowGlow(0)
   }
   applyFocus(false) // 重建后恢复当前聚焦层级的可见性与面板
 }
