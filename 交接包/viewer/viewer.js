@@ -2343,7 +2343,17 @@ function runParkTool(kind) {
   pushHistory()
   let label = ''
   try {
-    if (kind === 'parkplan') {
+    if (kind === 'parkall') {
+      // 顺序有依赖：台阶先生成（总平面靠它避让门口）→ 总平面 → 绿篱 →（可选）归一化
+      const st = ($('park-style') || {}).value || 'minimal'
+      const doNorm = !!($('park-all-norm') || {}).checked
+      const parts = []
+      const r1 = T.parkSteps(spec, rules); parts.push(`台阶 +${r1.生成}`)
+      const r2 = T.parkPlan(spec, rules); parts.push(`总平面 +${r2.生成}`)
+      const r3 = T.parkEdge(spec, rules, { style: st }); parts.push(r3.跳过 ? '绿篱跳过（该风格无边界围合）' : `绿篱 +${r3.生成}`)
+      if (doNorm) { const r4 = T.parkNormalize(spec, rules); parts.push(`归一化 ${r4.改动} 处`) }
+      label = `全园生成：${parts.join(' · ')}（园区共 ${(spec['园区']['摆件'] || []).length} 件）`
+    } else if (kind === 'parkplan') {
       const r = T.parkPlan(spec, rules, {})
       label = `总平面 +${r.生成} 件（园区共 ${r.总数}）`
     } else if (kind === 'parkedge') {
@@ -3063,6 +3073,8 @@ function renderPanel() {
     html += `<button class="op-add" data-kind="parkedge" title="按风格「边界围合.视线高度」沿场地四边布绿篱（建筑与路口自动断开）">🌿 生成边界围合</button>`
     html += `<button class="op-add" data-kind="parksteps" title="按「场地.入口台阶」规则在建筑入口生成台阶">🪜 生成入口台阶</button>`
     html += `<button class="op-add" data-kind="parknorm" title="园区摆件对齐模数 + 收进场地边界 + 两两重叠消解">📐 几何归一化</button>`
+    html += `<button class="op-add" data-kind="parkall" title="按 台阶 → 总平面 → 绿篱（→ 归一化）的顺序一次跑完，与逐项点击结果一致">🏞 一键全园生成</button>`
+    html += `<label class="chk" style="margin:6px 0"><input id="park-all-norm" type="checkbox"> 同时做几何归一化（会移动已有摆件）</label>`
     html += `<div class="sec">全园陈设</div>`
     html += `<div class="row edit"><span>风格</span><select data-kind="furnishallstyle" id="furnish-all-style"><option value="">按建筑风格分配</option>${parkStyles.map((x) => `<option value="${x}">${x}</option>`).join('')}</select></div>`
     html += `<button class="op-add" data-kind="furnishall" title="对全部建筑的全部楼层依次执行「一键陈设」（幂等，可撤销）">🏢 全园一键陈设</button>`
@@ -3196,7 +3208,7 @@ function applyPanelEdit(target) {
   if (!spec) return
   const kind = target.dataset.kind
   // 摆件操作：所有层级通用（含园区级）
-  if (['parkplan', 'parkedge', 'parksteps', 'parknorm'].includes(kind)) { runParkTool(kind); return }
+  if (['parkplan', 'parkedge', 'parksteps', 'parknorm', 'parkall'].includes(kind)) { runParkTool(kind); return }
   if (kind === 'furnishall') { runFurnishAll(($('furnish-all-style') || {}).value || ''); return }
   if (['propnav', 'propdel', 'propadd', 'propimp', 'propcmd', 'propgen', 'proptext', 'propnum', 'propcolor'].includes(kind)) { handlePropEdit(target, kind); return }
   if (kind === 'propaddsel' || kind === 'propcmdin' || kind === 'furnishstyle') return // 选择器/输入框自身不触发
