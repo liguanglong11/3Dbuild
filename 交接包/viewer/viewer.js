@@ -525,7 +525,7 @@ function roomGeoms(f, r, rooms) {
  * 有 纹理id 的表面按「房间尺寸 × uv重复」平铺（≈1m 基座）；仅 颜色 则单色哑光。无 空间材质 的房间保留默认半透明壳。 */
 // 吊顶补偿：半球光地面色照不亮朝下表面（默认 0x6a6a58 暗橄榄），给自发光抬升读出其本色。
 // 但夜景下整片天棚自发光会变成最大发光源（Bloom 一整屏雾的根因）——夜里必须压下去。
-const CEIL_EMIS_DAY = 0.5, CEIL_EMIS_NIGHT = 0.08
+const CEIL_EMIS_DAY = 0.34, CEIL_EMIS_NIGHT = 0.08
 function roomSurfaceMat(def, base, repW, repH, lift) {
   if (!def) return base
   const m = new THREE.MeshStandardMaterial({
@@ -537,7 +537,14 @@ function roomSurfaceMat(def, base, repW, repH, lift) {
   const texId = def['纹理id']
   if (texId && PROC_TEX_DEFS[texId]) {
     const uv = def['uv重复'] || [1, 1]
-    m.map = proceduralTexture(texId, { 重复: [repW * uv[0], repH * uv[1]] })
+    const rep = [repW * uv[0], repH * uv[1]]
+    m.map = proceduralTexture(texId, { 重复: rep })
+    // B1：同一份贴图定义派生法线/粗糙度——颜色之外还给出「受光」。法线强度可按房间覆盖（缺省 0.45）
+    m.normalMap = derivedTexture(texId, 'normal', rep)
+    m.roughnessMap = derivedTexture(texId, 'rough', rep)
+    const k = def['法线强度'] != null ? Number(def['法线强度']) : 0.16
+    if (m.normalMap) m.normalScale.set(k, k)
+    if (m.roughnessMap) m.roughness = 1.0 // 让贴图接管粗糙度（否则贴图值再乘一个系数，白做）
     m.color.set(0xffffff) // 同族贴纹接管底色
   }
   if (lift) { m.emissive = m.color.clone(); m.emissiveIntensity = nightMode ? CEIL_EMIS_NIGHT : CEIL_EMIS_DAY }
@@ -793,7 +800,9 @@ const procTexCache = new Map()
 function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
   const def = PROC_TEX_DEFS[id]
   if (!def) return null
-  const rep = opt.重复 || [1, 1]
+  // 重复量化到 0.5 步长：每个房间尺寸都不同，不量化会让纹理实例随房间数爆炸（×3 种贴图更严重）
+  const q = (v) => Math.max(0.5, Math.round(v * 2) / 2)
+  const rep = (opt.重复 || [1, 1]).map(q)
   const key = id + '|' + rep[0] + ',' + rep[1]
   if (procTexCache.has(key)) return procTexCache.get(key)
   const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S
@@ -841,6 +850,116 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
   tex.colorSpace = THREE.SRGBColorSpace
   tex.repeat.set(rep[0], rep[1])
   tex.anisotropy = 4
+  procTexCache.set(key, tex)
+  return tex
+}
+
+/* ---------- 高度场 → 法线/粗糙度（B1）----------
+ * 颜色贴图只改"颜色"，不改"受光"——所以墙面/地面看起来像印了木纹的纸。
+ * 这里从同一份 definition 生成 height 场，再由它派生 normalMap 与 roughnessMap，
+ * 让表面在侧光下有起伏、高光有碎裂。
+ * ⚠ 两个必须点：
+ *   ① normal/rough 贴图必须 NoColorSpace（写成 sRGB 会让光照方向整体错乱）；
+ *   ② Sobel 取样必须**环绕**（贴图是 RepeatWrapping，不环绕会在平铺接缝处留下直线）。 */
+function heightCanvas(id) {
+  const def = PROC_TEX_DEFS[id]
+  if (!def) return null
+  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S
+  const g = cv.getContext('2d'), TAU = Math.PI * 2
+  const rnd = mulberry32(def.seed * 7919 + 91) // 独立种子：与颜色贴图的序列解耦，改颜色不动高度
+  g.fillStyle = '#808080'; g.fillRect(0, 0, S, S)
+  const fam = def.family
+  if (fam === 'wood') {
+    const plank = 42
+    for (let px = 0; px < S; px += plank) {
+      g.fillStyle = 'rgba(0,0,0,.62)'; g.fillRect(px, 0, 3, S) // 板缝：最深
+      for (let i = 0; i < 14; i++) {
+        const gx = px + 3 + rnd() * (plank - 6)
+        g.strokeStyle = 'rgba(0,0,0,.16)'; g.lineWidth = 1 + rnd() * 1.4
+        g.beginPath(); g.moveTo(gx, -8)
+        for (let y = 0; y <= S + 8; y += 16) g.lineTo(gx + Math.sin(y * 0.045 + rnd() * 6) * 3.2, y)
+        g.stroke()
+      }
+    }
+  } else if (fam === 'stone') {
+    for (let i = 0; i < 420; i++) {
+      const r = 1 + rnd() * 3.2
+      g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.32)' : 'rgba(0,0,0,.32)'
+      g.beginPath(); g.arc(rnd() * S, rnd() * S, r, 0, TAU); g.fill()
+    }
+    for (let v = 0; v < 4; v++) {
+      g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 2; g.beginPath()
+      let vx = rnd() * S; g.moveTo(vx, 0)
+      for (let y = 0; y <= S; y += 32) { vx += (rnd() - 0.5) * 26; g.lineTo(vx, y) }
+      g.stroke()
+    }
+  } else if (fam === 'linen') {
+    for (let y = 0; y < S; y += 3) { g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(0, y, S, 1) }
+    for (let x = 0; x < S; x += 3) { g.fillStyle = 'rgba(255,255,255,.26)'; g.fillRect(x, 0, 1, S) }
+  } else if (fam === 'water') {
+    for (let i = 0; i < 22; i++) {
+      const r = 6 + i * 7.2
+      g.strokeStyle = 'rgba(255,255,255,' + Math.max(0.05, 0.30 - i * 0.01) + ')'; g.lineWidth = 2.4
+      g.beginPath(); g.arc(S / 2, S / 2, r, 0, TAU); g.stroke()
+    }
+  }
+  // 预模糊 1.2px：高度场里的单像素噪点在高重复平铺下会变成"沙砾"，模糊后只保留沟槽/纹路
+  const blur = document.createElement('canvas'); blur.width = blur.height = S
+  const bg = blur.getContext('2d')
+  bg.filter = 'blur(1.2px)'
+  bg.drawImage(cv, 0, 0)
+  return blur
+}
+
+function normalFromHeight(hcv, strength) {
+  const S = hcv.width
+  const src = hcv.getContext('2d').getImageData(0, 0, S, S).data
+  const out = new Uint8Array(S * S * 4)
+  const H = (x, y) => src[(((y % S) + S) % S * S + ((x % S) + S) % S) * 4] / 255 // 环绕取样
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const dx = (H(x + 1, y - 1) + 2 * H(x + 1, y) + H(x + 1, y + 1)) - (H(x - 1, y - 1) + 2 * H(x - 1, y) + H(x - 1, y + 1))
+      const dy = (H(x - 1, y + 1) + 2 * H(x, y + 1) + H(x + 1, y + 1)) - (H(x - 1, y - 1) + 2 * H(x, y - 1) + H(x + 1, y - 1))
+      let nx = -dx * strength, ny = -dy * strength, nz = 1
+      const len = Math.hypot(nx, ny, nz) || 1
+      nx /= len; ny /= len; nz /= len
+      const i = (y * S + x) * 4
+      out[i] = clamp255((nx * 0.5 + 0.5) * 255)
+      out[i + 1] = clamp255((ny * 0.5 + 0.5) * 255)
+      out[i + 2] = clamp255((nz * 0.5 + 0.5) * 255)
+      out[i + 3] = 255
+    }
+  }
+  return out
+}
+
+function roughFromHeight(hcv, lo, hi) {
+  const S = hcv.width
+  const src = hcv.getContext('2d').getImageData(0, 0, S, S).data
+  const out = new Uint8Array(S * S * 4)
+  for (let i = 0; i < S * S; i++) {
+    const h = src[i * 4] / 255                 // 高处（凸起）更光滑
+    const r = hi - h * (hi - lo)
+    out[i * 4] = out[i * 4 + 1] = out[i * 4 + 2] = clamp255(r * 255)
+    out[i * 4 + 3] = 255
+  }
+  return out
+}
+
+function derivedTexture(id, kind, repeat) {
+  const key = id + '|' + kind + '|' + repeat[0] + ',' + repeat[1]
+  if (procTexCache.has(key)) return procTexCache.get(key)
+  const hcv = heightCanvas(id)
+  if (!hcv) return null
+  const S = hcv.width
+  const isNormal = kind === 'normal'
+  const data = isNormal ? normalFromHeight(hcv, 2.6) : roughFromHeight(hcv, 0.55, 0.95)
+  const tex = new THREE.DataTexture(data, S, S, THREE.RGBAFormat, THREE.UnsignedByteType)
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.colorSpace = THREE.NoColorSpace // 关键：法线/粗糙度是数据不是颜色
+  tex.repeat.set(repeat[0], repeat[1])
+  tex.anisotropy = 4
+  tex.needsUpdate = true
   procTexCache.set(key, tex)
   return tex
 }
@@ -2767,6 +2886,54 @@ function walkUpdate(dt) {
 }
 
 // 应用聚焦状态：保留目标实体，其余高强度虚化，同步高亮框、相机、面板
+/* 窗光（B1 的配套）：只给**当前聚焦的房间**补一组"从窗侧射进来"的日光。
+ * 为什么需要：实测室内完全没有日光（只留日光时 p50=46），室内全靠半球光=纯环境光，
+ * 而法线贴图在纯环境光下几乎不产生明暗 → 材质再细也看不出来。给一点方向光，
+ * 法线、纹理、接触阴影才都能读出来。
+ * 只对聚焦房间生效：灯数可控（≤8 盏），离开房间即移除，不影响园区全景性能。 */
+let roomDaylights = []
+function clearRoomDaylights() {
+  for (const l of roomDaylights) { scene.remove(l); if (l.dispose) l.dispose() }
+  roomDaylights = []
+}
+function syncRoomDaylights() {
+  clearRoomDaylights()
+  if (nightMode || !fxEnabled || focus.level !== 'room') return
+  const spec = window.__venaSpec
+  if (!spec) return
+  const b = specB(spec)[focus.bid]
+  const fl = b && (b['楼层'] || [])[focus.fidx]
+  const r = fl && (fl['房间'] || [])[focus.ridx]
+  if (!r) return
+  const x0 = Number(r['定位_x_m']), y0 = Number(r['定位_y_m'])
+  const w = Number(r['宽_m']), d = Number(r['深_m'])
+  if (![x0, y0, w, d].every(Number.isFinite) || w < 1.2 || d < 1.2) return
+  const z = Number(fl['底标高_m']) || 0
+  const H = 1.75, INSET = 0.9
+  // 沿两条长边等距布灯（每 ~9m 一盏），总数封顶 8 盏
+  const longX = w >= d
+  const span = longX ? w : d
+  const n = Math.min(6, Math.max(2, Math.round(span / 11)))
+  const pts = []
+  for (let i = 0; i < n; i++) {
+    const t = (i + 0.5) / n
+    if (longX) {
+      const x = x0 + w * t
+      pts.push([x, y0 + INSET]); pts.push([x, y0 + d - INSET])
+    } else {
+      const y = y0 + d * t
+      pts.push([x0 + INSET, y]); pts.push([x0 + w - INSET, y])
+    }
+  }
+  for (const [px, py] of pts.slice(0, 6)) {
+    const L = new THREE.PointLight(0xfff2e2, 6.5, Math.max(8, Math.min(w, d) * 2.2), 1.8)
+    L.position.set(px, z + H, -py) // 世界坐标 = (x, z, -y)
+    L.castShadow = false
+    scene.add(L)
+    roomDaylights.push(L)
+  }
+}
+
 function applyFocus(moveCam) {
   const M = window.__venaM
   scene.traverse((o) => {
@@ -2793,6 +2960,7 @@ function applyFocus(moveCam) {
   }
   if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked
   syncLampVisibility() // 光线通道：下钻后点亮当前容器灯具（夜景模式）
+  syncRoomDaylights() // 窗光：只给当前聚焦房间补方向光（法线贴图与接触阴影才能读出来）
   walkDisable() // 室内漫游默认关闭，仅通过房间面板按钮进入
   const helpEl = $('help')
   if (helpEl) helpEl.textContent = focus.level === 'room' ? HELP_ROOM : HELP_ORBIT
