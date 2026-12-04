@@ -2934,6 +2934,31 @@ function syncRoomDaylights() {
   }
 }
 
+/* 阴影分区（A3）：太阳阴影贴图固定 4096² 铺满 ±160m 时，室内 texel 约 8cm，接触阴影糊成一片。
+ * 下钻到楼栋/房间后把阴影相机收缩到 ±24~60m，texel 降到 1~3cm；**同时必须把光源平移到聚焦目标附近**
+ * （只缩不放位置，焦点会掉出阴影相机范围，表现为"阴影突然消失"）。
+ * 方向保持不变：position = target + SUN_DIR·220，光源朝向不变 → 明暗关系不变，只提精度。 */
+const SUN_DIR = new THREE.Vector3(90, 130, 60).normalize()
+function syncSunShadow(center) {
+  if (!curSun) return
+  const size = focus.level === 'park' ? 160 : focus.level === 'building' ? 60 : 24
+  const c = curSun.shadow.camera
+  if (Math.abs(c.right - size) > 0.01) {
+    c.left = -size; c.right = size; c.top = size; c.bottom = -size
+    c.updateProjectionMatrix()
+  }
+  const t = center || new THREE.Vector3(0, 0, 0)
+  if (focus.level === 'park') {
+    curSun.target.position.set(0, 0, 0)
+    curSun.position.copy(SUN_DIR).multiplyScalar(220)
+  } else {
+    curSun.target.position.copy(t)
+    curSun.position.copy(t).addScaledVector(SUN_DIR, 220)
+  }
+  curSun.target.updateMatrixWorld()
+  curSun.shadow.needsUpdate = true
+}
+
 function applyFocus(moveCam) {
   const M = window.__venaM
   scene.traverse((o) => {
@@ -2961,6 +2986,15 @@ function applyFocus(moveCam) {
   if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked
   syncLampVisibility() // 光线通道：下钻后点亮当前容器灯具（夜景模式）
   syncRoomDaylights() // 窗光：只给当前聚焦房间补方向光（法线贴图与接触阴影才能读出来）
+  { // 阴影分区：把阴影相机收缩并跟到焦点
+    let ctr = null
+    const ft = focusTarget()
+    if (ft && focus.level !== 'park') {
+      const bb = new THREE.Box3().setFromObject(ft)
+      if (!bb.isEmpty()) ctr = bb.getCenter(new THREE.Vector3())
+    }
+    syncSunShadow(ctr)
+  }
   walkDisable() // 室内漫游默认关闭，仅通过房间面板按钮进入
   const helpEl = $('help')
   if (helpEl) helpEl.textContent = focus.level === 'room' ? HELP_ROOM : HELP_ORBIT
