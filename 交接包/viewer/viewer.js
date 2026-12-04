@@ -2332,6 +2332,39 @@ function runFurnish(style) {
     return res.placed
   })
 }
+// 操控台分区折叠（P71）：渲染后把每个 .sec 与它到下一个 .sec 之间的内容包成 .sec-body，
+// 点标题折叠/展开；状态按「分区标题」记在 localStorage，默认折叠（先看目录，再展开需要的那节）。
+function applySectionCollapse() {
+  const body = $('info-body')
+  if (!body) return
+  // 幂等：先把上次的包装还原（内容节点原样搬回）
+  for (const w of [...body.querySelectorAll('.sec-body')]) {
+    while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w)
+    w.remove()
+  }
+  const secs = [...body.children].filter((el) => el.classList.contains('sec'))
+  for (const [si, sec] of secs.entries()) {
+    const wrap = document.createElement('div')
+    wrap.className = 'sec-body'
+    let n = sec.nextElementSibling
+    while (n && !n.classList.contains('sec')) { const nx = n.nextElementSibling; wrap.appendChild(n); n = nx }
+    if (!wrap.firstChild) continue // 空分区不处理
+    body.insertBefore(wrap, sec.nextElementSibling)
+    const key = 'vena.sec.' + sec.textContent.trim().slice(0, 20)
+    const saved = localStorage.getItem(key)
+    // 默认：第一节展开（面板不至于空），其余折叠；用户手动设过就按用户的来
+    const collapsed = saved != null ? saved !== '0' : si > 0
+    sec.classList.toggle('collapsed', collapsed)
+    wrap.classList.toggle('hide', collapsed)
+    sec.addEventListener('click', () => {
+      const now = !sec.classList.contains('collapsed')
+      sec.classList.toggle('collapsed', now)
+      wrap.classList.toggle('hide', now)
+      localStorage.setItem(key, now ? '1' : '0')
+    })
+  }
+}
+
 // 园区工具（P69）：总平面 / 边界围合 / 入口台阶 / 几何归一化
 // 与 node CLI 共用 tools/park_tools.mjs（构建时内联为 window.ParkTools），保证 UI 与命令行结果一致
 function runParkTool(kind) {
@@ -3081,6 +3114,7 @@ function renderPanel() {
     if (selectedProp) { const fp = findProp(spec, selectedProp.loc, selectedProp.pid); if (fp) html += propEditorHTML(fp.rec); else selectedProp = null }
     html += propSectionHTML({ level: 'park' })
     $('info-body').innerHTML = html
+    applySectionCollapse()
     info.style.display = 'block'
     return
   }
@@ -3192,6 +3226,7 @@ function renderPanel() {
   }
   html += propSectionHTML(currentLoc())
   $('info-body').innerHTML = html
+  applySectionCollapse()
   info.style.display = 'block'
 }
 

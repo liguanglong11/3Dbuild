@@ -235,7 +235,13 @@ const html = `<!DOCTYPE html>
     backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(0,0,0,.25); }
   #info-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
   #info .sec { margin: 10px 0 4px; font-weight: 700; font-size: 12px; color: #7fb0e0;
-    border-bottom: 1px solid rgba(127,176,224,.35); padding-bottom: 3px; }
+    border-bottom: 1px solid rgba(127,176,224,.35); padding-bottom: 3px;
+    cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; }
+  #info .sec:hover { color: #a8d0f5; }
+  #info .sec::after { content: '▾'; font-size: 10px; opacity: .65; transition: transform .15s; }
+  #info .sec.collapsed::after { transform: rotate(-90deg); }
+  #info .sec-body { padding-top: 2px; }
+  #info .sec-body.hide { display: none; }
   #info .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 0;
     border-bottom: 1px dashed rgba(255,255,255,.12); }
   #info .row span { color: #a9b8cc; flex-shrink: 0; }
