@@ -766,6 +766,18 @@ const STEPS = [
   { cx: -3.7274, cz: -48.8686, width: 2.6, dir: [0, 1] },
   { cx: 14.8468, cz: -48.8686, width: 2.9, dir: [0, 1] },
 ]
+/* 平面世界 UV（C 档续）：把 uv 按世界坐标 x/z 重算为 (x/tile, z/tile)。
+ * 场地是许多不同尺寸的盒子合并成的，若沿用 BoxGeometry 的 0..1 UV，贴图密度会随地块大小乱跳。 */
+function planarUV(geom, tile) {
+  const pos = geom.attributes.position
+  const uv = geom.attributes.uv
+  if (!pos || !uv) return
+  for (let i = 0; i < pos.count; i++) {
+    uv.setXY(i, pos.getX(i) / tile, pos.getZ(i) / tile)
+  }
+  uv.needsUpdate = true
+}
+
 function buildSite(spec, M) {
   const group = new THREE.Group()
   group.name = '场地'
@@ -795,7 +807,10 @@ function buildSite(spec, M) {
   }
   for (const key of Object.keys(buckets)) {
     const mesh = mergeToMesh(buckets[key], M[key])
-    if (mesh) { mesh.name = '场地 · ' + key; mesh.userData.isSite = true; group.add(mesh) }
+    if (mesh) {
+      planarUV(mesh.geometry, 2.0) // 世界尺度 UV：每 2m 一个贴图周期，避免各块地面砖大小不一
+      mesh.name = '场地 · ' + key; mesh.userData.isSite = true; group.add(mesh)
+    }
   }
   return group
 }
@@ -817,6 +832,19 @@ function createMaterials(spec) {
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
+  // 室外地面贴图（C 档续）：沥青/草地/铺装此前是纯色，是大面积"平板"——户外机位微对比低的主因。
+  // UV 由 buildSite 里的 planarUV 按世界坐标生成，所以这里 repeat 固定 [1,1]。
+  const groundTex = { asphalt: 'tex.asphalt', grass: 'tex.grass', concrete: 'tex.paving' }
+  for (const [mk, tid] of Object.entries(groundTex)) {
+    const m = M[mk]
+    if (!m || !PROC_TEX_DEFS[tid]) continue
+    m.map = proceduralTexture(tid, { 重复: [1, 1] })
+    m.normalMap = derivedTexture(tid, 'normal', [1, 1])
+    m.roughnessMap = derivedTexture(tid, 'rough', [1, 1])
+    if (m.normalMap) m.normalScale.set(0.22, 0.22)
+    m.roughness = 1.0
+    m.color.set(0xffffff)
+  }
   // 楼层/房间相关材质
   M.room = new THREE.MeshStandardMaterial({ name: '房间', color: 0x8fb8dc, roughness: 0.85, transparent: true, opacity: 0.62 })
   M.corridor = new THREE.MeshStandardMaterial({ name: '走廊', color: 0xd8c49a, roughness: 0.85, transparent: true, opacity: 0.58 })
@@ -882,6 +910,9 @@ const PROC_TEX_DEFS = {
   'tex.linen':  { 名称: '亚麻布纹', family: 'linen', seed: 37, base: '#cfc4ae', dark: '#b3a78d' },
   'tex.stone':  { 名称: '水磨石', family: 'stone', seed: 51, base: '#9aa0a4', dark: '#6f7478' },
   'tex.water':  { 名称: '水波', family: 'water', seed: 67, base: '#3f7d9c', dark: '#2e5f78' },
+  'tex.asphalt':{ 名称: '沥青', family: 'asphalt', seed: 83, base: '#777b7c', dark: '#5d6162' },
+  'tex.grass':  { 名称: '草地', family: 'grass',   seed: 97, base: '#70865a', dark: '#5a6e47' },
+  'tex.paving': { 名称: '铺装', family: 'paving',  seed: 113, base: '#b7b0a3', dark: '#8f887c' },
 }
 const procTexCache = new Map()
 function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
@@ -924,6 +955,48 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
       let vx = R() * S; g.moveTo(vx, 0)
       for (let y = 0; y <= S; y += 32) { vx += (R() - 0.5) * 26; g.lineTo(vx, y) }
       g.stroke() }
+  } else if (def.family === 'asphalt') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    for (let i = 0; i < 2600; i++) { // 骨料颗粒
+      g.fillStyle = R() < 0.5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.07)'
+      g.fillRect(R() * S, R() * S, 1 + R() * 2, 1 + R() * 2)
+    }
+    for (let i = 0; i < 5; i++) { // 细裂纹
+      g.strokeStyle = 'rgba(30,32,33,.35)'; g.lineWidth = 1
+      let x = R() * S, y = R() * S
+      g.beginPath(); g.moveTo(x, y)
+      for (let k = 0; k < 7; k++) { x += (R() - 0.5) * 40; y += (R() - 0.5) * 40; g.lineTo(x, y) }
+      g.stroke()
+    }
+  } else if (def.family === 'grass') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    for (let i = 0; i < 900; i++) { // 深浅草簇
+      const r = 3 + R() * 9
+      g.fillStyle = R() < 0.5 ? 'rgba(140,160,110,.16)' : 'rgba(70,90,55,.18)'
+      g.beginPath(); g.arc(R() * S, R() * S, r, 0, TAU); g.fill()
+    }
+    for (let i = 0; i < 1400; i++) { // 草叶
+      g.strokeStyle = R() < 0.5 ? 'rgba(150,170,120,.28)' : 'rgba(60,80,45,.30)'
+      g.lineWidth = 1
+      const x0 = R() * S, y0 = R() * S
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (R() - 0.5) * 4, y0 - 2 - R() * 4); g.stroke()
+    }
+  } else if (def.family === 'paving') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    const slab = 64 // 4×4 板，接缝清晰
+    for (let x = 0; x < S; x += slab) {
+      for (let y = 0; y < S; y += slab) {
+        g.fillStyle = 'rgba(' + (170 + R() * 22 | 0) + ',' + (164 + R() * 22 | 0) + ',' + (150 + R() * 20 | 0) + ',.55)'
+        g.fillRect(x + 1, y + 1, slab - 2, slab - 2)
+        for (let k = 0; k < 60; k++) {
+          g.fillStyle = R() < 0.5 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.06)'
+          g.fillRect(x + 1 + R() * (slab - 2), y + 1 + R() * (slab - 2), 2, 2)
+        }
+      }
+    }
+    g.strokeStyle = 'rgba(70,66,60,.45)'; g.lineWidth = 2
+    for (let x = 0; x <= S; x += slab) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, S); g.stroke() }
+    for (let y = 0; y <= S; y += slab) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
   } else if (def.family === 'water') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
     for (let i = 0; i < 22; i++) { const r = 6 + i * 7.2, a = 0.16 - i * 0.006
@@ -983,6 +1056,25 @@ function heightCanvas(id) {
   } else if (fam === 'linen') {
     for (let y = 0; y < S; y += 3) { g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(0, y, S, 1) }
     for (let x = 0; x < S; x += 3) { g.fillStyle = 'rgba(255,255,255,.26)'; g.fillRect(x, 0, 1, S) }
+  } else if (fam === 'asphalt') {
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.12)'
+      g.fillRect(rnd() * S, rnd() * S, 1 + rnd() * 2, 1 + rnd() * 2)
+    }
+  } else if (fam === 'grass') {
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.12)'
+      g.beginPath(); g.arc(rnd() * S, rnd() * S, 3 + rnd() * 9, 0, TAU); g.fill()
+    }
+  } else if (fam === 'paving') {
+    const slab = 64
+    for (let x = 0; x < S; x += slab) for (let y = 0; y < S; y += slab) {
+      g.fillStyle = 'rgba(0,0,0,' + (0.05 + rnd() * 0.05) + ')'
+      g.fillRect(x + 1, y + 1, slab - 2, slab - 2)
+    }
+    g.strokeStyle = 'rgba(0,0,0,.85)'; g.lineWidth = 3
+    for (let x = 0; x <= S; x += slab) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, S); g.stroke() }
+    for (let y = 0; y <= S; y += slab) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
   } else if (fam === 'water') {
     for (let i = 0; i < 22; i++) {
       const r = 6 + i * 7.2
