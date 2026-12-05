@@ -502,7 +502,7 @@ function roomGeoms(f, r, rooms) {
         wall.push(...parts.wall); frame.push(...parts.frame); leaf.push(...parts.leaf)
       }
     }
-    return { floor, wall, ceil, frame, leaf }
+    return { floor, wall, ceil, frame, leaf, skirt: [] }
   }
   // 房间四面墙，门所在墙开洞（带门框 + 门板）
   const door = roomDoorSpec(r, rooms)
@@ -518,7 +518,38 @@ function roomGeoms(f, r, rooms) {
     place(parts.wall, sdef); place(parts.frame, sdef); place(parts.leaf, sdef)
     wall.push(...parts.wall); frame.push(...parts.frame); leaf.push(...parts.leaf)
   }
-  return { floor, wall, ceil, frame, leaf }
+  // 踢脚线（C 档收边）：沿四壁内侧一圈，高 0.12、厚 0.028；门所在墙按住门洞宽度断开。
+  // 这是"真实几何细节"——贴图补不了墙角的那道线，它同时提供明暗转折与尺度参照。
+  const skirt = []
+  const SK_H = 0.12, SK_T = 0.028
+  for (const sdef of sides) {
+    const half = sdef.len / 2
+    let segs = [[-half, half]]
+    if (door.side === sdef.side) {
+      const c0 = door.c - sdef.mid
+      const g0 = Math.max(-half, c0 - door.w / 2), g1 = Math.min(half, c0 + door.w / 2)
+      segs = []
+      if (g0 > -half + 0.06) segs.push([-half, g0])
+      if (g1 < half - 0.06) segs.push([g1, half])
+    }
+    for (const [s0, s1] of segs) {
+      const L = s1 - s0
+      if (L < 0.12) continue
+      const mid = (s0 + s1) / 2
+      let cx, cz
+      if (sdef.side === 'S' || sdef.side === 'N') {
+        cx = sdef.cx + mid
+        cz = sdef.cz + (sdef.side === 'S' ? -(t / 2 + SK_T / 2) : (t / 2 + SK_T / 2))
+      } else {
+        cz = sdef.cz - mid // 世界 z 与规格 y 反向
+        cx = sdef.cx + (sdef.side === 'W' ? (t / 2 + SK_T / 2) : -(t / 2 + SK_T / 2))
+      }
+      const g = sdef.rot ? new THREE.BoxGeometry(SK_T, SK_H, L) : new THREE.BoxGeometry(L, SK_H, SK_T)
+      g.translate(cx, y + SK_H / 2, cz)
+      skirt.push(g)
+    }
+  }
+  return { floor, wall, ceil, frame, leaf, skirt }
 }
 
 /* 空间材质通道：房间记录.空间材质（引擎幂等写入，含走廊）→ 地板/墙体/吊顶三件各自的表面材质。
@@ -602,6 +633,7 @@ function buildRooms(id, spec, M) {
         [parts.floor, roomSurfaceMat(surf && surf['地面'], baseMat, r.宽_m, r.深_m), '', 'roomFloor'],
         [parts.wall, roomSurfaceMat(surf && surf['墙面'], baseMat, Math.max(r.宽_m, r.深_m), wallH), '', 'roomWall'],
         [parts.ceil, roomSurfaceMat(surf && surf['吊顶'], baseMat, r.宽_m, r.深_m, true), '', 'roomCeil'],
+        [parts.skirt || [], M.skirt, '', 'roomSkirt'],
         [parts.frame, M.frame, 'frame'],
         [parts.leaf, M.wood, 'leaf'],
       ]
@@ -730,6 +762,7 @@ function createMaterials(spec) {
   }
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
+  M.skirt = new THREE.MeshStandardMaterial({ name: '踢脚线', color: 0x6b5a48, roughness: 0.62, metalness: 0.02 })
   // 楼层/房间相关材质
   M.room = new THREE.MeshStandardMaterial({ name: '房间', color: 0x8fb8dc, roughness: 0.85, transparent: true, opacity: 0.62 })
   M.corridor = new THREE.MeshStandardMaterial({ name: '走廊', color: 0xd8c49a, roughness: 0.85, transparent: true, opacity: 0.58 })
