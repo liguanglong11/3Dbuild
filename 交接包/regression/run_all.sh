@@ -4,7 +4,9 @@
 #       REG_BASELINE=mac bash regression/run_all.sh   # 用 Mac 2560×1440 基线集比对
 #   --skip-apply      跳过引擎重应用（只改了渲染器/朝向表时用）
 #   --save-baseline   把本轮采集存档为新基线（确认差异是预期变更后用；主套件与 orient 套件同时生效）
-#   --fast            快闸门：引擎重应用 → 重建 → orient 数值闸门（headless，无需人工粘贴，约 40s）
+#   --fast            快闸门：引擎重应用 → 重建 → orient 数值闸门（headless，约 40s）
+#   --paste           全量模式改回「人工粘贴」（默认已改为 headless，一般不需要）
+#   --no-orient       跳过 orient 子套件（迭代期快速跑主套件用）
 #                     只验「朝向表/引擎/构建」没坏，不验像素；提交前随手跑，真基线仍走全量的像素套件。
 # 中段需人工配合：脚本提示后，在渲染器页面内粘贴对应采集 JS（regression/capture.js → regression/orient_matrix/capture_orient.js），
 #   脚本自动轮询 <产物目录> 产物（.raw 原始字节 + .b64 文本信标）并继续；180s 超时则该相位标记 TIMEOUT；
@@ -20,6 +22,13 @@ ROOT=$PWD
 SKIP_APPLY=0
 SAVE_BASE=""
 FAST=0
+PASTE=0; NO_ORIENT=0
+for a in "$@"; do
+  case "$a" in
+    --paste) PASTE=1 ;;
+    --no-orient) NO_ORIENT=1 ;;
+  esac
+done
 for a in "$@"; do
   case "$a" in
     --skip-apply) SKIP_APPLY=1 ;;
@@ -149,35 +158,60 @@ wait_artifacts() { # $1=期望产物总数（.raw+.b64）  $2=超时秒
   return 1
 }
 
-# ---- ④ 主套件：15 机位像素对比 ----
+# ---- ④ 主套件：机位像素对比（默认 headless，--paste 回退人工粘贴）----
 MAIN_RC=0
 say "④ 主套件（正式 JSON 机位）"
-rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
-echo "  → 请在渲染器页面内粘贴 regression/capture.js 全文（约 25s），脚本自动等待产物"
+rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64 "$REG_ARTIFACTS"/orient-thetas.* "$REG_ARTIFACTS"/__caperror.b64
 N_MAIN=$(python3 -c "import json;print(len(json.load(open('regression/shots.json'))['shots']))")
-if wait_artifacts "$N_MAIN" 180; then
-  python3 regression/diff.py $SAVE_BASE || MAIN_RC=$?
-  [ $MAIN_RC -eq 0 ] || echo "  （主套件有差异：先目检 regression/baseline/diff-*.png 判断是预期变更还是回归）"
+if [ $PASTE -eq 1 ]; then
+  echo "  → 请在渲染器页面内粘贴 regression/capture.js 全文（约 25s），脚本自动等待产物"
+  if wait_artifacts "$N_MAIN" 180; then
+    python3 regression/diff.py $SAVE_BASE || MAIN_RC=$?
+    [ $MAIN_RC -eq 0 ] || echo "  （主套件有差异：先目检 regression/baseline/diff-*.png 判断是预期变更还是回归）"
+  else
+    rc=$?
+    [ $rc -eq 2 ] && MAIN_RC=2 || { echo "  TIMEOUT：未等到 $N_MAIN 个产物"; MAIN_RC=1; }
+  fi
 else
-  rc=$?
-  [ $rc -eq 2 ] && MAIN_RC=2 || { echo "  TIMEOUT：未等到 $N_MAIN 个产物"; MAIN_RC=1; }
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/../.pw-browsers}"
+  echo "  → headless 采集 $N_MAIN 机位（约 60~90 分钟，无需人工粘贴）"
+  if node regression/headless/driver.mjs main; then
+    python3 regression/diff.py $SAVE_BASE || MAIN_RC=$?
+    [ $MAIN_RC -eq 0 ] || echo "  （主套件有差异：先目检 regression/baseline/diff-*.png 判断是预期变更还是回归）"
+  else
+    echo "  ✗ headless 驱动失败（检查 playwright 浏览器 / 8937 / 8938）"; MAIN_RC=1
+  fi
 fi
 
-# ---- ⑤ 子套件：orient_matrix 双闸门 ----
+# ---- ⑤ 子套件：orient_matrix 双闸门（默认 headless）----
 ORIENT_RC=0
-say "⑤ orient_matrix（朝向矩阵）"
-rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
-echo "  → 请在渲染器页面内粘贴 regression/orient_matrix/capture_orient.js 全文（约 30s）"
-if wait_artifacts 15 180; then
-  python3 regression/orient_matrix/check.py $SAVE_BASE || ORIENT_RC=$?
+if [ $NO_ORIENT -eq 1 ]; then
+  say "⑤ orient_matrix（--no-orient：跳过）"
 else
-  rc=$?
-  [ $rc -eq 2 ] && ORIENT_RC=2 || { echo "  TIMEOUT：未等到 15 个产物"; ORIENT_RC=1; }
+  say "⑤ orient_matrix（朝向矩阵）"
+  if [ $PASTE -eq 1 ]; then
+    rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/*.b64
+    echo "  → 请在渲染器页面内粘贴 regression/orient_matrix/capture_orient.js 全文（约 30s）"
+    if wait_artifacts 15 180; then
+      python3 regression/orient_matrix/check.py $SAVE_BASE || ORIENT_RC=$?
+    else
+      rc=$?
+      [ $rc -eq 2 ] && ORIENT_RC=2 || { echo "  TIMEOUT：未等到 15 个产物"; ORIENT_RC=1; }
+    fi
+  else
+    export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/../.pw-browsers}"
+    echo "  → headless 采集朝向矩阵（108 件，约 15 分钟）"
+    if node regression/headless/driver.mjs orient; then
+      python3 regression/orient_matrix/check.py $SAVE_BASE || ORIENT_RC=$?
+    else
+      echo "  ✗ headless 朝向采集失败"; ORIENT_RC=1
+    fi
+  fi
 fi
 
 # ---- 汇总 ----
 say "汇总"
-printf '  主套件 21 机位：%s\n' "$([ $MAIN_RC -eq 0 ] && echo PASS || echo "FAIL($MAIN_RC)")"
+printf '  主套件 %s 机位：%s\n' "$N_MAIN" "$([ $MAIN_RC -eq 0 ] && echo PASS || echo "FAIL($MAIN_RC)")"
 printf '  orient_matrix：  %s\n' "$([ $ORIENT_RC -eq 0 ] && echo PASS || echo "FAIL($ORIENT_RC)")"
 if [ $MAIN_RC -eq 0 ] && [ $ORIENT_RC -eq 0 ]; then
   echo "  → 全部 PASS"; exit 0
