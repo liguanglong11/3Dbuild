@@ -109,3 +109,25 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 - **三道快闸门**：朝向表一致性（自动修）、托管契约自测、108 件朝向数值闸门。
 - **户外快速预览** `regression/preview.sh [--fast]`：4–8 分钟出 PNG，迭代期用它，**不要**用它存基线（P55 踩过：过滤态页面上下文不同，会把基线存坏）。
 - 完整交付口径见 **`交付说明.md`**；最新变更与踩坑见 **`待办.md` P52–P65**。
+
+---
+
+## 八、2026-12-06 磁盘迁移：容器可写层 → NAS 宿主盘
+
+**为什么**：项目原本在 DSH 容器的可写层（`/root/3D建模`），**容器重建即丢失**。
+
+**现在在哪**：`/host/dsh/apps/3D建模`（容器内 `/host` = 宿主 `/vol1/1000`），原路径用符号链接接回：
+
+```
+/root/3D建模 -> /host/dsh/apps/3D建模
+```
+
+**迁移方式**（与 MAICUT 同款）：`cp -a` 全量复制 → 文件数/大小/git 状态三重校验 → `mv` 原目录为 `.bak` → 建 symlink → 验证 → 删除 `.bak`。
+
+**验证记录**：复制后两边 **15365 文件 / 2.1G 完全一致**；`git status` 两边一致；快闸门五道 PASS（在 `/host/dsh/apps/3D建模` 上实跑）。
+
+**两个必须记住的坑**：
+1. **宿主盘会把权限位翻译成 700/755**，导致 `git status` 把近 500 个文件报成 mode change。处置：该仓库设 `git config core.fileMode false`（内容级比较仍然有效）。**如果哪天 git 突然报一大堆文件被修改，先看是不是 mode 而非内容**。
+2. 项目里写死的 `/root/3D建模/...`（尤其是 `PLAYWRIGHT_BROWSERS_PATH=/root/3D建模/.pw-browsers`）**靠 symlink 继续可用**。容器重建后若 symlink 丢失，要么重建链接 `ln -s /host/dsh/apps/3D建模 /root/3D建模`，要么把这些硬编码路径改成 `/host/dsh/apps/3D建模`。
+
+**相关注意**：宿主用户 `MartinNas`（uid 1000）直接改文件可能遇到 root 属主，必要时 `chown -R 1000:1001`。`.dsh-created-plugins/` 可忽略（真正注册的插件在 `~/.dsh/profiles/web/created-plugins/`）。
