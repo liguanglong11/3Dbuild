@@ -1,5 +1,6 @@
 // 本机目检用：按 regression/shots.json 的固定机位截图（不比对基线，只为看图/对比画质改动）
-// 用法：PLAYWRIGHT_BROWSERS_PATH=/root/3D建模/.pw-browsers node regression/headless/preview.mjs <outdir> [机位名...]
+// 用法：PLAYWRIGHT_BROWSERS_PATH=../.pw-browsers node regression/headless/preview.mjs <outdir> [机位名...]
+//       （preview.sh 会自动设好该变量；项目已迁到 /host/dsh/apps/3D建模，勿写死 /root 绝对路径）
 // 前置：8937 静态服务已起（python3 -m http.server 8937）
 import { chromium } from 'playwright'
 import { readFileSync, mkdirSync } from 'node:fs'

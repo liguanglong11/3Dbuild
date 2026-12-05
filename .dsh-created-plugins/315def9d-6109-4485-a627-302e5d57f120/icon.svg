@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="GLB preview">
+  <g fill="none" stroke="#5b7ea6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M18 4.5 L30 11.3 L18 18.1 L6 11.3 Z" fill="#5b7ea6" fill-opacity="0.16"/>
+    <path d="M6 11.3 L18 18.1 L18 31.5 L6 24.7 Z"/>
+    <path d="M30 11.3 L18 18.1 L18 31.5 L30 24.7 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A workspace building model shown as an isometric block study beside an orbit control">
+  <g opacity="0.95">
+    <path d="M312 40 L532 148 L312 256 L92 148 Z" fill="#6b8fb8" fill-opacity="0.10" stroke="#6b8fb8" stroke-opacity="0.30" stroke-width="1.5"/>
+    <ellipse cx="322" cy="252" rx="118" ry="20" fill="#1d2b3a" fill-opacity="0.14"/>
+
+    <g>
+      <path d="M312 84 L416 136 L312 188 L208 136 Z" fill="#a8c4dd"/>
+      <path d="M208 136 L312 188 L312 246 L208 194 Z" fill="#4a6b8f"/>
+      <path d="M416 136 L312 188 L312 246 L416 194 Z" fill="#6b8fb8"/>
+    </g>
+
+    <g>
+      <path d="M312 110 L360 134 L312 158 L264 134 Z" fill="#c3d7ea"/>
+      <path d="M264 134 L312 158 L312 200 L264 176 Z" fill="#587a9e"/>
+      <path d="M360 134 L312 158 L312 200 L360 176 Z" fill="#7ea2c4"/>
+    </g>
+
+    <g fill="none" stroke="#7f9db9" stroke-width="1.4" stroke-opacity="0.85">
+      <path d="M232 200 L232 168 L272 148"/>
+      <path d="M392 206 L392 174 L352 154"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#7f9db9" stroke-width="2" stroke-linecap="round">
+    <path d="M508 132 A96 58 0 0 1 528 190"/>
+    <path d="M528 190 L519 176 M528 190 L541 182"/>
+  </g>
+  <circle cx="508" cy="132" r="4" fill="#7f9db9"/>
+</svg>

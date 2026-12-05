@@ -130,4 +130,17 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 1. **宿主盘会把权限位翻译成 700/755**，导致 `git status` 把近 500 个文件报成 mode change。处置：该仓库设 `git config core.fileMode false`（内容级比较仍然有效）。**如果哪天 git 突然报一大堆文件被修改，先看是不是 mode 而非内容**。
 2. 项目里写死的 `/root/3D建模/...`（尤其是 `PLAYWRIGHT_BROWSERS_PATH=/root/3D建模/.pw-browsers`）**靠 symlink 继续可用**。容器重建后若 symlink 丢失，要么重建链接 `ln -s /host/dsh/apps/3D建模 /root/3D建模`，要么把这些硬编码路径改成 `/host/dsh/apps/3D建模`。
 
+**已消除对 symlink 的硬编码依赖（2026-12-06 追加）**：全仓代码里已无 `/root/3D建模` 绝对路径——
+- `regression/run_all.sh` / `preview.sh`：`PLAYWRIGHT_BROWSERS_PATH` 默认取 `$ROOT/../.pw-browsers`（脚本自身位置推导）。
+- `test_vena_demo.mjs`、`砚坪乐/tools/test_renderer.mjs`：改为 `path.resolve(import.meta.url 的目录, …)` 推导项目根，并在 import 前用 `process.env.PLAYWRIGHT_BROWSERS_PATH ||= <项目>/.pw-browsers` 自举（配合 `await import('playwright')`）。
+- 这些脚本原先写死 `file:///root/3D建模/交接包/维纳乐园_离线渲染器.html`，**渲染器改名后已整体失效**，一并改为 `交接包/MAIBuild.html`。
+- 验证：`env -u PLAYWRIGHT_BROWSERS_PATH bash regression/preview.sh --fast` 正常出图；`node test_vena_demo.mjs` 正常（构建 469ms / 首帧 560ms）。
+
+**路径速查**：
+
+| 视角 | 路径 |
+|---|---|
+| 容器内 | `/host/dsh/apps/3D建模`（或经 symlink `/root/3D建模`） |
+| 宿主 NAS | `/vol1/1000/dsh/apps/3D建模` |
+
 **相关注意**：宿主用户 `MartinNas`（uid 1000）直接改文件可能遇到 root 属主，必要时 `chown -R 1000:1001`。`.dsh-created-plugins/` 可忽略（真正注册的插件在 `~/.dsh/profiles/web/created-plugins/`）。

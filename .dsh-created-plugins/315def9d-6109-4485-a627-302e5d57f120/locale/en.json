@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GLB preview",
+    "description": "Open a workspace GLB 3D model in its own page and look at it without changing any file. Pick the page from the GLB preview row in the left sidebar: it starts from 新项目/out/B02_建筑.glb, and the path field or the Choose .glb list opens any other .glb in the workspace. Drag to orbit, scroll or use Zoom in / Zoom out to change the distance, and Reset view returns to the framed default. Reads only: the plugin never writes, moves, uploads, or re-saves a model. Textures, skinning, and animation are not drawn, and models that require a compression extension such as Draco or Meshopt are refused with a message instead of being shown wrong.",
+    "detail": "docs/DETAIL.md"
+  }
+}

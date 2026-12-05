@@ -1,0 +1,341 @@
+{
+  "version": 2,
+  "font-faces": [
+    [
+      "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "DejaVu Sans",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "DejaVu Sans",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+      "DejaVu Sans Mono",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+      "DejaVu Sans Mono",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+      "DejaVu Serif",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+      "DejaVu Serif",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeMono.ttf",
+      "FreeMono",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf",
+      "FreeMono",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf",
+      "FreeMono",
+      "Bold Oblique",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf",
+      "FreeMono",
+      "Oblique",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+      "FreeSans",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+      "FreeSans",
+      "Bold",
+      600,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf",
+      "FreeSans",
+      "Bold Oblique",
+      600,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf",
+      "FreeSans",
+      "Oblique",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSerif.ttf",
+      "FreeSerif",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf",
+      "FreeSerif",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf",
+      "FreeSerif",
+      "Bold Italic",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf",
+      "FreeSerif",
+      "Italic",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+      "Liberation Mono",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf",
+      "Liberation Mono",
+      "Bold Italic",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf",
+      "Liberation Mono",
+      "Italic",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+      "Liberation Mono",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+      "Liberation Sans",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "Liberation Sans",
+      "Bold Italic",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf",
+      "Liberation Sans",
+      "Italic",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+      "Liberation Sans",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf",
+      "Liberation Sans Narrow",
+      "Bold",
+      700,
+      3
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSansNarrow-BoldItalic.ttf",
+      "Liberation Sans Narrow",
+      "Bold Italic",
+      700,
+      3
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Italic.ttf",
+      "Liberation Sans Narrow",
+      "Italic",
+      400,
+      3
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Regular.ttf",
+      "Liberation Sans Narrow",
+      "Regular",
+      400,
+      3
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+      "Liberation Serif",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf",
+      "Liberation Serif",
+      "Bold Italic",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+      "Liberation Serif",
+      "Italic",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "Liberation Serif",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+      "Noto Color Emoji",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/unifont/unifont_sample.ttf",
+      "Unifont Sample",
+      "Medium",
+      500,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+      "WenQuanYi Zen Hei",
+      "Regular",
+      500,
+      5
+    ],
+    [
+      "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
+      "IPAGothic",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+      "IPAGothic",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf",
+      "IPAPGothic",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf",
+      "Loma",
+      "Bold",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/tlwg/Loma-BoldOblique.otf",
+      "Loma",
+      "BoldOblique",
+      700,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/tlwg/Loma-Oblique.otf",
+      "Loma",
+      "Oblique",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/tlwg/Loma.otf",
+      "Loma",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/unifont/unifont.otf",
+      "Unifont",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/unifont/unifont_csur.otf",
+      "Unifont CSUR",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/unifont/unifont_jp.otf",
+      "Unifont-JP",
+      "Regular",
+      400,
+      5
+    ],
+    [
+      "/usr/share/fonts/opentype/unifont/unifont_upper.otf",
+      "Unifont Upper",
+      "Regular",
+      400,
+      5
+    ]
+  ]
+}
