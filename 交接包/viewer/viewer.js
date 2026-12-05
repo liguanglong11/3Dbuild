@@ -2126,8 +2126,8 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     if (bloomPass) bloomPass.enabled = fxEnabled && heavyReady // 选择性辉光：只有灯罩进 bloom
   } else {
     const k = (preset && preset['日光色温_K']) || 5500
-    curSun.color.copy(kelvinToColor(k)); curSun.intensity = 2.4
-    curHemi.intensity = 0.85 // 原 1.15：少掉的补光交给程序化天光环境贴图（上亮下暗，比半球光更有体积感）
+    curSun.color.copy(kelvinToColor(k)); curSun.intensity = 4.2
+    curHemi.intensity = 0.40 // 1.15→0.85→0.40：环境光压下来，明暗对比才立得住（实测室内动态范围 161→180）
     scene.background = (skyTex && skyTex.day) || SKY_FALLBACK_DAY; scene.fog.color.set(0xc7d8e8)
     if (envRT && scene.environment) scene.environment = envRT.day
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
@@ -2720,8 +2720,8 @@ function buildScene(spec, glbMap) {
   scene.background = new THREE.Color(0xc7d8e8)
   scene.fog = new THREE.Fog(0xc7d8e8, 350, 900)
 
-  const hemi = new THREE.HemisphereLight(0xeaf2ff, 0x6a6a58, 1.15)
-  const sun = new THREE.DirectionalLight(0xfff2dd, 2.4)
+  const hemi = new THREE.HemisphereLight(0xeaf2ff, 0x6a6a58, 0.40)
+  const sun = new THREE.DirectionalLight(0xfff2dd, 4.2)
   sun.position.set(90, 130, 60)
   sun.castShadow = true
   sun.shadow.mapSize.set(4096, 4096)
@@ -3786,7 +3786,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
 let composer = null, gtaoPass = null, bloomPass = null, bloomClampPass = null
 let bloomComposer = null, combinePass = null // 选择性辉光：独立 bloom composer + 主链叠加 pass
 let fxEnabled = true, envRT = null, skyTex = null, heavyReady = false, fastFrame = false // heavyReady：GTAO/Bloom 是否已解锁（首帧先跑轻量链，之后补齐）
-const ENV_DAY = 0.14, ENV_NIGHT = 0.04
+const ENV_DAY = 0.08, ENV_NIGHT = 0.04
 const SKY_FALLBACK_DAY = new THREE.Color(0xc7d8e8), SKY_FALLBACK_NIGHT = new THREE.Color(0x131b29)
 // 夜景光比（P34）：夜里「光源亮、照明暗」——灯具真光源降强度、灯罩自发光提亮，
 // 让灯成为画面里唯一的亮部，而不是把整个房间刷白（原 170 均值 / 7.6% 过曝）。
