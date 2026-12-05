@@ -548,6 +548,60 @@ function roomGeoms(f, r, rooms) {
       g.translate(cx, y + SK_H / 2, cz)
       skirt.push(g)
     }
+    // 墙面分缝（C 档）：沿墙长每 2.4m 一道竖缝 + 1.15m 高一道横缝。
+    // 目的不是"好看"，是让大面有连续的明暗转折——细线脚只占几十像素，推不动任何统计指标。
+    const WJ_GAP = 2.4, WJ_W = 0.06, WJ_D = 0.018
+    const wallTop = y + wallH - 0.25
+    const wallBot = y + SK_H + 0.05
+    for (let t2 = WJ_GAP; t2 < half - 0.4; t2 += WJ_GAP) {
+      for (const sgn of [-1, 1]) {
+        const mid2 = sgn * t2
+        if (door.side === sdef.side && Math.abs(mid2 - (door.c - sdef.mid)) < door.w / 2 + 0.1) continue
+        let cx2, cz2
+        if (sdef.side === 'S' || sdef.side === 'N') {
+          cx2 = sdef.cx + mid2
+          cz2 = sdef.cz + (sdef.side === 'S' ? -(t / 2 + WJ_D / 2) : (t / 2 + WJ_D / 2))
+        } else {
+          cz2 = sdef.cz - mid2
+          cx2 = sdef.cx + (sdef.side === 'W' ? (t / 2 + WJ_D / 2) : -(t / 2 + WJ_D / 2))
+        }
+        const gh = wallTop - wallBot
+        const gj = sdef.rot ? new THREE.BoxGeometry(WJ_D, gh, WJ_W) : new THREE.BoxGeometry(WJ_W, gh, WJ_D)
+        gj.translate(cx2, wallBot + gh / 2, cz2)
+        skirt.push(gj)
+      }
+    }
+    // 横缝（1.15m 高）
+    const hy = y + 1.15
+    for (const [s0, s1] of segs) {
+      const L2 = s1 - s0
+      if (L2 < 0.5) continue
+      const mid3 = (s0 + s1) / 2
+      let cx3, cz3
+      if (sdef.side === 'S' || sdef.side === 'N') {
+        cx3 = sdef.cx + mid3
+        cz3 = sdef.cz + (sdef.side === 'S' ? -(t / 2 + WJ_D / 2) : (t / 2 + WJ_D / 2))
+      } else {
+        cz3 = sdef.cz - mid3
+        cx3 = sdef.cx + (sdef.side === 'W' ? (t / 2 + WJ_D / 2) : -(t / 2 + WJ_D / 2))
+      }
+      const g3 = sdef.rot ? new THREE.BoxGeometry(WJ_D, WJ_W, L2) : new THREE.BoxGeometry(L2, WJ_W, WJ_D)
+      g3.translate(cx3, hy, cz3)
+      skirt.push(g3)
+    }
+  }
+  // 天花分格梁：双向每 3.6m 一道，梁底比吊顶低 9cm
+  const CJ_GAP = 3.6, CJ_W = 0.15, CJ_D = 0.09
+  const cyTop = y + wallH - 0.02
+  for (let xx = x0 + CJ_GAP; xx < x0 + w - 0.6; xx += CJ_GAP) {
+    const g = new THREE.BoxGeometry(CJ_W, CJ_D, Math.max(0.3, d - 0.16))
+    g.translate(xx, cyTop - CJ_D / 2, -(y0 + d / 2))
+    skirt.push(g)
+  }
+  for (let yy = y0 + CJ_GAP; yy < y0 + d - 0.6; yy += CJ_GAP) {
+    const g = new THREE.BoxGeometry(Math.max(0.3, w - 0.16), CJ_D, CJ_W)
+    g.translate(x0 + w / 2, cyTop - CJ_D / 2, -yy)
+    skirt.push(g)
   }
   return { floor, wall, ceil, frame, leaf, skirt }
 }
@@ -762,7 +816,7 @@ function createMaterials(spec) {
   }
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
-  M.skirt = new THREE.MeshStandardMaterial({ name: '踢脚线', color: 0x6b5a48, roughness: 0.62, metalness: 0.02 })
+  M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
   // 楼层/房间相关材质
   M.room = new THREE.MeshStandardMaterial({ name: '房间', color: 0x8fb8dc, roughness: 0.85, transparent: true, opacity: 0.62 })
   M.corridor = new THREE.MeshStandardMaterial({ name: '走廊', color: 0xd8c49a, roughness: 0.85, transparent: true, opacity: 0.58 })
