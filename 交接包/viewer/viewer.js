@@ -782,7 +782,8 @@ function buildSite(spec, M) {
   const group = new THREE.Group()
   group.name = '场地'
   const buckets = { grass: [], asphalt: [], concrete: [] }
-  for (const lawn of specSite(spec).草坪基底) {
+  const hasTerrain = !!(spec.园区 && spec.园区['园区构件'] && spec.园区['园区构件'].地形)
+  for (const lawn of (hasTerrain ? [] : (specSite(spec).草坪基底 || []))) {
     buckets.grass.push(extrudePolygon(lawn.多边形_m, lawn.底标高_m, lawn.顶标高_m))
   }
   if (terrainMounds(spec).length) buckets.grass.push(buildTerrainMesh(spec, M.grass)) // 局部坡面（真几何）
@@ -2807,6 +2808,138 @@ function disposeScene() {
   $('info').style.display = 'none'
 }
 
+/* ================= 砚坪乐构件（平台/楼梯/地形） ================= */
+function buildYanpingComponents(spec, M) {
+  const Y = spec.园区 || {}
+  const C = Y['园区构件']
+  if (!C) return null
+  const g = new THREE.Group(); g.name = '砚坪乐构件'
+  const wood = new THREE.MeshStandardMaterial({ color: 0xc08a52, roughness: 0.82 })
+  const railM = new THREE.MeshStandardMaterial({ color: 0x96673c, roughness: 0.85 })
+  const grass = (M && M.grass) || new THREE.MeshStandardMaterial({ color: 0x7a9a5a, roughness: 0.95 })
+
+  // —— 地形高度场 ——
+  const T = C.地形
+  function groundAt(x, y) {
+    if (!T) return -1e9
+    const i = Math.round((x - T.x0) / T.step), j = Math.round((y - T.y0) / T.step)
+    if (i < 0 || j < 0 || i >= T.nx || j >= T.ny) return -1e9
+    return T.h[j * T.nx + i]
+  }
+  if (T) {
+    const pos = [], idx = []
+    for (let j = 0; j < T.ny; j++) for (let i = 0; i < T.nx; i++) {
+      pos.push(T.x0 + i * T.step, T.h[j * T.nx + i], -(T.y0 + j * T.step))
+    }
+    for (let j = 0; j < T.ny - 1; j++) for (let i = 0; i < T.nx - 1; i++) {
+      const a = j * T.nx + i, b = a + 1, c = a + T.nx, d = c + 1
+      idx.push(a, b, c, b, d, c)
+    }
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+    geo.setIndex(idx); geo.computeVertexNormals()
+    const m = new THREE.Mesh(geo, grass)
+    m.receiveShadow = true; g.add(m)
+  }
+
+  // 楼梯接口点（栏杆开口）
+  const stairEnds = []
+  for (const s of (C.楼梯 || [])) {
+    const p = s['路径'] || []
+    if (p.length) { stairEnds.push(p[0], p[p.length - 1]) }
+  }
+  const nearStair = (x, y) => stairEnds.some(q => Math.hypot(q[0] - x, q[1] - y) < 1.1)
+
+  // —— 平台 ——
+  for (const p of (C.平台 || [])) {
+    const poly = p.poly || []
+    if (poly.length < 3) continue
+    const top = p['标高']
+    const th = p['板厚_m'] || 0.10
+    const slab = extrudePolygon(poly, top - th, top)
+    const sm = new THREE.Mesh(slab, wood); sm.castShadow = sm.receiveShadow = true; g.add(sm)
+
+    const st = p['支柱'] || {}
+    const sp = st['间距_m'] || 1.5, sw = st['截面_m'] || 0.15
+    const xs = poly.map(q => q[0]), ys = poly.map(q => q[1])
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
+    for (let x = x0 + sp / 2; x < x1; x += sp) for (let y = y0 + sp / 2; y < y1; y += sp) {
+      if (!pointInPoly(x, y, poly)) continue
+      const gr = groundAt(x, y)
+      if (gr < -1e8) continue
+      const h = (top - th) - gr
+      if (h < 0.2 || h > 12) continue
+      const pm = new THREE.Mesh(new THREE.BoxGeometry(sw, h, sw), railM)
+      pm.position.set(x, gr + h / 2, -y); pm.castShadow = true; g.add(pm)
+    }
+
+    // 栏杆
+    const r = p['栏杆'] || {}
+    const rh = r['高_m'] || 1.05, rp = r['间距_m'] || 1.4
+    const fw = (r['扶手'] || [0.09, 0.05])[0], mw = (r['中横档'] || [0.04, 0.04])[0]
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length]
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const n = Math.max(1, Math.round(L / rp))
+      for (let k = 0; k < n; k++) {
+        const t0 = k / n, t1 = (k + 1) / n
+        const xa = a[0] + (b[0] - a[0]) * t0, ya = a[1] + (b[1] - a[1]) * t0
+        const xb = a[0] + (b[0] - a[0]) * t1, yb = a[1] + (b[1] - a[1]) * t1
+        if (nearStair(xa, ya) || nearStair(xb, yb)) continue
+        // 立柱
+        const post = new THREE.Mesh(new THREE.BoxGeometry(r['立柱_m'] || 0.09, rh + 0.05, r['立柱_m'] || 0.09), railM)
+        post.position.set(xa, top + (rh + 0.05) / 2, -ya); post.castShadow = true; g.add(post)
+        // 扶手 / 中横档
+        const mx = (xa + xb) / 2, my = (ya + yb) / 2, ang = Math.atan2(yb - ya, xb - xa)
+        for (const [dz, w] of [[rh - 0.025, fw], [0.48, mw]]) {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(xb - xa, yb - ya), 0.05, w), railM)
+          rail.position.set(mx, top + dz, -my); rail.rotation.y = -ang; rail.castShadow = true; g.add(rail)
+        }
+      }
+    }
+  }
+
+  // —— 楼梯 ——
+  for (const s of (C.楼梯 || [])) {
+    const path = s['路径'] || []
+    if (path.length < 2) continue
+    const n = Math.max(2, s['踏步数'] || 2)
+    const w = s['宽_m'] || 1.2, za = s['起点标高'], zb = s['终点标高']
+    const th = s['踏步厚_m'] || 0.10
+    // 累计长度
+    const cum = [0]
+    for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]))
+    const total = cum[cum.length - 1] || 1
+    const at = (t) => {
+      const L = total * t
+      for (let i = 0; i < cum.length - 1; i++) {
+        if (L <= cum[i + 1]) {
+          const f = (L - cum[i]) / Math.max(1e-6, cum[i + 1] - cum[i])
+          return [path[i][0] + (path[i + 1][0] - path[i][0]) * f, path[i][1] + (path[i + 1][1] - path[i][1]) * f]
+        }
+      }
+      return path[path.length - 1]
+    }
+    let prevZ = za
+    for (let i = 0; i < n; i++) {
+      const p0 = at(i / n), p1 = at((i + 1) / n)
+      const z = za + (zb - za) * (i + 1) / n
+      const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+      const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+      const tread = new THREE.Mesh(new THREE.BoxGeometry(L, th, w), wood)
+      tread.position.set((p0[0] + p1[0]) / 2, z - th / 2, -(p0[1] + p1[1]) / 2)
+      tread.rotation.y = -ang; tread.castShadow = tread.receiveShadow = true; g.add(tread)
+      const rise = z - prevZ
+      if (rise > 0.02) {
+        const riser = new THREE.Mesh(new THREE.BoxGeometry(0.04, rise, w), railM)
+        riser.position.set(p0[0], z - rise / 2, -p0[1]); riser.rotation.y = -ang; g.add(riser)
+      }
+      prevZ = z
+    }
+  }
+  return g
+}
+
 function buildScene(spec, glbMap) {
   const t0 = performance.now()
   scene.background = new THREE.Color(0xc7d8e8)
@@ -2828,6 +2961,8 @@ function buildScene(spec, glbMap) {
   const M = createMaterials(spec)
   window_mat_lit = M.win_lit || null; window_mat_dim = M.win_dim || null
   scene.add(buildSite(spec, M))
+  const yp = (spec.园区 && spec.园区['园区构件']) ? buildYanpingComponents(spec, M) : null
+  if (yp) scene.add(yp)
 
   const total = { n: 0, expected: (spec.门窗 && spec.门窗.记录.length) || 0 }
   const ids = Object.keys(specB(spec))
@@ -4149,6 +4284,10 @@ function boot() {
   let spec = null
   try { spec = loadSpecFromEmbedded() } catch (e) { /* 无内嵌数据 */ }
   window.__venaEmbedded = spec
+  // 砚坪乐规格（含 园区构件）时自动加载，省一次点击
+  if (spec && spec.园区 && spec.园区['园区构件']) {
+    setTimeout(() => { rebuild(spec, '砚坪乐_渲染器规格.json') }, 60)
+  }
   loadFurnishRules()
   loadAssetRegistry()
   $('status').textContent = '未加载 JSON · 请打开文件或拖入 .json'

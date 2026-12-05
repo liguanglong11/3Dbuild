@@ -11,7 +11,7 @@
 
 | 路径 | 作用 | 改它的情况 |
 |---|---|---|
-| `维纳乐园_离线渲染器.html`（5.78MB） | **最终交付物**：双击即开的单文件渲染器（three.js r186 + 数据 + furnish 引擎全部内嵌）。是构建产物，**不要手改** | 数据/规则变更后重建 |
+| `MAIBuild.html`（5.78MB） | **最终交付物**：双击即开的单文件渲染器（three.js r186 + 数据 + furnish 引擎全部内嵌）。是构建产物，**不要手改** | 数据/规则变更后重建 |
 | `viewer/viewer.js` | 渲染器真正源码（约 3400 行）：场景构建/面板/摆件系统/实例化/朝向语义/吸附/色彩材质通道/夜景/交互 | 一切渲染器功能开发 |
 | `viewer/build.mjs` | 构建器：three core+module 拼 IIFE + GLTFLoader/Exporter + viewer.js + 园区 JSON + furnish_rules + asset_registry + furnish 引擎 → 单文件 HTML | 新增内嵌资源时 |
 | `vena-park/node_modules/three/` | three.js r186 依赖（build 用，保留许可文件） | 升级 three 时 |
@@ -38,8 +38,8 @@
 ## 三、快速开始
 
 ```bash
-# 1. 打开渲染器：直接双击 维纳乐园_离线渲染器.html
-#    （或起静态服务：python3 -m http.server 8937 → http://localhost:8937/维纳乐园_离线渲染器.html）
+# 1. 打开渲染器：直接双击 MAIBuild.html
+#    （或起静态服务：python3 -m http.server 8937 → http://localhost:8937/MAIBuild.html）
 # 2. 数据/规则改完后重建单文件：
 node viewer/build.mjs
 # 3. 引擎陈设（CLI）：

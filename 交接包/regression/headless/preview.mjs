@@ -22,7 +22,7 @@ const page = await ctx.newPage()
 page.on('pageerror', e => console.log('[pageerror]', String(e).slice(0, 300)))
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[' + m.type() + ']', m.text().slice(0, 240)) })
 
-await page.goto('http://localhost:8937/维纳乐园_离线渲染器.html', { waitUntil: 'load', timeout: 120000 })
+await page.goto('http://localhost:8937/MAIBuild.html', { waitUntil: 'load', timeout: 120000 })
 await page.waitForFunction(() => !!window.__vena, null, { timeout: 120000 })
 await page.evaluate(async () => {
   const blob = await (await fetch('维纳乐园_园区规格.json?ts=' + Date.now())).blob()

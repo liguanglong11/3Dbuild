@@ -18,7 +18,7 @@
 | three | r186（0.186.0），裁剪包；addons 见 `vena-park/vendor/three-addons/` |
 | 回归基线 | **v43（主套件 26 机位 + orient 双闸门）**；机位含 5 个户外人视 + 1 个园路夜景（v24 时代只有 21 个、无户外人视） |
 
-> 渲染器交付物 = `维纳乐园_离线渲染器.html`（构建产物，**不要手改**）；正源 `viewer/viewer.js`。
+> 渲染器交付物 = `MAIBuild.html`（构建产物，**不要手改**）；正源 `viewer/viewer.js`。
 
 ## 二、常用命令
 

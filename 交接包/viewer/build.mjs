@@ -1,5 +1,5 @@
 // 构建单文件离线渲染器：内联 three.js（core+module 拼接去 ESM 壳）+ 园区 JSON + 渲染器源码。
-// 产物：工作区根目录 维纳乐园_离线渲染器.html（双击即开，无需联网/服务/AI）。
+// 产物：工作区根目录 MAIBuild.html（双击即开，无需联网/服务/AI）。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, posix } from 'node:path'
@@ -7,7 +7,7 @@ import { dirname, join, posix } from 'node:path'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const threeDir = join(root, 'vena-park/node_modules/three/build')
 const outArg = process.argv.find(a => a.startsWith('--out='))
-const out = outArg ? outArg.slice('--out='.length) : join(root, '维纳乐园_离线渲染器.html')
+const out = outArg ? outArg.slice('--out='.length) : join(root, 'MAIBuild.html')
 
 // ---- three.core.js：末尾 export 改 return，包一层 IIFE ----
 let core = readFileSync(join(threeDir, 'three.core.js'), 'utf8')
@@ -211,7 +211,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>维纳乐园 · 园区规格离线渲染器</title>
+<title>MAIBuild · 园区规格渲染器</title>
 <style>
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #c7d8e8;
     font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
@@ -327,7 +327,7 @@ const html = `<!DOCTYPE html>
 <div id="toast"></div>
 <div id="welcome">
   <div class="card">
-    <h1>维纳乐园 · 园区渲染器</h1>
+    <h1>MAIBuild · 园区渲染器</h1>
     <p>尚未加载 —— 点击左上角「打开 JSON…」选择规格文件（.json / 本渲染器导出的 .glb）</p>
     <p>或直接把 <b>维纳乐园_园区规格.json / .glb</b> 拖入窗口</p>
   </div>
