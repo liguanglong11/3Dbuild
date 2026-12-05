@@ -54,10 +54,12 @@ def classify(cur, ref, pct):
     inter = ImageChops.multiply(mask, edges).histogram()
     edge_ratio = (inter[255] / changed) if len(inter) > 255 else 0.0
     m = {'changed': pct, 'wide': round(wide, 1), 'amp': round(amp, 1), 'edge': round(edge_ratio, 2)}
-    if wide > 45 and amp < 40:
+    # 光照/色管：必须「几乎整幅都变」（用 pct 而非宽掩膜——后面加了地面纹理后，
+    # 1px 平移也会让 wide 超过 45%，宽掩膜已不足以区分整幅染色与几何错位）
+    if pct > 60 and amp < 40:
         return ('光照/色管', '整幅大范围轻微变化：疑似光照、色调映射或材质底色 → 可跳过目检', m)
     # 平移/抗锯齿类：变化像素几乎都落在参考图的强轮廓上（对照：真实物件增减时物件内部也会变，边缘比很低）
-    if edge_ratio > 0.30 and amp < 40:
+    if edge_ratio > 0.35 and pct < 60 and amp < 40:
         return ('采样/边缘', '变化集中在轮廓边缘：疑似抗锯齿或采样噪声 → 可忽略', m)
     if pct < 15 and amp > 40:
         return ('几何/摆件', '局部高幅度：疑似几何、摆件增减或位移 → 需目检', m)

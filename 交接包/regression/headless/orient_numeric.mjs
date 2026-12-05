@@ -20,7 +20,7 @@ const page = await ctx.newPage()
 const errs = []
 page.on('pageerror', e => errs.push(String(e)))
 
-await page.goto('http://localhost:8937/%E7%BB%B4%E7%BA%B3%E4%B9%90%E5%9B%AD_%E7%A6%BB%E7%BA%BF%E6%B8%B2%E6%9F%93%E5%99%A8.html', { waitUntil: 'load', timeout: 60000 })
+await page.goto('http://localhost:8937/MAIBuild.html', { waitUntil: 'load', timeout: 60000 })
 await page.waitForFunction(() => !!window.__vena, null, { timeout: 60000 })
 
 const res = await page.evaluate(async () => {
