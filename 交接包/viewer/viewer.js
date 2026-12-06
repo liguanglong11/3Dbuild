@@ -49,7 +49,7 @@ function wallPanelGeometry(length, y0, topStart, topEnd, holes, thickness = WALL
 }
 
 // 门窗框环：外环 (w+2f)×(h+2f) 内孔 w×h，厚 0.05，中心原点
-function frameRingGeometry(w, h, f) {
+function frameRingGeometry(w, h, f, depth = 0.05) {
   const shape = new THREE.Shape()
   const W = w + 2 * f, H = h + 2 * f
   shape.moveTo(-W / 2, -H / 2); shape.lineTo(W / 2, -H / 2)
@@ -58,8 +58,8 @@ function frameRingGeometry(w, h, f) {
   hole.moveTo(-w / 2, -h / 2); hole.lineTo(w / 2, -h / 2)
   hole.lineTo(w / 2, h / 2); hole.lineTo(-w / 2, h / 2); hole.closePath()
   shape.holes.push(hole)
-  const g = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false })
-  g.translate(0, 0, -0.025)
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false })
+  g.translate(0, 0, -depth / 2)
   return g
 }
 
@@ -233,8 +233,7 @@ function buildBuilding(id, spec, M) {
     : () => eave
   const buckets = {}
   const put = (key, g) => { (buckets[key] = buckets[key] || []).push(g) }
-  // 按楼层分桶：fi → 材质键 → 几何数组。
-  // 每层外墙独立成网格（数据侧见 楼层.外墙 可选字段），炸散时每层带着自己的外墙走。
+  // 按楼层分桶：外墙/门窗归到所在层，炸散时每层带着自己的外墙走
   const floorBuckets = new Map()
   const putAt = (fi, key, g) => {
     if (!floorBuckets.has(fi)) floorBuckets.set(fi, {})
@@ -268,8 +267,6 @@ function buildBuilding(id, spec, M) {
   }
   if (missed) console.warn(`[${id}] ${missed} 条洞口记录未能定位`)
 
-  // 外墙按楼层分带：每层一段墙 + 该层洞口，材质取 楼层.外墙.材质（缺省跟建筑墙身材质；
-  // 落在 split 以上（上部墙身）时缺省用 'top'，与原来的两段式一致）
   const shellFloors = floorsOf(b)
   for (const e of edges) {
     const n = { x: e.d[1] / e.L, z: e.d[0] / e.L }
@@ -315,8 +312,14 @@ function buildBuilding(id, spec, M) {
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
     leaf.translate(0, sill + h / 2, -0.055); add(leafKey, leaf)
-    const fr = frameRingGeometry(w, h, w >= 3 ? 0.085 : 0.065)
+    const frW = w >= 3 ? 0.085 : 0.065
+    const fr = frameRingGeometry(w, h, frW)
     fr.translate(0, sill + h / 2, 0); add(frameKey, fr)
+    // 窗套/门套：在框外再来一圈 9cm 宽的套线，凸出墙面 4cm —— 让洞口有"厚度"，不再是墙上一个平洞
+    const caseW = 0.09
+    const casing = frameRingGeometry(w + 2 * frW, h + 2 * frW, caseW, 0.075)
+    casing.translate(0, sill + h / 2, 0.02)
+    add(isDoor ? 'wood' : 'frame', casing)
     if (!isDoor) {
       const s = new THREE.BoxGeometry(w + 0.12, 0.05, 0.14)
       s.translate(0, sill - 0.025, 0.03); add('concrete', s)
@@ -399,7 +402,7 @@ function buildBuilding(id, spec, M) {
       group.add(mesh)
     }
   }
-  // 按层外墙/门窗网格（带 floorIdx → 炸散时随楼层移动）
+  // 按层外墙/门窗网格（floorIdx → 炸散时随楼层移动）
   for (const [fi, byMat] of floorBuckets) {
     for (const key of Object.keys(byMat)) {
       const mesh = mergeToMesh(byMat[key], M[key])
@@ -413,7 +416,20 @@ function buildBuilding(id, spec, M) {
   // 每层楼一块楼板（含一层地坪），可点选进入楼层
   floorsOf(b).forEach((f, i) => {
     // 楼板顶 = 底标高 - 0.05（结构层，低于室内完成面），房间地坪板顶 = 底标高（与摆件基面 z 语义一致）
-    const mesh = new THREE.Mesh(extrudePolygon(b.轮廓多边形_m, f.底标高_m - 0.13, f.底标高_m - 0.05), M.floor)
+    // 楼板轮廓向内收 3cm：楼板外缘原本与墙外表面共面，会在楼层交界处渲染出一条虚线（z-fighting）
+    const insetPoly = (() => {
+      const poly = b.轮廓多边形_m || []
+      if (poly.length < 3) return poly
+      const cx0 = poly.reduce((a, q) => a + q[0], 0) / poly.length
+      const cy0 = poly.reduce((a, q) => a + q[1], 0) / poly.length
+      return poly.map(([x, y]) => {
+        const dx = x - cx0, dy = y - cy0
+        const L = Math.hypot(dx, dy) || 1
+        const k = Math.max(0, L - 0.03) / L
+        return [cx0 + dx * k, cy0 + dy * k]
+      })
+    })()
+    const mesh = new THREE.Mesh(extrudePolygon(insetPoly, f.底标高_m - 0.13, f.底标高_m - 0.05), M.floor)
     mesh.name = id + ' · 楼板 ' + f.名称
     mesh.userData = { buildingId: id, part: 'slab', floorIdx: i }
     mesh.userData.origMat = mesh.material
@@ -3087,7 +3103,7 @@ function buildScene(spec, glbMap) {
   sun.shadow.camera.top = 160; sun.shadow.camera.bottom = -160
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 500
   sun.shadow.camera.updateProjectionMatrix()
-  sun.shadow.normalBias = 0.05
+  sun.shadow.normalBias = 0.35 // 0.05 时楼层交界处会出现一条虚线状阴影 acne（楼板边缘在墙面上的自阴影）
   scene.add(hemi, sun, sun.target)
   curSun = sun; curHemi = hemi // 光线通道：日光预设/夜景模式需要句柄
 
@@ -3598,8 +3614,7 @@ function applyExplodeFrame(onlyProps) {
         m.castShadow = true
       }
     }
-    // 剩下的整栋网格只剩「山墙端墙 + 屋顶」这类非按层的部分：
-    // 外墙本体已按层拆开并随楼层移动，这里炸散时直接隐藏，否则会留下一个罩子
+    // 整栋网格（山墙端墙 + 屋顶）炸散时隐藏；外墙本体由下面的裁剪墙负责
     for (const m of st.shell) {
       if (!m.userData.origMat) m.userData.origMat = m.material
       m.visible = !on
@@ -4705,6 +4720,7 @@ function setFxEnabled(on) {
 function boot() {
   renderer = new THREE.WebGLRenderer({ antialias: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.localClippingEnabled = true // 炸散时用裁剪平面把整块外墙切成每层
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
