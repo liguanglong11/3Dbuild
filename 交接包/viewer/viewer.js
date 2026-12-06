@@ -233,6 +233,14 @@ function buildBuilding(id, spec, M) {
     : () => eave
   const buckets = {}
   const put = (key, g) => { (buckets[key] = buckets[key] || []).push(g) }
+  // 按楼层分桶：fi → 材质键 → 几何数组。
+  // 每层外墙独立成网格（数据侧见 楼层.外墙 可选字段），炸散时每层带着自己的外墙走。
+  const floorBuckets = new Map()
+  const putAt = (fi, key, g) => {
+    if (!floorBuckets.has(fi)) floorBuckets.set(fi, {})
+    const m2 = floorBuckets.get(fi)
+    ;(m2[key] = m2[key] || []).push(g)
+  }
 
   const edges = []
   for (let i = 0; i < poly.length; i++) {
@@ -260,16 +268,30 @@ function buildBuilding(id, spec, M) {
   }
   if (missed) console.warn(`[${id}] ${missed} 条洞口记录未能定位`)
 
+  // 外墙按楼层分带：每层一段墙 + 该层洞口，材质取 楼层.外墙.材质（缺省跟建筑墙身材质；
+  // 落在 split 以上（上部墙身）时缺省用 'top'，与原来的两段式一致）
+  const shellFloors = floorsOf(b)
   for (const e of edges) {
     const n = { x: e.d[1] / e.L, z: e.d[0] / e.L }
     const m = new THREE.Matrix4().makeRotationY(Math.atan2(n.x, n.z))
     m.setPosition(e.p0[0], 0, -e.p0[1])
-    const t0 = topAt(e.p0), t1 = topAt(e.p1)
-    if (split != null) {
-      const lo = wallPanelGeometry(e.L, yBase, split, split, e.holes); lo.applyMatrix4(m); put(wallMat, lo)
-      const hi = wallPanelGeometry(e.L, split, t0, t1, e.holes); hi.applyMatrix4(m); put('top', hi)
-    } else {
-      const g = wallPanelGeometry(e.L, yBase, t0, t1, e.holes); g.applyMatrix4(m); put(wallMat, g)
+    const eaveTop = Math.min(topAt(e.p0), topAt(e.p1))
+    for (let fi = 0; fi < shellFloors.length; fi++) {
+      const f = shellFloors[fi]
+      const yb = Math.max(yBase, f['底标高_m'])
+      const yt = Math.min(eaveTop, f['底标高_m'] + f['层高_m'])
+      if (yt - yb < 0.05) continue
+      const ov = f['外墙'] || {}
+      const matLo = ov['材质'] || wallMat
+      const matHi = ov['材质'] || (split != null ? 'top' : wallMat)
+      const segs = (split != null && split > yb + 0.05 && split < yt - 0.05)
+        ? [[yb, split, matLo], [split, yt, matHi]]
+        : [[yb, yt, (split != null && yb >= split - 0.05) ? matHi : matLo]]
+      for (const [a, b2, mat] of segs) {
+        const bandHoles = e.holes.filter((h) => h.y + h.h > a + 0.02 && h.y < b2 - 0.02)
+        const g = wallPanelGeometry(e.L, a, b2, b2, bandHoles)
+        g.applyMatrix4(m); putAt(fi, mat, g)
+      }
     }
   }
 
@@ -279,7 +301,8 @@ function buildBuilding(id, spec, M) {
     const n = { x: e.d[1] / e.L, z: e.d[0] / e.L }
     const m = new THREE.Matrix4().makeRotationY(Math.atan2(n.x, n.z))
     m.setPosition(px, 0, -py)
-    const add = (key, g) => { g.applyMatrix4(m); put(key, g) }
+    const fiOf = shellFloors.findIndex((f) => hole.y >= f['底标高_m'] - 0.01 && hole.y < f['底标高_m'] + f['层高_m'])
+    const add = (key, g) => { g.applyMatrix4(m); putAt(fiOf >= 0 ? fiOf : shellFloors.length - 1, key, g) }
     const isDoor = r.构件.includes('门')
     const frameKey = id === 'D' || id === 'E1' || id === 'E2' ? 'dark_frame' : 'frame'
     let leafKey = r.构件.includes('木') ? 'wood' : r.构件.includes('玻璃') ? 'glass' : 'door'
@@ -372,6 +395,17 @@ function buildBuilding(id, spec, M) {
     if (mesh) {
       mesh.name = id + ' · ' + key
       mesh.userData = { buildingId: id, part: ROOF_KEYS[key] ? 'roof' : 'shell' }
+      mesh.userData.origMat = mesh.material
+      group.add(mesh)
+    }
+  }
+  // 按层外墙/门窗网格（带 floorIdx → 炸散时随楼层移动）
+  for (const [fi, byMat] of floorBuckets) {
+    for (const key of Object.keys(byMat)) {
+      const mesh = mergeToMesh(byMat[key], M[key])
+      if (!mesh) continue
+      mesh.name = id + ' · ' + key + ' · ' + (shellFloors[fi] ? shellFloors[fi]['名称'] : fi)
+      mesh.userData = { buildingId: id, part: 'shell', floorIdx: fi }
       mesh.userData.origMat = mesh.material
       group.add(mesh)
     }
@@ -3603,12 +3637,13 @@ function applyExplodeFrame(onlyProps) {
         m.castShadow = true
       }
     }
-    // 外墙/屋顶保留：它是整栋合并网格（无法逐层拆），炸散时改用半透明「透视壳」，
-    // 既保住建筑外轮廓，又能看进每一层
+    // 剩下的整栋网格只剩「山墙端墙 + 屋顶」这类非按层的部分：
+    // 外墙本体已按层拆开并随楼层移动，这里炸散时直接隐藏，否则会留下一个罩子
     for (const m of st.shell) {
       if (!m.userData.origMat) m.userData.origMat = m.material
-      if (on && ghost) { m.visible = true; m.material = ghost; m.castShadow = false }
-      else { m.visible = true; m.material = m.userData.origMat; m.castShadow = true }
+      m.visible = !on
+      m.material = m.userData.origMat
+      m.castShadow = !on
     }
     // 房间家具（摆件）：建筑层默认是隐藏的，炸散摊开时放出来
     if (on) {
@@ -3665,8 +3700,10 @@ function frameExploded() {
   if (box.isEmpty()) { frameFocus(); return }
   const c = box.getCenter(new THREE.Vector3())
   const sz = box.getSize(new THREE.Vector3())
-  const r = Math.max(sz.x, sz.z, sz.y) // 展开后整体尺寸（含竖向堆叠高度）
-  const dist = r * 1.25 + 10
+  // 按包围球 + 相机 FOV 算距离，保证整摞刚好入画（长条楼栋用包围盒对角更长、更稳）
+  const radius = 0.5 * Math.hypot(sz.x, sz.y, sz.z)
+  const fov = (camera.fov || 45) * Math.PI / 180
+  const dist = (radius / Math.tan(fov / 2)) * 0.82
   const dir = new THREE.Vector3(0.55, 0.85, 0.55).normalize() // 高一点，避免看到楼层底面
   orbit.flyTo([c.x + dir.x * dist, c.y + dir.y * dist, c.z + dir.z * dist], [c.x, c.y, c.z])
 }
@@ -4729,6 +4766,16 @@ function boot() {
   // 砚坪乐规格（含 园区构件）时自动加载，省一次点击
   if (spec && spec.园区 && spec.园区['园区构件']) {
     setTimeout(() => { rebuild(spec, '砚坪乐_渲染器规格.json') }, 60)
+  } else {
+    // 同目录有 spec.json 时自动加载（部署/分享用）
+    setTimeout(async () => {
+      try {
+        const r = await fetch('spec.json', { cache: 'no-store' })
+        if (!r.ok) return
+        const j = await r.json()
+        if (j && j.园区) { await rebuild(j, 'spec.json'); clearDirty() }
+      } catch (e) { /* file:// 或没有 spec.json，忽略 */ }
+    }, 120)
   }
   loadFurnishRules()
   loadAssetRegistry()
