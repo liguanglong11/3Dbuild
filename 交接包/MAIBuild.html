@@ -129170,7 +129170,7 @@ function roomGeoms(f, r, rooms) {
   // 这是"真实几何细节"——贴图补不了墙角的那道线，它同时提供明暗转折与尺度参照。
   const skirt = []
   const SK_H = 0.12, SK_T = 0.028
-  for (const sdef of sides) {
+  for (const sdef of (RENDER_TRIM.skirt ? sides : [])) {
     const half = sdef.len / 2
     let segs = [[-half, half]]
     if (door.side === sdef.side) {
@@ -129201,13 +129201,14 @@ function roomGeoms(f, r, rooms) {
   // 单独成数组（不与踢脚线/墙缝合并）：炸散分层时需要单独隐藏它，否则每层顶上顶着一层梁网格。
   const beams = []
   const CJ_GAP = 3.6, CJ_W = 0.15, CJ_D = 0.09
+  if (!RENDER_TRIM.beam) { const cyTop0 = 0; void cyTop0 } // 默认不生成：见 园区.渲染选项
   const cyTop = y + wallH - 0.02
-  for (let xx = x0 + CJ_GAP; xx < x0 + w - 0.6; xx += CJ_GAP) {
+  for (let xx = x0 + CJ_GAP; RENDER_TRIM.beam && xx < x0 + w - 0.6; xx += CJ_GAP) {
     const g = new THREE.BoxGeometry(CJ_W, CJ_D, Math.max(0.3, d - 0.16))
     g.translate(xx, cyTop - CJ_D / 2, -(y0 + d / 2))
     beams.push(g)
   }
-  for (let yy = y0 + CJ_GAP; yy < y0 + d - 0.6; yy += CJ_GAP) {
+  for (let yy = y0 + CJ_GAP; RENDER_TRIM.beam && yy < y0 + d - 0.6; yy += CJ_GAP) {
     const g = new THREE.BoxGeometry(Math.max(0.3, w - 0.16), CJ_D, CJ_W)
     g.translate(x0 + w / 2, cyTop - CJ_D / 2, -yy)
     beams.push(g)
@@ -131687,7 +131688,15 @@ function polyArea(poly) {
 }
 
 
+// 装饰性线脚开关（默认全关）：踢脚线/天花分格梁不是规格数据里的东西，是临时加的装饰几何。
+// 需要时在规格里显式打开：园区.渲染选项 = { 踢脚线: true, 天花分格梁: true }
+let RENDER_TRIM = { skirt: false, beam: false }
+
 function buildScene(spec, glbMap) {
+  { // 读规格里的渲染选项（缺省两个装饰件都关）
+    const opt = (spec.园区 && spec.园区['渲染选项']) || {}
+    RENDER_TRIM = { skirt: !!opt['踢脚线'], beam: !!opt['天花分格梁'] }
+  }
   const t0 = performance.now()
   scene.background = new THREE.Color(0xc7d8e8)
   scene.fog = new THREE.Fog(0xc7d8e8, 350, 900)
@@ -133342,15 +133351,29 @@ function boot() {
   if (spec && spec.园区 && spec.园区['园区构件']) {
     setTimeout(() => { rebuild(spec, '砚坪乐_渲染器规格.json') }, 60)
   } else {
-    // 同目录有 spec.json 时自动加载（部署/分享用）
+    // 优先用内嵌规格（#yp-spec），否则回退到同目录 spec.json
     setTimeout(async () => {
-      try {
-        const r = await fetch('spec.json', { cache: 'no-store' })
-        if (!r.ok) return
-        const j = await r.json()
-        if (j && j.园区) { await rebuild(j, 'spec.json'); clearDirty() }
-      } catch (e) { /* file:// 或没有 spec.json，忽略 */ }
-    }, 120)
+      const el = document.getElementById('yp-spec')
+      if (el) {
+        try {
+          const j = JSON.parse(el.textContent)
+          if (j && j.园区) { await rebuild(j, '内嵌规格'); clearDirty(); return }
+        } catch (e) { console.error('[内嵌规格] 解析失败', e.message) }
+      }
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const ctrl = new AbortController()
+          const t = setTimeout(() => ctrl.abort(), 8000)
+          const r = await fetch('spec.json', { cache: 'no-store', signal: ctrl.signal })
+          clearTimeout(t)
+          if (r.ok) {
+            const j = await r.json()
+            if (j && j.园区) { await rebuild(j, 'spec.json'); clearDirty(); return }
+          }
+        } catch (e) { console.error('[自动加载] 失败', e && e.message ? e.message : e) }
+        await new Promise((ok) => setTimeout(ok, 900))
+      }
+    }, 150)
   }
   loadFurnishRules()
   loadAssetRegistry()
