@@ -128918,6 +128918,23 @@ function buildBuilding(id, spec, M) {
     const casing = frameRingGeometry(w + 2 * frW, h + 2 * frW, caseW, 0.075)
     casing.translate(0, sill + h / 2, 0.02)
     add(isDoor ? 'wood' : 'frame', casing)
+    if (isDoor) {
+      // 入口雨棚：门洞上方悬挑板（外挑 1.5m）+ 两侧支座 + 檐口小方。
+      // 门的定位信息在门窗记录里就有，不需要额外数据字段。
+      const cw = w + 1.4, cd = 1.5, ct = 0.12
+      const cy = sill + h + 0.35
+      const slab = new THREE.BoxGeometry(cw, ct, cd)
+      slab.translate(0, cy, cd / 2) // 局部 +z 为室外方向
+      add('concrete', slab)
+      const lip = new THREE.BoxGeometry(cw + 0.06, 0.16, 0.08)
+      lip.translate(0, cy - 0.02, cd - 0.04)
+      add('dark_frame', lip)
+      for (const sgn of [-1, 1]) { // 两侧斜撑（简化为竖板）
+        const br = new THREE.BoxGeometry(0.08, 0.42, 0.9)
+        br.translate(sgn * (w / 2 + 0.12), cy - 0.3, 0.45)
+        add('dark_frame', br)
+      }
+    }
     if (!isDoor) {
       const s = new THREE.BoxGeometry(w + 0.12, 0.05, 0.14)
       s.translate(0, sill - 0.025, 0.03); add('concrete', s)
@@ -131837,6 +131854,23 @@ function buildYanpingComponents(spec, M) {
         if (Ld < 1e-6) { dx = perp[1]; dy = -perp[0]; Ld = 1 }
         const px = -dy / Ld, py = dx / Ld       // 逐点法向，弧形梯不会偏
         pts.push([q[0] + sgn * sideOff * px, q[1] + sgn * sideOff * py, za + (zb - za) * t])
+      }
+      // 两端各延伸 1.1 m（水平段），与平台栏杆在开口处搭接成合围
+      {
+        const q0 = at(0), q1 = at(1)
+        const e0 = at(0.02)
+        let dx0 = q0[0] - e0[0], dy0 = q0[1] - e0[1]
+        let l0 = Math.hypot(dx0, dy0) || 1
+        const n0 = [-dy0 / l0, dx0 / l0]
+        const p0e = at(0.98)
+        let dx1 = q1[0] - p0e[0], dy1 = q1[1] - p0e[1]
+        let l1 = Math.hypot(dx1, dy1) || 1
+        const n1 = [-dy1 / l1, dx1 / l1]
+        const ux0 = -n0[1], uy0 = n0[0]
+        const ux1 = -n1[1], uy1 = n1[0]
+        const ext = 1.1
+        pts.unshift([pts[0][0] - ux0 * ext, pts[0][1] - uy0 * ext, za])
+        pts.push([pts[pts.length - 1][0] + ux1 * ext, pts[pts.length - 1][1] + uy1 * ext, zb])
       }
       for (let k = 0; k < segN; k++) {
         const a = pts[k], b = pts[k + 1]
