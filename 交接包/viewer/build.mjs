@@ -312,6 +312,7 @@ const html = `<!DOCTYPE html>
     <label class="chk"><input id="chk-labels" type="checkbox" checked>标注</label>
   </span>
   <span class="grp">
+    <button id="btn-explode" title="楼栋分层炸散：把当前楼栋的各层摊开，点某层楼板即可进入该层">🧨 炸散</button>
     <button id="btn-check" title="只读自检：朝向表一致性 / 尺寸覆盖 / 引擎件与手工件构成">✅ 自检</button>
     <button id="btn-audit" title="陈设体检（室内 7 条 + 户外 5 条），导出问题清单 CSV">🔍 体检</button>
     <button id="btn-sheet" title="房间面积 / 陈设清单 / 类型汇总 / 造价汇总，4 份 CSV">📊 清单造价</button>

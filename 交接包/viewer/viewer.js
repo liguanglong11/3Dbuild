@@ -502,7 +502,7 @@ function roomGeoms(f, r, rooms) {
         wall.push(...parts.wall); frame.push(...parts.frame); leaf.push(...parts.leaf)
       }
     }
-    return { floor, wall, ceil, frame, leaf, skirt: [] }
+    return { floor, wall, ceil, frame, leaf, skirt: [], beams: [] }
   }
   // 房间四面墙，门所在墙开洞（带门框 + 门板）
   const door = roomDoorSpec(r, rooms)
@@ -590,20 +590,22 @@ function roomGeoms(f, r, rooms) {
       skirt.push(g3)
     }
   }
-  // 天花分格梁：双向每 3.6m 一道，梁底比吊顶低 9cm
+  // 天花分格梁：双向每 3.6m 一道，梁底比吊顶低 9cm。
+  // 单独成数组（不与踢脚线/墙缝合并）：炸散分层时需要单独隐藏它，否则每层顶上顶着一层梁网格。
+  const beams = []
   const CJ_GAP = 3.6, CJ_W = 0.15, CJ_D = 0.09
   const cyTop = y + wallH - 0.02
   for (let xx = x0 + CJ_GAP; xx < x0 + w - 0.6; xx += CJ_GAP) {
     const g = new THREE.BoxGeometry(CJ_W, CJ_D, Math.max(0.3, d - 0.16))
     g.translate(xx, cyTop - CJ_D / 2, -(y0 + d / 2))
-    skirt.push(g)
+    beams.push(g)
   }
   for (let yy = y0 + CJ_GAP; yy < y0 + d - 0.6; yy += CJ_GAP) {
     const g = new THREE.BoxGeometry(Math.max(0.3, w - 0.16), CJ_D, CJ_W)
     g.translate(x0 + w / 2, cyTop - CJ_D / 2, -yy)
-    skirt.push(g)
+    beams.push(g)
   }
-  return { floor, wall, ceil, frame, leaf, skirt }
+  return { floor, wall, ceil, frame, leaf, skirt, beams }
 }
 
 /* 空间材质通道：房间记录.空间材质（引擎幂等写入，含走廊）→ 地板/墙体/吊顶三件各自的表面材质。
@@ -688,6 +690,7 @@ function buildRooms(id, spec, M) {
         [parts.wall, roomSurfaceMat(surf && surf['墙面'], baseMat, Math.max(r.宽_m, r.深_m), wallH), '', 'roomWall'],
         [parts.ceil, roomSurfaceMat(surf && surf['吊顶'], baseMat, r.宽_m, r.深_m, true), '', 'roomCeil'],
         [parts.skirt || [], M.skirt, '', 'roomSkirt'],
+        [parts.beams || [], M.skirt, '', 'roomBeam'],
         [parts.frame, M.frame, 'frame'],
         [parts.leaf, M.wood, 'leaf'],
       ]
@@ -850,6 +853,8 @@ function createMaterials(spec) {
   M.room = new THREE.MeshStandardMaterial({ name: '房间', color: 0x8fb8dc, roughness: 0.85, transparent: true, opacity: 0.62 })
   M.corridor = new THREE.MeshStandardMaterial({ name: '走廊', color: 0xd8c49a, roughness: 0.85, transparent: true, opacity: 0.58 })
   M.ghost = new THREE.MeshStandardMaterial({ name: '透视壳', color: 0xaec6d8, roughness: 0.9, transparent: true, opacity: 0.13, depthWrite: false })
+  // 炸散时的外轮廓（保留外墙用）：比通用 ghost 更实一点，能看清建筑体量，又不挡住里面的楼层
+  M.shellGhost = new THREE.MeshStandardMaterial({ name: '外轮廓', color: 0xb9cfe0, roughness: 0.85, transparent: true, opacity: 0.30, depthWrite: false, side: THREE.DoubleSide })
   // 夜间亮窗（P61）：分「有人/无人」两档，白天 emissiveIntensity=0，夜里按倍率点亮
   // 白天要像玻璃（半透明 + 微弱反光），夜里靠 emissive 发光——两者兼顾
   const winMat = (name, opacity) => new THREE.MeshStandardMaterial({
@@ -2956,6 +2961,53 @@ function buildYanpingComponents(spec, M) {
     objects.push({ kind: '平台', id: p.id, 名称: p['名称'], 标高: top, poly, area: polyArea(poly), posts, railLen, x0, x1, y0, y1 })
   }
 
+  // —— 附加构件（Z07 立面细节：窗/招牌/屋面） ——
+  if (C.附加构件 && C.附加构件.length) {
+    const groups = new Map()
+    const push = (col, g) => {
+      const k = col.join(',')
+      if (!groups.has(k)) groups.set(k, { col, geos: [] })
+      groups.get(k).geos.push(g)
+    }
+    for (const it of C.附加构件) {
+      const col = (it['颜色'] || [200, 200, 200, 255]).slice(0, 4)
+      if (it['类型'] === 'box') {
+        const [su, sn, sh] = it['尺寸']
+        const g = new THREE.BoxGeometry(su, sh, sn)
+        g.rotateY(-(it['偏航'] || 0))
+        g.translate(it['中心'][0], it['中心'][2], -it['中心'][1])
+        push(col, g.toNonIndexed())
+      } else if (it['类型'] === 'prism') {
+        const vs = it['顶点'], fs = it['面']
+        const pos = []
+        for (const f of fs) for (const idx of f) pos.push(vs[idx][0], vs[idx][2], -vs[idx][1])
+        const pgeo = new THREE.BufferGeometry()
+        pgeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+        pgeo.computeVertexNormals()
+        const nv = pgeo.attributes.position.count
+        pgeo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(nv * 2), 2))
+        const pm = new THREE.Mesh(pgeo, new THREE.MeshStandardMaterial({
+          color: new THREE.Color(col[0] / 255 * 0.7, col[1] / 255 * 0.7, col[2] / 255 * 0.7),
+          roughness: 1.0, metalness: 0.0, side: THREE.DoubleSide,
+        }))
+        pm.castShadow = true; pm.receiveShadow = false
+        pm.name = 'yp-prism'
+        g.add(pm)
+      }
+    }
+    for (const { col, geos } of groups.values()) {
+      const merged = mergeToMesh ? mergeToMesh(geos, null) : null
+      const mat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(col[0] / 255, col[1] / 255, col[2] / 255),
+        roughness: 0.8, metalness: 0.02,
+        transparent: col[3] < 255, opacity: col[3] < 255 ? col[3] / 255 : 1,
+        side: THREE.DoubleSide,
+      })
+      if (merged && merged.geometry) { merged.material = mat; merged.castShadow = true; g.add(merged) }
+      else { for (const gg of geos) { const mm = new THREE.Mesh(gg, mat); mm.castShadow = true; g.add(mm) } }
+    }
+  }
+
   // —— 楼梯 ——
   for (const s of (C.楼梯 || [])) {
     const path = s['路径'] || []
@@ -3538,19 +3590,36 @@ function applyExplodeFrame(onlyProps) {
   if (!st.bid) return
   if (!onlyProps) {
     const on = st.k > 0.02
+    const ghost = window.__venaM && (window.__venaM.shellGhost || window.__venaM.ghost)
     for (const m of st.floors) {
       m.position.y = EXPLODE_GAP * m.userData.floorIdx * st.k
-      // 炸散时逐层摊开：显示该层房间（含隔墙/家具），隐藏吊顶与结构楼板——
-      // 楼板顶面法线朝下（背面剔除后只看到内部，呈黑色），摊开时以房间地坪为准更清楚
+      // 炸散时逐层摊开：显示该层房间（含隔墙、门窗、家具），隐藏吊顶、楼板与天花梁——
+      // 楼板顶面法线朝下（背面剔除后只看到内部，呈黑色）；吊顶与梁会完全挡住向下看的视线
       const ud = m.userData
       if (on) {
-        if (ud.part === 'roomCeil' || ud.part === 'slab') { m.visible = false }
+        if (ud.part === 'roomCeil' || ud.part === 'slab' || ud.part === 'roomBeam') { m.visible = false }
         else { m.visible = true; m.castShadow = false } // 摊开后各层不再互相遮挡阳光（否则下层全黑）
       } else {
         m.castShadow = true
       }
     }
-    for (const m of st.shell) m.visible = !on // 外墙/屋顶是整栋合并网格，炸散时淡出
+    // 外墙/屋顶保留：它是整栋合并网格（无法逐层拆），炸散时改用半透明「透视壳」，
+    // 既保住建筑外轮廓，又能看进每一层
+    for (const m of st.shell) {
+      if (!m.userData.origMat) m.userData.origMat = m.material
+      if (on && ghost) { m.visible = true; m.material = ghost; m.castShadow = false }
+      else { m.visible = true; m.material = m.userData.origMat; m.castShadow = true }
+    }
+    // 房间家具（摆件）：建筑层默认是隐藏的，炸散摊开时放出来
+    if (on) {
+      scene.traverse((o) => {
+        const ud = o.userData
+        if (!o.isMesh || !ud || !ud.isProp || !ud.loc) return
+        if (ud.loc.bid !== st.bid || ud.loc.level === 'park') return
+        o.visible = true
+        if (ud.origMat) o.material = ud.origMat
+      })
+    }
   }
   const byFloor = new Map()
   for (const r of st.props) {
@@ -3626,7 +3695,7 @@ function enterFocus(sel) {
   if (sel.kind === 'prop') { selectedProp = { pid: sel.pid, loc: sel.loc }; applyFocus(false); return }
   clearPropSelection()
   if (sel.kind === 'comp') { setExplode(null, false); focus = { level: 'comp', compIdx: sel.idx } }
-  else if (sel.kind === 'building') { focus = { level: 'building', bid: sel.id }; setExplode(sel.id, true) }
+  else if (sel.kind === 'building') { focus = { level: 'building', bid: sel.id } } // 炸散改为显式按钮（自动炸开会破坏建筑级机位）
   else if (sel.kind === 'floor') { setExplode(null, false); focus = { level: 'floor', bid: focus.bid, fidx: sel.fidx } }
   else if (sel.kind === 'room') { setExplode(null, false); focus = { level: 'room', bid: focus.bid, fidx: focus.fidx, ridx: sel.ridx } }
   applyFocus(true)
@@ -3990,6 +4059,9 @@ function renderPanel() {
   }
   const b = specB(spec)[focus.bid]
   if (!b) { info.style.display = 'none'; return }
+  const boomBtn = focus.level === 'building'
+    ? `<button class="op-add" data-kind="boom" title="把各层摊开，点某层楼板即进入该层">🧨 ${(explodeState.bid === focus.bid && explodeState.target === 1) ? '合拢' : '分层炸散'}</button>`
+    : ''
   const fls = floorsOf(b)
   const f = focus.fidx != null ? fls[focus.fidx] : null
   const r = focus.ridx != null && f ? (f.房间 || [])[focus.ridx] : null
@@ -4009,7 +4081,8 @@ function renderPanel() {
     const roof = b.屋面.形式
     const matOpts = WALL_MATS.map((k) => `<option value="${k}" ${k === b.墙身材质 ? 'selected' : ''}>${(spec.材质表[k] || {}).名称 || k}</option>`).join('')
     const roofOpts = ROOF_FORMS.map(([ff, n]) => `<option value="${ff}" ${ff === roof ? 'selected' : ''}>${n}</option>`).join('')
-    html += `<div class="sec">规格</div>`
+    html += `<div class="sec">分层展示</div>`
+    html += boomBtn
     html += `<div class="row"><span>轮廓（规格坐标）</span><b>${b.平面尺寸_m[0]} × ${b.平面尺寸_m[1]} m</b></div>`
     html += `<div class="row"><span>层数 / 门窗洞口</span><b>${fls.length} 层 · ${recs.length} 条</b></div>`
     if (b.依据与置信度) html += `<div class="note">依据：${b.依据与置信度.依据}（置信度：${b.依据与置信度.置信度}）</div>`
@@ -4131,6 +4204,15 @@ function applyPanelEdit(target) {
   if (kind === 'walkbtn') {
     if (walk.active) { walkDisable(); frameFocus() } else walkEnable()
     renderPanel()
+    return
+  }
+  if (kind === 'boom') { // 分层炸散/合拢（不修改数据，直接操作）
+    if (focus.level === 'building' && focus.bid) {
+      const st = explodeState
+      setExplode(focus.bid, !(st.bid === focus.bid && st.target === 1))
+      applyFocus(false)
+      setTimeout(() => renderPanel(), 260)
+    }
     return
   }
   if (kind === 'furnishrun') { // 一键陈设（自行 pushHistory，见 runFurnish）
@@ -5067,6 +5149,13 @@ function boot() {
   })
   $('chk-labels').addEventListener('change', () => { if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked })
   $('btn-reset').addEventListener('click', () => { if (ypState) fitScene(); else orbit.home() })
+  // 炸散开关：只在建筑级可用；点楼层/返回会自动合拢
+  $('btn-explode').addEventListener('click', () => {
+    if (focus.level !== 'building' || !focus.bid) { toast('请先进入某个楼栋，再用「炸散」'); return }
+    const st = explodeState
+    setExplode(focus.bid, !(st.bid === focus.bid && st.target === 1))
+    toast(st.bid === focus.bid && st.target === 1 ? '🧨 已炸散：点某层楼板进入该层' : '已合拢')
+  })
   // 图层面板是动态渲染的 → 用事件委托
   document.addEventListener('change', (e) => {
     const id = e.target && e.target.id
