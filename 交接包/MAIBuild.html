@@ -128986,6 +128986,22 @@ function buildBuilding(id, spec, M) {
       break
   }
 
+  // 勒脚（基座）：建筑底部一圈略外凸的深色带，让体量"落地"，也遮住墙与地面的交接硬边
+  {
+    const poly = b.轮廓多边形_m || []
+    const pH = 0.9, pT = 0.05
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], c = poly[(i + 1) % poly.length]
+      const L = Math.hypot(c[0] - a[0], c[1] - a[1])
+      if (L < 0.2) continue
+      const ang = Math.atan2(c[1] - a[1], c[0] - a[0])
+      const g = new THREE.BoxGeometry(L + 2 * pT, pH, pT * 2)
+      g.rotateY(-ang)
+      g.translate((a[0] + c[0]) / 2, yBase + pH / 2, -(a[1] + c[1]) / 2)
+      put('concrete', g)
+    }
+  }
+
   // 屋檐收口：封檐板（贴墙外侧的竖板）+ 檐沟（挑出的小凹槽），沿屋面轮廓一圈。
   // 这两件是"体量收口"的常规做法——没有它们，屋面与墙面的交接就是一刀切的硬边。
   {
@@ -129470,6 +129486,19 @@ function createMaterials(spec) {
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
+  // 屋面瓦纹理（roof 与集装箱顶）：屋顶在俯视机位占比不小，纯色平面对观感影响很明显
+  for (const mk of ['roof', 'container_roof']) {
+    const m = M[mk]
+    if (!m || !PROC_TEX_DEFS['tex.tile']) continue
+    const rep = [2.2, 2.2]
+    m.map = proceduralTexture('tex.tile', { 重复: rep })
+    m.normalMap = derivedTexture('tex.tile', 'normal', rep)
+    m.roughnessMap = derivedTexture('tex.tile', 'rough', rep)
+    if (m.normalMap) m.normalScale.set(0.45, 0.45)
+    m.roughness = 1.0
+    m.color.set(0xffffff)
+  }
+
   // 外墙材质贴图：抹灰（涂料墙）与砌块（砖/砌体墙）。只加材质、不加几何，所有机位受益。
   // 注意：墙面用的是 ExtrudeGeometry 的世界尺度 UV（1 单位 = 1m），所以 repeat 直接按"每米几个周期"给。
   // 统一用抹灰：砌块（tex.brick）在远距离会产生摩尔纹，先只在需要时手动指定
@@ -129573,6 +129602,7 @@ const PROC_TEX_DEFS = {
   'tex.paving': { 名称: '铺装', family: 'paving',  seed: 113, base: '#b7b0a3', dark: '#8f887c' },
   'tex.stucco': { 名称: '抹灰', family: 'stucco',  seed: 131, base: '#e6e2d8', dark: '#cfc9bd' },
   'tex.brick':  { 名称: '砌块', family: 'brick',   seed: 149, base: '#d6d0c4', dark: '#b3ab9c' },
+  'tex.tile':   { 名称: '屋面瓦', family: 'tile',  seed: 167, base: '#8a5040', dark: '#6d3c30' },
 }
 const procTexCache = new Map()
 function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
@@ -129680,6 +129710,22 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
         g.fillRect(px + 2, y + 2, bw - 4, bh - 4)
       }
     }
+  } else if (def.family === 'tile') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    const rowH = 32, tileW = 40
+    for (let row = 0, y = 0; y < S; y += rowH, row++) {
+      const off = (row % 2) * (tileW / 2)
+      for (let x = -tileW; x < S + tileW; x += tileW) {
+        const v = 0.06 + R() * 0.08
+        g.fillStyle = 'rgba(0,0,0,' + v.toFixed(3) + ')'
+        g.fillRect(x + off, y, tileW - 2, rowH - 2)
+      }
+      g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, y + rowH - 2, S, 2) // 瓦口横线
+    }
+    for (let i = 0; i < 500; i++) { // 轻微污渍
+      g.fillStyle = R() < 0.5 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.05)'
+      g.fillRect(R() * S, R() * S, 2 + R() * 5, 2 + R() * 5)
+    }
   } else if (def.family === 'water') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
     for (let i = 0; i < 22; i++) { const r = 6 + i * 7.2, a = 0.16 - i * 0.006
@@ -129775,6 +129821,13 @@ function heightCanvas(id) {
     }
     g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 3
     for (let y = 0; y <= S; y += bh) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
+  } else if (fam === 'tile') {
+    g.fillStyle = '#909090'; g.fillRect(0, 0, S, S)
+    const rowH = 32
+    for (let y = 0; y < S; y += rowH) {
+      g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, y, S, rowH - 3)
+      g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, y + rowH - 3, S, 3)
+    }
   } else if (fam === 'water') {
     for (let i = 0; i < 22; i++) {
       const r = 6 + i * 7.2
@@ -131738,16 +131791,30 @@ function buildYanpingComponents(spec, M) {
       }
       return path[path.length - 1]
     }
+    // 两端各加一块 0.35 m 搭接板，压住楼梯与平台的接缝
+    const dirE = total > 0.01
+      ? [(path[1][0] - path[0][0]) / total, (path[1][1] - path[0][1]) / total]
+      : [1, 0]
+    const dirE2 = total > 0.01
+      ? [(path[path.length - 1][0] - path[path.length - 2][0]) / total,
+         (path[path.length - 1][1] - path[path.length - 2][1]) / total]
+      : [1, 0]
+    const padL = 0.35
+    ypBox(A.stair, path[0][0] - dirE[0] * padL / 2, za - th / 2, -(path[0][1] - dirE[1] * padL / 2),
+          padL, th, w, Math.atan2(dirE[1], dirE[0]))
+    ypBox(A.stair, path[path.length - 1][0] + dirE2[0] * padL / 2, zb - th / 2,
+          -(path[path.length - 1][1] + dirE2[1] * padL / 2), padL, th, w, Math.atan2(dirE2[1], dirE2[0]))
+
     let prevZ = za
     for (let i = 0; i < n; i++) {
       const p0 = at(i / n), p1 = at((i + 1) / n)
       const z = za + (zb - za) * (i + 1) / n
       const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0])
       const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-      ypBox(A.stair, (p0[0] + p1[0]) / 2, z - th / 2, -(p0[1] + p1[1]) / 2, L, th, w, ang)
+      ypBox(A.stair, (p0[0] + p1[0]) / 2, z - th / 2, -(p0[1] + p1[1]) / 2, L + 0.06, th, w, ang)
       const rise = z - prevZ
       if (rise > 0.02) {
-        ypBox(A.stair, p0[0], z - rise / 2, -p0[1], 0.04, rise, w, ang)
+        ypBox(A.stair, p0[0], z - rise / 2, -p0[1], 0.05, rise + 0.02, w, ang)
       }
       prevZ = z
     }
@@ -131763,7 +131830,13 @@ function buildYanpingComponents(spec, M) {
       for (let k = 0; k <= segN; k++) {
         const t = k / segN
         const q = at(t)
-        pts.push([q[0] + sgn * sideOff * perp[0], q[1] + sgn * sideOff * perp[1], za + (zb - za) * t])
+        const t2 = Math.min(1, t + 0.02)
+        const q2 = at(t2)
+        let dx = q2[0] - q[0], dy = q2[1] - q[1]
+        let Ld = Math.hypot(dx, dy)
+        if (Ld < 1e-6) { dx = perp[1]; dy = -perp[0]; Ld = 1 }
+        const px = -dy / Ld, py = dx / Ld       // 逐点法向，弧形梯不会偏
+        pts.push([q[0] + sgn * sideOff * px, q[1] + sgn * sideOff * py, za + (zb - za) * t])
       }
       for (let k = 0; k < segN; k++) {
         const a = pts[k], b = pts[k + 1]
