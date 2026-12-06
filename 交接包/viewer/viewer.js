@@ -1134,6 +1134,8 @@ function derivedTexture(id, kind, repeat) {
   const S = hcv.width
   const isNormal = kind === 'normal'
   const data = isNormal ? normalFromHeight(hcv, 2.6) : roughFromHeight(hcv, 0.55, 0.95)
+  // 保持 DataTexture：CanvasTexture 的采样/缩略行为略有差别，会改动已存基线的画面。
+  // GLB 导出时对这类贴图做临时剥离（见 buildGLB），既不影响渲染也不让导出报错。
   const tex = new THREE.DataTexture(data, S, S, THREE.RGBAFormat, THREE.UnsignedByteType)
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping
   tex.colorSpace = THREE.NoColorSpace // 关键：法线/粗糙度是数据不是颜色
@@ -2759,9 +2761,19 @@ function runSelfCheck() {
   walk(spec['园区']['摆件'])
   for (const b of Object.values(spec['园区']['建筑'] || {})) for (const f of b['楼层'] || []) for (const r of f['房间'] || []) walk(r['摆件'])
   const 缺尺寸 = [...types].filter((t) => !sizes[t])
+  // 砚坪乐室外构件：数量 / 三角面 / 合并后网格数（每类一个网格）
+  const yp = ypState ? {
+    平台: ypState.objects.filter((o) => o.kind === '平台').length,
+    楼梯: ypState.objects.filter((o) => o.kind === '楼梯').length,
+    支柱: ypState.objects.reduce((a, o) => a + (o.posts || 0), 0),
+    栏杆长度_m: Math.round(ypState.objects.reduce((a, o) => a + (o.railLen || 0), 0)),
+    三角面: Math.round(Object.values(ypState.meshes).reduce((a, m) => a + ((m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3), 0)),
+    网格数: Object.keys(ypState.meshes).length,
+  } : null
   const ok = 不一致 === 0 && 未登记 === 0 && 缺尺寸.length === 0
-  toast(`${ok ? '✅ 自检通过' : '⚠ 自检有问题'}：朝向不一致 ${不一致} · FRONT 未登记 ${未登记} · 缺尺寸 ${缺尺寸.length} 类 · 摆件 ${total}（引擎 ${eng} / 手工 ${manual}）`)
-  console.log('[自检]', { 朝向不一致: 不一致, FRONT未登记: 未登记, 缺尺寸, 摆件: { 总: total, 引擎: eng, 手工: manual } })
+  const ypTxt = yp ? ` · 构件 平台 ${yp.平台} / 楼梯 ${yp.楼梯} / 支柱 ${yp.支柱} / 栏杆 ${yp.栏杆长度_m}m / ${yp.三角面} 面·${yp.网格数} 网格` : ''
+  toast(`${ok ? '✅ 自检通过' : '⚠ 自检有问题'}：朝向不一致 ${不一致} · FRONT 未登记 ${未登记} · 缺尺寸 ${缺尺寸.length} 类 · 摆件 ${total}（引擎 ${eng} / 手工 ${manual}）${ypTxt}`)
+  console.log('[自检]', { 朝向不一致: 不一致, FRONT未登记: 未登记, 缺尺寸, 摆件: { 总: total, 引擎: eng, 手工: manual }, 构件: yp })
 }
 
 // 读取 + 解析（JSON 文本 或 GLB 二进制：取 JSON chunk 里 extras.维纳乐园参数），分段计时（用于状态栏展示读取速度）
@@ -2809,6 +2821,49 @@ function disposeScene() {
 }
 
 /* ================= 砚坪乐构件（平台/楼梯/地形） ================= */
+/* 砚坪乐室外构件（地形 / 平台 / 楼梯）：**按类别合并**成少量网格。
+ * 原型是每根柱、每段栏杆各一个 Mesh（砚坪乐规格 2300+ 个 → 4683 draw call），
+ * 这里改成：每个类别收集 geometry → 合并成 1 个 Mesh（约 5 个 draw call），
+ * 同时保留一份「逻辑对象表」（ypObjects），供点选、信息面板、清单造价使用。
+ * 点选不依赖网格身份：射线命中后用命中点反查对象（平台 = 点在多边形内；楼梯 = 距路径最近）。 */
+// 直接写盒子顶点（不创建 BufferGeometry 对象）：砚坪乐有约 3650 根柱/栏杆件，
+// 逐件 new BoxGeometry + merge 要 8 秒，直接写 typed array 后一次成型只需几十毫秒。
+function ypAcc() { return { pos: [], nor: [], uv: [] } }
+function ypBox(acc, cx, cy, cz, sx, sy, sz, ang) {
+  const hx = sx / 2, hy = sy / 2, hz = sz / 2
+  const t = -(ang || 0), c = Math.cos(t), s = Math.sin(t)
+  const rot = (x, y, z) => [x * c + z * s, y, -x * s + z * c]
+  const faces = [
+    [0, 0, 1, [[-hx, -hy, hz], [hx, -hy, hz], [hx, hy, hz], [-hx, hy, hz]]],
+    [0, 0, -1, [[hx, -hy, -hz], [-hx, -hy, -hz], [-hx, hy, -hz], [hx, hy, -hz]]],
+    [1, 0, 0, [[hx, -hy, hz], [hx, -hy, -hz], [hx, hy, -hz], [hx, hy, hz]]],
+    [-1, 0, 0, [[-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz]]],
+    [0, 1, 0, [[-hx, hy, hz], [hx, hy, hz], [hx, hy, -hz], [-hx, hy, -hz]]],
+    [0, -1, 0, [[-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz]]],
+  ]
+  for (const [nx0, ny0, nz0, quad] of faces) {
+    const n = rot(nx0, ny0, nz0)
+    const v = quad.map((q) => rot(q[0], q[1], q[2]))
+    for (const k of [0, 1, 2, 0, 2, 3]) {
+      const q = v[k]
+      acc.pos.push(cx + q[0], cy + q[1], cz + q[2])
+      acc.nor.push(n[0], n[1], n[2])
+      acc.uv.push(0, 0)
+    }
+  }
+}
+function ypMesh(acc, material, name) {
+  if (!acc.pos.length) return null
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(acc.pos, 3))
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(acc.nor, 3))
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(acc.uv, 2))
+  const m = new THREE.Mesh(g, material)
+  m.name = name; m.castShadow = true; m.receiveShadow = true
+  return m
+}
+
+let ypState = null // { group, meshes:{terrain,slab,post,rail,stair}, objects:[], box }
 function buildYanpingComponents(spec, M) {
   const Y = spec.园区 || {}
   const C = Y['园区构件']
@@ -2817,6 +2872,9 @@ function buildYanpingComponents(spec, M) {
   const wood = new THREE.MeshStandardMaterial({ color: 0xc08a52, roughness: 0.82 })
   const railM = new THREE.MeshStandardMaterial({ color: 0x96673c, roughness: 0.85 })
   const grass = (M && M.grass) || new THREE.MeshStandardMaterial({ color: 0x7a9a5a, roughness: 0.95 })
+  const G = { terrain: [], slab: [] }
+  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc() } // 柱/栏杆/踏步：顶点直写
+  const objects = []
 
   // —— 地形高度场 ——
   const T = C.地形
@@ -2838,8 +2896,7 @@ function buildYanpingComponents(spec, M) {
     const geo = new THREE.BufferGeometry()
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
     geo.setIndex(idx); geo.computeVertexNormals()
-    const m = new THREE.Mesh(geo, grass)
-    m.receiveShadow = true; g.add(m)
+    G.terrain.push(geo)
   }
 
   // 楼梯接口点（栏杆开口）
@@ -2856,9 +2913,8 @@ function buildYanpingComponents(spec, M) {
     if (poly.length < 3) continue
     const top = p['标高']
     const th = p['板厚_m'] || 0.10
-    const slab = extrudePolygon(poly, top - th, top)
-    const sm = new THREE.Mesh(slab, wood); sm.castShadow = sm.receiveShadow = true; g.add(sm)
-
+    G.slab.push(extrudePolygon(poly, top - th, top))
+    let posts = 0, railLen = 0
     const st = p['支柱'] || {}
     const sp = st['间距_m'] || 1.5, sw = st['截面_m'] || 0.15
     const xs = poly.map(q => q[0]), ys = poly.map(q => q[1])
@@ -2869,14 +2925,13 @@ function buildYanpingComponents(spec, M) {
       if (gr < -1e8) continue
       const h = (top - th) - gr
       if (h < 0.2 || h > 12) continue
-      const pm = new THREE.Mesh(new THREE.BoxGeometry(sw, h, sw), railM)
-      pm.position.set(x, gr + h / 2, -y); pm.castShadow = true; g.add(pm)
+      ypBox(A.post, x, gr + h / 2, -y, sw, h, sw, 0); posts++
     }
-
     // 栏杆
     const r = p['栏杆'] || {}
     const rh = r['高_m'] || 1.05, rp = r['间距_m'] || 1.4
     const fw = (r['扶手'] || [0.09, 0.05])[0], mw = (r['中横档'] || [0.04, 0.04])[0]
+    const mh = r['中横档高_m'] != null ? r['中横档高_m'] : 0.48
     for (let i = 0; i < poly.length; i++) {
       const a = poly[i], b = poly[(i + 1) % poly.length]
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -2886,17 +2941,17 @@ function buildYanpingComponents(spec, M) {
         const xa = a[0] + (b[0] - a[0]) * t0, ya = a[1] + (b[1] - a[1]) * t0
         const xb = a[0] + (b[0] - a[0]) * t1, yb = a[1] + (b[1] - a[1]) * t1
         if (nearStair(xa, ya) || nearStair(xb, yb)) continue
-        // 立柱
-        const post = new THREE.Mesh(new THREE.BoxGeometry(r['立柱_m'] || 0.09, rh + 0.05, r['立柱_m'] || 0.09), railM)
-        post.position.set(xa, top + (rh + 0.05) / 2, -ya); post.castShadow = true; g.add(post)
-        // 扶手 / 中横档
+        const pw = r['立柱_m'] || 0.09
+        ypBox(A.rail, xa, top + (rh + 0.05) / 2, -ya, pw, rh + 0.05, pw, 0)
         const mx = (xa + xb) / 2, my = (ya + yb) / 2, ang = Math.atan2(yb - ya, xb - xa)
-        for (const [dz, w] of [[rh - 0.025, fw], [0.48, mw]]) {
-          const rail = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(xb - xa, yb - ya), 0.05, w), railM)
-          rail.position.set(mx, top + dz, -my); rail.rotation.y = -ang; rail.castShadow = true; g.add(rail)
+        const segL = Math.hypot(xb - xa, yb - ya)
+        for (const [dz, w] of [[rh - 0.025, fw], [mh, mw]]) {
+          ypBox(A.rail, mx, top + dz, -my, segL, 0.05, w, ang)
         }
+        railLen += segL
       }
     }
+    objects.push({ kind: '平台', id: p.id, 名称: p['名称'], 标高: top, poly, area: polyArea(poly), posts, railLen, x0, x1, y0, y1 })
   }
 
   // —— 楼梯 ——
@@ -2906,7 +2961,6 @@ function buildYanpingComponents(spec, M) {
     const n = Math.max(2, s['踏步数'] || 2)
     const w = s['宽_m'] || 1.2, za = s['起点标高'], zb = s['终点标高']
     const th = s['踏步厚_m'] || 0.10
-    // 累计长度
     const cum = [0]
     for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]))
     const total = cum[cum.length - 1] || 1
@@ -2926,19 +2980,51 @@ function buildYanpingComponents(spec, M) {
       const z = za + (zb - za) * (i + 1) / n
       const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0])
       const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-      const tread = new THREE.Mesh(new THREE.BoxGeometry(L, th, w), wood)
-      tread.position.set((p0[0] + p1[0]) / 2, z - th / 2, -(p0[1] + p1[1]) / 2)
-      tread.rotation.y = -ang; tread.castShadow = tread.receiveShadow = true; g.add(tread)
+      ypBox(A.stair, (p0[0] + p1[0]) / 2, z - th / 2, -(p0[1] + p1[1]) / 2, L, th, w, ang)
       const rise = z - prevZ
       if (rise > 0.02) {
-        const riser = new THREE.Mesh(new THREE.BoxGeometry(0.04, rise, w), railM)
-        riser.position.set(p0[0], z - rise / 2, -p0[1]); riser.rotation.y = -ang; g.add(riser)
+        ypBox(A.stair, p0[0], z - rise / 2, -p0[1], 0.04, rise, w, ang)
       }
       prevZ = z
     }
+    objects.push({ kind: '楼梯', id: s.id, 名称: s['名称'], 踏步数: n, 宽_m: w, 起点标高: za, 终点标高: zb, 路径: path, length: total })
   }
+
+  // —— 合并：每类 1 个 Mesh ——
+  const meshes = {}
+  const matOf = { terrain: grass, slab: wood, post: railM, rail: railM, stair: wood }
+  for (const key of Object.keys(G)) {
+    if (!G[key].length) continue
+    const mesh = mergeToMesh(G[key], matOf[key])
+    if (!mesh) continue
+    mesh.name = '砚坪乐 · ' + key
+    mesh.userData.ypCat = key
+    mesh.userData.isYanping = true
+    if (key === 'terrain') mesh.castShadow = false
+    meshes[key] = mesh
+    g.add(mesh)
+  }
+  for (const key of Object.keys(A)) {
+    const mesh = ypMesh(A[key], matOf[key], '砚坪乐 · ' + key)
+    if (!mesh) continue
+    mesh.userData.ypCat = key
+    mesh.userData.isYanping = true
+    meshes[key] = mesh
+    g.add(mesh)
+  }
+  ypState = { group: g, meshes, objects }
   return g
 }
+
+function polyArea(poly) {
+  let a = 0
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length]
+    a += p[0] * q[1] - q[0] * p[1]
+  }
+  return Math.abs(a) / 2
+}
+
 
 function buildScene(spec, glbMap) {
   const t0 = performance.now()
@@ -2961,6 +3047,7 @@ function buildScene(spec, glbMap) {
   const M = createMaterials(spec)
   window_mat_lit = M.win_lit || null; window_mat_dim = M.win_dim || null
   scene.add(buildSite(spec, M))
+  ypState = null // 先清空：切回不带构件的规格（如维纳乐园）时不能留着上一份的失效句柄
   const yp = (spec.园区 && spec.园区['园区构件']) ? buildYanpingComponents(spec, M) : null
   if (yp) scene.add(yp)
 
@@ -3010,6 +3097,33 @@ function onResize() {
   if (bloomComposer) bloomComposer.setSize(w / 2, h / 2) // 辉光链半分辨率
 }
 
+// 砚坪乐构件反查：给定规格坐标 (x,y)，返回平台/楼梯在 ypState.objects 里的下标（优先级：平台 > 楼梯）
+function pickYanpingAt(x, y) {
+  if (!ypState) return -1
+  const objs = ypState.objects
+  for (let i = 0; i < objs.length; i++) {
+    const o = objs[i]
+    if (o.kind !== '平台') continue
+    if (o.x0 - 0.3 <= x && x <= o.x1 + 0.3 && o.y0 - 0.3 <= y && y <= o.y1 + 0.3 && pointInPoly(x, y, o.poly)) return i
+  }
+  for (let i = 0; i < objs.length; i++) {
+    const o = objs[i]
+    if (o.kind !== '楼梯') continue
+    const path = o['路径'] || []
+    for (let k = 0; k < path.length - 1; k++) {
+      const d = distToSeg(x, y, path[k], path[k + 1])
+      if (d < (o['宽_m'] || 1.2) / 2 + 0.35) return i
+    }
+  }
+  return -1
+}
+function distToSeg(px, py, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1]
+  const L2 = dx * dx + dy * dy || 1e-6
+  const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L2))
+  return Math.hypot(px - (a[0] + dx * t), py - (a[1] + dy * t))
+}
+
 // 按当前层级拾取：园区→建筑；建筑→楼板；楼层→房间/走廊
 function pickSel(clientX, clientY) {
   const rect = renderer.domElement.getBoundingClientRect()
@@ -3030,6 +3144,12 @@ function pickSel(clientX, clientY) {
   if (!hits.length) return null
   const ud = hits[0].object.userData
   if (ud.isProp) return { kind: 'prop', pid: ud.propId, loc: ud.loc }
+  if (ud.isYanping) { // 砚坪乐构件：合并网格无身份，用命中点反查逻辑对象
+    const pt = hits[0].point
+    const idx = pickYanpingAt(pt.x, -pt.z)
+    if (idx >= 0) return { kind: 'comp', idx }
+    return null
+  }
   if (focus.level === 'park') return ud.buildingId ? { kind: 'building', id: ud.buildingId } : null
   if (focus.level === 'building') return ud.part === 'slab' ? { kind: 'floor', fidx: ud.floorIdx } : null
   if (ud.isRoom) return { kind: 'room', fidx: ud.floorIdx, ridx: ud.roomIdx }
@@ -3038,6 +3158,7 @@ function pickSel(clientX, clientY) {
 
 function focusTarget() {
   if (focus.level === 'park') return null
+  if (focus.level === 'comp') return null // 构件高亮用 compBox() 精确包围盒
   const g = buildings.find((b) => b.userData.buildingId === focus.bid)
   if (!g) return null
   if (focus.level === 'building') return g
@@ -3291,10 +3412,15 @@ function applyFocus(moveCam) {
     else selectedProp = null // 摆件已被删除
   }
   if (!selectHelper) {
-    const t = focusTarget()
-    if (t && focus.level !== 'park') {
-      selectHelper = new THREE.Box3Helper(new THREE.Box3().setFromObject(t), 0xff7043)
-      scene.add(selectHelper)
+    if (focus.level === 'comp') {
+      const cb = compBox(ypState && ypState.objects[focus.compIdx])
+      if (cb) { selectHelper = new THREE.Box3Helper(cb, 0xff7043); scene.add(selectHelper) }
+    } else {
+      const t = focusTarget()
+      if (t && focus.level !== 'park') {
+        selectHelper = new THREE.Box3Helper(new THREE.Box3().setFromObject(t), 0xff7043)
+        scene.add(selectHelper)
+      }
     }
   }
   if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked
@@ -3314,6 +3440,44 @@ function applyFocus(moveCam) {
   if (helpEl) helpEl.textContent = focus.level === 'room' ? HELP_ROOM : HELP_ORBIT
   if (moveCam) frameFocus()
   renderPanel()
+}
+
+// 按「场景内容包围盒」取景（砚坪乐这类内容跨度大的规格用；维纳乐园仍走 orbit.home 保持原样）
+// 砚坪乐构件图层开关：地形 / 平台 / 楼梯 / 栏杆 / 支柱（合并后每类就是一个网格，直接切 visible）
+const YP_LAYERS = [['terrain', 'chk-yp-terrain'], ['slab', 'chk-yp-slab'], ['stair', 'chk-yp-stair'], ['rail', 'chk-yp-rail'], ['post', 'chk-yp-post']]
+let lastFitSource = ''
+function syncYpLayers() {
+  if (!ypState) return
+  for (const [cat, id] of YP_LAYERS) {
+    const cb = $(id)
+    const m = ypState.meshes[cat]
+    if (cb && m) m.visible = cb.checked
+  }
+}
+
+function sceneContentBox() {
+  const box = new THREE.Box3()
+  const tmp = new THREE.Box3()
+  scene.traverse((o) => {
+    if (!o.isMesh || o.visible === false) return
+    if (o.userData && (o.userData.isLabel || o.userData.noFit)) return
+    if (!o.geometry) return
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox()
+    if (!o.geometry.boundingBox) return
+    tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)
+    box.union(tmp)
+  })
+  return box
+}
+function fitScene() {
+  const box = sceneContentBox()
+  if (box.isEmpty()) { orbit.home(); return }
+  const c = box.getCenter(new THREE.Vector3())
+  const sz = box.getSize(new THREE.Vector3())
+  const r = Math.max(sz.x, sz.z, sz.y * 1.5, 8)
+  const dist = r * 1.05 + 8
+  const dir = new THREE.Vector3(0.55, 0.62, 0.55).normalize()
+  orbit.flyTo([c.x + dir.x * dist, c.y + dir.y * dist, c.z + dir.z * dist], [c.x, c.y, c.z])
 }
 
 function frameFocus() {
@@ -3338,7 +3502,8 @@ function enterFocus(sel) {
   if (!sel) return
   if (sel.kind === 'prop') { selectedProp = { pid: sel.pid, loc: sel.loc }; applyFocus(false); return }
   clearPropSelection()
-  if (sel.kind === 'building') focus = { level: 'building', bid: sel.id }
+  if (sel.kind === 'comp') focus = { level: 'comp', compIdx: sel.idx }
+  else if (sel.kind === 'building') focus = { level: 'building', bid: sel.id }
   else if (sel.kind === 'floor') focus = { level: 'floor', bid: focus.bid, fidx: sel.fidx }
   else if (sel.kind === 'room') focus = { level: 'room', bid: focus.bid, fidx: sel.fidx, ridx: sel.ridx }
   applyFocus(true)
@@ -3346,6 +3511,7 @@ function enterFocus(sel) {
 function exitFocus(level) {
   clearPropSelection()
   if (level === 'park') focus = { level: 'park' }
+  else if (level === 'comp') focus = { level: 'park' } // 构件是园区级对象，返回即回园区
   else if (level === 'building') focus = { level: 'building', bid: focus.bid }
   else if (level === 'floor') focus = { level: 'floor', bid: focus.bid, fidx: focus.fidx }
   applyFocus(true)
@@ -3358,6 +3524,11 @@ function setHover(sel) {
   if (sel.kind === 'prop') {
     const hb = propBox(sel.pid)
     if (hb) { hoverHelper = new THREE.Box3Helper(hb, 0xffd54a); scene.add(hoverHelper) }
+    return
+  }
+  if (sel.kind === 'comp') {
+    const cb = compBox(ypState && ypState.objects[sel.idx])
+    if (cb) { hoverHelper = new THREE.Box3Helper(cb, 0xffd54a); scene.add(hoverHelper) }
     return
   }
   let obj = null
@@ -3380,10 +3551,18 @@ async function buildGLB() {
   if (!spec) throw new Error('尚未加载 JSON')
   const exporter = new GLTFExporter()
   // 全量导出：所有网格恢复可见 + 原始材质；隐藏标注/选择框；剥离 userData 里的 three 对象引用（origMat）
-  const vis = [], matBack = [], udBack = [], expGroups = []
+  const vis = [], matBack = [], udBack = [], expGroups = [], texBack = []
   scene.traverse((o) => {
     if (!o.isMesh) return
     vis.push([o, o.visible]); o.visible = true
+    // 程序化法线/粗糙度是 DataTexture，GLTFExporter 编码时会调 drawImage 抛异常 →
+    // 导出期间临时剥离（只影响导出，不影响渲染与后续显示）
+    const mm2 = [].concat(o.material || [])
+    for (const mt of mm2) {
+      if (!mt) continue
+      if (mt.normalMap && mt.normalMap.isDataTexture) { texBack.push([mt, 'normalMap', mt.normalMap]); mt.normalMap = null }
+      if (mt.roughnessMap && mt.roughnessMap.isDataTexture) { texBack.push([mt, 'roughnessMap', mt.roughnessMap]); mt.roughnessMap = null }
+    }
     const om = o.userData.origMat
     if (om) {
       delete o.userData.origMat
@@ -3418,6 +3597,7 @@ async function buildGLB() {
     const glb = await new Promise((resolve, reject) => exporter.parse(scene, resolve, reject, { binary: true }))
     return injectGLBExtras(glb, specCopy) // glTF 根不保留 scene.userData，直接改写 JSON chunk 写入 extras
   } finally {
+    for (const [mt, key, tex] of texBack) mt[key] = tex // 还原导出期剥离的 DataTexture
     for (const g of expGroups) scene.remove(g) // 移除实例展开网格
     for (const [o, v] of vis) o.visible = v
     for (const [o, m] of matBack) o.material = m
@@ -3603,16 +3783,66 @@ function propEditorHTML(rec) {
   return h
 }
 
+// 砚坪乐构件包围盒（平台用多边形范围，楼梯用路径范围），供选中高亮与相机聚焦
+function compBox(o) {
+  if (!o) return null
+  const b = new THREE.Box3()
+  if (o.kind === '平台') {
+    const ys = [o['标高'], o['标高'] - 0.12]
+    b.set(new THREE.Vector3(o.x0, Math.min(...ys), -o.y1), new THREE.Vector3(o.x1, Math.max(...ys), -o.y0))
+  } else {
+    const xs = (o['路径'] || []).map(q => q[0]), ys = (o['路径'] || []).map(q => q[1])
+    if (!xs.length) return null
+    const z0 = Math.min(o['起点标高'], o['终点标高']), z1 = Math.max(o['起点标高'], o['终点标高'])
+    b.set(new THREE.Vector3(Math.min(...xs) - o['宽_m'] / 2, z0, -Math.max(...ys) - o['宽_m'] / 2),
+          new THREE.Vector3(Math.max(...xs) + o['宽_m'] / 2, z1, -Math.min(...ys) + o['宽_m'] / 2))
+  }
+  return b.isEmpty() ? null : b
+}
+
 function renderPanel() {
   const spec = window.__venaSpec
   const info = $('info')
   if (!spec) { info.style.display = 'none'; return }
+  if (focus.level === 'comp') {
+    const o = ypState && ypState.objects[focus.compIdx]
+    if (!o) { focus = { level: 'park' }; return renderPanel() }
+    $('info-title').textContent = `${o.kind} · ${o['名称'] || o.id || ''}`
+    let html = `<div class="crumbs"><span class="crumb" data-kind="crumb" data-level="park">园区</span><span class="sep">›</span><span>${esc(o['名称'] || '')}</span></div>`
+    html += `<div class="hint">Esc 返回园区 · 这是砚坪乐室外构件（与建筑下钻互不干扰）</div>`
+    html += `<div class="sec">属性</div>`
+    html += `<div class="row"><span>类型</span><b>${o.kind}</b></div>`
+    html += `<div class="row"><span>ID</span><b>${esc(o.id || '-')}</b></div>`
+    if (o.kind === '平台') {
+      html += `<div class="row"><span>标高</span><b>${fmt(o['标高'])} m</b></div>`
+      html += `<div class="row"><span>面积</span><b>${fmt(o.area)} m²</b></div>`
+      html += `<div class="row"><span>支柱</span><b>${o.posts} 根</b></div>`
+      html += `<div class="row"><span>栏杆长度</span><b>${fmt(o.railLen)} m</b></div>`
+    } else {
+      html += `<div class="row"><span>踏步数</span><b>${o['踏步数']}</b></div>`
+      html += `<div class="row"><span>宽度</span><b>${fmt(o['宽_m'])} m</b></div>`
+      html += `<div class="row"><span>起点 / 终点标高</span><b>${fmt(o['起点标高'])} → ${fmt(o['终点标高'])} m</b></div>`
+      html += `<div class="row"><span>水平长度</span><b>${fmt(o['length'])} m</b></div>`
+    }
+    $('info-body').innerHTML = html
+    applySectionCollapse()
+    info.style.display = 'block'
+    return
+  }
   if (focus.level === 'park') {
     $('info-title').textContent = '园区 · 总览'
     let html = `<div class="crumbs"><span>园区</span></div>`
     html += `<div class="hint">点击建筑下钻 · 点击摆件选中（3D 中可拖拽） · Esc 回园区</div>`
     html += `<div class="row"><span>建筑</span><b>${Object.keys(specB(spec)).length} 栋</b></div>`
     html += `<div class="row"><span>道路/硬质场地</span><b>${(specSite(spec).道路及硬质空地 || []).length} 块</b></div>`
+    // 砚坪乐室外构件图层（勾选即时生效；隐蔽后也不参与拾取）
+    if (ypState) {
+      html += `<div class="sec">构件图层</div>`
+      html += `<div class="hint">每类构件合并成 1 个网格；取消勾选即隐藏（性能排查与出图用）</div>`
+      const lay = [['chk-yp-terrain', '地形'], ['chk-yp-slab', '平台'], ['chk-yp-stair', '楼梯'], ['chk-yp-rail', '栏杆'], ['chk-yp-post', '支柱']]
+      html += `<div class="row">` + lay.map(([id, label]) => `<label class="chk"><input id="${id}" type="checkbox" checked>${label}</label>`).join('') + `</div>`
+      html += `<div class="row"><span>构件</span><b>平台 ${ypState.objects.filter(o => o.kind === '平台').length} · 楼梯 ${ypState.objects.filter(o => o.kind === '楼梯').length}</b></div>`
+    }
     // 园区工具（P69）：与命令行 tools/park_* 共用同一份实现（window.ParkTools）
     html += `<div class="sec">园区工具</div>`
     html += `<div class="hint">与命令行 ` + '`tools/park_*`' + ` 同一套代码；生成物一律 ` + '`eng-park-`' + ` 前缀，可反复重跑</div>`
@@ -4002,6 +4232,12 @@ async function rebuild(spec, sourceLabel, timing = {}) {
     applyCeilEmissive(CEIL_EMIS_DAY); applyLampIntensity(1); applyLampGlow(1); applyWindowGlow(0)
   }
   applyFocus(false) // 重建后恢复当前聚焦层级的可见性与面板
+  // 砚坪乐这类规格内容跨度大，默认机位会让场地只占画面一角 → 首次加载时按内容包围盒取景
+  if (ypState && lastFitSource !== sourceLabel) {
+    lastFitSource = sourceLabel
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (ypState) fitScene() }))
+  }
+  syncYpLayers()
 }
 
 /* ---------------- 画质管线（S1 环境光 / S2 后处理） ----------------
@@ -4706,7 +4942,12 @@ function boot() {
     if (e.target && e.target.id === 'prop-cmd' && e.key === 'Enter') { e.preventDefault(); applyPanelEdit({ dataset: { kind: 'propcmd' } }) }
   })
   $('chk-labels').addEventListener('change', () => { if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked })
-  $('btn-reset').addEventListener('click', () => orbit.home())
+  $('btn-reset').addEventListener('click', () => { if (ypState) fitScene(); else orbit.home() })
+  // 图层面板是动态渲染的 → 用事件委托
+  document.addEventListener('change', (e) => {
+    const id = e.target && e.target.id
+    if (id && YP_LAYERS.some(([, lid]) => lid === id)) syncYpLayers()
+  })
   if ($('btn-fx')) $('btn-fx').addEventListener('click', () => {
     setFxEnabled(!fxEnabled)
     toast(fxEnabled ? '✨ 画质开启：环境光 + 接触阴影' + (nightMode ? ' + 辉光' : '') : '✨ 画质关闭：退回直渲（老机器/对比用）')
@@ -4743,6 +4984,10 @@ function boot() {
     setView: (pos, tgt) => orbit.flyTo(pos, tgt),
     home: () => orbit.home(),
     pickAt: (x, y) => pickSel(x, y), // 测试钩子：拾取判别（不改焦点）
+    ypState: () => ypState, // 测试钩子：砚坪乐构件对象表（合并后的网格 + 逻辑对象）
+    exportGLB: (dl) => exportGLB(!!dl), // 测试钩子：导出 GLB（可在自动化里断言内容）
+    fitScene: () => fitScene(),
+    enterFocus: (sel) => enterFocus(sel), // 测试钩子：直接按拾取结果进焦点
     clickAt: (x, y) => { const sel = pickSel(x, y); if (sel) enterFocus(sel); return sel }, // 测试钩子：拾取并下钻
     focusTo: (sel) => { // 测试钩子：确定性导航（回归截图用）{level:'park'|'building'|'floor'|'room', bid?, fidx?, ridx?}
       if (!sel || sel.level === 'park') { exitFocus('park'); return }

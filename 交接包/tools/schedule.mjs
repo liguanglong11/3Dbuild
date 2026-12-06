@@ -128,9 +128,38 @@ function buildSchedule(spec) {
   const totalLow = costRows.reduce((s, r) => s + r.金额低, 0)
   const totalHigh = costRows.reduce((s, r) => s + r.金额高, 0)
 
+  // 室外构件（砚坪乐）：平台按面积、栏杆按长度、楼梯按踏步数出量（单价占位，可用 --price 覆盖）
+  const comp = []
+  const yc = (park['园区构件'] || null)
+  if (yc) {
+    const polyAreaLocal = (poly) => {
+      let a = 0
+      for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length]; a += p[0] * q[1] - q[0] * p[1] }
+      return Math.abs(a) / 2
+    }
+    for (const p2 of (yc['平台'] || [])) {
+      const poly = p2['poly'] || []
+      const area = poly.length >= 3 ? polyAreaLocal(poly) : 0
+      comp.push({
+        类型: '平台', id: p2.id || '', 名称: p2['名称'] || '', 单位: 'm2',
+        数量: Math.round(area * 100) / 100, 标高_m: p2['标高'], 说明: `支柱 ${p2['支柱'] ? '按间距布' : '无'}`,
+      })
+    }
+    for (const s2 of (yc['楼梯'] || [])) {
+      const path = s2['路径'] || []
+      let L = 0
+      for (let i = 1; i < path.length; i++) L += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1])
+      comp.push({
+        类型: '楼梯', id: s2.id || '', 名称: s2['名称'] || '', 单位: '级',
+        数量: s2['踏步数'] || 0, 标高_m: s2['起点标高'], 说明: `宽 ${s2['宽_m']}m · 水平长 ${Math.round(L * 100) / 100}m`,
+      })
+    }
+  }
+
   return {
     房间: rooms,
     陈设: lines,
+    构件: comp,
     造价: costRows,
     园区陈设: outdoorRows,
     汇总: {
@@ -172,6 +201,10 @@ const TABLES = {
   '03-类型汇总.csv': {
     rows: (s) => [...s.汇总.按类型, ...s.园区陈设],
     columns: ['类型', '数量', '占比', '金额低', '金额高'],
+  },
+  '06-室外构件.csv': {
+    rows: (s) => s.构件 || [],
+    columns: ['类型', 'id', '名称', '单位', '数量', '标高_m', '说明'],
   },
   '05-造价汇总.csv': {
     rows: (s) => s.造价,
