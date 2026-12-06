@@ -846,6 +846,23 @@ function createMaterials(spec) {
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
+  // 外墙材质贴图：抹灰（涂料墙）与砌块（砖/砌体墙）。只加材质、不加几何，所有机位受益。
+  // 注意：墙面用的是 ExtrudeGeometry 的世界尺度 UV（1 单位 = 1m），所以 repeat 直接按"每米几个周期"给。
+  // 统一用抹灰：砌块（tex.brick）在远距离会产生摩尔纹，先只在需要时手动指定
+  const wallTex = { light: 'tex.stucco', 'light-satin': 'tex.stucco', gray: 'tex.stucco', 'gray-satin': 'tex.stucco',
+    red: 'tex.stucco', green: 'tex.stucco', blue: 'tex.stucco', top: 'tex.stucco' }
+  for (const [mk, tid] of Object.entries(wallTex)) {
+    const m = M[mk]
+    if (!m || !PROC_TEX_DEFS[tid]) continue
+    const rep = [1.2, 1.2]
+    m.map = proceduralTexture(tid, { 重复: rep })
+    m.normalMap = derivedTexture(tid, 'normal', rep)
+    m.roughnessMap = derivedTexture(tid, 'rough', rep)
+    if (m.normalMap) m.normalScale.set(0.35, 0.35)
+    m.roughness = 1.0
+    m.color.set(0xffffff)
+    m.userData = Object.assign(m.userData || {}, { baseColor: T[mk] && T[mk]['颜色'] })
+  }
   // 室外地面贴图（C 档续）：沥青/草地/铺装此前是纯色，是大面积"平板"——户外机位微对比低的主因。
   // UV 由 buildSite 里的 planarUV 按世界坐标生成，所以这里 repeat 固定 [1,1]。
   const groundTex = { asphalt: 'tex.asphalt', grass: 'tex.grass', concrete: 'tex.paving' }
@@ -868,7 +885,8 @@ function createMaterials(spec) {
   // 夜间亮窗（P61）：分「有人/无人」两档，白天 emissiveIntensity=0，夜里按倍率点亮
   // 白天要像玻璃（半透明 + 微弱反光），夜里靠 emissive 发光——两者兼顾
   const winMat = (name, opacity) => new THREE.MeshStandardMaterial({
-    name, color: 0x9fb8cc, roughness: 0.22, metalness: 0.06,
+    name, color: 0x9fb8cc, roughness: 0.06, metalness: 0.0, // 低粗糙度 → 反射天空/云
+    envMapIntensity: 3.2,
     transparent: true, opacity, emissive: new THREE.Color(0xffd9a6), emissiveIntensity: 0,
   })
   M.win_lit = winMat('亮窗', 0.74)
@@ -929,6 +947,8 @@ const PROC_TEX_DEFS = {
   'tex.asphalt':{ 名称: '沥青', family: 'asphalt', seed: 83, base: '#777b7c', dark: '#5d6162' },
   'tex.grass':  { 名称: '草地', family: 'grass',   seed: 97, base: '#70865a', dark: '#5a6e47' },
   'tex.paving': { 名称: '铺装', family: 'paving',  seed: 113, base: '#b7b0a3', dark: '#8f887c' },
+  'tex.stucco': { 名称: '抹灰', family: 'stucco',  seed: 131, base: '#e6e2d8', dark: '#cfc9bd' },
+  'tex.brick':  { 名称: '砌块', family: 'brick',   seed: 149, base: '#d6d0c4', dark: '#b3ab9c' },
 }
 const procTexCache = new Map()
 function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
@@ -1013,6 +1033,29 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
     g.strokeStyle = 'rgba(70,66,60,.45)'; g.lineWidth = 2
     for (let x = 0; x <= S; x += slab) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, S); g.stroke() }
     for (let y = 0; y <= S; y += slab) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
+  } else if (def.family === 'stucco') {
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    for (let i = 0; i < 5000; i++) { // 抹灰细颗粒
+      const v = R()
+      g.fillStyle = v < 0.5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.045)'
+      g.fillRect(R() * S, R() * S, 1 + R() * 2, 1 + R() * 2)
+    }
+    for (let i = 0; i < 6; i++) { // 轻微水痕
+      g.strokeStyle = 'rgba(0,0,0,.05)'; g.lineWidth = 3 + R() * 6
+      const x = R() * S
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (R() - 0.5) * 20, S); g.stroke()
+    }
+  } else if (def.family === 'brick') {
+    g.fillStyle = def.dark; g.fillRect(0, 0, S, S) // 缝色打底
+    const bw = 64, bh = 26
+    for (let row = 0, y = 0; y < S; y += bh, row++) {
+      const off = (row % 2) * (bw / 2)
+      for (let x = -bw; x < S + bw; x += bw) {
+        const px = x + off
+        g.fillStyle = 'rgba(' + (216 + R() * 18 | 0) + ',' + (208 + R() * 18 | 0) + ',' + (192 + R() * 18 | 0) + ',1)'
+        g.fillRect(px + 2, y + 2, bw - 4, bh - 4)
+      }
+    }
   } else if (def.family === 'water') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
     for (let i = 0; i < 22; i++) { const r = 6 + i * 7.2, a = 0.16 - i * 0.006
@@ -1091,6 +1134,23 @@ function heightCanvas(id) {
     g.strokeStyle = 'rgba(0,0,0,.85)'; g.lineWidth = 3
     for (let x = 0; x <= S; x += slab) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, S); g.stroke() }
     for (let y = 0; y <= S; y += slab) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
+  } else if (fam === 'stucco') {
+    for (let i = 0; i < 5000; i++) {
+      g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)'
+      g.fillRect(rnd() * S, rnd() * S, 1 + rnd() * 2, 1 + rnd() * 2)
+    }
+  } else if (fam === 'brick') {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, S, S)
+    const bw = 64, bh = 26
+    for (let row = 0, y = 0; y < S; y += bh, row++) {
+      const off = (row % 2) * (bw / 2)
+      for (let x = -bw; x < S + bw; x += bw) {
+        g.fillStyle = 'rgba(255,255,255,.20)'
+        g.fillRect(x + off + 2, y + 2, bw - 4, bh - 4)
+      }
+    }
+    g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 3
+    for (let y = 0; y <= S; y += bh) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
   } else if (fam === 'water') {
     for (let i = 0; i < 22; i++) {
       const r = 6 + i * 7.2
@@ -4766,13 +4826,17 @@ function boot() {
         try {
           const ctrl = new AbortController()
           const t = setTimeout(() => ctrl.abort(), 8000)
-          const r = await fetch('spec.json', { cache: 'no-store', signal: ctrl.signal })
+          const r = await fetch('spec.json?v=' + Date.now(), { cache: 'no-store', signal: ctrl.signal })
           clearTimeout(t)
           if (r.ok) {
             const j = await r.json()
             if (j && j.园区) { await rebuild(j, 'spec.json'); clearDirty(); return }
           }
         } catch (e) { console.error('[自动加载] 失败', e && e.message ? e.message : e) }
+        if (attempt === 2) {
+          try { toast('规格加载失败，请强刷（Cmd+Shift+R）或手动打开 JSON') } catch (_) {}
+          try { const st = document.getElementById('status'); if (st) st.textContent = '规格加载失败 · 请强刷页面' } catch (_) {}
+        }
         await new Promise((ok) => setTimeout(ok, 900))
       }
     }, 150)
