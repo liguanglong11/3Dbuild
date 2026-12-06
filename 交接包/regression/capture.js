@@ -13,6 +13,7 @@
   window.__capRun = (async function () {
     try {
       const v = window.__vena
+      if (v.setAutoExplode) v.setAutoExplode(false) // 采集时不要让「进建筑」把楼层摊开（建筑级机位按原样出图）
       // shots.json 抓取带重试（服务刚拉起时可能瞬断）
       let shots = null
       for (let a = 0; a < 3 && !shots; a++) {

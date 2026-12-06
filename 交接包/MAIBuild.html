@@ -132191,6 +132191,8 @@ function frameFocus() {
  * 摆件是实例化批量渲染的，必须按各自楼层补 Y 偏移（setPropWorld 的 extraY）。 */
 const EXPLODE_GAP = 5.2
 let explodeState = { bid: null, k: 0, target: 0, raf: 0, floors: [], shell: [], props: [] }
+// 点建筑是否自动炸散。回归采集会关掉它（建筑级机位不该摊开），GUI 默认开
+let autoExplode = true
 
 function explodeDy(bid, fidx) {
   const st = explodeState
@@ -132330,7 +132332,7 @@ function enterFocus(sel) {
   if (sel.kind === 'prop') { selectedProp = { pid: sel.pid, loc: sel.loc }; applyFocus(false); return }
   clearPropSelection()
   if (sel.kind === 'comp') { setExplode(null, false); focus = { level: 'comp', compIdx: sel.idx } }
-  else if (sel.kind === 'building') { focus = { level: 'building', bid: sel.id } } // 炸散改为显式按钮（自动炸开会破坏建筑级机位）
+  else if (sel.kind === 'building') { focus = { level: 'building', bid: sel.id }; if (autoExplode) setExplode(sel.id, true) }
   else if (sel.kind === 'floor') { setExplode(null, false); focus = { level: 'floor', bid: focus.bid, fidx: sel.fidx } }
   else if (sel.kind === 'room') { setExplode(null, false); focus = { level: 'room', bid: focus.bid, fidx: focus.fidx, ridx: sel.ridx } }
   applyFocus(true)
@@ -133844,6 +133846,7 @@ function boot() {
     pickAt: (x, y) => pickSel(x, y), // 测试钩子：拾取判别（不改焦点）
     ypState: () => ypState, // 测试钩子：砚坪乐构件对象表（合并后的网格 + 逻辑对象）
     exportGLB: (dl) => exportGLB(!!dl), // 测试钩子：导出 GLB（可在自动化里断言内容）
+    setAutoExplode: (v) => { autoExplode = !!v }, // 测试钩子：回归采集关闭自动炸散
     explodeState: () => ({ bid: explodeState.bid, k: explodeState.k, target: explodeState.target, floors: explodeState.floors.length, shell: explodeState.shell.length, props: explodeState.props.length }),
     fitScene: () => fitScene(),
     enterFocus: (sel) => enterFocus(sel), // 测试钩子：直接按拾取结果进焦点
