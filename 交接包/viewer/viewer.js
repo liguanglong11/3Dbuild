@@ -388,6 +388,32 @@ function buildBuilding(id, spec, M) {
       break
   }
 
+  // 屋檐收口：封檐板（贴墙外侧的竖板）+ 檐沟（挑出的小凹槽），沿屋面轮廓一圈。
+  // 这两件是"体量收口"的常规做法——没有它们，屋面与墙面的交接就是一刀切的硬边。
+  {
+    const ex0 = bb.xmin - o, ex1 = bb.xmax + o, ey0 = bb.ymin - o, ey1 = bb.ymax + o
+    const eaveY = roof.形式 === 'shed' ? b.西侧檐口标高_m : eave
+    const topY = roof.形式 === 'shed' ? eave : eave
+    const fH = 0.20, fT = 0.05, gW = 0.13, gD = 0.11
+    const edgesR = [
+      { len: ex1 - ex0, cx: (ex0 + ex1) / 2, cz: -ey0, rot: 0 },
+      { len: ex1 - ex0, cx: (ex0 + ex1) / 2, cz: -ey1, rot: 0 },
+      { len: ey1 - ey0, cx: ex0, cz: -(ey0 + ey1) / 2, rot: 1 },
+      { len: ey1 - ey0, cx: ex1, cz: -(ey0 + ey1) / 2, rot: 1 },
+    ]
+    for (const e of edgesR) {
+      const fascia = e.rot ? new THREE.BoxGeometry(fT, fH, e.len) : new THREE.BoxGeometry(e.len, fH, fT)
+      fascia.translate(e.cx, eaveY - fH / 2, e.cz)
+      put('concrete', fascia)
+      // 檐沟略微外挑、低于封檐板
+      const off = e.rot ? (e.cx > 0 ? gD / 2 : -gD / 2) : 0
+      const offZ = e.rot ? 0 : (e.cz > -(ey0 + ey1) / 2 ? -gD / 2 : gD / 2)
+      const gutter = e.rot ? new THREE.BoxGeometry(gD, gW, e.len) : new THREE.BoxGeometry(e.len, gW, gD)
+      gutter.translate(e.cx + off, eaveY - fH - gW / 2 + 0.03, e.cz + offZ)
+      put('dark_frame', gutter)
+    }
+  }
+
   const group = new THREE.Group()
   group.name = id + ' 栋'
   group.userData.buildingId = id
@@ -2929,6 +2955,17 @@ function ypBox(acc, cx, cy, cz, sx, sy, sz, ang) {
     }
   }
 }
+
+function ypBeam(acc, cx, cy, cz, dir, w, h, len) {
+  const g = new THREE.BoxGeometry(w, h, len).toNonIndexed()
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize())
+  g.applyQuaternion(q)
+  g.translate(cx, cy, cz)
+  const pa = g.attributes.position.array, na = g.attributes.normal.array, ua = g.attributes.uv.array
+  for (let i = 0; i < pa.length; i++) acc.pos.push(pa[i])
+  for (let i = 0; i < na.length; i++) acc.nor.push(na[i])
+  for (let i = 0; i < ua.length; i++) acc.uv.push(ua[i])
+}
 function ypMesh(acc, material, name) {
   if (!acc.pos.length) return null
   const g = new THREE.BufferGeometry()
@@ -3012,6 +3049,11 @@ function buildYanpingComponents(spec, M) {
     for (let i = 0; i < poly.length; i++) {
       const a = poly[i], b = poly[(i + 1) % poly.length]
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      // 封边板（板下 0.18 m 深木）
+      if (L > 0.1) {
+        ypBox(A.rail, (a[0] + b[0]) / 2, top - th - 0.09, -(a[1] + b[1]) / 2,
+              L + 0.04, 0.18, 0.05, Math.atan2(b[1] - a[1], b[0] - a[0]))
+      }
       const n = Math.max(1, Math.round(L / rp))
       for (let k = 0; k < n; k++) {
         const t0 = k / n, t1 = (k + 1) / n
@@ -3111,6 +3153,34 @@ function buildYanpingComponents(spec, M) {
       }
       prevZ = z
     }
+
+    // 梯帮梁（两侧 0.05×0.26 斜梁）+ 两侧扶手（立柱 + 上下横档）
+    const sideOff = w / 2 - 0.07
+    const segN = Math.max(2, Math.round(total / 1.4))
+    const perp = path.length > 1
+      ? (() => { const dx = path[1][0] - path[0][0], dy = path[1][1] - path[0][1], L0 = Math.hypot(dx, dy) || 1; return [-dy / L0, dx / L0] })()
+      : [0, 1]
+    for (const sgn of [-1, 1]) {
+      const pts = []
+      for (let k = 0; k <= segN; k++) {
+        const t = k / segN
+        const q = at(t)
+        pts.push([q[0] + sgn * sideOff * perp[0], q[1] + sgn * sideOff * perp[1], za + (zb - za) * t])
+      }
+      for (let k = 0; k < segN; k++) {
+        const a = pts[k], b = pts[k + 1]
+        const dir = new THREE.Vector3(b[0] - a[0], b[2] - a[2], -(b[1] - a[1]))
+        const len = dir.length()
+        if (len < 0.05) continue
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.52, -(a[1] + b[1]) / 2, dir, 0.04, 0.04, len)
+      }
+      for (let k = 0; k <= segN; k++) {
+        const a = pts[k]
+        ypBox(A.rail, a[0], a[2] + 0.52, -a[1], 0.06, 1.05, 0.06, 0)
+      }
+    }
     objects.push({ kind: '楼梯', id: s.id, 名称: s['名称'], 踏步数: n, 宽_m: w, 起点标高: za, 终点标高: zb, 路径: path, length: total })
   }
 
@@ -3152,12 +3222,60 @@ function polyArea(poly) {
 
 // 装饰性线脚开关（默认全关）：踢脚线/天花分格梁不是规格数据里的东西，是临时加的装饰几何。
 // 需要时在规格里显式打开：园区.渲染选项 = { 踢脚线: true, 天花分格梁: true }
-let RENDER_TRIM = { skirt: false, beam: false }
+let RENDER_TRIM = { skirt: false, beam: false, trees: false }
+
+/* 远景树林：场地外一圈背景树（纯渲染氛围，不是规格数据里的东西）。
+ * 默认开；规格里 园区.渲染选项.远景树林 = false 可关。
+ * 确定性：固定种子 + 规则网格抖动，同数据必得同结果（符合铁律）。
+ * 不参与取景（userData.noFit），否则 fitScene 会为了这群背景树把相机拉得很远。 */
+function buildDistantTrees(spec) {
+  const site = specSite(spec) || {}
+  const lawns = (site['草坪基底'] || []).map((l) => l['多边形_m']).filter((p) => Array.isArray(p) && p.length >= 3)
+  if (!lawns.length) return null
+  let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity
+  for (const poly of lawns) for (const [x, y] of poly) {
+    xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y)
+  }
+  const inside = (x, y, poly) => pointInPoly(x, y, poly)
+  // 场地外扩 30m 作为"必须排除"的区域，树只种在 30~75m 的环带里
+  const inAnySite = (x, y) => lawns.some((poly) => {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+    for (const [px, py] of poly) { minX = Math.min(minX, px); maxX = Math.max(maxX, px); minY = Math.min(minY, py); maxY = Math.max(maxY, py) }
+    if (x < minX - 30 || x > maxX + 30 || y < minY - 30 || y > maxY + 30) return false
+    return inside(x, y, poly) || (x > minX - 30 && x < maxX + 30 && y > minY - 30 && y < maxY + 30)
+  })
+  const rnd = mulberry32(20261207)
+  const trunks = [], canopies = []
+  const stepX = 9
+  for (let x = xmin - 78; x < xmax + 78; x += stepX) {
+    for (let y = ymin - 78; y < ymax + 78; y += stepX) {
+      const jx = x + (rnd() - 0.5) * 6, jy = y + (rnd() - 0.5) * 6
+      if (inAnySite(jx, jy)) continue
+      if (rnd() > 0.55) continue // 稀疏一些，别糊成墙
+      const h = 5.5 + rnd() * 4.5
+      const r = 1.6 + rnd() * 1.1
+      const trunk = new THREE.CylinderGeometry(0.16, 0.22, h * 0.35, 5)
+      trunk.translate(jx, h * 0.175, -jy)
+      trunks.push(trunk)
+      const cone = new THREE.ConeGeometry(r, h, 7)
+      cone.translate(jx, h * 0.5 + h * 0.1, -jy)
+      canopies.push(cone)
+    }
+  }
+  if (!trunks.length) return null
+  const g = new THREE.Group(); g.name = '远景树林'
+  g.userData = { noFit: true }
+  const mt = new THREE.MeshStandardMaterial({ name: '远景树干', color: 0x4a3a2a, roughness: 0.9 })
+  const mc = new THREE.MeshStandardMaterial({ name: '远景树冠', color: 0x4e6b42, roughness: 0.92 })
+  const m1 = mergeToMesh(trunks, mt); if (m1) { m1.userData.noFit = true; m1.castShadow = false; g.add(m1) }
+  const m2 = mergeToMesh(canopies, mc); if (m2) { m2.userData.noFit = true; m2.castShadow = false; g.add(m2) }
+  return g
+}
 
 function buildScene(spec, glbMap) {
   { // 读规格里的渲染选项（缺省两个装饰件都关）
     const opt = (spec.园区 && spec.园区['渲染选项']) || {}
-    RENDER_TRIM = { skirt: !!opt['踢脚线'], beam: !!opt['天花分格梁'] }
+    RENDER_TRIM = { skirt: !!opt['踢脚线'], beam: !!opt['天花分格梁'], trees: opt['远景树林'] === true }
   }
   const t0 = performance.now()
   scene.background = new THREE.Color(0xc7d8e8)
@@ -3182,6 +3300,10 @@ function buildScene(spec, glbMap) {
   ypState = null // 先清空：切回不带构件的规格（如维纳乐园）时不能留着上一份的失效句柄
   const yp = (spec.园区 && spec.园区['园区构件']) ? buildYanpingComponents(spec, M) : null
   if (yp) scene.add(yp)
+  { // 远景树林（默认开，规格里可关）：纯渲染氛围，不参与取景
+    const trees = RENDER_TRIM.trees ? buildDistantTrees(spec) : null
+    if (trees) scene.add(trees)
+  }
 
   const total = { n: 0, expected: (spec.门窗 && spec.门窗.记录.length) || 0 }
   const ids = Object.keys(specB(spec))
