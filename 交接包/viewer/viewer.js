@@ -2169,6 +2169,8 @@ function buildLampLights(spec, rules) {
       }
       light.visible = false
       light.userData.baseIntensity = light.intensity // 夜景光比按倍率缩放，需要基准值
+      light.userData.baseY = light.position.y // 炸散时按楼层偏移还原用
+      if (light.target) light.userData.targetBaseY = light.target.position.y
       light.userData.loc = Object.assign({}, loc)
       scene.add(light)
       lampLights.push(light)
@@ -3223,11 +3225,11 @@ function propGroundZ(spec, x, y, z) {
   }
   return z + h
 }
-function setPropWorld(rec) {
+function setPropWorld(rec, extraY = 0) {
   const pi = propInst.get(rec.id)
   if (!pi) return
   const [x, y, z0] = rec.位置 || [0, 0, 0]
-  const z = propGroundZ(window.__venaSpec, x, y, z0)
+  const z = propGroundZ(window.__venaSpec, x, y, z0) + extraY
   const rot = ((rec.旋转 || 0) * Math.PI) / 180
   if (pi.inst) {
     const g = instGroups.get(pi.key)
@@ -3498,18 +3500,140 @@ function frameFocus() {
   orbit.flyTo([c.x + dir.x * dist, c.y + dir.y * dist, c.z + dir.z * dist], [c.x, c.y, c.z])
 }
 
+/* ---------------- 楼层炸散（exploded view） ----------------
+ * 点建筑 → 各层沿 Y 分开，点某层楼板即进入该层（同时合拢）。
+ * 为什么外壳要淡出：外墙/屋顶是**整栋一个合并网格**（按材质合并），无法逐层拆开；
+ * 炸散时把 shell/roof 隐藏，露出每层的楼板 + 房间隔墙 + 摆件，读起来是建筑剖面模型。
+ * 摆件是实例化批量渲染的，必须按各自楼层补 Y 偏移（setPropWorld 的 extraY）。 */
+const EXPLODE_GAP = 5.2
+let explodeState = { bid: null, k: 0, target: 0, raf: 0, floors: [], shell: [], props: [] }
+
+function explodeDy(bid, fidx) {
+  const st = explodeState
+  if (!st.bid || st.bid !== bid || fidx == null) return 0
+  return EXPLODE_GAP * fidx * st.k
+}
+
+function explodeCollect(bid) {
+  const g = buildings.find((b) => b.userData.buildingId === bid)
+  const floors = [], shell = []
+  if (g) {
+    g.traverse((o) => {
+      if (!o.isMesh) return
+      if (o.userData.floorIdx != null) floors.push(o)
+      else if (o.userData.part === 'roof' || o.userData.part === 'shell') shell.push(o)
+    })
+  }
+  // 该栋所有摆件（园区级 + 房间内），炸散时逐帧按楼层偏移
+  const props = []
+  const spec = window.__venaSpec || {}
+  const walk = (arr) => { for (const r of arr || []) if (r && r.id) props.push(r) }
+  const b = (spec.园区 && spec.园区.建筑 || {})[bid]
+  if (b) for (const f of b['楼层'] || []) for (const r of f['房间'] || []) walk(r['摆件'])
+  return { floors, shell, props }
+}
+
+function applyExplodeFrame(onlyProps) {
+  const st = explodeState
+  if (!st.bid) return
+  if (!onlyProps) {
+    const on = st.k > 0.02
+    for (const m of st.floors) {
+      m.position.y = EXPLODE_GAP * m.userData.floorIdx * st.k
+      // 炸散时逐层摊开：显示该层房间（含隔墙/家具），隐藏吊顶与结构楼板——
+      // 楼板顶面法线朝下（背面剔除后只看到内部，呈黑色），摊开时以房间地坪为准更清楚
+      const ud = m.userData
+      if (on) {
+        if (ud.part === 'roomCeil' || ud.part === 'slab') { m.visible = false }
+        else { m.visible = true; m.castShadow = false } // 摊开后各层不再互相遮挡阳光（否则下层全黑）
+      } else {
+        m.castShadow = true
+      }
+    }
+    for (const m of st.shell) m.visible = !on // 外墙/屋顶是整栋合并网格，炸散时淡出
+  }
+  const byFloor = new Map()
+  for (const r of st.props) {
+    const loc = r.__loc || null
+    const fidx = loc && loc.fidx != null ? loc.fidx : null
+    setPropWorld(r, fidx == null ? 0 : EXPLODE_GAP * fidx * st.k)
+  }
+  for (const L of lampLights) {
+    const loc = L.userData.loc
+    if (!loc || loc.bid !== st.bid) continue
+    const dy = loc.fidx == null ? 0 : EXPLODE_GAP * loc.fidx * st.k
+    if (L.userData.baseY != null) L.position.y = L.userData.baseY + dy
+    if (L.target && L.userData.targetBaseY != null) L.target.position.y = L.userData.targetBaseY + dy
+  }
+}
+
+function explodeTick() {
+  const st = explodeState
+  const dir = Math.sign(st.target - st.k)
+  st.k = Math.max(0, Math.min(1, st.k + dir * 0.12))
+  applyExplodeFrame()
+  if (st.k !== st.target) st.raf = requestAnimationFrame(explodeTick)
+  else {
+    st.raf = 0
+    if (st.k > 0) { applyExplodeFrame(); frameExploded() } // 炸开后按展开后的包围盒重新取景
+    else { st.bid = null; st.floors = []; st.shell = []; st.props = []; applyFocus(false) }
+  }
+}
+
+// 炸散后的取景：固定 3/4 俯视，保证看得到每层顶面（沿用建筑视角时相机可能低于顶层，会看到楼层底面发黑）
+function frameExploded() {
+  const st = explodeState
+  if (!st.bid || !st.floors.length) return
+  const box = new THREE.Box3()
+  const tmp = new THREE.Box3()
+  for (const m of st.floors) {
+    if (!m.visible || !m.geometry) continue
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox()
+    if (!m.geometry.boundingBox) continue
+    tmp.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)
+    box.union(tmp)
+  }
+  if (box.isEmpty()) { frameFocus(); return }
+  const c = box.getCenter(new THREE.Vector3())
+  const sz = box.getSize(new THREE.Vector3())
+  const r = Math.max(sz.x, sz.z, sz.y) // 展开后整体尺寸（含竖向堆叠高度）
+  const dist = r * 1.25 + 10
+  const dir = new THREE.Vector3(0.55, 0.85, 0.55).normalize() // 高一点，避免看到楼层底面
+  orbit.flyTo([c.x + dir.x * dist, c.y + dir.y * dist, c.z + dir.z * dist], [c.x, c.y, c.z])
+}
+
+function setExplode(bid, on) {
+  const st = explodeState
+  if (on) {
+    if (st.bid !== bid) {
+      const c = explodeCollect(bid)
+      st.bid = bid; st.k = 0; st.floors = c.floors; st.shell = c.shell; st.props = c.props
+      // 摆件的位置记录里带楼层（loc.fidx），供逐帧取偏移
+      const spec = window.__venaSpec || {}
+      const b = (spec.园区 && spec.园区.建筑 || {})[bid]
+      if (b) for (const [fi, f] of (b['楼层'] || []).entries()) for (const r of f['房间'] || []) for (const p of r['摆件'] || []) p.__loc = { bid, fidx: fi }
+    }
+    st.target = 1
+  } else {
+    if (!st.bid) return
+    st.target = 0
+  }
+  if (!st.raf) st.raf = requestAnimationFrame(explodeTick)
+}
+
 function enterFocus(sel) {
   if (!sel) return
   if (sel.kind === 'prop') { selectedProp = { pid: sel.pid, loc: sel.loc }; applyFocus(false); return }
   clearPropSelection()
-  if (sel.kind === 'comp') focus = { level: 'comp', compIdx: sel.idx }
-  else if (sel.kind === 'building') focus = { level: 'building', bid: sel.id }
-  else if (sel.kind === 'floor') focus = { level: 'floor', bid: focus.bid, fidx: sel.fidx }
-  else if (sel.kind === 'room') focus = { level: 'room', bid: focus.bid, fidx: sel.fidx, ridx: sel.ridx }
+  if (sel.kind === 'comp') { setExplode(null, false); focus = { level: 'comp', compIdx: sel.idx } }
+  else if (sel.kind === 'building') { focus = { level: 'building', bid: sel.id }; setExplode(sel.id, true) }
+  else if (sel.kind === 'floor') { setExplode(null, false); focus = { level: 'floor', bid: focus.bid, fidx: sel.fidx } }
+  else if (sel.kind === 'room') { setExplode(null, false); focus = { level: 'room', bid: focus.bid, fidx: focus.fidx, ridx: sel.ridx } }
   applyFocus(true)
 }
 function exitFocus(level) {
   clearPropSelection()
+  setExplode(null, false) // 任何返回动作都合拢
   if (level === 'park') focus = { level: 'park' }
   else if (level === 'comp') focus = { level: 'park' } // 构件是园区级对象，返回即回园区
   else if (level === 'building') focus = { level: 'building', bid: focus.bid }
@@ -4986,6 +5110,7 @@ function boot() {
     pickAt: (x, y) => pickSel(x, y), // 测试钩子：拾取判别（不改焦点）
     ypState: () => ypState, // 测试钩子：砚坪乐构件对象表（合并后的网格 + 逻辑对象）
     exportGLB: (dl) => exportGLB(!!dl), // 测试钩子：导出 GLB（可在自动化里断言内容）
+    explodeState: () => ({ bid: explodeState.bid, k: explodeState.k, target: explodeState.target, floors: explodeState.floors.length, shell: explodeState.shell.length, props: explodeState.props.length }),
     fitScene: () => fitScene(),
     enterFocus: (sel) => enterFocus(sel), // 测试钩子：直接按拾取结果进焦点
     clickAt: (x, y) => { const sel = pickSel(x, y); if (sel) enterFocus(sel); return sel }, // 测试钩子：拾取并下钻
