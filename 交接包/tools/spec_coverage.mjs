@@ -12,12 +12,23 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const strict = process.argv.includes('--strict')
 const asJson = process.argv.includes('--json')
+const allowArg = process.argv.slice(2).find((a) => a.startsWith('--allowlist='))
+const allowPath = allowArg ? allowArg.slice('--allowlist='.length) : join(root, 'docs/coverage_allowlist.json')
+let allowKeys = new Set()
+if (existsSync(allowPath)) {
+  try {
+    const doc = JSON.parse(readFileSync(allowPath, 'utf8'))
+    for (const e of doc['允许'] || []) if (e && e.key) allowKeys.add(e.key)
+  } catch (e) { console.error('允许清单解析失败：' + e.message) }
+}
 if (!args.length) { console.error('用法: node tools/spec_coverage.mjs <spec.json> [--strict] [--json]'); process.exit(2) }
 
 const specFile = args[0]
 if (!existsSync(specFile)) { console.error('文件不存在: ' + specFile); process.exit(2) }
 const spec = JSON.parse(readFileSync(specFile, 'utf8'))
-const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
+// 消费方：渲染器 + 清单/造价工具（两个都要看，否则"清单用了、渲染没用"会被误报成缺口）
+const CONSUMERS = ['viewer/viewer.js', 'tools/schedule.mjs', 'tools/audit.mjs']
+const viewer = CONSUMERS.map((f) => { try { return readFileSync(join(root, f), 'utf8') } catch { return '' } }).join('\n')
 
 // 分类规则：决定"未消费"到底该怎么算
 //  META   —— 元数据/说明，本就不该进渲染器
@@ -28,7 +39,7 @@ const META_PATH = /\/(文件说明|坐标系|数据来源与置信度|全局建�
 const BAKED_PATH = /\/(门窗\/定位规则|门窗\/立面长度闭合校验|门窗\/各建筑数量)|立面$/
 // 容器键：渲染器是「遍历字典」消费的（建筑按 id、摆件模板按名、材质表按键），
 // 名字不出现在源码里不等于没用；只有"声明了却从未被赋予几何"的材质才算缺口（单独标注）。
-const CONTAINER_PATH = /^\/(园区\/建筑|摆件模板库)\/[^/]+$/
+const CONTAINER_PATH = /^\/(园区\/建筑|摆件模板库|园区\/场地\/建筑占位_m)\/[^/]+$/
 
 const leaves = new Map() // key -> Set(path)
 function walk(o, path, depth = 0) {
@@ -47,7 +58,7 @@ walk(spec, '')
 
 const missing = []
 for (const [k, paths] of leaves) {
-  if (k.startsWith('__')) continue
+  if (k.startsWith('_')) continue // 内部追溯字段（_uv / _墙未定位 等）
   if (viewer.includes(k)) continue            // 渲染器源码里出现过 → 视为已消费（近似判定）
   const sample = [...paths][0]
   const meta = META.test(k) || META_PATH.test(sample)
@@ -55,12 +66,14 @@ for (const [k, paths] of leaves) {
   missing.push({ key: k, path: sample, meta, baked })
 }
 
-const real = missing.filter((m) => !m.meta && !m.baked)
+const unallowed = missing.filter((m) => !m.meta && !m.baked && !allowKeys.has(m.key))
+const allowed = missing.filter((m) => !m.meta && !m.baked && allowKeys.has(m.key))
+const real = unallowed
 if (asJson) console.log(JSON.stringify({ spec: specFile, 未消费总数: missing.length, 其中非元数据: real.length, items: missing }, null, 2))
 else {
   console.log(`规格：${specFile}`)
   const bakedN = missing.filter((m) => m.baked).length
-  console.log(`字段（叶子名）：${leaves.size} · 渲染器未消费：${missing.length}（元数据 ${missing.filter((m) => m.meta).length} · 已烘焙源数据 ${bakedN} · **真缺口 ${real.length}**）`)
+  console.log(`字段（叶子名）：${leaves.size} · 渲染器未消费：${missing.length}（元数据 ${missing.filter((m) => m.meta).length} · 已烘焙 ${bakedN} · 允许清单 ${allowed.length} · **未登记缺口 ${real.length}**）`)
   if (real.length) {
     console.log('\n需关注的未消费字段：')
     const byTop = new Map()
@@ -74,6 +87,7 @@ else {
       for (const m of list) console.log(`    ${m.key}    ← ${m.path}`)
     }
   }
-  console.log('\n判定方式：字段名是否在 viewer/viewer.js 中出现过（近似）。出现但语义不同会漏报，需人工复核。')
+  console.log('\n判定方式：字段名是否在消费方（viewer.js / schedule.mjs / audit.mjs）源码中出现过（近似）。出现但语义不同会漏报，需人工复核。')
 }
+if (asJson) console.log(JSON.stringify({ 允许: allowed.map((m) => m.key), 未登记: real.map((m) => m.key) }))
 process.exit(strict && real.length ? 1 : 0)

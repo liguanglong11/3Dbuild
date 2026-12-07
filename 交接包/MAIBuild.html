@@ -105,8 +105,12 @@
   <span class="grp">
     <button id="btn-fx" title="画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比">✨ 画质</button>
     <button id="btn-night" title="切换夜间光照：熄日光、点亮灯具真光源、点亮建筑窗">🌙 夜景</button>
+    <button id="btn-section" title="剖切：沿 X/Z 方向切一刀看内部（再点关闭）">✂ 剖切</button>
+    <button id="btn-struct" title="结构件显示/隐藏（规格里有 建筑.结构 时生效）">⬚ 结构</button>
+    <button id="btn-teardown" title="改造视角：绿=可拆 · 红=承重（依据构件清单的 承重/可拆 标记）">🧱 可拆</button>
     <button id="btn-reset" title="回到初始视角">复位视角</button>
     <label class="chk"><input id="chk-labels" type="checkbox" checked>标注</label>
+    <label class="chk" title="围栏编号：一个立杆 + 一段扶手 = 一组"><input id="chk-railnums" type="checkbox">围栏编号</label>
   </span>
   <span class="grp">
     <button id="btn-explode" title="楼栋分层炸散：把当前楼栋的各层摊开，点某层楼板即可进入该层">🧨 炸散</button>
@@ -32180,6 +32184,64 @@ function buildSchedule(spec) {
     })
   }
 
+  // 结构构件（规格 建筑.结构，由 新项目/tools/merge_structure.py 从图纸构件清单并入）：
+  // 出量口径——柱按根数+体积、梁按根数+体积、墙按面积+体积、楼板按面积+体积。
+  const structRows = []
+  for (const [bid, bld] of Object.entries((park['建筑'] || {}))) {
+    const st = bld && bld['结构']
+    if (!st) continue
+    const r3 = (n) => Math.round(n * 1000) / 1000
+    for (const c of st['柱'] || []) {
+      const w = (c['截面_m'] || [0.4, 0.4])[0], d = (c['截面_m'] || [0.4, 0.4])[1]
+      const h = (c['顶标高_m'] || 0) - (c['底标高_m'] || 0)
+      structRows.push({
+        类型: '柱', id: c.id || '', 建筑: bid, 楼层: c['楼层'] ?? '',
+        规格: `${w}×${d}`, 长度_m: r3(h), 面积_m2: r3(w * d), 体积_m3: r3(w * d * h),
+        承重: c['承重'] ? '是' : '否', 可拆: c['可拆'] ? '是' : '否', 说明: `${c['排'] ? '排 ' + c['排'] : ''}`,
+      })
+    }
+    for (const bm of st['梁'] || []) {
+      const L = Math.hypot((bm['x2_m'] || 0) - (bm['x1_m'] || 0), (bm['y2_m'] || 0) - (bm['y1_m'] || 0))
+      const w = bm['宽_m'] || 0.3, h = (bm['顶标高_m'] || 0) - (bm['底标高_m'] || 0)
+      structRows.push({
+        类型: '梁', id: bm.id || '', 建筑: bid, 楼层: bm['楼层'] ?? '',
+        规格: `${w}×${h}`, 长度_m: r3(L), 面积_m2: r3(w * h), 体积_m3: r3(L * w * h),
+        承重: '是', 可拆: '否', 说明: bm['形式'] || '',
+      })
+    }
+    for (const w2 of st['墙'] || []) {
+      const L = Math.hypot((w2['x2_m'] || 0) - (w2['x1_m'] || 0), (w2['y2_m'] || 0) - (w2['y1_m'] || 0))
+      const t = w2['厚_m'] || 0.24, h = (w2['顶标高_m'] || 0) - (w2['底标高_m'] || 0)
+      structRows.push({
+        类型: '墙', id: w2.id || '', 建筑: bid, 楼层: w2['楼层'] ?? '',
+        规格: `厚 ${t}`, 长度_m: r3(L), 面积_m2: r3(L * h), 体积_m3: r3(L * t * h),
+        承重: w2['承重'] ? '是' : '否', 可拆: w2['可拆'] ? '是' : '否', 说明: w2['立面'] || '',
+      })
+    }
+    for (const sl of st['楼板'] || []) {
+      const poly = sl['多边形_m'] || []
+      let area = 0
+      for (let i = 0; i < poly.length; i++) { const a = poly[i], b2 = poly[(i + 1) % poly.length]; area += a[0] * b2[1] - b2[0] * a[1] }
+      area = Math.abs(area) / 2
+      const th = sl['厚_m'] || ((sl['顶标高_m'] || 0) - (sl['底标高_m'] || 0))
+      structRows.push({
+        类型: '楼板', id: sl.id || '', 建筑: bid, 楼层: '',
+        规格: `厚 ${r3(th)}`, 长度_m: '', 面积_m2: r3(area), 体积_m3: r3(area * th),
+        承重: sl['承重'] ? '是' : '否', 可拆: sl['可拆'] ? '是' : '否', 说明: `标高 ${sl['底标高_m']}–${sl['顶标高_m']}`,
+      })
+    }
+  }
+
+  // 门窗洞口（规格 门窗.记录，含 merge_structure 回填的 过梁/墙编号/跨数/面积）
+  const openingRows = (spec['门窗'] && Array.isArray(spec['门窗']['记录']) ? spec['门窗']['记录'] : []).map((r) => ({
+    建筑: r['建筑'] || '', 立面: r['立面'] || '', 楼层: r['楼层'] || '',
+    洞口编号: r['洞口编号'] || '', 构件: r['构件'] || '', 类型: r['类型'] || '',
+    洞口形式: r['洞口形式'] || '', 宽_m: r['洞口宽_m'], 高_m: r['洞口高_m'],
+    底标高_m: r['洞口底相对道路标高_m'], 面积_m2: r['面积_m2'] || '',
+    过梁: r['过梁'] === true ? '有' : r['过梁'] === false ? '无' : '',
+    墙编号: r['墙编号'] || '', 跨数: r['跨数'] ?? '',
+  }))
+
   // 园区级摆件（路灯等）：不属于任何房间，单独统计
   const outdoor = new Map()
   for (const p of park['摆件'] || []) {
@@ -32256,6 +32318,8 @@ function buildSchedule(spec) {
     房间: rooms,
     陈设: lines,
     构件: comp,
+    结构: structRows,
+    洞口: openingRows,
     造价: costRows,
     园区陈设: outdoorRows,
     汇总: {
@@ -32301,6 +32365,14 @@ const TABLES = {
   '06-室外构件.csv': {
     rows: (s) => s.构件 || [],
     columns: ['类型', 'id', '名称', '单位', '数量', '标高_m', '说明'],
+  },
+  '08-门窗洞口.csv': {
+    rows: (s) => s.洞口 || [],
+    columns: ['建筑', '立面', '楼层', '洞口编号', '构件', '类型', '洞口形式', '宽_m', '高_m', '底标高_m', '面积_m2', '过梁', '墙编号', '跨数'],
+  },
+  '07-结构构件.csv': {
+    rows: (s) => s.结构 || [],
+    columns: ['类型', 'id', '建筑', '楼层', '规格', '长度_m', '面积_m2', '体积_m3', '承重', '可拆', '说明'],
   },
   '05-造价汇总.csv': {
     rows: (s) => s.造价,
@@ -128826,9 +128898,38 @@ function buildBuilding(id, spec, M) {
   const b = specB(spec)[id]
   const poly = ensureCCW(b.轮廓多边形_m)
   const bb = b.包围盒_m
-  const wallMat = b.墙身材质
+  // 外立面构造若写明波纹/铁皮/彩钢，则该栋外墙用波纹铁皮材质（按栋克隆，不影响其它栋）
+  const corrSuffix = (() => {
+    const t = String(b['外立面构造'] || '')
+    return /波纹|铁皮|彩钢/.test(t) ? '@corr' : ''
+  })()
+  const matKeyFor = (key) => {
+    if (!corrSuffix) return key
+    const k = key + corrSuffix
+    if (!M[k] && M[key]) {
+      const m2 = M[key].clone()
+      const rep = [1.6, 2.0]
+      m2.map = proceduralTexture('tex.corrugated', { 重复: rep })
+      m2.normalMap = derivedTexture('tex.corrugated', 'normal', rep)
+      m2.roughnessMap = derivedTexture('tex.corrugated', 'rough', rep)
+      if (m2.normalMap) m2.normalScale.set(0.6, 0.6)
+      m2.color.set(0xffffff); m2.roughness = 1.0
+      m2.name = (M[key].name || key) + '·波纹'
+      M[k] = m2
+    }
+    return M[k] ? k : key
+  }
+  const wallMat = matKeyFor(b.墙身材质)
   const yBase = b.墙底标高_m - 0.05
   const split = b.顶部浅色墙带起点标高_m ?? null
+  // 建模规则里的数值（读数据；缺省沿用历史硬编码值，保证老规格行为不变）
+  const RULES = (spec['全局建模规则']) || {}
+  const slabT = Number.isFinite(Number(RULES['楼板厚_m'])) ? Number(RULES['楼板厚_m']) : 0.08
+  const glassInset = (() => {
+    const v = RULES['玻璃做法']
+    const m = typeof v === 'string' ? v.match(/内凹[^0-9]*([\d.]+)/) : null
+    return m ? Number(m[1]) : 0.055
+  })()
   const eave = b.檐口标高_m
   const shed = b.屋面.形式 === 'shed'
   const topAt = shed
@@ -128882,8 +128983,8 @@ function buildBuilding(id, spec, M) {
       const yt = Math.min(eaveTop, f['底标高_m'] + f['层高_m'])
       if (yt - yb < 0.05) continue
       const ov = f['外墙'] || {}
-      const matLo = ov['材质'] || wallMat
-      const matHi = ov['材质'] || (split != null ? 'top' : wallMat)
+      const matLo = matKeyFor(ov['材质'] || wallMat)
+      const matHi = matKeyFor(ov['材质'] || (split != null ? 'top' : wallMat))
       const segs = (split != null && split > yb + 0.05 && split < yt - 0.05)
         ? [[yb, split, matLo], [split, yt, matHi]]
         : [[yb, yt, (split != null && yb >= split - 0.05) ? matHi : matLo]]
@@ -128914,7 +129015,7 @@ function buildBuilding(id, spec, M) {
     }
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
-    leaf.translate(0, sill + h / 2, -0.055); add(leafKey, leaf)
+    leaf.translate(0, sill + h / 2, -glassInset); add(leafKey, leaf)
     const frW = w >= 3 ? 0.085 : 0.065
     const fr = frameRingGeometry(w, h, frW)
     fr.translate(0, sill + h / 2, 0); add(frameKey, fr)
@@ -128923,6 +129024,14 @@ function buildBuilding(id, spec, M) {
     const casing = frameRingGeometry(w + 2 * frW, h + 2 * frW, caseW, 0.075)
     casing.translate(0, sill + h / 2, 0.02)
     add(isDoor ? 'wood' : 'frame', casing)
+    // 过梁：门窗表里 过梁=有 时，洞口上方加一道混凝土梁（数据来自 门窗表_修.csv 回填）
+    if (r['过梁']) {
+      const wallT = Number.isFinite(Number(RULES['墙厚_m'])) ? Number(RULES['墙厚_m']) : 0.24
+      const lt = 0.2, ltOver = 0.3
+      const lg = new THREE.BoxGeometry(w + ltOver, lt, wallT + 0.02)
+      lg.translate(0, sill + h + lt / 2, 0)
+      add('concrete', lg)
+    }
     if (isDoor) {
       // 入口雨棚：门洞上方悬挑板（外挑 1.5m）+ 两侧支座 + 檐口小方。
       // 门的定位信息在门窗记录里就有，不需要额外数据字段。
@@ -128969,7 +129078,7 @@ function buildBuilding(id, spec, M) {
     case 'gable': {
       const axis = b.屋脊走向
       put('roof', gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
-      const endMat = split != null ? 'top' : wallMat
+      const endMat = matKeyFor(split != null ? 'top' : wallMat)
       for (const end of axis === 'X' ? ['east', 'west'] : ['north', 'south']) {
         put(endMat, gableEndGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, end }))
       }
@@ -128979,21 +129088,29 @@ function buildBuilding(id, spec, M) {
       put('roof', hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
       break
     case 'hip_c': {
-      const main = { xmin: -30.0296, ymin: 56.417, xmax: 25.3203, ymax: 66.0083 }
+      // 四坡 + 南凸出（C 专用）：全部从规格推导，不再硬编码坐标。
+      // 凸出深度取 建筑.南凸出_m；凸出的 x 范围取轮廓上与 bbox.ymin 同高的那两个点；
+      // 凸出顶标高取 南凸出_m.凸出顶标高_m（缺省 = 檐口）。
+      const pc = b['南凸出_m'] || {}
+      const depth = Number.isFinite(Number(pc['凸出深度'])) ? Number(pc['凸出深度']) : 1.3214
+      const pcTop = Number.isFinite(Number(pc['凸出顶标高_m'])) ? Number(pc['凸出顶标高_m']) : eave
+      const main = { xmin: bb.xmin, ymin: bb.ymin + depth, xmax: bb.xmax, ymax: bb.ymax }
       put('roof', hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
-      const px0 = -11.8282, px1 = 4.3735
+      const lowX = poly.filter(([x, y]) => Math.abs(y - bb.ymin) < 1e-3).map((q) => q[0])
+      const px0 = lowX.length ? Math.min(...lowX) : (bb.xmin + bb.xmax) / 2 - 8
+      const px1 = lowX.length ? Math.max(...lowX) : (bb.xmin + bb.xmax) / 2 + 8
       const wdt = (px1 - px0) + 2 * o
-      const zHigh = -56.417, zLow = -(55.0957 - o)
-      const rise = 7.05 - eave, run = Math.abs(zLow - zHigh)
+      const zHigh = -(main.ymin), zLow = -(bb.ymin - o)
+      const rise = pcTop - eave, run = Math.abs(zLow - zHigh)
       const Lp = Math.hypot(run, rise), alpha = Math.atan2(rise, run)
       const g = new THREE.BoxGeometry(wdt, rt, Lp)
       g.rotateX(alpha)
       const off = new THREE.Vector3(0, rt / 2, 0).applyEuler(new THREE.Euler(alpha, 0, 0))
-      const mid = new THREE.Vector3((px0 + px1) / 2, (7.05 + eave) / 2, (zHigh + zLow) / 2)
+      const mid = new THREE.Vector3((px0 + px1) / 2, (pcTop + eave) / 2, (zHigh + zLow) / 2)
       g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
       put('roof', g)
       const fl = new THREE.BoxGeometry(wdt, 0.5, 0.06)
-      fl.translate((px0 + px1) / 2, 6.8, zHigh)
+      fl.translate((px0 + px1) / 2, pcTop - 0.25, zHigh)
       put('roof', fl)
       break
     }
@@ -129021,6 +129138,62 @@ function buildBuilding(id, spec, M) {
       g.rotateY(-ang)
       g.translate((a[0] + c[0]) / 2, yBase + pH / 2, -(a[1] + c[1]) / 2)
       put('concrete', g)
+    }
+  }
+
+  // 结构构件（可选）：规格里有 建筑.结构 才建。数据来自图纸提取的构件清单，
+  // 已由 新项目/tools/merge_structure.py 转成场地坐标并按楼层切分（柱跨层会拆成多段）。
+  // 楼板不在这里画——渲染器的楼层楼板已由 楼层.底标高/层高 生成，重复会 z-fighting。
+  const structMeshes = [] // group 还没创建，先收集，稍后统一挂载
+  if (b['结构']) {
+    const st = b['结构']
+    // 分桶键带「承重/可拆」标记：改造视角要能整桶换色（合并网格无法逐件区分）
+    const sBuckets = new Map() // `${floorIdx}|${kind}|${flag}` → { geoms, mat, 可拆, 承重 }
+    const addS = (fi, kind, item, g) => {
+      const 可拆 = !!item['可拆'], 承重 = !!item['承重']
+      const flag = 可拆 ? 'td' : 承重 ? 'ld' : 'n'
+      const key = `${fi ?? 0}|${kind}|${flag}`
+      if (!sBuckets.has(key)) sBuckets.set(key, {
+        geoms: [], 可拆, 承重,
+        mat: kind === 'column' ? M.structCol : kind === 'beam' ? M.structBeam : M.structWall,
+      })
+      sBuckets.get(key).geoms.push(g)
+    }
+    for (const c of st['柱'] || []) {
+      const w = (c['截面_m'] || [0.4, 0.4])[0], d = (c['截面_m'] || [0.4, 0.4])[1]
+      const h = Math.max(0.05, (c['顶标高_m'] ?? 0) - (c['底标高_m'] ?? 0))
+      const g = new THREE.BoxGeometry(w, h, d)
+      g.translate(c['x_m'], (c['底标高_m'] + c['顶标高_m']) / 2, -c['y_m'])
+      addS(c['楼层'], 'column', c, g)
+    }
+    for (const bm of st['梁'] || []) {
+      const dx = bm['x2_m'] - bm['x1_m'], dy = bm['y2_m'] - bm['y1_m']
+      const len = Math.hypot(dx, dy)
+      if (len < 0.05) continue
+      const h = Math.max(0.05, bm['顶标高_m'] - bm['底标高_m'])
+      const g = new THREE.BoxGeometry(len, h, bm['宽_m'] || 0.3)
+      g.rotateY(Math.atan2(dy, dx)) // 世界 z = -y，故旋转角与场地角一致
+      g.translate((bm['x1_m'] + bm['x2_m']) / 2, (bm['底标高_m'] + bm['顶标高_m']) / 2, -(bm['y1_m'] + bm['y2_m']) / 2)
+      addS(bm['楼层'], 'beam', bm, g)
+    }
+    for (const w of st['墙'] || []) {
+      const dx = w['x2_m'] - w['x1_m'], dy = w['y2_m'] - w['y1_m']
+      const len = Math.hypot(dx, dy)
+      if (len < 0.05) continue
+      const h = Math.max(0.05, w['顶标高_m'] - w['底标高_m'])
+      const g = new THREE.BoxGeometry(len, h, w['厚_m'] || 0.24)
+      g.rotateY(Math.atan2(dy, dx))
+      g.translate((w['x1_m'] + w['x2_m']) / 2, (w['底标高_m'] + w['顶标高_m']) / 2, -(w['y1_m'] + w['y2_m']) / 2)
+      addS(w['楼层'], 'wall', w, g)
+    }
+    for (const [key, bk] of sBuckets) {
+      const mesh = mergeToMesh(bk.geoms, bk.mat)
+      if (!mesh) continue
+      const [fi, kind] = key.split('|')
+      mesh.name = `${id} · 结构·${kind} · 第${Number(fi) + 1}层`
+      mesh.userData = { buildingId: id, part: 'structure', structKind: kind, floorIdx: Number(fi), 可拆: bk.可拆, 承重: bk.承重 }
+      mesh.userData.origMat = bk.mat
+      structMeshes.push(mesh)
     }
   }
 
@@ -129071,6 +129244,7 @@ function buildBuilding(id, spec, M) {
 
   const group = new THREE.Group()
   group.name = id + ' 栋'
+  for (const m of structMeshes) group.add(m) // 结构构件（有 建筑.结构 才有内容）
   group.userData.buildingId = id
   group.userData.openingCount = openings.length
   const ROOF_KEYS = { roof: 1, flat: 1, container_roof: 1 }
@@ -129110,7 +129284,8 @@ function buildBuilding(id, spec, M) {
         return [cx0 + dx * k, cy0 + dy * k]
       })
     })()
-    const mesh = new THREE.Mesh(extrudePolygon(insetPoly, f.底标高_m - 0.13, f.底标高_m - 0.05), M.floor)
+    const slabTopY = f.底标高_m - 0.05            // 楼板顶（留 5cm 建筑面层）
+    const mesh = new THREE.Mesh(extrudePolygon(insetPoly, slabTopY - slabT, slabTopY), M.floor)
     mesh.name = id + ' · 楼板 ' + f.名称
     mesh.userData = { buildingId: id, part: 'slab', floorIdx: i }
     mesh.userData.origMat = mesh.material
@@ -129556,6 +129731,14 @@ function createMaterials(spec) {
   }
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
+  // 结构构件（规格里有 建筑.结构 才用得到）：柱/梁/墙三档灰度，便于在剖切里分辨
+  M.structCol = new THREE.MeshStandardMaterial({ name: '结构柱', color: 0xcfcac1, roughness: 0.82 })
+  M.structBeam = new THREE.MeshStandardMaterial({ name: '结构梁', color: 0xb9bec6, roughness: 0.78 })
+  M.structWall = new THREE.MeshStandardMaterial({ name: '结构墙', color: 0xdad5cb, roughness: 0.88 })
+  // 改造视角：可拆=绿、承重不可拆=红
+  M.tdYes = new THREE.MeshStandardMaterial({ name: '可拆', color: 0x2f7d5b, roughness: 0.62, emissive: 0x123a26, emissiveIntensity: 0.25 })
+  M.tdNo = new THREE.MeshStandardMaterial({ name: '承重', color: 0xb42318, roughness: 0.62, emissive: 0x3a0d0a, emissiveIntensity: 0.25 })
+  STRUCT_MATS = { 可拆: M.tdYes, 承重: M.tdNo }
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
   // 屋面瓦纹理（roof 与集装箱顶）：屋顶在俯视机位占比不小，纯色平面对观感影响很明显
   for (const mk of ['roof', 'container_roof']) {
@@ -129674,6 +129857,7 @@ const PROC_TEX_DEFS = {
   'tex.stucco': { 名称: '抹灰', family: 'stucco',  seed: 131, base: '#e6e2d8', dark: '#cfc9bd' },
   'tex.brick':  { 名称: '砌块', family: 'brick',   seed: 149, base: '#d6d0c4', dark: '#b3ab9c' },
   'tex.tile':   { 名称: '屋面瓦', family: 'tile',  seed: 167, base: '#8a5040', dark: '#6d3c30' },
+  'tex.corrugated': { 名称: '波纹铁皮', family: 'corrugated', seed: 181, base: '#d8d5cf', dark: '#a8a49c' },
 }
 const procTexCache = new Map()
 function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
@@ -129780,6 +129964,22 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
         g.fillStyle = 'rgba(' + (216 + R() * 18 | 0) + ',' + (208 + R() * 18 | 0) + ',' + (192 + R() * 18 | 0) + ',1)'
         g.fillRect(px + 2, y + 2, bw - 4, bh - 4)
       }
+    }
+  } else if (def.family === 'corrugated') {
+    // 竖向波纹：亮暗交替窄条 + 轻微污渍（间距按纹理周期均分，repeat 决定实际波长）
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    const period = 16
+    for (let x = 0; x < S; x += period) {
+      const grd = g.createLinearGradient(x, 0, x + period, 0)
+      grd.addColorStop(0, 'rgba(0,0,0,.28)')
+      grd.addColorStop(0.35, 'rgba(255,255,255,.22)')
+      grd.addColorStop(0.7, 'rgba(0,0,0,.10)')
+      grd.addColorStop(1, 'rgba(0,0,0,.28)')
+      g.fillStyle = grd; g.fillRect(x, 0, period, S)
+    }
+    for (let i = 0; i < 60; i++) { // 竖向水痕
+      g.fillStyle = 'rgba(0,0,0,.05)'
+      const x = R() * S; g.fillRect(x, R() * S * 0.5, 1 + R() * 2, S * (0.2 + R() * 0.5))
     }
   } else if (def.family === 'tile') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
@@ -129892,6 +130092,12 @@ function heightCanvas(id) {
     }
     g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 3
     for (let y = 0; y <= S; y += bh) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
+  } else if (fam === 'corrugated') {
+    // 高度场：同周期的竖向波纹（正弦近似），供 normalMap 生成竖向棱线
+    for (let x = 0; x < S; x++) {
+      const v = 128 + Math.round(Math.sin((x / S) * Math.PI * 2 * (S / 16)) * 70)
+      g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, S)
+    }
   } else if (fam === 'tile') {
     g.fillStyle = '#909090'; g.fillRect(0, 0, S, S)
     const rowH = 32
@@ -131516,6 +131722,28 @@ function makeLabel(text, x, y, z) {
   sp.position.set(x, y, z)
   return sp
 }
+/* 小号编号标签：比 makeLabel 小一半，用于围栏/构件编号（R01…） */
+function makeNumLabel(text, x, y, z, w = 1.9, h = 1.2) {
+  const cv = document.createElement('canvas')
+  cv.width = 256; cv.height = 160
+  const ctx = cv.getContext('2d')
+  const fs = text.length > 4 ? 56 : 72
+  ctx.font = 'bold ' + fs + 'px system-ui, sans-serif'
+  const tw = Math.min(232, ctx.measureText(text).width + 28)
+  ctx.fillStyle = 'rgba(18,24,32,0.86)'
+  ctx.beginPath(); ctx.roundRect(128 - tw / 2, 30, tw, 100, 20); ctx.fill()
+  ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3; ctx.stroke()
+  ctx.fillStyle = '#fff'
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+  ctx.fillText(text, 128, 82)
+  const tex = new THREE.CanvasTexture(cv)
+  tex.colorSpace = THREE.SRGBColorSpace
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true }))
+  sp.scale.set(w, h, 1)
+  sp.position.set(x, y, z)
+  sp.userData.isLabel = true
+  return sp
+}
 const LABEL_POS = {
   A: [-11.879, 10.2, 51.682], B: [-40.923, 16.9, -40.529], B1: [-38.263, 15.7, -61.316],
   C: [-2.355, 10.7, -61.21], C1: [26.873, 5.7, -61.2], D: [-50.56, 6.7, 12.8],
@@ -131980,6 +132208,7 @@ function buildYanpingComponents(spec, M) {
   const deckM = new THREE.MeshStandardMaterial({ map: makeDeckTex(), roughness: 0.84, metalness: 0.0 })
 
   const G = { terrain: [], slab: [] }
+  const railingGroups = []   // 围栏编号用：一个立杆 + 一段扶手 = 一组
   const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), stone: ypAcc(), metal: ypAcc(), glass: ypAcc(), wall: ypAcc() } // 柱/栏杆/踏步/石材/玻璃/墙：顶点直写
   const objects = []
 
@@ -132074,6 +132303,13 @@ function buildYanpingComponents(spec, M) {
         const xa = a[0] + (b[0] - a[0]) * t0, ya = a[1] + (b[1] - a[1]) * t0
         const xb = a[0] + (b[0] - a[0]) * t1, yb = a[1] + (b[1] - a[1]) * t1
         if (nearStair(xa, ya) || nearStair(xb, yb)) continue
+        railingGroups.push({
+          id: 'R' + String(railingGroups.length + 1).padStart(2, '0'),
+          平台: p.id, 边: i + 1, 段: k + 1,
+          长_m: +Math.hypot(xb - xa, yb - ya).toFixed(2),
+          标高: +top.toFixed(2),
+          _at: [(xa + xb) / 2, (ya + yb) / 2, top + rh + 0.30],
+        })
         const pw = r['立柱_m'] || 0.09
         const isGlass = r['材质'] === 'glass'
         if (isGlass) {
@@ -132187,6 +132423,7 @@ function buildYanpingComponents(spec, M) {
     const stairAcc = stone ? A.stone : A.stair
     const thT = stone ? 0.06 : th
     const baseZ = s['底部标高'] != null ? Number(s['底部标高']) : Math.min(za, zb)
+    const stairRailH = Number(s['扶手高_m']) > 0 ? Number(s['扶手高_m']) : 1.05   // 数据字段，缺省 1.05
     let prevZ = za
     for (let i = 0; i < n; i++) {
       const p0 = at(i / n), p1 = at((i + 1) / n)
@@ -132195,7 +132432,7 @@ function buildYanpingComponents(spec, M) {
       const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
       ypBox(stairAcc, (p0[0] + p1[0]) / 2, z - thT / 2, -(p0[1] + p1[1]) / 2, L + 0.06, thT, w, ang)
       const rise = z - prevZ
-      if (rise > 0.02) {
+      if (rise > 0.02 && s['踢面'] !== false) {   // 踢面=数据字段；缺省按有踢面处理
         ypBox(stairAcc, p0[0], z - rise / 2, -p0[1], 0.05, rise + 0.02, w, ang)
       }
       if (stone) { // 实心侧腹：从底部标高填到该级顶面，读起来是整块石梯而不是悬空踏板
@@ -132273,11 +132510,11 @@ function buildYanpingComponents(spec, M) {
           // 玻璃栏板：竖直玻璃板（上沿随坡度）+ 黑色金属压顶；石材梯不画梯帮梁（实心侧腹已占位）
           if (!stone) ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
           ypPanel(A.glass, [a[0], a[1]], [b[0], b[1]], a[2] + 0.03, a[2] + 1.02, b[2] + 0.03, b[2] + 1.02, 0.02)
-          ypBeam(A.metal, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.06, 0.05, len + 0.02)
+          ypBeam(A.metal, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + stairRailH, -(a[1] + b[1]) / 2, dir, 0.06, 0.05, len + 0.02)
           continue
         }
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
-        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + stairRailH, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.52, -(a[1] + b[1]) / 2, dir, 0.04, 0.04, len)
       }
       for (let k = 0; k <= segN; k++) {
@@ -132320,7 +132557,27 @@ function buildYanpingComponents(spec, M) {
     meshes[key] = mesh
     g.add(mesh)
   }
-  ypState = { group: g, meshes, objects }
+  // —— 围栏编号图层（默认隐藏，工具栏「围栏编号」勾选显示；?railnums=1 自动开） ——
+  const railLabels = new THREE.Group()
+  railLabels.name = '围栏编号'
+  const specRail = (C['围栏编号'] || [])   // 导出时统一编号（平台栏杆 + 露台玻璃 + 楼梯扶手），与九宫格图纸同一套号
+  if (specRail.length) {
+    const yOf = (rg) => rg['标高'] + (rg['高_m'] || 1.05) + 0.30
+    for (const rg of specRail) {
+      railLabels.add(makeNumLabel(rg['编号'], rg['中点'][0], yOf(rg), -rg['中点'][1]))
+    }
+    railingGroups.length = 0
+    window.__venaRailGroups = specRail
+  } else {
+    for (const rg of railingGroups) {
+      railLabels.add(makeNumLabel(rg.id, rg._at[0], rg._at[2], -rg._at[1]))
+    }
+  }
+  railLabels.visible = false
+  g.add(railLabels)
+  window.__venaRailGroups = specRail.length ? specRail : railingGroups.map(({ _at, ...rest }) => rest)
+  console.log('[围栏编号] 共 ' + window.__venaRailGroups.length + ' 组' + (specRail.length ? '（规格统一编号）' : '（现场计算）'))
+  ypState = { group: g, meshes, objects, railLabels }
   return g
 }
 
@@ -132337,6 +132594,78 @@ function polyArea(poly) {
 // 装饰性线脚开关（默认全关）：踢脚线/天花分格梁不是规格数据里的东西，是临时加的装饰几何。
 // 需要时在规格里显式打开：园区.渲染选项 = { 踢脚线: true, 天花分格梁: true }
 let RENDER_TRIM = { skirt: false, beam: false, trees: false }
+
+// 剖切：用 three 的全局裁剪平面（renderer.clippingPlanes），不克隆材质、不改几何，
+// 因此对"管线/合并网格/实例化摆件"一律生效，且关闭时零残留。
+const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100, init: false }
+
+// 结构视图：只看柱梁墙 / 只显可拆墙。不改几何，只切 visible 与材质。
+const STRUCT_VIEW = { on: true, teardown: false }
+let STRUCT_MATS = null // createMaterials 里赋值（M 是局部变量，模块级拿不到）
+function applyStructView() {
+  const seen = typeof scene !== 'undefined' && scene
+  if (!seen) return
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.userData || o.userData.part !== 'structure') return
+    o.visible = STRUCT_VIEW.on
+    const mat = o.userData.origMat
+    if (!mat) return
+    if (STRUCT_VIEW.teardown && STRUCT_MATS) o.material = o.userData['可拆'] ? STRUCT_MATS['可拆'] : o.userData['承重'] ? STRUCT_MATS['承重'] : mat
+    else o.material = mat
+  })
+}
+function applySection() {
+  if (!SECTION.on) { renderer.clippingPlanes = []; return }
+  // three 的裁剪语义：保留 n·p + c >= 0 的一侧。
+  // 站点坐标 y 对应世界 z = -y，所以「沿 Z 切在 y=pos」= 世界 z 平面 z = -pos。
+  //   x 正切：保留 x >= pos      → n=(1,0,0),  c=-pos
+  //   x 反切：保留 x <= pos      → n=(-1,0,0), c= pos
+  //   z 正切：保留 y >= pos      → 世界 z <= -pos → n=(0,0,-1), c=-pos
+  //   z 反切：保留 y <= pos      → 世界 z >= -pos → n=(0,0,1),  c= pos
+  const n = SECTION.axis === 'x'
+    ? new THREE.Vector3(SECTION.flip ? -1 : 1, 0, 0)
+    : new THREE.Vector3(0, 0, SECTION.flip ? 1 : -1)
+  const c = SECTION.flip ? SECTION.pos : -SECTION.pos
+  renderer.clippingPlanes = [new THREE.Plane(n, c)]
+}
+function sectionBounds() {
+  // 用场景包围盒给滑块一个合理范围（首次开启时算一次）
+  try {
+    const box = sceneContentBox()
+    if (!box || box.isEmpty()) return
+    if (SECTION.axis === 'x') { SECTION.min = Math.floor(box.min.x); SECTION.max = Math.ceil(box.max.x) }
+    else { SECTION.min = Math.floor(-box.max.z); SECTION.max = Math.ceil(-box.min.z) }
+    if (!SECTION.init) { SECTION.pos = Math.round((SECTION.min + SECTION.max) / 2); SECTION.init = true }
+  } catch (e) { /* 无场景 */ }
+}
+function openSectionPanel() {
+  sectionBounds()
+  const body = $('info-body')
+  $('info').style.display = 'block'
+  body.innerHTML = `<div class="sec">
+    <div style="font-weight:600;margin-bottom:8px">✂ 剖切</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button data-sec="axis-x" class="${SECTION.axis === 'x' ? 'on' : ''}">沿 X</button>
+      <button data-sec="axis-z" class="${SECTION.axis === 'z' ? 'on' : ''}">沿 Z</button>
+      <button data-sec="flip">${SECTION.flip ? '◀ 已翻转' : '▶ 翻转'}</button>
+    </div>
+    <div style="margin-bottom:6px;color:#8fa3bd;font-size:12px">切面位置 ${SECTION.pos} m</div>
+    <input id="sec-pos" type="range" min="${SECTION.min}" max="${SECTION.max}" step="0.5" value="${SECTION.pos}" style="width:100%">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button data-sec="off">关闭剖切</button>
+    </div>
+  </div>`
+  const range = $('sec-pos')
+  range.addEventListener('input', () => { SECTION.pos = Number(range.value); applySection(); openSectionPanel() })
+  body.querySelectorAll('[data-sec]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.sec
+    if (k === 'axis-x') { SECTION.axis = 'x'; SECTION.init = false; sectionBounds() }
+    else if (k === 'axis-z') { SECTION.axis = 'z'; SECTION.init = false; sectionBounds() }
+    else if (k === 'flip') SECTION.flip = !SECTION.flip
+    else if (k === 'off') { SECTION.on = false; applySection(); $('info').style.display = 'none'; return }
+    SECTION.on = true; applySection(); openSectionPanel()
+  }))
+}
 
 /* 远景树林：场地外一圈背景树（纯渲染氛围，不是规格数据里的东西）。
  * 默认开；规格里 园区.渲染选项.远景树林 = false 可关。
@@ -132448,6 +132777,15 @@ function buildScene(spec, glbMap) {
   scene.add(labels)
   window.__venaLabels = labels
 
+  { // 围栏编号：勾选后显示 R01…，URL 带 ?railnums=1 时自动打开（截图/核对用）
+    const cb = $('chk-railnums')
+    if (cb) {
+      const on = new URLSearchParams(location.search).has('railnums')
+      cb.checked = on
+      cb.addEventListener('change', () => { if (ypState && ypState.railLabels) ypState.railLabels.visible = cb.checked })
+      if (ypState && ypState.railLabels) ypState.railLabels.visible = cb.checked
+    }
+  }
   buildLampLights(spec, FURNISH_RULES) // 光线通道：灯具真光源（可见性由聚焦层级+夜景模式控制）
   applyLightPreset(activeLightPreset) // 重建后恢复日光预设/夜景态
 
@@ -133763,6 +134101,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
     requestAnimationFrame(() => requestAnimationFrame(() => { if (ypState) fitScene() }))
   }
   syncYpLayers()
+  applyStructView() // 重建后按当前结构视图状态重新应用（隐藏/高亮不丢）
 }
 
 /* ---------------- 画质管线（S1 环境光 / S2 后处理） ----------------
@@ -134537,6 +134876,22 @@ function boot() {
   $('chk-labels').addEventListener('change', () => { if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked })
   $('btn-reset').addEventListener('click', () => { if (ypState) fitScene(); else orbit.home() })
   // 炸散开关：只在建筑级可用；点楼层/返回会自动合拢
+  $('btn-struct').addEventListener('click', () => {
+    STRUCT_VIEW.on = !STRUCT_VIEW.on
+    applyStructView()
+    toast(STRUCT_VIEW.on ? '结构件已显示' : '结构件已隐藏')
+  })
+  $('btn-teardown').addEventListener('click', () => {
+    STRUCT_VIEW.teardown = !STRUCT_VIEW.teardown
+    if (STRUCT_VIEW.teardown && !STRUCT_VIEW.on) { STRUCT_VIEW.on = true }
+    applyStructView()
+    toast(STRUCT_VIEW.teardown ? '改造视角：绿=可拆 · 红=承重' : '恢复正常材质')
+  })
+  $('btn-section').addEventListener('click', () => {
+    if (SECTION.on) { SECTION.on = false; applySection(); $('info').style.display = 'none' }
+    else { SECTION.on = true; sectionBounds(); applySection(); openSectionPanel() }
+    toast(SECTION.on ? '✂ 剖切已开启：拖滑块移动切面' : '剖切已关闭')
+  })
   $('btn-explode').addEventListener('click', () => {
     if (focus.level !== 'building' || !focus.bid) { toast('请先进入某个楼栋，再用「炸散」'); return }
     const st = explodeState
@@ -134589,6 +134944,7 @@ function boot() {
     setAutoExplode: (v) => { autoExplode = !!v }, // 测试钩子：回归采集关闭自动炸散
     explodeState: () => ({ bid: explodeState.bid, k: explodeState.k, target: explodeState.target, floors: explodeState.floors.length, shell: explodeState.shell.length, props: explodeState.props.length }),
     fitScene: () => fitScene(),
+    section: (v) => { Object.assign(SECTION, v); if (v && v.pos != null) SECTION.init = true; if (SECTION.on) { sectionBounds(); applySection() } return { ...SECTION } }, // 测试钩子：剖切（显式给 pos 时不自动居中）
     enterFocus: (sel) => enterFocus(sel), // 测试钩子：直接按拾取结果进焦点
     clickAt: (x, y) => { const sel = pickSel(x, y); if (sel) enterFocus(sel); return sel }, // 测试钩子：拾取并下钻
     focusTo: (sel) => { // 测试钩子：确定性导航（回归截图用）{level:'park'|'building'|'floor'|'room', bid?, fidx?, ridx?}

@@ -223,9 +223,38 @@ function buildBuilding(id, spec, M) {
   const b = specB(spec)[id]
   const poly = ensureCCW(b.轮廓多边形_m)
   const bb = b.包围盒_m
-  const wallMat = b.墙身材质
+  // 外立面构造若写明波纹/铁皮/彩钢，则该栋外墙用波纹铁皮材质（按栋克隆，不影响其它栋）
+  const corrSuffix = (() => {
+    const t = String(b['外立面构造'] || '')
+    return /波纹|铁皮|彩钢/.test(t) ? '@corr' : ''
+  })()
+  const matKeyFor = (key) => {
+    if (!corrSuffix) return key
+    const k = key + corrSuffix
+    if (!M[k] && M[key]) {
+      const m2 = M[key].clone()
+      const rep = [1.6, 2.0]
+      m2.map = proceduralTexture('tex.corrugated', { 重复: rep })
+      m2.normalMap = derivedTexture('tex.corrugated', 'normal', rep)
+      m2.roughnessMap = derivedTexture('tex.corrugated', 'rough', rep)
+      if (m2.normalMap) m2.normalScale.set(0.6, 0.6)
+      m2.color.set(0xffffff); m2.roughness = 1.0
+      m2.name = (M[key].name || key) + '·波纹'
+      M[k] = m2
+    }
+    return M[k] ? k : key
+  }
+  const wallMat = matKeyFor(b.墙身材质)
   const yBase = b.墙底标高_m - 0.05
   const split = b.顶部浅色墙带起点标高_m ?? null
+  // 建模规则里的数值（读数据；缺省沿用历史硬编码值，保证老规格行为不变）
+  const RULES = (spec['全局建模规则']) || {}
+  const slabT = Number.isFinite(Number(RULES['楼板厚_m'])) ? Number(RULES['楼板厚_m']) : 0.08
+  const glassInset = (() => {
+    const v = RULES['玻璃做法']
+    const m = typeof v === 'string' ? v.match(/内凹[^0-9]*([\d.]+)/) : null
+    return m ? Number(m[1]) : 0.055
+  })()
   const eave = b.檐口标高_m
   const shed = b.屋面.形式 === 'shed'
   const topAt = shed
@@ -279,8 +308,8 @@ function buildBuilding(id, spec, M) {
       const yt = Math.min(eaveTop, f['底标高_m'] + f['层高_m'])
       if (yt - yb < 0.05) continue
       const ov = f['外墙'] || {}
-      const matLo = ov['材质'] || wallMat
-      const matHi = ov['材质'] || (split != null ? 'top' : wallMat)
+      const matLo = matKeyFor(ov['材质'] || wallMat)
+      const matHi = matKeyFor(ov['材质'] || (split != null ? 'top' : wallMat))
       const segs = (split != null && split > yb + 0.05 && split < yt - 0.05)
         ? [[yb, split, matLo], [split, yt, matHi]]
         : [[yb, yt, (split != null && yb >= split - 0.05) ? matHi : matLo]]
@@ -367,15 +396,6 @@ function buildBuilding(id, spec, M) {
 
   // 楼板改为按「楼层」逐层生成（见下方 group 组装处），此处不再使用 楼板标高_m 批量生成
 
-  // 建模规则里的数值（读数据；缺省沿用历史硬编码值，保证老规格行为不变）
-  const RULES = (spec['全局建模规则']) || {}
-  const slabT = Number.isFinite(Number(RULES['楼板厚_m'])) ? Number(RULES['楼板厚_m']) : 0.08
-  const glassInset = (() => {
-    const v = RULES['玻璃做法']
-    const m = typeof v === 'string' ? v.match(/内凹[^0-9]*([\d.]+)/) : null
-    return m ? Number(m[1]) : 0.055
-  })()
-
   const roof = b.屋面
   const o = roof.挑檐_m
   const rt = roof.屋面板厚_m != null ? roof.屋面板厚_m : (roof.板厚_m != null ? roof.板厚_m : 0.16)
@@ -383,7 +403,7 @@ function buildBuilding(id, spec, M) {
     case 'gable': {
       const axis = b.屋脊走向
       put('roof', gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
-      const endMat = split != null ? 'top' : wallMat
+      const endMat = matKeyFor(split != null ? 'top' : wallMat)
       for (const end of axis === 'X' ? ['east', 'west'] : ['north', 'south']) {
         put(endMat, gableEndGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, end }))
       }
@@ -1162,6 +1182,7 @@ const PROC_TEX_DEFS = {
   'tex.stucco': { 名称: '抹灰', family: 'stucco',  seed: 131, base: '#e6e2d8', dark: '#cfc9bd' },
   'tex.brick':  { 名称: '砌块', family: 'brick',   seed: 149, base: '#d6d0c4', dark: '#b3ab9c' },
   'tex.tile':   { 名称: '屋面瓦', family: 'tile',  seed: 167, base: '#8a5040', dark: '#6d3c30' },
+  'tex.corrugated': { 名称: '波纹铁皮', family: 'corrugated', seed: 181, base: '#d8d5cf', dark: '#a8a49c' },
 }
 const procTexCache = new Map()
 function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存键 id+uv重复）
@@ -1268,6 +1289,22 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
         g.fillStyle = 'rgba(' + (216 + R() * 18 | 0) + ',' + (208 + R() * 18 | 0) + ',' + (192 + R() * 18 | 0) + ',1)'
         g.fillRect(px + 2, y + 2, bw - 4, bh - 4)
       }
+    }
+  } else if (def.family === 'corrugated') {
+    // 竖向波纹：亮暗交替窄条 + 轻微污渍（间距按纹理周期均分，repeat 决定实际波长）
+    g.fillStyle = def.base; g.fillRect(0, 0, S, S)
+    const period = 16
+    for (let x = 0; x < S; x += period) {
+      const grd = g.createLinearGradient(x, 0, x + period, 0)
+      grd.addColorStop(0, 'rgba(0,0,0,.28)')
+      grd.addColorStop(0.35, 'rgba(255,255,255,.22)')
+      grd.addColorStop(0.7, 'rgba(0,0,0,.10)')
+      grd.addColorStop(1, 'rgba(0,0,0,.28)')
+      g.fillStyle = grd; g.fillRect(x, 0, period, S)
+    }
+    for (let i = 0; i < 60; i++) { // 竖向水痕
+      g.fillStyle = 'rgba(0,0,0,.05)'
+      const x = R() * S; g.fillRect(x, R() * S * 0.5, 1 + R() * 2, S * (0.2 + R() * 0.5))
     }
   } else if (def.family === 'tile') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
@@ -1380,6 +1417,12 @@ function heightCanvas(id) {
     }
     g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 3
     for (let y = 0; y <= S; y += bh) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke() }
+  } else if (fam === 'corrugated') {
+    // 高度场：同周期的竖向波纹（正弦近似），供 normalMap 生成竖向棱线
+    for (let x = 0; x < S; x++) {
+      const v = 128 + Math.round(Math.sin((x / S) * Math.PI * 2 * (S / 16)) * 70)
+      g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, S)
+    }
   } else if (fam === 'tile') {
     g.fillStyle = '#909090'; g.fillRect(0, 0, S, S)
     const rowH = 32
@@ -3842,13 +3885,23 @@ function buildYanpingComponents(spec, M) {
   // —— 围栏编号图层（默认隐藏，工具栏「围栏编号」勾选显示；?railnums=1 自动开） ——
   const railLabels = new THREE.Group()
   railLabels.name = '围栏编号'
-  for (const rg of railingGroups) {
-    railLabels.add(makeNumLabel(rg.id, rg._at[0], rg._at[2], -rg._at[1]))
+  const specRail = (C['围栏编号'] || [])   // 导出时统一编号（平台栏杆 + 露台玻璃 + 楼梯扶手），与九宫格图纸同一套号
+  if (specRail.length) {
+    const yOf = (rg) => rg['标高'] + (rg['高_m'] || 1.05) + 0.30
+    for (const rg of specRail) {
+      railLabels.add(makeNumLabel(rg['编号'], rg['中点'][0], yOf(rg), -rg['中点'][1]))
+    }
+    railingGroups.length = 0
+    window.__venaRailGroups = specRail
+  } else {
+    for (const rg of railingGroups) {
+      railLabels.add(makeNumLabel(rg.id, rg._at[0], rg._at[2], -rg._at[1]))
+    }
   }
   railLabels.visible = false
   g.add(railLabels)
-  window.__venaRailGroups = railingGroups.map(({ _at, ...rest }) => rest)
-  if (railingGroups.length) console.log('[围栏编号] 共 ' + railingGroups.length + ' 组', window.__venaRailGroups)
+  window.__venaRailGroups = specRail.length ? specRail : railingGroups.map(({ _at, ...rest }) => rest)
+  console.log('[围栏编号] 共 ' + window.__venaRailGroups.length + ' 组' + (specRail.length ? '（规格统一编号）' : '（现场计算）'))
   ypState = { group: g, meshes, objects, railLabels }
   return g
 }
