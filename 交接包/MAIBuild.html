@@ -131670,6 +131670,24 @@ function buildYanpingComponents(spec, M) {
   const wood = new THREE.MeshStandardMaterial({ color: 0xc08a52, roughness: 0.82 })
   const railM = new THREE.MeshStandardMaterial({ color: 0x96673c, roughness: 0.85 })
   const grass = (M && M.grass) || new THREE.MeshStandardMaterial({ color: 0x7a9a5a, roughness: 0.95 })
+  // 木平台板缝贴图（程序化：每 0.15 m 一道缝）
+  function makeDeckTex() {
+    const cv = document.createElement('canvas')
+    cv.width = 64; cv.height = 64
+    const g2 = cv.getContext('2d')
+    g2.fillStyle = '#c08a52'; g2.fillRect(0, 0, 64, 64)
+    g2.strokeStyle = 'rgba(86,56,28,0.55)'; g2.lineWidth = 2
+    for (let i = 0; i < 64; i += 16) {
+      g2.beginPath(); g2.moveTo(0, i + 0.5); g2.lineTo(64, i + 0.5); g2.stroke()
+    }
+    const t = new THREE.CanvasTexture(cv)
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    t.repeat.set(1 / 0.6, 1 / 0.6)
+    t.anisotropy = 4
+    return t
+  }
+  const deckM = new THREE.MeshStandardMaterial({ map: makeDeckTex(), roughness: 0.84, metalness: 0.0 })
+
   const G = { terrain: [], slab: [] }
   const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), glass: ypAcc() } // 柱/栏杆/踏步：顶点直写
   const objects = []
@@ -131924,9 +131942,12 @@ function buildYanpingComponents(spec, M) {
   const pavingM = new THREE.MeshStandardMaterial({ color: 0xD6C8B0, roughness: 0.95, metalness: 0 })
   const glassM = new THREE.MeshStandardMaterial({ color: 0xC9DDE4, roughness: 0.08, metalness: 0.15,
     transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })
-  const matOf = { terrain: grass, slab: wood, post: railM, rail: railM, stair: wood, paving: pavingM, glass: glassM }
+  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, paving: pavingM, glass: glassM }
   for (const key of Object.keys(G)) {
     if (!G[key].length) continue
+    if (key === 'slab') {
+      for (const gg of G[key]) planarUV(gg, 0.6)   // 世界尺度 UV，板缝 0.15 m 一道
+    }
     const mesh = mergeToMesh(G[key], matOf[key])
     if (!mesh) continue
     mesh.name = '砚坪乐 · ' + key
@@ -132017,7 +132038,7 @@ function buildScene(spec, glbMap) {
   }
   const t0 = performance.now()
   scene.background = new THREE.Color(0xc7d8e8)
-  scene.fog = new THREE.Fog(0xc7d8e8, 350, 900)
+  scene.fog = new THREE.Fog(0xc9d6e2, 160, 620) // 空气透视：近端 160m 起，与天空地平色对齐
 
   const hemi = new THREE.HemisphereLight(0xeaf2ff, 0x6a6a58, 0.40)
   const sun = new THREE.DirectionalLight(0xfff2dd, 4.2)
@@ -133540,9 +133561,9 @@ function setupComposer() {
     if (A.GTAOPass) {
       gtaoPass = new A.GTAOPass(scene, camera, size.x, size.y)
       // 场景尺度=米：半径 0.5m 抓家具/墙角接触阴影；过大会把整面墙压暗
-      gtaoPass.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 })
+      gtaoPass.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.8, thickness: 1.0, scale: 1.0, samples: 8 })
       gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 8 })
-      gtaoPass.blendIntensity = 0.65
+      gtaoPass.blendIntensity = 0.85
       // AO 半分辨率：G-buffer + 8 采样 + 降噪在半分辨率下做，混合时双线性放大——
       // 视觉几乎无差（AO 本就是低频），软件光栅/集显上成本降到 1/4
       const gtaoSetSize = gtaoPass.setSize.bind(gtaoPass)
