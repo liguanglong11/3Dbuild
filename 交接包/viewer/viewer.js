@@ -311,7 +311,7 @@ function buildBuilding(id, spec, M) {
     }
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
-    leaf.translate(0, sill + h / 2, -0.055); add(leafKey, leaf)
+    leaf.translate(0, sill + h / 2, -glassInset); add(leafKey, leaf)
     const frW = w >= 3 ? 0.085 : 0.065
     const fr = frameRingGeometry(w, h, frW)
     fr.translate(0, sill + h / 2, 0); add(frameKey, fr)
@@ -320,6 +320,14 @@ function buildBuilding(id, spec, M) {
     const casing = frameRingGeometry(w + 2 * frW, h + 2 * frW, caseW, 0.075)
     casing.translate(0, sill + h / 2, 0.02)
     add(isDoor ? 'wood' : 'frame', casing)
+    // 过梁：门窗表里 过梁=有 时，洞口上方加一道混凝土梁（数据来自 门窗表_修.csv 回填）
+    if (r['过梁']) {
+      const wallT = Number.isFinite(Number(RULES['墙厚_m'])) ? Number(RULES['墙厚_m']) : 0.24
+      const lt = 0.2, ltOver = 0.3
+      const lg = new THREE.BoxGeometry(w + ltOver, lt, wallT + 0.02)
+      lg.translate(0, sill + h + lt / 2, 0)
+      add('concrete', lg)
+    }
     if (isDoor) {
       // 入口雨棚：门洞上方悬挑板（外挑 1.5m）+ 两侧支座 + 檐口小方。
       // 门的定位信息在门窗记录里就有，不需要额外数据字段。
@@ -359,6 +367,15 @@ function buildBuilding(id, spec, M) {
 
   // 楼板改为按「楼层」逐层生成（见下方 group 组装处），此处不再使用 楼板标高_m 批量生成
 
+  // 建模规则里的数值（读数据；缺省沿用历史硬编码值，保证老规格行为不变）
+  const RULES = (spec['全局建模规则']) || {}
+  const slabT = Number.isFinite(Number(RULES['楼板厚_m'])) ? Number(RULES['楼板厚_m']) : 0.08
+  const glassInset = (() => {
+    const v = RULES['玻璃做法']
+    const m = typeof v === 'string' ? v.match(/内凹[^0-9]*([\d.]+)/) : null
+    return m ? Number(m[1]) : 0.055
+  })()
+
   const roof = b.屋面
   const o = roof.挑檐_m
   const rt = roof.屋面板厚_m != null ? roof.屋面板厚_m : (roof.板厚_m != null ? roof.板厚_m : 0.16)
@@ -376,21 +393,29 @@ function buildBuilding(id, spec, M) {
       put('roof', hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
       break
     case 'hip_c': {
-      const main = { xmin: -30.0296, ymin: 56.417, xmax: 25.3203, ymax: 66.0083 }
+      // 四坡 + 南凸出（C 专用）：全部从规格推导，不再硬编码坐标。
+      // 凸出深度取 建筑.南凸出_m；凸出的 x 范围取轮廓上与 bbox.ymin 同高的那两个点；
+      // 凸出顶标高取 南凸出_m.凸出顶标高_m（缺省 = 檐口）。
+      const pc = b['南凸出_m'] || {}
+      const depth = Number.isFinite(Number(pc['凸出深度'])) ? Number(pc['凸出深度']) : 1.3214
+      const pcTop = Number.isFinite(Number(pc['凸出顶标高_m'])) ? Number(pc['凸出顶标高_m']) : eave
+      const main = { xmin: bb.xmin, ymin: bb.ymin + depth, xmax: bb.xmax, ymax: bb.ymax }
       put('roof', hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
-      const px0 = -11.8282, px1 = 4.3735
+      const lowX = poly.filter(([x, y]) => Math.abs(y - bb.ymin) < 1e-3).map((q) => q[0])
+      const px0 = lowX.length ? Math.min(...lowX) : (bb.xmin + bb.xmax) / 2 - 8
+      const px1 = lowX.length ? Math.max(...lowX) : (bb.xmin + bb.xmax) / 2 + 8
       const wdt = (px1 - px0) + 2 * o
-      const zHigh = -56.417, zLow = -(55.0957 - o)
-      const rise = 7.05 - eave, run = Math.abs(zLow - zHigh)
+      const zHigh = -(main.ymin), zLow = -(bb.ymin - o)
+      const rise = pcTop - eave, run = Math.abs(zLow - zHigh)
       const Lp = Math.hypot(run, rise), alpha = Math.atan2(rise, run)
       const g = new THREE.BoxGeometry(wdt, rt, Lp)
       g.rotateX(alpha)
       const off = new THREE.Vector3(0, rt / 2, 0).applyEuler(new THREE.Euler(alpha, 0, 0))
-      const mid = new THREE.Vector3((px0 + px1) / 2, (7.05 + eave) / 2, (zHigh + zLow) / 2)
+      const mid = new THREE.Vector3((px0 + px1) / 2, (pcTop + eave) / 2, (zHigh + zLow) / 2)
       g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
       put('roof', g)
       const fl = new THREE.BoxGeometry(wdt, 0.5, 0.06)
-      fl.translate((px0 + px1) / 2, 6.8, zHigh)
+      fl.translate((px0 + px1) / 2, pcTop - 0.25, zHigh)
       put('roof', fl)
       break
     }
@@ -564,7 +589,8 @@ function buildBuilding(id, spec, M) {
         return [cx0 + dx * k, cy0 + dy * k]
       })
     })()
-    const mesh = new THREE.Mesh(extrudePolygon(insetPoly, f.底标高_m - 0.13, f.底标高_m - 0.05), M.floor)
+    const slabTopY = f.底标高_m - 0.05            // 楼板顶（留 5cm 建筑面层）
+    const mesh = new THREE.Mesh(extrudePolygon(insetPoly, slabTopY - slabT, slabTopY), M.floor)
     mesh.name = id + ' · 楼板 ' + f.名称
     mesh.userData = { buildingId: id, part: 'slab', floorIdx: i }
     mesh.userData.origMat = mesh.material
@@ -3679,6 +3705,7 @@ function buildYanpingComponents(spec, M) {
     const stairAcc = stone ? A.stone : A.stair
     const thT = stone ? 0.06 : th
     const baseZ = s['底部标高'] != null ? Number(s['底部标高']) : Math.min(za, zb)
+    const stairRailH = Number(s['扶手高_m']) > 0 ? Number(s['扶手高_m']) : 1.05   // 数据字段，缺省 1.05
     let prevZ = za
     for (let i = 0; i < n; i++) {
       const p0 = at(i / n), p1 = at((i + 1) / n)
@@ -3687,7 +3714,7 @@ function buildYanpingComponents(spec, M) {
       const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
       ypBox(stairAcc, (p0[0] + p1[0]) / 2, z - thT / 2, -(p0[1] + p1[1]) / 2, L + 0.06, thT, w, ang)
       const rise = z - prevZ
-      if (rise > 0.02) {
+      if (rise > 0.02 && s['踢面'] !== false) {   // 踢面=数据字段；缺省按有踢面处理
         ypBox(stairAcc, p0[0], z - rise / 2, -p0[1], 0.05, rise + 0.02, w, ang)
       }
       if (stone) { // 实心侧腹：从底部标高填到该级顶面，读起来是整块石梯而不是悬空踏板
@@ -3765,11 +3792,11 @@ function buildYanpingComponents(spec, M) {
           // 玻璃栏板：竖直玻璃板（上沿随坡度）+ 黑色金属压顶；石材梯不画梯帮梁（实心侧腹已占位）
           if (!stone) ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
           ypPanel(A.glass, [a[0], a[1]], [b[0], b[1]], a[2] + 0.03, a[2] + 1.02, b[2] + 0.03, b[2] + 1.02, 0.02)
-          ypBeam(A.metal, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.06, 0.05, len + 0.02)
+          ypBeam(A.metal, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + stairRailH, -(a[1] + b[1]) / 2, dir, 0.06, 0.05, len + 0.02)
           continue
         }
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
-        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + stairRailH, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.52, -(a[1] + b[1]) / 2, dir, 0.04, 0.04, len)
       }
       for (let k = 0; k <= segN; k++) {
