@@ -129457,12 +129457,42 @@ function buildSite(spec, M) {
     buckets.grass.push(extrudePolygon(lawn.多边形_m, lawn.底标高_m, lawn.顶标高_m))
   }
   if (terrainMounds(spec).length) buckets.grass.push(buildTerrainMesh(spec, M.grass)) // 局部坡面（真几何）
-  for (const rd of specSite(spec).道路及硬质空地) {
+  const areas = specSite(spec).道路及硬质空地 || []
+  for (const rd of areas) {
     const [xmin, ymin, xmax, ymax] = rd.矩形_m
     const top = rd.顶标高_m
     const g = new THREE.BoxGeometry(xmax - xmin, top + 0.06, ymax - ymin)
     g.translate((xmin + xmax) / 2, (top - 0.06) / 2, -(ymin + ymax) / 2)
     buckets[rd.材质].push(g)
+  }
+  // 路缘石：沿每块硬质场地的边缘，遇到相邻场地就断开（否则路口会横一道坎）。
+  // 只有草地一侧需要收边——这是"场地与绿地交接"的常规做法。
+  {
+    const inOther = (x, y, self) => areas.some((a) => {
+      if (a === self) return false
+      const [a0, b0, a1, b1] = a['矩形_m']
+      return x > a0 - 0.2 && x < a1 + 0.2 && y > b0 - 0.2 && y < b1 + 0.2
+    })
+    const CH = 0.14, CT = 0.16
+    for (const rd of areas) {
+      const [xmin, ymin, xmax, ymax] = rd['矩形_m']
+      const top = rd['顶标高_m']
+      const cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2
+      const edges2 = [
+        { along: 'x', len: xmax - xmin, mx: cx, my: ymin, out: [0, -0.3] },
+        { along: 'x', len: xmax - xmin, mx: cx, my: ymax, out: [0, 0.3] },
+        { along: 'y', len: ymax - ymin, mx: xmin, my: cy, out: [-0.3, 0] },
+        { along: 'y', len: ymax - ymin, mx: xmax, my: cy, out: [0.3, 0] },
+      ]
+      for (const e of edges2) {
+        if (inOther(e.mx + e.out[0], e.my + e.out[1], rd)) continue
+        const g = e.along === 'x'
+          ? new THREE.BoxGeometry(e.len, CH, CT)
+          : new THREE.BoxGeometry(CT, CH, e.len)
+        g.translate(e.mx + e.out[0] * 0.5, top - CH / 2 + 0.02, -(e.my + e.out[1] * 0.5))
+        buckets.concrete.push(g)
+      }
+    }
   }
   const depths = [0.3, 0.3, 0.9], tops = [0.3, 0.15, 0.05]
   for (const s of STEPS) {
@@ -131160,6 +131190,49 @@ function specB(spec) { return spec.园区 ? spec.园区.建筑 : spec.建筑 } /
 function specSite(spec) { return spec.园区 ? spec.园区.场地 : spec.场地 }
 function floorsOf(b) { return b.楼层 || [] }
 
+
+/* 摆件地面约束：拖到平台/屋面外时吸附回承载面内 */
+function ypNearestOnPoly(x, y, poly) {
+  let best = null, bd = 1e18
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length]
+    const dx = b[0] - a[0], dy = b[1] - a[1]
+    const L2 = dx * dx + dy * dy || 1e-9
+    let t = ((x - a[0]) * dx + (y - a[1]) * dy) / L2
+    t = Math.max(0, Math.min(1, t))
+    const px = a[0] + dx * t, py = a[1] + dy * t
+    const d = (px - x) * (px - x) + (py - y) * (py - y)
+    if (d < bd) { bd = d; best = [px, py] }
+  }
+  return best
+}
+function ypConstrainToSurface(spec, x, y, z) {
+  const C = spec.园区 && spec.园区['园区构件']
+  const cands = []
+  if (C && C.平台) for (const pp of C.平台) if (pp.poly && Math.abs((pp['标高'] || 0) - z) <= 0.75) cands.push(pp.poly)
+  const B = spec.园区 && spec.园区.建筑
+  if (B) for (const id in B) {
+    const b = B[id]
+    if (b['轮廓多边形_m'] && Math.abs((b['檐口标高_m'] || 0) - z) <= 0.75) cands.push(b['轮廓多边形_m'])
+  }
+  if (!cands.length) return [x, y]
+  for (const poly of cands) if (pointInPoly(x, y, poly)) return [x, y]
+  let best = null, bd = 1e18, bp = null
+  for (const poly of cands) {
+    const q = ypNearestOnPoly(x, y, poly)
+    if (!q) continue
+    const d = (q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y)
+    if (d < bd) { bd = d; best = q; bp = poly }
+  }
+  if (!best) return [x, y]
+  let cx = 0, cy = 0
+  for (const q of bp) { cx += q[0]; cy += q[1] }
+  cx /= bp.length; cy /= bp.length
+  const vx = cx - best[0], vy = cy - best[1], L = Math.hypot(vx, vy) || 1
+  const inset = Math.min(0.5, L * 0.5)
+  return [best[0] + (vx / L) * inset, best[1] + (vy / L) * inset]
+}
+
 function pointInPoly(x, y, poly) {
   let inside = false
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -131689,7 +131762,7 @@ function buildYanpingComponents(spec, M) {
   const deckM = new THREE.MeshStandardMaterial({ map: makeDeckTex(), roughness: 0.84, metalness: 0.0 })
 
   const G = { terrain: [], slab: [] }
-  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), glass: ypAcc() } // 柱/栏杆/踏步：顶点直写
+  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), glass: ypAcc(), wall: ypAcc() } // 柱/栏杆/踏步：顶点直写
   const objects = []
 
   // —— 地形高度场 ——
@@ -131734,11 +131807,25 @@ function buildYanpingComponents(spec, M) {
     if (pavingCol) G.paving = G.paving || []
     ;(pavingCol ? G.paving : G.slab).push(extrudePolygon(poly, top - th, top))
     let posts = 0, railLen = 0
+    const isWall = p['支撑'] === '墙'
+    if (isWall) {
+      const tw = p['墙厚_m'] || 0.35
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length]
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+        if (L < 0.2) continue
+        const midx = (a[0] + b[0]) / 2, midy = (a[1] + b[1]) / 2
+        const gnd = groundAt(midx, midy)
+        const zb = (gnd < -1e8 ? top - 3.0 : gnd - 0.35)
+        const hh = (top - th) - zb
+        if (hh > 0.15) ypBox(A.wall, midx, zb + hh / 2, -midy, L + tw, hh, tw, Math.atan2(b[1] - a[1], b[0] - a[0]))
+      }
+    }
     const st = p['支柱'] || {}
     const sp = st['间距_m'] || 1.5, sw = st['截面_m'] || 0.15
     const xs = poly.map(q => q[0]), ys = poly.map(q => q[1])
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
-    for (let x = x0 + sp / 2; x < x1; x += sp) for (let y = y0 + sp / 2; y < y1; y += sp) {
+    if (!isWall) for (let x = x0 + sp / 2; x < x1; x += sp) for (let y = y0 + sp / 2; y < y1; y += sp) {
       if (!pointInPoly(x, y, poly)) continue
       const gr = groundAt(x, y)
       if (gr < -1e8) continue
@@ -131942,7 +132029,8 @@ function buildYanpingComponents(spec, M) {
   const pavingM = new THREE.MeshStandardMaterial({ color: 0xD6C8B0, roughness: 0.95, metalness: 0 })
   const glassM = new THREE.MeshStandardMaterial({ color: 0xC9DDE4, roughness: 0.08, metalness: 0.15,
     transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })
-  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, paving: pavingM, glass: glassM }
+  const wallM = new THREE.MeshStandardMaterial({ color: 0xDCD8CE, roughness: 0.92, metalness: 0.0 })
+  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, paving: pavingM, glass: glassM, wall: wallM }
   for (const key of Object.keys(G)) {
     if (!G[key].length) continue
     if (key === 'slab') {
@@ -133878,6 +133966,10 @@ function boot() {
       x = Math.min(Math.max(p.x, rrect.xmin + inset), rrect.xmax - inset)
       y = Math.min(Math.max(-p.z, rrect.ymin + inset), rrect.ymax - inset)
       z = dragProp.rec.位置[2]
+      {
+        const cc = ypConstrainToSurface(spec2, x, y, z)
+        x = cc[0]; y = cc[1]
+      }
     }
     dragProp.rec.位置[0] = fmt(x)
     dragProp.rec.位置[1] = fmt(y)
