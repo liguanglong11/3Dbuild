@@ -683,6 +683,12 @@ def main():
     spec["园区"]["园区构件"] = spec.pop("园区构件")
     p = OUT / "砚坪乐_渲染器规格.json"
     p.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 围栏统一编号（平台栏杆 + 露台玻璃栏板 + 楼梯扶手），写进规格供页面画标号
+    try:
+        from number_railings import attach as _attach_rails
+        print("围栏编号:", _attach_rails(p), "组")
+    except Exception as e:
+        print("围栏编号失败:", e)
     print(p, f"{p.stat().st_size/1024:.0f} KB",
           f"草坪 {len(lawns)} 建筑 {len(bld)} 道路 {len(roads)}")
 
