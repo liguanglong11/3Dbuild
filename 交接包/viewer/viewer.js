@@ -421,6 +421,55 @@ function buildBuilding(id, spec, M) {
     }
   }
 
+  // 结构构件（可选）：规格里有 建筑.结构 才建。数据来自图纸提取的构件清单，
+  // 已由 新项目/tools/merge_structure.py 转成场地坐标并按楼层切分（柱跨层会拆成多段）。
+  // 楼板不在这里画——渲染器的楼层楼板已由 楼层.底标高/层高 生成，重复会 z-fighting。
+  const structMeshes = [] // group 还没创建，先收集，稍后统一挂载
+  if (b['结构']) {
+    const st = b['结构']
+    const sBuckets = new Map() // `${floorIdx}|${kind}` → { geoms, mat }
+    const addS = (fi, kind, g) => {
+      const key = `${fi ?? 0}|${kind}`
+      if (!sBuckets.has(key)) sBuckets.set(key, { geoms: [], mat: kind === 'column' ? M.structCol : kind === 'beam' ? M.structBeam : M.structWall })
+      sBuckets.get(key).geoms.push(g)
+    }
+    for (const c of st['柱'] || []) {
+      const w = (c['截面_m'] || [0.4, 0.4])[0], d = (c['截面_m'] || [0.4, 0.4])[1]
+      const h = Math.max(0.05, (c['顶标高_m'] ?? 0) - (c['底标高_m'] ?? 0))
+      const g = new THREE.BoxGeometry(w, h, d)
+      g.translate(c['x_m'], (c['底标高_m'] + c['顶标高_m']) / 2, -c['y_m'])
+      addS(c['楼层'], 'column', g)
+    }
+    for (const bm of st['梁'] || []) {
+      const dx = bm['x2_m'] - bm['x1_m'], dy = bm['y2_m'] - bm['y1_m']
+      const len = Math.hypot(dx, dy)
+      if (len < 0.05) continue
+      const h = Math.max(0.05, bm['顶标高_m'] - bm['底标高_m'])
+      const g = new THREE.BoxGeometry(len, h, bm['宽_m'] || 0.3)
+      g.rotateY(Math.atan2(dy, dx)) // 世界 z = -y，故旋转角与场地角一致
+      g.translate((bm['x1_m'] + bm['x2_m']) / 2, (bm['底标高_m'] + bm['顶标高_m']) / 2, -(bm['y1_m'] + bm['y2_m']) / 2)
+      addS(bm['楼层'], 'beam', g)
+    }
+    for (const w of st['墙'] || []) {
+      const dx = w['x2_m'] - w['x1_m'], dy = w['y2_m'] - w['y1_m']
+      const len = Math.hypot(dx, dy)
+      if (len < 0.05) continue
+      const h = Math.max(0.05, w['顶标高_m'] - w['底标高_m'])
+      const g = new THREE.BoxGeometry(len, h, w['厚_m'] || 0.24)
+      g.rotateY(Math.atan2(dy, dx))
+      g.translate((w['x1_m'] + w['x2_m']) / 2, (w['底标高_m'] + w['顶标高_m']) / 2, -(w['y1_m'] + w['y2_m']) / 2)
+      addS(w['楼层'], 'wall', g)
+    }
+    for (const [key, bk] of sBuckets) {
+      const mesh = mergeToMesh(bk.geoms, bk.mat)
+      if (!mesh) continue
+      const [fi, kind] = key.split('|')
+      mesh.name = `${id} · 结构·${kind} · 第${Number(fi) + 1}层`
+      mesh.userData = { buildingId: id, part: 'structure', structKind: kind, floorIdx: Number(fi) }
+      structMeshes.push(mesh)
+    }
+  }
+
   // 屋檐收口：封檐板（贴墙外侧的竖板）+ 檐沟（挑出的小凹槽），沿屋面轮廓一圈。
   // 这两件是"体量收口"的常规做法——没有它们，屋面与墙面的交接就是一刀切的硬边。
   {
@@ -468,6 +517,7 @@ function buildBuilding(id, spec, M) {
 
   const group = new THREE.Group()
   group.name = id + ' 栋'
+  for (const m of structMeshes) group.add(m) // 结构构件（有 建筑.结构 才有内容）
   group.userData.buildingId = id
   group.userData.openingCount = openings.length
   const ROOF_KEYS = { roof: 1, flat: 1, container_roof: 1 }
@@ -953,6 +1003,10 @@ function createMaterials(spec) {
   }
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
+  // 结构构件（规格里有 建筑.结构 才用得到）：柱/梁/墙三档灰度，便于在剖切里分辨
+  M.structCol = new THREE.MeshStandardMaterial({ name: '结构柱', color: 0xcfcac1, roughness: 0.82 })
+  M.structBeam = new THREE.MeshStandardMaterial({ name: '结构梁', color: 0xb9bec6, roughness: 0.78 })
+  M.structWall = new THREE.MeshStandardMaterial({ name: '结构墙', color: 0xdad5cb, roughness: 0.88 })
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
   // 屋面瓦纹理（roof 与集装箱顶）：屋顶在俯视机位占比不小，纯色平面对观感影响很明显
   for (const mk of ['roof', 'container_roof']) {
@@ -3735,6 +3789,62 @@ function polyArea(poly) {
 // 需要时在规格里显式打开：园区.渲染选项 = { 踢脚线: true, 天花分格梁: true }
 let RENDER_TRIM = { skirt: false, beam: false, trees: false }
 
+// 剖切：用 three 的全局裁剪平面（renderer.clippingPlanes），不克隆材质、不改几何，
+// 因此对"管线/合并网格/实例化摆件"一律生效，且关闭时零残留。
+const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100, init: false }
+function applySection() {
+  if (!SECTION.on) { renderer.clippingPlanes = []; return }
+  // three 的裁剪语义：保留 n·p + c >= 0 的一侧。
+  // 站点坐标 y 对应世界 z = -y，所以「沿 Z 切在 y=pos」= 世界 z 平面 z = -pos。
+  //   x 正切：保留 x >= pos      → n=(1,0,0),  c=-pos
+  //   x 反切：保留 x <= pos      → n=(-1,0,0), c= pos
+  //   z 正切：保留 y >= pos      → 世界 z <= -pos → n=(0,0,-1), c=-pos
+  //   z 反切：保留 y <= pos      → 世界 z >= -pos → n=(0,0,1),  c= pos
+  const n = SECTION.axis === 'x'
+    ? new THREE.Vector3(SECTION.flip ? -1 : 1, 0, 0)
+    : new THREE.Vector3(0, 0, SECTION.flip ? 1 : -1)
+  const c = SECTION.flip ? SECTION.pos : -SECTION.pos
+  renderer.clippingPlanes = [new THREE.Plane(n, c)]
+}
+function sectionBounds() {
+  // 用场景包围盒给滑块一个合理范围（首次开启时算一次）
+  try {
+    const box = sceneContentBox()
+    if (!box || box.isEmpty()) return
+    if (SECTION.axis === 'x') { SECTION.min = Math.floor(box.min.x); SECTION.max = Math.ceil(box.max.x) }
+    else { SECTION.min = Math.floor(-box.max.z); SECTION.max = Math.ceil(-box.min.z) }
+    if (!SECTION.init) { SECTION.pos = Math.round((SECTION.min + SECTION.max) / 2); SECTION.init = true }
+  } catch (e) { /* 无场景 */ }
+}
+function openSectionPanel() {
+  sectionBounds()
+  const body = $('info-body')
+  $('info').style.display = 'block'
+  body.innerHTML = `<div class="sec">
+    <div style="font-weight:600;margin-bottom:8px">✂ 剖切</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button data-sec="axis-x" class="${SECTION.axis === 'x' ? 'on' : ''}">沿 X</button>
+      <button data-sec="axis-z" class="${SECTION.axis === 'z' ? 'on' : ''}">沿 Z</button>
+      <button data-sec="flip">${SECTION.flip ? '◀ 已翻转' : '▶ 翻转'}</button>
+    </div>
+    <div style="margin-bottom:6px;color:#8fa3bd;font-size:12px">切面位置 ${SECTION.pos} m</div>
+    <input id="sec-pos" type="range" min="${SECTION.min}" max="${SECTION.max}" step="0.5" value="${SECTION.pos}" style="width:100%">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button data-sec="off">关闭剖切</button>
+    </div>
+  </div>`
+  const range = $('sec-pos')
+  range.addEventListener('input', () => { SECTION.pos = Number(range.value); applySection(); openSectionPanel() })
+  body.querySelectorAll('[data-sec]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.sec
+    if (k === 'axis-x') { SECTION.axis = 'x'; SECTION.init = false; sectionBounds() }
+    else if (k === 'axis-z') { SECTION.axis = 'z'; SECTION.init = false; sectionBounds() }
+    else if (k === 'flip') SECTION.flip = !SECTION.flip
+    else if (k === 'off') { SECTION.on = false; applySection(); $('info').style.display = 'none'; return }
+    SECTION.on = true; applySection(); openSectionPanel()
+  }))
+}
+
 /* 远景树林：场地外一圈背景树（纯渲染氛围，不是规格数据里的东西）。
  * 默认开；规格里 园区.渲染选项.远景树林 = false 可关。
  * 确定性：固定种子 + 规则网格抖动，同数据必得同结果（符合铁律）。
@@ -5934,6 +6044,11 @@ function boot() {
   $('chk-labels').addEventListener('change', () => { if (window.__venaLabels) window.__venaLabels.visible = focus.level === 'park' && $('chk-labels').checked })
   $('btn-reset').addEventListener('click', () => { if (ypState) fitScene(); else orbit.home() })
   // 炸散开关：只在建筑级可用；点楼层/返回会自动合拢
+  $('btn-section').addEventListener('click', () => {
+    if (SECTION.on) { SECTION.on = false; applySection(); $('info').style.display = 'none' }
+    else { SECTION.on = true; sectionBounds(); applySection(); openSectionPanel() }
+    toast(SECTION.on ? '✂ 剖切已开启：拖滑块移动切面' : '剖切已关闭')
+  })
   $('btn-explode').addEventListener('click', () => {
     if (focus.level !== 'building' || !focus.bid) { toast('请先进入某个楼栋，再用「炸散」'); return }
     const st = explodeState
@@ -5986,6 +6101,7 @@ function boot() {
     setAutoExplode: (v) => { autoExplode = !!v }, // 测试钩子：回归采集关闭自动炸散
     explodeState: () => ({ bid: explodeState.bid, k: explodeState.k, target: explodeState.target, floors: explodeState.floors.length, shell: explodeState.shell.length, props: explodeState.props.length }),
     fitScene: () => fitScene(),
+    section: (v) => { Object.assign(SECTION, v); if (v && v.pos != null) SECTION.init = true; if (SECTION.on) { sectionBounds(); applySection() } return { ...SECTION } }, // 测试钩子：剖切（显式给 pos 时不自动居中）
     enterFocus: (sel) => enterFocus(sel), // 测试钩子：直接按拾取结果进焦点
     clickAt: (x, y) => { const sel = pickSel(x, y); if (sel) enterFocus(sel); return sel }, // 测试钩子：拾取并下钻
     focusTo: (sel) => { // 测试钩子：确定性导航（回归截图用）{level:'park'|'building'|'floor'|'room', bid?, fidx?, ridx?}
