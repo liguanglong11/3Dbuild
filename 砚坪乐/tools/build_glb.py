@@ -827,7 +827,8 @@ def main():
             add_box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, top - 0.28, top + 0.02,
                     L9e + 0.06, 0.10, math.atan2(b[1] - a[1], b[0] - a[0]), [238, 236, 230, 255])
 
-        # 西侧室外混凝土楼梯：Z04(6.3) → Z09 屋面(9.3)，10 级，宽 1.4
+        # 注：Z04→Z09 屋面这道楼梯（S03+S04）由规格里的 楼梯构件 生成（花岗岩踏步 + 玻璃栏板 + 白墙），
+        # 这里不再自己摆台阶——旧实现在 Z07 里，位置是错的。
         west = None
         for i in range(len(cs9)):
             a, b = cs9[i], cs9[(i + 1) % len(cs9)]
@@ -840,19 +841,6 @@ def main():
         if nxw > 0:
             nxw, nyw = -nxw, -nyw
         zbase9 = float(zmap.get("Z04", 0))
-        step_h = (top - zbase9) / 10.0
-        for k in range(10):
-            z1 = zbase9 + step_h * (k + 1)
-            u = 6.6 + 0.30 * k                  # 从南端起步，沿西侧向北
-            add_box(wa[0] + uxw * u + nxw * 0.75, wa[1] + uyw * u + nyw * 0.75,
-                    z1 - 0.16, z1, 1.4, 1.45, math.atan2(uyw, uxw) + math.pi / 2,
-                    [214, 210, 202, 255])
-        # 楼梯黑色钢扶手
-        for k in range(0, 10, 2):
-            z1 = zbase9 + step_h * (k + 1)
-            u = 6.6 + 0.30 * k
-            add_box(wa[0] + uxw * u + nxw * 1.45, wa[1] + uyw * u + nyw * 1.45,
-                    z1, z1 + 1.05, 0.06, 0.06, math.atan2(uyw, uxw) + math.pi / 2, [40, 40, 42, 255])
         # Z09 西立面玻璃幕（与南面对齐：6.45–9.15，深色竖梃）
         nseg9w = 5
         for k in range(nseg9w):
@@ -870,11 +858,7 @@ def main():
                 math.atan2(uyw, uxw) + math.pi / 2, [238, 236, 230, 255])
         print("Z09 西侧: 白色封边 + 室外楼梯 + 西立面玻璃")
 
-        # 西侧混凝土挡墙 + 黑色门（照片左侧）
-        add_box(wa[0] + uxw * 4.2 + nxw * 1.9, wa[1] + uyw * 4.2 + nyw * 1.9,
-                zbase9 - 0.2, zbase9 + 2.9, 6.0, 0.35, math.atan2(uyw, uxw), [186, 184, 178, 255])
-        add_box(wa[0] + uxw * 4.2 + nxw * 1.72, wa[1] + uyw * 4.2 + nyw * 1.72,
-                zbase9, zbase9 + 2.1, 1.05, 0.08, math.atan2(uyw, uxw), [42, 42, 44, 255])
+        # 楼梯北侧白墙改由 S03/S04 的「侧墙」生成（在规格里，随梯段走），这里不再摆一道挡墙
 
         print("Z09 露台: 面层 + 玻璃围栏完成")
 

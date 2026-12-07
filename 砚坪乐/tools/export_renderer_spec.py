@@ -145,8 +145,13 @@ def main():
                           "墙厚_m": 0.35,
                           "支柱": {"截面_m": 0.15, "间距_m": 1.5},
                           "栏杆": {"高_m": 1.05, "立柱_m": 0.09, "间距_m": 1.4,
-                               "材质": ("glass" if z["id"] == "Z04" else "wood"),
+                               "材质": ("glass" if z["id"] in ("Z04", "Z40") else "wood"),
                                    "扶手": [0.09, 0.05], "中横档": [0.04, 0.04], "中横档高_m": 0.48}})
+        # 石材面层的平台（照片：S03/S04 之间的 Z40 休息平台是花岗岩，不是木地板）
+        last = comp_plat[-1]
+        if z["id"] in ("Z40", "Z08"):
+            last["面层材质"] = "花岗岩"
+            last["面层颜色"] = None
 
     # 楼梯构件
     # 楼梯端点吸附到平台边界，避免楼梯与平台之间出现断点
@@ -181,6 +186,19 @@ def main():
                            "踏步数": st["踏步数"], "宽_m": st["宽_m"],
                            "起点标高": round(float(za), 2), "终点标高": round(float(zb), 2),
                            "踏步厚_m": 0.10, "踢面": True, "扶手高_m": 1.05})
+
+    # 楼梯人工覆盖（params/楼梯覆盖.json）：整条覆盖，路径直接给规格坐标（吸附之后再盖，避免被拉歪）
+    _ovp = PROJ / "params" / "楼梯覆盖.json"
+    if _ovp.exists():
+        _ov = json.loads(_ovp.read_text(encoding="utf-8"))
+        _n = 0
+        for item in comp_stair:
+            o = _ov.get(item["id"])
+            if isinstance(o, dict):
+                item.update({k: v for k, v in o.items() if not k.startswith("_")})
+                _n += 1
+        if _n:
+            print(f"楼梯覆盖: {_n} 条（{', '.join(k for k in _ov if not k.startswith('_'))}）")
 
     # 地形高度场（1 m → 抽稀到 2 m，控制体积）
     comp_terrain = None

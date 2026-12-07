@@ -3242,6 +3242,56 @@ function ypBeam(acc, cx, cy, cz, dir, w, h, len) {
   for (let i = 0; i < na.length; i++) acc.nor.push(na[i])
   for (let i = 0; i < ua.length; i++) acc.uv.push(ua[i])
 }
+/* 竖直薄板：两端各给底/顶标高，沿 a→b 挤出厚度 t（玻璃栏板、白墙、石材侧板都用它）。
+ * 与 ypBeam 的区别：板是**竖直**的，顶/底随坡度走，不会随梯段倾斜。 */
+function ypPanel(acc, a, b, zB0, zT0, zB1, zT1, t) {
+  const dx = b[0] - a[0], dy = b[1] - a[1]
+  const L = Math.hypot(dx, dy) || 1e-6
+  const ox = -(dy / L) * (t / 2), oy = (dx / L) * (t / 2)
+  const P = [
+    [a[0] + ox, a[1] + oy], [b[0] + ox, b[1] + oy], [b[0] - ox, b[1] - oy], [a[0] - ox, a[1] - oy],
+  ]
+  const zb = [zB0, zB1, zB1, zB0], zt = [zT0, zT1, zT1, zT0]
+  const C = P.map((q, i) => [[q[0], zb[i], -q[1]], [q[0], zt[i], -q[1]]])
+  const faces = [
+    [C[0][0], C[1][0], C[1][1], C[0][1]], [ox, 0, -oy],          // +法向
+    [C[1][0], C[2][0], C[2][1], C[1][1]], [dx / L, 0, -dy / L],  // b 端
+    [C[2][0], C[3][0], C[3][1], C[2][1]], [-ox, 0, oy],          // -法向
+    [C[3][0], C[0][0], C[0][1], C[3][1]], [-dx / L, 0, dy / L],  // a 端
+    [C[0][1], C[1][1], C[2][1], C[3][1]], [0, 1, 0],             // 顶
+    [C[3][0], C[2][0], C[1][0], C[0][0]], [0, -1, 0],            // 底
+  ]
+  for (let f = 0; f < faces.length; f += 2) {
+    const q = faces[f], want = faces[f + 1]
+    const u = [q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]]
+    const v = [q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2]]
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+    const nl = Math.hypot(n[0], n[1], n[2]) || 1
+    n = [n[0] / nl, n[1] / nl, n[2] / nl]
+    const flip = (n[0] * want[0] + n[1] * want[1] + n[2] * want[2]) < 0
+    const tri = flip ? [0, 3, 2, 0, 2, 1] : [0, 1, 2, 0, 2, 3]
+    const uv = [[0, 0], [1, 0], [1, 1], [0, 1]]
+    for (const i of tri) {
+      acc.pos.push(q[i][0], q[i][1], q[i][2])
+      acc.nor.push(flip ? -n[0] : n[0], flip ? -n[1] : n[1], flip ? -n[2] : n[2])
+      acc.uv.push(uv[i][0] * L, uv[i][1])
+    }
+  }
+}
+/* 把现成的 BufferGeometry（平台板等）灌进顶点累加器，便于与别的构件同材质合并 */
+function accFromGeom(acc, g) {
+  const pos = g.attributes.position.array
+  const nor = g.attributes.normal ? g.attributes.normal.array : null
+  const uva = g.attributes.uv ? g.attributes.uv.array : null
+  const idx = g.index ? g.index.array : null
+  const push = (i) => {
+    acc.pos.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2])
+    acc.nor.push(nor ? nor[i * 3] : 0, nor ? nor[i * 3 + 1] : 1, nor ? nor[i * 3 + 2] : 0)
+    acc.uv.push(uva ? uva[i * 2] : 0, uva ? uva[i * 2 + 1] : 0)
+  }
+  if (idx) for (let k = 0; k < idx.length; k++) push(idx[k])
+  else for (let k = 0; k < pos.length / 3; k++) push(k)
+}
 function ypMesh(acc, material, name) {
   if (!acc.pos.length) return null
   const g = new THREE.BufferGeometry()
@@ -3281,7 +3331,7 @@ function buildYanpingComponents(spec, M) {
   const deckM = new THREE.MeshStandardMaterial({ map: makeDeckTex(), roughness: 0.84, metalness: 0.0 })
 
   const G = { terrain: [], slab: [] }
-  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), glass: ypAcc(), wall: ypAcc() } // 柱/栏杆/踏步：顶点直写
+  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), stone: ypAcc(), metal: ypAcc(), glass: ypAcc(), wall: ypAcc() } // 柱/栏杆/踏步/石材/玻璃/墙：顶点直写
   const objects = []
 
   // —— 地形高度场 ——
@@ -3323,8 +3373,12 @@ function buildYanpingComponents(spec, M) {
     const top = p['标高']
     const th = p['板厚_m'] || 0.10
     const pavingCol = p['面层颜色']
-    if (pavingCol) G.paving = G.paving || []
-    ;(pavingCol ? G.paving : G.slab).push(extrudePolygon(poly, top - th, top))
+    const stoneDeck = p['面层材质'] === '花岗岩'
+    if (stoneDeck) accFromGeom(A.stone, extrudePolygon(poly, top - th, top))
+    else {
+      if (pavingCol) G.paving = G.paving || []
+      ;(pavingCol ? G.paving : G.slab).push(extrudePolygon(poly, top - th, top))
+    }
     let posts = 0, railLen = 0
     const isWall = p['支撑'] === '墙'
     if (isWall) {
@@ -3362,7 +3416,7 @@ function buildYanpingComponents(spec, M) {
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
       // 封边板（板下 0.18 m 深木）
       if (L > 0.1) {
-        ypBox(A.rail, (a[0] + b[0]) / 2, top - th - 0.09, -(a[1] + b[1]) / 2,
+        ypBox(stoneDeck ? A.stone : A.rail, (a[0] + b[0]) / 2, top - th - 0.09, -(a[1] + b[1]) / 2,
               L + 0.04, 0.18, 0.05, Math.atan2(b[1] - a[1], b[0] - a[0]))
       }
       const n = Math.max(1, Math.round(L / rp))
@@ -3375,11 +3429,11 @@ function buildYanpingComponents(spec, M) {
         const isGlass = r['材质'] === 'glass'
         if (isGlass) {
           // 玻璃栏板：金属立柱 + 玻璃板 + 金属扶手
-          ypBox(A.rail, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
+          ypBox(A.metal, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
           const gmx = (xa + xb) / 2, gmy = (ya + yb) / 2
           const gL = Math.hypot(xb - xa, yb - ya)
           ypBox(A.glass, gmx, top + 0.55, -gmy, gL - 0.08, 1.0, 0.02, Math.atan2(yb - ya, xb - xa))
-          ypBox(A.rail, gmx, top + rh, -gmy, gL, 0.05, 0.06, Math.atan2(yb - ya, xb - xa))
+          ypBox(A.metal, gmx, top + rh, -gmy, gL, 0.05, 0.06, Math.atan2(yb - ya, xb - xa))
           railLen += gL
           continue
         }
@@ -3471,23 +3525,56 @@ function buildYanpingComponents(spec, M) {
          (path[path.length - 1][1] - path[path.length - 2][1]) / total]
       : [1, 0]
     const padL = 0.35
-    ypBox(A.stair, path[0][0] - dirE[0] * padL / 2, za - th / 2, -(path[0][1] - dirE[1] * padL / 2),
+    const padAcc = s['面层'] === '花岗岩' ? A.stone : A.stair
+    ypBox(padAcc, path[0][0] - dirE[0] * padL / 2, za - th / 2, -(path[0][1] - dirE[1] * padL / 2),
           padL, th, w, Math.atan2(dirE[1], dirE[0]))
-    ypBox(A.stair, path[path.length - 1][0] + dirE2[0] * padL / 2, zb - th / 2,
+    ypBox(padAcc, path[path.length - 1][0] + dirE2[0] * padL / 2, zb - th / 2,
           -(path[path.length - 1][1] + dirE2[1] * padL / 2), padL, th, w, Math.atan2(dirE2[1], dirE2[0]))
 
+    // 样式（照片核对用）：面层=花岗岩 → 石材踏步 + 实心侧腹；栏板=玻璃 → 玻璃板 + 黑色压顶；侧墙 → 竖直墙板
+    const stone = s['面层'] === '花岗岩'
+    const glassRail = s['栏板'] === '玻璃'
+    const sideWalls = s['侧墙'] || null
+    const stairAcc = stone ? A.stone : A.stair
+    const thT = stone ? 0.06 : th
+    const baseZ = s['底部标高'] != null ? Number(s['底部标高']) : Math.min(za, zb)
     let prevZ = za
     for (let i = 0; i < n; i++) {
       const p0 = at(i / n), p1 = at((i + 1) / n)
       const z = za + (zb - za) * (i + 1) / n
       const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0])
       const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-      ypBox(A.stair, (p0[0] + p1[0]) / 2, z - th / 2, -(p0[1] + p1[1]) / 2, L + 0.06, th, w, ang)
+      ypBox(stairAcc, (p0[0] + p1[0]) / 2, z - thT / 2, -(p0[1] + p1[1]) / 2, L + 0.06, thT, w, ang)
       const rise = z - prevZ
       if (rise > 0.02) {
-        ypBox(A.stair, p0[0], z - rise / 2, -p0[1], 0.05, rise + 0.02, w, ang)
+        ypBox(stairAcc, p0[0], z - rise / 2, -p0[1], 0.05, rise + 0.02, w, ang)
+      }
+      if (stone) { // 实心侧腹：从底部标高填到该级顶面，读起来是整块石梯而不是悬空踏板
+        const hh = z - thT - baseZ
+        if (hh > 0.05) ypBox(stairAcc, (p0[0] + p1[0]) / 2, baseZ + hh / 2, -(p0[1] + p1[1]) / 2, L + 0.02, hh, w - 0.02, ang)
       }
       prevZ = z
+    }
+
+    // 侧墙（竖直板，顶标高恒定）：照片里楼梯北侧是齐屋面的大白墙
+    if (sideWalls) {
+      const p0 = at(0), p1 = at(1)
+      const dxq = p1[0] - p0[0], dyq = p1[1] - p0[1]
+      const Lq = Math.hypot(dxq, dyq) || 1
+      for (const [name, sgn] of [['左', 1], ['右', -1]]) {
+        const cfg = sideWalls[name]
+        if (!cfg) continue
+        const tw = Number(cfg['厚_m'] || 0.30)
+        const off = w / 2 + tw / 2 - 0.01
+        const px = (-dyq / Lq) * sgn * off, py = (dxq / Lq) * sgn * off
+        const top = cfg['顶标高'] != null ? Number(cfg['顶标高']) : zb + 1.0
+        // 延长_m=[起端,端端]：让相邻两跑的墙连成一道（中间平台处不留断口）
+        const ext = Array.isArray(cfg['延长_m']) ? cfg['延长_m'] : [0, 0]
+        const ux = dxq / Lq, uy = dyq / Lq
+        const pa = [p0[0] + px - ux * Number(ext[0] || 0), p0[1] + py - uy * Number(ext[0] || 0)]
+        const pb = [p1[0] + px + ux * Number(ext[1] || 0), p1[1] + py + uy * Number(ext[1] || 0)]
+        ypPanel(A.wall, pa, pb, baseZ - 0.30, top, baseZ - 0.30, top, tw)
+      }
     }
 
     // 梯帮梁（两侧 0.05×0.26 斜梁）+ 两侧扶手（立柱 + 上下横档）
@@ -3497,6 +3584,8 @@ function buildYanpingComponents(spec, M) {
       ? (() => { const dx = path[1][0] - path[0][0], dy = path[1][1] - path[0][1], L0 = Math.hypot(dx, dy) || 1; return [-dy / L0, dx / L0] })()
       : [0, 1]
     for (const sgn of [-1, 1]) {
+      // 有侧墙的一侧不再画栏杆（照片：北侧是整面白墙）
+      if (sideWalls && sideWalls[sgn > 0 ? '左' : '右']) continue
       const pts = []
       for (let k = 0; k <= segN; k++) {
         const t = k / segN
@@ -3531,13 +3620,20 @@ function buildYanpingComponents(spec, M) {
         const dir = new THREE.Vector3(b[0] - a[0], b[2] - a[2], -(b[1] - a[1]))
         const len = dir.length()
         if (len < 0.05) continue
+        if (glassRail) {
+          // 玻璃栏板：竖直玻璃板（上沿随坡度）+ 黑色金属压顶；石材梯不画梯帮梁（实心侧腹已占位）
+          if (!stone) ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
+          ypPanel(A.glass, [a[0], a[1]], [b[0], b[1]], a[2] + 0.03, a[2] + 1.02, b[2] + 0.03, b[2] + 1.02, 0.02)
+          ypBeam(A.metal, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.06, 0.05, len + 0.02)
+          continue
+        }
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 1.05, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.52, -(a[1] + b[1]) / 2, dir, 0.04, 0.04, len)
       }
       for (let k = 0; k <= segN; k++) {
         const a = pts[k]
-        ypBox(A.rail, a[0], a[2] + 0.52, -a[1], 0.06, 1.05, 0.06, 0)
+        ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.52, -a[1], glassRail ? 0.05 : 0.06, 1.05, glassRail ? 0.05 : 0.06, 0)
       }
     }
     objects.push({ kind: '楼梯', id: s.id, 名称: s['名称'], 踏步数: n, 宽_m: w, 起点标高: za, 终点标高: zb, 路径: path, length: total })
@@ -3549,7 +3645,10 @@ function buildYanpingComponents(spec, M) {
   const glassM = new THREE.MeshStandardMaterial({ color: 0xC9DDE4, roughness: 0.08, metalness: 0.15,
     transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })
   const wallM = new THREE.MeshStandardMaterial({ color: 0xDCD8CE, roughness: 0.92, metalness: 0.0 })
-  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, paving: pavingM, glass: glassM, wall: wallM }
+  // 花岗岩（照片：深灰麻点石材，踏步 + 实心侧腹 + 侧板都是它）
+  const stoneM = new THREE.MeshStandardMaterial({ color: 0x4E4E4C, roughness: 0.78, metalness: 0.04 })
+  const metalM = new THREE.MeshStandardMaterial({ color: 0x22232A, roughness: 0.45, metalness: 0.55 })
+  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, stone: stoneM, metal: metalM, paving: pavingM, glass: glassM, wall: wallM }
   for (const key of Object.keys(G)) {
     if (!G[key].length) continue
     if (key === 'slab') {
@@ -4064,7 +4163,7 @@ function applyFocus(moveCam) {
 
 // 按「场景内容包围盒」取景（砚坪乐这类内容跨度大的规格用；维纳乐园仍走 orbit.home 保持原样）
 // 砚坪乐构件图层开关：地形 / 平台 / 楼梯 / 栏杆 / 支柱（合并后每类就是一个网格，直接切 visible）
-const YP_LAYERS = [['terrain', 'chk-yp-terrain'], ['slab', 'chk-yp-slab'], ['stair', 'chk-yp-stair'], ['rail', 'chk-yp-rail'], ['post', 'chk-yp-post']]
+const YP_LAYERS = [['terrain', 'chk-yp-terrain'], ['slab', 'chk-yp-slab'], ['stair', 'chk-yp-stair'], ['stone', 'chk-yp-stair'], ['rail', 'chk-yp-rail'], ['post', 'chk-yp-post']]
 let lastFitSource = ''
 function syncYpLayers() {
   if (!ypState) return
