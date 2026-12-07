@@ -119,6 +119,8 @@ if [ $FAST -eq 1 ]; then
     echo "  → 快闸门 FAIL：产物默认模型不对（像素比对抓不到这类问题）"
     exit 1
   fi
+  say "③.345 规格落地检查（JSON 有、渲染器不消费的字段；只提示不阻断）"
+  node tools/spec_coverage.mjs 维纳乐园_园区规格.json 2>/dev/null | head -3 || true
   say "③.35 diff 分类器自测（全局/局部/采样三类能否正确归类）"
   if ! python3 regression/diff.py --selftest; then
     echo "  → 快闸门 FAIL：diff 分类器判错（会造成误跳过目检）"
