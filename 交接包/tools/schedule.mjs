@@ -84,6 +84,54 @@ function buildSchedule(spec) {
     })
   }
 
+  // 结构构件（规格 建筑.结构，由 新项目/tools/merge_structure.py 从图纸构件清单并入）：
+  // 出量口径——柱按根数+体积、梁按根数+体积、墙按面积+体积、楼板按面积+体积。
+  const structRows = []
+  for (const [bid, bld] of Object.entries((park['建筑'] || {}))) {
+    const st = bld && bld['结构']
+    if (!st) continue
+    const r3 = (n) => Math.round(n * 1000) / 1000
+    for (const c of st['柱'] || []) {
+      const w = (c['截面_m'] || [0.4, 0.4])[0], d = (c['截面_m'] || [0.4, 0.4])[1]
+      const h = (c['顶标高_m'] || 0) - (c['底标高_m'] || 0)
+      structRows.push({
+        类型: '柱', id: c.id || '', 建筑: bid, 楼层: c['楼层'] ?? '',
+        规格: `${w}×${d}`, 长度_m: r3(h), 面积_m2: r3(w * d), 体积_m3: r3(w * d * h),
+        承重: c['承重'] ? '是' : '否', 可拆: c['可拆'] ? '是' : '否', 说明: `${c['排'] ? '排 ' + c['排'] : ''}`,
+      })
+    }
+    for (const bm of st['梁'] || []) {
+      const L = Math.hypot((bm['x2_m'] || 0) - (bm['x1_m'] || 0), (bm['y2_m'] || 0) - (bm['y1_m'] || 0))
+      const w = bm['宽_m'] || 0.3, h = (bm['顶标高_m'] || 0) - (bm['底标高_m'] || 0)
+      structRows.push({
+        类型: '梁', id: bm.id || '', 建筑: bid, 楼层: bm['楼层'] ?? '',
+        规格: `${w}×${h}`, 长度_m: r3(L), 面积_m2: r3(w * h), 体积_m3: r3(L * w * h),
+        承重: '是', 可拆: '否', 说明: bm['形式'] || '',
+      })
+    }
+    for (const w2 of st['墙'] || []) {
+      const L = Math.hypot((w2['x2_m'] || 0) - (w2['x1_m'] || 0), (w2['y2_m'] || 0) - (w2['y1_m'] || 0))
+      const t = w2['厚_m'] || 0.24, h = (w2['顶标高_m'] || 0) - (w2['底标高_m'] || 0)
+      structRows.push({
+        类型: '墙', id: w2.id || '', 建筑: bid, 楼层: w2['楼层'] ?? '',
+        规格: `厚 ${t}`, 长度_m: r3(L), 面积_m2: r3(L * h), 体积_m3: r3(L * t * h),
+        承重: w2['承重'] ? '是' : '否', 可拆: w2['可拆'] ? '是' : '否', 说明: w2['立面'] || '',
+      })
+    }
+    for (const sl of st['楼板'] || []) {
+      const poly = sl['多边形_m'] || []
+      let area = 0
+      for (let i = 0; i < poly.length; i++) { const a = poly[i], b2 = poly[(i + 1) % poly.length]; area += a[0] * b2[1] - b2[0] * a[1] }
+      area = Math.abs(area) / 2
+      const th = sl['厚_m'] || ((sl['顶标高_m'] || 0) - (sl['底标高_m'] || 0))
+      structRows.push({
+        类型: '楼板', id: sl.id || '', 建筑: bid, 楼层: '',
+        规格: `厚 ${r3(th)}`, 长度_m: '', 面积_m2: r3(area), 体积_m3: r3(area * th),
+        承重: sl['承重'] ? '是' : '否', 可拆: sl['可拆'] ? '是' : '否', 说明: `标高 ${sl['底标高_m']}–${sl['顶标高_m']}`,
+      })
+    }
+  }
+
   // 园区级摆件（路灯等）：不属于任何房间，单独统计
   const outdoor = new Map()
   for (const p of park['摆件'] || []) {
@@ -160,6 +208,7 @@ function buildSchedule(spec) {
     房间: rooms,
     陈设: lines,
     构件: comp,
+    结构: structRows,
     造价: costRows,
     园区陈设: outdoorRows,
     汇总: {
@@ -205,6 +254,10 @@ const TABLES = {
   '06-室外构件.csv': {
     rows: (s) => s.构件 || [],
     columns: ['类型', 'id', '名称', '单位', '数量', '标高_m', '说明'],
+  },
+  '07-结构构件.csv': {
+    rows: (s) => s.结构 || [],
+    columns: ['类型', 'id', '建筑', '楼层', '规格', '长度_m', '面积_m2', '体积_m3', '承重', '可拆', '说明'],
   },
   '05-造价汇总.csv': {
     rows: (s) => s.造价,

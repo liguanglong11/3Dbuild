@@ -330,8 +330,12 @@ ${inlineSpec ? '<script id="yp-spec" type="application/json" data-hash="' + spec
   <span class="grp">
     <button id="btn-fx" title="画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比">✨ 画质</button>
     <button id="btn-night" title="切换夜间光照：熄日光、点亮灯具真光源、点亮建筑窗">🌙 夜景</button>
+    <button id="btn-section" title="剖切：沿 X/Z 方向切一刀看内部（再点关闭）">✂ 剖切</button>
+    <button id="btn-struct" title="结构件显示/隐藏（规格里有 建筑.结构 时生效）">⬚ 结构</button>
+    <button id="btn-teardown" title="改造视角：绿=可拆 · 红=承重（依据构件清单的 承重/可拆 标记）">🧱 可拆</button>
     <button id="btn-reset" title="回到初始视角">复位视角</button>
     <label class="chk"><input id="chk-labels" type="checkbox" checked>标注</label>
+    <label class="chk" title="围栏编号：一个立杆 + 一段扶手 = 一组"><input id="chk-railnums" type="checkbox">围栏编号</label>
   </span>
   <span class="grp">
     <button id="btn-explode" title="楼栋分层炸散：把当前楼栋的各层摊开，点某层楼板即可进入该层">🧨 炸散</button>
