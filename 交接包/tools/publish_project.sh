@@ -18,6 +18,9 @@ NAME=$(python3 -c "import json,sys;print((json.load(open(sys.argv[1])).get('文�
 SIZE=$(stat -c%s "$OUT")
 HASH=$(grep -o 'data-hash="[a-f0-9]*"' "$OUT" | head -1 | cut -d'"' -f2)
 PORT="${PORT:-8099}"
+
+# 预压缩：公网/隧道下裸传 6~10MB 太慢，serve_public.py 会直接发 .gz（约 1/6 体积）
+mkdir -p 发布 && cp "$OUT" 发布/ && gzip -9 -kf "发布/$(basename "$OUT")" 2>/dev/null || true
 echo "已生成：$OUT（$SIZE B）"
 echo "  项目：$NAME"
 echo "  规格：$SPEC（指纹 $HASH）"

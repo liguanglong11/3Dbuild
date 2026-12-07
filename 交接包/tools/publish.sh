@@ -6,4 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 node viewer/build.mjs --spec=none
 cp 维纳乐园_园区规格.json park-data.json
+mkdir -p 发布 && cp MAIBuild.html 发布/ && gzip -9 -kf 发布/MAIBuild.html
+
+# 预压缩：公网/隧道下裸传太慢
+gzip -9 -kf MAIBuild.html
 echo "已发布公版：MAIBuild.html（$(stat -c%s MAIBuild.html) B，未内嵌项目规格）/ park-data.json"
