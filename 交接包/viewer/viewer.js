@@ -1684,9 +1684,25 @@ const PROP_GENS = [
     defSize: 1.6,
     build(p, PM) {
       const L = p.长度_m, parts = []
-      parts.push({ geom: pbox(L, 0.06, 0.5, 0, 0.45, 0), mat: PM.wood })
-      parts.push({ geom: pbox(L, 0.42, 0.05, 0, 0.72, -0.24), mat: PM.wood })
-      for (const s of [1, -1]) parts.push({ geom: pbox(0.07, 0.45, 0.46, s * (L / 2 - 0.12), 0.225, 0), mat: PM.metalDark })
+      // 座面 3 条板 + 靠背 2 条板（板间留缝）：一整块木板看起来像"水泥台"，条板才对
+      const slatT = 0.045, gap = 0.022, seatD = 0.5
+      for (let i = 0; i < 3; i++) {
+        const d = (seatD - gap * 2) / 3
+        const z = -seatD / 2 + d / 2 + i * (d + gap)
+        parts.push({ geom: pbox(L, slatT, d, 0, 0.45, z), mat: PM.wood })
+      }
+      const backH = 0.42, backD = 0.045
+      for (let i = 0; i < 2; i++) {
+        const h = (backH - gap) / 2
+        const y = 0.45 + 0.03 + h / 2 + i * (h + gap)
+        parts.push({ geom: pbox(L, h, backD, 0, y, -0.24), mat: PM.wood })
+      }
+      // 两侧金属支架 + 后腿斜撑（原来只有两片竖板）
+      for (const s of [1, -1]) {
+        const x = s * (L / 2 - 0.12)
+        parts.push({ geom: pbox(0.07, 0.45, 0.46, x, 0.225, 0), mat: PM.metalDark })
+        parts.push({ geom: pbox(0.06, backH + 0.06, 0.05, x, 0.45 + (backH + 0.06) / 2, -0.26), mat: PM.metalDark })
+      }
       return parts
     },
   },
@@ -2931,6 +2947,9 @@ function createOrbit(camera, dom) {
 /* ---------------- 主程序 ---------------- */
 let renderer, scene, camera, orbit, raycaster, currentSource = ''
 let fileHandle = null // 通过系统选择器/拖入获得的文件句柄（可直接覆盖保存）
+let ypBaseHash = '' // 内嵌规格指纹（构建期注入 data-hash）——服务端据此判断修改基于哪一版模型
+let ypSpecOrigin = 'none' // 'embedded' | 'server' | 'file'：当前规格从哪来（file 不回写服务器）
+let ypSavedAt = '' // 服务端上次保存时间（ISO）
 let buildings = [], hoverHelper = null, selectHelper = null
 let propMeshes = [] // 摆件渲染对象扁平列表（拾取用；元素为 Mesh 或 InstancedMesh）
 const instGroups = new Map() // 实例化组：key(locKey|sig) → { ids:[pid], ims:[InstancedMesh], tpl:[{geom,mat}] }
@@ -4974,6 +4993,7 @@ async function rebuild(spec, sourceLabel, timing = {}) {
   }
   $('src').textContent = sourceLabel
   currentSource = sourceLabel
+  ypSpecOrigin = /^内嵌规格/.test(sourceLabel) ? 'embedded' : (/^用户修改/.test(sourceLabel) ? 'server' : 'file')
   $('welcome').style.display = 'none'
   const parts = []
   if (timing.readMs != null) parts.push('读取 ' + Math.round(timing.readMs) + ' ms')
@@ -5278,13 +5298,16 @@ function boot() {
   let spec = null
   try { spec = loadSpecFromEmbedded() } catch (e) { /* 无内嵌数据 */ }
   window.__venaEmbedded = spec
-  // 构建时注入的园区规格（--spec=…）：直接加载
+  // 构建时注入的园区规格（--spec=…）：直接加载；
+  // 若服务器上存着「基于本构建」的用户修改（/api/yp-spec），优先用用户那版，保证刷新后改动还在
   {
     const el = document.getElementById('yp-spec')
     if (el) {
       try {
         const j = JSON.parse(el.textContent)
-        if (j && j.园区) setTimeout(() => rebuild(j, '内嵌规格'), 80)
+        ypBaseHash = el.dataset.hash || ''
+        ypSpecOrigin = 'embedded'
+        if (j && j.园区) setTimeout(() => loadEmbeddedOrUser(j), 80)
       } catch (e) { console.error('[内嵌规格] 解析失败', e.message) }
     }
   }
@@ -5576,6 +5599,59 @@ function boot() {
       $('file').click()
     }
   }
+  // ---- 服务端回写（/api/yp-spec）：浏览器里改完 → 存成 JSON，代理下一版直接读它 ----
+  function fmtSavedAt(iso) {
+    const d = iso ? new Date(iso) : new Date()
+    const p = (n) => String(n).padStart(2, '0')
+    return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+  }
+  // 这份用户修改能不能盖在当前构建上：没绑构建 / 当前没有构建指纹 / 指纹一致
+  function userSpecUsable(u) { return !!u && (!u.baseHash || !ypBaseHash || u.baseHash === ypBaseHash) }
+  async function fetchUserSpec() {
+    if (!/^https?:/.test(location.protocol)) return null // file:// 双击打开时没有服务端
+    try {
+      const r = await fetch('/api/yp-spec', { cache: 'no-store' })
+      if (!r.ok) return null
+      const j = await r.json()
+      return j && j.spec && j.spec.园区 ? j : null
+    } catch (e) { console.warn('[用户修改] 读取失败：', e && e.message); return null }
+  }
+  async function loadEmbeddedOrUser(embedded) {
+    const u = await fetchUserSpec()
+    if (userSpecUsable(u)) {
+      ypSpecOrigin = 'server'; ypSavedAt = u.savedAt
+      await rebuild(u.spec, '用户修改 @ ' + fmtSavedAt(u.savedAt))
+      toast('已载入服务器上的用户修改（' + fmtSavedAt(u.savedAt) + '）')
+      return
+    }
+    await rebuild(embedded, '内嵌规格')
+    if (u) {
+      console.warn('[用户修改] 基于旧构建（' + (u.baseHash || '无') + ' ≠ ' + (ypBaseHash || '无') + '），已忽略')
+      toast('服务器上有一份基于旧构建的修改（' + fmtSavedAt(u.savedAt) + '），已忽略；要合并请告诉代理')
+    }
+  }
+  async function saveToServer() {
+    if (!window.__venaSpec) { toast('请先加载模型'); return }
+    if (!/^https?:/.test(location.protocol)) { toast('本地打开（file://）连不上服务器，请用「另存为…」'); return }
+    const btn = $('btn-sync')
+    if (btn) btn.classList.add('busy')
+    try {
+      const baseHash = ypSpecOrigin === 'file' ? '' : ypBaseHash
+      const r = await fetch('/api/yp-spec', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ baseHash, spec: window.__venaSpec }),
+      })
+      if (!r.ok) throw new Error('HTTP ' + r.status + '：' + (await r.text()).slice(0, 160))
+      const j = await r.json()
+      ypSavedAt = j.savedAt
+      clearDirty()
+      $('src').textContent = '用户修改 @ ' + fmtSavedAt(j.savedAt) + '（已存服务器）'
+      toast('☁ 已存回服务器（' + (j.savedAtLocal || fmtSavedAt(j.savedAt)) + '）· ' + (j.bytes / 1024).toFixed(0) + ' KB · 代理可直接读取')
+    } catch (e) {
+      alert('存回服务器失败：' + ((e && e.message) || e) + '\n可先用「另存为…」把 JSON 存到本地再发给代理。')
+    } finally { if (btn) btn.classList.remove('busy') }
+  }
   // 保存：直接覆盖原文件（需要经选择器/拖入获得的句柄与写权限）
   async function saveToOriginal() {
     if (!window.__venaSpec) return
@@ -5700,6 +5776,7 @@ function boot() {
   })
   $('btn-save').addEventListener('click', saveToOriginal)
   $('btn-export').addEventListener('click', saveAs)
+  $('btn-sync').addEventListener('click', saveToServer)
   // 面板委托：任意参数控件 change → 写回 JSON 并重建；导航/增删走 click
   $('info-body').addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.kind) applyPanelEdit(e.target) })
   $('info-body').addEventListener('click', (e) => {
