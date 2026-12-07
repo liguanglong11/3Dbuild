@@ -424,25 +424,44 @@ function buildBuilding(id, spec, M) {
   // 屋檐收口：封檐板（贴墙外侧的竖板）+ 檐沟（挑出的小凹槽），沿屋面轮廓一圈。
   // 这两件是"体量收口"的常规做法——没有它们，屋面与墙面的交接就是一刀切的硬边。
   {
-    const ex0 = bb.xmin - o, ex1 = bb.xmax + o, ey0 = bb.ymin - o, ey1 = bb.ymax + o
+    // 沿**实际轮廓多边形**逐边收口，不再用包围盒矩形：
+    // 建筑平面普遍斜 3.5°，bbox 矩形的四角会甩出墙外 0.6~1 m，看起来就是屋檐伸出一截「突出」。
     const eaveY = roof.形式 === 'shed' ? b.西侧檐口标高_m : eave
-    const topY = roof.形式 === 'shed' ? eave : eave
     const fH = 0.20, fT = 0.05, gW = 0.13, gD = 0.11
-    const edgesR = [
-      { len: ex1 - ex0, cx: (ex0 + ex1) / 2, cz: -ey0, rot: 0 },
-      { len: ex1 - ex0, cx: (ex0 + ex1) / 2, cz: -ey1, rot: 0 },
-      { len: ey1 - ey0, cx: ex0, cz: -(ey0 + ey1) / 2, rot: 1 },
-      { len: ey1 - ey0, cx: ex1, cz: -(ey0 + ey1) / 2, rot: 1 },
-    ]
-    for (const e of edgesR) {
-      const fascia = e.rot ? new THREE.BoxGeometry(fT, fH, e.len) : new THREE.BoxGeometry(e.len, fH, fT)
-      fascia.translate(e.cx, eaveY - fH / 2, e.cz)
+    const cxB = (bb.xmin + bb.xmax) / 2, cyB = (bb.ymin + bb.ymax) / 2
+    const poly = Array.isArray(b['轮廓多边形_m']) ? b['轮廓多边形_m'] : null
+    const segs = []
+    if (poly && poly.length >= 3) {
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], c = poly[(i + 1) % poly.length]
+        const dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy)
+        if (L < 0.4) continue
+        let nx = dy / L, ny = -dx / L
+        if ((a[0] - cxB) * nx + (a[1] - cyB) * ny < 0) { nx = -nx; ny = -ny } // 法向朝外
+        segs.push({ a, c, L, ang: Math.atan2(dy, dx), nx, ny })
+      }
+    }
+    if (!segs.length) { // 没有轮廓多边形：退回 bbox 四边（老数据）
+      const ex0 = bb.xmin - o, ex1 = bb.xmax + o, ey0 = bb.ymin - o, ey1 = bb.ymax + o
+      segs.push(
+        { a: [ex0, ey0], c: [ex1, ey0], L: ex1 - ex0, ang: 0, nx: 0, ny: -1 },
+        { a: [ex0, ey1], c: [ex1, ey1], L: ex1 - ex0, ang: 0, nx: 0, ny: 1 },
+        { a: [ex0, ey0], c: [ex0, ey1], L: ey1 - ey0, ang: Math.PI / 2, nx: -1, ny: 0 },
+        { a: [ex1, ey0], c: [ex1, ey1], L: ey1 - ey0, ang: Math.PI / 2, nx: 1, ny: 0 },
+      )
+    }
+    for (const s2 of segs) {
+      const mx = (s2.a[0] + s2.c[0]) / 2 + s2.nx * (fT / 2)
+      const my = (s2.a[1] + s2.c[1]) / 2 + s2.ny * (fT / 2)
+      // 两端各缩 fT/2，转角处两块封檐板正好对接、不互相穿出
+      const fascia = new THREE.BoxGeometry(Math.max(0.2, s2.L - fT), fH, fT)
+      fascia.rotateY(s2.ang)
+      fascia.translate(mx, eaveY - fH / 2, -my)
       put('concrete', fascia)
       // 檐沟略微外挑、低于封檐板
-      const off = e.rot ? (e.cx > 0 ? gD / 2 : -gD / 2) : 0
-      const offZ = e.rot ? 0 : (e.cz > -(ey0 + ey1) / 2 ? -gD / 2 : gD / 2)
-      const gutter = e.rot ? new THREE.BoxGeometry(gD, gW, e.len) : new THREE.BoxGeometry(e.len, gW, gD)
-      gutter.translate(e.cx + off, eaveY - fH - gW / 2 + 0.03, e.cz + offZ)
+      const gutter = new THREE.BoxGeometry(Math.max(0.2, s2.L - fT), gW, gD)
+      gutter.rotateY(s2.ang)
+      gutter.translate(mx + s2.nx * (gD / 2), eaveY - fH - gW / 2 + 0.03, -(my + s2.ny * (gD / 2)))
       put('dark_frame', gutter)
     }
   }

@@ -676,8 +676,8 @@ def main():
             EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in tm2.vertices.tolist()],
                           "面": [list(map(int, f)) for f in tm2.faces.tolist()], "颜色": [236, 234, 228, 255]})
 
-        # 檐口深色封檐板
-        meshes.append(box_along(-ov, L7 + ov, -0.02, 0.12, ze - 0.16, ze, [238, 236, 230, 255]))
+        # 檐口深色封檐板（两端与山墙齐平：山墙端不出挑，原来 -0.6~L7+0.6 会在墙角伸出一截）
+        meshes.append(box_along(0.0, L7, -0.02, 0.12, ze - 0.16, ze, [238, 236, 230, 255]))
         # 7) 招牌文字：栅格化成小方块（不依赖贴图，任何查看器都能看清）
         from PIL import Image as _Im, ImageDraw as _ImD, ImageFont as _ImF
         FONT = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
