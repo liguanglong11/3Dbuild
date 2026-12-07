@@ -1487,3 +1487,26 @@ node regression/check_embedded_spec.mjs                          # 自检（depl
 
 另：页面启动时会优先加载**服务端存回的用户规格**（`/api/yp-spec`，baseHash 与内嵌指纹一致才用），
 这次那份是 08:38 存的旧版，baseHash 是旧构建 → 被忽略，页面落回「内嵌规格」。
+
+## 八十二、页面挪动 → 自动同步进项目 JSON（2026-12-07）
+
+用户要的是「在页面上挪东西，保存后 JSON 文件真的变」，不只是存到服务端。
+
+链路（后端已接好，无需人工跑脚本）：
+
+```
+页面「☁ 存回服务器」
+  → POST /api/yp-spec            写 data/yp-spec/latest.json（服务端）
+  → 后台 spawn 交接包/tools/sync_user_spec.sh
+      ① apply_user_edits.py --file latest.json --apply
+           · 按 id 合入 砚坪乐/out/砚坪乐_渲染器规格.json
+           · 同时写 params/摆件覆盖.json（下次 export 不丢）
+      ② publish_project.sh yanping 重新构建（内嵌新规格）
+      ③ deploy_web.sh 部署（同时重生成 .gz，避免 8902 发旧压缩包）
+  日志：/tmp/yp-sync.log
+```
+
+- 只合**摆件**（位置/旋转/参数/增删）；附加构件、楼梯、雨棚这些由 `build_glb.py` / 参数文件生成，不会被页面覆盖。
+- 重建后页面内嵌指纹就是新规格；服务端那份 `baseHash` 是旧构建，刷新时会被忽略——但内容已经烤进页面，观感一致。
+- 实测：挪 `yp-021 露台花箱` x +1.0 m → POST 后约 6 s 日志显示合入 + 重建（指纹 `13b02d27`）+ 部署，
+  项目 JSON 变成 `[27.701, …]`，线上页面也含该值；随后删掉覆盖层重新导出，恢复成 `[26.701, …]`，闭环验证通过。
