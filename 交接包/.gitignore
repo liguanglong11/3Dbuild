@@ -1,3 +1,4 @@
 
 # 发布目录是派生产物（每次 publish 重新生成，含 20MB+ 单文件）
 发布/
+MAIBuild.html.gz

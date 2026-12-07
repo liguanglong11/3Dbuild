@@ -202,12 +202,18 @@ const parkIife = 'window.ParkTools = (function () {\n'
 
 // ---- 数据与渲染器源码 ----
 const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
-// 内嵌规格：--spec=路径 指定；不传则默认用砚坪乐导出的规格（改了模型谁重建都带上最新版）；
-// --spec=none 显式关闭（纯渲染器，不含数据）。
+// 内嵌规格（部署契约 2026-12-07）：
+//   公版 MAIBuild.html          = 不内嵌任何项目规格（默认行为）
+//   项目交付 MAIBuild-<key>.html = 显式 --spec=<JSON> --out=项目产物/MAIBuild-<key>.html
+// 所以默认不内嵌；带 --spec 却没给 --out 时直接报错，避免把项目构建写进公版产物的位置。
 const specArg = process.argv.find((a) => a.startsWith('--spec='))
-const defaultSpec = join(root, '../砚坪乐/out/砚坪乐_渲染器规格.json')
-const specPath = specArg ? (specArg.slice('--spec='.length) === 'none' ? null : resolve(specArg.slice('--spec='.length)))
-  : (existsSync(defaultSpec) ? defaultSpec : null)
+const specPath = specArg && specArg.slice('--spec='.length) !== 'none' ? resolve(specArg.slice('--spec='.length)) : null
+if (specPath && out === join(root, 'MAIBuild.html')) {
+  throw new Error('拒绝构建：带 --spec 但 --out 指向公版 MAIBuild.html。\n'
+    + '  项目产物请用：node viewer/build.mjs --spec=' + specArg.slice('--spec='.length)
+    + ' --out=项目产物/MAIBuild-<key>.html\n'
+    + '  公版请用：bash tools/publish.sh')
+}
 const inlineSpec = specPath ? readFileSync(specPath, 'utf8') : null
 // 内嵌规格指纹：页面保存回写时带上，服务端/下次构建据此判断修改是基于哪一版模型
 const specHash = inlineSpec ? createHash('sha256').update(inlineSpec).digest('hex').slice(0, 16) : ''

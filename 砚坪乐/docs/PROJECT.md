@@ -1316,10 +1316,9 @@ DSH 公网入口：`https://fnos-nas-1-2.tail2b10a6.ts.net/dsh/`；同一节点�
 
 约定调整：**改模型时把规格作为构建输入注入 MAIBuild.html**，页面打开即显示模型；JSON 只在用户明确索要时单独提供。
 
-- `viewer/build.mjs`：构建时把规格注入 `<script id="yp-spec">`；**默认就注入** `砚坪乐/out/砚坪乐_渲染器规格.json`
-  （谁重建都带最新模型，不必记参数），需要纯渲染器时 `--spec=none`，其他文件 `--spec=<路径>`
+- `viewer/build.mjs`：`--spec=<路径>` 时把规格注入 `<script id="yp-spec">`；**默认不内嵌**（公版）
 - `viewer/viewer.js` 启动时若发现 `#yp-spec` 就解析并 `rebuild()`（来源标注「内嵌规格」）
-- 构建命令：`cd 交接包 && node viewer/build.mjs`
+- 构建命令见「七十八、部署契约」（2026-12-07 起默认不内嵌，见下节）
 - 产物仍是单文件（本轮 6.47 MB），部署时原子替换到 `maicut/web/MAIBuild.html`
 - 实测：打开即加载，0 报错，构建 460 ms / 首帧 913 ms
 
@@ -1378,3 +1377,42 @@ cd 交接包 && node viewer/build.mjs         # 默认内嵌 out/砚坪乐_渲�
 
 **坑**：玻璃栏板一开始沿用 `A.rail`（木色）材质，压顶和立柱是橙色的；新增 `A.metal`（0x22232A）后正常；
 平台玻璃栏板原来也是木色立柱，一并改深色金属。
+
+## 七十八、部署契约：公版 / 项目交付 / 落地页（2026-12-07）
+
+> 教训：我这边曾两次把「带内嵌规格的项目构建」直接拷成 `maicut/web/MAIBuild.html`，
+> 用户打开"公版"看到的是砚坪乐（7012330 / 7005898 字节，含 `id="yp-spec"`）。契约固化如下。
+
+| 角色 | 产物 | 内嵌规格 |
+|---|---|---|
+| 公版渲染器 | `maicut/web/MAIBuild.html` | **不得**内嵌任何项目规格 |
+| 项目交付 | `maicut/web/MAIBuild-<ASCII键>.html` | 必须内嵌该项目规格 |
+| 落地页 | `maicut/web/maibuild-index.html` | — |
+
+现行分配：`MAIBuild.html` 公版 · `MAIBuild-vena.html` 维纳乐园 · `MAIBuild-yanping.html` 砚坪乐。
+公网入口 `https://fnos-nas-1-2.tail2b10a6.ts.net/`。
+
+**正确流程**（全部走脚本，不手拷）：
+
+```bash
+cd 交接包
+bash tools/publish.sh                                            # 公版（--spec=none）
+bash tools/publish_project.sh yanping ../砚坪乐/out/砚坪乐_渲染器规格.json   # 项目交付
+bash tools/deploy_web.sh                                         # 四道断言 + 部署 + 落盘复核
+node regression/check_embedded_spec.mjs                          # 自检（deploy 也会跑）
+```
+
+**绝对不要**：`cp 任意构建 maicut/web/MAIBuild.html`；`node viewer/build.mjs --spec=…` 不传 `--out`
+（默认写 `MAIBuild.html`，会把公版污染成项目版）。
+
+**构建器已加硬保护**（`viewer/build.mjs`）：默认**不内嵌**规格；带 `--spec` 但 `--out` 仍是
+`MAIBuild.html` 时直接抛错并提示正确命令。`tools/deploy_web.sh` 部署前跑
+`regression/check_embedded_spec.mjs`：公版含 `id="yp-spec"` → exit 1；项目产物缺规格或
+`data-hash` 与内容 sha256 不符 → exit 1；部署后复核已落盘 md5。
+
+**新增项目**：产物名用 ASCII（`项目产物/MAIBuild-<key>.html`，中文名走 URL 会被二次编码 404）；
+把 `/MAIBuild-<key>.html` 加进 `maicut/src/server/static.ts` 的 `WEB_FILES`（8902 白名单，不加就 404），
+改完重启 8902；在 `tools/deploy_web.sh` 里加一行 `cp`。
+
+自检：`check_embedded_spec.mjs` 输出三条 ✓，`deploy_web.sh` 末尾打印四条公网链接，
+`curl -o /dev/null -w "%{http_code}" …/MAIBuild.html` 应为 200。
