@@ -1361,6 +1361,22 @@ function psph(r, x = 0, y = 0, z = 0) { const g = new THREE.SphereGeometry(r, 12
 
 const PROP_GENS = [
   {
+    key: 'boxProp', 名称: '陈设方块', 适用: '园区/露台', aliases: ['方块', '盒子', '陈设', '家具'],
+    params: [
+      { k: '宽_m', label: '宽 m', def: 1, min: 0.05, max: 8, step: 0.05 },
+      { k: '深_m', label: '深 m', def: 1, min: 0.05, max: 8, step: 0.05 },
+      { k: '高_m', label: '高 m', def: 0.8, min: 0.02, max: 6, step: 0.02 },
+      { k: '色', label: '色 1木2白3绿4红5深灰6米', def: 1, min: 1, max: 6, step: 1 },
+    ],
+    defSize: 1,
+    build(p) {
+      const cols = [0xb98a52, 0xf0eee8, 0x5f8a5a, 0xb02a2a, 0x3a3a3c, 0xd6c8b0]
+      const col = cols[Math.max(0, Math.min(5, Math.round(p.色) - 1))]
+      const mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.86, metalness: 0.02 })
+      return [{ geom: pbox(p.宽_m, p.高_m, p.深_m, 0, p.高_m / 2, 0), mat }]
+    },
+  },
+  {
     key: 'streetLamp', 名称: '路灯', 适用: '园区/道路', aliases: ['路灯', '街灯', '灯杆'],
     params: [{ k: '高度_m', label: '高度 m', def: 3.2, min: 2, max: 6, step: 0.1 }, { k: '臂长_m', label: '臂长 m', def: 0.8, min: 0.2, max: 2 }, { k: '双挑臂', label: '双挑臂(1/0)', def: 0, min: 0, max: 1, step: 1 }],
     defSize: 0.6,
@@ -3004,7 +3020,7 @@ function disposeScene() {
 function ypAcc() { return { pos: [], nor: [], uv: [] } }
 function ypBox(acc, cx, cy, cz, sx, sy, sz, ang) {
   const hx = sx / 2, hy = sy / 2, hz = sz / 2
-  const t = -(ang || 0), c = Math.cos(t), s = Math.sin(t)
+  const t = (ang || 0), c = Math.cos(t), s = Math.sin(t)   // 平面 +Y 映射到世界 -Z，故用 +ang
   const rot = (x, y, z) => [x * c + z * s, y, -x * s + z * c]
   const faces = [
     [0, 0, 1, [[-hx, -hy, hz], [hx, -hy, hz], [hx, hy, hz], [-hx, hy, hz]]],
@@ -3057,7 +3073,7 @@ function buildYanpingComponents(spec, M) {
   const railM = new THREE.MeshStandardMaterial({ color: 0x96673c, roughness: 0.85 })
   const grass = (M && M.grass) || new THREE.MeshStandardMaterial({ color: 0x7a9a5a, roughness: 0.95 })
   const G = { terrain: [], slab: [] }
-  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc() } // 柱/栏杆/踏步：顶点直写
+  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), glass: ypAcc() } // 柱/栏杆/踏步：顶点直写
   const objects = []
 
   // —— 地形高度场 ——
@@ -3087,9 +3103,10 @@ function buildYanpingComponents(spec, M) {
   const stairEnds = []
   for (const s of (C.楼梯 || [])) {
     const p = s['路径'] || []
-    if (p.length) { stairEnds.push(p[0], p[p.length - 1]) }
+    const rr = Math.max(0.35, (s['宽_m'] || 1.2) / 2 - 0.05)
+    if (p.length) { stairEnds.push({ q: p[0], r: rr }, { q: p[p.length - 1], r: rr }) }
   }
-  const nearStair = (x, y) => stairEnds.some(q => Math.hypot(q[0] - x, q[1] - y) < 1.1)
+  const nearStair = (x, y) => stairEnds.some(({ q, r }) => Math.hypot(q[0] - x, q[1] - y) < r)
 
   // —— 平台 ——
   for (const p of (C.平台 || [])) {
@@ -3097,7 +3114,9 @@ function buildYanpingComponents(spec, M) {
     if (poly.length < 3) continue
     const top = p['标高']
     const th = p['板厚_m'] || 0.10
-    G.slab.push(extrudePolygon(poly, top - th, top))
+    const pavingCol = p['面层颜色']
+    if (pavingCol) G.paving = G.paving || []
+    ;(pavingCol ? G.paving : G.slab).push(extrudePolygon(poly, top - th, top))
     let posts = 0, railLen = 0
     const st = p['支柱'] || {}
     const sp = st['间距_m'] || 1.5, sw = st['截面_m'] || 0.15
@@ -3131,6 +3150,17 @@ function buildYanpingComponents(spec, M) {
         const xb = a[0] + (b[0] - a[0]) * t1, yb = a[1] + (b[1] - a[1]) * t1
         if (nearStair(xa, ya) || nearStair(xb, yb)) continue
         const pw = r['立柱_m'] || 0.09
+        const isGlass = r['材质'] === 'glass'
+        if (isGlass) {
+          // 玻璃栏板：金属立柱 + 玻璃板 + 金属扶手
+          ypBox(A.rail, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
+          const gmx = (xa + xb) / 2, gmy = (ya + yb) / 2
+          const gL = Math.hypot(xb - xa, yb - ya)
+          ypBox(A.glass, gmx, top + 0.55, -gmy, gL - 0.08, 1.0, 0.02, Math.atan2(yb - ya, xb - xa))
+          ypBox(A.rail, gmx, top + rh, -gmy, gL, 0.05, 0.06, Math.atan2(yb - ya, xb - xa))
+          railLen += gL
+          continue
+        }
         ypBox(A.rail, xa, top + (rh + 0.05) / 2, -ya, pw, rh + 0.05, pw, 0)
         const mx = (xa + xb) / 2, my = (ya + yb) / 2, ang = Math.atan2(yb - ya, xb - xa)
         const segL = Math.hypot(xb - xa, yb - ya)
@@ -3156,7 +3186,7 @@ function buildYanpingComponents(spec, M) {
       if (it['类型'] === 'box') {
         const [su, sn, sh] = it['尺寸']
         const g = new THREE.BoxGeometry(su, sh, sn)
-        g.rotateY(-(it['偏航'] || 0))
+        g.rotateY(it['偏航'] || 0)   // 平面 +Y -> 世界 -Z，偏航按 +yaw 旋转
         g.translate(it['中心'][0], it['中心'][2], -it['中心'][1])
         push(col, g.toNonIndexed())
       } else if (it['类型'] === 'prism') {
@@ -3270,7 +3300,7 @@ function buildYanpingComponents(spec, M) {
         const n1 = [-dy1 / l1, dx1 / l1]
         const ux0 = -n0[1], uy0 = n0[0]
         const ux1 = -n1[1], uy1 = n1[0]
-        const ext = 1.1
+        const ext = 0.10
         pts.unshift([pts[0][0] - ux0 * ext, pts[0][1] - uy0 * ext, za])
         pts.push([pts[pts.length - 1][0] + ux1 * ext, pts[pts.length - 1][1] + uy1 * ext, zb])
       }
@@ -3293,7 +3323,10 @@ function buildYanpingComponents(spec, M) {
 
   // —— 合并：每类 1 个 Mesh ——
   const meshes = {}
-  const matOf = { terrain: grass, slab: wood, post: railM, rail: railM, stair: wood }
+  const pavingM = new THREE.MeshStandardMaterial({ color: 0xD6C8B0, roughness: 0.95, metalness: 0 })
+  const glassM = new THREE.MeshStandardMaterial({ color: 0xC9DDE4, roughness: 0.08, metalness: 0.15,
+    transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })
+  const matOf = { terrain: grass, slab: wood, post: railM, rail: railM, stair: wood, paving: pavingM, glass: glassM }
   for (const key of Object.keys(G)) {
     if (!G[key].length) continue
     const mesh = mergeToMesh(G[key], matOf[key])
