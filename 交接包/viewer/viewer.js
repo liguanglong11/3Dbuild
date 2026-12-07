@@ -5611,7 +5611,7 @@ function boot() {
     if (!/^https?:/.test(location.protocol)) return null // file:// 双击打开时没有服务端
     try {
       const r = await fetch('/api/yp-spec', { cache: 'no-store' })
-      if (!r.ok) return null
+      if (r.status === 204 || !r.ok) return null // 204 = 还没存过
       const j = await r.json()
       return j && j.spec && j.spec.园区 ? j : null
     } catch (e) { console.warn('[用户修改] 读取失败：', e && e.message); return null }
