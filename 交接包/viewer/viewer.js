@@ -1412,13 +1412,31 @@ const PROP_GENS = [
     defSize: 0.6,
     build(p, PM) {
       const h = p.高度_m, arm = p.臂长_m, parts = []
+      // 底座 + 锥形杆
       parts.push({ geom: pcyl(0.14, 0.18, 0.1, 0, 0.05, 0), mat: PM.metalDark })
       parts.push({ geom: pcyl(0.045, 0.065, h - 0.1, 0, (h - 0.1) / 2 + 0.1, 0), mat: PM.metalGalv })
       for (const s of p.双挑臂 >= 0.5 ? [1, -1] : [1]) {
-        const a = pcyl(0.03, 0.03, arm, 0, 0, 0); a.rotateZ(Math.PI / 2); a.translate(s * arm / 2, h - 0.12, 0)
-        parts.push({ geom: a, mat: PM.metalGalv })
-        parts.push({ geom: pbox(0.34, 0.1, 0.18, s * arm, h - 0.1, 0), mat: PM.metalDark })
-        parts.push({ geom: pbox(0.26, 0.05, 0.12, s * arm, h - 0.16, 0), mat: PM.lampGlow })
+        // 弧形灯臂：3 段逐步抬升的短杆近似鹅颈弯（比一根直杆自然）
+        const segs = 3
+        let px = 0, py = h - 0.12
+        for (let i = 0; i < segs; i++) {
+          const L = arm / segs
+          const ang = 0.55 - (0.55 * i) / (segs - 1) // 由斜向上过渡到水平
+          const g = pcyl(0.03, 0.03, L, 0, 0, 0)
+          g.translate(0, L / 2, 0)
+          g.rotateZ(Math.PI / 2 - ang)
+          if (s < 0) g.rotateY(Math.PI)
+          const dx = Math.cos(ang) * L * 0.5, dy = Math.sin(ang) * L * 0.5
+          g.translate(s * (px + dx) - s * dx * 0, py + dy - dy, 0)
+          g.translate(0, 0, 0)
+          parts.push({ geom: g, mat: PM.metalGalv })
+          px += Math.cos(ang) * L
+          py += Math.sin(ang) * L
+        }
+        // 锥形灯罩 + 灯盘（灯盘进发光材质，夜景可亮）
+        const shade = pcyl(0.10, 0.20, 0.16, s * (arm + 0.04), py - 0.02, 0)
+        parts.push({ geom: shade, mat: PM.metalDark })
+        parts.push({ geom: pcyl(0.11, 0.11, 0.03, s * (arm + 0.04), py - 0.11, 0), mat: PM.lampGlow })
       }
       return parts
     },
@@ -1643,9 +1661,21 @@ const PROP_GENS = [
     params: [{ k: '冠幅_m', label: '冠幅 m', def: 0.8, min: 0.3, max: 2 }],
     defSize: 0.8,
     build(p, PM) {
-      const r = p.冠幅_m / 2, g = new THREE.SphereGeometry(r, 10, 7)
-      g.scale(1, 0.65, 1); g.translate(0, r * 0.65, 0)
-      return [{ geom: g, mat: PM.leaf }]
+      // 簇状灌木：主球 + 4 个错落副球（形状只由 冠幅_m 决定 → 同参数仍可实例化合批）
+      const r = p.冠幅_m / 2, parts = []
+      const rnd = mulberry32(Math.round(p.冠幅_m * 1000) * 13 + 7)
+      const main = new THREE.SphereGeometry(r, 10, 7)
+      main.scale(1, 0.62, 1); main.translate(0, r * 0.62, 0)
+      parts.push({ geom: main, mat: PM.leaf })
+      for (let i = 0; i < 4; i++) {
+        const ang = (Math.PI * 2 * i) / 4 + 0.6
+        const rr = r * (0.52 + rnd() * 0.16)
+        const g = new THREE.SphereGeometry(rr, 8, 6)
+        g.scale(1, 0.6, 1)
+        g.translate(Math.cos(ang) * r * 0.62, rr * 0.55 + r * 0.12, Math.sin(ang) * r * 0.62)
+        parts.push({ geom: g, mat: i % 2 ? PM.leafDark : PM.leaf })
+      }
+      return parts
     },
   },
   {
