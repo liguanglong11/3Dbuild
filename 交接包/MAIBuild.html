@@ -130028,14 +130028,47 @@ const PROP_GENS = [
     build(p, PM) {
       const h = p.高度_m, c = p.冠幅_m, parts = []
       const conifer = p.针叶 >= 0.5 || p.__conifer
-      parts.push({ geom: pcyl(0.06, 0.09, h * 0.42, 0, h * 0.21, 0), mat: PM.trunk })
+      // 造型只由参数决定（不加随机种子）——这样同参数的树可以继续合批实例化
+      const rnd = mulberry32(Math.round(h * 1000) * 31 + Math.round(c * 1000) * 7 + (conifer ? 3 : 1))
+      const trunkH = h * (conifer ? 0.34 : 0.5)
+      parts.push({ geom: pcyl(0.075, 0.13, trunkH, 0, trunkH / 2, 0), mat: PM.trunk })
       if (conifer) {
-        parts.push({ geom: pcone(c * 0.5, h * 0.62, 0, h * 0.42 + h * 0.31, 0), mat: PM.leaf })
-        parts.push({ geom: pcone(c * 0.36, h * 0.45, 0, h * 0.42 + h * 0.55, 0), mat: PM.leafDark })
+        // 针叶：4 层锥体自下而上收小，交替深浅，顶点略偏，避免"叠罗汉"的僵硬感
+        const layers = 4
+        for (let i = 0; i < layers; i++) {
+          const t = i / (layers - 1)
+          const r = c * (0.52 - 0.30 * t)
+          const ch = h * (0.30 - 0.09 * t)
+          const y = trunkH + (h - trunkH) * (0.10 + 0.62 * t) + ch * 0.3
+          const ox = (rnd() - 0.5) * c * 0.08
+          parts.push({ geom: pcone(r, ch, ox, y, 0, 9), mat: i % 2 ? PM.leafDark : PM.leaf })
+        }
       } else {
-        parts.push({ geom: psph(c * 0.5, 0, h * 0.72, 0), mat: PM.leaf })
-        parts.push({ geom: psph(c * 0.34, c * 0.3, h * 0.6, c * 0.18), mat: PM.leafDark })
-        parts.push({ geom: psph(c * 0.3, -c * 0.28, h * 0.62, -c * 0.15), mat: PM.leafDark })
+        // 阔叶：主冠 + 4 个副冠错落，整体压扁一点更像树冠而不是气球
+        const cy = trunkH + (h - trunkH) * 0.55
+        const main = psph(c * 0.44, 0, cy, 0)
+        main.scale(1, 0.86, 1)
+        parts.push({ geom: main, mat: PM.leaf })
+        for (let i = 0; i < 4; i++) {
+          const ang = (Math.PI * 2 * i) / 4 + 0.4
+          const rr = c * (0.26 + rnd() * 0.08)
+          const dx = Math.cos(ang) * c * 0.30, dz = Math.sin(ang) * c * 0.30
+          const dy = cy + (rnd() - 0.5) * h * 0.10
+          const g2 = psph(rr, dx, dy, dz)
+          g2.scale(1, 0.8, 1)
+          parts.push({ geom: g2, mat: i % 2 ? PM.leaf : PM.leafDark })
+        }
+        // 两三根分枝，把树干和树冠连起来（近景不至于"悬浮"）
+        for (let i = 0; i < 3; i++) {
+          const ang = (Math.PI * 2 * i) / 3 + 0.9
+          const bl = c * 0.34
+          const g3 = pcyl(0.035, 0.055, bl, 0, 0, 0)
+          g3.translate(0, bl / 2, 0)
+          g3.rotateZ(Math.PI / 3)
+          g3.rotateY(ang)
+          g3.translate(0, trunkH * 0.82, 0)
+          parts.push({ geom: g3, mat: PM.trunk })
+        }
       }
       return parts
     },
