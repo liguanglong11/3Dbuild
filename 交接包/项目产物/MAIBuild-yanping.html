@@ -152014,11 +152014,16 @@ let RENDER_TRIM = { skirt: false, beam: false, trees: false }
 const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100, init: false }
 function applySection() {
   if (!SECTION.on) { renderer.clippingPlanes = []; return }
-  const n = SECTION.axis === 'x' ? new THREE.Vector3(SECTION.flip ? -1 : 1, 0, 0)
-                                 : new THREE.Vector3(0, 0, SECTION.flip ? 1 : -1)
-  // three 的世界坐标：平面法向 n、常量 c，保留 n·p + c >= 0 的一侧
-  const p0 = SECTION.axis === 'x' ? [SECTION.pos, 0, 0] : [0, 0, -SECTION.pos]
-  const c = -(n.x * p0[0] + n.y * p0[1] + n.z * p0[2])
+  // three 的裁剪语义：保留 n·p + c >= 0 的一侧。
+  // 站点坐标 y 对应世界 z = -y，所以「沿 Z 切在 y=pos」= 世界 z 平面 z = -pos。
+  //   x 正切：保留 x >= pos      → n=(1,0,0),  c=-pos
+  //   x 反切：保留 x <= pos      → n=(-1,0,0), c= pos
+  //   z 正切：保留 y >= pos      → 世界 z <= -pos → n=(0,0,-1), c=-pos
+  //   z 反切：保留 y <= pos      → 世界 z >= -pos → n=(0,0,1),  c= pos
+  const n = SECTION.axis === 'x'
+    ? new THREE.Vector3(SECTION.flip ? -1 : 1, 0, 0)
+    : new THREE.Vector3(0, 0, SECTION.flip ? 1 : -1)
+  const c = SECTION.flip ? SECTION.pos : -SECTION.pos
   renderer.clippingPlanes = [new THREE.Plane(n, c)]
 }
 function sectionBounds() {
@@ -154316,7 +154321,7 @@ function boot() {
     setAutoExplode: (v) => { autoExplode = !!v }, // 测试钩子：回归采集关闭自动炸散
     explodeState: () => ({ bid: explodeState.bid, k: explodeState.k, target: explodeState.target, floors: explodeState.floors.length, shell: explodeState.shell.length, props: explodeState.props.length }),
     fitScene: () => fitScene(),
-    section: (v) => { Object.assign(SECTION, v); if (SECTION.on) { sectionBounds(); applySection() } return { ...SECTION } }, // 测试钩子：剖切
+    section: (v) => { Object.assign(SECTION, v); if (v && v.pos != null) SECTION.init = true; if (SECTION.on) { sectionBounds(); applySection() } return { ...SECTION } }, // 测试钩子：剖切（显式给 pos 时不自动居中）
     enterFocus: (sel) => enterFocus(sel), // 测试钩子：直接按拾取结果进焦点
     clickAt: (x, y) => { const sel = pickSel(x, y); if (sel) enterFocus(sel); return sel }, // 测试钩子：拾取并下钻
     focusTo: (sel) => { // 测试钩子：确定性导航（回归截图用）{level:'park'|'building'|'floor'|'room', bid?, fidx?, ridx?}
