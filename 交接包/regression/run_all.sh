@@ -79,8 +79,9 @@ else
 fi
 
 # ---- ② 重建单文件渲染器 ----
-say "② 重建单文件渲染器（node viewer/build.mjs）"
-if ! node viewer/build.mjs; then echo "构建 FAIL"; exit 1; fi
+say "② 重建单文件渲染器（公版，--spec=none）"
+# 回归验的是「公版渲染器」，不能内嵌任何项目规格（默认值会带砚坪乐，见 ③.34 断言）
+if ! node viewer/build.mjs --spec=none; then echo "构建 FAIL"; exit 1; fi
 
 # ---- ③ 服务自检 ----
 say "③ 本地服务自检"
@@ -111,6 +112,11 @@ if [ $FAST -eq 1 ]; then
   node tools/check_orientation.mjs || true
   if ! node tools/check_orientation.mjs --check; then
     echo "  → 快闸门 FAIL：朝向表仍不一致（自动修复未生效）"
+    exit 1
+  fi
+  say "③.34 产物角色断言（公版无内嵌规格 / 项目产物内嵌且指纹正确）"
+  if ! node regression/check_embedded_spec.mjs; then
+    echo "  → 快闸门 FAIL：产物默认模型不对（像素比对抓不到这类问题）"
     exit 1
   fi
   say "③.35 diff 分类器自测（全局/局部/采样三类能否正确归类）"

@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# 发布：构建 MAIBuild.html（ASCII 文件名，避免中文名在代理链上被二次编码 404）+ 数据副本 park-data.json
+# 公版渲染器发布：MAIBuild.html = 纯渲染器 + 园区 JSON 资源，**不内嵌任何项目规格**。
+# 打开是欢迎页，可拖入/打开任意项目 JSON；能力更新都落在这一份产物上。
+# 具体项目的交付见 tools/publish_project.sh（内嵌该项目 JSON 的独立产物 + 链接）。
 set -euo pipefail
 cd "$(dirname "$0")/.."
-node viewer/build.mjs
+node viewer/build.mjs --spec=none
 cp 维纳乐园_园区规格.json park-data.json
-echo "已发布：MAIBuild.html（$(stat -c%s MAIBuild.html) B）/ park-data.json"
+echo "已发布公版：MAIBuild.html（$(stat -c%s MAIBuild.html) B，未内嵌项目规格）/ park-data.json"

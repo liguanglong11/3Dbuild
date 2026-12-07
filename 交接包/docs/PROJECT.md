@@ -144,3 +144,29 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 | 宿主 NAS | `/vol1/1000/dsh/apps/3D建模` |
 
 **相关注意**：宿主用户 `MartinNas`（uid 1000）直接改文件可能遇到 root 属主，必要时 `chown -R 1000:1001`。`.dsh-created-plugins/` 可忽略（真正注册的插件在 `~/.dsh/profiles/web/created-plugins/`）。
+
+## 发布模型：公版渲染器 + 项目交付产物（2026-12-07 定）
+
+> 来源：用户明确要求。MAIBuild 是**公版渲染器**，能打开任意项目 JSON；我们所有渲染能力更新都落在
+> 这一份公版上。每个项目调整完模型后，交付的是**内嵌该项目 JSON 的独立产物 + 链接**。
+
+| 角色 | 产物 | 构建命令 | 打开行为 |
+|---|---|---|---|
+| **公版** | `MAIBuild.html` | `bash tools/publish.sh` | 欢迎页，可拖入/打开任意项目 JSON；**不得内嵌任何项目规格** |
+| **项目交付** | `项目产物/MAIBuild-<项目键>.html` | `bash tools/publish_project.sh <键> <规格JSON>` | 直接进该项目模型 |
+
+- 项目键必须 **ASCII**（`vena` / `yanping` …）：中文文件名走 URL 会被中间层二次编码成 404。
+- 发布脚本会打印**已 URL 编码的链接**与绝对路径。
+- 现有交付：
+  - `项目产物/MAIBuild-vena.html` ← `维纳乐园_园区规格.json`（指纹 69c7f89b…）
+  - `项目产物/MAIBuild-yanping.html` ← `砚坪乐/out/砚坪乐_渲染器规格.json`（指纹 a3fc5d9c…）
+
+### 为什么必须显式钉 `--spec`
+
+`build.mjs` 不传 `--spec=` 时会**默认内嵌砚坪乐规格**。若拿这样的产物当公版发布，打开会显示砚坪乐模型；
+而 26 机位回归是显式 `loadFile(park-data.json)`，**像素比对完全抓不到**这类角色错位。
+
+因此：
+1. `tools/publish.sh`、`regression/run_all.sh` 的构建步骤都显式 `--spec=none`；
+2. 快闸门新增 `③.34 产物角色断言`（`regression/check_embedded_spec.mjs`）：
+   公版必须无内嵌规格、项目产物必须内嵌且**指纹与内容一致**（指纹用于"存回服务器"判断基线版本）。
