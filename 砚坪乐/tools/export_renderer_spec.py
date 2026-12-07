@@ -631,6 +631,47 @@ def main():
             moved += 1
         print(f"摆件吸附: 移动 {moved} / {len(props)} 件")
 
+        # ---- 摆件朝向对齐：家具/花箱/铺装的长边应与所在平台的边平行 ----
+        # 场地整体斜 3.5°，原来 旋转=0 表示"正东"，于是所有家具都相对甲板/栏杆歪 3.5°。
+        # 只纠偏 ±8° 以内的小歪（对齐到平台主边方向）；大连木牌那种刻意斜放（18°）不动。
+        def _edge_deg(poly):
+            best, bl = 0.0, 0.0
+            for i in range(len(poly)):
+                a, b = poly[i], poly[(i + 1) % len(poly)]
+                L = math.hypot(b[0] - a[0], b[1] - a[1])
+                if L > bl:
+                    bl, best = L, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+            return best
+        # 只按「平台/剧场/屋面」对齐；道路是弯的带状，主边角度没有意义（路灯会被带歪）
+        plat_cands = []
+        for z in zones:
+            if len(z["多边形_m"]) < 3 or z["类别"] not in ("平台", "剧场", "建筑"):
+                continue
+            lv = zmap.get(z["id"])
+            if lv is None:
+                continue
+            pg = _SP(z["多边形_m"])
+            if not pg.is_valid:
+                pg = pg.buffer(0)
+            plat_cands.append((float(lv) + (3.0 if z["类别"] == "建筑" else 0.0), pg, z["id"]))
+        aligned = 0
+        for pr in props:
+            px, py, pz = pr["位置"][0] + CX, pr["位置"][1] + CY, pr["位置"][2]
+            host = None
+            for lv, pg, zid in plat_cands:
+                if abs(lv - pz) < 0.75 and pg.contains(_Pt(px, py)):
+                    host = pg
+                    break
+            if host is None:
+                continue
+            edge = _edge_deg(list(host.exterior.coords)[:-1]) % 90
+            cur = float(pr.get("旋转", 0)) % 90
+            delta = (cur - edge + 45) % 90 - 45
+            if abs(delta) > 1e-6 and abs(delta) <= 20:
+                pr["旋转"] = round((float(pr.get("旋转", 0)) - delta) % 360, 1)
+                aligned += 1
+        print(f"摆件朝向对齐平台边: {aligned} 件")
+
         # 用户在渲染器里改过的摆件（params/摆件覆盖.json）：最后盖回，重新导出也不丢
         props = apply_overrides(props)
         spec["园区"]["摆件"] = props
