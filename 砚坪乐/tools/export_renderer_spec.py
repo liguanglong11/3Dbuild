@@ -10,7 +10,11 @@
 """
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from prop_overrides import apply_overrides  # noqa: E402  用户摆件覆盖（在线改的件） 
 
 PROJ = Path(__file__).resolve().parents[1]
 OUT = PROJ / "out"
@@ -609,6 +613,8 @@ def main():
             moved += 1
         print(f"摆件吸附: 移动 {moved} / {len(props)} 件")
 
+        # 用户在渲染器里改过的摆件（params/摆件覆盖.json）：最后盖回，重新导出也不丢
+        props = apply_overrides(props)
         spec["园区"]["摆件"] = props
         print(f"可编辑摆件: {len(props)} 件")
 

@@ -1316,9 +1316,40 @@ DSH 公网入口：`https://fnos-nas-1-2.tail2b10a6.ts.net/dsh/`；同一节点�
 
 约定调整：**改模型时把规格作为构建输入注入 MAIBuild.html**，页面打开即显示模型；JSON 只在用户明确索要时单独提供。
 
-- `viewer/build.mjs` 新增 `--spec=<路径>`：构建时把该 JSON 注入 `<script id="yp-spec">`
+- `viewer/build.mjs`：构建时把规格注入 `<script id="yp-spec">`；**默认就注入** `砚坪乐/out/砚坪乐_渲染器规格.json`
+  （谁重建都带最新模型，不必记参数），需要纯渲染器时 `--spec=none`，其他文件 `--spec=<路径>`
 - `viewer/viewer.js` 启动时若发现 `#yp-spec` 就解析并 `rebuild()`（来源标注「内嵌规格」）
-- 构建命令：
-  `cd 交接包 && node viewer/build.mjs --spec=../砚坪乐/out/砚坪乐_渲染器规格.json`
+- 构建命令：`cd 交接包 && node viewer/build.mjs`
 - 产物仍是单文件（本轮 6.47 MB），部署时原子替换到 `maicut/web/MAIBuild.html`
 - 实测：打开即加载，0 报错，构建 460 ms / 首帧 913 ms
+
+## 七十六、页面改完存回服务器（2026-12-07）
+
+目标：用户在公网页面里改摆件（位置/旋转/尺寸），**保存后 JSON 真的变了**，代理下一版直接基于它改。
+
+链路：
+
+1. 页面「☁ 存回服务器」→ `POST /api/yp-spec`（maicut 8902 同源）
+2. 服务端 `src/server/user-spec.ts` 原子写 `maicut/data/yp-spec/latest.json`（上一版挪 `history/`，保留 20 份）
+3. 刷新页面：`GET /api/yp-spec` 有数据 → 自动用时它（来源标注「用户修改 @ 12-07 14:03」），改动不丢
+4. 代理合入：`python 砚坪乐/tools/apply_user_edits.py`（默认只报告 Δ，`--apply` 才写）
+
+**防止旧修改盖新模型**：构建时把内嵌规格的 sha256 前 16 位写进 `<script id="yp-spec" data-hash>`，保存时带上。
+刷新时 `baseHash` 与当前构建不符 → 不加载，并提示「服务器上有一份基于旧构建的修改，已忽略」。
+代理 rebuild 后旧修改自然失效；合入完用 `--apply --archive` 把它挪进 history。
+
+**重新导出不丢用户改动**：摆件在 `export_renderer_spec.py` 里是硬编码坐标，直接改 `out/*.json` 会被下次导出冲掉。
+所以 `--apply` 同时写 `params/摆件覆盖.json`（`覆盖` / `新增` / `删除` 三段），导出时由
+`tools/prop_overrides.py` 在**吸附之后**最后盖回去。覆盖项带「名称」校验：id 按定义顺序编号，
+将来增删定义会让 id 平移，名称不符就跳过并告警，绝不把改动盖到别的物体上。
+
+常用命令：
+
+```bash
+python 砚坪乐/tools/apply_user_edits.py                    # 看用户改了哪些件（Δ 位置/旋转/尺寸）
+python 砚坪乐/tools/apply_user_edits.py --apply --archive  # 合入覆盖层 + 当前规格，并归档服务端那份
+.venv/bin/python 砚坪乐/tools/export_renderer_spec.py      # 重新导出（覆盖层自动生效）
+cd 交接包 && node viewer/build.mjs         # 默认内嵌 out/砚坪乐_渲染器规格.json
+```
+
+实测：保存 249 KB / 0.2 s；刷新后改动保留；把 baseHash 改错再刷新 → 回退到内嵌规格并提示，0 报错。

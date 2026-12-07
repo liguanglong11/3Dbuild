@@ -1,6 +1,7 @@
 // 构建单文件离线渲染器：内联 three.js（core+module 拼接去 ESM 壳）+ 园区 JSON + 渲染器源码。
 // 产物：工作区根目录 MAIBuild.html（双击即开，无需联网/服务/AI）。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, posix } from 'node:path'
@@ -201,9 +202,15 @@ const parkIife = 'window.ParkTools = (function () {\n'
 
 // ---- 数据与渲染器源码 ----
 const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
-// --spec=路径：把外部规格作为「内嵌规格」写进产物（数据仍是 JSON，构建时注入）
+// 内嵌规格：--spec=路径 指定；不传则默认用砚坪乐导出的规格（改了模型谁重建都带上最新版）；
+// --spec=none 显式关闭（纯渲染器，不含数据）。
 const specArg = process.argv.find((a) => a.startsWith('--spec='))
-const inlineSpec = specArg ? readFileSync(resolve(specArg.slice('--spec='.length)), 'utf8') : null
+const defaultSpec = join(root, '../砚坪乐/out/砚坪乐_渲染器规格.json')
+const specPath = specArg ? (specArg.slice('--spec='.length) === 'none' ? null : resolve(specArg.slice('--spec='.length)))
+  : (existsSync(defaultSpec) ? defaultSpec : null)
+const inlineSpec = specPath ? readFileSync(specPath, 'utf8') : null
+// 内嵌规格指纹：页面保存回写时带上，服务端/下次构建据此判断修改是基于哪一版模型
+const specHash = inlineSpec ? createHash('sha256').update(inlineSpec).digest('hex').slice(0, 16) : ''
 const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
 
 for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['schedule', scheduleIife], ['audit', auditIife], ['park-tools', parkIife], ['addons', addonsIife]]) {
@@ -233,6 +240,9 @@ const html = `<!DOCTYPE html>
     border-left: 1px solid rgba(255,255,255,.22); }
   #toolbar .grp:first-child { border-left: 0; padding-left: 0; }
   #toolbar #src { color: #8fa3bd; font-size: 12px; }
+  #toolbar button.sync { background: #2f7d5b; }
+  #toolbar button.sync:hover { background: #3a9a70; }
+  #toolbar button.sync.busy { background: #4a5568; cursor: progress; }
   #info { position: fixed; top: 64px; right: 10px; z-index: 10; width: 280px; display: none;
     max-height: calc(100vh - 90px); overflow-y: auto;
     background: rgba(22,28,38,.88); color: #eee; border-radius: 10px; padding: 12px 14px;
@@ -301,7 +311,7 @@ const html = `<!DOCTYPE html>
 </style>
 </head>
 <body>
-${inlineSpec ? '<script id="yp-spec" type="application/json">\n' + inlineSpec.replace(/<\/script>/gi, '<\\/script>') + '\n</script>' : ''}
+${inlineSpec ? '<script id="yp-spec" type="application/json" data-hash="' + specHash + '">\n' + inlineSpec.replace(/<\/script>/gi, '<\\/script>') + '\n</script>' : ''}
 <div id="toolbar">
   <span class="grp">
     <button id="btn-open">打开 JSON…</button>
@@ -309,6 +319,7 @@ ${inlineSpec ? '<script id="yp-spec" type="application/json">\n' + inlineSpec.re
     <button id="btn-demo">示例</button>
     <button id="btn-save">保存</button>
     <button id="btn-export">另存为…</button>
+    <button id="btn-sync" class="sync" title="把当前规格存回服务器（/api/yp-spec），代理可直接读取并作为下一版调整的基础">☁ 存回服务器</button>
   </span>
   <span class="grp">
     <button id="btn-fx" title="画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比">✨ 画质</button>
@@ -372,4 +383,4 @@ ${viewer}
 </html>
 `
 writeFileSync(out, html)
-console.log('已生成', out, (html.length / 1024 / 1024).toFixed(2) + ' MB')
+console.log('已生成', out, (html.length / 1024 / 1024).toFixed(2) + ' MB' + (specHash ? ` · 内嵌规格 ${specPath} ${(inlineSpec.length / 1024).toFixed(0)} KB · hash ${specHash}` : ' · 无内嵌规格'))
