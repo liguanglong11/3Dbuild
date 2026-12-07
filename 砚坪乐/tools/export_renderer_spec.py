@@ -692,6 +692,16 @@ def main():
         _deleted = []
         if _delp.exists():
             _deleted = [x for x in (json.loads(_delp.read_text(encoding="utf-8")).get("删除") or []) if isinstance(x, str)]
+        # 木质覆盖：params/围栏木质.json（区域内玻璃栏板改木质），写进规格供渲染器覆盖材质
+        _wp = PROJ / "params" / "围栏木质.json"
+        _wood = []
+        if _wp.exists():
+            _wood = [x for x in (json.loads(_wp.read_text(encoding="utf-8")).get("围栏木质") or []) if isinstance(x, str)]
+        if _wood:
+            _sp = json.loads(p.read_text(encoding="utf-8"))
+            _sp["园区"]["园区构件"]["围栏木质"] = sorted(set(_wood))
+            p.write_text(json.dumps(_sp, ensure_ascii=False, indent=1), encoding="utf-8")
+            print("围栏木质覆盖:", len(set(_wood)), "组")
         if _deleted:
             _sp = json.loads(p.read_text(encoding="utf-8"))
             _sp["园区"]["园区构件"]["围栏删除"] = sorted(set(_deleted))

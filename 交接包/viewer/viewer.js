@@ -3537,6 +3537,7 @@ function buildYanpingComponents(spec, M) {
   // 用户删掉的围栏组：编号清单里打 已删除 标记，这里按 (宿主|边|段) 反查
   const railRows = (C['围栏编号'] || [])
   const railRemoved = new Set(C['围栏删除'] || [])
+  const railWood = new Set(C['围栏木质'] || [])   // 这些组强制做木质（区域内原玻璃栏板）
   const railKeyToId = new Map()
   const extraRemoved = new Set()
   for (const r of railRows) {
@@ -3650,7 +3651,8 @@ function buildYanpingComponents(spec, M) {
           _at: [(xa + xb) / 2, (ya + yb) / 2, top + rh + 0.30],
         })
         const pw = r['立柱_m'] || 0.09
-        const isGlass = r['材质'] === 'glass'
+        const gid = railKeyToId.get(p.id + '|' + (i + 1) + '|' + (k + 1))
+        const isGlass = (r['材质'] === 'glass') && !(gid && railWood.has(gid))
         if (isGlass) {
           // 玻璃栏板：金属立柱 + 玻璃板 + 金属扶手
           ypBox(A.metal, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
