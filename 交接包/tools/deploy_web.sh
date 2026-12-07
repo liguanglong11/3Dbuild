@@ -24,6 +24,13 @@ while IFS= read -r key; do
 done < <(python3 -c "import json;[print(p['键']) for p in json.load(open('projects.json')).get('项目',[])]")
 rm -f "$DEST/MAIBuild-public.html"   # 旧名（公版曾用），已并入 MAIBuild.html
 
+# 预压缩：8902 会按 Accept-Encoding 直发 .gz（单文件 6~10MB，裸传 40~70s）
+for f in "$DEST"/MAIBuild.html "$DEST"/MAIBuild-*.html "$DEST"/maibuild-index.html; do
+  [ -f "$f" ] || continue
+  gzip -9 -c "$f" > "$f.gz"
+done
+echo "  已生成 .gz"
+
 echo "③ 落盘复核"
 fail=0
 if grep -q 'id="yp-spec"' "$DEST/MAIBuild.html"; then
