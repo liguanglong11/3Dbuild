@@ -724,22 +724,36 @@ def main():
                                   "_P": [tuple(c0), (ux, uy), (nx7, ny7), n0]})
             return len(cubes)
 
-        # 8) 白色小雨棚下筒灯
-        dl = 0.0
-        uu = 10.9
-        while uu < 13.9:
-            meshes.append(box_along(uu - 0.07, uu + 0.07, 0.55, 0.69, 9.30, 9.38, [250, 236, 205, 255]))
+        # 8) 次入口雨棚：白色抹灰板体 + 木饰面吊顶 + 一圈木线 + 垂吊射灯（按照片重做）
+        C0, C1 = 10.4, 14.4            # 沿立面范围
+        N0, N1 = -0.02, 1.05           # 出挑（贴墙 → 外沿）
+        # 照片：雨棚罩在**露台层（9.30）**的入口门头上，吊顶离地约 2.6 m → 11.86，板顶压在 12.30 楼板下
+        zTop, zSof = 12.08, 11.86      # 板顶 / 吊顶底
+        woodS, woodL = [226, 198, 160, 255], [186, 152, 112, 255]   # 木饰面 / 木线
+        meshes.append(box_along(C0, C1, N0, N1, zSof, zTop, [238, 236, 230, 255]))   # 白包边（外露三边）
+        meshes.append(box_along(C0 + 0.06, C1 - 0.06, N0 + 0.06, N1 - 0.06,
+                                zSof - 0.02, zSof + 0.01, woodS))                     # 木饰面吊顶（缩进露白边）
+        for us in (C0 + 0.35, C1 - 0.35):      # 吊顶内一圈木线（照片里那道细框）
+            meshes.append(box_along(us - 0.02, us + 0.02, N0 + 0.35, N1 - 0.35,
+                                    zSof - 0.025, zSof - 0.005, woodL))
+        for ns in (N0 + 0.35, N1 - 0.35):
+            meshes.append(box_along(C0 + 0.35, C1 - 0.35, ns - 0.02, ns + 0.02,
+                                    zSof - 0.025, zSof - 0.005, woodL))
+        # 垂吊射灯：细吊杆 + 黑色小灯筒（照片里 6 盏，挂在吊顶下约 0.25 m）
+        dl = 0
+        uu = 10.75
+        while uu < C1 - 0.1:
+            meshes.append(box_along(uu - 0.008, uu + 0.008, 0.512, 0.528, zSof - 0.26, zSof - 0.02, [28, 28, 30, 255]))
+            meshes.append(box_along(uu - 0.032, uu + 0.032, 0.488, 0.552, zSof - 0.39, zSof - 0.26, [28, 28, 30, 255]))
             dl += 1
-            uu += 1.0
-        print(f"雨棚筒灯: {dl} 个")
+            uu += 0.6
+        print(f"次入口雨棚: 木饰面吊顶 + 垂吊射灯 {dl} 盏")
 
         # 9) 东端深色包边转角柱（F2 全高）
         meshes.append(box_along(L7 - 0.05, L7 + 0.45, -0.05, 0.45, 9.30, 12.30, darkw))
         meshes.append(box_along(L7 - 0.08, L7 + 0.48, -0.08, 0.48, 12.30, 12.92, darkw))
 
         # 10) 西侧次入口小雨棚 + 竖向 YEPLO 灯箱
-        meshes.append(box_along(10.4, 14.4, -0.02, 1.05, 9.30, 9.46, [238, 236, 230, 255]))
-        meshes.append(box_along(10.4, 14.4, 1.00, 1.06, 9.30, 9.62, [200, 198, 190, 255]))
         # 竖排灯箱（绿底）
         meshes.append(box_along(0.30, 0.70, 0.80, 0.95, 9.45, 11.45, green))
         # 竖排白字 YEPLO
