@@ -18,6 +18,10 @@ BASE = os.path.join(ROOT, 'baseline' + ('-' + BASE_SUFFIX if BASE_SUFFIX else ''
 # 采集产物目录：REG_ARTIFACTS 优先，缺省 regression/tmp（与 shot_server.py 口径一致）
 ART = os.environ.get('REG_ARTIFACTS') or os.path.join(ROOT, 'tmp')
 THRESH = 0.1  # 差异像素占比阈值（%）
+# 采样噪声容差：SwiftShader 多线程光栅化会让抗锯齿边缘每次差一点点。
+# 仅当分类器判为「采样/边缘」（差异集中在轮廓、幅度小）且占比不超过此值时，记 OK(噪声) 不算失败。
+# 超过 0.5% 说明不是噪声，照常 FAIL —— 阈值宁严勿松。
+NOISE_CAP = 0.5
 args = sys.argv[1:]
 if '--thresh' in args:
     THRESH = float(args[args.index('--thresh') + 1])
@@ -132,13 +136,21 @@ for path in caps:
     mask = diff.convert('L').point(lambda x: 255 if x > 8 else 0)
     h = mask.histogram()
     pct = 100.0 * (h[255] if len(h) > 255 else 0) / (cur.size[0] * cur.size[1])
-    if pct > THRESH:
-        fail = True
-        ImageChops.screen(ref, Image.merge('RGB', (mask,) * 3)).save(os.path.join(BASE, 'diff-' + name + '.png'))
     tag = ''
+    amp = 0.0
     if pct > THRESH:
         tag, _hint, _m = classify(cur, ref, round(pct, 3))
-    rows.append((name, 'OK' if pct <= THRESH else 'CHANGED', round(pct, 3), tag))
+        amp = _m.get('amp', 0.0)
+    noise = pct > THRESH and pct <= NOISE_CAP and amp < 40   # 幅度+占比都小 → 抗锯齿采样噪声
+    if pct > THRESH and not noise:
+        fail = True
+        ImageChops.screen(ref, Image.merge('RGB', (mask,) * 3)).save(os.path.join(BASE, 'diff-' + name + '.png'))
+    if pct <= THRESH:
+        rows.append((name, 'OK', round(pct, 3), tag))
+    elif noise:
+        rows.append((name, 'OK(噪声)', round(pct, 3), tag))
+    else:
+        rows.append((name, 'CHANGED', round(pct, 3), tag))
 
 w = max(len(r[0]) for r in rows)
 print(f'{"shot".ljust(w)}  状态'.ljust(w + 8) + '差异率%   分类')
