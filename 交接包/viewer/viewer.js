@@ -1793,15 +1793,27 @@ const PROP_GENS = [
     key: 'sofa', 名称: '沙发', 适用: '房间/楼层', aliases: ['沙发'],
     params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
     defSize: 1.8,
-    build(p, PM) { // KayKit 沙发：一体座体 + 双扶手 + 靠背体 + 米色坐垫/靠垫
+    build(p, PM) { // KayKit 沙发：座体 + 双扶手 + 靠背 + 分坐垫 + 靠枕 + 四脚
       const L = p.长度_m, D = 0.8, parts = []
-      parts.push({ geom: pkbox(L, 0.42, D, 0, 0.21, 0, 0.025), mat: PM.kayFabric })
+      parts.push({ geom: pkbox(L, 0.42, D, 0, 0.25, 0, 0.025), mat: PM.kayFabric })
+      // 四脚（离地 4cm，近景不再"贴地一块"）
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        parts.push({ geom: pkbox(0.06, 0.06, 0.06, sx * (L / 2 - 0.12), 0.03, sz * (D / 2 - 0.12), 0.006), mat: PM.woodDark })
+      }
       const armW = Math.min(0.18, L * 0.12)
-      for (const sx of [1, -1]) parts.push({ geom: pkbox(armW, 0.3, D, sx * (L / 2 - armW / 2), 0.57, 0, 0.02), mat: PM.kayFabric })
-      parts.push({ geom: pkbox(L, 0.55, 0.16, 0, 0.695, -(D / 2 - 0.08), 0.02), mat: PM.kayFabric })
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(armW, 0.3, D, sx * (L / 2 - armW / 2), 0.6, 0, 0.02), mat: PM.kayFabric })
+      parts.push({ geom: pkbox(L, 0.55, 0.16, 0, 0.73, -(D / 2 - 0.08), 0.02), mat: PM.kayFabric })
       const cw = Math.max(0.2, L - 2 * armW)
-      parts.push({ geom: pkbox(cw, 0.16, D * 0.62, 0, 0.5, 0.06, 0.04), mat: PM.kayCream })
-      parts.push({ geom: pkbox(cw, 0.34, 0.12, 0, 0.76, -(D / 2 - 0.17), 0.035), mat: PM.kayCream })
+      // 坐垫分段：长沙发 3 段、短沙发 2 段（每段之间留 3cm 缝，有"坐垫"感）
+      const n = Math.max(2, Math.round(cw / 0.85))
+      const gap = 0.03, seatW = (cw - gap * (n - 1)) / n
+      for (let i = 0; i < n; i++) {
+        const x = -cw / 2 + seatW / 2 + i * (seatW + gap)
+        parts.push({ geom: pkbox(seatW, 0.16, D * 0.62, x, 0.54, 0.06, 0.04), mat: PM.kayCream })
+        parts.push({ geom: pkbox(seatW * 0.94, 0.32, 0.11, x, 0.8, -(D / 2 - 0.17), 0.035), mat: PM.kayCream })
+      }
+      // 一个靠枕（确定性放在一侧）
+      parts.push({ geom: pkbox(0.3, 0.26, 0.1, cw / 2 - 0.2, 0.62, -(D / 2 - 0.26), 0.05), mat: PM.kayFabric })
       return parts
     },
   },
@@ -1944,7 +1956,11 @@ const PROP_GENS = [
       parts.push({ geom: pkbox(d, t, W, 0, t / 2, 0, 0.008), mat: PM.woodDark })
       parts.push({ geom: pkbox(d, H - 2 * t, t, 0, H / 2, W / 2 - t / 2, 0.008), mat: PM.woodDark })
       parts.push({ geom: pkbox(d, H - 2 * t, t, 0, H / 2, -(W / 2 - t / 2), 0.008), mat: PM.woodDark })
-      parts.push({ geom: pkbox(d - 0.02, H - 2 * t, W - 2 * t, 0.004, H / 2, 0, 0.004), mat: PM.fabric })
+      // 白色卡纸（mat）+ 内幅画面；画面在三种既有色料间按尺寸轮换，避免 85 张全一样
+      parts.push({ geom: pkbox(d - 0.02, H - 2 * t, W - 2 * t, 0.004, H / 2, 0, 0.004), mat: PM.white })
+      const art = [PM.bookA, PM.bookB, PM.bookC][Math.abs(Math.round(W * 100) + Math.round(H * 100)) % 3]
+      const m2 = Math.max(0.03, Math.min(W, H) * 0.12)
+      parts.push({ geom: pkbox(d - 0.03, H - 2 * t - 2 * m2, W - 2 * t - 2 * m2, 0.008, H / 2, 0, 0.003), mat: art })
       return parts
     },
   },
