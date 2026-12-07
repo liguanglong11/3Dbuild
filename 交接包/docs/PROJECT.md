@@ -170,3 +170,45 @@ node tools/vendor_three_addons.mjs /tmp/three186/package/examples/jsm
 1. `tools/publish.sh`、`regression/run_all.sh` 的构建步骤都显式 `--spec=none`；
 2. 快闸门新增 `③.34 产物角色断言`（`regression/check_embedded_spec.mjs`）：
    公版必须无内嵌规格、项目产物必须内嵌且**指纹与内容一致**（指纹用于"存回服务器"判断基线版本）。
+
+## 待办（2026-12-07 收口时留的两件）
+
+### 1. 让并行会话改用统一的部署入口（否则公版持续被覆盖）
+
+现象：另一条线仍会「带内嵌规格构建 → 直接 cp 成 `maicut/web/MAIBuild.html`」，
+把公版换掉。本次已发生 3 次。`tools/deploy_web.sh` 的断言能**拦住自己的部署**，
+但拦不住别人直接 `cp`。
+
+要求对方改成：
+```bash
+cd /root/3D建模/交接包
+node viewer/build.mjs --spec=<该项目规格> --out=项目产物/MAIBuild-<键>.html
+bash tools/deploy_web.sh
+```
+禁止：`cp 任意构建 maicut/web/MAIBuild.html`；禁止 `node viewer/build.mjs` 不带 `--out=`
+（默认写 `MAIBuild.html`，会污染公版）。
+
+### 2. 重采回归基线（v49 之后已落后 7 笔视觉改动）
+
+未入基线的改动：空气透视 + GTAO、路缘石、树木造型、路灯造型、沙发/挂画、地毯/茶几、长椅条板。
+```bash
+cd /root/3D建模/交接包
+bash regression/run_all.sh --save-baseline   # 约 105 分钟（主套件 26 + orient）
+bash regression/run_all.sh                   # 终验
+```
+
+## 公网交付现状（2026-12-07）
+
+入口：`https://fnos-nas-1-2.tail2b10a6.ts.net/`（Tailscale Funnel → 127.0.0.1:8902 → `maicut/web/`）
+
+| 路径 | 内容 | 首次 / 再次 |
+|---|---|---|
+| `/maibuild-index.html` | 落地页（自动生成） | 1.1s / — |
+| `/MAIBuild.html` | 公版（不得内嵌项目规格） | 14s / 1.8s |
+| `/MAIBuild-vena.html` | 维纳乐园 | 30s / 1.8s |
+| `/MAIBuild-yanping.html` | 砚坪乐 | 13s / 1.8s |
+| `/maibuild-manifest.json` | 版本清单（md5 / 规格指纹 / 生成时间） | — |
+
+- 发布：`bash tools/publish_all.sh`（读 `projects.json`，一条命令全量重建 + 部署）
+- 服务端：`maicut/src/server/static.ts` 支持 gzip 直发与 ETag/304；新增文件名要先加进 `WEB_FILES` 白名单，改完重启 8902
+- 带宽：NAS 上行约 220 KB/s，首次下载 13–30s 是硬上限；再次打开走 304（0 字节）
