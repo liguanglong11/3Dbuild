@@ -3534,6 +3534,19 @@ function buildYanpingComponents(spec, M) {
 
   const G = { terrain: [], slab: [] }
   const railingGroups = []   // 围栏编号用：一个立杆 + 一段扶手 = 一组
+  // 用户删掉的围栏组：编号清单里打 已删除 标记，这里按 (宿主|边|段) 反查
+  const railRows = (C['围栏编号'] || [])
+  const railRemoved = new Set(C['围栏删除'] || [])
+  const railKeyToId = new Map()
+  const extraRemoved = new Set()
+  for (const r of railRows) {
+    if (r['边'] !== undefined && r['边'] !== '-' && r['段'] !== '-') railKeyToId.set(r['宿主'] + '|' + r['边'] + '|' + r['段'], r['编号'])
+    if (r['已删除'] && r['附加索引'] !== undefined) extraRemoved.add(r['附加索引'])
+  }
+  const railKeyRemoved = (host, edge, seg) => {
+    const id = railKeyToId.get(host + '|' + edge + '|' + seg)
+    return !!id && railRemoved.has(id)
+  }
   const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), stone: ypAcc(), metal: ypAcc(), glass: ypAcc(), wall: ypAcc() } // 柱/栏杆/踏步/石材/玻璃/墙：顶点直写
   const objects = []
 
@@ -3628,6 +3641,7 @@ function buildYanpingComponents(spec, M) {
         const xa = a[0] + (b[0] - a[0]) * t0, ya = a[1] + (b[1] - a[1]) * t0
         const xb = a[0] + (b[0] - a[0]) * t1, yb = a[1] + (b[1] - a[1]) * t1
         if (nearStair(xa, ya) || nearStair(xb, yb)) continue
+        if (railKeyRemoved(p.id, i + 1, k + 1)) continue
         railingGroups.push({
           id: 'R' + String(railingGroups.length + 1).padStart(2, '0'),
           平台: p.id, 边: i + 1, 段: k + 1,
@@ -3667,7 +3681,9 @@ function buildYanpingComponents(spec, M) {
       if (!groups.has(k)) groups.set(k, { col, geos: [] })
       groups.get(k).geos.push(g)
     }
-    for (const it of C.附加构件) {
+    for (let feIdx = 0; feIdx < C.附加构件.length; feIdx++) {
+      const it = C.附加构件[feIdx]
+      if (extraRemoved.has(feIdx)) continue
       const col = (it['颜色'] || [200, 200, 200, 255]).slice(0, 4)
       if (it['类型'] === 'box') {
         const [su, sn, sh] = it['尺寸']
@@ -3796,7 +3812,8 @@ function buildYanpingComponents(spec, M) {
       : [0, 1]
     for (const sgn of [-1, 1]) {
       // 有侧墙的一侧不再画栏杆（照片：北侧是整面白墙）
-      if (sideWalls && sideWalls[sgn > 0 ? '左' : '右']) continue
+      const sideName = sgn > 0 ? '左' : '右'
+      if (sideWalls && sideWalls[sideName]) continue
       const pts = []
       for (let k = 0; k <= segN; k++) {
         const t = k / segN
@@ -3827,6 +3844,7 @@ function buildYanpingComponents(spec, M) {
         pts.push([pts[pts.length - 1][0] + ux1 * ext, pts[pts.length - 1][1] + uy1 * ext, zb])
       }
       for (let k = 0; k < segN; k++) {
+        if (railKeyRemoved(s.id, sideName, k + 1)) continue
         const a = pts[k], b = pts[k + 1]
         const dir = new THREE.Vector3(b[0] - a[0], b[2] - a[2], -(b[1] - a[1]))
         const len = dir.length()
@@ -3843,6 +3861,7 @@ function buildYanpingComponents(spec, M) {
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.52, -(a[1] + b[1]) / 2, dir, 0.04, 0.04, len)
       }
       for (let k = 0; k <= segN; k++) {
+        if (railKeyRemoved(s.id, sideName, k + 1) && railKeyRemoved(s.id, sideName, k)) continue
         const a = pts[k]
         ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.52, -a[1], glassRail ? 0.05 : 0.06, 1.05, glassRail ? 0.05 : 0.06, 0)
       }
@@ -3889,7 +3908,10 @@ function buildYanpingComponents(spec, M) {
   if (specRail.length) {
     const yOf = (rg) => rg['标高'] + (rg['高_m'] || 1.05) + 0.30
     for (const rg of specRail) {
-      railLabels.add(makeNumLabel(rg['编号'], rg['中点'][0], yOf(rg), -rg['中点'][1]))
+      if (rg['已删除']) continue   // 用户删掉的组不再画标号
+      const sp = makeNumLabel(rg['编号'], rg['中点'][0], yOf(rg), -rg['中点'][1])
+      sp.userData.railRow = rg   // 点标号删除时用
+      railLabels.add(sp)
     }
     railingGroups.length = 0
     window.__venaRailGroups = specRail
@@ -3902,6 +3924,39 @@ function buildYanpingComponents(spec, M) {
   g.add(railLabels)
   window.__venaRailGroups = specRail.length ? specRail : railingGroups.map(({ _at, ...rest }) => rest)
   console.log('[围栏编号] 共 ' + window.__venaRailGroups.length + ' 组' + (specRail.length ? '（规格统一编号）' : '（现场计算）'))
+
+  // 点编号删围栏：捕捉阶段拦下 pointerdown，命中标签就确认删除（删的是这一组：一个立杆 + 一段扶手）
+  if (specRail.length) {
+    if (!window.__venaRailDeleteBound) {
+      window.__venaRailDeleteBound = true
+      renderer.domElement.addEventListener('pointerdown', (ev) => {
+        if (!ypState || !ypState.railLabels || !ypState.railLabels.visible) return
+        const rect = renderer.domElement.getBoundingClientRect()
+        const ndc = new THREE.Vector2(((ev.clientX - rect.left) / rect.width) * 2 - 1,
+                                      -((ev.clientY - rect.top) / rect.height) * 2 + 1)
+        const rc = new THREE.Raycaster()
+        rc.setFromCamera(ndc, camera)
+        const hits = rc.intersectObjects(ypState.railLabels.children, false)
+        if (!hits.length) return
+        const row = hits[0].object.userData && hits[0].object.userData.railRow
+        if (!row || row['已删除']) return
+        if (!window.confirm('删除围栏 ' + row['编号'] + ' ？\n' + row['类型'] + ' · ' + row['宿主'] +
+                            ' 边' + row['边'] + ' 段' + row['段'] + ' · 长 ' + row['长_m'] + ' m')) return
+        const C2 = window.__venaSpec.园区['园区构件']
+        C2['围栏删除'] = Array.from(new Set([...(C2['围栏删除'] || []), row['编号']]))
+        for (const r of (C2['围栏编号'] || [])) if (r['编号'] === row['编号']) r['已删除'] = true
+        markDirty()
+        ev.stopPropagation(); ev.preventDefault()
+        rebuild(window.__venaSpec, currentSource).then(() => {
+          toast('已删除 ' + row['编号'] + '（' + row['宿主'] + ' 边' + row['边'] + ' 段' + row['段'] + '），点「☁ 存回服务器」同步到 JSON')
+          if (ypState && ypState.railLabels) {
+            ypState.railLabels.visible = true
+            const cb = $('chk-railnums'); if (cb) cb.checked = true
+          }
+        })
+      }, true)
+    }
+  }
   ypState = { group: g, meshes, objects, railLabels }
   return g
 }

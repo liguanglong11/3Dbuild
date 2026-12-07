@@ -145,13 +145,32 @@ def main():
     for pid, where, rec in removed:
         print("\n  - %s %s @ %s（用户删除）" % (pid, rec.get("名称") or rec.get("类型"), where))
 
-    if not (moved or added or removed):
+    # 围栏删除（页面点编号删掉的组）：单独一类改动，跟着 --apply 一起落盘
+    _u_fe = ((user.get("园区") or {}).get("园区构件") or {})
+    _dp0 = ROOT / "params" / "围栏删除.json"
+    _already = set(json.loads(_dp0.read_text(encoding="utf-8")).get("删除", [])) if _dp0.exists() else set()
+    _u_del = [x for x in (_u_fe.get("围栏删除") or []) if isinstance(x, str) and x not in _already]
+    if _u_del:
+        print("\n围栏删除：新增 %d 组（%s）" % (len(_u_del), ", ".join(_u_del[:12]) + ("…" if len(_u_del) > 12 else "")))
+
+    if not (moved or added or removed or _u_del):
         print("\n没有差异。")
         return
 
     if not args.apply:
         print("\n（未写文件；确认无误后加 --apply）")
         return
+
+    if _u_del:
+        _dp = ROOT / "params" / "围栏删除.json"
+        _cur = json.loads(_dp.read_text(encoding="utf-8")).get("删除", []) if _dp.exists() else []
+        _merged = sorted(set(_cur) | set(_u_del))
+        _dp.write_text(json.dumps({"删除": _merged}, ensure_ascii=False, indent=1), encoding="utf-8")
+        base.setdefault("园区", {}).setdefault("园区构件", {})["围栏删除"] = _merged
+        for _r in base["园区"]["园区构件"].get("围栏编号", []):
+            if _r.get("编号") in set(_merged):
+                _r["已删除"] = True
+        print("围栏删除：合并 %d 条（累计 %d）" % (len(_u_del), len(_merged)))
 
     # 1) 沉淀成覆盖层：重新导出时由 export_renderer_spec.py 盖回去（否则硬编码坐标会冲掉用户改动）
     ov = OV.load()

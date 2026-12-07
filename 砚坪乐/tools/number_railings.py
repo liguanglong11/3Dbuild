@@ -131,7 +131,7 @@ def stair_groups(spec):
 
 def terrace_glass_groups(spec):
     rows = []
-    for it in spec["园区"]["园区构件"].get("附加构件", []):
+    for idx, it in enumerate(spec["园区"]["园区构件"].get("附加构件", [])):
         if it.get("类型") != "box":
             continue
         if it.get("颜色", [])[:3] != [198, 212, 216]:
@@ -142,6 +142,7 @@ def terrace_glass_groups(spec):
             "类型": "露台玻璃栏板", "宿主": "Z09 屋面", "边": "-", "段": "-",
             "长_m": round(max(sx, sy), 2), "标高": round(z - sz / 2, 2),
             "中点": [round(x, 2), round(y, 2)], "高_m": round(sz, 2),
+            "附加索引": idx,
         })
     return rows
 

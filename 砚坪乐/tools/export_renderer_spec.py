@@ -686,7 +686,21 @@ def main():
     # 围栏统一编号（平台栏杆 + 露台玻璃栏板 + 楼梯扶手），写进规格供页面画标号
     try:
         from number_railings import attach as _attach_rails
-        print("围栏编号:", _attach_rails(p), "组")
+        n_rail = _attach_rails(p)
+        # 用户删掉的围栏组：编号保持稳定，只在清单里去掉、并把删除表写进规格
+        _delp = PROJ / "params" / "围栏删除.json"
+        _deleted = []
+        if _delp.exists():
+            _deleted = [x for x in (json.loads(_delp.read_text(encoding="utf-8")).get("删除") or []) if isinstance(x, str)]
+        if _deleted:
+            _sp = json.loads(p.read_text(encoding="utf-8"))
+            _sp["园区"]["园区构件"]["围栏删除"] = sorted(set(_deleted))
+            # 保留清单里的行（页面/同步要对位），只打已删除标记
+            for _r in _sp["园区"]["园区构件"]["围栏编号"]:
+                if _r["编号"] in set(_deleted):
+                    _r["已删除"] = True
+            p.write_text(json.dumps(_sp, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("围栏编号:", n_rail, "组", ("· 已删除 " + str(len(set(_deleted))) + " 组") if _deleted else "")
     except Exception as e:
         print("围栏编号失败:", e)
     print(p, f"{p.stat().st_size/1024:.0f} KB",
