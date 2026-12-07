@@ -15,10 +15,13 @@ if ! node regression/check_embedded_spec.mjs; then
 fi
 
 echo "② 部署"
-cp 发布/MAIBuild.html          "$DEST/MAIBuild.html"
-cp 发布/MAIBuild-vena.html     "$DEST/MAIBuild-vena.html"
-cp 发布/MAIBuild-yanping.html  "$DEST/MAIBuild-yanping.html"
-cp 发布/index.html             "$DEST/maibuild-index.html"
+cp 发布/MAIBuild.html "$DEST/MAIBuild.html"
+cp 发布/index.html    "$DEST/maibuild-index.html"
+cp 发布/manifest.json "$DEST/maibuild-manifest.json" 2>/dev/null || true
+while IFS= read -r key; do
+  [ -n "$key" ] || continue
+  [ -f "发布/MAIBuild-$key.html" ] && cp "发布/MAIBuild-$key.html" "$DEST/MAIBuild-$key.html"
+done < <(python3 -c "import json;[print(p['键']) for p in json.load(open('projects.json')).get('项目',[])]")
 rm -f "$DEST/MAIBuild-public.html"   # 旧名（公版曾用），已并入 MAIBuild.html
 
 echo "③ 落盘复核"
@@ -29,7 +32,7 @@ if grep -q 'id="yp-spec"' "$DEST/MAIBuild.html"; then
 else
   echo "  ✓ MAIBuild.html 是公版（无内嵌规格）"
 fi
-for pair in "MAIBuild-vena.html:项目产物/MAIBuild-vena.html" "MAIBuild-yanping.html:项目产物/MAIBuild-yanping.html"; do
+for pair in $(python3 -c "import json;[print('MAIBuild-%s.html:项目产物/MAIBuild-%s.html' % (p['键'], p['键'])) for p in json.load(open('projects.json')).get('项目',[])]"); do
   dst="${pair%%:*}"; src="${pair##*:}"
   if ! grep -q 'id="yp-spec"' "$DEST/$dst"; then
     echo "  ✗ $dst 没有内嵌规格（项目交付必须内嵌）"; fail=1
@@ -45,5 +48,8 @@ BASE="${PUBLIC_BASE:-https://fnos-nas-1-2.tail2b10a6.ts.net}"
 echo "④ 公网入口"
 echo "  落地页：  $BASE/maibuild-index.html"
 echo "  公版：    $BASE/MAIBuild.html"
-echo "  维纳乐园：$BASE/MAIBuild-vena.html"
-echo "  砚坪乐：  $BASE/MAIBuild-yanping.html"
+python3 -c "
+import json
+for p in json.load(open('projects.json')).get('项目', []):
+    print('  %-10s $BASE/MAIBuild-%s.html' % (p['名称'], p['键']))
+"
