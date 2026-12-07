@@ -5213,38 +5213,6 @@ function boot() {
   let spec = null
   try { spec = loadSpecFromEmbedded() } catch (e) { /* 无内嵌数据 */ }
   window.__venaEmbedded = spec
-  // 砚坪乐规格（含 园区构件）时自动加载，省一次点击
-  if (spec && spec.园区 && spec.园区['园区构件']) {
-    setTimeout(() => { rebuild(spec, '砚坪乐_渲染器规格.json') }, 60)
-  } else {
-    // 优先用内嵌规格（#yp-spec），否则回退到同目录 spec.json
-    setTimeout(async () => {
-      const el = document.getElementById('yp-spec')
-      if (el) {
-        try {
-          const j = JSON.parse(el.textContent)
-          if (j && j.园区) { await rebuild(j, '内嵌规格'); clearDirty(); return }
-        } catch (e) { console.error('[内嵌规格] 解析失败', e.message) }
-      }
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const ctrl = new AbortController()
-          const t = setTimeout(() => ctrl.abort(), 8000)
-          const r = await fetch('spec.json?v=' + Date.now(), { cache: 'no-store', signal: ctrl.signal })
-          clearTimeout(t)
-          if (r.ok) {
-            const j = await r.json()
-            if (j && j.园区) { await rebuild(j, 'spec.json'); clearDirty(); return }
-          }
-        } catch (e) { console.error('[自动加载] 失败', e && e.message ? e.message : e) }
-        if (attempt === 2) {
-          try { toast('规格加载失败，请强刷（Cmd+Shift+R）或手动打开 JSON') } catch (_) {}
-          try { const st = document.getElementById('status'); if (st) st.textContent = '规格加载失败 · 请强刷页面' } catch (_) {}
-        }
-        await new Promise((ok) => setTimeout(ok, 900))
-      }
-    }, 150)
-  }
   loadFurnishRules()
   loadAssetRegistry()
   $('status').textContent = '未加载 JSON · 请打开文件或拖入 .json'
