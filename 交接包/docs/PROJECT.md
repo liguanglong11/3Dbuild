@@ -212,3 +212,23 @@ bash regression/run_all.sh                   # 终验
 - 发布：`bash tools/publish_all.sh`（读 `projects.json`，一条命令全量重建 + 部署）
 - 服务端：`maicut/src/server/static.ts` 支持 gzip 直发与 ETag/304；新增文件名要先加进 `WEB_FILES` 白名单，改完重启 8902
 - 带宽：NAS 上行约 220 KB/s，首次下载 13–30s 是硬上限；再次打开走 304（0 字节）
+
+## 能力：版本对比（2026-12-07）
+
+`tools/spec_diff.mjs` — 两份项目规格 JSON 的差异报告，交付时回答"这一版改了什么"。
+
+```bash
+node tools/spec_diff.mjs <旧.json> <新.json>              # 文本报告
+node tools/spec_diff.mjs <旧.json> <新.json> --json       # 结构化（给程序用）
+node tools/spec_diff.mjs <旧.json> <新.json> --html=out.html  # 可交付的 HTML 报告
+node tools/spec_diff.mjs <旧.json> <新.json> --tol=0.05   # 位置容差（默认 5cm）
+```
+
+**匹配策略**（决定"移动"能否被识别，而不是"删一个加一个"）：
+- 建筑按 id；楼层按名称（缺省底标高）；房间按名称；摆件在**同一容器内按类型 + 就近位置**贪心配对
+- 配对成功但坐标差 > 容差 → 判定为「移动」并输出 Δ 距离；参数（长度/颜色/层数等）逐个比对
+- 覆盖：建筑/楼层/房间增删、房间尺寸与定位变化、摆件增删移与参数、园区摆件、材质表、场地、门窗记录条数
+
+**退出码**：0 有差异 · 3 无差异 · 2 参数错误（可直接用于 CI 判断"这一版到底改没改"）。
+
+实测：跨项目对比（维纳乐园 vs 砚坪乐）识别 402 处；合成改动（移一件 + 改房宽 + 删一件 + 加一件）4 处全部命中。
