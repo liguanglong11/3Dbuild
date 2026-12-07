@@ -110,7 +110,6 @@
     <button id="btn-teardown" title="改造视角：绿=可拆 · 红=承重（依据构件清单的 承重/可拆 标记）">🧱 可拆</button>
     <button id="btn-reset" title="回到初始视角">复位视角</button>
     <label class="chk"><input id="chk-labels" type="checkbox" checked>标注</label>
-    <label class="chk" title="围栏编号：一个立杆 + 一段扶手 = 一组"><input id="chk-railnums" type="checkbox">围栏编号</label>
   </span>
   <span class="grp">
     <button id="btn-explode" title="楼栋分层炸散：把当前楼栋的各层摊开，点某层楼板即可进入该层">🧨 炸散</button>
@@ -131402,7 +131401,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     // 会把它们抹成整屏雾（strength 0.02 即均值 +9；radius 0.0 与 0.3 结果完全相同）。参数解不掉，
     // 需先重做夜间光比。机制保留：__vena.fxTune({bloom:true, bloomClamp:1, bloomThreshold:0.8, bloomStrength:0.3})
     applyCeilEmissive(CEIL_EMIS_NIGHT) // 夜色：天棚不再自发光，只吃灯具直射
-    applyWindowGlow(1); applyWindowGlow(1) // 窗户点亮（两处调用点都覆盖）
+    applyWindowGlow(1) // 窗户点亮
     applyLampIntensity(NIGHT_LAMP_K) // 灯具照明降下来
     applyLampGlow(NIGHT_LAMP_EMIS_K) // 灯罩自发光提上去
     if (bloomClampPass) bloomClampPass.enabled = false
@@ -131417,6 +131416,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     applyCeilEmissive(CEIL_EMIS_DAY)
     applyLampIntensity(1)
     applyLampGlow(1)
+    applyWindowGlow(0) // 必须复位：否则先跑夜景再跑白天机位时窗户还亮着（机位顺序依赖的脏状态）
     if (bloomClampPass) bloomClampPass.enabled = false
     if (bloomPass) bloomPass.enabled = false
   }
@@ -132212,6 +132212,7 @@ function buildYanpingComponents(spec, M) {
   // 用户删掉的围栏组：编号清单里打 已删除 标记，这里按 (宿主|边|段) 反查
   const railRows = (C['围栏编号'] || [])
   const railRemoved = new Set(C['围栏删除'] || [])
+  const railWood = new Set(C['围栏木质'] || [])   // 这些组强制做木质（区域内原玻璃栏板）
   const railKeyToId = new Map()
   const extraRemoved = new Set()
   for (const r of railRows) {
@@ -132325,7 +132326,8 @@ function buildYanpingComponents(spec, M) {
           _at: [(xa + xb) / 2, (ya + yb) / 2, top + rh + 0.30],
         })
         const pw = r['立柱_m'] || 0.09
-        const isGlass = r['材质'] === 'glass'
+        const gid = railKeyToId.get(p.id + '|' + (i + 1) + '|' + (k + 1))
+        const isGlass = (r['材质'] === 'glass') && !(gid && railWood.has(gid))
         if (isGlass) {
           // 玻璃栏板：金属立柱 + 玻璃板 + 金属扶手
           ypBox(A.metal, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
@@ -132576,63 +132578,7 @@ function buildYanpingComponents(spec, M) {
     meshes[key] = mesh
     g.add(mesh)
   }
-  // —— 围栏编号图层（默认隐藏，工具栏「围栏编号」勾选显示；?railnums=1 自动开） ——
-  const railLabels = new THREE.Group()
-  railLabels.name = '围栏编号'
-  const specRail = (C['围栏编号'] || [])   // 导出时统一编号（平台栏杆 + 露台玻璃 + 楼梯扶手），与九宫格图纸同一套号
-  if (specRail.length) {
-    const yOf = (rg) => rg['标高'] + (rg['高_m'] || 1.05) + 0.30
-    for (const rg of specRail) {
-      if (rg['已删除']) continue   // 用户删掉的组不再画标号
-      const sp = makeNumLabel(rg['编号'], rg['中点'][0], yOf(rg), -rg['中点'][1])
-      sp.userData.railRow = rg   // 点标号删除时用
-      railLabels.add(sp)
-    }
-    railingGroups.length = 0
-    window.__venaRailGroups = specRail
-  } else {
-    for (const rg of railingGroups) {
-      railLabels.add(makeNumLabel(rg.id, rg._at[0], rg._at[2], -rg._at[1]))
-    }
-  }
-  railLabels.visible = false
-  g.add(railLabels)
-  window.__venaRailGroups = specRail.length ? specRail : railingGroups.map(({ _at, ...rest }) => rest)
-  console.log('[围栏编号] 共 ' + window.__venaRailGroups.length + ' 组' + (specRail.length ? '（规格统一编号）' : '（现场计算）'))
-
-  // 点编号删围栏：捕捉阶段拦下 pointerdown，命中标签就确认删除（删的是这一组：一个立杆 + 一段扶手）
-  if (specRail.length) {
-    if (!window.__venaRailDeleteBound) {
-      window.__venaRailDeleteBound = true
-      renderer.domElement.addEventListener('pointerdown', (ev) => {
-        if (!ypState || !ypState.railLabels || !ypState.railLabels.visible) return
-        const rect = renderer.domElement.getBoundingClientRect()
-        const ndc = new THREE.Vector2(((ev.clientX - rect.left) / rect.width) * 2 - 1,
-                                      -((ev.clientY - rect.top) / rect.height) * 2 + 1)
-        const rc = new THREE.Raycaster()
-        rc.setFromCamera(ndc, camera)
-        const hits = rc.intersectObjects(ypState.railLabels.children, false)
-        if (!hits.length) return
-        const row = hits[0].object.userData && hits[0].object.userData.railRow
-        if (!row || row['已删除']) return
-        if (!window.confirm('删除围栏 ' + row['编号'] + ' ？\n' + row['类型'] + ' · ' + row['宿主'] +
-                            ' 边' + row['边'] + ' 段' + row['段'] + ' · 长 ' + row['长_m'] + ' m')) return
-        const C2 = window.__venaSpec.园区['园区构件']
-        C2['围栏删除'] = Array.from(new Set([...(C2['围栏删除'] || []), row['编号']]))
-        for (const r of (C2['围栏编号'] || [])) if (r['编号'] === row['编号']) r['已删除'] = true
-        markDirty()
-        ev.stopPropagation(); ev.preventDefault()
-        rebuild(window.__venaSpec, currentSource).then(() => {
-          toast('已删除 ' + row['编号'] + '（' + row['宿主'] + ' 边' + row['边'] + ' 段' + row['段'] + '），点「☁ 存回服务器」同步到 JSON')
-          if (ypState && ypState.railLabels) {
-            ypState.railLabels.visible = true
-            const cb = $('chk-railnums'); if (cb) cb.checked = true
-          }
-        })
-      }, true)
-    }
-  }
-  ypState = { group: g, meshes, objects, railLabels }
+  ypState = { group: g, meshes, objects }
   return g
 }
 
@@ -132657,6 +132603,7 @@ const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100
 // 结构视图：只看柱梁墙 / 只显可拆墙。不改几何，只切 visible 与材质。
 const STRUCT_VIEW = { on: true, teardown: false }
 let STRUCT_MATS = null // createMaterials 里赋值（M 是局部变量，模块级拿不到）
+let LIGHTS = null      // { hemi, sun, hemiBase }：剖切模式提亮用
 function applyStructView() {
   const seen = typeof scene !== 'undefined' && scene
   if (!seen) return
@@ -132669,7 +132616,32 @@ function applyStructView() {
     else o.material = mat
   })
 }
+// 剖切模式：提亮环境光 + 隐藏屋盖，否则切开的室内是黑的、屋顶挡在上面看不见楼层
+function applySectionMode() {
+  if (!LIGHTS) return
+  LIGHTS.hemi.intensity = SECTION.on ? LIGHTS.hemiBase * 2.2 + 0.45 : LIGHTS.hemiBase
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.userData) return
+    const isRoof = ['roof', 'flat', 'container_roof'].includes(o.userData.part)
+    if (SECTION.on && isRoof && o.visible) { o.userData.__hidBySection = true; o.visible = false }
+    else if (!SECTION.on && o.userData.__hidBySection) { o.visible = true; delete o.userData.__hidBySection }
+  })
+  // 场地（草地/铺装/道路）在剖切里会被切成一大块空洞，直接整体隐藏，只留建筑剖面。
+  // 同理隐藏园区级摆件（树/路灯等），否则它们会悬空。
+  const hideIf = (o) => {
+    if (!o || !o.userData) return
+    if (SECTION.on && o.visible) { o.userData.__hidBySection = true; o.visible = false }
+    else if (!SECTION.on && o.userData.__hidBySection) { o.visible = true; delete o.userData.__hidBySection }
+  }
+  hideIf(scene.getObjectByName('场地'))
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.userData) return
+    const lvl = o.userData.loc && o.userData.loc.level
+    if (lvl === 'park') hideIf(o)
+  })
+}
 function applySection() {
+  applySectionMode()
   if (!SECTION.on) { renderer.clippingPlanes = []; return }
   // three 的裁剪语义：保留 n·p + c >= 0 的一侧。
   // 站点坐标 y 对应世界 z = -y，所以「沿 Z 切在 y=pos」= 世界 z 平面 z = -pos。
@@ -132788,6 +132760,7 @@ function buildScene(spec, glbMap) {
   sun.shadow.camera.top = 160; sun.shadow.camera.bottom = -160
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 500
   sun.shadow.camera.updateProjectionMatrix()
+  LIGHTS = { hemi, sun, hemiBase: hemi.intensity }
   sun.shadow.normalBias = 0.35 // 0.05 时楼层交界处会出现一条虚线状阴影 acne（楼板边缘在墙面上的自阴影）
   scene.add(hemi, sun, sun.target)
   curSun = sun; curHemi = hemi // 光线通道：日光预设/夜景模式需要句柄
@@ -132832,15 +132805,6 @@ function buildScene(spec, glbMap) {
   scene.add(labels)
   window.__venaLabels = labels
 
-  { // 围栏编号：勾选后显示 R01…，URL 带 ?railnums=1 时自动打开（截图/核对用）
-    const cb = $('chk-railnums')
-    if (cb) {
-      const on = new URLSearchParams(location.search).has('railnums')
-      cb.checked = on
-      cb.addEventListener('change', () => { if (ypState && ypState.railLabels) ypState.railLabels.visible = cb.checked })
-      if (ypState && ypState.railLabels) ypState.railLabels.visible = cb.checked
-    }
-  }
   buildLampLights(spec, FURNISH_RULES) // 光线通道：灯具真光源（可见性由聚焦层级+夜景模式控制）
   applyLightPreset(activeLightPreset) // 重建后恢复日光预设/夜景态
 

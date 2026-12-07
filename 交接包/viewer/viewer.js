@@ -2727,7 +2727,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     // 会把它们抹成整屏雾（strength 0.02 即均值 +9；radius 0.0 与 0.3 结果完全相同）。参数解不掉，
     // 需先重做夜间光比。机制保留：__vena.fxTune({bloom:true, bloomClamp:1, bloomThreshold:0.8, bloomStrength:0.3})
     applyCeilEmissive(CEIL_EMIS_NIGHT) // 夜色：天棚不再自发光，只吃灯具直射
-    applyWindowGlow(1); applyWindowGlow(1) // 窗户点亮（两处调用点都覆盖）
+    applyWindowGlow(1) // 窗户点亮
     applyLampIntensity(NIGHT_LAMP_K) // 灯具照明降下来
     applyLampGlow(NIGHT_LAMP_EMIS_K) // 灯罩自发光提上去
     if (bloomClampPass) bloomClampPass.enabled = false
@@ -2742,6 +2742,7 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     applyCeilEmissive(CEIL_EMIS_DAY)
     applyLampIntensity(1)
     applyLampGlow(1)
+    applyWindowGlow(0) // 必须复位：否则先跑夜景再跑白天机位时窗户还亮着（机位顺序依赖的脏状态）
     if (bloomClampPass) bloomClampPass.enabled = false
     if (bloomPass) bloomPass.enabled = false
   }
@@ -3928,6 +3929,7 @@ const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100
 // 结构视图：只看柱梁墙 / 只显可拆墙。不改几何，只切 visible 与材质。
 const STRUCT_VIEW = { on: true, teardown: false }
 let STRUCT_MATS = null // createMaterials 里赋值（M 是局部变量，模块级拿不到）
+let LIGHTS = null      // { hemi, sun, hemiBase }：剖切模式提亮用
 function applyStructView() {
   const seen = typeof scene !== 'undefined' && scene
   if (!seen) return
@@ -3940,7 +3942,32 @@ function applyStructView() {
     else o.material = mat
   })
 }
+// 剖切模式：提亮环境光 + 隐藏屋盖，否则切开的室内是黑的、屋顶挡在上面看不见楼层
+function applySectionMode() {
+  if (!LIGHTS) return
+  LIGHTS.hemi.intensity = SECTION.on ? LIGHTS.hemiBase * 2.2 + 0.45 : LIGHTS.hemiBase
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.userData) return
+    const isRoof = ['roof', 'flat', 'container_roof'].includes(o.userData.part)
+    if (SECTION.on && isRoof && o.visible) { o.userData.__hidBySection = true; o.visible = false }
+    else if (!SECTION.on && o.userData.__hidBySection) { o.visible = true; delete o.userData.__hidBySection }
+  })
+  // 场地（草地/铺装/道路）在剖切里会被切成一大块空洞，直接整体隐藏，只留建筑剖面。
+  // 同理隐藏园区级摆件（树/路灯等），否则它们会悬空。
+  const hideIf = (o) => {
+    if (!o || !o.userData) return
+    if (SECTION.on && o.visible) { o.userData.__hidBySection = true; o.visible = false }
+    else if (!SECTION.on && o.userData.__hidBySection) { o.visible = true; delete o.userData.__hidBySection }
+  }
+  hideIf(scene.getObjectByName('场地'))
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.userData) return
+    const lvl = o.userData.loc && o.userData.loc.level
+    if (lvl === 'park') hideIf(o)
+  })
+}
 function applySection() {
+  applySectionMode()
   if (!SECTION.on) { renderer.clippingPlanes = []; return }
   // three 的裁剪语义：保留 n·p + c >= 0 的一侧。
   // 站点坐标 y 对应世界 z = -y，所以「沿 Z 切在 y=pos」= 世界 z 平面 z = -pos。
@@ -4059,6 +4086,7 @@ function buildScene(spec, glbMap) {
   sun.shadow.camera.top = 160; sun.shadow.camera.bottom = -160
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 500
   sun.shadow.camera.updateProjectionMatrix()
+  LIGHTS = { hemi, sun, hemiBase: hemi.intensity }
   sun.shadow.normalBias = 0.35 // 0.05 时楼层交界处会出现一条虚线状阴影 acne（楼板边缘在墙面上的自阴影）
   scene.add(hemi, sun, sun.target)
   curSun = sun; curHemi = hemi // 光线通道：日光预设/夜景模式需要句柄
