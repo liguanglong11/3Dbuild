@@ -3901,63 +3901,7 @@ function buildYanpingComponents(spec, M) {
     meshes[key] = mesh
     g.add(mesh)
   }
-  // —— 围栏编号图层（默认隐藏，工具栏「围栏编号」勾选显示；?railnums=1 自动开） ——
-  const railLabels = new THREE.Group()
-  railLabels.name = '围栏编号'
-  const specRail = (C['围栏编号'] || [])   // 导出时统一编号（平台栏杆 + 露台玻璃 + 楼梯扶手），与九宫格图纸同一套号
-  if (specRail.length) {
-    const yOf = (rg) => rg['标高'] + (rg['高_m'] || 1.05) + 0.30
-    for (const rg of specRail) {
-      if (rg['已删除']) continue   // 用户删掉的组不再画标号
-      const sp = makeNumLabel(rg['编号'], rg['中点'][0], yOf(rg), -rg['中点'][1])
-      sp.userData.railRow = rg   // 点标号删除时用
-      railLabels.add(sp)
-    }
-    railingGroups.length = 0
-    window.__venaRailGroups = specRail
-  } else {
-    for (const rg of railingGroups) {
-      railLabels.add(makeNumLabel(rg.id, rg._at[0], rg._at[2], -rg._at[1]))
-    }
-  }
-  railLabels.visible = false
-  g.add(railLabels)
-  window.__venaRailGroups = specRail.length ? specRail : railingGroups.map(({ _at, ...rest }) => rest)
-  console.log('[围栏编号] 共 ' + window.__venaRailGroups.length + ' 组' + (specRail.length ? '（规格统一编号）' : '（现场计算）'))
-
-  // 点编号删围栏：捕捉阶段拦下 pointerdown，命中标签就确认删除（删的是这一组：一个立杆 + 一段扶手）
-  if (specRail.length) {
-    if (!window.__venaRailDeleteBound) {
-      window.__venaRailDeleteBound = true
-      renderer.domElement.addEventListener('pointerdown', (ev) => {
-        if (!ypState || !ypState.railLabels || !ypState.railLabels.visible) return
-        const rect = renderer.domElement.getBoundingClientRect()
-        const ndc = new THREE.Vector2(((ev.clientX - rect.left) / rect.width) * 2 - 1,
-                                      -((ev.clientY - rect.top) / rect.height) * 2 + 1)
-        const rc = new THREE.Raycaster()
-        rc.setFromCamera(ndc, camera)
-        const hits = rc.intersectObjects(ypState.railLabels.children, false)
-        if (!hits.length) return
-        const row = hits[0].object.userData && hits[0].object.userData.railRow
-        if (!row || row['已删除']) return
-        if (!window.confirm('删除围栏 ' + row['编号'] + ' ？\n' + row['类型'] + ' · ' + row['宿主'] +
-                            ' 边' + row['边'] + ' 段' + row['段'] + ' · 长 ' + row['长_m'] + ' m')) return
-        const C2 = window.__venaSpec.园区['园区构件']
-        C2['围栏删除'] = Array.from(new Set([...(C2['围栏删除'] || []), row['编号']]))
-        for (const r of (C2['围栏编号'] || [])) if (r['编号'] === row['编号']) r['已删除'] = true
-        markDirty()
-        ev.stopPropagation(); ev.preventDefault()
-        rebuild(window.__venaSpec, currentSource).then(() => {
-          toast('已删除 ' + row['编号'] + '（' + row['宿主'] + ' 边' + row['边'] + ' 段' + row['段'] + '），点「☁ 存回服务器」同步到 JSON')
-          if (ypState && ypState.railLabels) {
-            ypState.railLabels.visible = true
-            const cb = $('chk-railnums'); if (cb) cb.checked = true
-          }
-        })
-      }, true)
-    }
-  }
-  ypState = { group: g, meshes, objects, railLabels }
+  ypState = { group: g, meshes, objects }
   return g
 }
 
@@ -4157,15 +4101,6 @@ function buildScene(spec, glbMap) {
   scene.add(labels)
   window.__venaLabels = labels
 
-  { // 围栏编号：勾选后显示 R01…，URL 带 ?railnums=1 时自动打开（截图/核对用）
-    const cb = $('chk-railnums')
-    if (cb) {
-      const on = new URLSearchParams(location.search).has('railnums')
-      cb.checked = on
-      cb.addEventListener('change', () => { if (ypState && ypState.railLabels) ypState.railLabels.visible = cb.checked })
-      if (ypState && ypState.railLabels) ypState.railLabels.visible = cb.checked
-    }
-  }
   buildLampLights(spec, FURNISH_RULES) // 光线通道：灯具真光源（可见性由聚焦层级+夜景模式控制）
   applyLightPreset(activeLightPreset) // 重建后恢复日光预设/夜景态
 
