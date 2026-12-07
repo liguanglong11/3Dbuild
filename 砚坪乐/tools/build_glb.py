@@ -766,6 +766,93 @@ def main():
         nc2 = text_vox("文化行愈聚落", 0.17, L7 - 4.8, 12.62, 0.57, 0.010)
         print(f"招牌字方块: 主标 {nc1} / 副标 {nc2}")
 
+    # ================= Z06 南立面（西段）：游客中心标识 =================
+    z6 = next((q for q in zones["区块"] if q["id"] == "Z06"), None)
+    if z6 and len(z6["多边形_m"]) >= 3:
+        v6 = list(z6["多边形_m"])
+        # 取最南的一条边当立面基准线
+        best = None
+        for i in range(len(v6)):
+            a, b = v6[i], v6[(i + 1) % len(v6)]
+            if math.hypot(b[0] - a[0], b[1] - a[1]) < 5:   # 跳过退化/短边
+                continue
+            if best is None or (a[1] + b[1]) < best[0]:
+                best = ((a[1] + b[1]), a, b)
+        _, f0, f1 = best
+        L6 = math.hypot(f1[0] - f0[0], f1[1] - f0[1])
+        ux6, uy6 = (f1[0] - f0[0]) / L6, (f1[1] - f0[1]) / L6
+        nx6, ny6 = uy6, -ux6
+        if ny6 > 0:
+            nx6, ny6 = -nx6, -ny6
+        ang6 = math.atan2(uy6, ux6)
+        zt6 = float(zmap.get("Z06", 0))
+        sign_z = zt6 + 5.74                      # 窗带上方、檐口下沿那条墙面（照片里标识就在这段）
+        sign_u = L6 * 0.30                       # 南立面偏西段
+
+        def face_pt(u, n, z):
+            return (f0[0] + ux6 * u + nx6 * n, f0[1] + uy6 * u + ny6 * n, z)
+
+        def face_box(u0, u1, n0, n1, z0, z1, col):
+            cx, cy, _ = face_pt((u0 + u1) / 2, (n0 + n1) / 2, (z0 + z1) / 2)
+            m = trimesh.creation.box(extents=[abs(u1 - u0), abs(n1 - n0), max(0.01, z1 - z0)])
+            if abs(ang6) > 1e-6:
+                m.apply_transform(trimesh.transformations.rotation_matrix(ang6, [0, 0, 1]))
+            m.apply_translation([cx, cy, (z0 + z1) / 2])
+            m.visual.face_colors = col
+            meshes.append(m)
+            EXTRA.append({"类型": "box", "中心": [round(cx, 3), round(cy, 3), round((z0 + z1) / 2, 3)],
+                          "尺寸": [round(abs(u1 - u0), 3), round(abs(n1 - n0), 3), round(max(0.01, z1 - z0), 3)],
+                          "偏航": round(ang6, 4), "颜色": list(col)})
+
+        # 蓝色信息圆盘（12 边形棱柱）+ 白色 i
+        disc_c = face_pt(sign_u - 1.85, 0.14, sign_z)
+        R = 0.19
+        verts = []
+        for k in range(12):
+            a = 2 * math.pi * k / 12
+            verts.append([disc_c[0] + math.cos(a) * R * ux6 + math.sin(a) * R * nx6,
+                          disc_c[1] + math.cos(a) * R * uy6 + math.sin(a) * R * ny6,
+                          disc_c[2] + math.sin(a) * R])
+        # 拉成薄饼：前后面各一圈
+        vs = [[v[0] + nx6 * 0.03, v[1] + ny6 * 0.03, v[2]] for v in verts] + \
+             [[v[0] - nx6 * 0.03, v[1] - ny6 * 0.03, v[2]] for v in verts]
+        faces = []
+        for k in range(12):
+            k2 = (k + 1) % 12
+            faces += [[k, k2, 12 + k2], [k, 12 + k2, 12 + k]]
+        faces += [[list(range(11, -1, -1))], [list(range(12, 24))]]
+        faces = [f for grp in faces for f in ([grp] if isinstance(grp[0], int) else grp)]
+        EXTRA.append({"类型": "prism", "顶点": [[round(v, 3) for v in q] for q in vs],
+                      "面": faces, "颜色": [40, 110, 205, 255]})
+        face_box(sign_u - 1.86, sign_u - 1.84, 0.13, 0.17, sign_z - 0.10, sign_z + 0.10, [245, 245, 242, 255])  # i 竖
+        face_box(sign_u - 1.90, sign_u - 1.80, 0.13, 0.17, sign_z + 0.15, sign_z + 0.20, [245, 245, 242, 255])  # i 点
+
+        # 白色字「游客中心」
+        from PIL import Image as _Im, ImageDraw as _ImD, ImageFont as _ImF
+        FONT6 = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
+        for k, ch in enumerate("游客中心"):
+            hpx = 84
+            font = _ImF.truetype(FONT6, hpx)
+            bb = font.getbbox(ch)
+            imgW = bb[2] - bb[0] + 8
+            imgH = bb[3] - bb[1] + 8
+            im = _Im.new("L", (imgW, imgH), 0)
+            _ImD.Draw(im).text((4 - bb[0], 4 - bb[1]), ch, fill=255, font=font)
+            Hm = 0.30
+            px = Hm / imgH
+            u0 = sign_u - 1.35 + k * (imgW * px + 0.07)
+            stride = 5                      # 5 px 一个方块（≈3.4 cm），控制附加构件数量
+            for j in range(imgH):
+                for i in range(imgW):
+                    if stride > 1 and (i % stride or j % stride):
+                        continue
+                    if im.getpixel((i, j)) < 128:
+                        continue
+                    uu = u0 + i * px
+                    zz = sign_z - Hm / 2 + (imgH - 1 - j) * px
+                    face_box(uu, uu + px * stride, 0.12, 0.17, zz, zz + px * stride, [246, 246, 244, 255])
+        print("Z06 南立面：游客中心标识（圆盘 + 四字）")
+
     # ================= Z09 屋顶露台 + 玻璃围栏 =================
     z9 = next((q for q in zones["区块"] if q["id"] == "Z09"), None)
     if z9:
