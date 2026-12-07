@@ -89,6 +89,7 @@
 </style>
 </head>
 <body>
+
 <div id="toolbar">
   <span class="grp">
     <button id="btn-open">打开 JSON…</button>
@@ -130506,6 +130507,12 @@ const PROP_GENS = [
       const L = p.长_m, W = p.宽_m, H = 0.42, parts = []
       parts.push({ geom: pkbox(L, 0.09, W, 0, H - 0.045, 0, 0.02), mat: PM.wood })
       for (const sx of [1, -1]) parts.push({ geom: pkbox(0.08, H - 0.09, W - 0.06, sx * (L / 2 - 0.08), (H - 0.09) / 2, 0, 0.014), mat: PM.woodDark })
+      // 下层板：茶几不再是"一块板两条腿"，近景有层次
+      parts.push({ geom: pkbox(L - 0.22, 0.05, W - 0.12, 0, 0.14, 0, 0.012), mat: PM.woodDark })
+      // 底部四脚垫
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        parts.push({ geom: pkbox(0.07, 0.04, 0.07, sx * (L / 2 - 0.09), 0.02, sz * (W / 2 - 0.06), 0.008), mat: PM.woodDark })
+      }
       return parts
     },
   },
@@ -130521,6 +130528,19 @@ const PROP_GENS = [
       parts.push({ geom: pbox(L, bt, b, 0, 0.03, -(W / 2 - b / 2)), mat: PM.kayFabric })
       parts.push({ geom: pbox(b, bt, W - 2 * b, L / 2 - b / 2, 0.03, 0), mat: PM.kayFabric })
       parts.push({ geom: pbox(b, bt, W - 2 * b, -(L / 2 - b / 2), 0.03, 0), mat: PM.kayFabric })
+      // 内圈色块：让毯面不是一整片平色（比包边略暗一档）
+      const ib = b * 1.9
+      if (L > ib * 2.6 && W > ib * 2.6) {
+        parts.push({ geom: pbox(L - ib * 2, 0.006, W - ib * 2, 0, 0.028, 0), mat: PM.kayFabric })
+      }
+      // 两端流苏：细密小条，只在毯宽方向两端
+      const n = Math.max(6, Math.min(18, Math.round(W / 0.11)))
+      for (const sx of [1, -1]) {
+        for (let i = 0; i < n; i++) {
+          const z = -W / 2 + (W / n) * (i + 0.5)
+          parts.push({ geom: pbox(0.06, 0.012, 0.035, sx * (L / 2 + 0.03), 0.012, z), mat: PM.kayCream })
+        }
+      }
       return parts
     },
   },
@@ -133857,6 +133877,16 @@ function boot() {
   let spec = null
   try { spec = loadSpecFromEmbedded() } catch (e) { /* 无内嵌数据 */ }
   window.__venaEmbedded = spec
+  // 构建时注入的园区规格（--spec=…）：直接加载
+  {
+    const el = document.getElementById('yp-spec')
+    if (el) {
+      try {
+        const j = JSON.parse(el.textContent)
+        if (j && j.园区) setTimeout(() => rebuild(j, '内嵌规格'), 80)
+      } catch (e) { console.error('[内嵌规格] 解析失败', e.message) }
+    }
+  }
   loadFurnishRules()
   loadAssetRegistry()
   $('status').textContent = '未加载 JSON · 请打开文件或拖入 .json'

@@ -1,6 +1,7 @@
 // 构建单文件离线渲染器：内联 three.js（core+module 拼接去 ESM 壳）+ 园区 JSON + 渲染器源码。
 // 产物：工作区根目录 MAIBuild.html（双击即开，无需联网/服务/AI）。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, posix } from 'node:path'
 
@@ -200,6 +201,9 @@ const parkIife = 'window.ParkTools = (function () {\n'
 
 // ---- 数据与渲染器源码 ----
 const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
+// --spec=路径：把外部规格作为「内嵌规格」写进产物（数据仍是 JSON，构建时注入）
+const specArg = process.argv.find((a) => a.startsWith('--spec='))
+const inlineSpec = specArg ? readFileSync(resolve(specArg.slice('--spec='.length)), 'utf8') : null
 const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
 
 for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['schedule', scheduleIife], ['audit', auditIife], ['park-tools', parkIife], ['addons', addonsIife]]) {
@@ -297,6 +301,7 @@ const html = `<!DOCTYPE html>
 </style>
 </head>
 <body>
+${inlineSpec ? '<script id="yp-spec" type="application/json">\n' + inlineSpec.replace(/<\/script>/gi, '<\\/script>') + '\n</script>' : ''}
 <div id="toolbar">
   <span class="grp">
     <button id="btn-open">打开 JSON…</button>
