@@ -1730,13 +1730,40 @@ const PROP_GENS = [
     params: [{ k: '长度_m', label: '长度 m', def: 4.2, min: 3, max: 6, step: 0.1 }, { k: '颜色', label: '颜色', def: '红', options: ['红', '黄', '蓝', '绿', '白', '黑'] }],
     defSize: 1.9,
     build(p, PM) {
+      // 三段式车身（机盖 / 座舱 / 行李厢）+ 前后风挡 + 灯组 + 保险杠 + 轮毂
       const L = p.长度_m, w = L * 0.42, col = PM['plastic' + (p.颜色 || '红')] || PM.plasticRed, parts = []
-      parts.push({ geom: pbox(L * 0.92, 0.5, w, 0, 0.48, 0), mat: col })
-      parts.push({ geom: pbox(L * 0.48, 0.38, w * 0.84, -L * 0.02, 0.92, 0), mat: PM.glass })
+      // 车身离地：y0 = 车身底，轮心更低 → 轮子下半截露在车身外（否则像陷进车壳）
+      const bodyH = 0.40, y0 = 0.40
+      parts.push({ geom: pbox(L * 0.9, bodyH, w, 0, y0 + bodyH / 2, 0), mat: col })          // 车身
+      parts.push({ geom: pbox(L * 0.26, 0.09, w * 0.94, L * 0.30, y0 + bodyH + 0.045, 0), mat: col }) // 机盖
+      parts.push({ geom: pbox(L * 0.22, 0.09, w * 0.94, -L * 0.32, y0 + bodyH + 0.045, 0), mat: col }) // 行李厢
+      const cabL = L * 0.42, cabH = 0.36, cabY = y0 + bodyH + 0.03
+      parts.push({ geom: pbox(cabL, cabH, w * 0.86, -L * 0.02, cabY + cabH / 2, 0), mat: col })      // 座舱体
+      // 侧窗：比座舱窄 2cm、高度居中偏上，不凸出车体
+      parts.push({ geom: pbox(cabL * 0.92, cabH * 0.55, w * 0.88, -L * 0.02, cabY + cabH * 0.50, 0), mat: PM.glass })
+      // 前后风挡：斜置薄板
+      for (const sx of [1, -1]) {
+        const g = pbox(0.045, cabH * 0.60, w * 0.80, 0, 0, 0)
+        g.rotateZ(sx * 0.55)
+        g.translate(sx * cabL * 0.47, cabY + cabH * 0.55, 0)
+        parts.push({ geom: g, mat: PM.glass })
+      }
+      // 灯组（前白后红）
+      for (const sz of [1, -1]) {
+        parts.push({ geom: pbox(0.06, 0.11, 0.18, L * 0.45, y0 + 0.16, sz * w * 0.32), mat: PM.white })
+        parts.push({ geom: pbox(0.05, 0.10, 0.16, -L * 0.45, y0 + 0.18, sz * w * 0.32), mat: PM.plasticRed })
+      }
+      // 保险杠
+      parts.push({ geom: pbox(0.10, 0.14, w * 0.98, L * 0.46, y0 - 0.02, 0), mat: PM.metalDark })
+      parts.push({ geom: pbox(0.10, 0.14, w * 0.98, -L * 0.46, y0 - 0.02, 0), mat: PM.metalDark })
+      // 车轮：轮心 0.30、半径 0.30 → 露出车身下沿；轮面与车侧齐平略外凸
       for (const sx of [1, -1]) for (const sz of [1, -1]) {
-        const g = pcyl(0.26, 0.26, 0.22, 0, 0, 0, 14); g.rotateX(Math.PI / 2)
-        g.translate(sx * L * 0.3, 0.26, sz * (w / 2 - 0.04))
+        const g = pcyl(0.30, 0.30, 0.20, 0, 0, 0, 14); g.rotateX(Math.PI / 2)
+        g.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.06))
         parts.push({ geom: g, mat: PM.tire })
+        const hub = pcyl(0.14, 0.14, 0.215, 0, 0, 0, 10); hub.rotateX(Math.PI / 2)
+        hub.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.06))
+        parts.push({ geom: hub, mat: PM.metalGalv })
       }
       return parts
     },
