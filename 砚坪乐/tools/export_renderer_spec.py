@@ -9,6 +9,7 @@
   门窗.记录[], 材质表
 """
 import json
+import math
 from pathlib import Path
 
 PROJ = Path(__file__).resolve().parents[1]
@@ -38,6 +39,12 @@ def bbox(poly):
 
 def main():
     zones = load(OUT / "site_zones.json")["区块"]
+    ov_path = PROJ / "params" / "建筑轮廓覆盖.json"
+    if ov_path.exists():
+        ov = load(ov_path)
+        for z in zones:
+            if isinstance(ov.get(z["id"]), list):
+                z["多边形_m"] = ov[z["id"]]
     zmap = load(OUT / "zmap.json")
     mblocks = load(PROJ / "params" / "山地分块.json")["块"]
     tpl = load(TPL)
@@ -88,9 +95,9 @@ def main():
             "层数": floors,
             "墙底标高_m": round(base, 2),
             "檐口标高_m": round(base + floors * 3.0, 2),
-            "墙身材质": "light",
+            "墙身材质": ("wood" if z["id"] == "Z06" else "light"),
             "未录入立面": "实墙（不允许擅自增加门窗）",
-            "屋面": {"形式": "flat", "挑檐_m": 0.10, "屋面板厚_m": 0.15},
+            "屋面": {"形式": "none", "挑檐_m": 0.0, "屋面板厚_m": 0.01},
             "依据与置信度": {"依据": "砚坪乐 CAD + 用户给定标高", "置信度": "中"},
             "楼层": [],
         }
@@ -129,17 +136,42 @@ def main():
             continue
         comp_plat.append({"id": z["id"], "名称": z["标签"], "标高": round(top, 2),
                           "poly": poly, "板厚_m": 0.10, "材质": "wood",
+                          "面层颜色": ([214, 200, 176] if z["id"] == "Z04" else None),
+                          "支撑": ("墙" if z["id"] == "Z04" else "柱"),
+                          "墙厚_m": 0.35,
                           "支柱": {"截面_m": 0.15, "间距_m": 1.5},
                           "栏杆": {"高_m": 1.05, "立柱_m": 0.09, "间距_m": 1.4,
+                               "材质": ("glass" if z["id"] == "Z04" else "wood"),
                                    "扶手": [0.09, 0.05], "中横档": [0.04, 0.04], "中横档高_m": 0.48}})
 
     # 楼梯构件
+    # 楼梯端点吸附到平台边界，避免楼梯与平台之间出现断点
+    from shapely.geometry import Polygon as _SP, Point as _SPt
+    from shapely.ops import nearest_points as _np
+    zpoly = {}
+    for z in zones:
+        if len(z["多边形_m"]) >= 3:
+            pg = _SP(z["多边形_m"])
+            if not pg.is_valid:
+                pg = pg.buffer(0)
+            zpoly[z["id"]] = pg
+
+    def snap(pt, zid):
+        pg = zpoly.get(zid)
+        if pg is None or pg.is_empty:
+            return pt
+        q = _np(pg.boundary, _SPt(pt))[0]
+        return (q.x, q.y)
+
     comp_stair = []
     for st in load(OUT / "stairs.json")["楼梯"]:
         za = zmap.get(st["A端"]["id"]); zb = zmap.get(st["B端"]["id"])
         if za is None or zb is None:
             continue
-        path = st.get("路径") or [st["端点A"], st["端点B"]]
+        path = list(st.get("路径") or [st["端点A"], st["端点B"]])
+        if path:
+            path[0] = snap(path[0], st["A端"]["id"])
+            path[-1] = snap(path[-1], st["B端"]["id"])
         comp_stair.append({"id": st["id"], "名称": st["id"],
                            "路径": [[round(x - CX, 3), round(y - CY, 3)] for x, y in path],
                            "踏步数": st["踏步数"], "宽_m": st["宽_m"],
@@ -184,10 +216,405 @@ def main():
             "摆件": [],
         },
         "门窗": {"记录": []},
-        "材质表": tpl["材质表"],
+        "材质表": {**tpl["材质表"], "wood": {"名称": "深红木墙板", "颜色": "#6E3B33", "粗糙度": 0.86, "金属度": 0.0}},
         "数据来源与置信度": {"说明": "砚坪乐项目导出；平台/楼梯/栏杆暂未进入该渲染器"},
         "摆件模板库": {},
     }
+    # 立面容细（Z07 窗/招牌/屋面等），平移到场地中心
+    fe_path = OUT / "立面构件.json"
+    if fe_path.exists():
+        fe = json.loads(fe_path.read_text(encoding="utf-8"))
+        for it in fe:
+            if it["类型"] == "box":
+                it["中心"] = [round(it["中心"][0] - CX, 3), round(it["中心"][1] - CY, 3), it["中心"][2]]
+            elif it["类型"] == "prism":
+                it["顶点"] = [[round(v[0] - CX, 3), round(v[1] - CY, 3), v[2]] for v in it["顶点"]]
+        # Z06 门廊 + 二层窗（按照片）
+        z6 = next((q for q in zones if q["id"] == "Z06"), None)
+        if z6:
+            from shapely.geometry import Polygon as _P6
+            p6 = _P6(z6["多边形_m"])
+            if not p6.is_valid:
+                p6 = p6.buffer(0)
+            cs = list(p6.exterior.coords)[:-1]
+            best = None
+            for i in range(len(cs)):
+                a, b = cs[i], cs[(i + 1) % len(cs)]
+                L = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+                if L < 6:
+                    continue
+                if best is None or (a[1] + b[1]) < best[0]:
+                    best = ((a[1] + b[1]), a, b, L)
+            _, c0, c1, L6 = best
+            ux6, uy6 = (c1[0] - c0[0]) / L6, (c1[1] - c0[1]) / L6
+            nx6, ny6 = uy6, -ux6          # 朝南
+            base6 = float(zmap.get("Z04", 0))
+            por = 1.25                    # 门廊进深
+            kw = 0.44                     # 柱径（方柱近似）
+            ncol = max(3, int(L6 / 4.0))
+            for k in range(ncol + 1):
+                u = 0.8 + (L6 - 1.6) * k / ncol
+                cx = c0[0] + ux6 * u + nx6 * por
+                cy = c0[1] + uy6 * u + ny6 * por
+                fe.append({"类型": "box", "中心": [round(cx - CX, 3), round(cy - CY, 3), round(base6 + 1.5, 3)],
+                           "尺寸": [kw, kw, 3.0], "偏航": round(math.atan2(uy6, ux6), 4),
+                           "颜色": [226, 222, 212, 255]})
+            # 柱础
+            for k in range(ncol + 1):
+                u = 0.8 + (L6 - 1.6) * k / ncol
+                cx = c0[0] + ux6 * u + nx6 * por
+                cy = c0[1] + uy6 * u + ny6 * por
+                fe.append({"类型": "box", "中心": [round(cx - CX, 3), round(cy - CY, 3), round(base6 + 0.3, 3)],
+                           "尺寸": [kw * 1.25, kw * 1.25, 0.6], "偏航": round(math.atan2(uy6, ux6), 4),
+                           "颜色": [226, 222, 212, 255]})
+            # 门廊雨棚（一层顶）
+            mx = (c0[0] + c1[0]) / 2 + nx6 * (por / 2)
+            my = (c0[1] + c1[1]) / 2 + ny6 * (por / 2)
+            fe.append({"类型": "box", "中心": [round(mx - CX, 3), round(my - CY, 3), round(base6 + 3.0 + 0.15, 3)],
+                       "尺寸": [round(L6 - 1.4, 3), por, 0.18],
+                       "偏航": round(math.atan2(uy6, ux6), 4), "颜色": [206, 200, 190, 255]})
+            # 二层白框窗（每 3.6 m 一扇）
+            nwin = max(3, int(L6 / 3.6))
+            for k in range(nwin):
+                u = 1.6 + (L6 - 3.2) * (k + 0.5) / nwin
+                cx = c0[0] + ux6 * u + nx6 * 0.06
+                cy = c0[1] + uy6 * u + ny6 * 0.06
+                yaw6 = round(math.atan2(uy6, ux6), 4)
+                fe.append({"类型": "box", "中心": [round(cx - CX, 3), round(cy - CY, 3), round(base6 + 4.75, 3)],
+                           "尺寸": [1.1, 0.10, 1.7], "偏航": yaw6, "颜色": [240, 238, 232, 255]})
+                fe.append({"类型": "box", "中心": [round(cx - CX, 3), round(cy - CY, 3), round(base6 + 4.75, 3)],
+                           "尺寸": [0.86, 0.06, 1.46], "偏航": yaw6, "颜色": [70, 74, 78, 255]})
+            # 异形多坡屋顶：主体四坡（hip）+ 两个南向交叉山墙（多坡）
+            eave6 = base6 + 2 * 3.0
+            ridge6 = eave6 + 2.4
+            ov6 = 0.6
+            D6 = 0.0
+            for q in cs:
+                dn = (q[0] - c0[0]) * nx6 + (q[1] - c0[1]) * ny6
+                D6 = max(D6, -dn)
+            D6 = max(6.0, D6)
+
+            def P6(u, n, z):
+                return [round(c0[0] + ux6 * u + nx6 * n - CX, 3),
+                        round(c0[1] + uy6 * u + ny6 * n - CY, 3), round(z, 3)]
+
+            hip = D6 / 2
+            v0 = P6(-ov6, ov6, eave6); v1 = P6(-ov6, -(D6 + ov6), eave6)
+            v2 = P6(L6 + ov6, ov6, eave6); v3 = P6(L6 + ov6, -(D6 + ov6), eave6)
+            r0 = P6(hip, -D6 / 2, ridge6); r1 = P6(L6 - hip, -D6 / 2, ridge6)
+            fe.append({"类型": "prism",
+                       "顶点": [v0, v1, v2, v3, r0, r1],
+                       "面": [[0, 2, 5], [0, 5, 4], [1, 4, 5], [1, 5, 3], [0, 4, 1], [2, 3, 5]],
+                       "颜色": [150, 150, 150, 255]})
+            print(f"Z06 门廊: {ncol + 1} 柱 / {nwin} 窗 / 四坡")
+
+        # ---- Z07 西山墙：二层阳台（玻璃栏板）+ 山墙大窗 ----
+        z7 = next((q for q in zones if q["id"] == "Z07"), None)
+        if z7:
+            from shapely.geometry import Polygon as _P7
+            p7 = _P7(z7["多边形_m"])
+            if not p7.is_valid:
+                p7 = p7.buffer(0)
+            cs7 = list(p7.exterior.coords)[:-1]
+            west = None
+            for i in range(len(cs7)):
+                a, b = cs7[i], cs7[(i + 1) % len(cs7)]
+                if west is None or (a[0] + b[0]) < west[0]:
+                    west = ((a[0] + b[0]), a, b)
+            _, a, b = west
+            Lw = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+            ux7, uy7 = (b[0] - a[0]) / Lw, (b[1] - a[1]) / Lw
+            nx7, ny7 = -uy7, ux7          # 朝西
+            if nx7 > 0:
+                nx7, ny7 = -nx7, -ny7
+            base7 = float(zmap.get("Z04", 0))
+            z2 = base7 + 3.0              # 9.30 露台/二层楼面
+            yaw7 = round(math.atan2(uy7, ux7) + math.pi / 2, 4)
+
+            def P7(u, n, z):
+                return [round(a[0] + ux7 * u + nx7 * n - CX, 3),
+                        round(a[1] + uy7 * u + ny7 * n - CY, 3), round(z, 3)]
+
+            # 阳台板（挑出 1.6 m，宽 4.2 m，居中）
+            um = Lw / 2
+            fe.append({"类型": "prism",
+                       "顶点": [P7(um - 2.1, 0.02, z2), P7(um + 2.1, 0.02, z2),
+                                P7(um + 2.1, 1.62, z2), P7(um - 2.1, 1.62, z2),
+                                P7(um - 2.1, 0.02, z2 + 0.12), P7(um + 2.1, 0.02, z2 + 0.12),
+                                P7(um + 2.1, 1.62, z2 + 0.12), P7(um - 2.1, 1.62, z2 + 0.12)],
+                       "面": [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], [0, 4, 5], [0, 5, 1],
+                              [1, 5, 6], [1, 6, 2], [2, 6, 7], [2, 7, 3], [3, 7, 4], [3, 4, 0]],
+                       "颜色": [232, 228, 218, 255]})
+            # 阳台玻璃栏板（三面）
+            fe.append({"类型": "box", "中心": [0, 0, 0], "尺寸": [0, 0, 0], "偏航": 0.0, "颜色": [176, 206, 220, 120],
+                       "_skip": True})
+            fe.pop()
+            for (u0, n0), (u1, n1) in (((um - 2.1, 1.60), (um + 2.1, 1.60)),
+                                        ((um - 2.1, 0.05), (um - 2.1, 1.60)),
+                                        ((um + 2.1, 0.05), (um + 2.1, 1.60))):
+                mx = (u0 + u1) / 2; mn = (n0 + n1) / 2
+                du = u1 - u0; dn = n1 - n0
+                LL = (du * du + dn * dn) ** 0.5
+                yaw = round(math.atan2(uy7 * du + ny7 * dn, ux7 * du + nx7 * dn), 4)
+                fe.append({"类型": "box", "中心": P7(mx, mn, z2 + 0.62),
+                           "尺寸": [round(max(0.2, LL - 0.06), 3), 0.02, 1.0], "偏航": yaw,
+                           "颜色": [176, 206, 220, 120]})
+                fe.append({"类型": "box", "中心": P7(mx, mn, z2 + 1.14),
+                           "尺寸": [round(max(0.2, LL), 3), 0.05, 0.05], "偏航": yaw,
+                           "颜色": [170, 176, 182, 255]})
+            # 山墙大窗（二层）
+            fe.append({"类型": "box", "中心": P7(um, 0.06, z2 + 1.5),
+                       "尺寸": [2.6, 0.10, 1.8], "偏航": yaw7, "颜色": [240, 238, 232, 255]})
+            fe.append({"类型": "box", "中心": P7(um, 0.06, z2 + 1.5),
+                       "尺寸": [2.3, 0.06, 1.55], "偏航": yaw7, "颜色": [70, 74, 78, 255]})
+            print("Z07 西山墙: 阳台 + 大窗")
+
+        # ---- Z09 一层南立面：通高玻璃店面 ----
+        z9 = next((q for q in zones if q["id"] == "Z09"), None)
+        if z9:
+            from shapely.geometry import Polygon as _P9
+            p9 = _P9(z9["多边形_m"])
+            if not p9.is_valid:
+                p9 = p9.buffer(0)
+            cs9 = list(p9.exterior.coords)[:-1]
+            best9 = None
+            for i in range(len(cs9)):
+                a, b = cs9[i], cs9[(i + 1) % len(cs9)]
+                L = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+                if L < 5:
+                    continue
+                if best9 is None or (a[1] + b[1]) < best9[0]:
+                    best9 = ((a[1] + b[1]), a, b, L)
+            _, a, b, L9 = best9
+            ux9, uy9 = (b[0] - a[0]) / L9, (b[1] - a[1]) / L9
+            nx9, ny9 = uy9, -ux9
+            base9 = float(zmap.get("Z04", 0))
+            yaw9 = round(math.atan2(uy9, ux9), 4)
+
+            def P9(u, n, z):
+                return [round(a[0] + ux9 * u + nx9 * n - CX, 3),
+                        round(a[1] + uy9 * u + ny9 * n - CY, 3), round(z, 3)]
+
+            nseg = 9
+            for k in range(nseg):
+                u0 = 0.6 + (L9 - 1.2) * k / nseg
+                u1 = 0.6 + (L9 - 1.2) * (k + 1) / nseg
+                fe.append({"类型": "box", "中心": P9((u0 + u1) / 2, 0.05, base9 + 1.55),
+                           "尺寸": [round(u1 - u0 - 0.12, 3), 0.06, 2.6], "偏航": yaw9,
+                           "颜色": [116, 152, 172, 235]})
+                fe.append({"类型": "box", "中心": P9(u0, 0.03, base9 + 1.55),
+                           "尺寸": [0.09, 0.10, 2.7], "偏航": yaw9, "颜色": [58, 56, 52, 255]})
+            fe.append({"类型": "box", "中心": P9(L9 / 2, 0.04, base9 + 0.10),
+                       "尺寸": [round(L9 - 1.0, 3), 0.14, 0.20], "偏航": yaw9, "颜色": [70, 74, 78, 255]})
+            print(f"Z09 一层玻璃: {nseg} 段")
+
+        # ---- 墙面横向分缝（清水混凝土模板缝，每 0.6 m 一道）+ 天沟 + 陈设 ----
+        def south_edge_of(zid):
+            z = next((q for q in zones if q["id"] == zid), None)
+            if z is None or len(z["多边形_m"]) < 3:
+                return None
+            cs = list(_SP(z["多边形_m"]).exterior.coords)[:-1]
+            best = None
+            for i in range(len(cs)):
+                a, b = cs[i], cs[(i + 1) % len(cs)]
+                L = math.hypot(b[0] - a[0], b[1] - a[1])
+                if L < 5:
+                    continue
+                if best is None or (a[1] + b[1]) < best[0]:
+                    best = ((a[1] + b[1]), a, b, L)
+            if best is None:
+                return None
+            _, a, b, L = best
+            ux = (b[0] - a[0]) / L; uy = (b[1] - a[1]) / L
+            nx, ny = uy, -ux
+            return a, ux, uy, nx, ny, L
+
+        joint_col = [198, 194, 188, 255]
+        for zid, floors in (("Z06", 2), ("Z07", 3), ("Z09", 1)):
+            se = south_edge_of(zid)
+            if not se:
+                continue
+            a, ux, uy, nx, ny, L = se
+            base = float(zmap.get("Z04", 0))
+            top = base + floors * 3.0
+            zz = base + 0.6
+            n_j = 0
+            while zz < top - 0.25:
+                fe.append({"类型": "box",
+                           "中心": [round(a[0] + ux * (L / 2) - CX, 3),
+                                    round(a[1] + uy * (L / 2) - CY, 3), round(zz, 3)],
+                           "尺寸": [round(L - 0.4, 3), 0.03, 0.022],
+                           "偏航": round(math.atan2(uy, ux), 4), "颜色": joint_col})
+                n_j += 1
+                zz += 0.6
+            print(f"{zid} 墙面分缝: {n_j} 道")
+
+        # 天沟：Z07 南檐口
+        se7 = south_edge_of("Z07")
+        if se7:
+            a, ux, uy, nx, ny, L = se7
+            base = float(zmap.get("Z04", 0))
+            eave = base + 3 * 3.0 + 0.06
+            fe.append({"类型": "box",
+                       "中心": [round(a[0] + ux * (L / 2) + nx * 0.20 - CX, 3),
+                                round(a[1] + uy * (L / 2) + ny * 0.20 - CY, 3), round(eave - 0.12, 3)],
+                       "尺寸": [round(L + 1.2, 3), 0.20, 0.10],
+                       "偏航": round(math.atan2(uy, ux), 4), "颜色": [86, 90, 94, 255]})
+            print("Z07 天沟: 南檐 1 道")
+
+        # 陈设：露台家具 / 遮阳伞 / 展板 / 导视（露台面 9.30，Z07 南侧 n=1.5–4.5）
+        if se7:
+            a, ux, uy, nx, ny, L = se7
+            base = float(zmap.get("Z04", 0))
+            zt = base + 3.0
+
+            def PF(u, n, z):
+                return [round(a[0] + ux * u + nx * n - CX, 3),
+                        round(a[1] + uy * u + ny * n - CY, 3), round(z, 3)]
+            yaw7b = round(math.atan2(uy, ux), 4)
+            woodc = [156, 118, 82, 255]
+            chairc = [120, 120, 118, 255]
+            whitec = [240, 238, 232, 255]
+
+            def add(u, n, z0, z1, sx, sy, col):
+                fe.append({"类型": "box", "中心": PF(u, n, (z0 + z1) / 2),
+                           "尺寸": [sx, sy, round(z1 - z0, 3)], "偏航": yaw7b, "颜色": col})
+
+            for ut in (6.0, 14.5):
+                # 桌面 + 四腿
+                add(ut, 3.0, zt + 0.70, zt + 0.76, 2.0, 0.90, woodc)
+                for du in (-0.85, 0.85):
+                    for dn in (-0.32, 0.32):
+                        add(ut + du, 3.0 + dn, zt, zt + 0.70, 0.06, 0.06, woodc)
+                # 椅子（座 + 背）
+                for du in (-1.25, 1.25):
+                    add(ut + du, 3.0, zt + 0.42, zt + 0.47, 0.48, 0.48, chairc)
+                    add(ut + du, 3.0 + 0.26, zt + 0.47, zt + 0.92, 0.48, 0.05, chairc)
+                # 遮阳伞（杆 + 伞面）
+                add(ut + 0.9, 3.55, zt, zt + 2.35, 0.06, 0.06, whitec)
+                add(ut + 0.9, 3.55, zt + 2.30, zt + 2.38, 1.9, 1.9, whitec)
+            # 绿色展板
+            add(L - 12.5, 1.1, zt, zt + 1.8, 1.2, 0.06, [96, 140, 110, 255])
+            # 导视立牌
+            add(L - 9.2, 1.3, zt, zt + 1.35, 0.05, 0.05, [60, 62, 64, 255])
+            add(L - 9.2, 1.3, zt + 1.35, zt + 1.95, 0.42, 0.05, [70, 110, 86, 255])
+            print("陈设: 2 桌 8 椅 / 2 伞 / 展板 / 导视")
+
+        # ---- 露台陈设 / 小品 / 路灯：作为可编辑「摆件」输出 ----
+        props = []
+        _pid = [0]
+        def prop(name, typ, x, y, z, rot, params):
+            _pid[0] += 1
+            props.append({"id": f"yp-{_pid[0]:03d}", "名称": name, "类型": typ,
+                          "位置": [round(x - CX, 3), round(y - CY, 3), round(z, 3)],
+                          "旋转": round(rot, 1), "参数": params})
+        def box_prop(name, x, y, z, w, d, h, col, rot=0.0):
+            prop(name, "陈设方块", x, y, z, rot, {"宽_m": w, "深_m": d, "高_m": h, "色": col})
+
+        zt4b = float(zmap.get("Z04", 0))
+        # 木铺装 + 长桌 + 8 椅 + 2 伞
+        box_prop("木铺装", 75.0, 29.6, zt4b + 0.02, 4.6, 6.2, 0.08, 1)
+        box_prop("长桌", 75.0, 29.6, zt4b + 0.10, 3.0, 1.05, 0.72, 2)
+        for k in range(4):
+            yy = 29.6 - 1.6 + k * 0.9
+            for sx in (-1, 1):
+                box_prop("椅", 75.0 + sx * 2.15, yy, zt4b + 0.02, 0.5, 0.5, 0.45, 5)
+        for ux_ in (73.2, 76.8):
+            box_prop("遮阳伞", ux_, 27.2, zt4b + 0.02, 0.22, 0.22, 2.6, 2)
+        box_prop("花池", 68.6, 30.4, zt4b, 1.6, 1.2, 0.45, 6)
+        box_prop("花池绿植", 68.6, 30.4, zt4b + 0.45, 1.4, 1.0, 0.5, 3)
+        box_prop("灯柱", 84.8, 32.4, zt4b, 0.28, 0.28, 1.05, 2)
+        box_prop("人工草坪", 85.0, 30.0, zt4b + 0.02, 6.0, 4.2, 0.05, 3)
+        # 大连木牌 / 消防箱 / 门口摆件
+        box_prop("大连木牌", 86.5, 40.2, 9.30 + 0.05, 2.0, 0.10, 1.2, 1, 18.0)
+        box_prop("消防箱", 71.15, 36.15, 6.30, 0.30, 0.30, 0.70, 4)
+        box_prop("门口摆件", 69.55, 39.0, 6.30, 0.55, 0.55, 0.56, 6)
+        box_prop("门口绿植", 69.55, 39.0, 6.30 + 0.56, 0.42, 0.42, 0.52, 3)
+        # Z09 露台玻璃栏板内侧花箱（照片里栏板后一排绿植）
+        z9 = next((q for q in zones if q["id"] == "Z09"), None)
+        if z9 is not None and len(z9["多边形_m"]) >= 3:
+            cs9 = list(_SP(z9["多边形_m"]).exterior.coords)[:-1]
+            best9 = None
+            for i in range(len(cs9)):
+                a, b = cs9[i], cs9[(i + 1) % len(cs9)]
+                L9 = math.hypot(b[0] - a[0], b[1] - a[1])
+                if L9 < 5:
+                    continue
+                if best9 is None or (a[1] + b[1]) < best9[0]:
+                    best9 = ((a[1] + b[1]), a, b, L9)
+            _, a, b, L9 = best9
+            ux9 = (b[0] - a[0]) / L9; uy9 = (b[1] - a[1]) / L9
+            nx9, ny9 = uy9, -ux9
+            zt9 = float(zmap.get("Z04", 0)) + 3.0
+            for k in range(4):
+                u = 2.0 + (L9 - 4.0) * k / 3.0
+                px = a[0] + ux9 * u + nx9 * 0.55
+                py = a[1] + uy9 * u + ny9 * 0.55
+                box_prop("露台花箱", px, py, zt9, 1.6, 0.55, 0.45, 6)
+                box_prop("露台绿植", px, py, zt9 + 0.45, 1.45, 0.45, 0.45, 3)
+            print("露台花箱: 4 组")
+
+        # 路灯（用现成「路灯」生成器）
+        z2 = next((q for q in zones if q["id"] == "Z02"), None)
+        if z2 is not None and len(z2["多边形_m"]) >= 3:
+            from shapely.geometry import LineString as _LS
+            road = _SP(z2["多边形_m"])
+            if not road.is_valid:
+                road = road.buffer(0)
+            zr = float(zmap.get("Z02", 0.0))
+            x = 8.0
+            while x < 121:
+                seg = road.intersection(_LS([(x, -5), (x, 90)]))
+                ys = []
+                for g in getattr(seg, "geoms", [seg]):
+                    if not g.is_empty:
+                        ys += [g.bounds[1], g.bounds[3]]
+                if ys:
+                    yc = sum(ys) / len(ys)
+                    prop("路灯", "路灯", x, yc, zr, 90.0,
+                         {"高度_m": 8.2, "臂长_m": 1.9, "双挑臂": 0})
+                x += 25.0
+        # ---- 摆件吸附：中心必须落在对应标高的平台/屋面内 ----
+        from shapely.geometry import Point as _Pt, Polygon as _Pg
+        from shapely.ops import nearest_points as _npz
+        cands = []
+        for z in zones:
+            if len(z["多边形_m"]) < 3:
+                continue
+            pg = _SP(z["多边形_m"])
+            if not pg.is_valid:
+                pg = pg.buffer(0)
+            lv = zmap.get(z["id"])
+            if z["类别"] in ("平台", "剧场", "道路") and lv is not None:
+                cands.append((float(lv), pg, z["id"]))
+            elif z["类别"] == "建筑" and lv is not None:
+                cands.append((float(lv) + 3.0, pg, z["id"] + "屋面"))
+        moved = 0
+        for pr in props:
+            px, py, pz = pr["位置"][0] + CX, pr["位置"][1] + CY, pr["位置"][2]
+            near = [c for c in cands if abs(c[0] - pz) < 0.75]
+            if not near:
+                continue
+            if any(c[1].contains(_Pt(px, py)) for c in near):
+                continue
+            best = min(near, key=lambda c: c[1].distance(_Pt(px, py)))
+            inner = best[1].buffer(-0.7)
+            if inner.is_empty:
+                inner = best[1].buffer(-0.2)
+            if inner.is_empty:
+                continue
+            q = _npz(inner, _Pt(px, py))[0]
+            pr["位置"][0] = round(q.x - CX, 3)
+            pr["位置"][1] = round(q.y - CY, 3)
+            moved += 1
+        print(f"摆件吸附: 移动 {moved} / {len(props)} 件")
+
+        spec["园区"]["摆件"] = props
+        print(f"可编辑摆件: {len(props)} 件")
+
+        spec["园区构件"]["附加构件"] = fe
+        print(f"附加构件 {len(fe)} 件")
+
     spec["园区"]["园区构件"] = spec.pop("园区构件")
     p = OUT / "砚坪乐_渲染器规格.json"
     p.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")

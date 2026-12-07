@@ -147,6 +147,18 @@ def idw(X, Y, pts, vals, power=IDW_POWER):
     return h / wsum
 
 
+def apply_outline_overrides(zones):
+    """params/建筑轮廓覆盖.json：人工矩形化等覆盖建筑轮廓。"""
+    path = PROJ / "params" / "建筑轮廓覆盖.json"
+    if not path.exists():
+        return zones
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for z in zones["区块"]:
+        if z["id"] in data and isinstance(data[z["id"]], list):
+            z["多边形_m"] = data[z["id"]]
+    return zones
+
+
 def build_terrain(zones, zmap, X, Y, idw_h, carve=None):
     """整场连续高度场：格点取所在区块标高，缝里取最近区块。"""
     xs, ys = X[0, :], Y[:, 0]
@@ -317,6 +329,7 @@ def step_box(x0, y0, x1, y1, z0, z1, ang, color):
 
 def main():
     zones, elev, stairs = load()
+    apply_outline_overrides(zones)
     pos = node_positions(zones, elev, stairs)
     (a, b, c), offs, gid, rms = fit_surface(elev, pos)
     print(f"坡面: a={a:.2f} b={b:.3f} c={c:.3f} RMS={rms:.2f} m")
@@ -471,6 +484,400 @@ def main():
     GLASS = [120, 160, 178, 235]
     DARK = [55, 62, 70, 255]
 
+    # 南立面开窗：玻璃带 + 深色竖梃/上下框（先做南向立面）
+    win_glass = [116, 152, 172, 235]
+    win_dark = [62, 66, 72, 255]
+    n_win = 0
+    for z in zones["区块"]:
+        if z["类别"] != "建筑" or z["id"] == "Z07":
+            continue
+        poly = Polygon(z["多边形_m"])
+        if not poly.is_valid:
+            poly = poly.buffer(0)
+        poly = poly.buffer(0.18, join_style=2)
+        floors = {"三层建筑": 3, "两层建筑": 2, "一层建筑": 1}.get(z["标签"], 2)
+        zt = float(zmap.get("Z04", zmap[z["id"]]))
+        miny = min(q[1] for q in poly.exterior.coords)
+        for (x0, y0), (x1, y1) in zip(poly.exterior.coords, list(poly.exterior.coords)[1:]):
+            L = math.hypot(x1 - x0, y1 - y0)
+            if L < 3.0 or abs(y1 - y0) > 0.2 * L:
+                continue
+            if min(y0, y1) > miny + 0.5:
+                continue
+            ang = math.atan2(y1 - y0, x1 - x0)
+            nxv, nyv = -math.sin(ang), math.cos(ang)
+            if nyv > 0:
+                nxv, nyv = -nxv, -nyv   # 法向朝南
+            for f in range(1, floors + 1):
+                base_f = zt + (f - 1) * FLOOR_H
+                if floors == 1:
+                    sill, hgt = base_f + 0.35, 2.65
+                else:
+                    sill, hgt = base_f + 0.85, 1.85
+                a = 0.8
+                b = L - 0.8
+                if b - a < 1.2:
+                    continue
+                span = b - a
+                nmod = max(1, round(span / 1.9))
+                for k in range(nmod):
+                    t0 = (a + span * k / nmod) / L
+                    t1 = (a + span * (k + 1) / nmod) / L
+                    segL = (t1 - t0) * L
+                    px = x0 + (x1 - x0) * (t0 + t1) / 2
+                    py = y0 + (y1 - y0) * (t0 + t1) / 2
+                    gx = px + nxv * 0.05
+                    gy = py + nyv * 0.05
+                    gl = trimesh.creation.box(extents=[segL - 0.16, 0.04, hgt])
+                    gl.apply_transform(trimesh.transformations.rotation_matrix(ang, [0, 0, 1]))
+                    gl.apply_translation([gx + nxv * 0.02, gy + nyv * 0.02, sill + hgt / 2])
+                    gl.visual.face_colors = win_glass
+                    meshes.append(gl)
+                    n_win += 1
+
+                for dz in (sill - 0.05, sill + hgt + 0.02):
+                    band = trimesh.creation.box(extents=[span, 0.10, 0.07])
+                    band.apply_transform(trimesh.transformations.rotation_matrix(ang, [0, 0, 1]))
+                    bxp = x0 + (x1 - x0) * (a + span / 2) / L
+                    byp = y0 + (y1 - y0) * (a + span / 2) / L
+                    band.apply_translation([bxp + nxv * 0.03, byp + nyv * 0.03, dz])
+                    band.visual.face_colors = win_dark
+                    meshes.append(band)
+                n_win += 2
+    print(f"南立面窗: {n_win} 件")
+
+    EXTRA = []   # 立面附加构件（导出给渲染器 JSON）
+
+    # ================= Z07 南立面（按 IMG_9151 实景） =================
+    z7 = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
+    if z7:
+        v7 = z7["多边形_m"]
+        # 找南边（最小 y 的那条长边）
+        best = None
+        for i in range(len(v7)):
+            p0v, p1v = v7[i], v7[(i + 1) % len(v7)]
+            L = math.hypot(p1v[0] - p0v[0], p1v[1] - p0v[1])
+            if L < 5:
+                continue
+            if best is None or (p0v[1] + p1v[1]) < best[0]:
+                best = (p0v[1] + p1v[1], p0v, p1v, L)
+        _, c0, c1, L7 = best
+        ux, uy = (c1[0] - c0[0]) / L7, (c1[1] - c0[1]) / L7
+        nx7, ny7 = uy, -ux                      # 朝南法向
+        zt7 = float(zmap.get("Z04"))
+        eave = zt7 + 3 * FLOOR_H                 # 15.3
+        z2f = zt7 + FLOOR_H                      # 9.3（Z09 楼顶 / 露台）
+        z3f = eave
+        green = [47, 92, 70, 255]
+        darkw = [58, 54, 50, 255]
+        white = [236, 234, 228, 255]
+
+        def P(u, n, z):
+            return [c0[0] + ux * u + nx7 * n, c0[1] + uy * u + ny7 * n, z]
+
+        def box_along(u0, u1, n0, n1, z0, z1, col):
+            # 以 (u,n,z) 定义的长方体
+            verts = [P(u0, n0, z0), P(u1, n0, z0), P(u1, n1, z0), P(u0, n1, z0),
+                     P(u0, n0, z1), P(u1, n0, z1), P(u1, n1, z1), P(u0, n1, z1)]
+            faces = [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6],
+                     [0, 4, 5], [0, 5, 1], [1, 5, 6], [1, 6, 2],
+                     [2, 6, 7], [2, 7, 3], [3, 7, 4], [3, 4, 0]]
+            m = trimesh.Trimesh(vertices=verts, faces=faces, process=True)
+            m.fix_normals()
+            m.visual.face_colors = col
+            try:
+                ctr = [(a + b) / 2 for a, b in zip(P(u0, n0, z0), P(u1, n1, z1))]
+                EXTRA.append({"类型": "box", "中心": [round(v, 3) for v in ctr],
+                              "尺寸": [round(u1 - u0, 3), round(n1 - n0, 3), round(z1 - z0, 3)],
+                              "偏航": round(math.atan2(uy, ux), 4),
+                              "颜色": list(col)})
+            except Exception:
+                pass
+            return m
+
+        # 1) 东端突出绿色招牌（不是通长雨棚）：只做东段，挑出 0.55
+        gs0, gs1 = L7 - 9.6, L7 + 0.3
+        meshes.append(box_along(gs0, gs1, -0.02, 0.55, 12.30, 13.10, green))            # 招牌体
+        meshes.append(box_along(gs0, gs1, 0.50, 0.56, 12.24, 12.30, [200, 198, 190, 255]))  # 滴水线
+
+        # 2) 二层通高玻璃（9.45–12.25），分格
+        n_gl = 12
+        for k in range(n_gl):
+            u0 = 0.6 + (L7 - 1.2) * k / n_gl
+            u1 = 0.6 + (L7 - 1.2) * (k + 1) / n_gl
+            if u1 > L7 - 5.2:   # 东端留给入口/凸窗
+                break
+            meshes.append(box_along(u0 + 0.05, u1 - 0.05, -0.02, 0.06, 9.45, 12.25, [116, 152, 172, 235]))
+        # 竖梃
+        for k in range(n_gl + 1):
+            u0 = 0.6 + (L7 - 1.2) * k / n_gl
+            if u0 > L7 - 5.2:
+                break
+            meshes.append(box_along(u0 - 0.04, u0 + 0.04, -0.02, 0.10, 9.45, 12.25, darkw))
+
+        # 3) 入口凹龛（深色，退 0.35）
+        eu0, eu1 = L7 - 8.6, L7 - 5.8
+        meshes.append(box_along(eu0, eu1, -0.35, 0.05, 9.45, 12.25, darkw))
+        meshes.append(box_along(eu0 - 0.15, eu0, -0.35, 0.30, 9.45, 12.25, darkw))
+        meshes.append(box_along(eu1, eu1 + 0.15, -0.35, 0.30, 9.45, 12.25, darkw))
+
+        # 4) 东端深色凸窗（出挑 0.45，带白格玻璃）
+        bu0, bu1 = L7 - 5.4, L7 - 2.2
+        meshes.append(box_along(bu0, bu1, 0.00, 0.45, 9.45, 12.25, darkw))
+        meshes.append(box_along(bu0 + 0.35, bu1 - 0.35, 0.40, 0.47, 9.85, 11.90, [120, 156, 176, 235]))
+        for uu in (bu0 + (bu1 - bu0) / 3, bu0 + 2 * (bu1 - bu0) / 3):
+            meshes.append(box_along(uu - 0.03, uu + 0.03, 0.44, 0.50, 9.85, 11.90, white))
+        meshes.append(box_along(bu0 + 0.35, bu1 - 0.35, 0.44, 0.50, 10.85, 10.91, white))
+
+        # 5) 三层窗：西段长窗（3 格）+ 中段窄窗 + 东端大窗
+        band0, band1 = 1.2, 6.6
+        meshes.append(box_along(band0, band1, -0.02, 0.06, 13.25, 15.05, [116, 152, 172, 235]))
+        for uu in (band0, band0 + (band1 - band0) / 3, band0 + 2 * (band1 - band0) / 3, band1):
+            meshes.append(box_along(uu - 0.05, uu + 0.05, -0.02, 0.12, 13.20, 15.10, darkw))
+        meshes.append(box_along(band0 - 0.05, band1 + 0.05, -0.02, 0.12, 13.15, 13.25, darkw))
+        meshes.append(box_along(band0 - 0.05, band1 + 0.05, -0.02, 0.12, 15.05, 15.15, darkw))
+        for uu in (9.8, 12.2, 14.6):
+            meshes.append(box_along(uu - 0.38, uu + 0.38, -0.02, 0.06, 13.20, 15.00, [116, 152, 172, 235]))
+            meshes.append(box_along(uu - 0.44, uu + 0.44, -0.02, 0.10, 13.14, 13.22, darkw))
+            meshes.append(box_along(uu - 0.44, uu + 0.44, -0.02, 0.10, 14.98, 15.06, darkw))
+        eu0b, eu1b = L7 - 5.2, L7 - 2.8
+        meshes.append(box_along(eu0b, eu1b, -0.02, 0.06, 13.05, 15.10, [116, 152, 172, 235]))
+        meshes.append(box_along(eu0b - 0.06, eu0b + 0.06, -0.02, 0.12, 13.00, 15.15, darkw))
+        meshes.append(box_along(eu1b - 0.06, eu1b + 0.06, -0.02, 0.12, 13.00, 15.15, darkw))
+
+        # 6) 双坡屋顶（脊沿长轴，檐口 15.3，脊 16.8，出檐 0.6）
+        W7 = 17.7
+        ov = 0.6
+        ze, zr = eave + 0.06, eave + 1.56
+        # 山墙端不出挑：屋面端头与建筑端墙齐平，只保留长向檐口出挑
+        # 山墙端与墙齐平：端头跨度取墙厚（不做挑出）
+        a0 = P(0.0, 0.0, ze); a1 = P(0.0, -W7, ze); a2 = P(0.0, -W7 / 2, zr)
+        b0 = P(L7, 0.0, ze); b1 = P(L7, -W7, ze); b2 = P(L7, -W7 / 2, zr)
+        roofv = [a0, a1, a2, b0, b1, b2]
+        rooff = [[0, 1, 2], [3, 5, 4], [0, 2, 3], [2, 5, 3], [2, 1, 4], [2, 4, 5], [0, 3, 4], [0, 4, 1]]
+        roof = trimesh.Trimesh(vertices=roofv, faces=rooff, process=True)
+        roof.fix_normals()
+        roof.visual.face_colors = [96, 100, 104, 255]
+        meshes.append(roof)
+        EXTRA.append({"类型": "prism",
+                      "顶点": [[round(float(v), 3) for v in q] for q in roof.vertices.tolist()],
+                      "面": [list(map(int, f)) for f in roof.faces.tolist()],
+                      "颜色": [96, 100, 104, 255]})
+        # 白色山墙三角（两端，厚 0.10，填满檐口到屋脊）
+        for ue in (0.0, L7):
+            du = 0.05
+            tri = [P(ue - du, 0.0, ze), P(ue - du, -W7, ze), P(ue - du, -W7 / 2, zr),
+                   P(ue + du, 0.0, ze), P(ue + du, -W7, ze), P(ue + du, -W7 / 2, zr)]
+            tf = [[0, 1, 2], [3, 5, 4], [0, 2, 3], [2, 5, 3], [2, 1, 4], [2, 4, 5], [0, 3, 4], [0, 4, 1]]
+            tm2 = trimesh.Trimesh(vertices=tri, faces=tf, process=True)
+            tm2.fix_normals()
+            tm2.visual.face_colors = [236, 234, 228, 255]
+            meshes.append(tm2)
+            EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in tm2.vertices.tolist()],
+                          "面": [list(map(int, f)) for f in tm2.faces.tolist()], "颜色": [236, 234, 228, 255]})
+
+        # 檐口深色封檐板
+        meshes.append(box_along(-ov, L7 + ov, -0.02, 0.12, ze - 0.16, ze, [238, 236, 230, 255]))
+        # 7) 招牌文字：栅格化成小方块（不依赖贴图，任何查看器都能看清）
+        from PIL import Image as _Im, ImageDraw as _ImD, ImageFont as _ImF
+        FONT = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
+        white_txt = [245, 245, 240, 255]
+
+        def text_vox(txt, height_m, center_u, z0, n0, px=0.02):
+            Hpx = max(8, int(round(height_m / px)))
+            font = _ImF.truetype(FONT, Hpx)
+            bb = font.getbbox(txt)
+            W = bb[2] - bb[0] + 4
+            H = bb[3] - bb[1] + 4
+            img = _Im.new("L", (W, H), 0)
+            _ImD.Draw(img).text((2 - bb[0], 2 - bb[1]), txt, fill=255, font=font)
+            cubes = []
+            u0 = center_u - W * px / 2
+            for j in range(H):
+                for i in range(W):
+                    if img.getpixel((i, j)) < 128:
+                        continue
+                    u = u0 + (i + 0.5) * px
+                    zz = z0 + (H - 1 - j + 0.5) * px
+                    cc = trimesh.creation.box(extents=[px, px, px])
+                    cc.apply_translation(P(u, n0, zz))
+                    cubes.append(cc)
+            if not cubes:
+                return 0
+            m = trimesh.util.concatenate(cubes)
+            m.visual.face_colors = white_txt
+            meshes.append(m)
+            # 导出时降到 2 倍格（0.024 m），避免 JSON 里几千个小方块
+            stride = 2 if px < 0.02 else 1
+            k = 0
+            for j in range(H):
+                for i in range(W):
+                    if img.getpixel((i, j)) < 128:
+                        continue
+                    if stride == 2 and (i % 2 or j % 2):
+                        continue
+                    u = u0 + (i + 0.5) * px * stride
+                    zz = z0 + (H - 1 - j + 0.5) * px * stride
+                    sz = px * stride
+                    EXTRA.append({"类型": "box", "中心": [0, 0, 0], "尺寸": [0, 0, 0],
+                                  "偏航": 0.0, "颜色": white_txt, "_u": u, "_z": zz, "_sz": sz,
+                                  "_P": [tuple(c0), (ux, uy), (nx7, ny7), n0]})
+            return len(cubes)
+
+        # 8) 白色小雨棚下筒灯
+        dl = 0.0
+        uu = 10.9
+        while uu < 13.9:
+            meshes.append(box_along(uu - 0.07, uu + 0.07, 0.55, 0.69, 9.30, 9.38, [250, 236, 205, 255]))
+            dl += 1
+            uu += 1.0
+        print(f"雨棚筒灯: {dl} 个")
+
+        # 9) 东端深色包边转角柱（F2 全高）
+        meshes.append(box_along(L7 - 0.05, L7 + 0.45, -0.05, 0.45, 9.30, 12.30, darkw))
+        meshes.append(box_along(L7 - 0.08, L7 + 0.48, -0.08, 0.48, 12.30, 12.92, darkw))
+
+        # 10) 西侧次入口小雨棚 + 竖向 YEPLO 灯箱
+        meshes.append(box_along(10.4, 14.4, -0.02, 1.05, 9.30, 9.46, [238, 236, 230, 255]))
+        meshes.append(box_along(10.4, 14.4, 1.00, 1.06, 9.30, 9.62, [200, 198, 190, 255]))
+        # 竖排灯箱（绿底）
+        meshes.append(box_along(0.30, 0.70, 0.80, 0.95, 9.45, 11.45, green))
+        # 竖排白字 YEPLO
+        chars = "YEPLO"
+        for i, ch in enumerate(chars):
+            text_vox(ch, 0.13, 0.50, 11.26 - i * 0.34, 0.96, 0.022)
+        print("次入口小雨棚 + YEPLO 灯箱")
+
+        nc1 = text_vox("砚枰乐", 0.40, L7 - 8.4, 12.55, 0.57, 0.012)
+        nc2 = text_vox("文化行愈聚落", 0.17, L7 - 4.8, 12.62, 0.57, 0.010)
+        print(f"招牌字方块: 主标 {nc1} / 副标 {nc2}")
+
+    # ================= Z09 屋顶露台 + 玻璃围栏 =================
+    z9 = next((q for q in zones["区块"] if q["id"] == "Z09"), None)
+    if z9:
+        def add_box(cx, cy, z0, z1, sx, sy, yaw, col):
+            m = trimesh.creation.box(extents=[sx, sy, max(0.01, z1 - z0)])
+            if abs(yaw) > 1e-6:
+                m.apply_transform(trimesh.transformations.rotation_matrix(yaw, [0, 0, 1]))
+            m.apply_translation([cx, cy, (z0 + z1) / 2])
+            m.visual.face_colors = col
+            meshes.append(m)
+            EXTRA.append({"类型": "box", "中心": [round(cx, 3), round(cy, 3), round((z0 + z1) / 2, 3)],
+                          "尺寸": [round(sx, 3), round(sy, 3), round(max(0.01, z1 - z0), 3)],
+                          "偏航": round(yaw, 4), "颜色": list(col)})
+
+        p9 = Polygon(z9["多边形_m"])
+        if not p9.is_valid:
+            p9 = p9.buffer(0)
+        top = float(zmap.get("Z04", zmap.get("Z09"))) + FLOOR_H     # 9.30
+        # 露台面层：与建筑轮廓同尺寸（按多边形棱柱，不用 bbox）
+        ring = [(round(q[0], 3), round(q[1], 3)) for q in list(p9.exterior.coords)[:-1]]
+        n = len(ring)
+        zb, zt2 = top + 0.005, top + 0.105
+        verts = [[q[0], q[1], zb] for q in ring] + [[q[0], q[1], zt2] for q in ring]
+        faces = []
+        for i in range(1, n - 1):
+            faces.append([0, i + 1, i])
+            faces.append([n, n + i, n + i + 1])
+        for i in range(n):
+            j = (i + 1) % n
+            faces += [[i, j, n + j], [i, n + j, n + i]]
+        tm = trimesh.Trimesh(vertices=verts, faces=faces, process=True)
+        tm.fix_normals()
+        tm.visual.face_colors = [232, 228, 218, 255]
+        meshes.append(tm)
+        EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in tm.vertices.tolist()],
+                      "面": [list(map(int, f)) for f in tm.faces.tolist()], "颜色": [232, 228, 218, 255]})
+        # 玻璃围栏（南/东/西三边，北边接 Z07 留空）
+        glass = [198, 212, 216, 85]
+        post = [120, 126, 132, 255]
+        railc = [170, 176, 182, 255]
+        cs = list(p9.exterior.coords)[:-1]
+        maxy = max(q[1] for q in cs)
+        for i in range(len(cs)):
+            a, b = cs[i], cs[(i + 1) % len(cs)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if L < 1.0:
+                continue
+            if abs((a[1] + b[1]) / 2 - maxy) < 1.2:
+                continue                      # 北边不设栏（接 Z07）
+            ux9, uy9 = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+            yaw = math.atan2(uy9, ux9)
+            n = max(1, int(L / 1.2))
+            for k in range(n + 1):
+                t = k / n
+                px, py = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+                add_box(px, py, top, top + 1.05, 0.05, 0.05, yaw, post)
+            for k in range(n):
+                t0, t1 = k / n, (k + 1) / n
+                x0, y0 = a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0
+                x1, y1 = a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1
+                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                segL = L / n
+                add_box(mx, my, top + 0.10, top + 1.00, segL - 0.06, 0.02, yaw, glass)
+            add_box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, top + 1.02, top + 1.07,
+                    L, 0.06, yaw, railc)
+        # 露台板下白色封边（照片里 9.3 处有一圈白色厚封边）
+        cs9 = list(p9.exterior.coords)[:-1]
+        for i in range(len(cs9)):
+            a, b = cs9[i], cs9[(i + 1) % len(cs9)]
+            L9e = math.hypot(b[0] - a[0], b[1] - a[1])
+            if L9e < 0.3:
+                continue
+            add_box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, top - 0.28, top + 0.02,
+                    L9e + 0.06, 0.10, math.atan2(b[1] - a[1], b[0] - a[0]), [238, 236, 230, 255])
+
+        # 西侧室外混凝土楼梯：Z04(6.3) → Z09 屋面(9.3)，10 级，宽 1.4
+        west = None
+        for i in range(len(cs9)):
+            a, b = cs9[i], cs9[(i + 1) % len(cs9)]
+            if west is None or (a[0] + b[0]) < west[0]:
+                west = ((a[0] + b[0]), a, b)
+        _, wa, wb = west
+        Lw9 = math.hypot(wb[0] - wa[0], wb[1] - wa[1])
+        uxw, uyw = (wb[0] - wa[0]) / Lw9, (wb[1] - wa[1]) / Lw9
+        nxw, nyw = -uyw, uxw                     # 朝西
+        if nxw > 0:
+            nxw, nyw = -nxw, -nyw
+        zbase9 = float(zmap.get("Z04", 0))
+        step_h = (top - zbase9) / 10.0
+        for k in range(10):
+            z1 = zbase9 + step_h * (k + 1)
+            u = 6.6 + 0.30 * k                  # 从南端起步，沿西侧向北
+            add_box(wa[0] + uxw * u + nxw * 0.75, wa[1] + uyw * u + nyw * 0.75,
+                    z1 - 0.16, z1, 1.4, 1.45, math.atan2(uyw, uxw) + math.pi / 2,
+                    [214, 210, 202, 255])
+        # 楼梯黑色钢扶手
+        for k in range(0, 10, 2):
+            z1 = zbase9 + step_h * (k + 1)
+            u = 6.6 + 0.30 * k
+            add_box(wa[0] + uxw * u + nxw * 1.45, wa[1] + uyw * u + nyw * 1.45,
+                    z1, z1 + 1.05, 0.06, 0.06, math.atan2(uyw, uxw) + math.pi / 2, [40, 40, 42, 255])
+        # Z09 西立面玻璃幕（与南面对齐：6.45–9.15，深色竖梃）
+        nseg9w = 5
+        for k in range(nseg9w):
+            u0 = 0.5 + (Lw9 - 1.0) * k / nseg9w
+            u1 = 0.5 + (Lw9 - 1.0) * (k + 1) / nseg9w
+            um = (u0 + u1) / 2
+            add_box(wa[0] + uxw * um + nxw * 0.06, wa[1] + uyw * um + nyw * 0.06,
+                    zbase9 + 0.15, zbase9 + 2.85, (u1 - u0) - 0.10, 0.05,
+                    math.atan2(uyw, uxw) + math.pi / 2, [116, 152, 172, 235])
+            add_box(wa[0] + uxw * u0 + nxw * 0.05, wa[1] + uyw * u0 + nyw * 0.05,
+                    zbase9 + 0.12, zbase9 + 2.90, 0.09, 0.10,
+                    math.atan2(uyw, uxw) + math.pi / 2, [58, 56, 52, 255])
+        add_box(wa[0] + uxw * (Lw9 / 2) + nxw * 0.06, wa[1] + uyw * (Lw9 / 2) + nyw * 0.06,
+                zbase9 + 0.02, zbase9 + 0.16, Lw9 - 0.6, 0.14,
+                math.atan2(uyw, uxw) + math.pi / 2, [238, 236, 230, 255])
+        print("Z09 西侧: 白色封边 + 室外楼梯 + 西立面玻璃")
+
+        # 西侧混凝土挡墙 + 黑色门（照片左侧）
+        add_box(wa[0] + uxw * 4.2 + nxw * 1.9, wa[1] + uyw * 4.2 + nyw * 1.9,
+                zbase9 - 0.2, zbase9 + 2.9, 6.0, 0.35, math.atan2(uyw, uxw), [186, 184, 178, 255])
+        add_box(wa[0] + uxw * 4.2 + nxw * 1.72, wa[1] + uyw * 4.2 + nyw * 1.72,
+                zbase9, zbase9 + 2.1, 1.05, 0.08, math.atan2(uyw, uxw), [42, 42, 44, 255])
+
+        print("Z09 露台: 面层 + 玻璃围栏完成")
+
     # 建筑立面：白墙（窗带几何在预览里会穿插，暂不生成，只保留白墙）
     # Z09 一层：屋面当露台（浅色面 + 玻璃栏板）
     for z in zones["区块"]:
@@ -506,6 +913,7 @@ def main():
     RAIL_H = 1.05
     rail_color = [150, 110, 72, 255]
     n_rail = 0
+    n_bal = 0
 
     def rail_box(x0, y0, x1, y1, zb, zt_, wdt):
         L = math.hypot(x1 - x0, y1 - y0)
@@ -574,7 +982,21 @@ def main():
                     if m:
                         meshes.append(m)
                         n_rail += 1
-    print(f"平台围栏: {n_rail} 件（高 {RAIL_H} m）")
+                # 竖向立杆：间距 ≤110 mm，只在临空侧（下方净空 > 0.6 m）
+                gseg = ground_at(mid[0], mid[1])
+                if zt - gseg > 0.6:
+                    Lseg = math.hypot(pt.x - pts[i - 1].x, pt.y - pts[i - 1].y)
+                    nb = max(1, int(Lseg / 0.11))
+                    for q in range(nb):
+                        tq = (q + 0.5) / nb
+                        bx = pts[i - 1].x + (pt.x - pts[i - 1].x) * tq
+                        by = pts[i - 1].y + (pt.y - pts[i - 1].y) * tq
+                        bl = trimesh.creation.box(extents=[0.03, 0.03, 0.92])
+                        bl.apply_translation([bx, by, zt + 0.06 + 0.46])
+                        bl.visual.face_colors = rail_color
+                        meshes.append(bl)
+                        n_bal += 1
+    print(f"平台围栏: {n_rail} 件（高 {RAIL_H} m）· 立杆 {n_bal} 根（≤110 mm）")
 
     # 平台支柱：间距 1.5 m（木平台常用立柱间距），150×150 方柱，落到地形
     POST_S, POST_W = 1.50, 0.15
@@ -623,13 +1045,31 @@ def main():
             poly = poly.buffer(0)
         zt4 = zmap[z["id"]]
         seg = poly.boundary.intersection(_box(50, 20, 100, 45))
-        strip = seg.buffer(0.30)
-        for g in getattr(strip, "geoms", [strip]):
-            if g.is_empty or g.area < 0.05:
+        wall_col = [176, 166, 146, 255]
+        lines = getattr(seg, "geoms", [seg])
+        n_wall = 0
+        for ln in lines:
+            if ln.is_empty or ln.length < 0.2:
                 continue
-            m = extruded(g, zt4 - 2.3, zt4 + 0.02, [176, 166, 146, 255])
-            if m:
+            nstep = max(1, int(ln.length / 1.0))
+            for i in range(nstep):
+                q0 = ln.interpolate(i / nstep, normalized=True)
+                q1 = ln.interpolate((i + 1) / nstep, normalized=True)
+                L = q0.distance(q1)
+                if L < 0.05:
+                    continue
+                mid = ((q0.x + q1.x) / 2, (q0.y + q1.y) / 2)
+                gnd = ground_at(*mid)
+                bot = min(gnd - 0.25, zt4 - 0.6)
+                ang = math.atan2(q1.y - q0.y, q1.x - q0.x)
+                h = zt4 + 0.02 - bot
+                m = trimesh.creation.box(extents=[L, 0.30, h])
+                m.apply_transform(trimesh.transformations.rotation_matrix(ang, [0, 0, 1]))
+                m.apply_translation([mid[0], mid[1], bot + h / 2])
+                m.visual.face_colors = wall_col
                 meshes.append(m)
+                n_wall += 1
+        print(f"南侧挡墙: {n_wall} 段（按地形取高）")
 
     # 道路面层：独立薄板，压在地形上 0.10 m，保证 GLB 里能看见
     for z in zones["区块"]:
@@ -868,6 +1308,20 @@ def main():
     wt = sum(1 for m in meshes if m.is_watertight)
     print(f"→ {glb}  网格 {len(meshes)}，三角面 {sum(len(m.faces) for m in meshes)}，"
           f"watertight {wt}/{len(meshes)}")
+
+    for it in EXTRA:
+        if "_P" in it:
+            (c0x, c0y), (ux_, uy_), (nx_, ny_), n0_ = it["_P"]
+            u_, z_, sz_ = it["_u"], it["_z"], it["_sz"]
+            it["中心"] = [round(c0x + ux_ * u_ + nx_ * n0_, 3),
+                          round(c0y + uy_ * u_ + ny_ * n0_, 3), round(float(z_), 3)]
+            it["尺寸"] = [round(sz_, 3), round(sz_, 3), round(sz_, 3)]
+            it["偏航"] = round(math.atan2(uy_, ux_), 4)
+            for k in ("_u", "_z", "_sz", "_P"):
+                it.pop(k, None)
+    (OUT / "立面构件.json").write_text(
+        json.dumps(EXTRA, ensure_ascii=False), encoding="utf-8")
+    print(f"立面构件: {len(EXTRA)} 条 → out/立面构件.json")
 
     preview(meshes, OUT / "model_preview.png", azim=-62)
     preview(meshes, OUT / "model_preview_2.png", azim=-118)
