@@ -33,7 +33,42 @@ bash regression/run_all.sh --fast                              # 五道闸门 + 
 git status --short                                              # 确认没混入并行会话的改动
 ```
 
-## 并行会话
+## 并行会话与提交纪律（强制）
 
-同一工作区可能有多条线同时改 `viewer/viewer.js` 与 `maicut/web/`。
-提交前必须 `git status` 看清归属；部署统一走 `bash tools/deploy_web.sh`（自带公版角色断言）。
+同一工作区可能有多条线同时改 `viewer/viewer.js`、`projects.json`、`maicut/web/`。
+已发生过 3 次「别人的改动被 `git add` 顺手带走，commit message 里看不到」——功能没丢，但历史失真，
+出问题时无法定位是哪次改动引入的。因此：
+
+### 1. 只 add 自己改的文件
+
+```bash
+git status --short          # 逐个看，分不清归属的先问
+git diff --stat <file>      # 确认改动内容确实是自己写的
+git add 交接包/viewer/viewer.js 交接包/regression/xxx.mjs   # 明确路径
+```
+
+**禁止**：`git add -A`、`git add .`、`git commit -a`、`git add 交接包/`。
+
+### 2. 发现混入怎么办
+
+- 不是自己的改动**不要**提交，留在工作区（对方会提）
+- 如果自己的改动被对方扫走了：不要回滚，在**本次提交信息里注明**
+  「viewer 部分被并行提交 `<hash>` 扫入」，保证历史可追溯
+
+### 3. 提交信息写清边界
+
+一句话说明这次只包含哪些文件/子系统；动了跨文件契约（schema、构建、部署）必须点名。
+
+### 4. 部署只走一个入口
+
+```bash
+bash tools/deploy_web.sh    # 自带公版角色断言 + 落盘复核
+```
+
+**禁止**手工 `cp 任意构建 maicut/web/MAIBuild.html`——会把公版换成项目版（已发生多次）。
+
+### 5. 提交前必跑
+
+```bash
+bash regression/run_all.sh --fast   # 七道闸门（含规格落地 strict、残缺规格冒烟）
+```
