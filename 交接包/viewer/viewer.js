@@ -2069,6 +2069,60 @@ const PROP_GENS = [
     },
   },
   {
+    // 精修版沙发（A/B 用）：车削木腿 + 大倒角座体/扶手/靠背 + 顶点噪声坐垫与靠枕
+    // 目的：验证「不用 3D 生成模型，只靠更强参数化几何」能把 CG 感降多少
+    key: 'sofaHQ', 名称: '沙发·精', 适用: '房间/楼层', aliases: ['精修沙发'],
+    params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
+    defSize: 1.8,
+    build(p, PM) {
+      const L = p.长度_m, D = 0.82, parts = []
+      const rnd = mulberry32(Math.round(L * 1000) * 17 + 5)
+      const legH = 0.14, bodyH = 0.30
+      const armW = Math.min(0.19, L * 0.12)
+      const bodyY = legH + bodyH / 2
+      // 车削木腿：10 点轮廓旋转体（替代直方腿）
+      const profile = [[0.0, 0], [0.028, 0], [0.034, 0.010], [0.024, 0.026], [0.022, 0.048],
+        [0.030, 0.072], [0.024, 0.096], [0.019, 0.116], [0.026, 0.132], [0.030, legH]]
+        .map(([r, h]) => new THREE.Vector2(Math.max(r, 0.001), h))
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        const g = new THREE.LatheGeometry(profile.map((v) => v.clone()), 12)
+        g.translate(sx * (L / 2 - 0.15), 0, sz * (D / 2 - 0.15))
+        parts.push({ geom: g, mat: PM.woodDark })
+      }
+      // 座体 / 扶手 / 靠背：倒角 3–4.5cm（比原来的 2–2.5cm 更圆润）
+      parts.push({ geom: pkbox(L, bodyH, D, 0, bodyY, 0, 0.03), mat: PM.kayFabric })
+      for (const sx of [1, -1]) {
+        parts.push({ geom: pkbox(armW, 0.32, D, sx * (L / 2 - armW / 2), legH + bodyH + 0.10, 0, 0.045), mat: PM.kayFabric })
+      }
+      parts.push({ geom: pkbox(L, 0.48, 0.16, 0, legH + bodyH + 0.16, -(D / 2 - 0.08), 0.035), mat: PM.kayFabric })
+      // 坐垫 2 段 + 靠垫 2 段：顶点噪声（≈2%）压出织物起伏
+      const cw = Math.max(0.2, L - 2 * armW)
+      const n = 2, gap = 0.03, seatW = (cw - gap * (n - 1)) / n
+      const noisy = (g) => {
+        const pos = g.attributes.position
+        for (let i = 0; i < pos.count; i++) {
+          pos.setXYZ(i, pos.getX(i) + (rnd() - 0.5) * 0.016, pos.getY(i) + (rnd() - 0.5) * 0.012, pos.getZ(i) + (rnd() - 0.5) * 0.016)
+        }
+        g.computeVertexNormals(); return g
+      }
+      for (let i = 0; i < n; i++) {
+        const x = -cw / 2 + seatW / 2 + i * (seatW + gap)
+        const seatGeom = noisy(new THREE.BoxGeometry(seatW, 0.16, D * 0.62, 6, 2, 4))
+        seatGeom.translate(x, legH + bodyH + 0.10, 0.05)
+        parts.push({ geom: seatGeom, mat: PM.kayCream })
+        const backGeom = noisy(new THREE.BoxGeometry(seatW * 0.94, 0.32, 0.11, 5, 3, 2))
+        backGeom.translate(x, legH + bodyH + 0.30, -(D / 2 - 0.17))
+        parts.push({ geom: backGeom, mat: PM.kayCream })
+      }
+      // 靠枕：斜置
+      const pil = noisy(new THREE.BoxGeometry(0.30, 0.26, 0.10, 4, 3, 2))
+      pil.rotateZ(0.18)
+      pil.translate(cw / 2 - 0.22, legH + bodyH + 0.24, -(D / 2 - 0.26))
+      parts.push({ geom: pil, mat: PM.kayFabric })
+      return parts
+    },
+  },
+  {
     key: 'chandelier', 名称: '吊灯', 适用: '楼层/房间', aliases: ['吊灯'],
     params: [{ k: '直径_m', label: '直径 m', def: 0.6, min: 0.3, max: 1.5, step: 0.05 }, { k: '悬挂点高_m', label: '悬挂点高 m(绝对)', def: 2.7, min: 2, max: 6, step: 0.05 }],
     defSize: 0.6,
