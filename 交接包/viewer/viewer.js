@@ -1650,61 +1650,9 @@ const PROP_GENS = [
     },
   },
   {
+    // 树：Lathe 锥度主干 + Tube 曲面分枝 + 带噪声的多簇树冠
+    // 造型只由 (高度, 冠幅, 针叶) 决定 —— 同参数可实例化合批
     key: 'tree', 名称: '树', 适用: '园区', aliases: ['树木', '乔木', '松树', '树'],
-    params: [{ k: '高度_m', label: '高度 m', def: 4, min: 1.5, max: 10, step: 0.1 }, { k: '冠幅_m', label: '冠幅 m', def: 2.4, min: 0.6, max: 5 }, { k: '针叶', label: '针叶(1/0)', def: 0, min: 0, max: 1, step: 1 }],
-    defSize: 1,
-    build(p, PM) {
-      const h = p.高度_m, c = p.冠幅_m, parts = []
-      const conifer = p.针叶 >= 0.5 || p.__conifer
-      // 造型只由参数决定（不加随机种子）——这样同参数的树可以继续合批实例化
-      const rnd = mulberry32(Math.round(h * 1000) * 31 + Math.round(c * 1000) * 7 + (conifer ? 3 : 1))
-      const trunkH = h * (conifer ? 0.34 : 0.5)
-      parts.push({ geom: pcyl(0.075, 0.13, trunkH, 0, trunkH / 2, 0), mat: PM.trunk })
-      if (conifer) {
-        // 针叶：4 层锥体自下而上收小，交替深浅，顶点略偏，避免"叠罗汉"的僵硬感
-        const layers = 4
-        for (let i = 0; i < layers; i++) {
-          const t = i / (layers - 1)
-          const r = c * (0.52 - 0.30 * t)
-          const ch = h * (0.30 - 0.09 * t)
-          const y = trunkH + (h - trunkH) * (0.10 + 0.62 * t) + ch * 0.3
-          const ox = (rnd() - 0.5) * c * 0.08
-          parts.push({ geom: pcone(r, ch, ox, y, 0, 9), mat: i % 2 ? PM.leafDark : PM.leaf })
-        }
-      } else {
-        // 阔叶：主冠 + 4 个副冠错落，整体压扁一点更像树冠而不是气球
-        const cy = trunkH + (h - trunkH) * 0.55
-        const main = psph(c * 0.44, 0, cy, 0)
-        main.scale(1, 0.86, 1)
-        parts.push({ geom: main, mat: PM.leaf })
-        for (let i = 0; i < 4; i++) {
-          const ang = (Math.PI * 2 * i) / 4 + 0.4
-          const rr = c * (0.26 + rnd() * 0.08)
-          const dx = Math.cos(ang) * c * 0.30, dz = Math.sin(ang) * c * 0.30
-          const dy = cy + (rnd() - 0.5) * h * 0.10
-          const g2 = psph(rr, dx, dy, dz)
-          g2.scale(1, 0.8, 1)
-          parts.push({ geom: g2, mat: i % 2 ? PM.leaf : PM.leafDark })
-        }
-        // 两三根分枝，把树干和树冠连起来（近景不至于"悬浮"）
-        for (let i = 0; i < 3; i++) {
-          const ang = (Math.PI * 2 * i) / 3 + 0.9
-          const bl = c * 0.34
-          const g3 = pcyl(0.035, 0.055, bl, 0, 0, 0)
-          g3.translate(0, bl / 2, 0)
-          g3.rotateZ(Math.PI / 3)
-          g3.rotateY(ang)
-          g3.translate(0, trunkH * 0.82, 0)
-          parts.push({ geom: g3, mat: PM.trunk })
-        }
-      }
-      return parts
-    },
-  },
-  {
-    // 精修树（A/B 用）：弯曲主干（Lathe 锥度）+ Tube 分枝 + 带噪声的多簇树冠
-    // 与旧版的差别不是"更多叶子"，而是：树干有锥度和弯曲、枝干是曲面、冠体有起伏
-    key: 'treeHQ', 名称: '树·精', 适用: '园区', aliases: ['精修树'],
     params: [{ k: '高度_m', label: '高度 m', def: 4, min: 1.5, max: 10, step: 0.1 }, { k: '冠幅_m', label: '冠幅 m', def: 2.4, min: 0.6, max: 5 }, { k: '针叶', label: '针叶(1/0)', def: 0, min: 0, max: 1, step: 1 }],
     defSize: 1,
     build(p, PM) {
@@ -1924,43 +1872,6 @@ const PROP_GENS = [
     },
   },
   {
-    // 精修绿篱（A/B 用）：保留原有顶部起伏球，盒体加顶点噪声，顶部加圆角过渡
-    key: 'hedgeHQ', 名称: '绿篱·精', 适用: '园区', aliases: ['精修绿篱'],
-    params: [{ k: '长_m', label: '段长 m', def: 2.0, min: 1, max: 4, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.2, min: 0.6, max: 2, step: 0.1 }, { k: '深_m', label: '深 m', def: 0.5, min: 0.3, max: 0.9, step: 0.05 }],
-    defSize: 2,
-    build(p, PM) {
-      const L = p.长_m, H = p.高_m, D = p.深_m, parts = []
-      const rnd = mulberry32(Math.round(L * 1000) * 3 + Math.round(H * 1000))
-      // 主体盒：细分段 + 顶点噪声（顶部起伏大、底部小），保留"修剪过"的方块感
-      const g = new THREE.BoxGeometry(L, H - 0.10, D, Math.max(6, Math.round(L / 0.25)), 4, 3)
-      const pos = g.attributes.position
-      for (let i = 0; i < pos.count; i++) {
-        const y = pos.getY(i)
-        const k = y > 0 ? 1 : 0.3
-        pos.setXYZ(i,
-          pos.getX(i) + (rnd() - 0.5) * 0.03 * k,
-          pos.getY(i) + (rnd() - 0.5) * 0.05 * k,
-          pos.getZ(i) + (rnd() - 0.5) * 0.03 * k)
-      }
-      g.computeVertexNormals()
-      g.translate(0, (H - 0.10) / 2 + 0.06, 0)
-      parts.push({ geom: g, mat: PM.leafDark })
-      // 顶部起伏：沿用多球簇（这是"绿篱"最像的地方，别丢）
-      const n = Math.max(3, Math.round(L / 0.7))
-      for (let i = 0; i < n; i++) {
-        const x = -L / 2 + L * (i + 0.5) / n
-        const rr = 0.16 + (i % 2) * 0.04
-        const sg = new THREE.SphereGeometry(rr, 9, 6)
-        sg.scale(1.15, 0.75, 1.05)
-        sg.translate(x, H - 0.06, (i % 2 ? 0.05 : -0.05))
-        parts.push({ geom: sg, mat: PM.leaf })
-      }
-      // 底部压边
-      parts.push({ geom: pkbox(L - 0.06, 0.14, D + 0.03, 0, 0.07, 0, 0.015), mat: PM.leafDark })
-      return parts
-    },
-  },
-  {
     key: 'bush', 名称: '灌木丛', 适用: '园区', aliases: ['灌木丛', '绿篱', '灌木'],
     params: [{ k: '冠幅_m', label: '冠幅 m', def: 0.8, min: 0.3, max: 2 }],
     defSize: 0.8,
@@ -2011,51 +1922,8 @@ const PROP_GENS = [
     },
   },
   {
+    // 小汽车：侧面轮廓挤出（机盖→风挡→车顶→后风挡，带倒角）替代长方体车身
     key: 'car', 名称: '小汽车', 适用: '园区', aliases: ['汽车', '轿车', '车辆', '车'],
-    params: [{ k: '长度_m', label: '长度 m', def: 4.2, min: 3, max: 6, step: 0.1 }, { k: '颜色', label: '颜色', def: '红', options: ['红', '黄', '蓝', '绿', '白', '黑'] }],
-    defSize: 1.9,
-    build(p, PM) {
-      // 三段式车身（机盖 / 座舱 / 行李厢）+ 前后风挡 + 灯组 + 保险杠 + 轮毂
-      const L = p.长度_m, w = L * 0.42, col = PM['plastic' + (p.颜色 || '红')] || PM.plasticRed, parts = []
-      // 车身离地：y0 = 车身底，轮心更低 → 轮子下半截露在车身外（否则像陷进车壳）
-      const bodyH = 0.40, y0 = 0.40
-      parts.push({ geom: pbox(L * 0.9, bodyH, w, 0, y0 + bodyH / 2, 0), mat: col })          // 车身
-      parts.push({ geom: pbox(L * 0.26, 0.09, w * 0.94, L * 0.30, y0 + bodyH + 0.045, 0), mat: col }) // 机盖
-      parts.push({ geom: pbox(L * 0.22, 0.09, w * 0.94, -L * 0.32, y0 + bodyH + 0.045, 0), mat: col }) // 行李厢
-      const cabL = L * 0.42, cabH = 0.36, cabY = y0 + bodyH + 0.03
-      parts.push({ geom: pbox(cabL, cabH, w * 0.86, -L * 0.02, cabY + cabH / 2, 0), mat: col })      // 座舱体
-      // 侧窗：比座舱窄 2cm、高度居中偏上，不凸出车体
-      parts.push({ geom: pbox(cabL * 0.92, cabH * 0.55, w * 0.88, -L * 0.02, cabY + cabH * 0.50, 0), mat: PM.glass })
-      // 前后风挡：斜置薄板
-      for (const sx of [1, -1]) {
-        const g = pbox(0.045, cabH * 0.60, w * 0.80, 0, 0, 0)
-        g.rotateZ(sx * 0.55)
-        g.translate(sx * cabL * 0.47, cabY + cabH * 0.55, 0)
-        parts.push({ geom: g, mat: PM.glass })
-      }
-      // 灯组（前白后红）
-      for (const sz of [1, -1]) {
-        parts.push({ geom: pbox(0.06, 0.11, 0.18, L * 0.45, y0 + 0.16, sz * w * 0.32), mat: PM.white })
-        parts.push({ geom: pbox(0.05, 0.10, 0.16, -L * 0.45, y0 + 0.18, sz * w * 0.32), mat: PM.plasticRed })
-      }
-      // 保险杠
-      parts.push({ geom: pbox(0.10, 0.14, w * 0.98, L * 0.46, y0 - 0.02, 0), mat: PM.metalDark })
-      parts.push({ geom: pbox(0.10, 0.14, w * 0.98, -L * 0.46, y0 - 0.02, 0), mat: PM.metalDark })
-      // 车轮：轮心 0.30、半径 0.30 → 露出车身下沿；轮面与车侧齐平略外凸
-      for (const sx of [1, -1]) for (const sz of [1, -1]) {
-        const g = pcyl(0.30, 0.30, 0.20, 0, 0, 0, 14); g.rotateX(Math.PI / 2)
-        g.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.06))
-        parts.push({ geom: g, mat: PM.tire })
-        const hub = pcyl(0.14, 0.14, 0.215, 0, 0, 0, 10); hub.rotateX(Math.PI / 2)
-        hub.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.06))
-        parts.push({ geom: hub, mat: PM.metalGalv })
-      }
-      return parts
-    },
-  },
-  {
-    // 精修小汽车（A/B 用）：侧面轮廓挤出（带倒角）替代长方体车身
-    key: 'carHQ', 名称: '小汽车·精', 适用: '园区', aliases: ['精修汽车'],
     params: [{ k: '长度_m', label: '长度 m', def: 4.2, min: 3, max: 6, step: 0.1 }, { k: '颜色', label: '颜色', def: '红', options: ['红', '黄', '蓝', '绿', '白', '黑'] }],
     defSize: 1.9,
     build(p, PM) {
