@@ -3567,7 +3567,7 @@ function buildYanpingComponents(spec, M) {
   const C = Y['园区构件']
   if (!C) return null
   const g = new THREE.Group(); g.name = '砚坪乐构件'
-  const wood = new THREE.MeshStandardMaterial({ color: 0xc08a52, roughness: 0.82 })
+  const wood = new THREE.MeshStandardMaterial({ color: 0x9c6b3c, roughness: 0.84 })   // 木楼梯：深棕防腐木（照片 Z32）
   const railM = new THREE.MeshStandardMaterial({ color: 0x96673c, roughness: 0.85 })
   const grass = (M && M.grass) || new THREE.MeshStandardMaterial({ color: 0x7a9a5a, roughness: 0.95 })
   // 木平台板缝贴图（程序化：每 0.15 m 一道缝）
@@ -3604,7 +3604,7 @@ function buildYanpingComponents(spec, M) {
     const id = railKeyToId.get(host + '|' + edge + '|' + seg)
     return !!id && railRemoved.has(id)
   }
-  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), stone: ypAcc(), metal: ypAcc(), glass: ypAcc(), wall: ypAcc() } // 柱/栏杆/踏步/石材/玻璃/墙：顶点直写
+  const A = { post: ypAcc(), rail: ypAcc(), stair: ypAcc(), stone: ypAcc(), metal: ypAcc(), glass: ypAcc(), wall: ypAcc(), warn: ypAcc() } // 柱/栏杆/踏步/石材/玻璃/墙：顶点直写
   const objects = []
 
   // —— 地形高度场 ——
@@ -3834,6 +3834,12 @@ function buildYanpingComponents(spec, M) {
       if (rise > 0.02 && s['踢面'] !== false) {   // 踢面=数据字段；缺省按有踢面处理
         ypBox(stairAcc, p0[0], z - rise / 2, -p0[1], 0.05, rise + 0.02, w, ang)
       }
+      if (!stone) {   // 木梯：踏面前沿一条黄色防滑条（照片 Z32 每级都有，石材梯不加）
+        const ddx = p1[0] - p0[0], ddy = p1[1] - p0[1]
+        const dl = Math.hypot(ddx, ddy) || 1
+        ypBox(A.warn, p0[0] + (ddx / dl) * 0.05, z + 0.006, -(p0[1] + (ddy / dl) * 0.05),
+              0.05, 0.012, Math.max(0.3, w - 0.10), ang)
+      }
       if (stone) { // 实心侧腹：从底部标高填到该级顶面，读起来是整块石梯而不是悬空踏板
         const hh = z - thT - baseZ
         if (hh > 0.05) ypBox(stairAcc, (p0[0] + p1[0]) / 2, baseZ + hh / 2, -(p0[1] + p1[1]) / 2, L + 0.02, hh, w - 0.02, ang)
@@ -3915,13 +3921,22 @@ function buildYanpingComponents(spec, M) {
           continue
         }
         ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 - 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.26, len)
-        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + stairRailH, -(a[1] + b[1]) / 2, dir, 0.07, 0.05, len + 0.02)
-        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.52, -(a[1] + b[1]) / 2, dir, 0.04, 0.04, len)
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + stairRailH, -(a[1] + b[1]) / 2, dir, 0.075, 0.055, len + 0.02)
+        ypBeam(A.rail, (a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + 0.16, -(a[1] + b[1]) / 2, dir, 0.05, 0.045, len)
+        // 竖向栏杆：照片里约 0.15 m 一根细方木，竖直（不随坡倾斜）
+        const nbal = Math.max(2, Math.round(len / 0.15))
+        for (let ib = 0; ib <= nbal; ib++) {
+          const tb = ib / nbal
+          const bx = a[0] + (b[0] - a[0]) * tb
+          const by = a[1] + (b[1] - a[1]) * tb
+          const bz = a[2] + (b[2] - a[2]) * tb
+          ypBox(A.rail, bx, bz + 0.60, -by, 0.032, 0.90, 0.032, 0)
+        }
       }
       for (let k = 0; k <= segN; k++) {
         if (railKeyRemoved(s.id, sideName, k + 1) && railKeyRemoved(s.id, sideName, k)) continue
         const a = pts[k]
-        ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.52, -a[1], glassRail ? 0.05 : 0.06, 1.05, glassRail ? 0.05 : 0.06, 0)
+        ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.52, -a[1], glassRail ? 0.05 : 0.09, 1.05, glassRail ? 0.05 : 0.09, 0)
       }
     }
     objects.push({ kind: '楼梯', id: s.id, 名称: s['名称'], 踏步数: n, 宽_m: w, 起点标高: za, 终点标高: zb, 路径: path, length: total })
@@ -3936,7 +3951,8 @@ function buildYanpingComponents(spec, M) {
   // 花岗岩（照片：深灰麻点石材，踏步 + 实心侧腹 + 侧板都是它）
   const stoneM = new THREE.MeshStandardMaterial({ color: 0x4E4E4C, roughness: 0.78, metalness: 0.04 })
   const metalM = new THREE.MeshStandardMaterial({ color: 0x22232A, roughness: 0.45, metalness: 0.55 })
-  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, stone: stoneM, metal: metalM, paving: pavingM, glass: glassM, wall: wallM }
+  const warnM = new THREE.MeshStandardMaterial({ color: 0xE8B21C, roughness: 0.5, metalness: 0.05 })
+  const matOf = { terrain: grass, slab: deckM, post: railM, rail: railM, stair: wood, stone: stoneM, metal: metalM, warn: warnM, paving: pavingM, glass: glassM, wall: wallM }
   for (const key of Object.keys(G)) {
     if (!G[key].length) continue
     if (key === 'slab') {
