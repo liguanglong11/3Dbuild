@@ -409,7 +409,7 @@ function buildBuilding(id, spec, M) {
       lg.translate(0, sill + h + lt / 2, 0)
       add('concrete', lg)
     }
-    if (isDoor) {
+    if (isDoor && b['门雨棚'] !== false) {
       // 入口雨棚：门洞上方悬挑板（外挑 1.5m）+ 两侧支座 + 檐口小方。
       // 门的定位信息在门窗记录里就有，不需要额外数据字段。
       const cw = w + 1.4, cd = 1.5, ct = 0.12
