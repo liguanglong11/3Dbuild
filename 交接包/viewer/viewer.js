@@ -3713,7 +3713,18 @@ function buildYanpingComponents(spec, M) {
         const gid = railKeyToId.get(p.id + '|' + (i + 1) + '|' + (k + 1))
         const isGlass = (r['材质'] === 'glass') && !(gid && railWood.has(gid))
         if (isGlass) {
-          if (nearStair(xa, ya) || nearStair(xb, yb)) continue   // 玻璃整段跳过楼梯口（改木栏杆后才做细分搭接）
+          // 玻璃整段跳过楼梯口：按 0.20 m 采样，任一点落在洞口内就整段不画
+          // （只查两个端点会漏掉"跨过洞口"的段，留下一截黑色金属扶手）
+          {
+            const gL0 = Math.hypot(xb - xa, yb - ya)
+            const gN = Math.max(1, Math.round(gL0 / 0.20))
+            let hitStair = false
+            for (let gk = 0; gk <= gN; gk++) {
+              const gt = gk / gN
+              if (nearStair(xa + (xb - xa) * gt, ya + (yb - ya) * gt)) { hitStair = true; break }
+            }
+            if (hitStair) continue
+          }
           // 玻璃栏板：金属立柱 + 玻璃板 + 金属扶手
           ypBox(A.metal, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
           const gmx = (xa + xb) / 2, gmy = (ya + yb) / 2
@@ -3974,8 +3985,8 @@ function buildYanpingComponents(spec, M) {
         ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.56, -a[1], glassRail ? 0.05 : 0.09, glassRail ? 1.05 : 1.13, glassRail ? 0.05 : 0.09, 0)
       }
     }
-    // 与平台栏杆搭接：楼梯顶端沿平台边线向两侧各做一段 0.55 m 的水平回转栏杆，
-    // 让楼梯扶手在平台口转成平台扶手（照片里两者是接上的），不再留缝。
+    // 与平台栏杆搭接：每条梯段扶手顶端向同侧的平台扶手端头补一小段水平栏杆。
+    // 只连左右两侧，不跨洞口（上一版横跨楼梯口把楼梯堵死了）。
     {
       const topIsStart = za >= zb
       const pTop = topIsStart ? at(0) : at(1)
@@ -3985,18 +3996,29 @@ function buildYanpingComponents(spec, M) {
       dxT /= dT; dyT /= dT
       const nxT = -dyT, nyT = dxT
       const topZ = Math.max(za, zb)
-      const reach = Math.max(0.45, w / 2 - 0.02)
       for (const sgn of [-1, 1]) {
-        const ex = pTop[0] + nxT * reach * sgn, ey = pTop[1] + nyT * reach * sgn
-        const mxT = (pTop[0] + ex) / 2, myT = (pTop[1] + ey) / 2
-        const angT = Math.atan2(ey - pTop[1], ex - pTop[0])
-        ypBox(A.rail, mxT, topZ + stairRailH - 0.025, -myT, reach, 0.055, 0.075, angT)
-        ypBox(A.rail, mxT, topZ + 0.16, -myT, reach, 0.045, 0.05, angT)
-        ypBox(A.rail, ex, topZ + 0.565, -ey, 0.09, 1.13, 0.09, 0)
-        for (let ip = 1; ip <= 2; ip++) {
-          const t3 = ip / 3
-          ypBox(A.rail, pTop[0] + nxT * reach * sgn * t3, topZ + 0.60,
-                -(pTop[1] + nyT * reach * sgn * t3), 0.032, 0.90, 0.032, 0)
+        // 该侧楼梯扶手顶端（梯宽边缘）
+        const ex = pTop[0] + nxT * (w / 2) * sgn, ey = pTop[1] + nyT * (w / 2) * sgn
+        let bestJ = null
+        for (const rg of railingGroups) {
+          if (rg._top == null || Math.abs(rg._top - topZ) > 0.8) continue
+          for (const pp of [rg._p0, rg._p1]) {
+            const side = (pp[0] - pTop[0]) * nxT + (pp[1] - pTop[1]) * nyT
+            if (side * sgn <= 0.02) continue                 // 必须在同一侧
+            const d = Math.hypot(pp[0] - ex, pp[1] - ey)
+            if (d > 1.6) continue
+            if (!bestJ || d < bestJ.d) bestJ = { d, pp }
+          }
+        }
+        if (!bestJ || bestJ.d < 0.05) continue
+        const a2x = ex, a2y = ey, b2x = bestJ.pp[0], b2y = bestJ.pp[1]
+        const L2 = bestJ.d, ang2 = Math.atan2(b2y - a2y, b2x - a2x)
+        const m2x = (a2x + b2x) / 2, m2y = (a2y + b2y) / 2
+        ypBox(A.rail, m2x, topZ + stairRailH - 0.025, -m2y, L2, 0.055, 0.075, ang2)
+        ypBox(A.rail, m2x, topZ + 0.16, -m2y, L2, 0.045, 0.05, ang2)
+        for (let i2 = 1; i2 <= Math.max(1, Math.round(L2 / 0.15)) - 1; i2++) {
+          const t2 = i2 / Math.max(1, Math.round(L2 / 0.15))
+          ypBox(A.rail, a2x + (b2x - a2x) * t2, topZ + 0.60, -(a2y + (b2y - a2y) * t2), 0.032, 0.90, 0.032, 0)
         }
       }
     }
