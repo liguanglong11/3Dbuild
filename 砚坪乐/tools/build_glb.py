@@ -853,6 +853,128 @@ def main():
                     face_box(uu, uu + px * stride, 0.12, 0.17, zz, zz + px * stride, [246, 246, 244, 255])
         print("Z06 南立面：游客中心标识（圆盘 + 四字）")
 
+    # ================= Z06 双坡屋面（带偏航，按照片） =================
+    z6r = next((q for q in zones["区块"] if q["id"] == "Z06"), None)
+    if z6r and len(z6r["多边形_m"]) >= 3:
+        p6 = Polygon(z6r["多边形_m"])
+        c6 = p6.centroid
+        # 长边方向当屋脊走向
+        vv = list(p6.exterior.coords)[:-1]
+        best = None
+        for i in range(len(vv)):
+            a, b = vv[i], vv[(i + 1) % len(vv)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if best is None or L > best[0]:
+                best = (L, a, b)
+        _, ra, rb = best
+        ang6r = math.atan2(rb[1] - ra[1], rb[0] - ra[0])
+        ca, sa = math.cos(-ang6r), math.sin(-ang6r)
+        def to_local(x, y):
+            dx, dy = x - c6.x, y - c6.y
+            return (dx * ca - dy * sa, dx * sa + dy * ca)
+        def to_world(x, y):
+            cb2, sb2 = math.cos(ang6r), math.sin(ang6r)
+            return (c6.x + x * cb2 - y * sb2, c6.y + x * sb2 + y * cb2)
+        loc = [to_local(x, y) for x, y in vv]
+        x0l = min(q[0] for q in loc); x1l = max(q[0] for q in loc)
+        y0l = min(q[1] for q in loc); y1l = max(q[1] for q in loc)
+        eave6 = 12.30   # 与规格 园区.建筑.Z06.檐口标高_m 一致
+        ridge6 = 14.60
+        ov6 = 0.5
+        ax0, ax1 = x0l - ov6, x1l + ov6
+        ay0, ay1 = y0l - ov6, y1l + ov6
+        ymid = (ay0 + ay1) / 2
+        # 三角形棱柱：两端三角 + 两坡面 + 底
+        vs6 = [to_world(ax0, ay0), to_world(ax1, ay0), to_world(ax0, ay1), to_world(ax1, ay1)]
+        tri = [(0, ay0, eave6), (1, ay1, eave6), (2, ymid, ridge6)]
+        # 六个顶点：西端 3 + 东端 3
+        verts6 = []
+        for side, xx in ((0, ax0), (1, ax1)):
+            for (_, yy, zz) in tri:
+                wx, wy = to_world(xx, yy)
+                verts6.append([wx, wy, zz])
+        faces6 = [[0, 1, 2], [3, 5, 4], [0, 2, 3], [2, 5, 3], [2, 1, 4], [2, 4, 5], [0, 3, 4], [0, 4, 1]]
+        m6 = trimesh.Trimesh(vertices=verts6, faces=faces6, process=True)
+        m6.fix_normals()
+        m6.visual.face_colors = [96, 100, 104, 255]
+        meshes.append(m6)
+        EXTRA.append({"类型": "prism",
+                      "顶点": [[round(float(v), 3) for v in q] for q in m6.vertices.tolist()],
+                      "面": [list(map(int, f)) for f in m6.faces.tolist()],
+                      "颜色": [96, 100, 104, 255]})
+        # 山墙端三角（浅色木饰面）+ 屋脊压顶
+        for xx in (ax0 + 0.05, ax1 - 0.05):
+            tri6 = []
+            for (_, yy, zz) in tri:
+                wx, wy = to_world(xx, yy)
+                tri6.append([wx, wy, zz])
+            tv = [[q[0], q[1], q[2] - 0.02] for q in tri6] + [[q[0], q[1], q[2] - 0.02] for q in tri6]
+            # 用一个薄三棱柱近似：前后两片
+            nx6, ny6 = to_world(xx + 0.06, 0), to_world(xx - 0.06, 0)
+            dxn = (nx6[0] - ny6[0]) / 2, (nx6[1] - ny6[1]) / 2
+            front = [[q[0] + dxn[0], q[1] + dxn[1], q[2]] for q in tri6]
+            back = [[q[0] - dxn[0], q[1] - dxn[1], q[2]] for q in tri6]
+            v6 = front + back
+            f6 = [[0, 1, 2], [3, 5, 4], [0, 2, 3], [2, 5, 3], [2, 1, 4], [2, 4, 5], [0, 3, 4], [0, 4, 1]]
+            tm6 = trimesh.Trimesh(vertices=v6, faces=f6, process=True)
+            tm6.fix_normals()
+            tm6.visual.face_colors = [236, 232, 224, 255]
+            meshes.append(tm6)
+            EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in tm6.vertices.tolist()],
+                          "面": [list(map(int, f)) for f in tm6.faces.tolist()], "颜色": [236, 232, 224, 255]})
+        print("Z06 双坡屋面: 檐口 %.2f 屋脊 %.2f 走向 %.1f°" % (eave6, ridge6, math.degrees(ang6r)))
+
+    # ================= Z06 门廊圆柱（按照片：首层白圆柱） =================
+    if z6r and len(z6r["多边形_m"]) >= 3:
+        vv6 = list(z6r["多边形_m"])
+        best6 = None
+        for i in range(len(vv6)):
+            a, b = vv6[i], vv6[(i + 1) % len(vv6)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if (b[0] - a[0]) > 0.7 * L and (best6 is None or L > best6[0]):   # 朝东的南墙长边
+                best6 = (L, a, b)
+        if best6:
+            _, ca6, cb6 = best6
+            ux6 = (cb6[0] - ca6[0]) / best6[0]
+            uy6 = (cb6[1] - ca6[1]) / best6[0]
+            nx6, ny6 = uy6, -ux6
+            if ny6 > 0:
+                nx6, ny6 = -nx6, -ny6
+            z0_6, z1_6 = 6.30, 9.28
+            uc = 3.0 + 1.6
+            col_n = 0
+            while uc < best6[0] - 1.0:
+                cxw = ca6[0] + ux6 * uc + nx6 * 0.10
+                cyw = ca6[1] + uy6 * uc + ny6 * 0.10
+                # 12 边形圆柱（棱柱）
+                R6 = 0.24
+                vs = []
+                for k in range(12):
+                    ang = 2 * math.pi * k / 12
+                    px = cxw + math.cos(ang) * R6
+                    py = cyw + math.sin(ang) * R6
+                    vs.append([px, py, z0_6])
+                for k in range(12):
+                    ang = 2 * math.pi * k / 12
+                    px = cxw + math.cos(ang) * R6
+                    py = cyw + math.sin(ang) * R6
+                    vs.append([px, py, z1_6])
+                fs = []
+                for k in range(12):
+                    k2 = (k + 1) % 12
+                    fs += [[k, k2, 12 + k2], [k, 12 + k2, 12 + k]]
+                fs += [list(range(11, -1, -1)), list(range(12, 24))]
+                EXTRA.append({"类型": "prism", "顶点": [[round(v, 3) for v in q] for q in vs],
+                              "面": fs, "颜色": [240, 238, 232, 255]})
+                # 柱头 + 柱础
+                for zz, hh, ww in ((z1_6 - 0.10, 0.10, 0.62), (z0_6, 0.10, 0.60)):
+                    EXTRA.append({"类型": "box", "中心": [round(cxw, 3), round(cyw, 3), round(zz + hh / 2, 3)],
+                                  "尺寸": [round(ww, 3), round(ww, 3), round(hh, 3)],
+                                  "偏航": round(math.atan2(uy6, ux6), 4), "颜色": [238, 236, 230, 255]})
+                col_n += 1
+                uc += 3.2
+            print("Z06 门廊圆柱:", col_n, "根")
+
     # ================= Z09 屋顶露台 + 玻璃围栏 =================
     z9 = next((q for q in zones["区块"] if q["id"] == "Z09"), None)
     if z9:

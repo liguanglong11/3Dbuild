@@ -106,6 +106,17 @@ def main():
             "楼层": [],
         }
 
+    # 屋面/体量人工覆盖（params/屋面覆盖.json，按照片改屋面形式等）
+    _rf = PROJ / "params" / "屋面覆盖.json"
+    if _rf.exists():
+        _ov = json.loads(_rf.read_text(encoding="utf-8"))
+        for _bid, _cfg in _ov.items():
+            if _bid.startswith("_"):
+                continue
+            if _bid in bld and isinstance(_cfg, dict):
+                bld[_bid]["屋面"] = {**_cfg, "形式": _cfg.get("形式", "gable")}
+                print(f"屋面覆盖: {_bid} → {_cfg.get('形式')} 屋脊 {_cfg.get('屋脊标高_m')}")
+
     # 平台：由 园区构件 渲染，不再塞成建筑
     for z in [] if True else zones:
         if z["类别"] not in ("平台", "剧场"):
@@ -679,6 +690,16 @@ def main():
 
         spec["园区构件"]["附加构件"] = fe
         print(f"附加构件 {len(fe)} 件")
+
+    # Z06 立面窗表（params/Z06立面.json）：并进门窗记录，渲染器据此开洞
+    _z6p = PROJ / "params" / "Z06立面.json"
+    if _z6p.exists():
+        _z6 = json.loads(_z6p.read_text(encoding="utf-8"))
+        _recs = _z6.get("记录") or []
+        if _z6.get("生成房间") is False:
+            bld["Z06"]["生成房间"] = False
+        spec.setdefault("门窗", {}).setdefault("记录", []).extend(_recs)
+        print("Z06 立面窗表:", len(_recs), "条")
 
     spec["园区"]["园区构件"] = spec.pop("园区构件")
     p = OUT / "砚坪乐_渲染器规格.json"
