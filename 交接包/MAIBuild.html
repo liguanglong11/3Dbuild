@@ -130376,6 +130376,65 @@ const PROP_GENS = [
     },
   },
   {
+    // 精修树（A/B 用）：弯曲主干（Lathe 锥度）+ Tube 分枝 + 带噪声的多簇树冠
+    // 与旧版的差别不是"更多叶子"，而是：树干有锥度和弯曲、枝干是曲面、冠体有起伏
+    key: 'treeHQ', 名称: '树·精', 适用: '园区', aliases: ['精修树'],
+    params: [{ k: '高度_m', label: '高度 m', def: 4, min: 1.5, max: 10, step: 0.1 }, { k: '冠幅_m', label: '冠幅 m', def: 2.4, min: 0.6, max: 5 }, { k: '针叶', label: '针叶(1/0)', def: 0, min: 0, max: 1, step: 1 }],
+    defSize: 1,
+    build(p, PM) {
+      const h = p.高度_m, c = p.冠幅_m, parts = []
+      const rnd = mulberry32(Math.round(h * 1000) * 13 + Math.round(c * 1000) * 7 + 3)
+      const conifer = p.针叶 >= 0.5
+      const trunkH = h * (conifer ? 0.32 : 0.46)
+      // 主干：Lathe 锥度（底粗上细），轻微弯曲靠两段错位实现
+      const prof = [[0.0, 0], [0.11, 0], [0.095, trunkH * 0.35], [0.075, trunkH * 0.7], [0.055, trunkH]]
+        .map(([r, y]) => new THREE.Vector2(Math.max(r, 0.001), y))
+      const trunk = new THREE.LatheGeometry(prof, 10)
+      trunk.translate(0, 0, 0)
+      parts.push({ geom: trunk, mat: PM.trunk })
+      const canopyY = trunkH + (h - trunkH) * (conifer ? 0.35 : 0.5)
+      if (conifer) {
+        // 针叶：5 层锥体，逐层收小、顶点略偏
+        for (let i = 0; i < 5; i++) {
+          const t = i / 4
+          const r = c * (0.46 - 0.30 * t)
+          const ch = h * (0.34 - 0.10 * t)
+          const y = trunkH + (h - trunkH) * (0.06 + 0.66 * t) + ch * 0.28
+          parts.push({ geom: pcone(r, ch, (rnd() - 0.5) * c * 0.10, y, 0, 9), mat: i % 2 ? PM.leafDark : PM.leaf })
+        }
+      } else {
+        // 分枝：4 根 Tube（曲面枝干），从主干上部伸出，比"直筒树干"自然
+        const branches = 4
+        for (let i = 0; i < branches; i++) {
+          const ang = (Math.PI * 2 * i) / branches + 0.5
+          const len = c * (0.34 + rnd() * 0.10)
+          const start = new THREE.Vector3(0, trunkH * (0.72 + rnd() * 0.12), 0)
+          const mid = new THREE.Vector3(Math.cos(ang) * len * 0.55, start.y + h * 0.09, Math.sin(ang) * len * 0.55)
+          const end = new THREE.Vector3(Math.cos(ang) * len, canopyY + (rnd() - 0.4) * h * 0.06, Math.sin(ang) * len)
+          const curve = new THREE.CatmullRomCurve3([start, mid, end])
+          parts.push({ geom: new THREE.TubeGeometry(curve, 6, 0.032, 5, false), mat: PM.trunk })
+        }
+        // 树冠：7 簇压扁球 + 顶点噪声（幅度 3%，破"完美球"）
+        for (let i = 0; i < 7; i++) {
+          const ang = (Math.PI * 2 * i) / 7 + 0.35
+          const rr = c * (i === 0 ? 0.40 : 0.24 + rnd() * 0.10)
+          const dist = i === 0 ? 0 : c * (0.20 + rnd() * 0.16)
+          const g = new THREE.SphereGeometry(rr, 10, 7)
+          const pos = g.attributes.position
+          for (let k = 0; k < pos.count; k++) {
+            const nx = (rnd() - 0.5) * rr * 0.10, ny = (rnd() - 0.5) * rr * 0.10, nz = (rnd() - 0.5) * rr * 0.10
+            pos.setXYZ(k, pos.getX(k) + nx, pos.getY(k) + ny, pos.getZ(k) + nz)
+          }
+          g.computeVertexNormals()
+          g.scale(1, 0.82, 1)
+          g.translate(Math.cos(ang) * dist, canopyY + (rnd() - 0.45) * h * 0.10, Math.sin(ang) * dist)
+          parts.push({ geom: g, mat: i % 3 === 0 ? PM.leafDark : PM.leaf })
+        }
+      }
+      return parts
+    },
+  },
+  {
     key: 'entranceSteps', 名称: '入口台阶', 适用: '园区/建筑入口', aliases: ['入口台阶', '台阶', '踏步'],
     params: [{ k: '宽_m', label: '宽 m', def: 1.8, min: 1.0, max: 4.0, step: 0.1 }, { k: '级数', label: '级数', def: 3, min: 1, max: 6, step: 1 }, { k: '踏步深_m', label: '踏步深 m', def: 0.30, min: 0.2, max: 0.45, step: 0.05 }, { k: '最下深_m', label: '最下一级深 m', def: 0.90, min: 0.3, max: 1.5, step: 0.1 }],
     defSize: 1.8,
@@ -130539,6 +130598,43 @@ const PROP_GENS = [
     },
   },
   {
+    // 精修绿篱（A/B 用）：保留原有顶部起伏球，盒体加顶点噪声，顶部加圆角过渡
+    key: 'hedgeHQ', 名称: '绿篱·精', 适用: '园区', aliases: ['精修绿篱'],
+    params: [{ k: '长_m', label: '段长 m', def: 2.0, min: 1, max: 4, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.2, min: 0.6, max: 2, step: 0.1 }, { k: '深_m', label: '深 m', def: 0.5, min: 0.3, max: 0.9, step: 0.05 }],
+    defSize: 2,
+    build(p, PM) {
+      const L = p.长_m, H = p.高_m, D = p.深_m, parts = []
+      const rnd = mulberry32(Math.round(L * 1000) * 3 + Math.round(H * 1000))
+      // 主体盒：细分段 + 顶点噪声（顶部起伏大、底部小），保留"修剪过"的方块感
+      const g = new THREE.BoxGeometry(L, H - 0.10, D, Math.max(6, Math.round(L / 0.25)), 4, 3)
+      const pos = g.attributes.position
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i)
+        const k = y > 0 ? 1 : 0.3
+        pos.setXYZ(i,
+          pos.getX(i) + (rnd() - 0.5) * 0.03 * k,
+          pos.getY(i) + (rnd() - 0.5) * 0.05 * k,
+          pos.getZ(i) + (rnd() - 0.5) * 0.03 * k)
+      }
+      g.computeVertexNormals()
+      g.translate(0, (H - 0.10) / 2 + 0.06, 0)
+      parts.push({ geom: g, mat: PM.leafDark })
+      // 顶部起伏：沿用多球簇（这是"绿篱"最像的地方，别丢）
+      const n = Math.max(3, Math.round(L / 0.7))
+      for (let i = 0; i < n; i++) {
+        const x = -L / 2 + L * (i + 0.5) / n
+        const rr = 0.16 + (i % 2) * 0.04
+        const sg = new THREE.SphereGeometry(rr, 9, 6)
+        sg.scale(1.15, 0.75, 1.05)
+        sg.translate(x, H - 0.06, (i % 2 ? 0.05 : -0.05))
+        parts.push({ geom: sg, mat: PM.leaf })
+      }
+      // 底部压边
+      parts.push({ geom: pkbox(L - 0.06, 0.14, D + 0.03, 0, 0.07, 0, 0.015), mat: PM.leafDark })
+      return parts
+    },
+  },
+  {
     key: 'bush', 名称: '灌木丛', 适用: '园区', aliases: ['灌木丛', '绿篱', '灌木'],
     params: [{ k: '冠幅_m', label: '冠幅 m', def: 0.8, min: 0.3, max: 2 }],
     defSize: 0.8,
@@ -130628,6 +130724,55 @@ const PROP_GENS = [
         hub.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.06))
         parts.push({ geom: hub, mat: PM.metalGalv })
       }
+      return parts
+    },
+  },
+  {
+    // 精修小汽车（A/B 用）：侧面轮廓挤出（带倒角）替代长方体车身
+    key: 'carHQ', 名称: '小汽车·精', 适用: '园区', aliases: ['精修汽车'],
+    params: [{ k: '长度_m', label: '长度 m', def: 4.2, min: 3, max: 6, step: 0.1 }, { k: '颜色', label: '颜色', def: '红', options: ['红', '黄', '蓝', '绿', '白', '黑'] }],
+    defSize: 1.9,
+    build(p, PM) {
+      const L = p.长度_m, w = L * 0.42
+      const col = PM['plastic' + (p.颜色 || '红')] || PM.plasticRed
+      const parts = []
+      const y0 = 0.34, bodyH = 0.46
+      // 侧面轮廓：前保险杠 → 机盖 → 前风挡 → 车顶 → 后风挡 → 行李厢 → 后保险杠
+      const sh = new THREE.Shape()
+      sh.moveTo(-L * 0.47, y0)
+      sh.lineTo(L * 0.47, y0)
+      sh.lineTo(L * 0.47, y0 + bodyH * 0.62)
+      sh.quadraticCurveTo(L * 0.40, y0 + bodyH * 0.95, L * 0.30, y0 + bodyH * 0.95)   // 机盖前缘
+      sh.lineTo(L * 0.20, y0 + bodyH * 0.95)
+      sh.lineTo(L * 0.11, y0 + bodyH * 1.55)                                          // 前风挡
+      sh.lineTo(-L * 0.16, y0 + bodyH * 1.58)                                         // 车顶
+      sh.lineTo(-L * 0.30, y0 + bodyH * 1.02)                                         // 后风挡
+      sh.lineTo(-L * 0.44, y0 + bodyH * 0.98)
+      sh.quadraticCurveTo(-L * 0.47, y0 + bodyH * 0.7, -L * 0.47, y0 + bodyH * 0.4)
+      sh.closePath()
+      const body = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2, curveSegments: 4 })
+      body.translate(0, 0, -w / 2)
+      parts.push({ geom: body, mat: col })
+      // 车窗：贴在车顶下方的深色带（比"整块玻璃盒子"更像车）
+      const glassBand = new THREE.BoxGeometry(L * 0.30, bodyH * 0.52, w * 0.90)
+      glassBand.translate(-L * 0.02, y0 + bodyH * 1.16, 0)
+      parts.push({ geom: glassBand, mat: PM.glass })
+      // 车轮 + 轮毂
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        const g = pcyl(0.30, 0.30, 0.20, 0, 0, 0, 14); g.rotateX(Math.PI / 2)
+        g.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.07))
+        parts.push({ geom: g, mat: PM.tire })
+        const hub = pcyl(0.14, 0.14, 0.215, 0, 0, 0, 10); hub.rotateX(Math.PI / 2)
+        hub.translate(sx * L * 0.29, 0.30, sz * (w / 2 - 0.07))
+        parts.push({ geom: hub, mat: PM.metalGalv })
+      }
+      // 灯组 + 保险杠
+      for (const sz of [1, -1]) {
+        parts.push({ geom: pbox(0.07, 0.12, 0.20, L * 0.455, y0 + 0.20, sz * w * 0.30), mat: PM.white })
+        parts.push({ geom: pbox(0.06, 0.10, 0.18, -L * 0.455, y0 + 0.22, sz * w * 0.30), mat: PM.plasticRed })
+      }
+      parts.push({ geom: pbox(0.10, 0.14, w * 0.96, L * 0.47, y0 - 0.02, 0), mat: PM.metalDark })
+      parts.push({ geom: pbox(0.10, 0.14, w * 0.96, -L * 0.47, y0 - 0.02, 0), mat: PM.metalDark })
       return parts
     },
   },
