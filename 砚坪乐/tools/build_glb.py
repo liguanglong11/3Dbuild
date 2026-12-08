@@ -922,6 +922,30 @@ def main():
             meshes.append(tm6)
             EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in tm6.vertices.tolist()],
                           "面": [list(map(int, f)) for f in tm6.faces.tolist()], "颜色": [236, 232, 224, 255]})
+        # 屋脊压顶 + 两侧檐口收边（暗色金属，给屋面一点层次）
+        def ridge_bar(x0, x1, y, z, w_, h_):
+            cxw, cyw = (x0 + x1) / 2, y
+            m = trimesh.creation.box(extents=[math.hypot(x1 - x0, 0), w_, h_])
+            if abs(ang6r) > 1e-6:
+                m.apply_transform(trimesh.transformations.rotation_matrix(ang6r, [0, 0, 1]))
+            m.apply_translation([cxw, cyw, z])
+            m.visual.face_colors = [58, 60, 64, 255]
+            meshes.append(m)
+            EXTRA.append({"类型": "box", "中心": [round(cxw, 3), round(cyw, 3), round(z, 3)],
+                          "尺寸": [round(math.hypot(x1 - x0, 0), 3), round(w_, 3), round(h_, 3)],
+                          "偏航": round(ang6r, 4), "颜色": [58, 60, 64, 255]})
+        ridge_bar(ax0 - 0.1, ax1 + 0.1, ymid, ridge6 + 0.04, 0.34, 0.10)
+        for yy in (ay0, ay1):
+            wx, wy = to_world((ax0 + ax1) / 2, yy)
+            m = trimesh.creation.box(extents=[ax1 - ax0 + 0.2, 0.10, 0.22])
+            if abs(ang6r) > 1e-6:
+                m.apply_transform(trimesh.transformations.rotation_matrix(ang6r, [0, 0, 1]))
+            m.apply_translation([wx, wy, eave6 + 0.02])
+            m.visual.face_colors = [58, 60, 64, 255]
+            meshes.append(m)
+            EXTRA.append({"类型": "box", "中心": [round(wx, 3), round(wy, 3), round(eave6 + 0.02, 3)],
+                          "尺寸": [round(ax1 - ax0 + 0.2, 3), 0.10, 0.22],
+                          "偏航": round(ang6r, 4), "颜色": [58, 60, 64, 255]})
         print("Z06 双坡屋面: 檐口 %.2f 屋脊 %.2f 走向 %.1f°" % (eave6, ridge6, math.degrees(ang6r)))
 
     # ================= Z06 门廊圆柱（按照片：首层白圆柱） =================

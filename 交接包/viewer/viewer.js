@@ -393,11 +393,11 @@ function buildBuilding(id, spec, M) {
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
     leaf.translate(0, sill + h / 2, -glassInset); add(leafKey, leaf)
-    const frW = w >= 3 ? 0.085 : 0.065
+    const frW = Number(r['窗框宽_m'] ?? (w >= 3 ? 0.085 : 0.065))
     const fr = frameRingGeometry(w, h, frW)
     fr.translate(0, sill + h / 2, 0); add(frameKey, fr)
     // 窗套/门套：在框外再来一圈 9cm 宽的套线，凸出墙面 4cm —— 让洞口有"厚度"，不再是墙上一个平洞
-    const caseW = 0.09
+    const caseW = Number(r['窗套宽_m'] ?? b['窗套宽_m'] ?? 0.09)   // 可按栋/按窗配置（Z06 用细窗套）
     const casing = frameRingGeometry(w + 2 * frW, h + 2 * frW, caseW, 0.075)
     casing.translate(0, sill + h / 2, 0.02)
     add(isDoor ? 'wood' : 'frame', casing)
