@@ -975,6 +975,48 @@ def main():
                 uc += 3.2
             print("Z06 门廊圆柱:", col_n, "根")
 
+    # ================= Z06 首层：窗中梃 + 绿色海报 =================
+    if z6r and len(z6r["多边形_m"]) >= 3:
+        vv6b = list(z6r["多边形_m"])
+        best6b = None
+        for i in range(len(vv6b)):
+            a, b = vv6b[i], vv6b[(i + 1) % len(vv6b)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if (b[0] - a[0]) > 0.7 * L and (best6b is None or L > best6b[0]):
+                best6b = (L, a, b)
+        if best6b:
+            _, ca6, cb6 = best6b
+            ux6 = (cb6[0] - ca6[0]) / best6b[0]
+            uy6 = (cb6[1] - ca6[1]) / best6b[0]
+            nx6, ny6 = uy6, -ux6
+            if ny6 > 0:
+                nx6, ny6 = -nx6, -ny6
+            ang6b = math.atan2(uy6, ux6)
+            def pt6(u, n, z):
+                return (ca6[0] + ux6 * u + nx6 * n, ca6[1] + uy6 * u + ny6 * n, z)
+            def bar6(u0, u1, n0, n1, z0, z1, col):
+                cx, cy, _ = pt6((u0 + u1) / 2, (n0 + n1) / 2, (z0 + z1) / 2)
+                m = trimesh.creation.box(extents=[abs(u1 - u0), abs(n1 - n0), max(0.01, z1 - z0)])
+                if abs(ang6b) > 1e-6:
+                    m.apply_transform(trimesh.transformations.rotation_matrix(ang6b, [0, 0, 1]))
+                m.apply_translation([cx, cy, (z0 + z1) / 2])
+                m.visual.face_colors = col
+                meshes.append(m)
+                EXTRA.append({"类型": "box", "中心": [round(cx, 3), round(cy, 3), round((z0 + z1) / 2, 3)],
+                              "尺寸": [round(abs(u1 - u0), 3), round(abs(n1 - n0), 3), round(max(0.01, z1 - z0), 3)],
+                              "偏航": round(ang6b, 4), "颜色": list(col)})
+            # 窗中梃：每开间中心一根深色竖梃（读作“两扇窗”）
+            uc = 3.0 + 1.6
+            n_mull = 0
+            while uc < best6b[0] - 1.0:
+                bar6(uc - 0.035, uc + 0.035, 0.055, 0.11, 10.16, 11.64, [46, 40, 34, 255])
+                n_mull += 1
+                uc += 3.2
+            # 绿色海报：挂在首层玻璃前的栏杆上（照片里那块“无事喝茶”）
+            bar6(0.9, 3.5, 0.62, 0.70, 7.00, 8.30, [122, 178, 120, 255])
+            bar6(1.15, 3.25, 0.70, 0.72, 7.95, 8.02, [246, 246, 242, 255])
+            print("Z06 首层补充: 窗中梃", n_mull, "根 + 绿色海报")
+
     # ================= Z09 屋顶露台 + 玻璃围栏 =================
     z9 = next((q for q in zones["区块"] if q["id"] == "Z09"), None)
     if z9:
