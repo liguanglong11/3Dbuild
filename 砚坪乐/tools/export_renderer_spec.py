@@ -99,7 +99,7 @@ def main():
             "层数": floors,
             "墙底标高_m": round(base, 2),
             "檐口标高_m": round(base + floors * 3.0, 2),
-            "墙身材质": ("wood" if z["id"] == "Z06" else "light"),
+            "墙身材质": ("wood" if z["id"] == "Z06" else ("plaster" if z["id"] in ("Z07", "Z09") else "light")),
             "未录入立面": "实墙（不允许擅自增加门窗）",
             "屋面": {"形式": "none", "挑檐_m": 0.0, "屋面板厚_m": 0.01},
             "依据与置信度": {"依据": "砚坪乐 CAD + 用户给定标高", "置信度": "中"},
@@ -221,6 +221,40 @@ def main():
         step = 2.0
         ix = list(range(0, len(xs), 2)); iy = list(range(0, len(ys), 2))
         sub = H[np.ix_(iy, ix)]
+        # Z07 北侧步道开台：把高度场在台带内压到 6.25（与 build_glb 的 carve 同一范围）
+        _z7n = next((q for q in zones if q["id"] == "Z07"), None)
+        if _z7n:
+            _vv = _z7n["多边形_m"]
+            _best = None
+            for _i in range(len(_vv)):
+                _a, _b = _vv[_i], _vv[(_i + 1) % len(_vv)]
+                _L = math.hypot(_b[0] - _a[0], _b[1] - _a[1])
+                if _L < 5:
+                    continue
+                if _best is None or (_a[1] + _b[1]) > _best[0]:
+                    _best = (_a[1] + _b[1], _a, _b, _L)
+            if _best:
+                _, _a0, _a1, _Ln = _best
+                _ux = (_a1[0] - _a0[0]) / _Ln
+                _uy = (_a1[1] - _a0[1]) / _Ln
+                _nx, _ny = _uy, -_ux
+                if _ny < 0:
+                    _nx, _ny = -_nx, -_ny
+                import numpy as _np
+                from shapely.geometry import Polygon as _PG, Point as _PT
+                _bench = _PG([(_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
+                              (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
+                              (_a1[0] + _nx * 6.0, _a1[1] + _ny * 6.0),
+                              (_a0[0] + _nx * 6.0, _a0[1] + _ny * 6.0)]).buffer(0.2)
+                _cnt = 0
+                for _j in range(sub.shape[0]):
+                    for _k in range(sub.shape[1]):
+                        _x = float(xs[ix[_k]]); _y = float(ys[iy[_j]])
+                        if _bench.contains(_PT(_x, _y)) and sub[_j, _k] > 6.25:
+                            sub[_j, _k] = 6.25
+                            _cnt += 1
+                print(f"Z07 北侧开台：{_cnt} 个地形格点压到 6.25")
+
         comp_terrain = {"x0": round(float(xs[ix[0]] - CX), 2),
                         "y0": round(float(ys[iy[0]] - CY), 2),
                         "step": step,
@@ -249,7 +283,8 @@ def main():
             "摆件": [],
         },
         "门窗": {"记录": []},
-        "材质表": {**tpl["材质表"], "wood": {"名称": "深红木墙板", "颜色": "#6E3B33", "粗糙度": 0.86, "金属度": 0.0}},
+        "材质表": {**tpl["材质表"], "wood": {"名称": "深红木墙板", "颜色": "#6E3B33", "粗糙度": 0.86, "金属度": 0.0},
+                   "plaster": {"名称": "白色抹灰（Z07 北立面）", "颜色": "#F1EFE8", "粗糙度": 0.93, "金属度": 0.0}},
         "数据来源与置信度": {"说明": "砚坪乐项目导出；平台/楼梯/栏杆暂未进入该渲染器"},
         "摆件模板库": {},
     }

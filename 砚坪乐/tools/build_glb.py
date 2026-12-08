@@ -470,8 +470,8 @@ def main():
             _bench = Polygon([
                 (_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
                 (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
-                (_a1[0] + _nx * 3.9, _a1[1] + _ny * 3.9),
-                (_a0[0] + _nx * 3.9, _a0[1] + _ny * 3.9),
+                (_a1[0] + _nx * 6.0, _a1[1] + _ny * 6.0),
+                (_a0[0] + _nx * 6.0, _a0[1] + _ny * 6.0),
             ]).buffer(0.2)
             carve.append((_bench, 6.25))
             print("Z07 北侧步道下压带已加入")
@@ -629,6 +629,26 @@ def main():
             while uu < Ln - 1.0:
                 boxN(uu - 0.06, uu + 0.06, 2.62, 3.54, zN, zN + 0.55, wall_col)
                 uu += 6.0
+            # 花池里的灌木：每 1.5 m 一丛，压扁的球，两档绿色
+            shrub_cols = ([58, 92, 54, 255], [76, 110, 62, 255], [96, 120, 66, 255])
+            us = 1.3
+            kk = 0
+            while us < Ln - 1.0:
+                r = 0.30 + 0.10 * ((kk * 7) % 3) / 2.0
+                npos = 3.02 + 0.06 * ((kk * 5) % 3 - 1)
+                sph = trimesh.creation.icosphere(subdivisions=1, radius=r)
+                sph.apply_scale([1.0, 1.0, 0.78])
+                cxw, cyw, _ = posN(us, npos, zN + 0.42 + r * 0.6)
+                sph.apply_translation([cxw, cyw, zN + 0.42 + r * 0.6])
+                sph.visual.face_colors = shrub_cols[kk % 3]
+                meshes.append(sph)
+                EXTRA.append({"类型": "prism",
+                              "顶点": [[round(float(v), 3) for v in q] for q in sph.vertices.tolist()],
+                              "面": [list(map(int, f)) for f in sph.faces.tolist()],
+                              "颜色": list(shrub_cols[kk % 3])})
+                us += 1.5
+                kk += 1
+
             # 首层玻璃门上方的深色横梁（照片里那道梁）
             boxN(0.25, Ln - 0.25, 0.0, 0.34, 9.30, 9.62, [58, 54, 50, 255])
             print("Z07 北侧：步道 %.1f m + 花池 + 横梁" % Ln)
