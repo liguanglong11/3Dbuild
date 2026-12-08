@@ -448,6 +448,34 @@ def main():
         for (x1, y1), (x2, y2) in zip(path, path[1:]):
             carve.append((LineString([(x1, y1), (x2, y2)]).buffer(s_["宽_m"] / 2 + 0.45),
                           zmax))
+    # Z07 北侧步道：沿北墙切一条 3.9 m 宽的平整带（照片里木步道 + 花池就落在这条带上）
+    _z7b = zone_by_id.get("Z07")
+    if _z7b:
+        _vv = _z7b["多边形_m"]
+        _best = None
+        for _i in range(len(_vv)):
+            _a, _b = _vv[_i], _vv[(_i + 1) % len(_vv)]
+            _L = math.hypot(_b[0] - _a[0], _b[1] - _a[1])
+            if _L < 5:
+                continue
+            if _best is None or (_a[1] + _b[1]) > _best[0]:
+                _best = (_a[1] + _b[1], _a, _b, _L)
+        if _best:
+            _, _a0, _a1, _Ln = _best
+            _ux = (_a1[0] - _a0[0]) / _Ln
+            _uy = (_a1[1] - _a0[1]) / _Ln
+            _nx, _ny = _uy, -_ux
+            if _ny < 0:
+                _nx, _ny = -_nx, -_ny
+            _bench = Polygon([
+                (_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
+                (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
+                (_a1[0] + _nx * 3.9, _a1[1] + _ny * 3.9),
+                (_a0[0] + _nx * 3.9, _a0[1] + _ny * 3.9),
+            ]).buffer(0.2)
+            carve.append((_bench, 6.25))
+            print("Z07 北侧步道下压带已加入")
+
     print(f"地形下压带: {len(carve)} 条")
 
     xs, ys, X, Y, H, C = build_terrain(zones, zmap, GX, GY, idw_h, carve)
@@ -547,6 +575,63 @@ def main():
     print(f"南立面窗: {n_win} 件")
 
     EXTRA = []   # 立面附加构件（导出给渲染器 JSON）
+
+    # ================= Z07 北侧：木步道 + 花池 + 首层横梁（IMG_9148） =================
+    z7n = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
+    if z7n and len(z7n["多边形_m"]) >= 3:
+        vvn = z7n["多边形_m"]
+        bestn = None
+        for i in range(len(vvn)):
+            p0v, p1v = vvn[i], vvn[(i + 1) % len(vvn)]
+            L = math.hypot(p1v[0] - p0v[0], p1v[1] - p0v[1])
+            if L < 5:
+                continue
+            if bestn is None or (p0v[1] + p1v[1]) > bestn[0]:
+                bestn = (p0v[1] + p1v[1], p0v, p1v, L)
+        if bestn:
+            _, q0, q1, Ln = bestn
+            uxn, uyn = (q1[0] - q0[0]) / Ln, (q1[1] - q0[1]) / Ln
+            nnx, nny = uyn, -uxn                 # 朝北法向
+            if nny < 0:
+                nnx, nny = -nnx, -nny
+            angN = math.atan2(uyn, uxn)
+            zN = 6.30
+
+            def posN(u, n, z):
+                return (q0[0] + uxn * u + nnx * n, q0[1] + uyn * u + nny * n, z)
+
+            def boxN(u0, u1, n0, n1, z0, z1, col):
+                cx = q0[0] + uxn * (u0 + u1) / 2 + nnx * (n0 + n1) / 2
+                cy = q0[1] + uyn * (u0 + u1) / 2 + nny * (n0 + n1) / 2
+                m = trimesh.creation.box(extents=[abs(u1 - u0), abs(n1 - n0), max(0.01, z1 - z0)])
+                if abs(angN) > 1e-6:
+                    m.apply_transform(trimesh.transformations.rotation_matrix(angN, [0, 0, 1]))
+                m.apply_translation([cx, cy, (z0 + z1) / 2])
+                m.visual.face_colors = col
+                meshes.append(m)
+                EXTRA.append({"类型": "box", "中心": [round(cx, 3), round(cy, 3), round((z0 + z1) / 2, 3)],
+                              "尺寸": [round(abs(u1 - u0), 3), round(abs(n1 - n0), 3), round(max(0.01, z1 - z0), 3)],
+                              "偏航": round(angN, 4), "颜色": list(col)})
+
+            deck_col = [176, 138, 96, 255]
+            wall_col = [146, 112, 82, 255]
+            soil_col = [64, 52, 40, 255]
+            # 木步道：贴墙 2.6 m 宽
+            boxN(0.25, Ln - 0.25, 0.06, 2.62, zN - 0.14, zN, deck_col)
+            # 花池：内壁 / 土 / 外壁（高 0.55）
+            boxN(0.25, Ln - 0.25, 2.62, 2.74, zN, zN + 0.55, wall_col)
+            boxN(0.25, Ln - 0.25, 2.74, 3.42, zN, zN + 0.42, soil_col)
+            boxN(0.25, Ln - 0.25, 3.42, 3.54, zN, zN + 0.55, wall_col)
+            boxN(0.25, 0.37, 2.62, 3.54, zN, zN + 0.55, wall_col)
+            boxN(Ln - 0.37, Ln - 0.25, 2.62, 3.54, zN, zN + 0.55, wall_col)
+            # 花池隔断：每 6 m 一道
+            uu = 6.0
+            while uu < Ln - 1.0:
+                boxN(uu - 0.06, uu + 0.06, 2.62, 3.54, zN, zN + 0.55, wall_col)
+                uu += 6.0
+            # 首层玻璃门上方的深色横梁（照片里那道梁）
+            boxN(0.25, Ln - 0.25, 0.0, 0.34, 9.30, 9.62, [58, 54, 50, 255])
+            print("Z07 北侧：步道 %.1f m + 花池 + 横梁" % Ln)
 
     # ================= Z07 南立面（按 IMG_9151 实景） =================
     z7 = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
