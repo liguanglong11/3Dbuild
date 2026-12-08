@@ -1594,6 +1594,35 @@ function pkbox(w, h, d, x = 0, y = 0, z = 0, c = 0.02) {
   return g
 }
 function pcyl(rt, rb, h, x = 0, y = 0, z = 0, seg = 12) { const g = new THREE.CylinderGeometry(rt, rb, h, seg); g.translate(x, y, z); return g }
+
+// 把同材质的多个几何合并成一个（减少 mesh 数 → 减少 draw call）。
+// 用 toNonIndexed 统一形态，再拼 position/normal/uv；缺 uv 的几何补零，避免 merge 失败。
+function mergeGeoms(list) {
+  const arrs = { position: [], normal: [], uv: [] }
+  for (const g of list) {
+    const ng = g.index ? g.toNonIndexed() : g
+    const pos = ng.attributes.position
+    if (!pos) continue
+    arrs.position.push(pos.array)
+    const nor = ng.attributes.normal
+    arrs.normal.push(nor ? nor.array : new Float32Array(pos.count * 3))
+    const uv = ng.attributes.uv
+    arrs.uv.push(uv ? uv.array : new Float32Array(pos.count * 2))
+  }
+  const concat = (parts) => {
+    const total = parts.reduce((n, a) => n + a.length, 0)
+    const out = new Float32Array(total)
+    let off = 0
+    for (const a of parts) { out.set(a, off); off += a.length }
+    return out
+  }
+  if (!arrs.position.length) return null
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.BufferAttribute(concat(arrs.position), 3))
+  geo.setAttribute('normal', new THREE.BufferAttribute(concat(arrs.normal), 3))
+  geo.setAttribute('uv', new THREE.BufferAttribute(concat(arrs.uv), 2))
+  return geo
+}
 function pcone(r, h, x = 0, y = 0, z = 0, seg = 10) { const g = new THREE.ConeGeometry(r, h, seg); g.translate(x, y, z); return g }
 function psph(r, x = 0, y = 0, z = 0) { const g = new THREE.SphereGeometry(r, 12, 8); g.translate(x, y, z); return g }
 
@@ -2054,6 +2083,44 @@ const PROP_GENS = [
     },
   },
   {
+    // 展示柜：门框分格 + 层板牙条 + 底座踢脚，比"整块玻璃"更像家具
+    key: 'displayCase', 名称: '展示柜', 适用: '房间/楼层', aliases: ['展示柜', '陈列柜', '博古架'],
+    params: [{ k: '长_m', label: '长 m', def: 1.4, min: 0.8, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 2.0, min: 1.4, max: 2.4, step: 0.1 }, { k: '层数', label: '层数', def: 3, min: 2, max: 5, step: 1 }],
+    defSize: 1.4,
+    build(p, PM) {
+      const L = p.长_m, H = p.高_m, D = 0.42, n = Math.round(p.层数), t = 0.045, parts = []
+      const inner = H - 0.10 - t
+      // 侧板 + 顶板 + 底座（大倒角）
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, D, sx * (L / 2 - t / 2), H / 2, 0, 0.016), mat: PM.woodDark })
+      parts.push({ geom: pkbox(L, t, D, 0, H - t / 2, 0, 0.016), mat: PM.wood })
+      parts.push({ geom: pkbox(L - 0.02, 0.10, D + 0.02, 0, 0.05, 0, 0.014), mat: PM.woodDark })
+      // 背板
+      parts.push({ geom: pkbox(L - 2 * t, inner, 0.018, 0, 0.10 + inner / 2, -D / 2 + 0.012, 0.006), mat: PM.woodDark })
+      // 层板 + 牙条（前沿一道细条，柜子有"厚度"）
+      for (let i = 1; i < n; i++) {
+        const y = 0.10 + (inner / n) * i
+        parts.push({ geom: pkbox(L - 2 * t - 0.02, 0.032, D - 0.05, 0, y, 0, 0.01), mat: PM.wood })
+        parts.push({ geom: pkbox(L - 2 * t - 0.02, 0.018, 0.02, 0, y - 0.024, D / 2 - 0.035, 0.004), mat: PM.woodDark })
+      }
+      // 玻璃门：双开，各分 2 格（十字分格条）
+      for (const sx of [1, -1]) {
+        const doorW = (L - 2 * t) / 2 - 0.008
+        const cxDoor = sx * (L / 4)
+        parts.push({ geom: pbox(doorW - 0.02, inner - 0.03, 0.014, cxDoor, 0.10 + inner / 2, D / 2 - 0.028), mat: PM.glass })
+        // 分格条：竖 1 + 横 1
+        parts.push({ geom: pkbox(0.016, inner - 0.03, 0.02, cxDoor, 0.10 + inner / 2, D / 2 - 0.02, 0.004), mat: PM.woodDark })
+        parts.push({ geom: pkbox(doorW - 0.02, 0.016, 0.02, cxDoor, 0.10 + inner * 0.55, D / 2 - 0.02, 0.004), mat: PM.woodDark })
+        // 门框：四边
+        parts.push({ geom: pkbox(doorW, 0.03, 0.022, cxDoor, 0.10 + 0.015, D / 2 - 0.022, 0.006), mat: PM.woodDark })
+        parts.push({ geom: pkbox(doorW, 0.03, 0.022, cxDoor, 0.10 + inner - 0.015, D / 2 - 0.022, 0.006), mat: PM.woodDark })
+        for (const ex of [-1, 1]) parts.push({ geom: pkbox(0.03, inner, 0.022, cxDoor + ex * (doorW / 2 - 0.015), 0.10 + inner / 2, D / 2 - 0.022, 0.006), mat: PM.woodDark })
+        // 拉手
+        parts.push({ geom: pcyl(0.008, 0.008, 0.14, cxDoor - sx * (doorW / 2 - 0.05), 0.10 + inner / 2, D / 2 - 0.005, 8), mat: PM.metalGalv })
+      }
+      return parts
+    },
+  },
+  {
     key: 'sofa', 名称: '沙发', 适用: '房间/楼层', aliases: ['沙发'],
     params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
     defSize: 1.8,
@@ -2321,47 +2388,44 @@ const PROP_GENS = [
     },
   },
   {
+    // 书架：顶线 + 书立 + 底座踢脚 + 书脊错落；书本按材质合并（24 个 mesh，不是 90）
     key: 'bookshelf', 名称: '书架', 适用: '房间/楼层', aliases: ['书架', '书柜', '书橱'],
     params: [{ k: '宽_m', label: '宽 m', def: 1.2, min: 0.6, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 1.8, min: 1.2, max: 2.2, step: 0.1 }, { k: '层数', label: '层数', def: 4, min: 3, max: 6, step: 1 }],
     defSize: 1.2,
-    build(p, PM) { // KayKit 书架：两侧板 + 顶底板 + 层板 + 书脊排（四色轮转，保色不进染色白名单）
-      const W = p.宽_m, H = p.高_m, D = 0.32, n = Math.round(p.层数), parts = []
-      const t = 0.035
-      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, D, sx * (W / 2 - t / 2), H / 2, 0, 0.012), mat: PM.woodDark })
-      parts.push({ geom: pkbox(W, t, D, 0, H - t / 2, 0, 0.012), mat: PM.wood })
-      parts.push({ geom: pkbox(W, 0.09, D, 0, 0.045, 0, 0.012), mat: PM.wood })
-      const innerW = W - 2 * t, span = H - 0.09 - t, gap = span / n
-      const bookMats = [PM.bookA, PM.bookB, PM.bookC, PM.bookD]
+    build(p, PM) {
+      const W = p.宽_m, H = p.高_m, D = 0.32, n = Math.round(p.层数), t = 0.038, parts = []
+      const innerW = W - 2 * t, span = H - 0.10 - t, gap = span / n
+      // 侧板 / 顶板 / 顶线（出挑 3cm，柜子有"收头"）
+      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, D, sx * (W / 2 - t / 2), H / 2, 0, 0.014), mat: PM.woodDark })
+      parts.push({ geom: pkbox(W, t, D, 0, H - t / 2, 0, 0.014), mat: PM.wood })
+      parts.push({ geom: pkbox(W + 0.06, 0.035, D + 0.05, 0, H + 0.008, 0, 0.01), mat: PM.woodDark })
+      // 底座 + 踢脚内凹
+      parts.push({ geom: pkbox(W, 0.10, D, 0, 0.05, 0, 0.014), mat: PM.wood })
+      parts.push({ geom: pkbox(W - 0.05, 0.06, D - 0.03, 0, 0.03, 0, 0.008), mat: PM.woodDark })
+      const bookMats = [PM.bookA, PM.bookB, PM.bookC]   // 3 色（总色数控制在 6 以内）
       for (let i = 1; i < n; i++) {
-        const y = 0.09 + gap * i
-        parts.push({ geom: pkbox(innerW, t, D - 0.04, 0, y, 0, 0.01), mat: PM.wood })
-        const maxH = Math.min(gap - t - 0.04, 0.26)
-        let x = -innerW / 2 + 0.03, bi = (i * 7) % 4 // 确定性书色轮转（无随机源）
+        const y = 0.10 + gap * i
+        parts.push({ geom: pkbox(innerW, t, D - 0.04, 0, y, 0, 0.012), mat: PM.wood })
+        // 书立：每层两端各一块 L 形挡板
+        for (const ex of [-1, 1]) parts.push({ geom: pkbox(0.012, gap * 0.55, D - 0.10, ex * (innerW / 2 - 0.006), y + t / 2 + gap * 0.27, 0, 0.004), mat: PM.metalDark })
+        // 书脊：高度错落 + 少量侧倾；按材质分组后合并成 4 个几何（否则每本书一个 mesh）
+        const maxH = Math.min(gap - t - 0.05, 0.28)
+        const byMat = new Map()
+        let x = -innerW / 2 + 0.03, bi = (i * 7) % 3
         while (x < innerW / 2 - 0.09) {
-          const bw = 0.03 + ((i * 13 + Math.round(x * 100)) % 3) * 0.008
-          const bh = maxH * (0.82 + ((i * 5 + Math.round(x * 50)) % 4) * 0.05)
-          parts.push({ geom: pbox(bw, bh, 0.2, x + bw / 2, y + t / 2 + bh / 2, 0.02), mat: bookMats[bi] })
-          x += bw + 0.004; bi = (bi + 1) % 4
+          const bw = 0.028 + ((i * 13 + Math.round(x * 100)) % 3) * 0.009
+          const hi = ((i * 5 + Math.round(x * 50)) % 5)
+          const bh = maxH * (0.72 + hi * 0.065)
+          const g = pbox(bw, bh, 0.19, x + bw / 2, y + t / 2 + bh / 2, 0.02)
+          if (hi === 4) g.rotateZ(0.10)
+          if (!byMat.has(bi)) byMat.set(bi, [])
+          byMat.get(bi).push(g)
+          x += bw + 0.005; bi = (bi + 1) % 3
         }
-      }
-      return parts
-    },
-  },
-  {
-    key: 'displayCase', 名称: '展示柜', 适用: '房间/楼层', aliases: ['展示柜', '陈列柜', '博古架'],
-    params: [{ k: '长_m', label: '长 m', def: 1.4, min: 0.8, max: 2.4, step: 0.1 }, { k: '高_m', label: '高 m', def: 2.0, min: 1.4, max: 2.4, step: 0.1 }, { k: '层数', label: '层数', def: 3, min: 2, max: 5, step: 1 }],
-    defSize: 1.4,
-    build(p, PM) { // 立面元素：柜体 + 层板 + 玻璃门（+Z 正面）+ 金属拉手
-      const L = p.长_m, H = p.高_m, D = 0.42, n = Math.round(p.层数), t = 0.04, parts = []
-      for (const sx of [1, -1]) parts.push({ geom: pkbox(t, H, D, sx * (L / 2 - t / 2), H / 2, 0, 0.012), mat: PM.woodDark })
-      parts.push({ geom: pkbox(L, t, D, 0, H - t / 2, 0, 0.012), mat: PM.wood })
-      parts.push({ geom: pkbox(L, 0.08, D, 0, 0.04, 0, 0.012), mat: PM.woodDark })
-      parts.push({ geom: pkbox(L - 2 * t, H - 0.08 - t, 0.02, 0, (H + 0.08 - t) / 2, -D / 2 + 0.02, 0.006), mat: PM.woodDark })
-      const inner = H - 0.08 - t
-      for (let i = 1; i < n; i++) parts.push({ geom: pkbox(L - 2 * t - 0.02, 0.03, D - 0.06, 0, 0.08 + (inner / n) * i, 0, 0.008), mat: PM.wood })
-      for (const sx of [1, -1]) { // 双开玻璃门
-        parts.push({ geom: pbox((L - 2 * t) / 2 - 0.01, inner - 0.02, 0.015, sx * (L / 4), 0.08 + inner / 2, D / 2 - 0.03), mat: PM.glass })
-        parts.push({ geom: pkbox(0.16, 0.022, 0.028, sx * (L / 4 - 0.12), 0.08 + inner / 2, D / 2 - 0.012, 0.006), mat: PM.metalDark })
+        for (const [k, geoms] of byMat) {
+          const merged = mergeGeoms(geoms)
+          if (merged) parts.push({ geom: merged, mat: bookMats[k] })
+        }
       }
       return parts
     },
@@ -2432,15 +2496,40 @@ const PROP_GENS = [
     },
   },
   {
+    // 吧椅：车削金属柱 + 脚踏环 + 圆角座盘 + 弧形靠背
     key: 'barStool', 名称: '吧椅', 适用: '房间/楼层', aliases: ['吧椅', '吧台椅', '高脚凳'],
     params: [{ k: '座高_m', label: '座高 m', def: 0.75, min: 0.6, max: 0.9, step: 0.05 }],
     defSize: 0.4,
-    build(p, PM) { // KayKit 吧椅：圆盘底座 + 粗柱 + 厚圆座 + 小靠背（+Z 正面，靠背在 −Z）
+    build(p, PM) {
       const sh = p.座高_m, parts = []
-      parts.push({ geom: pcyl(0.16, 0.19, 0.05, 0, 0.025, 0, 16), mat: PM.metalDark })
-      parts.push({ geom: pcyl(0.03, 0.035, sh - 0.1, 0, 0.05 + (sh - 0.1) / 2, 0, 12), mat: PM.metalDark })
-      parts.push({ geom: pcyl(0.19, 0.17, 0.07, 0, sh - 0.035, 0, 18), mat: PM.kayFabric })
-      parts.push({ geom: pkbox(0.26, 0.24, 0.05, 0, sh + 0.1, -(0.165), 0.018), mat: PM.kayFabric })
+      // 底盘：双层圆盘（有层次，不是一块铁片）
+      parts.push({ geom: pcyl(0.17, 0.20, 0.035, 0, 0.018, 0, 20), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.15, 0.16, 0.02, 0, 0.046, 0, 20), mat: PM.metalGalv })
+      // 立柱：Lathe 车削（中间收腰），比直圆柱更像金属凳腿
+      const prof = [[0.030, 0], [0.034, 0.05], [0.026, 0.12], [0.022, sh * 0.45], [0.026, sh * 0.72], [0.030, sh - 0.10]]
+        .map(([r, y]) => new THREE.Vector2(Math.max(r, 0.001), y + 0.05))
+      parts.push({ geom: new THREE.LatheGeometry(prof, 14), mat: PM.metalGalv })
+      // 脚踏环：Torus 横放（真实吧椅都有）
+      const ring = new THREE.TorusGeometry(0.155, 0.011, 6, 20)
+      ring.rotateX(Math.PI / 2)
+      ring.translate(0, sh * 0.42, 0)
+      parts.push({ geom: ring, mat: PM.metalDark })
+      // 座盘：圆角圆柱 + 布面
+      parts.push({ geom: pcyl(0.195, 0.175, 0.055, 0, sh - 0.028, 0, 22), mat: PM.metalDark })
+      parts.push({ geom: pcyl(0.19, 0.185, 0.055, 0, sh + 0.025, 0, 22), mat: PM.kayFabric })
+      // 靠背：弧形薄板（弯一点，不是直板）
+      const backShape = new THREE.Shape()
+      backShape.moveTo(-0.13, 0); backShape.quadraticCurveTo(0, 0.03, 0.13, 0)
+      backShape.lineTo(0.13, 0.20); backShape.quadraticCurveTo(0, 0.24, -0.13, 0.20)
+      backShape.closePath()
+      const back = new THREE.ExtrudeGeometry(backShape, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 1, curveSegments: 4 })
+      back.rotateX(-Math.PI / 2)
+      back.translate(0, sh + 0.10, -0.185)
+      parts.push({ geom: back, mat: PM.kayFabric })
+      // 靠背支柱
+      for (const sx of [1, -1]) {
+        parts.push({ geom: pbox(0.014, 0.12, 0.014, sx * 0.10, sh + 0.06, -0.175), mat: PM.metalDark })
+      }
       return parts
     },
   },
