@@ -170185,9 +170185,12 @@ const PROP_GENS = [
 const PROP_COLORS = ['红', '黄', '蓝', '绿', '白', '黑']
 const CAR_MAT_OF = { 红: 'plasticRed', 黄: 'plasticYellow', 蓝: 'plasticBlue', 绿: 'plasticGreen', 白: 'white', 黑: 'plasticBlack' }
 function genByName(name) {
-  const g = PROP_GENS.find((g) => g.key === name || g.名称 === name)
-  if (g) return g
   const t = (window.__venaSpec && window.__venaSpec['摆件模板库'] || {})[name]
+  const g = PROP_GENS.find((g) => g.key === name || g.名称 === name)
+  // 模板件优先：显式 覆盖:true 时压过同名生成器（让 AI 造的树/车/沙发替换程序化版，
+  // 不用改所有实例的 类型）；未标 覆盖 或没有同名生成器时按模板用。
+  if (t && (t['覆盖'] === true || !g)) return tplGen(t)
+  if (g) return g
   return t ? tplGen(t) : null
 }
 // 摆件模板库（JSON 模板件，P19 二期）：数据驱动生成器——GLB→tools/glb2tpl.py 转换的旋转体/盒体部件表
@@ -171717,12 +171720,10 @@ function buildYanpingComponents(spec, M) {
         const n1 = [-dy1 / l1, dx1 / l1]
         const ux0 = -n0[1], uy0 = n0[0]
         const ux1 = -n1[1], uy1 = n1[0]
-        // 高的一端多伸 0.45 m 与平台栏杆搭接（照片：楼梯扶手直接接进平台扶手），低端只出 0.10
-        const extTop = 0.45, extBot = 0.10
-        const ext0 = za >= zb ? extTop : extBot
-        const ext1 = za >= zb ? extBot : extTop
-        pts.unshift([pts[0][0] - ux0 * ext0, pts[0][1] - uy0 * ext0, za])
-        pts.push([pts[pts.length - 1][0] + ux1 * ext1, pts[pts.length - 1][1] + uy1 * ext1, zb])
+        // 两端都只出 0.10 m：楼梯扶手在平台边缘齐平收头，不往平台面上伸
+        const ext = 0.10
+        pts.unshift([pts[0][0] - ux0 * ext, pts[0][1] - uy0 * ext, za])
+        pts.push([pts[pts.length - 1][0] + ux1 * ext, pts[pts.length - 1][1] + uy1 * ext, zb])
       }
       for (let k = 0; k < segN; k++) {
         if (railKeyRemoved(s.id, sideName, k + 1)) continue

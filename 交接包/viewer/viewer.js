@@ -3935,12 +3935,10 @@ function buildYanpingComponents(spec, M) {
         const n1 = [-dy1 / l1, dx1 / l1]
         const ux0 = -n0[1], uy0 = n0[0]
         const ux1 = -n1[1], uy1 = n1[0]
-        // 高的一端多伸 0.45 m 与平台栏杆搭接（照片：楼梯扶手直接接进平台扶手），低端只出 0.10
-        const extTop = 0.45, extBot = 0.10
-        const ext0 = za >= zb ? extTop : extBot
-        const ext1 = za >= zb ? extBot : extTop
-        pts.unshift([pts[0][0] - ux0 * ext0, pts[0][1] - uy0 * ext0, za])
-        pts.push([pts[pts.length - 1][0] + ux1 * ext1, pts[pts.length - 1][1] + uy1 * ext1, zb])
+        // 两端都只出 0.10 m：楼梯扶手在平台边缘齐平收头，不往平台面上伸
+        const ext = 0.10
+        pts.unshift([pts[0][0] - ux0 * ext, pts[0][1] - uy0 * ext, za])
+        pts.push([pts[pts.length - 1][0] + ux1 * ext, pts[pts.length - 1][1] + uy1 * ext, zb])
       }
       for (let k = 0; k < segN; k++) {
         if (railKeyRemoved(s.id, sideName, k + 1)) continue
