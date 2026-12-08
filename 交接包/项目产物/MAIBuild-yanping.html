@@ -171482,7 +171482,6 @@ function buildYanpingComponents(spec, M) {
         const t0 = k / n, t1 = (k + 1) / n
         const xa = a[0] + (b[0] - a[0]) * t0, ya = a[1] + (b[1] - a[1]) * t0
         const xb = a[0] + (b[0] - a[0]) * t1, yb = a[1] + (b[1] - a[1]) * t1
-        if (nearStair(xa, ya) || nearStair(xb, yb)) continue
         if (railKeyRemoved(p.id, i + 1, k + 1)) continue
         railingGroups.push({
           id: 'R' + String(railingGroups.length + 1).padStart(2, '0'),
@@ -171495,6 +171494,7 @@ function buildYanpingComponents(spec, M) {
         const gid = railKeyToId.get(p.id + '|' + (i + 1) + '|' + (k + 1))
         const isGlass = (r['材质'] === 'glass') && !(gid && railWood.has(gid))
         if (isGlass) {
+          if (nearStair(xa, ya) || nearStair(xb, yb)) continue   // 玻璃整段跳过楼梯口（改木栏杆后才做细分搭接）
           // 玻璃栏板：金属立柱 + 玻璃板 + 金属扶手
           ypBox(A.metal, xa, top + (rh + 0.05) / 2, -ya, 0.05, rh + 0.05, 0.05, 0)
           const gmx = (xa + xb) / 2, gmy = (ya + yb) / 2
@@ -171504,13 +171504,42 @@ function buildYanpingComponents(spec, M) {
           railLen += gL
           continue
         }
-        ypBox(A.rail, xa, top + (rh + 0.05) / 2, -ya, pw, rh + 0.05, pw, 0)
-        const mx = (xa + xb) / 2, my = (ya + yb) / 2, ang = Math.atan2(yb - ya, xb - xa)
-        const segL = Math.hypot(xb - xa, yb - ya)
-        for (const [dz, w] of [[rh - 0.025, fw], [mh, mw]]) {
-          ypBox(A.rail, mx, top + dz, -my, segL, 0.05, w, ang)
+        // 与楼梯同规格：立柱通高 1.13（柱头高出扶手）、上扶手 + 下横档 + 竖向方木。
+        // 楼梯口不再整段跳过，而是按 0.10 m 采样后只跳过洞口、把两侧余段画满，才能和楼梯扶手接上。
+        const segL0 = Math.hypot(xb - xa, yb - ya)
+        const angS = Math.atan2(yb - ya, xb - xa)
+        const nSub = Math.max(1, Math.round(segL0 / 0.10))
+        const okT = []
+        for (let k2 = 0; k2 <= nSub; k2++) {
+          const t = k2 / nSub
+          okT.push(!nearStair(xa + (xb - xa) * t, ya + (yb - ya) * t))
         }
-        railLen += segL
+        const runs = []
+        let s0 = null
+        for (let k2 = 0; k2 < okT.length; k2++) {
+          if (okT[k2] && s0 === null) s0 = k2
+          if ((!okT[k2] || k2 === okT.length - 1) && s0 !== null) {
+            const e0 = okT[k2] ? k2 : k2 - 1
+            if (e0 >= s0) runs.push([s0 / nSub, e0 / nSub])
+            s0 = null
+          }
+        }
+        for (const [ta, tb2] of runs) {
+          const rax = xa + (xb - xa) * ta, ray = ya + (yb - ya) * ta
+          const rbx = xa + (xb - xa) * tb2, rby = ya + (yb - ya) * tb2
+          const runL = Math.hypot(rbx - rax, rby - ray)
+          if (runL < 0.20) continue
+          const rmx = (rax + rbx) / 2, rmy = (ray + rby) / 2
+          ypBox(A.rail, rax, top + 0.565, -ray, pw, 1.13, pw, 0)              // 立柱（柱头高出扶手）
+          ypBox(A.rail, rmx, top + rh - 0.025, -rmy, runL, 0.055, 0.075, angS) // 上扶手
+          ypBox(A.rail, rmx, top + 0.16, -rmy, runL, 0.045, 0.05, angS)        // 下横档
+          const nbp = Math.max(2, Math.round(runL / 0.15))
+          for (let ip = 0; ip <= nbp; ip++) {                                  // 竖向方木
+            const tp = ip / nbp
+            ypBox(A.rail, rax + (rbx - rax) * tp, top + 0.60, -(ray + (rby - ray) * tp), 0.032, 0.90, 0.032, 0)
+          }
+          railLen += runL
+        }
       }
     }
     objects.push({ kind: '平台', id: p.id, 名称: p['名称'], 标高: top, poly, area: polyArea(poly), posts, railLen, x0, x1, y0, y1 })
@@ -171688,9 +171717,12 @@ function buildYanpingComponents(spec, M) {
         const n1 = [-dy1 / l1, dx1 / l1]
         const ux0 = -n0[1], uy0 = n0[0]
         const ux1 = -n1[1], uy1 = n1[0]
-        const ext = 0.10
-        pts.unshift([pts[0][0] - ux0 * ext, pts[0][1] - uy0 * ext, za])
-        pts.push([pts[pts.length - 1][0] + ux1 * ext, pts[pts.length - 1][1] + uy1 * ext, zb])
+        // 高的一端多伸 0.45 m 与平台栏杆搭接（照片：楼梯扶手直接接进平台扶手），低端只出 0.10
+        const extTop = 0.45, extBot = 0.10
+        const ext0 = za >= zb ? extTop : extBot
+        const ext1 = za >= zb ? extBot : extTop
+        pts.unshift([pts[0][0] - ux0 * ext0, pts[0][1] - uy0 * ext0, za])
+        pts.push([pts[pts.length - 1][0] + ux1 * ext1, pts[pts.length - 1][1] + uy1 * ext1, zb])
       }
       for (let k = 0; k < segN; k++) {
         if (railKeyRemoved(s.id, sideName, k + 1)) continue
