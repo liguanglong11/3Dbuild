@@ -262,8 +262,13 @@ def main():
                 it["中心"] = [round(it["中心"][0] - CX, 3), round(it["中心"][1] - CY, 3), it["中心"][2]]
             elif it["类型"] == "prism":
                 it["顶点"] = [[round(v[0] - CX, 3), round(v[1] - CY, 3), v[2]] for v in it["顶点"]]
-        # Z06 门廊 + 二层窗（按照片）
+        # Z06 门廊 + 二层窗（旧版程序化立面）——已被 params/Z06立面.json 的数据化立面取代：
+        # 旧版的白框窗/方柱/四坡屋面会盖在新立面上（窗间白板就是它），有数据化立面时整块跳过。
+        _z6d = PROJ / "params" / "Z06立面.json"
         z6 = next((q for q in zones if q["id"] == "Z06"), None)
+        if z6 and _z6d.exists():
+            print("Z06 旧版程序化立面已跳过（使用 params/Z06立面.json 的数据化立面）")
+            z6 = None
         if z6:
             from shapely.geometry import Polygon as _P6
             p6 = _P6(z6["多边形_m"])

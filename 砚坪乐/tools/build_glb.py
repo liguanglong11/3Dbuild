@@ -879,7 +879,7 @@ def main():
         x0l = min(q[0] for q in loc); x1l = max(q[0] for q in loc)
         y0l = min(q[1] for q in loc); y1l = max(q[1] for q in loc)
         eave6 = 12.30   # 与规格 园区.建筑.Z06.檐口标高_m 一致
-        ridge6 = 14.60
+        ridge6 = 15.70   # 照片坡度约 20°（檐口 12.30 → 屋脊 15.70）
         ov6 = 0.5
         ax0, ax1 = x0l - ov6, x1l + ov6
         ay0, ay1 = y0l - ov6, y1l + ov6
