@@ -503,7 +503,8 @@ function buildBuilding(id, spec, M) {
   }
 
   // 勒脚（基座）：建筑底部一圈略外凸的深色带，让体量"落地"，也遮住墙与地面的交接硬边
-  {
+  // 照片里首层是整面玻璃到地的建筑（Z06）会加 建筑.勒脚=false 关掉
+  if (b['勒脚'] !== false) {
     const poly = b.轮廓多边形_m || []
     const pH = 0.9, pT = 0.05
     for (let i = 0; i < poly.length; i++) {

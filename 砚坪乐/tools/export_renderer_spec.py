@@ -709,6 +709,8 @@ def main():
             bld["Z06"]["窗框宽_m"] = float(_z6["窗框宽_m"])
         if _z6.get("门雨棚") is False:
             bld["Z06"]["门雨棚"] = False
+        if _z6.get("勒脚") is False:
+            bld["Z06"]["勒脚"] = False
         spec.setdefault("门窗", {}).setdefault("记录", []).extend(_recs)
         print("Z06 立面窗表:", len(_recs), "条")
 

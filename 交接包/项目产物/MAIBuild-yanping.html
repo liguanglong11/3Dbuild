@@ -92,7 +92,7 @@
 </style>
 </head>
 <body>
-<script id="yp-spec" type="application/json" data-hash="6be725a9dd24fee9">
+<script id="yp-spec" type="application/json" data-hash="2b31caa2ff8ba986">
 {
  "文件说明": {
   "名称": "砚枰乐 YEPLO 室外（渲染器版）",
@@ -865,7 +865,8 @@
     "生成房间": false,
     "窗套宽_m": 0.06,
     "窗框宽_m": 0.065,
-    "门雨棚": false
+    "门雨棚": false,
+    "勒脚": false
    },
    "Z07": {
     "轮廓多边形_m": [
@@ -168287,7 +168288,8 @@ function buildBuilding(id, spec, M) {
   }
 
   // 勒脚（基座）：建筑底部一圈略外凸的深色带，让体量"落地"，也遮住墙与地面的交接硬边
-  {
+  // 照片里首层是整面玻璃到地的建筑（Z06）会加 建筑.勒脚=false 关掉
+  if (b['勒脚'] !== false) {
     const poly = b.轮廓多边形_m || []
     const pH = 0.9, pT = 0.05
     for (let i = 0; i < poly.length; i++) {
