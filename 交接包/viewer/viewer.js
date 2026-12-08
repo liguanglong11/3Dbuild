@@ -3936,7 +3936,8 @@ function buildYanpingComponents(spec, M) {
       for (let k = 0; k <= segN; k++) {
         if (railKeyRemoved(s.id, sideName, k + 1) && railKeyRemoved(s.id, sideName, k)) continue
         const a = pts[k]
-        ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.52, -a[1], glassRail ? 0.05 : 0.09, 1.05, glassRail ? 0.05 : 0.09, 0)
+        // 木梯立柱通高 1.13（柱头高出扶手 1.05 约 8 cm，照片做法）
+        ypBox(glassRail ? A.metal : A.rail, a[0], a[2] + 0.56, -a[1], glassRail ? 0.05 : 0.09, glassRail ? 1.05 : 1.13, glassRail ? 0.05 : 0.09, 0)
       }
     }
     objects.push({ kind: '楼梯', id: s.id, 名称: s['名称'], 踏步数: n, 宽_m: w, 起点标高: za, 终点标高: zb, 路径: path, length: total })
