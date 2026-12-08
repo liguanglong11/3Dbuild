@@ -219,3 +219,19 @@ SwiftShader 多线程光栅化会让抗锯齿边缘每次差一点点。实测�
 - 仅当 `pct ≤ 0.5%` **且** `amp < 40`（幅度小）时记 `OK(噪声)`，不计失败，但仍打印分类标签
 - 任一条件不满足照常 `CHANGED` 并置失败；`>0.5%` 的偏差宁严勿松
 - 噪声行不生成 `diff-*.png`（避免淹没真问题），真差异才落图
+
+## 机器负载高时的验证方法（v52 实操）
+
+主套件采集在 `driver.mjs` 里有 **90 分钟硬超时**（`waitCapDone`）。机器 load 高时（实测 load 350+）
+26 机位跑不完会直接抛「主套件 超时（__capDone 未置位）」，报 `FAIL(1)` —— **这不是像素回归**，
+别去查代码。判断方法：日志里有 `✗ headless 驱动失败` + 超时堆栈，且 `regression/baseline/` 下**没有新的 `diff-*.png`**。
+
+高负载时改为**分组采集**（每组 13 张，各自在超时内跑完，再分开 diff）：
+
+```bash
+python3 -c "import json;s=[x['name'] for x in json.load(open('regression/shots.json'))['shots']];print(','.join(s[:13]));print(','.join(s[13:]))"
+CAP_FILTER="<前半>" node regression/headless/driver.mjs main && python3 regression/diff.py
+CAP_FILTER="<后半>" node regression/headless/driver.mjs main && python3 regression/diff.py
+```
+
+注意 `driver.mjs main` 会清空 `regression/tmp/*.raw`，所以**每批跑完立刻 diff**，不要等全部跑完再一起 diff。
