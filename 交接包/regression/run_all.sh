@@ -124,6 +124,11 @@ if [ $FAST -eq 1 ]; then
     echo "  → 快闸门 FAIL：有字段进了 JSON 但没被渲染器/清单消费（登记到 docs/coverage_allowlist.json 或补消费）"
     exit 1
   fi
+  say "③.348 规格健壮性冒烟（残缺规格不得白屏/抛错）"
+  if ! node regression/check_spec_robustness.mjs; then
+    echo "  → 快闸门 FAIL：残缺规格导致构建异常（公版承诺能打开任意项目 JSON）"
+    exit 1
+  fi
   say "③.35 diff 分类器自测（全局/局部/采样三类能否正确归类）"
   if ! python3 regression/diff.py --selftest; then
     echo "  → 快闸门 FAIL：diff 分类器判错（会造成误跳过目检）"

@@ -128880,6 +128880,44 @@ const FACADES = {
   'E2|北': [{ s0: 0, s1: 6.1851, from: [19.8299, -26.8288], to: [26.015, -26.8288] }],
   'F|西': [{ s0: 0, s1: 15.1636, from: [22.4323, 24.3666], to: [22.4323, 9.203] }],
 }
+/* 自动立面表：把建筑轮廓按朝向分到 南/北/东/西，同一朝向的多条墙按投影拼成 s 轴。
+ * 砚坪乐这类没有手写立面定位表的建筑（Z06…）靠它定位门窗。 */
+const AUTO_FACADE_CACHE = new Map()
+function autoFacadeTable(id, poly) {
+  const key = id + '|' + poly.length + '|' + poly[0].join(',')
+  if (AUTO_FACADE_CACHE.has(key)) return AUTO_FACADE_CACHE.get(key)
+  const ccw = ensureCCW(poly)
+  const buckets = { '南': [], '北': [], '东': [], '西': [] }
+  for (let i = 0; i < ccw.length; i++) {
+    const a = ccw[i], b = ccw[(i + 1) % ccw.length]
+    const d = [b[0] - a[0], b[1] - a[1]]
+    const L = Math.hypot(d[0], d[1])
+    if (L < 1.0) continue
+    const n = [d[1] / L, -d[0] / L]        // CCW 外法向
+    let face
+    if (Math.abs(n[1]) >= Math.abs(n[0])) face = n[1] < 0 ? '南' : '北'
+    else face = n[0] > 0 ? '东' : '西'
+    buckets[face].push({ a, b, L, n })
+  }
+  const table = {}
+  for (const face of Object.keys(buckets)) {
+    const segs = buckets[face]
+    if (!segs.length) continue
+    // 沿该立面的走向排序：南北向按 x，东西向按 y
+    const alongX = face === '南' || face === '北'
+    segs.sort((p, q) => (alongX ? Math.min(p.a[0], p.b[0]) - Math.min(q.a[0], q.b[0])
+                                 : Math.min(p.a[1], p.b[1]) - Math.min(q.a[1], q.b[1])))
+    let acc = 0
+    table[face] = segs.map((sg) => {
+      const from = [...sg.a], to = [...sg.b]
+      const o = { s0: acc, s1: acc + sg.L, from, to }
+      acc += sg.L
+      return o
+    })
+  }
+  AUTO_FACADE_CACHE.set(key, table)
+  return table
+}
 function facadePoint(bid, facade, s) {
   const segs = FACADES[`${bid}|${facade}`]
   if (!segs) return null
@@ -128952,9 +128990,21 @@ function buildBuilding(id, spec, M) {
   }
   const openings = []
   let missed = 0
+  const autoTable = autoFacadeTable(id, poly)
   for (const r of (spec.门窗 && spec.门窗.记录) || []) {
     if (r.建筑 !== id) continue
-    const pt = facadePoint(id, r.立面, r.水平定位_m)
+    let pt = facadePoint(id, r.立面, r.水平定位_m)
+    if (!pt && autoTable[r.立面]) {   // 无手写立面表 → 用自动分段
+      const segs = autoTable[r.立面]
+      const s0 = Number(r.水平定位_m)
+      for (const sg of segs) {
+        if (s0 >= sg.s0 - 1e-6 && s0 <= sg.s1 + 1e-6) {
+          const t = Math.min(1, Math.max(0, (s0 - sg.s0) / (sg.s1 - sg.s0)))
+          pt = [sg.from[0] + (sg.to[0] - sg.from[0]) * t, sg.from[1] + (sg.to[1] - sg.from[1]) * t]
+          break
+        }
+      }
+    }
     if (!pt) { missed++; continue }
     let best = null, bestDist = 0.03
     for (const e of edges) {
@@ -129003,9 +129053,11 @@ function buildBuilding(id, spec, M) {
     m.setPosition(px, 0, -py)
     const fiOf = shellFloors.findIndex((f) => hole.y >= f['底标高_m'] - 0.01 && hole.y < f['底标高_m'] + f['层高_m'])
     const add = (key, g) => { g.applyMatrix4(m); putAt(fiOf >= 0 ? fiOf : shellFloors.length - 1, key, g) }
-    const isDoor = r.构件.includes('门')
+    // 构件名可能缺失（不同项目导出的门窗记录字段不同）→ 用 构件|类型|洞口形式 兜底，绝不抛异常
+    const compName = String(r['构件'] || r['类型'] || r['洞口形式'] || '')
+    const isDoor = compName.includes('门')
     const frameKey = id === 'D' || id === 'E1' || id === 'E2' ? 'dark_frame' : 'frame'
-    let leafKey = r.构件.includes('木') ? 'wood' : r.构件.includes('玻璃') ? 'glass' : 'door'
+    let leafKey = compName.includes('木') ? 'wood' : compName.includes('玻璃') ? 'glass' : 'door'
     if (!isDoor) { // 窗：确定性决定亮/暗（无随机源，同数据必得同结果）
       let hsh = 0
       const sig = `${id}|${r.立面}|${r.水平定位_m}`
@@ -129015,11 +129067,11 @@ function buildBuilding(id, spec, M) {
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
     leaf.translate(0, sill + h / 2, -glassInset); add(leafKey, leaf)
-    const frW = w >= 3 ? 0.085 : 0.065
+    const frW = Number(r['窗框宽_m'] ?? (w >= 3 ? 0.085 : 0.065))
     const fr = frameRingGeometry(w, h, frW)
     fr.translate(0, sill + h / 2, 0); add(frameKey, fr)
     // 窗套/门套：在框外再来一圈 9cm 宽的套线，凸出墙面 4cm —— 让洞口有"厚度"，不再是墙上一个平洞
-    const caseW = 0.09
+    const caseW = Number(r['窗套宽_m'] ?? b['窗套宽_m'] ?? 0.09)   // 可按栋/按窗配置（Z06 用细窗套）
     const casing = frameRingGeometry(w + 2 * frW, h + 2 * frW, caseW, 0.075)
     casing.translate(0, sill + h / 2, 0.02)
     add(isDoor ? 'wood' : 'frame', casing)
@@ -129056,11 +129108,11 @@ function buildBuilding(id, spec, M) {
       const bar = new THREE.BoxGeometry(w, 0.05, 0.04)
       bar.translate(0, sill + h - 0.45, 0); add(frameKey, bar)
     }
-    if (isDoor && r.构件.includes('双扇')) {
+    if (isDoor && compName.includes('双扇')) {
       const mu = new THREE.BoxGeometry(0.06, h - 0.02, 0.04)
       mu.translate(0, sill + h / 2, -0.04); add(frameKey, mu)
     }
-    if (r.构件.includes('带护栏')) {
+    if (compName.includes('带护栏')) {
       for (let i = 1; i <= 3; i++) {
         const bar = new THREE.BoxGeometry(w, 0.04, 0.03)
         bar.translate(0, sill + (h * i) / 4, 0.08); add('dark_frame', bar)
@@ -129544,6 +129596,7 @@ function buildRooms(id, spec, M) {
   const group = new THREE.Group()
   group.name = id + ' · 房间'
   group.userData = { buildingId: id, isRoomGroup: true }
+  if (b['生成房间'] === false) return group   // 只做外壳+门窗、不生成室内（Z06 按立面照片重做时用）
   floorsOf(b).forEach((f, fi) => {
     ;(f.房间 || []).forEach((r, ri) => {
       const parts = roomGeoms(f, r, f.房间)
@@ -129731,9 +129784,10 @@ function createMaterials(spec) {
   for (const key of Object.keys(T)) std(key)
   M.curb = new THREE.MeshStandardMaterial({ name: '路缘', color: 0x8a8a84, roughness: 0.9 })
   // 结构构件（规格里有 建筑.结构 才用得到）：柱/梁/墙三档灰度，便于在剖切里分辨
-  M.structCol = new THREE.MeshStandardMaterial({ name: '结构柱', color: 0xcfcac1, roughness: 0.82 })
-  M.structBeam = new THREE.MeshStandardMaterial({ name: '结构梁', color: 0xb9bec6, roughness: 0.78 })
-  M.structWall = new THREE.MeshStandardMaterial({ name: '结构墙', color: 0xdad5cb, roughness: 0.88 })
+  // 结构件：加一点自发光，剖切/结构视角下背光面不至于全黑（真实剖面图也常有底灰）
+  M.structCol = new THREE.MeshStandardMaterial({ name: '结构柱', color: 0xd8d2c8, roughness: 0.78, emissive: 0x141210, emissiveIntensity: 0.12 })
+  M.structBeam = new THREE.MeshStandardMaterial({ name: '结构梁', color: 0xc3c8cf, roughness: 0.74, emissive: 0x121519, emissiveIntensity: 0.12 })
+  M.structWall = new THREE.MeshStandardMaterial({ name: '结构墙', color: 0xe2ddd3, roughness: 0.84, emissive: 0x141310, emissiveIntensity: 0.10 })
   // 改造视角：可拆=绿、承重不可拆=红
   M.tdYes = new THREE.MeshStandardMaterial({ name: '可拆', color: 0x2f7d5b, roughness: 0.62, emissive: 0x123a26, emissiveIntensity: 0.25 })
   M.tdNo = new THREE.MeshStandardMaterial({ name: '承重', color: 0xb42318, roughness: 0.62, emissive: 0x3a0d0a, emissiveIntensity: 0.25 })
@@ -132619,7 +132673,10 @@ function applyStructView() {
 // 剖切模式：提亮环境光 + 隐藏屋盖，否则切开的室内是黑的、屋顶挡在上面看不见楼层
 function applySectionMode() {
   if (!LIGHTS) return
-  LIGHTS.hemi.intensity = SECTION.on ? LIGHTS.hemiBase * 2.2 + 0.45 : LIGHTS.hemiBase
+  // 剖切时默认把结构件放出来（切面没有柱梁可读性差）；关闭时恢复用户原来的选择
+  if (SECTION.on && !STRUCT_VIEW.on && !SECTION.__structForced) { STRUCT_VIEW.on = true; SECTION.__structForced = true }
+  else if (!SECTION.on && SECTION.__structForced) { STRUCT_VIEW.on = false; SECTION.__structForced = false }
+  LIGHTS.hemi.intensity = SECTION.on ? LIGHTS.hemiBase * 1.5 + 0.2 : LIGHTS.hemiBase
   scene.traverse((o) => {
     if (!o.isMesh || !o.userData) return
     const isRoof = ['roof', 'flat', 'container_roof'].includes(o.userData.part)
