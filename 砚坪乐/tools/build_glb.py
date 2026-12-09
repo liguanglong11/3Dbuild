@@ -1057,8 +1057,13 @@ def main():
             _sg_y0 = min(w0[1], w1[1])                      # 南立面 y
             _sgw = 1.60
             _sgt = 0.12
-            _sgx = _sg_x0 + 0.30
             _sgy = _sg_y0 - _sgw / 2 - 0.05
+            # 外侧面与西墙外皮齐平（不是和雨棚外沿齐平）
+            _sg_face_x = _sg_x0
+            if abs(w1[1] - w0[1]) > 1e-6:
+                _t_face = (_sgy - w0[1]) / (w1[1] - w0[1])
+                _sg_face_x = w0[0] + (w1[0] - w0[0]) * _t_face
+            _sgx = _sg_face_x + _sgt / 2
             _sgz0, _sgz1 = 9.30, 15.30
             _sgm = trimesh.creation.box(extents=[_sgt, _sgw, _sgz1 - _sgz0])
             _sgm.apply_translation([_sgx, _sgy, (_sgz0 + _sgz1) / 2])
