@@ -6722,7 +6722,6 @@ function boot() {
   const prewarmMs = prewarmPipeline()
   const bootMs = Math.round(performance.now() - T0)
   console.log(`[渲染器] 启动完成 ${bootMs} ms（含库初始化；后处理预编译 ${prewarmMs} ms）`)
-  window.__ypRenderPanel = () => { try { renderPanel(); return 'ok' } catch (e) { return 'ERR ' + e.message } }
   window.__venaRailRanges = ypRailRanges
   window.__venaRailingGroups = ypRailingGroups
   window.__vena = {
