@@ -1051,10 +1051,22 @@ def main():
             boxw(0.25, Lw - 0.25, 0.0, 0.95, 12.16, 12.40, [236, 234, 228, 255])
             # 一层顶板：二层楼面下方，外挑 0.75 m
             boxw(0.25, Lw - 0.25, 0.0, 0.75, 9.16, 9.38, [236, 234, 228, 255])
-            # 绿色招牌板：西墙南端（照片右上角），竖向 1.7 m 高
-            sg0, sg1 = Lw - 4.6, Lw - 1.2
-            zsg0, zsg1 = zt7w + 6.35, zt7w + 8.05
-            boxw(sg0, sg1, 0.02, 0.14, zsg0, zsg1, [86, 168, 104, 255])
+            # 绿色招牌：西墙向南延伸、突出南立面的一块**竖高**板
+            # 高 = 二层 + 三层 = 9.30 → 15.30，宽 1.60，厚 0.12，外侧贴西墙面
+            _sg_x0 = w0[0] if w1[1] < w0[1] else w1[0]      # 南端 x
+            _sg_y0 = min(w0[1], w1[1])                      # 南立面 y
+            _sgw = 1.60
+            _sgt = 0.12
+            _sgx = _sg_x0 + 0.30
+            _sgy = _sg_y0 - _sgw / 2 - 0.05
+            _sgz0, _sgz1 = 9.30, 15.30
+            _sgm = trimesh.creation.box(extents=[_sgt, _sgw, _sgz1 - _sgz0])
+            _sgm.apply_translation([_sgx, _sgy, (_sgz0 + _sgz1) / 2])
+            _sgm.visual.face_colors = [86, 168, 104, 255]
+            meshes.append(_sgm)
+            EXTRA.append({"类型": "box", "中心": [round(_sgx, 3), round(_sgy, 3), round((_sgz0 + _sgz1) / 2, 3)],
+                          "尺寸": [_sgt, _sgw, _sgz1 - _sgz0], "偏航": 0.0, "颜色": [86, 168, 104, 255]})
+            zsg0, zsg1 = _sgz0, _sgz1
             # 白色字（简化：YEPLO 用 PIL 转小方块）
             try:
                 from PIL import Image as _Im3, ImageDraw as _Im3D, ImageFont as _Im3F
@@ -1067,15 +1079,22 @@ def main():
                 hm3 = 0.52
                 px3 = hm3 / H3
                 stride3 = 3
+                _face_x = _sgx - _sgt / 2 - 0.02
                 for j3 in range(0, H3, stride3):
                     for i3 in range(0, W3, stride3):
                         if im3.getpixel((i3, j3)) < 128:
                             continue
-                        uu3 = sg0 + 0.35 + i3 * px3
-                        zz3 = zsg1 - 0.35 - (j3 + stride3) * px3
-                        if zz3 < zsg0 + 0.1:
+                        _yy = _sgy + _sgw / 2 - 0.22 - i3 * px3
+                        _zz = _sgz1 - 0.55 - (j3 + stride3) * px3
+                        if _zz < _sgz0 + 0.2:
                             continue
-                        boxw(uu3, uu3 + px3 * stride3, 0.14, 0.17, zz3, zz3 + px3 * stride3, [246, 246, 242, 255])
+                        _mm = trimesh.creation.box(extents=[0.03, px3 * stride3, px3 * stride3])
+                        _mm.apply_translation([_face_x, _yy, _zz])
+                        _mm.visual.face_colors = [246, 246, 242, 255]
+                        meshes.append(_mm)
+                        EXTRA.append({"类型": "box", "中心": [round(_face_x, 3), round(_yy, 3), round(_zz, 3)],
+                                      "尺寸": [0.03, round(px3 * stride3, 3), round(px3 * stride3, 3)],
+                                      "偏航": 0.0, "颜色": [246, 246, 242, 255]})
             except Exception as _e3:
                 print("西立面招牌文字跳过:", _e3)
             print("Z07 西立面：绿招牌 + YEPLO")
