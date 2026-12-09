@@ -176870,6 +176870,33 @@ function compBox(o) {
   return b.isEmpty() ? null : b
 }
 
+// 平台/楼梯详情里的「围栏」子构件列表：数据取 园区构件.围栏编号（含已删组，可恢复）
+function railSectionHTML(hostId) {
+  const live = (window.__venaSpec && window.__venaSpec.园区 && window.__venaSpec.园区['园区构件']) || {}
+  const removed = new Set(live['围栏删除'] || [])
+  const groups = (live['围栏编号'] || []).filter((g) => g['宿主'] === hostId)
+  if (!groups.length) return ''
+  let h = `<div class="sec">围栏（${groups.filter((g) => !removed.has(g['编号'])).length} 组）</div>`
+  h += `<div class="hint">按边分组；点“删”去掉单组，“删整边”去掉整边。改完按右上角“存回服务器”落盘</div>`
+  const byEdge = new Map()
+  for (const g of groups) {
+    const k = g['边'] != null ? g['边'] : 1
+    if (!byEdge.has(k)) byEdge.set(k, [])
+    byEdge.get(k).push(g)
+  }
+  for (const [edgeNo, list] of [...byEdge.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]), 'zh'))) {
+    const alive = list.filter((g) => !removed.has(g['编号']))
+    h += `<div class="row"><span><b>${esc(String(edgeNo))} 边</b> · ${list.length} 组${alive.length !== list.length ? `（剩 ${alive.length}）` : ''}</span>`
+    h += alive.length ? `<button class="op-rail-edge" data-edge="${esc(String(edgeNo))}" data-pid="${esc(hostId)}">删整边</button></div>` : '</div></div>'
+    for (const g of list) {
+      const gone = removed.has(g['编号'])
+      h += `<div class="row" style="padding-left:14px"><span>${esc(g['编号'])} · ${fmt(g['长_m'])} m${gone ? ' · 已删除' : ''}</span>`
+      h += gone ? `<button class="op-rail-undo" data-railid="${esc(g['编号'])}">恢复</button></div>`
+                : `<button class="op-rail-del" data-railid="${esc(g['编号'])}">删</button></div>`
+    }
+  }
+  return h
+}
 function renderPanel() {
   const spec = window.__venaSpec
   const info = $('info')
@@ -176889,41 +176916,13 @@ function renderPanel() {
       html += `<div class="row"><span>支柱</span><b>${o.posts} 根</b></div>`
       html += `<div class="row"><span>栏杆长度</span><b>${fmt(o.railLen)} m</b></div>`
       // 围栏是平台的子构件：在这里逐组列出、可删（删除写进 园区构件.围栏删除，存回服务器后落盘）
-      // 一律读 window.__venaSpec（rebuild 会替换 spec 变量，读模块变量会拿到旧数据）
-      const _live = (window.__venaSpec && window.__venaSpec.园区 && window.__venaSpec.园区['园区构件']) || {}
-      const _removed = new Set(_live['围栏删除'] || [])
-      const _groups = (_live['围栏编号'] || []).filter((g) => g['宿主'] === o.id)
-      html += `<div class="sec">围栏（${_groups.filter((g) => !_removed.has(g['编号'])).length} 组）</div>`
-      if (!_groups.length) {
-        html += `<div class="hint">该平台没有围栏</div>`
-      } else {
-        html += `<div class="hint">按边分组；点“删”去掉单组，“删整边”去掉这条边上的所有组。改完按右上角“存回服务器”落盘</div>`
-        const _byEdge = new Map()
-        for (const g of _groups) {
-          const k = g['边'] != null ? g['边'] : 1
-          if (!_byEdge.has(k)) _byEdge.set(k, [])
-          _byEdge.get(k).push(g)
-        }
-        for (const [edgeNo, list] of [..._byEdge.entries()].sort((a, b) => a[0] - b[0])) {
-          const alive = list.filter((g) => !_removed.has(g['编号']))
-          html += `<div class="row"><span><b>第 ${edgeNo} 边</b> · ${list.length} 组${alive.length !== list.length ? `（剩 ${alive.length}）` : ''}</span>`
-          html += alive.length ? `<button class="op-rail-edge" data-edge="${edgeNo}" data-pid="${esc(o.id)}">删整边</button>` : '</div></div>'
-          if (alive.length) html += '</div>'
-          for (const g of list) {
-            const gone = _removed.has(g['编号'])
-            const _id = g['编号']
-            html += `<div class="row" style="padding-left:14px"><span>${esc(_id)} · ${fmt(g['长_m'])} m${gone ? ' · 已删除' : ''}</span>`
-            html += gone
-              ? `<button class="op-rail-undo" data-railid="${esc(_id)}">恢复</button></div>`
-              : `<button class="op-rail-del" data-railid="${esc(_id)}">删</button></div>`
-          }
-        }
-      }
+      html += railSectionHTML(o.id)
     } else {
       html += `<div class="row"><span>踏步数</span><b>${o['踏步数']}</b></div>`
       html += `<div class="row"><span>宽度</span><b>${fmt(o['宽_m'])} m</b></div>`
       html += `<div class="row"><span>起点 / 终点标高</span><b>${fmt(o['起点标高'])} → ${fmt(o['终点标高'])} m</b></div>`
       html += `<div class="row"><span>水平长度</span><b>${fmt(o['length'])} m</b></div>`
+      html += railSectionHTML(o.id)
     }
     $('info-body').innerHTML = html
     applySectionCollapse()
