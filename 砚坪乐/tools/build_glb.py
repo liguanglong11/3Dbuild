@@ -634,9 +634,10 @@ def main():
                         EXTRA.append({"类型": "box", "中心": [round(_cx, 3), round(_cy, 3), round(_g + _h / 2, 3)],
                                       "尺寸": [0.14, 0.14, round(_h, 3)], "偏航": round(angN, 4), "颜色": [120, 92, 66, 255]})
                 _up += 4.0
-            # 步道外沿的矮挡墙（照片：约 0.38 高、浅棕色、0.18 厚）+ 墙外的树皮覆盖层
+            # 步道外沿的矮挡墙（照片：约 0.38 高、浅棕色、0.18 厚）
             boxN(0.25, Ln - 0.25, 2.62, 2.80, zN, zN + 0.38, wall_col)
-            boxN(0.25, Ln - 0.25, 2.80, 4.00, zN, zN + 0.26, soil_col)
+            # 树皮覆盖层去掉：它是沿全长 2.80-4.00 的一块板，正好整片盖在 Z14/Z18/Z21 平台
+            # 和 S11/S12/S14/S19 楼梯上方（用户反馈“平台楼梯上方多了一层花池同材质的平台”）
             # 更外侧的粗糙石砌护坡：从 4.0 m 处 6.30 抬到 6.5 m 处 9.5，做成斜面楔
             def slopeN(u0, u1, n0, n1, z0, z1, col, th=0.35):
                 v = [(u0, n0, z0), (u1, n0, z0), (u1, n1, z1), (u0, n1, z1)]
@@ -668,11 +669,11 @@ def main():
                 EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in cyl.vertices.tolist()],
                               "面": [list(map(int, f)) for f in cyl.faces.tolist()], "颜色": [42, 40, 38, 255]})
                 ul += 6.0
-            # 花池里的灌木：每 1.5 m 一丛，压扁的球，两档绿色
+            # 灌木先不种：覆盖层去掉后它们会悬在平台/楼梯上方
             shrub_cols = ([58, 92, 54, 255], [76, 110, 62, 255], [96, 120, 66, 255])
             us = 1.3
             kk = 0
-            while us < Ln - 1.0:
+            while False and us < Ln - 1.0:
                 r = 0.30 + 0.10 * ((kk * 7) % 3) / 2.0
                 npos = 3.02 + 0.06 * ((kk * 5) % 3 - 1)
                 sph = trimesh.creation.icosphere(subdivisions=1, radius=r)
