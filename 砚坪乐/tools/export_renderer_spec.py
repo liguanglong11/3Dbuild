@@ -734,6 +734,13 @@ def main():
         spec["园区构件"]["附加构件"] = fe
         print(f"附加构件 {len(fe)} 件")
 
+    # Z07 东立面窗表（params/Z07东立面.json）：首层玻璃店面 + 二层窄竖窗
+    _z7e = PROJ / "params" / "Z07东立面.json"
+    if _z7e.exists():
+        _r7e = (json.loads(_z7e.read_text(encoding="utf-8")).get("记录") or [])
+        spec.setdefault("门窗", {}).setdefault("记录", []).extend(_r7e)
+        print("Z07 东立面窗表:", len(_r7e), "条")
+
     # Z07 西立面窗表（params/Z07西立面.json）：一排窄竖窗
     _z7w = PROJ / "params" / "Z07西立面.json"
     if _z7w.exists():

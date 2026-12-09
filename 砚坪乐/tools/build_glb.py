@@ -999,6 +999,66 @@ def main():
                     face_box(uu, uu + px * stride, 0.12, 0.17, zz, zz + px * stride, [246, 246, 244, 255])
         print("Z06 南立面：游客中心标识（圆盘 + 四字）")
 
+    # ================= Z07 东立面：雨棚 + 筒灯 + 落水管（IMG_9147） =================
+    z7e = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
+    if z7e and len(z7e["多边形_m"]) >= 3:
+        ve = z7e["多边形_m"]
+        beste = None
+        for i in range(len(ve)):
+            a, b = ve[i], ve[(i + 1) % len(ve)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if L < 5:
+                continue
+            nx0, ny0 = (b[1] - a[1]) / L, -(b[0] - a[0]) / L
+            if abs(nx0) > abs(ny0) and nx0 > 0:
+                beste = (L, a, b)
+        if beste:
+            Le, e0, e1 = beste
+            uxe = (e1[0] - e0[0]) / Le
+            uye = (e1[1] - e0[1]) / Le
+            nxe, nye = uye, -uxe
+            if nxe < 0:
+                nxe, nye = -nxe, -nye
+            ange = math.atan2(uye, uxe)
+            ze = 6.30
+
+            def boxe(u0, u1, n0, n1, z0, z1, col):
+                cx = e0[0] + uxe * (u0 + u1) / 2 + nxe * (n0 + n1) / 2
+                cy = e0[1] + uye * (u0 + u1) / 2 + nye * (n0 + n1) / 2
+                m = trimesh.creation.box(extents=[abs(u1 - u0), abs(n1 - n0), max(0.01, z1 - z0)])
+                if abs(ange) > 1e-6:
+                    m.apply_transform(trimesh.transformations.rotation_matrix(ange, [0, 0, 1]))
+                m.apply_translation([cx, cy, (z0 + z1) / 2])
+                m.visual.face_colors = col
+                meshes.append(m)
+                EXTRA.append({"类型": "box", "中心": [round(cx, 3), round(cy, 3), round((z0 + z1) / 2, 3)],
+                              "尺寸": [round(abs(u1 - u0), 3), round(abs(n1 - n0), 3), round(max(0.01, z1 - z0), 3)],
+                              "偏航": round(ange, 4), "颜色": list(col)})
+
+            # 首层玻璃上方的外挑雨棚（白板，挑出 1.25 m，板下暗藏筒灯）
+            boxe(0.3, Le - 0.3, 0.0, 1.25, ze + 3.16, ze + 3.42, [238, 236, 230, 255])
+            # 板下筒灯：每 2.2 m 一盏
+            uu = 1.6
+            li = 0
+            while uu < Le - 1.0:
+                cx = e0[0] + uxe * uu + nxe * 0.75
+                cy = e0[1] + uye * uu + nye * 0.75
+                m = trimesh.creation.cylinder(radius=0.075, height=0.05, sections=10)
+                m.apply_translation([cx, cy, ze + 3.14])
+                m.visual.face_colors = [252, 238, 200, 255]
+                meshes.append(m)
+                EXTRA.append({"类型": "prism",
+                              "顶点": [[round(float(v), 3) for v in q] for q in m.vertices.tolist()],
+                              "面": [list(map(int, f)) for f in m.faces.tolist()],
+                              "颜色": [252, 238, 200, 255]})
+                uu += 2.2
+                li += 1
+            # 雨棚上方的横向圆管（照片里那根白色管道，沿墙走 + 端头下弯）
+            boxe(0.3, Le - 0.3, 0.42, 0.54, ze + 4.32, ze + 4.44, [240, 240, 238, 255])
+            # 落地排水沟：沿墙一条浅槽
+            boxe(0.3, Le - 0.3, 0.02, 0.16, ze - 0.06, ze + 0.01, [196, 194, 188, 255])
+            print(f"Z07 东立面：雨棚 + {li} 盏筒灯 + 管道 + 排水沟")
+
     # ================= Z07 西立面：YEPLO 绿招牌（IMG_9154） =================
     z7w = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
     if z7w and len(z7w["多边形_m"]) >= 3:
