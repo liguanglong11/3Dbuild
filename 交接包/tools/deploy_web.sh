@@ -8,6 +8,28 @@ cd "$(dirname "$0")/.."
 DEST="${MAICUT_WEB:-/host/dsh/apps/maicut/web}"
 [ -d "$DEST" ] || { echo "部署目录不存在：$DEST"; exit 1; }
 
+echo "① 打开速度门禁（gzip 体积预算）"
+# 为什么卡体积：公网是 NAS + 220KB/s 量级，单文件每多 1MB 首次打开就多约 5 秒。
+# 素材（天空/贴图）只允许在预算内加；超了先压素材，不要放上去。
+BUDGET_PUBLIC_KB=3200     # 公版（无内嵌规格）
+BUDGET_PROJECT_KB=5600    # 项目产物（含内嵌规格）
+spin=0
+for f in MAIBuild.html 项目产物/*.html; do
+  [ -f "$f" ] || continue
+  base=$(basename "$f")
+  kb=$(( $(gzip -9 -c "$f" | wc -c) / 1024 ))
+  if [ "$base" = "MAIBuild.html" ] || [ "$base" = "maibuild-index.html" ]; then
+    limit=$BUDGET_PUBLIC_KB
+  else
+    limit=$BUDGET_PROJECT_KB
+  fi
+  if [ "$kb" -gt "$limit" ]; then
+    echo "  ✗ $base gzip ${kb}KB > 预算 ${limit}KB —— 压缩素材或退回贴图后再部署"
+    exit 1
+  fi
+  echo "  ✓ $base gzip ${kb}KB（预算 ${limit}KB）"
+done
+
 echo "① 角色断言（公版不得内嵌项目规格；项目产物必须内嵌且指纹一致）"
 if ! node regression/check_embedded_spec.mjs; then
   echo "✗ 中止：产物角色不对。先跑 bash tools/publish.sh（公版）与 publish_project.sh（项目）"

@@ -201,7 +201,6 @@ const parkIife = 'window.ParkTools = (function () {\n'
   + parkSrc + `\nreturn { ${parkExports.join(', ')} };\n})();`
 
 // ---- 数据与渲染器源码 ----
-const json = readFileSync(join(root, '维纳乐园_园区规格.json'), 'utf8')
 // 内嵌规格（部署契约 2026-12-07）：
 //   公版 MAIBuild.html          = 不内嵌任何项目规格（默认行为）
 //   项目交付 MAIBuild-<key>.html = 显式 --spec=<JSON> --out=项目产物/MAIBuild-<key>.html
@@ -215,18 +214,30 @@ if (specPath && out === join(root, 'MAIBuild.html')) {
     + '  公版请用：bash tools/publish.sh')
 }
 const inlineSpec = specPath ? readFileSync(specPath, 'utf8') : null
+// 演示园区（3.58MB）：默认**不内嵌**。
+// 公版按契约是欢迎页（打开即用、拖 JSON），内嵌演示会让每次打开多传 3.5MB；
+// 需要示例时由欢迎页按钮按需 fetch /park-data.json（部署目录有该文件）。
+// 项目产物的默认场景来自 yp-spec，也不需要演示数据。
+const json = '{}'
 // 内嵌规格指纹：页面保存回写时带上，服务端/下次构建据此判断修改是基于哪一版模型
 const specHash = inlineSpec ? createHash('sha256').update(inlineSpec).digest('hex').slice(0, 16) : ''
+// 真实天空照片（CC0，Poly Haven · kloppenheim_06_puresky，2048×1024 JPEG q84 ≈110KB）
+// 内联成 data URI：gzip 后体积基本不变（约 +110KB），换来真实云层与天光
+const skyAssetPath = join(root, 'viewer/assets/sky_day.jpg')
+const skyDataUri = existsSync(skyAssetPath)
+  ? 'data:image/jpeg;base64,' + readFileSync(skyAssetPath).toString('base64')
+  : ''
 const viewer = readFileSync(join(root, 'viewer/viewer.js'), 'utf8')
 
 for (const [name, src] of [['three', threeIife], ['exporter', exporterIife], ['json', json], ['viewer', viewer], ['furnish-rules', furnishRules], ['asset-registry', assetReg], ['furnish-engine', engineIife], ['schedule', scheduleIife], ['audit', auditIife], ['park-tools', parkIife], ['addons', addonsIife]]) {
   if (src.includes('</script')) throw new Error(name + ' 含 </script，需改用 base64 内联')
 }
 
+const skyBoot = skyDataUri ? '<script>window.__SKY_PHOTO=' + JSON.stringify(skyDataUri) + '</scr' + 'ipt>' : ''
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8">\n${skyBoot}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAIBuild · 园区规格渲染器</title>
 <style>
@@ -356,6 +367,7 @@ ${inlineSpec ? '<script id="yp-spec" type="application/json" data-hash="' + spec
     <h1>MAIBuild · 园区渲染器</h1>
     <p>尚未加载 —— 点击左上角「打开 JSON…」选择规格文件（.json / 本渲染器导出的 .glb）</p>
     <p>或直接把 <b>维纳乐园_园区规格.json / .glb</b> 拖入窗口</p>
+    <p style="margin-top:14px"><button id="load-demo" style="background:#3b6ea5;border:0;color:#fff;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:14px">载入示例园区（在线）</button></p>
   </div>
 </div>
 <div id="info"><div id="info-title"></div><div id="info-body"></div></div>

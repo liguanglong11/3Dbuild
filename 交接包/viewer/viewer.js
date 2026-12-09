@@ -2973,8 +2973,8 @@ function applyLightPreset(preset) { // 日光预设：色温→太阳色；夜�
     const k = (preset && preset['日光色温_K']) || 5500
     curSun.color.copy(kelvinToColor(k)); curSun.intensity = 4.2
     curHemi.intensity = 0.40 // 1.15→0.85→0.40：环境光压下来，明暗对比才立得住（实测室内动态范围 161→180）
-    scene.background = (skyTex && skyTex.day) || SKY_FALLBACK_DAY; scene.fog.color.set(0xc7d8e8)
-    if (envRT && scene.environment) scene.environment = envRT.day
+    scene.background = skyPhotoTex || (skyTex && skyTex.day) || SKY_FALLBACK_DAY; scene.fog.color.set(0xc7d8e8)
+    if (envRT && scene.environment) scene.environment = envRT.photoDay || envRT.day
     if (scene.environment) scene.environmentIntensity = fxEnabled ? ENV_DAY : 0
     applyCeilEmissive(CEIL_EMIS_DAY)
     applyLampIntensity(1)
@@ -3409,7 +3409,10 @@ function toast(msg) {
 
 function loadSpecFromEmbedded() {
   const el = document.getElementById('spec-data')
-  return JSON.parse(el.textContent)
+  if (!el) return null
+  const txt = (el.textContent || '').trim()
+  if (!txt || txt === '{}') return null   // 项目产物不内嵌演示园区，靠 yp-spec
+  try { return JSON.parse(txt) } catch { return null }
 }
 
 // furnish 规则（build.mjs 内嵌 furnish_rules.json）；一键陈设用
@@ -6005,6 +6008,79 @@ function makeSkyHDRTexture(night) {
   return tex
 }
 
+// 真实天空照片（内联 data URI）→ 背景 + 环境反射。
+// 照片是 8bit，太阳被压到 1.0；这里把它转成浮点并补回太阳圆盘，
+// 这样"看见的天"是真实云层，"反射里的天"仍带真实强度的太阳。
+let skyPhotoTex = null
+function makeSkyHDRFromImage(img, night) {
+  const W = 512, H = 256
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H
+  const g = cv.getContext('2d')
+  g.drawImage(img, 0, 0, W, H)
+  const src = g.getImageData(0, 0, W, H).data
+  const data = new Float32Array(W * H * 4)
+  const srgb2lin = (c) => { const x = c / 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4) }
+  const sx = SKY_SUN_DIR.x, sy = SKY_SUN_DIR.y, sz = SKY_SUN_DIR.z
+  const sl = Math.hypot(sx, sy, sz) || 1
+  const sun = [sx / sl, sy / sl, sz / sl]
+  const sunPower = night ? 0 : 38
+  const sunR = 0.9 * Math.PI / 180
+  for (let y = 0; y < H; y++) {
+    const v = 1 - (y + 0.5) / H            // v=1 天顶
+    const phi = (1 - v) * Math.PI
+    const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi)
+    for (let x = 0; x < W; x++) {
+      const u = (x + 0.5) / W
+      const theta = (u - 0.5) * Math.PI * 2
+      const dir = [sinPhi * Math.cos(theta), cosPhi, sinPhi * Math.sin(theta)]
+      const d = dir[0] * sun[0] + dir[1] * sun[1] + dir[2] * sun[2]
+      let add = 0
+      if (sunPower > 0 && d > 0) {
+        const ang = Math.acos(Math.min(1, d))
+        if (ang < sunR) add += sunPower
+        add += sunPower * 0.18 * Math.exp(-((ang / 0.10) ** 2))
+      }
+      const i4 = (y * W + x) * 4
+      const j = i4
+      data[i4] = srgb2lin(src[j]) + add
+      data[i4 + 1] = srgb2lin(src[j + 1]) + add
+      data[i4 + 2] = srgb2lin(src[j + 2]) + add
+      data[i4 + 3] = 1
+    }
+  }
+  const tex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.FloatType)
+  tex.mapping = THREE.EquirectangularReflectionMapping
+  tex.colorSpace = THREE.LinearSRGBColorSpace
+  tex.needsUpdate = true
+  return tex
+}
+
+function applyPhotoSky() {
+  const uri = window.__SKY_PHOTO
+  if (!uri || typeof Image === 'undefined') return
+  const img = new Image()
+  img.onload = () => {
+    try {
+      const tex = new THREE.Texture(img)
+      tex.mapping = THREE.EquirectangularReflectionMapping
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.needsUpdate = true
+      skyPhotoTex = tex
+      if (!nightMode) scene.background = tex
+      if (envRT) {
+        const pmrem = new THREE.PMREMGenerator(renderer)
+        const hdr = makeSkyHDRFromImage(img, false)
+        envRT.photoDay = pmrem.fromEquirectangular(hdr).texture
+        hdr.dispose(); pmrem.dispose()
+        if (!nightMode) scene.environment = envRT.photoDay
+      }
+      if (typeof requestRender === 'function') requestRender()
+    } catch (e) { console.warn('[画质] 天空照片接入失败：', e && e.message) }
+  }
+  img.onerror = () => console.warn('[画质] 天空照片加载失败，回退程序化天空')
+  img.src = uri
+}
+
 function setupEnvironment() {
   const A = window.THREE_ADDONS
   if (!A || !A.EffectComposer) { console.warn('[画质] 无 THREE_ADDONS（用 node viewer/build.mjs --addons 构建可启用画质链）'); return false }
@@ -6022,6 +6098,7 @@ function setupEnvironment() {
     scene.environmentIntensity = nightMode ? ENV_NIGHT : ENV_DAY
     scene.background = nightMode ? nightSky : daySky
     pmrem.dispose()
+    applyPhotoSky()
     return true
   } catch (e) {
     console.warn('[画质] 环境光初始化失败，已跳过：', e && e.message)
@@ -6184,6 +6261,27 @@ function boot() {
         ypSpecOrigin = 'embedded'
         if (j && j.园区) setTimeout(() => loadEmbeddedOrUser(j), 80)
       } catch (e) { console.error('[内嵌规格] 解析失败', e.message) }
+    }
+  }
+  // 欢迎页「载入示例园区」：按需拉 park-data.json（公版不再内嵌 3.5MB 演示数据）
+  {
+    const demoBtn = document.getElementById('load-demo')
+    if (demoBtn) {
+      const isFile = location.protocol === 'file:'
+      if (isFile) demoBtn.style.display = 'none'   // 本地打开没有服务器，示例按钮无意义
+      demoBtn.addEventListener('click', async () => {
+        demoBtn.textContent = '载入中…'
+        try {
+          const r = await fetch('park-data.json', { cache: 'no-store' })
+          if (!r.ok) throw new Error('HTTP ' + r.status)
+          const s = await r.json()
+          await rebuild(s, 'park-data.json', {})
+          demoBtn.textContent = '已载入示例'
+        } catch (e) {
+          demoBtn.textContent = '载入失败（可手动拖入 JSON）'
+          console.warn('[示例] 载入失败：', e && e.message)
+        }
+      })
     }
   }
   loadFurnishRules()
