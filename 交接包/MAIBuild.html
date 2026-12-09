@@ -128957,6 +128957,23 @@ function buildBuilding(id, spec, M) {
     return M[k] ? k : key
   }
   const wallMat = matKeyFor(b.墙身材质)
+  // 屋面按栋色差：真实瓦面同一园区里不会完全同色。按栋 id 做确定性微调（±6% 明度、±2% 色相）
+  const roofKeyTinted = (() => {
+    let h = 0
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) & 0xffff
+    const k = 1 + ((h % 13) - 6) * 0.01          // 0.94 ~ 1.06
+    const key = 'roof@' + id
+    if (!M[key] && M['roof']) {
+      const m2 = M['roof'].clone()
+      const base = new THREE.Color(M['roof'].color.getHex())
+      m2.color.copy(base).multiplyScalar(k)
+      const hsl = {}; m2.color.getHSL(hsl)
+      m2.color.setHSL((hsl.h + ((h % 7) - 3) * 0.004 + 1) % 1, hsl.s, hsl.l)
+      m2.name = '屋面·' + id
+      M[key] = m2
+    }
+    return M[key] ? key : 'roof'
+  })()
   const yBase = b.墙底标高_m - 0.05
   const split = b.顶部浅色墙带起点标高_m ?? null
   // 建模规则里的数值（读数据；缺省沿用历史硬编码值，保证老规格行为不变）
@@ -129062,7 +129079,8 @@ function buildBuilding(id, spec, M) {
       let hsh = 0
       const sig = `${id}|${r.立面}|${r.水平定位_m}`
       for (let i = 0; i < sig.length; i++) hsh = (hsh * 31 + sig.charCodeAt(i)) % 100000
-      leafKey = hsh % 3 === 0 ? 'win_dim' : 'win_lit'
+      const pick = hsh % 10
+      leafKey = pick < 3 ? 'win_dim' : pick < 5 ? 'win_mid' : pick < 9 ? 'win_lit' : 'win_warm'
     }
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
@@ -129128,7 +129146,7 @@ function buildBuilding(id, spec, M) {
   switch (roof.形式) {
     case 'gable': {
       const axis = b.屋脊走向
-      put('roof', gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
+      put(roofKeyTinted, gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
       const endMat = matKeyFor(split != null ? 'top' : wallMat)
       for (const end of axis === 'X' ? ['east', 'west'] : ['north', 'south']) {
         put(endMat, gableEndGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, end }))
@@ -129136,7 +129154,7 @@ function buildBuilding(id, spec, M) {
       break
     }
     case 'hip':
-      put('roof', hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
+      put(roofKeyTinted, hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
       break
     case 'hip_c': {
       // 四坡 + 南凸出（C 专用）：全部从规格推导，不再硬编码坐标。
@@ -129146,7 +129164,7 @@ function buildBuilding(id, spec, M) {
       const depth = Number.isFinite(Number(pc['凸出深度'])) ? Number(pc['凸出深度']) : 1.3214
       const pcTop = Number.isFinite(Number(pc['凸出顶标高_m'])) ? Number(pc['凸出顶标高_m']) : eave
       const main = { xmin: bb.xmin, ymin: bb.ymin + depth, xmax: bb.xmax, ymax: bb.ymax }
-      put('roof', hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
+      put(roofKeyTinted, hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
       const lowX = poly.filter(([x, y]) => Math.abs(y - bb.ymin) < 1e-3).map((q) => q[0])
       const px0 = lowX.length ? Math.min(...lowX) : (bb.xmin + bb.xmax) / 2 - 8
       const px1 = lowX.length ? Math.max(...lowX) : (bb.xmin + bb.xmax) / 2 + 8
@@ -129159,14 +129177,14 @@ function buildBuilding(id, spec, M) {
       const off = new THREE.Vector3(0, rt / 2, 0).applyEuler(new THREE.Euler(alpha, 0, 0))
       const mid = new THREE.Vector3((px0 + px1) / 2, (pcTop + eave) / 2, (zHigh + zLow) / 2)
       g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
-      put('roof', g)
+      put(roofKeyTinted, g)
       const fl = new THREE.BoxGeometry(wdt, 0.5, 0.06)
       fl.translate((px0 + px1) / 2, pcTop - 0.25, zHigh)
-      put('roof', fl)
+      put(roofKeyTinted, fl)
       break
     }
     case 'shed':
-      put('roof', shedRoofGeometry({ ...bb, eaveHigh: eave, eaveLow: b.西侧檐口标高_m, overhang: o, thickness: rt }))
+      put(roofKeyTinted, shedRoofGeometry({ ...bb, eaveHigh: eave, eaveLow: b.西侧檐口标高_m, overhang: o, thickness: rt }))
       break
     case 'flat':
       put('flat', flatRoofGeometry({ ...bb, topY: eave + 0.025, thickness: rt, overhang: o }))
@@ -129852,6 +129870,9 @@ function createMaterials(spec) {
   })
   M.win_lit = winMat('亮窗', 0.74)
   M.win_dim = winMat('暗窗', 0.80)
+  // 玻璃四档色调：真实立面上同一栋楼的窗户反射/内透各不相同，整片同色是"渲染感"的来源之一
+  M.win_mid = winMat('中窗', 0.78); M.win_mid.color.set(0x8fa6b8)
+  M.win_warm = winMat('暖窗', 0.86); M.win_warm.color.set(0xa8b4b0); M.win_warm.emissive.set(0xffe0b4)
   return M
 }
 
@@ -129967,6 +129988,7 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
       for (let k = 0; k < 7; k++) { x += (R() - 0.5) * 40; y += (R() - 0.5) * 40; g.lineTo(x, y) }
       g.stroke()
     }
+
   } else if (def.family === 'grass') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
     for (let i = 0; i < 900; i++) { // 深浅草簇
@@ -130115,6 +130137,7 @@ function heightCanvas(id) {
       g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.12)'
       g.fillRect(rnd() * S, rnd() * S, 1 + rnd() * 2, 1 + rnd() * 2)
     }
+
   } else if (fam === 'grass') {
     for (let i = 0; i < 900; i++) {
       g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.12)'

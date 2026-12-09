@@ -283,6 +283,23 @@ function buildBuilding(id, spec, M) {
     return M[k] ? k : key
   }
   const wallMat = matKeyFor(b.墙身材质)
+  // 屋面按栋色差：真实瓦面同一园区里不会完全同色。按栋 id 做确定性微调（±6% 明度、±2% 色相）
+  const roofKeyTinted = (() => {
+    let h = 0
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) & 0xffff
+    const k = 1 + ((h % 13) - 6) * 0.01          // 0.94 ~ 1.06
+    const key = 'roof@' + id
+    if (!M[key] && M['roof']) {
+      const m2 = M['roof'].clone()
+      const base = new THREE.Color(M['roof'].color.getHex())
+      m2.color.copy(base).multiplyScalar(k)
+      const hsl = {}; m2.color.getHSL(hsl)
+      m2.color.setHSL((hsl.h + ((h % 7) - 3) * 0.004 + 1) % 1, hsl.s, hsl.l)
+      m2.name = '屋面·' + id
+      M[key] = m2
+    }
+    return M[key] ? key : 'roof'
+  })()
   const yBase = b.墙底标高_m - 0.05
   const split = b.顶部浅色墙带起点标高_m ?? null
   // 建模规则里的数值（读数据；缺省沿用历史硬编码值，保证老规格行为不变）
@@ -388,7 +405,8 @@ function buildBuilding(id, spec, M) {
       let hsh = 0
       const sig = `${id}|${r.立面}|${r.水平定位_m}`
       for (let i = 0; i < sig.length; i++) hsh = (hsh * 31 + sig.charCodeAt(i)) % 100000
-      leafKey = hsh % 3 === 0 ? 'win_dim' : 'win_lit'
+      const pick = hsh % 10
+      leafKey = pick < 3 ? 'win_dim' : pick < 5 ? 'win_mid' : pick < 9 ? 'win_lit' : 'win_warm'
     }
     const { w, h } = hole, sill = hole.y
     const leaf = new THREE.BoxGeometry(w - 0.02, h - 0.02, 0.03)
@@ -454,7 +472,7 @@ function buildBuilding(id, spec, M) {
   switch (roof.形式) {
     case 'gable': {
       const axis = b.屋脊走向
-      put('roof', gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
+      put(roofKeyTinted, gableRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, overhang: o, thickness: rt }))
       const endMat = matKeyFor(split != null ? 'top' : wallMat)
       for (const end of axis === 'X' ? ['east', 'west'] : ['north', 'south']) {
         put(endMat, gableEndGeometry({ ...bb, eave, ridge: b.屋脊标高_m, axis, end }))
@@ -462,7 +480,7 @@ function buildBuilding(id, spec, M) {
       break
     }
     case 'hip':
-      put('roof', hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
+      put(roofKeyTinted, hipRoofGeometry({ ...bb, eave, ridge: b.屋脊标高_m, overhang: o }))
       break
     case 'hip_c': {
       // 四坡 + 南凸出（C 专用）：全部从规格推导，不再硬编码坐标。
@@ -472,7 +490,7 @@ function buildBuilding(id, spec, M) {
       const depth = Number.isFinite(Number(pc['凸出深度'])) ? Number(pc['凸出深度']) : 1.3214
       const pcTop = Number.isFinite(Number(pc['凸出顶标高_m'])) ? Number(pc['凸出顶标高_m']) : eave
       const main = { xmin: bb.xmin, ymin: bb.ymin + depth, xmax: bb.xmax, ymax: bb.ymax }
-      put('roof', hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
+      put(roofKeyTinted, hipRoofGeometry({ ...main, eave, ridge: b.屋脊标高_m, overhang: o }))
       const lowX = poly.filter(([x, y]) => Math.abs(y - bb.ymin) < 1e-3).map((q) => q[0])
       const px0 = lowX.length ? Math.min(...lowX) : (bb.xmin + bb.xmax) / 2 - 8
       const px1 = lowX.length ? Math.max(...lowX) : (bb.xmin + bb.xmax) / 2 + 8
@@ -485,14 +503,14 @@ function buildBuilding(id, spec, M) {
       const off = new THREE.Vector3(0, rt / 2, 0).applyEuler(new THREE.Euler(alpha, 0, 0))
       const mid = new THREE.Vector3((px0 + px1) / 2, (pcTop + eave) / 2, (zHigh + zLow) / 2)
       g.translate(mid.x - off.x, mid.y - off.y, mid.z - off.z)
-      put('roof', g)
+      put(roofKeyTinted, g)
       const fl = new THREE.BoxGeometry(wdt, 0.5, 0.06)
       fl.translate((px0 + px1) / 2, pcTop - 0.25, zHigh)
-      put('roof', fl)
+      put(roofKeyTinted, fl)
       break
     }
     case 'shed':
-      put('roof', shedRoofGeometry({ ...bb, eaveHigh: eave, eaveLow: b.西侧檐口标高_m, overhang: o, thickness: rt }))
+      put(roofKeyTinted, shedRoofGeometry({ ...bb, eaveHigh: eave, eaveLow: b.西侧檐口标高_m, overhang: o, thickness: rt }))
       break
     case 'flat':
       put('flat', flatRoofGeometry({ ...bb, topY: eave + 0.025, thickness: rt, overhang: o }))
@@ -1178,6 +1196,9 @@ function createMaterials(spec) {
   })
   M.win_lit = winMat('亮窗', 0.74)
   M.win_dim = winMat('暗窗', 0.80)
+  // 玻璃四档色调：真实立面上同一栋楼的窗户反射/内透各不相同，整片同色是"渲染感"的来源之一
+  M.win_mid = winMat('中窗', 0.78); M.win_mid.color.set(0x8fa6b8)
+  M.win_warm = winMat('暖窗', 0.86); M.win_warm.color.set(0xa8b4b0); M.win_warm.emissive.set(0xffe0b4)
   return M
 }
 
@@ -1293,6 +1314,7 @@ function proceduralTexture(id, opt = {}) { // → THREE.CanvasTexture（缓存�
       for (let k = 0; k < 7; k++) { x += (R() - 0.5) * 40; y += (R() - 0.5) * 40; g.lineTo(x, y) }
       g.stroke()
     }
+
   } else if (def.family === 'grass') {
     g.fillStyle = def.base; g.fillRect(0, 0, S, S)
     for (let i = 0; i < 900; i++) { // 深浅草簇
@@ -1441,6 +1463,7 @@ function heightCanvas(id) {
       g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.12)'
       g.fillRect(rnd() * S, rnd() * S, 1 + rnd() * 2, 1 + rnd() * 2)
     }
+
   } else if (fam === 'grass') {
     for (let i = 0; i < 900; i++) {
       g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.12)'
@@ -3721,6 +3744,8 @@ function ypMesh(acc, material, name) {
 }
 
 let ypState = null // { group, meshes:{terrain,slab,post,rail,stair}, objects:[], box }
+let ypRailRanges = []   // 模块级：合并网格里每组围栏的三角面区间
+let ypRailingGroups = [] // 模块级：围栏组（编号/宿主/边长），供平台面板列出
 function buildYanpingComponents(spec, M) {
   const Y = spec.园区 || {}
   const C = Y['园区构件']
@@ -3748,10 +3773,13 @@ function buildYanpingComponents(spec, M) {
   const deckM = new THREE.MeshStandardMaterial({ map: makeDeckTex(), roughness: 0.84, metalness: 0.0 })
 
   const G = { terrain: [], slab: [] }
-  const railingGroups = []   // 围栏编号用：一个立杆 + 一段扶手 = 一组
+  const railingGroups = ypRailingGroups
+  railingGroups.length = 0   // 围栏编号用：一个立杆 + 一段扶手 = 一组
   // 用户删掉的围栏组：编号清单里打 已删除 标记，这里按 (宿主|边|段) 反查
   const railRows = (C['围栏编号'] || [])
   const railRemoved = new Set(C['围栏删除'] || [])
+  const railRanges = ypRailRanges
+  railRanges.length = 0
   const railWood = new Set(C['围栏木质'] || [])   // 这些组强制做木质（区域内原玻璃栏板）
   const railKeyToId = new Map()
   const extraRemoved = new Set()
@@ -3910,6 +3938,7 @@ function buildYanpingComponents(spec, M) {
             s0 = null
           }
         }
+        const _vStart = A.rail.pos.length / 3
         for (const [ta, tb2] of runs) {
           const rax = xa + (xb - xa) * ta, ray = ya + (yb - ya) * ta
           const rbx = xa + (xb - xa) * tb2, rby = ya + (yb - ya) * tb2
@@ -3925,6 +3954,9 @@ function buildYanpingComponents(spec, M) {
             ypBox(A.rail, rax + (rbx - rax) * tp, top + 0.60, -(ray + (rby - ray) * tp), 0.032, 0.90, 0.032, 0)
           }
           railLen += runL
+        }
+        if (gid && A.rail.pos.length / 3 > _vStart) {
+          railRanges.push({ id: gid, start: _vStart, end: A.rail.pos.length / 3 })
         }
       }
     }
@@ -5325,6 +5357,37 @@ function renderPanel() {
       html += `<div class="row"><span>面积</span><b>${fmt(o.area)} m²</b></div>`
       html += `<div class="row"><span>支柱</span><b>${o.posts} 根</b></div>`
       html += `<div class="row"><span>栏杆长度</span><b>${fmt(o.railLen)} m</b></div>`
+      // 围栏是平台的子构件：在这里逐组列出、可删（删除写进 园区构件.围栏删除，存回服务器后落盘）
+      // 一律读 window.__venaSpec（rebuild 会替换 spec 变量，读模块变量会拿到旧数据）
+      const _live = (window.__venaSpec && window.__venaSpec.园区 && window.__venaSpec.园区['园区构件']) || {}
+      const _removed = new Set(_live['围栏删除'] || [])
+      const _groups = (_live['围栏编号'] || []).filter((g) => g['宿主'] === o.id)
+      html += `<div class="sec">围栏（${_groups.filter((g) => !_removed.has(g['编号'])).length} 组）</div>`
+      if (!_groups.length) {
+        html += `<div class="hint">该平台没有围栏</div>`
+      } else {
+        html += `<div class="hint">按边分组；点“删”去掉单组，“删整边”去掉这条边上的所有组。改完按右上角“存回服务器”落盘</div>`
+        const _byEdge = new Map()
+        for (const g of _groups) {
+          const k = g['边'] != null ? g['边'] : 1
+          if (!_byEdge.has(k)) _byEdge.set(k, [])
+          _byEdge.get(k).push(g)
+        }
+        for (const [edgeNo, list] of [..._byEdge.entries()].sort((a, b) => a[0] - b[0])) {
+          const alive = list.filter((g) => !_removed.has(g['编号']))
+          html += `<div class="row"><span><b>第 ${edgeNo} 边</b> · ${list.length} 组${alive.length !== list.length ? `（剩 ${alive.length}）` : ''}</span>`
+          html += alive.length ? `<button class="op-rail-edge" data-edge="${edgeNo}" data-pid="${esc(o.id)}">删整边</button>` : '</div></div>'
+          if (alive.length) html += '</div>'
+          for (const g of list) {
+            const gone = _removed.has(g['编号'])
+            const _id = g['编号']
+            html += `<div class="row" style="padding-left:14px"><span>${esc(_id)} · ${fmt(g['长_m'])} m${gone ? ' · 已删除' : ''}</span>`
+            html += gone
+              ? `<button class="op-rail-undo" data-railid="${esc(_id)}">恢复</button></div>`
+              : `<button class="op-rail-del" data-railid="${esc(_id)}">删</button></div>`
+          }
+        }
+      }
     } else {
       html += `<div class="row"><span>踏步数</span><b>${o['踏步数']}</b></div>`
       html += `<div class="row"><span>宽度</span><b>${fmt(o['宽_m'])} m</b></div>`
@@ -6659,6 +6722,9 @@ function boot() {
   const prewarmMs = prewarmPipeline()
   const bootMs = Math.round(performance.now() - T0)
   console.log(`[渲染器] 启动完成 ${bootMs} ms（含库初始化；后处理预编译 ${prewarmMs} ms）`)
+  window.__ypRenderPanel = () => { try { renderPanel(); return 'ok' } catch (e) { return 'ERR ' + e.message } }
+  window.__venaRailRanges = ypRailRanges
+  window.__venaRailingGroups = ypRailingGroups
   window.__vena = {
     get scene() { return scene }, get camera() { return camera }, get renderer() { return renderer },
     spec: () => window.__venaSpec,
@@ -6741,5 +6807,120 @@ function boot() {
   }
 }
 
-document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot()
+/* ---------------- 围栏删除（平台面板里的子构件） ----------------
+ * 逻辑：围栏是平台/楼梯的子构件，点在 3D 里选中平台 → 面板列出该平台的围栏组 → 逐组删除。
+ * 删除只改内存里的 spec 并重建；要让代理那边也生效，按“存回服务器”。
+ */
+function ypRailDelete(id, silent) {
+  const spec = window.__venaSpec
+  if (!spec || !id) return false
+  const C = spec.园区 && spec.园区['园区构件']
+  if (!C) return false
+  const set = new Set(C['围栏删除'] || [])
+  if (set.has(id)) return false
+  set.add(id)
+  C['围栏删除'] = [...set].sort()
+  if (!silent && typeof rebuild === 'function') rebuild(spec, '删除围栏 ' + id)
+  return true
+}
+function ypRailTrackPicks() {
+  const el = window.__vena && window.__vena.renderer && window.__vena.renderer.domElement
+  if (!el || el.__railPickTracked) return
+  el.__railPickTracked = true
+  el.addEventListener('pointerdown', (ev) => {
+    window.__ypLastCompPick = { x: ev.clientX, y: ev.clientY, t: Date.now() }
+  }, true)
+}
+function ypRailBindPanel() {
+  const body = document.getElementById('info-body')
+  if (!body || body.__railBound) return
+  body.__railBound = true
+  body.addEventListener('click', (ev) => {
+    const undoBtn = ev.target && ev.target.closest && ev.target.closest('.op-rail-undo')
+    if (undoBtn) {
+      const uid = undoBtn.getAttribute('data-railid')
+      const spec = window.__venaSpec
+      const C = spec.园区 && spec.园区['园区构件']
+      if (C && uid) {
+        C['围栏删除'] = (C['围栏删除'] || []).filter((x) => x !== uid)
+        const objs = (window.__vena.ypState() || {}).objects || []
+        const idx = objs.findIndex((o) => o.kind === '平台' && o.id === (window.__venaRailingGroups || []).find((g) => g.id === uid)?.平台)
+        if (typeof rebuild === 'function') rebuild(spec, '恢复围栏 ' + uid)
+        reopenForUndo(uid)
+      }
+      ev.preventDefault(); ev.stopPropagation()
+      return
+    }
+    const btn = ev.target && ev.target.closest && ev.target.closest('.op-rail-del, .op-rail-edge')
+    if (!btn) return
+    ev.preventDefault(); ev.stopPropagation()
+    const id = btn.getAttribute('data-railid')
+    const edge = btn.getAttribute('data-edge')
+    const pid = btn.getAttribute('data-pid')
+    const reopenForUndo = (uid2) => {
+      const rows = ((window.__venaSpec.园区['园区构件'] || {})['围栏编号']) || []
+      const host = (rows.find((r) => r['编号'] === uid2) || {})['宿主']
+      reopen(host)
+    }
+    // 重建是异步的：用最近一次点选平台的屏幕坐标再点一次（等效于用户重新点平台）
+    const reopenByCoords = () => {
+      let tries = 0
+      const tick = () => {
+        const last = window.__ypLastCompPick
+        if (last) {
+          try { window.__vena.clickAt(last.x, last.y) } catch (e) {}
+          return
+        }
+        if (++tries > 20) return
+        setTimeout(tick, 200)
+      }
+      setTimeout(tick, 350)
+    }
+    // 重建是异步的：等 ypState 里出现该平台后，直接把 focus 指回它并重绘面板
+    const reopen = (pid2) => {
+      if (!pid2) return
+      let tries = 0
+      const tick = () => {
+        try {
+          const st = (window.__vena && window.__vena.ypState && window.__vena.ypState()) || {}
+          const objs = st.objects || []
+          const idx = objs.findIndex((x) => x.kind === '平台' && x.id === pid2)
+          if (idx >= 0) {
+            // 先重算一次面板（删除后的列表），再补一次坐标点选兜底
+            try {
+              focus = { level: 'comp', compIdx: idx }
+              renderPanel()
+            } catch (e1) { /* 面板重绘失败时再靠点选 */ }
+            try {
+              const last = window.__ypLastCompPick
+              if (last) window.__vena.clickAt(last.x, last.y)
+            } catch (e2) {}
+            return
+          }
+        } catch (e) { /* 重建中，稍后再试 */ }
+        if (++tries > 25) return
+        setTimeout(tick, 200)
+      }
+      setTimeout(tick, 250)
+    }
+    if (id) {
+      // 宿主要在删除前取：删除后 railingGroups 会重建，被删的组就不在里面了
+      const g = (window.__venaRailingGroups || []).find((x) => x.id === id)
+      const hostPid = g ? g['平台'] : null
+      if (ypRailDelete(id)) reopen(hostPid)
+    } else if (edge && pid) {
+      const list = (window.__venaRailingGroups || []).filter((g) => g['平台'] === pid && String(g['边']) === String(edge))
+      let n = 0
+      for (const g of list) if (ypRailDelete(g.id, true)) n++
+      if (typeof rebuild === 'function') rebuild(window.__venaSpec, '删除第 ' + edge + ' 边围栏 ' + n + ' 组')
+      reopen(pid)
+    }
+  }, true)
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => { boot(); setTimeout(() => { ypRailTrackPicks(); ypRailBindPanel() }, 1200) })
+} else {
+  boot()
+  setTimeout(() => { ypRailTrackPicks(); ypRailBindPanel() }, 1200)
+}
 })()
