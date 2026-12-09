@@ -999,6 +999,82 @@ def main():
                     face_box(uu, uu + px * stride, 0.12, 0.17, zz, zz + px * stride, [246, 246, 244, 255])
         print("Z06 南立面：游客中心标识（圆盘 + 四字）")
 
+    # ================= Z07 西立面：YEPLO 绿招牌（IMG_9154） =================
+    z7w = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
+    if z7w and len(z7w["多边形_m"]) >= 3:
+        vw = z7w["多边形_m"]
+        bestw = None
+        for i in range(len(vw)):
+            a, b = vw[i], vw[(i + 1) % len(vw)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if L < 5:
+                continue
+            if bestw is None or L > bestw[0]:
+                bestw = (L, a, b)
+        # 取最西的长边（法向朝 -x）
+        bestw = None
+        for i in range(len(vw)):
+            a, b = vw[i], vw[(i + 1) % len(vw)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            if L < 5:
+                continue
+            nx0, ny0 = (b[1] - a[1]) / L, -(b[0] - a[0]) / L
+            if abs(nx0) > abs(ny0) and nx0 < 0:
+                bestw = (L, a, b)
+        if bestw:
+            Lw, w0, w1 = bestw
+            uxw = (w1[0] - w0[0]) / Lw
+            uyw = (w1[1] - w0[1]) / Lw
+            nxw, nyw = uyw, -uxw
+            if nxw > 0:
+                nxw, nyw = -nxw, -nyw
+            angw = math.atan2(uyw, uxw)
+            zt7w = float(zmap.get("Z04", 6.3))
+
+            def Pw(u, n, z):
+                return (w0[0] + uxw * u + nxw * n, w0[1] + uyw * u + nyw * n, z)
+
+            def boxw(u0, u1, n0, n1, z0, z1, col):
+                cx, cy, _ = Pw((u0 + u1) / 2, (n0 + n1) / 2, (z0 + z1) / 2)
+                m = trimesh.creation.box(extents=[abs(u1 - u0), abs(n1 - n0), max(0.01, z1 - z0)])
+                if abs(angw) > 1e-6:
+                    m.apply_transform(trimesh.transformations.rotation_matrix(angw, [0, 0, 1]))
+                m.apply_translation([cx, cy, (z0 + z1) / 2])
+                m.visual.face_colors = col
+                meshes.append(m)
+                EXTRA.append({"类型": "box", "中心": [round(cx, 3), round(cy, 3), round((z0 + z1) / 2, 3)],
+                              "尺寸": [round(abs(u1 - u0), 3), round(abs(n1 - n0), 3), round(max(0.01, z1 - z0), 3)],
+                              "偏航": round(angw, 4), "颜色": list(col)})
+
+            # 绿色招牌板：西墙南端（照片右上角），竖向 1.7 m 高
+            sg0, sg1 = Lw - 4.6, Lw - 1.2
+            zsg0, zsg1 = zt7w + 6.35, zt7w + 8.05
+            boxw(sg0, sg1, 0.02, 0.14, zsg0, zsg1, [86, 168, 104, 255])
+            # 白色字（简化：YEPLO 用 PIL 转小方块）
+            try:
+                from PIL import Image as _Im3, ImageDraw as _Im3D, ImageFont as _Im3F
+                font3 = _Im3F.truetype("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 60)
+                txt3 = "YEPLO"
+                bb3 = font3.getbbox(txt3)
+                W3, H3 = bb3[2] - bb3[0] + 8, bb3[3] - bb3[1] + 8
+                im3 = _Im3.new("L", (W3, H3), 0)
+                _Im3D.Draw(im3).text((4 - bb3[0], 4 - bb3[1]), txt3, fill=255, font=font3)
+                hm3 = 0.52
+                px3 = hm3 / H3
+                stride3 = 3
+                for j3 in range(0, H3, stride3):
+                    for i3 in range(0, W3, stride3):
+                        if im3.getpixel((i3, j3)) < 128:
+                            continue
+                        uu3 = sg0 + 0.35 + i3 * px3
+                        zz3 = zsg1 - 0.35 - (j3 + stride3) * px3
+                        if zz3 < zsg0 + 0.1:
+                            continue
+                        boxw(uu3, uu3 + px3 * stride3, 0.14, 0.17, zz3, zz3 + px3 * stride3, [246, 246, 242, 255])
+            except Exception as _e3:
+                print("西立面招牌文字跳过:", _e3)
+            print("Z07 西立面：绿招牌 + YEPLO")
+
     # ================= Z06 双坡屋面（带偏航，按照片） =================
     z6r = next((q for q in zones["区块"] if q["id"] == "Z06"), None)
     if z6r and len(z6r["多边形_m"]) >= 3:
