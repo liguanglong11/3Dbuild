@@ -221,7 +221,35 @@ def main():
         step = 2.0
         ix = list(range(0, len(xs), 2)); iy = list(range(0, len(ys), 2))
         sub = H[np.ix_(iy, ix)]
-        # Z07 北侧步道开台：把高度场在台带内压到 6.25（与 build_glb 的 carve 同一范围）
+        # 所有平台/楼梯下方先压平：渲染器的地形是同一份栅格，不压就会出现
+        # “平台/楼梯被绿色地形盖住”（Z07 北侧的 Z14/Z18/Z21 + S11/S12/S14/S19 就是这样）
+        import numpy as _np2
+        from shapely.geometry import Polygon as _PG2, Point as _PT2, LineString as _LS2
+        _clamp_geoms = []
+        for _p in (comp_plat or []):
+            _poly = _p.get("poly") or []
+            _top = _p.get("标高")
+            if len(_poly) >= 3 and _top is not None:
+                _clamp_geoms.append((_PG2(_poly).buffer(0.35, join_style=2), float(_top) - 0.35))
+        for _st in (comp_stair or []):
+            _path = _st.get("路径") or []
+            if len(_path) < 2:
+                continue
+            _w = float(_st.get("宽_m") or 1.2) / 2 + 0.35
+            _lo = min(float(_st.get("起点标高") or 0), float(_st.get("终点标高") or 0))
+            _clamp_geoms.append((_LS2([(q[0], q[1]) for q in _path]).buffer(_w), _lo - 0.35))
+        _nclamp = 0
+        if _clamp_geoms:
+            for _j in range(sub.shape[0]):
+                for _k in range(sub.shape[1]):
+                    _x = float(xs[ix[_k]]); _y = float(ys[iy[_j]])
+                    for _geom, _zmax in _clamp_geoms:
+                        if sub[_j, _k] > _zmax and _geom.contains(_PT2(_x, _y)):
+                            sub[_j, _k] = _zmax
+                            _nclamp += 1
+            print(f"平台/楼梯下地形压平：{_nclamp} 个格点（{len(_clamp_geoms)} 处构件）")
+
+        # Z07 北侧步道开台：把高度场在台带内压到 9.00（与 build_glb 的 carve 同一范围）
         _z7n = next((q for q in zones if q["id"] == "Z07"), None)
         if _z7n:
             _vv = _z7n["多边形_m"]

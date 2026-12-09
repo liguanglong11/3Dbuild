@@ -651,7 +651,8 @@ def main():
                 tm.fix_normals()
                 tm.visual.face_colors = col
                 meshes.append(tm)
-            slopeN(0.25, Ln - 0.25, 3.70, 6.80, zN + 0.05, zN + 3.70, [150, 148, 142, 255])
+            # 石护坡去掉：它会把北侧的 Z14/Z18/Z21 平台和 S11/S12/S14/S19 楼梯整个盖住
+            # （照片里的石砌护坡等平台/楼梯位置确认后再按段补）
             # 前两步：段间的高差用短竖板收边
             boxN(0.25, 0.37, 2.62, 4.00, zN, zN + 0.38, wall_col)
             boxN(Ln - 0.37, Ln - 0.25, 2.62, 4.00, zN, zN + 0.38, wall_col)
