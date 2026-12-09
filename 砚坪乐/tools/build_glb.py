@@ -470,8 +470,8 @@ def main():
             _bench = Polygon([
                 (_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
                 (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
-                (_a1[0] + _nx * 6.0, _a1[1] + _ny * 6.0),
-                (_a0[0] + _nx * 6.0, _a0[1] + _ny * 6.0),
+                (_a1[0] + _nx * 3.7, _a1[1] + _ny * 3.7),
+                (_a0[0] + _nx * 3.7, _a0[1] + _ny * 3.7),
             ]).buffer(0.2)
             carve.append((_bench, 6.25))
             print("Z07 北侧步道下压带已加入")
@@ -651,7 +651,7 @@ def main():
                 tm.fix_normals()
                 tm.visual.face_colors = col
                 meshes.append(tm)
-            slopeN(0.25, Ln - 0.25, 3.90, 7.00, zN + 0.05, zN + 3.70, [150, 148, 142, 255])
+            slopeN(0.25, Ln - 0.25, 3.70, 6.80, zN + 0.05, zN + 3.70, [150, 148, 142, 255])
             # 前两步：段间的高差用短竖板收边
             boxN(0.25, 0.37, 2.62, 4.00, zN, zN + 0.38, wall_col)
             boxN(Ln - 0.37, Ln - 0.25, 2.62, 4.00, zN, zN + 0.38, wall_col)

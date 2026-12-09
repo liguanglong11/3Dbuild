@@ -244,16 +244,16 @@ def main():
                 from shapely.geometry import Polygon as _PG, Point as _PT
                 _bench = _PG([(_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
                               (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
-                              (_a1[0] + _nx * 6.0, _a1[1] + _ny * 6.0),
-                              (_a0[0] + _nx * 6.0, _a0[1] + _ny * 6.0)]).buffer(0.2)
+                              (_a1[0] + _nx * 3.7, _a1[1] + _ny * 3.7),
+                              (_a0[0] + _nx * 3.7, _a0[1] + _ny * 3.7)]).buffer(0.2)
                 _cnt = 0
                 for _j in range(sub.shape[0]):
                     for _k in range(sub.shape[1]):
                         _x = float(xs[ix[_k]]); _y = float(ys[iy[_j]])
-                        if _bench.contains(_PT(_x, _y)) and sub[_j, _k] > 9.25:
-                            sub[_j, _k] = 9.25
+                        if _bench.contains(_PT(_x, _y)) and sub[_j, _k] > 9.00:
+                            sub[_j, _k] = 9.00
                             _cnt += 1
-                print(f"Z07 北侧开台：{_cnt} 个地形格点压到 9.25")
+                print(f"Z07 北侧开台：{_cnt} 个地形格点压到 9.00")
 
         comp_terrain = {"x0": round(float(xs[ix[0]] - CX), 2),
                         "y0": round(float(ys[iy[0]] - CY), 2),
