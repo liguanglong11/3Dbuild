@@ -618,17 +618,39 @@ def main():
             soil_col = [64, 52, 40, 255]
             # 木步道：贴墙 2.6 m 宽
             boxN(0.25, Ln - 0.25, 0.06, 2.62, zN - 0.14, zN, deck_col)
-            # 花池：内壁 / 土 / 外壁（高 0.55）
-            boxN(0.25, Ln - 0.25, 2.62, 2.74, zN, zN + 0.55, wall_col)
-            boxN(0.25, Ln - 0.25, 2.74, 3.42, zN, zN + 0.42, soil_col)
-            boxN(0.25, Ln - 0.25, 3.42, 3.54, zN, zN + 0.55, wall_col)
-            boxN(0.25, 0.37, 2.62, 3.54, zN, zN + 0.55, wall_col)
-            boxN(Ln - 0.37, Ln - 0.25, 2.62, 3.54, zN, zN + 0.55, wall_col)
-            # 花池隔断：每 6 m 一道
-            uu = 6.0
-            while uu < Ln - 1.0:
-                boxN(uu - 0.06, uu + 0.06, 2.62, 3.54, zN, zN + 0.55, wall_col)
-                uu += 6.0
+            # 步道外沿的矮挡墙（照片：约 0.38 高、浅棕色、0.18 厚）+ 墙外的树皮覆盖层
+            boxN(0.25, Ln - 0.25, 2.62, 2.80, zN, zN + 0.38, wall_col)
+            boxN(0.25, Ln - 0.25, 2.80, 4.00, zN, zN + 0.26, soil_col)
+            # 更外侧的粗糙石砌护坡：从 4.0 m 处 6.30 抬到 6.5 m 处 9.5，做成斜面楔
+            def slopeN(u0, u1, n0, n1, z0, z1, col, th=0.35):
+                v = [(u0, n0, z0), (u1, n0, z0), (u1, n1, z1), (u0, n1, z1)]
+                vv2 = []
+                for (uu2, nn2, zz2) in v:
+                    wx, wy, _ = posN(uu2, nn2, zz2)
+                    vv2.append([round(wx, 3), round(wy, 3), round(zz2, 3)])
+                vv2 += [[x, y, round(z - th, 3)] for (x, y, z) in vv2]
+                fs = [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], [0, 3, 7], [0, 7, 4], [1, 5, 6], [1, 6, 2], [0, 4, 5], [0, 5, 1], [3, 2, 6], [3, 6, 7]]
+                EXTRA.append({"类型": "prism", "顶点": vv2, "面": fs, "颜色": list(col)})
+                tm = trimesh.Trimesh(vertices=vv2, faces=fs, process=True)
+                tm.fix_normals()
+                tm.visual.face_colors = col
+                meshes.append(tm)
+            slopeN(0.25, Ln - 0.25, 4.00, 6.50, zN + 0.10, zN + 3.20, [150, 148, 142, 255])
+            # 前两步：段间的高差用短竖板收边
+            boxN(0.25, 0.37, 2.62, 4.00, zN, zN + 0.38, wall_col)
+            boxN(Ln - 0.37, Ln - 0.25, 2.62, 4.00, zN, zN + 0.38, wall_col)
+            # 墙面筒灯：约 6 m 一道，深色圆柱
+            ul = 3.2
+            while ul < Ln - 1.0:
+                lx, ly, _ = posN(ul, 0.14, zN + 2.30)
+                cyl = trimesh.creation.cylinder(radius=0.055, height=0.22, sections=12)
+                cyl.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [0, 1, 0]))
+                cyl.apply_translation([lx, ly, zN + 2.30])
+                cyl.visual.face_colors = [42, 40, 38, 255]
+                meshes.append(cyl)
+                EXTRA.append({"类型": "prism", "顶点": [[round(float(v), 3) for v in q] for q in cyl.vertices.tolist()],
+                              "面": [list(map(int, f)) for f in cyl.faces.tolist()], "颜色": [42, 40, 38, 255]})
+                ul += 6.0
             # 花池里的灌木：每 1.5 m 一丛，压扁的球，两档绿色
             shrub_cols = ([58, 92, 54, 255], [76, 110, 62, 255], [96, 120, 66, 255])
             us = 1.3
