@@ -134551,6 +134551,72 @@ function makeSkyTexture(night) {
   return tex
 }
 
+// HDR 天空（仅用于环境反射/间接光，不直接当背景）：
+// 背景图是 8bit，太阳最亮也只有 1.0，反射到玻璃/金属上就是一片平亮。
+// 这里生成浮点 equirect：天穹线性辐亮度 + 云 + 太阳圆盘（强度 ~40），
+// 交给 PMREM 后，窗玻璃/金属/水面才能出现真实的高光点。
+function makeSkyHDRTexture(night) {
+  const W = 512, H = 256
+  const data = new Float32Array(W * H * 4)
+  const srgb2lin = (c) => { const x = c / 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4) }
+  // 与背景一致的天穹渐变（sRGB 值），底向天顶
+  const dayStops = [[0.00, [72, 122, 188]], [0.34, [128, 172, 220]], [0.46, [206, 224, 240]],
+    [0.50, [238, 244, 248]], [0.56, [150, 144, 132]], [1.00, [96, 92, 84]]]
+  const nightStops = [[0.00, [8, 11, 22]], [0.34, [18, 24, 40]], [0.46, [30, 38, 54]],
+    [0.50, [36, 44, 60]], [0.56, [16, 18, 24]], [1.00, [6, 7, 10]]]
+  const stops = night ? nightStops : dayStops
+  const sample = (t) => {
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, c0] = stops[i], [t1, c1] = stops[i + 1]
+      if (t <= t1) {
+        const k = (t - t0) / (t1 - t0 || 1)
+        return [0, 1, 2].map((j) => srgb2lin(c0[j] + (c1[j] - c0[j]) * k))
+      }
+    }
+    const c = stops[stops.length - 1][1]
+    return [0, 1, 2].map((j) => srgb2lin(c[j]))
+  }
+  // 太阳方向（与背景同一套 SKY_SUN_DIR）
+  const sx = SKY_SUN_DIR.x, sy = SKY_SUN_DIR.y, sz = SKY_SUN_DIR.z
+  const sl = Math.hypot(sx, sy, sz) || 1
+  const sun = [sx / sl, sy / sl, sz / sl]
+  const sunPower = night ? 0 : 42          // 白昼太阳辐亮度（相对天穹）
+  const sunR = Math.cos(0.9 * Math.PI / 180) // 圆盘半径 ~0.9°（含一点大气晕）
+  const haloSigma = 0.10                    // 大晕（散射）
+  for (let y = 0; y < H; y++) {
+    // v=0 为天底，v=1 为天顶（与 three 的 equirect 采样一致）
+    const v = (y + 0.5) / H
+    const t = 1 - v
+    const base = sample(t)
+    const phi = (1 - v) * Math.PI            // 0=天顶 → π=天底
+    const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi)
+    for (let x = 0; x < W; x++) {
+      const u = (x + 0.5) / W
+      const theta = (u - 0.5) * Math.PI * 2
+      const dir = [sinPhi * Math.cos(theta), cosPhi, sinPhi * Math.sin(theta)]
+      // 太阳圆盘 + 光晕
+      const d = dir[0] * sun[0] + dir[1] * sun[1] + dir[2] * sun[2]
+      let add = 0
+      if (sunPower > 0 && d > 0) {
+        const ang = Math.acos(Math.min(1, d))
+        if (ang < 0.9 * Math.PI / 180) add += sunPower
+        add += sunPower * 0.35 * Math.exp(-((ang / haloSigma) ** 2)) * 0.5
+      }
+      // 云层不在这里复刻（背景纹理已有）：环境反射里天穹 + 太阳圆盘已经足够
+      const i = (y * W + x) * 4
+      data[i] = base[0] + add
+      data[i + 1] = base[1] + add
+      data[i + 2] = base[2] + add
+      data[i + 3] = 1
+    }
+  }
+  const tex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.FloatType)
+  tex.mapping = THREE.EquirectangularReflectionMapping
+  tex.colorSpace = THREE.LinearSRGBColorSpace
+  tex.needsUpdate = true
+  return tex
+}
+
 function setupEnvironment() {
   const A = window.THREE_ADDONS
   if (!A || !A.EffectComposer) { console.warn('[画质] 无 THREE_ADDONS（用 node viewer/build.mjs --addons 构建可启用画质链）'); return false }
@@ -134558,10 +134624,12 @@ function setupEnvironment() {
     const pmrem = new THREE.PMREMGenerator(renderer)
     const daySky = makeSkyTexture(false), nightSky = makeSkyTexture(true)
     skyTex = { day: daySky, night: nightSky } // A2：天空同时用作背景（PMREM 之前/之后都可直接当 background 用）
+    const hdrDay = makeSkyHDRTexture(false), hdrNight = makeSkyHDRTexture(true)
     envRT = {
-      day: pmrem.fromEquirectangular(daySky).texture,
-      night: pmrem.fromEquirectangular(nightSky).texture,
+      day: pmrem.fromEquirectangular(hdrDay).texture,
+      night: pmrem.fromEquirectangular(hdrNight).texture,
     }
+    hdrDay.dispose(); hdrNight.dispose()
     scene.environment = nightMode ? envRT.night : envRT.day
     scene.environmentIntensity = nightMode ? ENV_NIGHT : ENV_DAY
     scene.background = nightMode ? nightSky : daySky
