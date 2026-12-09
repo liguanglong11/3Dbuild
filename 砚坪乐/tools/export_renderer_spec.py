@@ -250,10 +250,10 @@ def main():
                 for _j in range(sub.shape[0]):
                     for _k in range(sub.shape[1]):
                         _x = float(xs[ix[_k]]); _y = float(ys[iy[_j]])
-                        if _bench.contains(_PT(_x, _y)) and sub[_j, _k] > 6.25:
-                            sub[_j, _k] = 6.25
+                        if _bench.contains(_PT(_x, _y)) and sub[_j, _k] > 9.25:
+                            sub[_j, _k] = 9.25
                             _cnt += 1
-                print(f"Z07 北侧开台：{_cnt} 个地形格点压到 6.25")
+                print(f"Z07 北侧开台：{_cnt} 个地形格点压到 9.25")
 
         comp_terrain = {"x0": round(float(xs[ix[0]] - CX), 2),
                         "y0": round(float(ys[iy[0]] - CY), 2),

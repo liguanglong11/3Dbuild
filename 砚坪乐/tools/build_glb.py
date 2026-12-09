@@ -595,7 +595,7 @@ def main():
             if nny < 0:
                 nnx, nny = -nnx, -nny
             angN = math.atan2(uyn, uxn)
-            zN = 6.30
+            zN = 9.30   # 照片是北侧二层平台（山坡这一侧二层即为室外地坪）
 
             def posN(u, n, z):
                 return (q0[0] + uxn * u + nnx * n, q0[1] + uyn * u + nny * n, z)
@@ -616,8 +616,24 @@ def main():
             deck_col = [176, 138, 96, 255]
             wall_col = [146, 112, 82, 255]
             soil_col = [64, 52, 40, 255]
-            # 木步道：贴墙 2.6 m 宽
-            boxN(0.25, Ln - 0.25, 0.06, 2.62, zN - 0.14, zN, deck_col)
+            # 木步道：贴墙 2.6 m 宽（悬挂在坡上，下面每 4 m 一根木柱）
+            boxN(0.25, Ln - 0.25, 0.06, 2.62, zN - 0.20, zN, deck_col)
+            _up = 2.0
+            while _up < Ln - 1.0:
+                for _nn in (0.40, 2.30):
+                    _px, _py, _ = posN(_up, _nn, zN)
+                    _g = ground_at(_px, _py)
+                    if _g > -1e8 and zN - 0.20 - _g > 0.3:
+                        _h = zN - 0.20 - _g
+                        _cx = _px
+                        _cy = _py
+                        m = trimesh.creation.box(extents=[0.14, 0.14, _h])
+                        m.apply_translation([_cx, _cy, _g + _h / 2])
+                        m.visual.face_colors = [120, 92, 66, 255]
+                        meshes.append(m)
+                        EXTRA.append({"类型": "box", "中心": [round(_cx, 3), round(_cy, 3), round(_g + _h / 2, 3)],
+                                      "尺寸": [0.14, 0.14, round(_h, 3)], "偏航": round(angN, 4), "颜色": [120, 92, 66, 255]})
+                _up += 4.0
             # 步道外沿的矮挡墙（照片：约 0.38 高、浅棕色、0.18 厚）+ 墙外的树皮覆盖层
             boxN(0.25, Ln - 0.25, 2.62, 2.80, zN, zN + 0.38, wall_col)
             boxN(0.25, Ln - 0.25, 2.80, 4.00, zN, zN + 0.26, soil_col)
@@ -635,7 +651,7 @@ def main():
                 tm.fix_normals()
                 tm.visual.face_colors = col
                 meshes.append(tm)
-            slopeN(0.25, Ln - 0.25, 4.00, 6.50, zN + 0.10, zN + 3.20, [150, 148, 142, 255])
+            slopeN(0.25, Ln - 0.25, 3.90, 7.00, zN + 0.05, zN + 3.70, [150, 148, 142, 255])
             # 前两步：段间的高差用短竖板收边
             boxN(0.25, 0.37, 2.62, 4.00, zN, zN + 0.38, wall_col)
             boxN(Ln - 0.37, Ln - 0.25, 2.62, 4.00, zN, zN + 0.38, wall_col)
@@ -672,7 +688,7 @@ def main():
                 kk += 1
 
             # 首层玻璃门上方的深色横梁（照片里那道梁）
-            boxN(0.25, Ln - 0.25, 0.0, 0.34, 9.30, 9.62, [58, 54, 50, 255])
+            boxN(0.25, Ln - 0.25, 0.0, 0.34, 12.30, 12.62, [58, 54, 50, 255])
             print("Z07 北侧：步道 %.1f m + 花池 + 横梁" % Ln)
 
     # ================= Z07 南立面（按 IMG_9151 实景） =================
