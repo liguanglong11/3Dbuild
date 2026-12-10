@@ -102706,37 +102706,8 @@ const PROP_GENS = [
     },
   },
   {
+    // 沙发：车削木腿（Lathe）+ 大倒角座体/扶手/靠背 + 顶点噪声坐垫与靠枕
     key: 'sofa', 名称: '沙发', 适用: '房间/楼层', aliases: ['沙发'],
-    params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
-    defSize: 1.8,
-    build(p, PM) { // KayKit 沙发：座体 + 双扶手 + 靠背 + 分坐垫 + 靠枕 + 四脚
-      const L = p.长度_m, D = 0.8, parts = []
-      parts.push({ geom: pkbox(L, 0.42, D, 0, 0.25, 0, 0.025), mat: PM.kayFabric })
-      // 四脚（离地 4cm，近景不再"贴地一块"）
-      for (const sx of [1, -1]) for (const sz of [1, -1]) {
-        parts.push({ geom: pkbox(0.06, 0.06, 0.06, sx * (L / 2 - 0.12), 0.03, sz * (D / 2 - 0.12), 0.006), mat: PM.woodDark })
-      }
-      const armW = Math.min(0.18, L * 0.12)
-      for (const sx of [1, -1]) parts.push({ geom: pkbox(armW, 0.3, D, sx * (L / 2 - armW / 2), 0.6, 0, 0.02), mat: PM.kayFabric })
-      parts.push({ geom: pkbox(L, 0.55, 0.16, 0, 0.73, -(D / 2 - 0.08), 0.02), mat: PM.kayFabric })
-      const cw = Math.max(0.2, L - 2 * armW)
-      // 坐垫分段：长沙发 3 段、短沙发 2 段（每段之间留 3cm 缝，有"坐垫"感）
-      const n = Math.max(2, Math.round(cw / 0.85))
-      const gap = 0.03, seatW = (cw - gap * (n - 1)) / n
-      for (let i = 0; i < n; i++) {
-        const x = -cw / 2 + seatW / 2 + i * (seatW + gap)
-        parts.push({ geom: pkbox(seatW, 0.16, D * 0.62, x, 0.54, 0.06, 0.04), mat: PM.kayCream })
-        parts.push({ geom: pkbox(seatW * 0.94, 0.32, 0.11, x, 0.8, -(D / 2 - 0.17), 0.035), mat: PM.kayCream })
-      }
-      // 一个靠枕（确定性放在一侧）
-      parts.push({ geom: pkbox(0.3, 0.26, 0.1, cw / 2 - 0.2, 0.62, -(D / 2 - 0.26), 0.05), mat: PM.kayFabric })
-      return parts
-    },
-  },
-  {
-    // 精修版沙发（A/B 用）：车削木腿 + 大倒角座体/扶手/靠背 + 顶点噪声坐垫与靠枕
-    // 目的：验证「不用 3D 生成模型，只靠更强参数化几何」能把 CG 感降多少
-    key: 'sofaHQ', 名称: '沙发·精', 适用: '房间/楼层', aliases: ['精修沙发'],
     params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
     defSize: 1.8,
     build(p, PM) {

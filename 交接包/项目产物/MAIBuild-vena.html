@@ -28249,6 +28249,7 @@
     <h1>MAIBuild · 园区渲染器</h1>
     <p>尚未加载 —— 点击左上角「打开 JSON…」选择规格文件（.json / 本渲染器导出的 .glb）</p>
     <p>或直接把 <b>维纳乐园_园区规格.json / .glb</b> 拖入窗口</p>
+    <p style="margin-top:14px"><button id="load-demo" style="background:#3b6ea5;border:0;color:#fff;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:14px">载入示例园区（在线）</button></p>
   </div>
 </div>
 <div id="info"><div id="info-title"></div><div id="info-body"></div></div>
@@ -129814,6 +129815,7 @@ function createMaterials(spec) {
   M.tdYes = new THREE.MeshStandardMaterial({ name: '可拆', color: 0x2f7d5b, roughness: 0.62, emissive: 0x123a26, emissiveIntensity: 0.25 })
   M.tdNo = new THREE.MeshStandardMaterial({ name: '承重', color: 0xb42318, roughness: 0.62, emissive: 0x3a0d0a, emissiveIntensity: 0.25 })
   STRUCT_MATS = { 可拆: M.tdYes, 承重: M.tdNo }
+  MATS = M
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
   // 屋面瓦纹理（roof 与集装箱顶）：屋顶在俯视机位占比不小，纯色平面对观感影响很明显
   for (const mk of ['roof', 'container_roof']) {
@@ -130821,37 +130823,8 @@ const PROP_GENS = [
     },
   },
   {
+    // 沙发：车削木腿（Lathe）+ 大倒角座体/扶手/靠背 + 顶点噪声坐垫与靠枕
     key: 'sofa', 名称: '沙发', 适用: '房间/楼层', aliases: ['沙发'],
-    params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
-    defSize: 1.8,
-    build(p, PM) { // KayKit 沙发：座体 + 双扶手 + 靠背 + 分坐垫 + 靠枕 + 四脚
-      const L = p.长度_m, D = 0.8, parts = []
-      parts.push({ geom: pkbox(L, 0.42, D, 0, 0.25, 0, 0.025), mat: PM.kayFabric })
-      // 四脚（离地 4cm，近景不再"贴地一块"）
-      for (const sx of [1, -1]) for (const sz of [1, -1]) {
-        parts.push({ geom: pkbox(0.06, 0.06, 0.06, sx * (L / 2 - 0.12), 0.03, sz * (D / 2 - 0.12), 0.006), mat: PM.woodDark })
-      }
-      const armW = Math.min(0.18, L * 0.12)
-      for (const sx of [1, -1]) parts.push({ geom: pkbox(armW, 0.3, D, sx * (L / 2 - armW / 2), 0.6, 0, 0.02), mat: PM.kayFabric })
-      parts.push({ geom: pkbox(L, 0.55, 0.16, 0, 0.73, -(D / 2 - 0.08), 0.02), mat: PM.kayFabric })
-      const cw = Math.max(0.2, L - 2 * armW)
-      // 坐垫分段：长沙发 3 段、短沙发 2 段（每段之间留 3cm 缝，有"坐垫"感）
-      const n = Math.max(2, Math.round(cw / 0.85))
-      const gap = 0.03, seatW = (cw - gap * (n - 1)) / n
-      for (let i = 0; i < n; i++) {
-        const x = -cw / 2 + seatW / 2 + i * (seatW + gap)
-        parts.push({ geom: pkbox(seatW, 0.16, D * 0.62, x, 0.54, 0.06, 0.04), mat: PM.kayCream })
-        parts.push({ geom: pkbox(seatW * 0.94, 0.32, 0.11, x, 0.8, -(D / 2 - 0.17), 0.035), mat: PM.kayCream })
-      }
-      // 一个靠枕（确定性放在一侧）
-      parts.push({ geom: pkbox(0.3, 0.26, 0.1, cw / 2 - 0.2, 0.62, -(D / 2 - 0.26), 0.05), mat: PM.kayFabric })
-      return parts
-    },
-  },
-  {
-    // 精修版沙发（A/B 用）：车削木腿 + 大倒角座体/扶手/靠背 + 顶点噪声坐垫与靠枕
-    // 目的：验证「不用 3D 生成模型，只靠更强参数化几何」能把 CG 感降多少
-    key: 'sofaHQ', 名称: '沙发·精', 适用: '房间/楼层', aliases: ['精修沙发'],
     params: [{ k: '长度_m', label: '长度 m', def: 1.8, min: 1, max: 3 }],
     defSize: 1.8,
     build(p, PM) {
@@ -132951,6 +132924,7 @@ const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100
 // 结构视图：只看柱梁墙 / 只显可拆墙。不改几何，只切 visible 与材质。
 const STRUCT_VIEW = { on: true, teardown: false }
 let STRUCT_MATS = null // createMaterials 里赋值（M 是局部变量，模块级拿不到）
+let MATS = null // 同上：createMaterials 里赋 M，模块级的调试探针/HD 贴图升级要用
 let LIGHTS = null      // { hemi, sun, hemiBase }：剖切模式提亮用
 function applyStructView() {
   const seen = typeof scene !== 'undefined' && scene
@@ -133161,6 +133135,8 @@ function buildScene(spec, glbMap) {
 
   const ms = Math.round(performance.now() - t0)
   $('status').textContent = `${ids.length} 栋建筑 · 洞口 ${total.n}/${total.expected} · 构建 ${ms} ms`
+  // 场景已经出图了，再让浏览器空闲时去拉 HD 素材（不阻塞首屏）
+  if (!hdScheduled) { hdScheduled = true; setTimeout(() => { tryApplyHD(); applyHDPack() }, 2500) }
   return ms
 }
 
@@ -134758,6 +134734,99 @@ function applyPhotoSky() {
   img.src = uri
 }
 
+// 分步展示（HD 素材包）：首屏只用内嵌 2K 天空，页面先出来；
+// 之后浏览器空闲时再拉 hd/sky_4k.jpg（约 300KB，服务端单独文件，不计入单文件体积），
+// 换上更高分辨率的天空并重建环境反射 —— 体积不涨，展示上限变高。
+// 采集（回归）时跳过：window.__CAP_W 由 driver 注入，保证出图确定性。
+let hdApplied = false, hdScheduled = false
+// HD 贴图包：首屏用程序化贴图，构建完成后拉 hd/manifest.json，按条目替换为真实 PBR 贴图。
+// 只在 HTTP 下、非采集模式启用；缺文件/失败一律静默回退，不影响可用性。
+const HD_TEX_CACHE = new Map()
+function hdLoadTexture(url, repeat, isColor) {
+  const key = url + '|' + repeat.join(',')
+  if (HD_TEX_CACHE.has(key)) return Promise.resolve(HD_TEX_CACHE.get(key))
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => {
+      const t = new THREE.Texture(img)
+      t.wrapS = t.wrapT = THREE.RepeatWrapping
+      t.repeat.set(repeat[0], repeat[1])
+      t.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace
+      t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1)
+      t.needsUpdate = true
+      HD_TEX_CACHE.set(key, t)
+      resolve(t)
+    }
+    img.onerror = () => resolve(null)
+    img.src = url
+  })
+}
+
+async function applyHDPack() {
+  if (window.__CAP_W || location.protocol === 'file:') return   // 采集/本地文件：保持确定性
+  let man
+  try {
+    const r = await fetch('hd/manifest.json', { cache: 'no-store' })
+    if (!r.ok) return
+    man = await r.json()
+  } catch { return }
+  const list = (man && man['贴图']) || []
+  let applied = 0
+  for (const it of list) {
+    const keys = Array.isArray(it['材质']) ? it['材质'] : [it['材质']]
+    const rep = Array.isArray(it['重复']) ? it['重复'] : [1, 1]
+    const [alb, nor, rou] = await Promise.all([
+      hdLoadTexture(it.albedo, rep, true),
+      it.normal ? hdLoadTexture(it.normal, rep, false) : Promise.resolve(null),
+      it.rough ? hdLoadTexture(it.rough, rep, false) : Promise.resolve(null),
+    ])
+    if (!alb) continue
+    for (const k of keys) {
+      const m = MATS && MATS[k]
+      if (!m) continue
+      m.map = alb
+      if (nor) { m.normalMap = nor; m.normalScale.set(it['法线强度'] ?? 0.5, it['法线强度'] ?? 0.5) }
+      if (rou) m.roughnessMap = rou
+      // 提亮系数：真实贴图比原程序化底色深时，用 >1 的颜色倍乘拉回来（THREE 允许超过 1）
+      const k = Number(it['提亮'] || 1)
+      m.color.setRGB(k, k, k)
+      m.needsUpdate = true
+      applied++
+    }
+  }
+  if (applied && typeof toast === 'function') toast(`高清材质已载入（${applied} 组）`)
+}
+function tryApplyHD() {
+  if (hdApplied || window.__CAP_W || location.protocol === 'file:') return
+  hdApplied = true
+  const img = new Image()
+  img.onload = () => {
+    try {
+      const tex = new THREE.Texture(img)
+      tex.mapping = THREE.EquirectangularReflectionMapping
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.needsUpdate = true
+      if (skyPhotoTex) skyPhotoTex.dispose?.()
+      skyPhotoTex = tex
+      if (!nightMode) {
+        scene.background = tex
+        if (envRT) {
+          const pmrem = new THREE.PMREMGenerator(renderer)
+          const hdr = makeSkyHDRFromImage(img, false)
+          const rt = pmrem.fromEquirectangular(hdr)
+          if (envRT.photoDay) envRT.photoDay.dispose?.()
+          envRT.photoDay = rt.texture
+          hdr.dispose(); pmrem.dispose()
+          scene.environment = envRT.photoDay
+        }
+      }
+      if (typeof toast === 'function') toast('高清天空已载入（hd/）')
+    } catch (e) { console.warn('[HD] 应用失败：', e && e.message) }
+  }
+  img.onerror = () => { /* 没有 HD 包就静默用内嵌 2K */ }
+  img.src = 'hd/sky_4k.jpg'
+}
+
 function setupEnvironment() {
   const A = window.THREE_ADDONS
   if (!A || !A.EffectComposer) { console.warn('[画质] 无 THREE_ADDONS（用 node viewer/build.mjs --addons 构建可启用画质链）'); return false }
@@ -134938,6 +135007,27 @@ function boot() {
         ypSpecOrigin = 'embedded'
         if (j && j.园区) setTimeout(() => loadEmbeddedOrUser(j), 80)
       } catch (e) { console.error('[内嵌规格] 解析失败', e.message) }
+    }
+  }
+  // 欢迎页「载入示例园区」：按需拉 park-data.json（公版不再内嵌 3.5MB 演示数据）
+  {
+    const demoBtn = document.getElementById('load-demo')
+    if (demoBtn) {
+      const isFile = location.protocol === 'file:'
+      if (isFile) demoBtn.style.display = 'none'   // 本地打开没有服务器，示例按钮无意义
+      demoBtn.addEventListener('click', async () => {
+        demoBtn.textContent = '载入中…'
+        try {
+          const r = await fetch('park-data.json', { cache: 'no-store' })
+          if (!r.ok) throw new Error('HTTP ' + r.status)
+          const s = await r.json()
+          await rebuild(s, 'park-data.json', {})
+          demoBtn.textContent = '已载入示例'
+        } catch (e) {
+          demoBtn.textContent = '载入失败（可手动拖入 JSON）'
+          console.warn('[示例] 载入失败：', e && e.message)
+        }
+      })
     }
   }
   loadFurnishRules()
@@ -135480,6 +135570,13 @@ function boot() {
   window.__vena = {
     get scene() { return scene }, get camera() { return camera }, get renderer() { return renderer },
     spec: () => window.__venaSpec,
+    // HD 素材包调试探针：看一眼各材质是否已换上高清贴图（不依赖场景是否载入）
+    hd: () => applyHDPack(),
+    hdState: () => Object.fromEntries(['light', 'roof', 'asphalt', 'grass'].map((k) => {
+      const m = MATS && MATS[k]
+      const img = m && m.map && m.map.image
+      return [k, { map: !!(m && m.map), w: img ? (img.naturalWidth || img.width) : 0 }]
+    })),
     setView: (pos, tgt) => orbit.flyTo(pos, tgt),
     home: () => orbit.home(),
     pickAt: (x, y) => pickSel(x, y), // 测试钩子：拾取判别（不改焦点）
