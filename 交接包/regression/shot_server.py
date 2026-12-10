@@ -30,4 +30,8 @@ class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 print('shot_server 产物目录:', ART, flush=True)
-socketserver.TCPServer(('localhost', 8938), H).serve_forever()
+class _Srv(socketserver.TCPServer):
+    allow_reuse_address = True   # 被 kill 后立刻重启会撞 TIME_WAIT，不开复用就得等 60s
+
+
+_Srv(('localhost', 8938), H).serve_forever()

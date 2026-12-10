@@ -6088,7 +6088,7 @@ function hdLoadTexture(url, repeat, isColor) {
 }
 
 async function applyHDPack() {
-  if (window.__CAP_W || location.protocol === 'file:') return   // 采集/本地文件：保持确定性
+  if (window.__NO_HD || window.__CAP_W || location.protocol === 'file:') return   // 采集/本地文件：保持确定性
   let man
   try {
     const r = await fetch('hd/manifest.json', { cache: 'no-store' })
@@ -6106,15 +6106,15 @@ async function applyHDPack() {
       it.rough ? hdLoadTexture(it.rough, rep, false) : Promise.resolve(null),
     ])
     if (!alb) continue
-    for (const k of keys) {
-      const m = MATS && MATS[k]
+    const bright = Number(it['提亮'] || 1)   // 提亮系数（见下）
+    for (const key of keys) {
+      const m = MATS && MATS[key]
       if (!m) continue
       m.map = alb
       if (nor) { m.normalMap = nor; m.normalScale.set(it['法线强度'] ?? 0.5, it['法线强度'] ?? 0.5) }
       if (rou) m.roughnessMap = rou
-      // 提亮系数：真实贴图比原程序化底色深时，用 >1 的颜色倍乘拉回来（THREE 允许超过 1）
-      const k = Number(it['提亮'] || 1)
-      m.color.setRGB(k, k, k)
+      // 真实贴图比原程序化底色深时，用 >1 的颜色倍乘拉回来（THREE 允许超过 1）
+      m.color.setRGB(bright, bright, bright)
       m.needsUpdate = true
       applied++
     }
@@ -6122,7 +6122,7 @@ async function applyHDPack() {
   if (applied && typeof toast === 'function') toast(`高清材质已载入（${applied} 组）`)
 }
 function tryApplyHD() {
-  if (hdApplied || window.__CAP_W || location.protocol === 'file:') return
+  if (hdApplied || window.__NO_HD || window.__CAP_W || location.protocol === 'file:') return
   hdApplied = true
   const img = new Image()
   img.onload = () => {

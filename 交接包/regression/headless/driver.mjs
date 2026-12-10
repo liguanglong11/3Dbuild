@@ -28,8 +28,15 @@ const orientPath = join(ROOT, 'regression', 'orient_matrix', 'capture_orient.js'
 const browser = await chromium.launch({ headless: true, args })
 const ctx = await browser.newContext({
   viewport: { width: CAP_W, height: CAP_H },
+  // HD 素材包会随机化画面：必须在页面任何脚本执行前就告诉渲染器"这是采集"，
+  // 否则构建完成后的 setTimeout 可能先跑，HD 天空/贴图会把像素带偏（实测 34% 差异）。
+
   deviceScaleFactor: 1, // 基线在本机（SwiftShader）生成：DPR 1 = 1280×720，软件光栅下成本降 4 倍
-})
+})// 采集标志：页面脚本执行前就置位，HD 素材（天空/贴图）一律不加载，保证出图确定性。
+// 教训（2026-12-10）：只在 capture.js 里设 __CAP_W 太晚，构建完成后的 HD 定时器会先跑，
+// 同一份代码拍出 34% 的像素差异。
+await ctx.addInitScript(() => { window.__CAP_W = 1; window.__NO_HD = true })
+
 const page = await ctx.newPage()
 const pageErrors = []
 page.on('crash', () => { console.log('!! 页面崩溃（renderer 进程挂了）'); pageErrors.push('CRASH') })
@@ -49,6 +56,28 @@ async function waitCapDone(label, timeoutMs) {
     await page.waitForTimeout(POLL_MS)
   }
 }
+
+// 服务自检：8937（静态）/ 8938（截图接收）没起就自动拉起。
+// 教训（2026-12-10）：手动跑 driver 绕过 run_all 的③自检，端口没起时只抛 ERR_CONNECTION_REFUSED，
+// 白跑一轮才发现。这里直接兜住：先 ensure_services.sh，失败再给明确指引。
+async function ensureServices() {
+  const up = async (port) => {
+    try {
+      const r = await fetch(`http://127.0.0.1:${port}/`, { method: 'HEAD' }).catch(() => null)
+      return !!r
+    } catch { return false }
+  }
+  if (await up(8937) && await up(8938)) return
+  console.log('  本地服务缺失，尝试启动（regression/ensure_services.sh）…')
+  try {
+    const { execSync } = await import('node:child_process')
+    const here = dirname(fileURLToPath(import.meta.url))
+    execSync('bash ' + join(here, '../ensure_services.sh'), { stdio: 'inherit' })
+  } catch (e) {
+    console.error('  ✗ 自动启动失败：请先跑 bash regression/ensure_services.sh')
+  }
+}
+await ensureServices()
 
 console.log('→ 打开渲染器页面')
 await page.goto('http://localhost:8937/MAIBuild.html', {

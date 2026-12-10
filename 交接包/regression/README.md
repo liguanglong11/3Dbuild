@@ -239,3 +239,18 @@ CAP_FILTER="<后半>" node regression/headless/driver.mjs main && python3 regres
 ```
 
 注意 `driver.mjs main` 会清空 `regression/tmp/*.raw`，所以**每批跑完立刻 diff**，不要等全部跑完再一起 diff。
+
+## 手动跑 driver 前先起服务（2026-12-10）
+
+`run_all.sh` 有服务自检（③），但**手动跑 `node regression/headless/driver.mjs` 会绕过它**——
+端口没起时只抛 `ERR_CONNECTION_REFUSED`，白等一轮才发现。两处已加兜底：
+
+- `regression/ensure_services.sh`：幂等拉起 8937（静态）/ 8938（截图接收）
+- `driver.mjs` 开跑前自动调用它；起不来会打印明确指引
+
+另外两个坑这次一并修了：
+
+1. **HD 素材包会污染采集**：只在 capture.js 里设 `__CAP_W` 太晚，构建完成后的 HD 定时器先跑，
+   同一份代码拍出 **34% 像素差异**。现在 driver 用 `addInitScript` 在页面脚本前置 `__NO_HD`，
+   渲染器的 HD 逻辑一律尊重它。
+2. **8938 重启撞 TIME_WAIT**：`shot_server.py` 加了 `allow_reuse_address`，被 kill 后可立刻重启。
