@@ -105045,6 +105045,8 @@ function buildScene(spec, glbMap) {
 
   const ms = Math.round(performance.now() - t0)
   $('status').textContent = `${ids.length} 栋建筑 · 洞口 ${total.n}/${total.expected} · 构建 ${ms} ms`
+  // 场景已经出图了，再让浏览器空闲时去拉 HD 素材（不阻塞首屏）
+  if (!hdScheduled) { hdScheduled = true; setTimeout(() => { tryApplyHD() }, 2500) }
   return ms
 }
 
@@ -106640,6 +106642,42 @@ function applyPhotoSky() {
   }
   img.onerror = () => console.warn('[画质] 天空照片加载失败，回退程序化天空')
   img.src = uri
+}
+
+// 分步展示（HD 素材包）：首屏只用内嵌 2K 天空，页面先出来；
+// 之后浏览器空闲时再拉 hd/sky_4k.jpg（约 300KB，服务端单独文件，不计入单文件体积），
+// 换上更高分辨率的天空并重建环境反射 —— 体积不涨，展示上限变高。
+// 采集（回归）时跳过：window.__CAP_W 由 driver 注入，保证出图确定性。
+let hdApplied = false, hdScheduled = false
+function tryApplyHD() {
+  if (hdApplied || window.__CAP_W || location.protocol === 'file:') return
+  hdApplied = true
+  const img = new Image()
+  img.onload = () => {
+    try {
+      const tex = new THREE.Texture(img)
+      tex.mapping = THREE.EquirectangularReflectionMapping
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.needsUpdate = true
+      if (skyPhotoTex) skyPhotoTex.dispose?.()
+      skyPhotoTex = tex
+      if (!nightMode) {
+        scene.background = tex
+        if (envRT) {
+          const pmrem = new THREE.PMREMGenerator(renderer)
+          const hdr = makeSkyHDRFromImage(img, false)
+          const rt = pmrem.fromEquirectangular(hdr)
+          if (envRT.photoDay) envRT.photoDay.dispose?.()
+          envRT.photoDay = rt.texture
+          hdr.dispose(); pmrem.dispose()
+          scene.environment = envRT.photoDay
+        }
+      }
+      if (typeof toast === 'function') toast('高清天空已载入（hd/）')
+    } catch (e) { console.warn('[HD] 应用失败：', e && e.message) }
+  }
+  img.onerror = () => { /* 没有 HD 包就静默用内嵌 2K */ }
+  img.src = 'hd/sky_4k.jpg'
 }
 
 function setupEnvironment() {

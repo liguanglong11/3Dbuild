@@ -46,12 +46,18 @@ while IFS= read -r key; do
 done < <(python3 -c "import json;[print(p['键']) for p in json.load(open('projects.json')).get('项目',[])]")
 rm -f "$DEST/MAIBuild-public.html"   # 旧名（公版曾用），已并入 MAIBuild.html
 
-# 预压缩：8902 会按 Accept-Encoding 直发 .gz（单文件 6~10MB，裸传 40~70s）
+# 预压缩：8902 按 Accept-Encoding 选 br / gz（br 比 gz 再小 15~20%），都不支持就发原文
 for f in "$DEST"/MAIBuild.html "$DEST"/MAIBuild-*.html "$DEST"/maibuild-index.html; do
   [ -f "$f" ] || continue
   gzip -9 -c "$f" > "$f.gz"
+  node -e "const z=require('zlib'),fs=require('fs');const b=z.brotliCompressSync(fs.readFileSync(process.argv[1]),{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}});fs.writeFileSync(process.argv[1]+'.br',b)" "$f"
 done
-echo "  已生成 .gz"
+if [ -d hd ]; then
+  mkdir -p "$DEST/hd"
+  cp hd/* "$DEST/hd/" 2>/dev/null || true
+  echo "  已部署 hd/（$(ls hd | wc -l) 个文件）"
+fi
+echo "  已生成 .gz / .br"
 
 echo "③ 落盘复核"
 fail=0
