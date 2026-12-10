@@ -93,7 +93,7 @@
 </style>
 </head>
 <body>
-<script id="yp-spec" type="application/json" data-hash="1d93bcc3f151609b">
+<script id="yp-spec" type="application/json" data-hash="db8fac3393bb1441">
 {
  "文件说明": {
   "名称": "砚枰乐 YEPLO 室外（渲染器版）",
@@ -6613,7 +6613,7 @@
      5.76,
      5.98,
      7.09,
-     8.76,
+     6.2,
      9.53,
      9.89,
      10.25,
@@ -6676,7 +6676,7 @@
      5.75,
      5.81,
      6.85,
-     9.16,
+     6.2,
      10.21,
      10.44,
      10.73,
@@ -6738,8 +6738,8 @@
      5.75,
      5.75,
      5.84,
-     7.09,
-     9.85,
+     6.2,
+     6.2,
      10.95,
      11.06,
      11.23,
@@ -6801,8 +6801,8 @@
      5.75,
      5.75,
      6.07,
-     8.07,
-     10.45,
+     6.2,
+     6.2,
      11.5,
      11.66,
      11.8,
@@ -6864,8 +6864,8 @@
      5.75,
      5.76,
      6.22,
-     8.71,
-     10.87,
+     6.2,
+     6.2,
      11.9,
      12.14,
      12.3,
@@ -6927,8 +6927,8 @@
      5.75,
      5.76,
      6.23,
-     8.79,
-     11.07,
+     6.2,
+     6.2,
      12.19,
      12.45,
      12.6,
@@ -6990,8 +6990,8 @@
      5.75,
      5.76,
      6.12,
-     8.36,
-     11.09,
+     6.2,
+     6.2,
      12.39,
      12.65,
      12.8,
@@ -7053,8 +7053,8 @@
      5.8,
      5.8,
      6.11,
-     8.13,
-     11.14,
+     6.2,
+     6.2,
      12.56,
      12.82,
      12.97,
@@ -7116,8 +7116,8 @@
      6.75,
      6.79,
      7.18,
-     8.65,
-     11.33,
+     6.2,
+     6.2,
      12.73,
      12.94,
      13.07,
@@ -154966,6 +154966,8 @@ function buildScene(spec, glbMap) {
 
   const ms = Math.round(performance.now() - t0)
   $('status').textContent = `${ids.length} 栋建筑 · 洞口 ${total.n}/${total.expected} · 构建 ${ms} ms`
+  // 场景已经出图了，再让浏览器空闲时去拉 HD 素材（不阻塞首屏）
+  if (!hdScheduled) { hdScheduled = true; setTimeout(() => { tryApplyHD() }, 2500) }
   return ms
 }
 
@@ -156561,6 +156563,42 @@ function applyPhotoSky() {
   }
   img.onerror = () => console.warn('[画质] 天空照片加载失败，回退程序化天空')
   img.src = uri
+}
+
+// 分步展示（HD 素材包）：首屏只用内嵌 2K 天空，页面先出来；
+// 之后浏览器空闲时再拉 hd/sky_4k.jpg（约 300KB，服务端单独文件，不计入单文件体积），
+// 换上更高分辨率的天空并重建环境反射 —— 体积不涨，展示上限变高。
+// 采集（回归）时跳过：window.__CAP_W 由 driver 注入，保证出图确定性。
+let hdApplied = false, hdScheduled = false
+function tryApplyHD() {
+  if (hdApplied || window.__CAP_W || location.protocol === 'file:') return
+  hdApplied = true
+  const img = new Image()
+  img.onload = () => {
+    try {
+      const tex = new THREE.Texture(img)
+      tex.mapping = THREE.EquirectangularReflectionMapping
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.needsUpdate = true
+      if (skyPhotoTex) skyPhotoTex.dispose?.()
+      skyPhotoTex = tex
+      if (!nightMode) {
+        scene.background = tex
+        if (envRT) {
+          const pmrem = new THREE.PMREMGenerator(renderer)
+          const hdr = makeSkyHDRFromImage(img, false)
+          const rt = pmrem.fromEquirectangular(hdr)
+          if (envRT.photoDay) envRT.photoDay.dispose?.()
+          envRT.photoDay = rt.texture
+          hdr.dispose(); pmrem.dispose()
+          scene.environment = envRT.photoDay
+        }
+      }
+      if (typeof toast === 'function') toast('高清天空已载入（hd/）')
+    } catch (e) { console.warn('[HD] 应用失败：', e && e.message) }
+  }
+  img.onerror = () => { /* 没有 HD 包就静默用内嵌 2K */ }
+  img.src = 'hd/sky_4k.jpg'
 }
 
 function setupEnvironment() {

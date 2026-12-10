@@ -476,6 +476,35 @@ def main():
             carve.append((_bench, 6.25))
             print("Z07 北侧步道下压带已加入")
 
+    # Z07 东侧巷道：沿东墙切一条 2.6 m 宽的平整带（照片里首层玻璃店面 + 雨棚就在这条带上）
+    _z7e = zone_by_id.get("Z07")
+    if _z7e:
+        _vv = _z7e["多边形_m"]
+        _best = None
+        for _i in range(len(_vv)):
+            _a, _b = _vv[_i], _vv[(_i + 1) % len(_vv)]
+            _L = math.hypot(_b[0] - _a[0], _b[1] - _a[1])
+            if _L < 5:
+                continue
+            _nx0, _ny0 = (_b[1] - _a[1]) / _L, -(_b[0] - _a[0]) / _L
+            if abs(_nx0) > abs(_ny0) and _nx0 > 0:
+                _best = (_L, _a, _b)
+        if _best:
+            _L, _a0, _a1 = _best
+            _ux = (_a1[0] - _a0[0]) / _L
+            _uy = (_a1[1] - _a0[1]) / _L
+            _nx, _ny = _uy, -_ux
+            if _nx < 0:
+                _nx, _ny = -_nx, -_ny
+            _bench = Polygon([
+                (_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
+                (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
+                (_a1[0] + _nx * 2.6, _a1[1] + _ny * 2.6),
+                (_a0[0] + _nx * 2.6, _a0[1] + _ny * 2.6),
+            ]).buffer(0.2)
+            carve.append((_bench, 6.20))
+            print("Z07 东侧巷道下压带已加入")
+
     print(f"地形下压带: {len(carve)} 条")
 
     xs, ys, X, Y, H, C = build_terrain(zones, zmap, GX, GY, idw_h, carve)
