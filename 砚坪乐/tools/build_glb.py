@@ -476,35 +476,6 @@ def main():
             carve.append((_bench, 6.25))
             print("Z07 北侧步道下压带已加入")
 
-    # Z07 东侧巷道：沿东墙切一条 2.6 m 宽的平整带（照片里首层玻璃店面 + 雨棚就在这条带上）
-    _z7e = zone_by_id.get("Z07")
-    if _z7e:
-        _vv = _z7e["多边形_m"]
-        _best = None
-        for _i in range(len(_vv)):
-            _a, _b = _vv[_i], _vv[(_i + 1) % len(_vv)]
-            _L = math.hypot(_b[0] - _a[0], _b[1] - _a[1])
-            if _L < 5:
-                continue
-            _nx0, _ny0 = (_b[1] - _a[1]) / _L, -(_b[0] - _a[0]) / _L
-            if abs(_nx0) > abs(_ny0) and _nx0 > 0:
-                _best = (_L, _a, _b)
-        if _best:
-            _L, _a0, _a1 = _best
-            _ux = (_a1[0] - _a0[0]) / _L
-            _uy = (_a1[1] - _a0[1]) / _L
-            _nx, _ny = _uy, -_ux
-            if _nx < 0:
-                _nx, _ny = -_nx, -_ny
-            _bench = Polygon([
-                (_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
-                (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
-                (_a1[0] + _nx * 2.6, _a1[1] + _ny * 2.6),
-                (_a0[0] + _nx * 2.6, _a0[1] + _ny * 2.6),
-            ]).buffer(0.2)
-            carve.append((_bench, 6.20))
-            print("Z07 东侧巷道下压带已加入")
-
     print(f"地形下压带: {len(carve)} 条")
 
     xs, ys, X, Y, H, C = build_terrain(zones, zmap, GX, GY, idw_h, carve)
@@ -1065,7 +1036,7 @@ def main():
                               "偏航": round(ange, 4), "颜色": list(col)})
 
             # 首层玻璃上方的外挑雨棚（白板，挑出 1.25 m，板下暗藏筒灯）
-            boxe(0.3, Le - 0.3, 0.0, 1.25, ze + 3.16, ze + 3.42, [238, 236, 230, 255])
+            boxe(0.3, Le - 0.3, 0.0, 1.25, 12.16, 12.42, [238, 236, 230, 255])   # 二层顶雨棚（照片从 Z11 平台平视二层）
             # 板下筒灯：每 2.2 m 一盏
             uu = 1.6
             li = 0
@@ -1073,7 +1044,7 @@ def main():
                 cx = e0[0] + uxe * uu + nxe * 0.75
                 cy = e0[1] + uye * uu + nye * 0.75
                 m = trimesh.creation.cylinder(radius=0.075, height=0.05, sections=10)
-                m.apply_translation([cx, cy, ze + 3.14])
+                m.apply_translation([cx, cy, 12.14])
                 m.visual.face_colors = [252, 238, 200, 255]
                 meshes.append(m)
                 EXTRA.append({"类型": "prism",
@@ -1083,9 +1054,9 @@ def main():
                 uu += 2.2
                 li += 1
             # 雨棚上方的横向圆管（照片里那根白色管道，沿墙走 + 端头下弯）
-            boxe(0.3, Le - 0.3, 0.42, 0.54, ze + 4.32, ze + 4.44, [240, 240, 238, 255])
+            boxe(0.3, Le - 0.3, 0.42, 0.54, 13.32, 13.44, [240, 240, 238, 255])
             # 落地排水沟：沿墙一条浅槽
-            boxe(0.3, Le - 0.3, 0.02, 0.16, ze - 0.06, ze + 0.01, [196, 194, 188, 255])
+            boxe(0.3, Le - 0.3, 0.02, 0.16, 9.24, 9.31, [196, 194, 188, 255])   # 落在 Z11 平台上
             print(f"Z07 东立面：雨棚 + {li} 盏筒灯 + 管道 + 排水沟")
 
     # ================= Z07 西立面：YEPLO 绿招牌（IMG_9154） =================

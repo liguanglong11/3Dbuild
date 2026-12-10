@@ -221,40 +221,6 @@ def main():
         step = 2.0
         ix = list(range(0, len(xs), 2)); iy = list(range(0, len(ys), 2))
         sub = H[np.ix_(iy, ix)]
-        # Z07 东侧巷道：高度场在 2.6 m 台带内压到 6.20（与 build_glb 的 carve 同范围）
-        _z7e = next((q for q in zones if q["id"] == "Z07"), None)
-        if _z7e:
-            _ve = _z7e["多边形_m"]
-            _beste = None
-            for _i in range(len(_ve)):
-                _a, _b = _ve[_i], _ve[(_i + 1) % len(_ve)]
-                _L = math.hypot(_b[0] - _a[0], _b[1] - _a[1])
-                if _L < 5:
-                    continue
-                _nx0, _ny0 = (_b[1] - _a[1]) / _L, -(_b[0] - _a[0]) / _L
-                if abs(_nx0) > abs(_ny0) and _nx0 > 0:
-                    _beste = (_L, _a, _b)
-            if _beste:
-                _L, _a0, _a1 = _beste
-                _ux = (_a1[0] - _a0[0]) / _L
-                _uy = (_a1[1] - _a0[1]) / _L
-                _nx, _ny = _uy, -_ux
-                if _nx < 0:
-                    _nx, _ny = -_nx, -_ny
-                from shapely.geometry import Polygon as _PG3, Point as _PT3
-                _bench3 = _PG3([(_a0[0] + _nx * 0.05, _a0[1] + _ny * 0.05),
-                                (_a1[0] + _nx * 0.05, _a1[1] + _ny * 0.05),
-                                (_a1[0] + _nx * 2.6, _a1[1] + _ny * 2.6),
-                                (_a0[0] + _nx * 2.6, _a0[1] + _ny * 2.6)]).buffer(0.2)
-                _cnt3 = 0
-                for _j in range(sub.shape[0]):
-                    for _k in range(sub.shape[1]):
-                        _x = float(xs[ix[_k]]); _y = float(ys[iy[_j]])
-                        if _bench3.contains(_PT3(_x, _y)) and sub[_j, _k] > 6.20:
-                            sub[_j, _k] = 6.20
-                            _cnt3 += 1
-                print(f"Z07 东侧巷道开台：{_cnt3} 个地形格点压到 6.20")
-
         # 所有平台/楼梯下方先压平：渲染器的地形是同一份栅格，不压就会出现
         # “平台/楼梯被绿色地形盖住”（Z07 北侧的 Z14/Z18/Z21 + S11/S12/S14/S19 就是这样）
         import numpy as _np2
