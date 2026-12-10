@@ -106669,7 +106669,8 @@ async function applyHDPack() {
     if (!alb) continue
     const bright = Number(it['提亮'] || 1)   // 提亮系数（见下）
     for (const key of keys) {
-      const m = MATS && MATS[key]
+      // 家具材质在摆件表 PM 里（createPropMaterials），与场景材质 M 是两套，都要换
+      const m = (MATS && MATS[key]) || (window.__venaPM && window.__venaPM[key])
       if (!m) continue
       m.map = alb
       if (nor) { m.normalMap = nor; m.normalScale.set(it['法线强度'] ?? 0.5, it['法线强度'] ?? 0.5) }
@@ -107458,8 +107459,9 @@ function boot() {
     spec: () => window.__venaSpec,
     // HD 素材包调试探针：看一眼各材质是否已换上高清贴图（不依赖场景是否载入）
     hd: () => applyHDPack(),
-    hdState: () => Object.fromEntries(['light', 'roof', 'asphalt', 'grass'].map((k) => {
-      const m = MATS && MATS[k]
+    matKeys: () => (MATS ? Object.keys(MATS) : []),
+    hdState: () => Object.fromEntries(['light', 'roof', 'asphalt', 'grass', 'wood', 'floor', 'kayFabric'].map((k) => {
+      const m = (MATS && MATS[k]) || (window.__venaPM && window.__venaPM[k])
       const img = m && m.map && m.map.image
       return [k, { map: !!(m && m.map), w: img ? (img.naturalWidth || img.width) : 0 }]
     })),
