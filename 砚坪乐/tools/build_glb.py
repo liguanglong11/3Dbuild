@@ -787,39 +787,43 @@ def main():
                 pass
             return m
 
-        # 1) 东端突出绿色招牌（不是通长雨棚）：只做东段，挑出 0.55
-        gs0, gs1 = L7 - 9.6, L7 + 0.3
-        meshes.append(box_along(gs0, gs1, -0.02, 0.55, 12.30, 13.10, green))            # 招牌体
-        meshes.append(box_along(gs0, gs1, 0.50, 0.56, 12.24, 12.30, [200, 198, 190, 255]))  # 滴水线
-
-        # 2) 二层通高玻璃（9.45–12.25），分格
-        n_gl = 12
-        for k in range(n_gl):
-            u0 = 0.6 + (L7 - 1.2) * k / n_gl
-            u1 = 0.6 + (L7 - 1.2) * (k + 1) / n_gl
-            if u1 > L7 - 5.2:   # 东端留给入口/凸窗
+        # 1) 二层南立面：白墙 + 18 扇竖高落地窗 + 6 根承重柱
+        #    顺序：柱-4窗-柱-2窗-柱-6窗-柱-2窗-柱-4窗-柱（最外两柱即建筑拐角）
+        _groups = [4, 2, 6, 2, 4]
+        _nwin = sum(_groups)                      # 18
+        _colw = 0.42                              # 承重柱宽
+        _W = (L7 - 6 * _colw) / _nwin             # 单扇窗宽
+        _zw0, _zw1 = 9.30, 12.16                  # 落地窗：楼面 → 雨棚下沿
+        _col_col = [238, 236, 230, 255]
+        _glass_a = [116, 152, 172, 235]
+        _dark_a = [58, 54, 50, 255]
+        _u = 0.0
+        _mid0 = _mid1 = None
+        for _gi in range(6):
+            # 承重柱
+            meshes.append(box_along(_u, _u + _colw, -0.02, 0.40, _zw0, 12.42, _col_col))
+            _u += _colw
+            if _gi >= 5:
                 break
-            meshes.append(box_along(u0 + 0.05, u1 - 0.05, -0.02, 0.06, 9.45, 12.25, [116, 152, 172, 235]))
-        # 竖梃
-        for k in range(n_gl + 1):
-            u0 = 0.6 + (L7 - 1.2) * k / n_gl
-            if u0 > L7 - 5.2:
-                break
-            meshes.append(box_along(u0 - 0.04, u0 + 0.04, -0.02, 0.10, 9.45, 12.25, darkw))
-
-        # 3) 入口凹龛（深色，退 0.35）
-        eu0, eu1 = L7 - 8.6, L7 - 5.8
-        meshes.append(box_along(eu0, eu1, -0.35, 0.05, 9.45, 12.25, darkw))
-        meshes.append(box_along(eu0 - 0.15, eu0, -0.35, 0.30, 9.45, 12.25, darkw))
-        meshes.append(box_along(eu1, eu1 + 0.15, -0.35, 0.30, 9.45, 12.25, darkw))
-
-        # 4) 东端深色凸窗（出挑 0.45，带白格玻璃）
-        bu0, bu1 = L7 - 5.4, L7 - 2.2
-        meshes.append(box_along(bu0, bu1, 0.00, 0.45, 9.45, 12.25, darkw))
-        meshes.append(box_along(bu0 + 0.35, bu1 - 0.35, 0.40, 0.47, 9.85, 11.90, [120, 156, 176, 235]))
-        for uu in (bu0 + (bu1 - bu0) / 3, bu0 + 2 * (bu1 - bu0) / 3):
-            meshes.append(box_along(uu - 0.03, uu + 0.03, 0.44, 0.50, 9.85, 11.90, white))
-        meshes.append(box_along(bu0 + 0.35, bu1 - 0.35, 0.44, 0.50, 10.85, 10.91, white))
+            _g = _groups[_gi]
+            _gs, _ge = _u, _u + _g * _W
+            if _g == 6:
+                _mid0, _mid1 = _gs, _ge
+            # 该组的窗（每扇单独一块玻璃 + 细竖梃）
+            for _k in range(_g):
+                _a = _gs + _k * _W
+                meshes.append(box_along(_a + 0.03, _a + _W - 0.03, -0.02, 0.06, _zw0 + 0.02, _zw1 - 0.02, _glass_a))
+                meshes.append(box_along(_a - 0.025, _a + 0.025, -0.02, 0.09, _zw0, _zw1, _dark_a))
+            meshes.append(box_along(_ge - 0.025, _ge + 0.025, -0.02, 0.09, _zw0, _zw1, _dark_a))
+            # 上下横框
+            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.02, 0.09, _zw0, _zw0 + 0.04, _dark_a))
+            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.02, 0.09, _zw1 - 0.04, _zw1, _dark_a))
+            _u = _ge
+        # 2) 雨棚：挪到立面正中，宽度 = 中间 6 扇窗之和
+        if _mid0 is not None:
+            _cw0, _cw1 = _mid0 - 0.05, _mid1 + 0.05
+            meshes.append(box_along(_cw0, _cw1, -0.04, 0.55, 12.16, 12.42, [236, 234, 228, 255]))
+            meshes.append(box_along(_cw0, _cw1, 0.50, 0.56, 12.10, 12.16, [200, 198, 190, 255]))
 
         # 5) 三层窗：西段长窗（3 格）+ 中段窄窗 + 东端大窗
         band0, band1 = 1.2, 6.6
