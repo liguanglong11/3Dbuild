@@ -589,6 +589,38 @@ def main():
 
     EXTRA = []   # 立面附加构件（导出给渲染器 JSON）
 
+    # ================= Z06 东侧 / Z08 与 Z04 衔接处的南北向矮墙（IMG_9158） =================
+    # 照片：土黄色（夯土/涂料）矮墙，高约 1.4 m，顶部有一道略宽的压顶，墙后是下行台阶
+    if True:
+        _w0 = (-4.95, 2.60)
+        _w1 = (-5.95, 12.20)
+        _dx, _dy = _w1[0] - _w0[0], _w1[1] - _w0[1]
+        _Lw = math.hypot(_dx, _dy)
+        _yaww = math.atan2(_dy, _dx)
+        _zw0, _zw1 = 6.30, 7.72
+        _thw = 0.35
+        _cwx = (_w0[0] + _w1[0]) / 2
+        _cwy = (_w0[1] + _w1[1]) / 2
+        wall_c = [138, 104, 48, 255]
+        cap_c = [112, 82, 34, 255]
+        # 墙身
+        _m = trimesh.creation.box(extents=[_Lw, _thw, _zw1 - _zw0])
+        _m.apply_transform(trimesh.transformations.rotation_matrix(_yaww, [0, 0, 1]))
+        _m.apply_translation([_cwx, _cwy, (_zw0 + _zw1) / 2])
+        _m.visual.face_colors = wall_c
+        meshes.append(_m)
+        EXTRA.append({"类型": "box", "中心": [round(_cwx + 62.2, 3), round(_cwy + 38.6, 3), round((_zw0 + _zw1) / 2, 3)],
+                      "尺寸": [round(_Lw, 3), _thw, round(_zw1 - _zw0, 3)], "偏航": round(_yaww, 4), "颜色": list(wall_c)})
+        # 压顶（略宽、略深色）
+        _m2 = trimesh.creation.box(extents=[_Lw + 0.06, _thw + 0.14, 0.12])
+        _m2.apply_transform(trimesh.transformations.rotation_matrix(_yaww, [0, 0, 1]))
+        _m2.apply_translation([_cwx, _cwy, _zw1 + 0.06])
+        _m2.visual.face_colors = cap_c
+        meshes.append(_m2)
+        EXTRA.append({"类型": "box", "中心": [round(_cwx + 62.2, 3), round(_cwy + 38.6, 3), round(_zw1 + 0.06, 3)],
+                      "尺寸": [round(_Lw + 0.06, 3), round(_thw + 0.14, 3), 0.12], "偏航": round(_yaww, 4), "颜色": list(cap_c)})
+        print(f"Z06 东侧矮墙: {_Lw:.1f} m（{_zw0:.2f}–{_zw1:.2f} + 压顶）")
+
     # ================= Z07 北侧：木步道 + 花池 + 首层横梁（IMG_9148） =================
     z7n = next((q for q in zones["区块"] if q["id"] == "Z07"), None)
     if z7n and len(z7n["多边形_m"]) >= 3:
