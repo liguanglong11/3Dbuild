@@ -221,6 +221,30 @@ def main():
         step = 2.0
         ix = list(range(0, len(xs), 2)); iy = list(range(0, len(ys), 2))
         sub = H[np.ix_(iy, ix)]
+        # S05 楼梯与 Z32 平台下方：压到 0.20（用户要求，与 build_glb 的 carve 同范围）
+        from shapely.geometry import Polygon as _PG5, Point as _PT5, LineString as _LS5
+        _clamp5 = []
+        _z32 = next((q for q in zones if q["id"] == "Z32"), None)
+        if _z32:
+            _clamp5.append((_PG5(_z32["多边形_m"]).buffer(1.5, join_style=2), 0.20))
+        # S05 路径在 楼梯覆盖/规格里，这里从 楼梯 覆盖与基础数据里取
+        for _st5 in (comp_stair or []):
+            if _st5.get("id") != "S05":
+                continue
+            _p5 = _st5.get("路径") or []
+            for (_xa, _ya), (_xb, _yb) in zip(_p5, _p5[1:]):
+                _clamp5.append((_LS5([(_xa, _ya), (_xb, _yb)]).buffer(float(_st5.get("宽_m") or 2.0) / 2 + 1.2), 0.20))
+        _cnt5 = 0
+        for _j in range(sub.shape[0]):
+            for _k in range(sub.shape[1]):
+                _x = float(xs[ix[_k]]); _y = float(ys[iy[_j]])
+                for _g5, _z5 in _clamp5:
+                    if sub[_j, _k] > _z5 and _g5.contains(_PT5(_x, _y)):
+                        sub[_j, _k] = _z5
+                        _cnt5 += 1
+        if _clamp5:
+            print(f"S05/Z32 下方地形压到 0.20：{_cnt5} 个格点")
+
         # 所有平台/楼梯下方先压平：渲染器的地形是同一份栅格，不压就会出现
         # “平台/楼梯被绿色地形盖住”（Z07 北侧的 Z14/Z18/Z21 + S11/S12/S14/S19 就是这样）
         import numpy as _np2
@@ -506,7 +530,7 @@ def main():
             return a, ux, uy, nx, ny, L
 
         joint_col = [198, 194, 188, 255]
-        for zid, floors in (("Z06", 2), ("Z07", 3), ("Z09", 1)):
+        for zid, floors in (("Z07", 3), ("Z09", 1)):   # Z06：用户要求去掉南立面白色横条
             se = south_edge_of(zid)
             if not se:
                 continue
@@ -556,25 +580,8 @@ def main():
                 fe.append({"类型": "box", "中心": PF(u, n, (z0 + z1) / 2),
                            "尺寸": [sx, sy, round(z1 - z0, 3)], "偏航": yaw7b, "颜色": col})
 
-            for ut in (6.0, 14.5):
-                # 桌面 + 四腿
-                add(ut, 3.0, zt + 0.70, zt + 0.76, 2.0, 0.90, woodc)
-                for du in (-0.85, 0.85):
-                    for dn in (-0.32, 0.32):
-                        add(ut + du, 3.0 + dn, zt, zt + 0.70, 0.06, 0.06, woodc)
-                # 椅子（座 + 背）
-                for du in (-1.25, 1.25):
-                    add(ut + du, 3.0, zt + 0.42, zt + 0.47, 0.48, 0.48, chairc)
-                    add(ut + du, 3.0 + 0.26, zt + 0.47, zt + 0.92, 0.48, 0.05, chairc)
-                # 遮阳伞（杆 + 伞面）
-                add(ut + 0.9, 3.55, zt, zt + 2.35, 0.06, 0.06, whitec)
-                add(ut + 0.9, 3.55, zt + 2.30, zt + 2.38, 1.9, 1.9, whitec)
-            # 绿色展板
-            add(L - 12.5, 1.1, zt, zt + 1.8, 1.2, 0.06, [96, 140, 110, 255])
-            # 导视立牌
-            add(L - 9.2, 1.3, zt, zt + 1.35, 0.05, 0.05, [60, 62, 64, 255])
-            add(L - 9.2, 1.3, zt + 1.35, zt + 1.95, 0.42, 0.05, [70, 110, 86, 255])
-            print("陈设: 2 桌 8 椅 / 2 伞 / 展板 / 导视")
+            # 用户要求：去掉 Z09 露台遮阳伞/桌椅、绿色展板与导视立牌
+
 
         # ---- 露台陈设 / 小品 / 路灯：作为可编辑「摆件」输出 ----
         props = []

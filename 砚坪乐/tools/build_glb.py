@@ -448,6 +448,19 @@ def main():
         for (x1, y1), (x2, y2) in zip(path, path[1:]):
             carve.append((LineString([(x1, y1), (x2, y2)]).buffer(s_["宽_m"] / 2 + 0.45),
                           zmax))
+    # S05 楼梯与 Z32 平台下方山地降到 0.2 m（用户要求）
+    _z32 = zone_by_id.get("Z32")
+    if _z32:
+        carve.append((Polygon(_z32["多边形_m"]).buffer(1.5, join_style=2), 0.20))
+        print("Z32 下方地形压到 0.20")
+    for _s5 in stairs["楼梯"]:
+        if _s5.get("id") != "S05":
+            continue
+        _path5 = _s5.get("路径") or [_s5["端点A"], _s5["端点B"]]
+        for (_x1, _y1), (_x2, _y2) in zip(_path5, _path5[1:]):
+            carve.append((LineString([(_x1, _y1), (_x2, _y2)]).buffer(_s5["宽_m"] / 2 + 1.2), 0.20))
+        print("S05 下方地形压到 0.20")
+
     # Z07 北侧步道：沿北墙切一条 3.9 m 宽的平整带（照片里木步道 + 花池就落在这条带上）
     _z7b = zone_by_id.get("Z07")
     if _z7b:
