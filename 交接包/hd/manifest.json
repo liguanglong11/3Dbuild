@@ -1,0 +1,68 @@
+{
+  "说明": "HD 素材包：首屏之后按需加载，替换程序化贴图。单文件不内嵌，离线/缺文件时静默回退。",
+  "版本": 1,
+  "贴图": [
+    {
+      "材质": [
+        "light",
+        "light-satin",
+        "gray",
+        "gray-satin",
+        "red",
+        "green",
+        "blue",
+        "top"
+      ],
+      "albedo": "hd/wall.jpg",
+      "normal": "hd/wall_n.jpg",
+      "rough": "hd/wall_r.jpg",
+      "重复": [
+        1.2,
+        1.2
+      ],
+      "法线强度": 0.55
+    },
+    {
+      "材质": [
+        "roof",
+        "container_roof"
+      ],
+      "albedo": "hd/roof.jpg",
+      "normal": "hd/roof_n.jpg",
+      "rough": "hd/roof_r.jpg",
+      "重复": [
+        2.2,
+        2.2
+      ],
+      "法线强度": 0.7
+    },
+    {
+      "材质": [
+        "asphalt"
+      ],
+      "albedo": "hd/asphalt.jpg",
+      "normal": "hd/asphalt_n.jpg",
+      "rough": "hd/asphalt_r.jpg",
+      "重复": [
+        1,
+        1
+      ],
+      "法线强度": 0.35,
+      "提亮": 1.75
+    },
+    {
+      "材质": [
+        "grass"
+      ],
+      "albedo": "hd/grass.jpg",
+      "normal": "hd/grass_n.jpg",
+      "rough": "hd/grass_r.jpg",
+      "重复": [
+        1,
+        1
+      ],
+      "法线强度": 0.3,
+      "提亮": 1.35
+    }
+  ]
+}

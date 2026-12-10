@@ -1137,6 +1137,7 @@ function createMaterials(spec) {
   M.tdYes = new THREE.MeshStandardMaterial({ name: '可拆', color: 0x2f7d5b, roughness: 0.62, emissive: 0x123a26, emissiveIntensity: 0.25 })
   M.tdNo = new THREE.MeshStandardMaterial({ name: '承重', color: 0xb42318, roughness: 0.62, emissive: 0x3a0d0a, emissiveIntensity: 0.25 })
   STRUCT_MATS = { 可拆: M.tdYes, 承重: M.tdNo }
+  MATS = M
   M.skirt = new THREE.MeshStandardMaterial({ name: '线脚/分格', color: 0x9a948a, roughness: 0.58, metalness: 0.02 })
   // 屋面瓦纹理（roof 与集装箱顶）：屋顶在俯视机位占比不小，纯色平面对观感影响很明显
   for (const mk of ['roof', 'container_roof']) {
@@ -4274,6 +4275,7 @@ const SECTION = { on: false, axis: 'x', pos: 0, flip: false, min: -100, max: 100
 // 结构视图：只看柱梁墙 / 只显可拆墙。不改几何，只切 visible 与材质。
 const STRUCT_VIEW = { on: true, teardown: false }
 let STRUCT_MATS = null // createMaterials 里赋值（M 是局部变量，模块级拿不到）
+let MATS = null // 同上：createMaterials 里赋 M，模块级的调试探针/HD 贴图升级要用
 let LIGHTS = null      // { hemi, sun, hemiBase }：剖切模式提亮用
 function applyStructView() {
   const seen = typeof scene !== 'undefined' && scene
@@ -4485,7 +4487,7 @@ function buildScene(spec, glbMap) {
   const ms = Math.round(performance.now() - t0)
   $('status').textContent = `${ids.length} 栋建筑 · 洞口 ${total.n}/${total.expected} · 构建 ${ms} ms`
   // 场景已经出图了，再让浏览器空闲时去拉 HD 素材（不阻塞首屏）
-  if (!hdScheduled) { hdScheduled = true; setTimeout(() => { tryApplyHD() }, 2500) }
+  if (!hdScheduled) { hdScheduled = true; setTimeout(() => { tryApplyHD(); applyHDPack() }, 2500) }
   return ms
 }
 
@@ -6088,6 +6090,63 @@ function applyPhotoSky() {
 // 换上更高分辨率的天空并重建环境反射 —— 体积不涨，展示上限变高。
 // 采集（回归）时跳过：window.__CAP_W 由 driver 注入，保证出图确定性。
 let hdApplied = false, hdScheduled = false
+// HD 贴图包：首屏用程序化贴图，构建完成后拉 hd/manifest.json，按条目替换为真实 PBR 贴图。
+// 只在 HTTP 下、非采集模式启用；缺文件/失败一律静默回退，不影响可用性。
+const HD_TEX_CACHE = new Map()
+function hdLoadTexture(url, repeat, isColor) {
+  const key = url + '|' + repeat.join(',')
+  if (HD_TEX_CACHE.has(key)) return Promise.resolve(HD_TEX_CACHE.get(key))
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => {
+      const t = new THREE.Texture(img)
+      t.wrapS = t.wrapT = THREE.RepeatWrapping
+      t.repeat.set(repeat[0], repeat[1])
+      t.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace
+      t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1)
+      t.needsUpdate = true
+      HD_TEX_CACHE.set(key, t)
+      resolve(t)
+    }
+    img.onerror = () => resolve(null)
+    img.src = url
+  })
+}
+
+async function applyHDPack() {
+  if (window.__CAP_W || location.protocol === 'file:') return   // 采集/本地文件：保持确定性
+  let man
+  try {
+    const r = await fetch('hd/manifest.json', { cache: 'no-store' })
+    if (!r.ok) return
+    man = await r.json()
+  } catch { return }
+  const list = (man && man['贴图']) || []
+  let applied = 0
+  for (const it of list) {
+    const keys = Array.isArray(it['材质']) ? it['材质'] : [it['材质']]
+    const rep = Array.isArray(it['重复']) ? it['重复'] : [1, 1]
+    const [alb, nor, rou] = await Promise.all([
+      hdLoadTexture(it.albedo, rep, true),
+      it.normal ? hdLoadTexture(it.normal, rep, false) : Promise.resolve(null),
+      it.rough ? hdLoadTexture(it.rough, rep, false) : Promise.resolve(null),
+    ])
+    if (!alb) continue
+    for (const k of keys) {
+      const m = MATS && MATS[k]
+      if (!m) continue
+      m.map = alb
+      if (nor) { m.normalMap = nor; m.normalScale.set(it['法线强度'] ?? 0.5, it['法线强度'] ?? 0.5) }
+      if (rou) m.roughnessMap = rou
+      // 提亮系数：真实贴图比原程序化底色深时，用 >1 的颜色倍乘拉回来（THREE 允许超过 1）
+      const k = Number(it['提亮'] || 1)
+      m.color.setRGB(k, k, k)
+      m.needsUpdate = true
+      applied++
+    }
+  }
+  if (applied && typeof toast === 'function') toast(`高清材质已载入（${applied} 组）`)
+}
 function tryApplyHD() {
   if (hdApplied || window.__CAP_W || location.protocol === 'file:') return
   hdApplied = true
@@ -6862,6 +6921,13 @@ function boot() {
   window.__vena = {
     get scene() { return scene }, get camera() { return camera }, get renderer() { return renderer },
     spec: () => window.__venaSpec,
+    // HD 素材包调试探针：看一眼各材质是否已换上高清贴图（不依赖场景是否载入）
+    hd: () => applyHDPack(),
+    hdState: () => Object.fromEntries(['light', 'roof', 'asphalt', 'grass'].map((k) => {
+      const m = MATS && MATS[k]
+      const img = m && m.map && m.map.image
+      return [k, { map: !!(m && m.map), w: img ? (img.naturalWidth || img.width) : 0 }]
+    })),
     setView: (pos, tgt) => orbit.flyTo(pos, tgt),
     home: () => orbit.home(),
     pickAt: (x, y) => pickSel(x, y), // 测试钩子：拾取判别（不改焦点）
