@@ -57,6 +57,13 @@ if [ -d hd ]; then
   cp hd/* "$DEST/hd/" 2>/dev/null || true
   echo "  已部署 hd/（$(ls hd | wc -l) 个文件）"
 fi
+# 演示园区（欢迎页按钮按需加载）：3.6MB，必须预压缩，否则公网拉不动
+if [ -f 发布/park-data.json ]; then
+  cp 发布/park-data.json "$DEST/park-data.json"
+  gzip -9 -c "$DEST/park-data.json" > "$DEST/park-data.json.gz"
+  node -e "const z=require('zlib'),fs=require('fs');const b=z.brotliCompressSync(fs.readFileSync(process.argv[1]),{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}});fs.writeFileSync(process.argv[1]+'.br',b)" "$DEST/park-data.json"
+  echo "  已部署 park-data.json（gz/br）"
+fi
 echo "  已生成 .gz / .br"
 
 echo "③ 落盘复核"
