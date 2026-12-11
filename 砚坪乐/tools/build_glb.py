@@ -801,7 +801,7 @@ def main():
         _mid0 = _mid1 = None
         for _gi in range(6):
             # 承重柱
-            meshes.append(box_along(_u, _u + _colw, -0.02, 0.40, _zw0, 12.42, _col_col))
+            meshes.append(box_along(_u, _u + _colw, -0.42, 0.0, _zw0, 12.42, _col_col))   # 外表面与墙面齐平
             _u += _colw
             if _gi >= 5:
                 break
@@ -812,18 +812,19 @@ def main():
             # 该组的窗（每扇单独一块玻璃 + 细竖梃）
             for _k in range(_g):
                 _a = _gs + _k * _W
-                meshes.append(box_along(_a + 0.03, _a + _W - 0.03, -0.02, 0.06, _zw0 + 0.02, _zw1 - 0.02, _glass_a))
-                meshes.append(box_along(_a - 0.025, _a + 0.025, -0.02, 0.09, _zw0, _zw1, _dark_a))
-            meshes.append(box_along(_ge - 0.025, _ge + 0.025, -0.02, 0.09, _zw0, _zw1, _dark_a))
+                meshes.append(box_along(_a + 0.03, _a + _W - 0.03, -0.10, -0.04, _zw0 + 0.02, _zw1 - 0.02, _glass_a))
+                meshes.append(box_along(_a - 0.025, _a + 0.025, -0.04, 0.02, _zw0, _zw1, _dark_a))
+            meshes.append(box_along(_ge - 0.025, _ge + 0.025, -0.04, 0.02, _zw0, _zw1, _dark_a))
             # 上下横框
-            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.02, 0.09, _zw0, _zw0 + 0.04, _dark_a))
-            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.02, 0.09, _zw1 - 0.04, _zw1, _dark_a))
+            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.04, 0.02, _zw0, _zw0 + 0.04, _dark_a))
+            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.04, 0.02, _zw1 - 0.04, _zw1, _dark_a))
             _u = _ge
         # 2) 雨棚：挪到立面正中，宽度 = 中间 6 扇窗之和
-        if _mid0 is not None:
-            _cw0, _cw1 = _mid0 - 0.05, _mid1 + 0.05
-            meshes.append(box_along(_cw0, _cw1, -0.04, 0.55, 12.16, 12.42, [236, 234, 228, 255]))
-            meshes.append(box_along(_cw0, _cw1, 0.50, 0.56, 12.10, 12.16, [200, 198, 190, 255]))
+        _cw = 6 * _W                      # 宽度严格 = 6 扇窗之和
+        _cc = L7 / 2                      # 立面正中
+        _cw0, _cw1 = _cc - _cw / 2, _cc + _cw / 2
+        meshes.append(box_along(_cw0, _cw1, -0.06, 0.55, 12.16, 12.42, [236, 234, 228, 255]))
+        meshes.append(box_along(_cw0, _cw1, 0.50, 0.56, 12.10, 12.16, [200, 198, 190, 255]))
 
         # 5) 三层窗：西段长窗（3 格）+ 中段窄窗 + 东端大窗
         band0, band1 = 1.2, 6.6
