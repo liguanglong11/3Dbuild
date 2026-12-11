@@ -813,9 +813,56 @@ def main():
             # 绿色招牌下沿 = 二层北立面窗上沿（9.42 + 2.60 = 12.02），位于二层顶端
             _east = (_gi == 4)
             if _east:
-                meshes.append(box_along(_gs - 0.30, _ge + 0.10, 0.0, 0.40, _zw0, 12.02, [56, 56, 58, 255]))   # 黑金属外突
-                meshes.append(box_along(_gs - 0.30, _ge + 0.10, 0.0, 0.45, 12.02, 12.62, [46, 84, 54, 255]))  # 绿色招牌
-                meshes.append(box_along(_gs + 0.10, _gs + 1.75, 0.45, 0.47, 12.14, 12.48, [236, 236, 232, 255]))  # 白字条
+                _e0, _e1 = _gs - 0.30, _ge + 0.10
+                # ① 黑金属外突墙面（9.30–12.02，外突 0.40）+ 0.6 m 一道竖向板缝
+                meshes.append(box_along(_e0, _e1, 0.0, 0.40, _zw0, 12.02, [56, 56, 58, 255]))
+                _us = _e0 + 0.6
+                while _us < _e1 - 0.05:
+                    meshes.append(box_along(_us - 0.008, _us + 0.008, 0.40, 0.404, _zw0 + 0.02, 12.00, [38, 38, 40, 255]))
+                    _us += 0.6
+                # ② 绿色招牌带（12.02–12.62，下沿=北立面二层窗顶）+ 白色立体字
+                meshes.append(box_along(_e0, _e1, 0.0, 0.45, 12.02, 12.62, [46, 84, 54, 255]))
+                try:
+                    from PIL import Image as _ImS, ImageDraw as _ImSD, ImageFont as _ImSF
+                    _font = _ImSF.truetype("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 64)
+                    def _sign_text(txt, h_m, u_left, color, z_center):
+                        bb = _font.getbbox(txt)
+                        Wp, Hp = bb[2] - bb[0] + 6, bb[3] - bb[1] + 6
+                        im = _ImS.new("L", (Wp, Hp), 0)
+                        _ImSD.Draw(im).text((3 - bb[0], 3 - bb[1]), txt, fill=255, font=_font)
+                        px = h_m / Hp
+                        stride = 3
+                        for jj in range(0, Hp, stride):
+                            for ii in range(0, Wp, stride):
+                                if im.getpixel((ii, jj)) < 120:
+                                    continue
+                                uu = u_left + ii * px
+                                zz = z_center - h_m / 2 + (Hp - jj) * px
+                                meshes.append(box_along(uu, uu + px * stride, 0.45, 0.48,
+                                                        zz, zz + px * stride, color))
+                        return u_left + Wp * px
+                    _end = _sign_text("砚坪乐", 0.34, _e0 + 0.35, [240, 240, 236, 255], 12.32)
+                    _sign_text("文化疗愈聚落", 0.15, _end + 0.22, [214, 226, 208, 255], 12.24)
+                except Exception as _eS:
+                    print("招牌文字跳过:", _eS)
+                # ③ 三层（12.62–15.30）：灰混凝土墙 + 深色大分格窗（1 竖梃 + 1 横档）
+                meshes.append(box_along(_e0, _e1, -0.02, 0.03, 12.62, 15.30, [150, 148, 144, 255]))
+                _nw = 2
+                _ww = ((_e1 - _e0) - 0.6) / _nw
+                for _k2 in range(_nw):
+                    _a2 = _e0 + 0.3 + _k2 * _ww
+                    _w0c, _w1c = _a2 + 0.08, _a2 + _ww - 0.08
+                    _zb, _zt = 12.95, 15.00
+                    meshes.append(box_along(_w0c, _w1c, 0.02, 0.055, _zb, _zt, [30, 42, 51, 255]))      # 深色玻璃
+                    # 深色框（外圈 0.09）
+                    meshes.append(box_along(_w0c - 0.09, _w0c, 0.02, 0.08, _zb - 0.09, _zt + 0.09, [28, 30, 32, 255]))
+                    meshes.append(box_along(_w1c, _w1c + 0.09, 0.02, 0.08, _zb - 0.09, _zt + 0.09, [28, 30, 32, 255]))
+                    meshes.append(box_along(_w0c - 0.09, _w1c + 0.09, 0.02, 0.08, _zb - 0.09, _zb, [28, 30, 32, 255]))
+                    meshes.append(box_along(_w0c - 0.09, _w1c + 0.09, 0.02, 0.08, _zt, _zt + 0.09, [28, 30, 32, 255]))
+                    # 竖梃 + 横档（分 4 格）
+                    _um = (_w0c + _w1c) / 2
+                    meshes.append(box_along(_um - 0.045, _um + 0.045, 0.02, 0.075, _zb, _zt, [28, 30, 32, 255]))
+                    meshes.append(box_along(_w0c, _w1c, 0.02, 0.075, (_zb + _zt) / 2 - 0.045, (_zb + _zt) / 2 + 0.045, [28, 30, 32, 255]))
                 _u = _ge
                 continue
             _zw_l = _zw0

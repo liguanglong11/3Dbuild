@@ -44,7 +44,15 @@ def solve(spec, verbose=True):
                 resolved.append((comp, k, float(expr)))
                 continue
             if isinstance(expr, str):
-                pending.append((comp, k, expr))
+                if expr.startswith("="):
+                    pending.append((comp, k, expr))
+                else:
+                    try:
+                        vals[f"{comp}.{k}"] = float(expr)
+                        resolved.append((comp, k, float(expr)))
+                    except ValueError:
+                        vals[f"{comp}.{k}"] = expr      # 颜色/文字等元数据，原样保留
+        # end for k
     for _ in range(len(pending) + 2):
         again = []
         for comp, key, expr in pending:
