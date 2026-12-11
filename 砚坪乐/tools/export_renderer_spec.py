@@ -741,6 +741,24 @@ def main():
         spec["园区构件"]["附加构件"] = fe
         print(f"附加构件 {len(fe)} 件")
 
+    # 照片还原清单（params/照片还原/*.json）：每次导出把「未落地」项打印出来，避免"分析完就忘"
+    _ph_dir = PROJ / "params" / "照片还原"
+    if _ph_dir.exists():
+        try:
+            import sys as _sys
+            _sys.path.insert(0, str(PROJ / "tools"))
+            from photo_spec import solve as _solve_photo
+            for _f in sorted(_ph_dir.glob("*.json")):
+                _sp = json.loads(_f.read_text(encoding="utf-8"))
+                _vals, _bad, _feats = _solve_photo(_sp, verbose=False)
+                _todo = [_x for _x in _feats if _x.get("状态") != "已落地"]
+                if _todo or _bad:
+                    print(f"照片还原 {_f.stem}：未落地 {len(_todo)} 项" + (f"、未解出 {len(_bad)} 条" if _bad else ""))
+                    for _x in _todo:
+                        print(f"  ✗ {_x.get('项')}（{_x.get('落地') or '-'}）")
+        except Exception as _e:
+            print("照片还原清单检查跳过:", _e)
+
     # Z07 东立面窗表（params/Z07东立面.json）：首层玻璃店面 + 二层窄竖窗
     _z7e = PROJ / "params" / "Z07东立面.json"
     if _z7e.exists():
