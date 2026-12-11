@@ -795,7 +795,7 @@ def main():
         _W = (L7 - 6 * _colw) / _nwin             # 单扇窗宽
         _zw0, _zw1 = 9.30, 12.16                  # 落地窗：楼面 → 雨棚下沿
         _col_col = [238, 236, 230, 255]
-        _glass_a = [116, 152, 172, 235]
+        _glass_a = [86, 124, 150, 245]
         _dark_a = [58, 54, 50, 255]
         _u = 0.0
         _mid0 = _mid1 = None
@@ -812,12 +812,12 @@ def main():
             # 该组的窗（每扇单独一块玻璃 + 细竖梃）
             for _k in range(_g):
                 _a = _gs + _k * _W
-                meshes.append(box_along(_a + 0.03, _a + _W - 0.03, -0.10, -0.04, _zw0 + 0.02, _zw1 - 0.02, _glass_a))
-                meshes.append(box_along(_a - 0.025, _a + 0.025, -0.04, 0.02, _zw0, _zw1, _dark_a))
-            meshes.append(box_along(_ge - 0.025, _ge + 0.025, -0.04, 0.02, _zw0, _zw1, _dark_a))
+                meshes.append(box_along(_a + 0.04, _a + _W - 0.04, 0.004, 0.044, _zw0 + 0.03, _zw1 - 0.03, _glass_a))   # 玻璃贴面（略高于墙面）
+                meshes.append(box_along(_a - 0.03, _a + 0.03, 0.0, 0.055, _zw0, _zw1, _dark_a))
+            meshes.append(box_along(_ge - 0.03, _ge + 0.03, 0.0, 0.055, _zw0, _zw1, _dark_a))
             # 上下横框
-            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.04, 0.02, _zw0, _zw0 + 0.04, _dark_a))
-            meshes.append(box_along(_gs - 0.02, _ge + 0.02, -0.04, 0.02, _zw1 - 0.04, _zw1, _dark_a))
+            meshes.append(box_along(_gs - 0.03, _ge + 0.03, 0.0, 0.055, _zw0, _zw0 + 0.05, _dark_a))
+            meshes.append(box_along(_gs - 0.03, _ge + 0.03, 0.0, 0.055, _zw1 - 0.05, _zw1, _dark_a))
             _u = _ge
         # 2) 雨棚：挪到立面正中，宽度 = 中间 6 扇窗之和
         _cw = 6 * _W                      # 宽度严格 = 6 扇窗之和
