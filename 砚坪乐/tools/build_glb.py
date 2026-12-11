@@ -809,14 +809,23 @@ def main():
             _gs, _ge = _u, _u + _g * _W
             if _g == 6:
                 _mid0, _mid1 = _gs, _ge
+            # 东端 4 窗那一段按照片：灰混凝土墙面 + 底部绿色招牌带，窗抬到招牌带以上
+            _east = (_gi == 4)
+            if _east:
+                meshes.append(box_along(_gs - 0.30, _ge + 0.10, -0.02, 0.04, _zw0, _zw1, [141, 139, 134, 255]))  # 灰混凝土墙板
+                meshes.append(box_along(_gs - 0.30, _ge + 0.10, 0.03, 0.16, _zw0, _zw0 + 0.85, [46, 84, 54, 255]))  # 绿色招牌带
+                meshes.append(box_along(_gs + 0.10, _gs + 1.55, 0.16, 0.18, _zw0 + 0.30, _zw0 + 0.62, [236, 236, 232, 255]))  # 招牌白条
+                _zw_l = _zw0 + 0.95   # 该段窗台抬高（绿带之上）
+            else:
+                _zw_l = _zw0
             # 该组的窗（每扇单独一块玻璃 + 细竖梃）
             for _k in range(_g):
                 _a = _gs + _k * _W
-                meshes.append(box_along(_a + 0.04, _a + _W - 0.04, 0.004, 0.044, _zw0 + 0.03, _zw1 - 0.03, _glass_a))   # 玻璃贴面（略高于墙面）
-                meshes.append(box_along(_a - 0.03, _a + 0.03, 0.0, 0.055, _zw0, _zw1, _dark_a))
+                meshes.append(box_along(_a + 0.04, _a + _W - 0.04, 0.004, 0.044, _zw_l + 0.03, _zw1 - 0.03, _glass_a))   # 玻璃贴面（略高于墙面）
+                meshes.append(box_along(_a - 0.03, _a + 0.03, 0.0, 0.055, _zw_l, _zw1, _dark_a))
             meshes.append(box_along(_ge - 0.03, _ge + 0.03, 0.0, 0.055, _zw0, _zw1, _dark_a))
             # 上下横框
-            meshes.append(box_along(_gs - 0.03, _ge + 0.03, 0.0, 0.055, _zw0, _zw0 + 0.05, _dark_a))
+            meshes.append(box_along(_gs - 0.03, _ge + 0.03, 0.0, 0.055, _zw_l, _zw_l + 0.05, _dark_a))
             meshes.append(box_along(_gs - 0.03, _ge + 0.03, 0.0, 0.055, _zw1 - 0.05, _zw1, _dark_a))
             _u = _ge
         # 2) 雨棚：挪到立面正中，宽度 = 中间 6 扇窗之和
