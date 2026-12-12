@@ -849,7 +849,7 @@ def main():
                 meshes.append(box_along(_e0, _e1, -0.02, 0.03, 12.62, 15.30, [150, 148, 144, 255]))
                 _nw = 2
                 _ww = ((_e1 - _e0) - 0.6) / _nw
-                for _k2 in range(_nw):
+                for _k2 in range(0):
                     _a2 = _e0 + 0.3 + _k2 * _ww
                     _w0c, _w1c = _a2 + 0.08, _a2 + _ww - 0.08
                     _zb, _zt = 12.95, 15.00
@@ -883,21 +883,31 @@ def main():
         meshes.append(box_along(_cw0, _cw1, -0.06, 1.20, 12.16, 12.42, [236, 234, 228, 255]))   # 雨棚挑出 1.20
         meshes.append(box_along(_cw0, _cw1, 1.15, 1.21, 12.10, 12.16, [200, 198, 190, 255]))    # 滴水线
 
-        # 5) 三层窗：西段长窗（3 格）+ 中段窄窗 + 东端大窗
-        band0, band1 = 1.2, 6.6
-        meshes.append(box_along(band0, band1, -0.02, 0.06, 13.25, 15.05, [116, 152, 172, 235]))
-        for uu in (band0, band0 + (band1 - band0) / 3, band0 + 2 * (band1 - band0) / 3, band1):
-            meshes.append(box_along(uu - 0.05, uu + 0.05, -0.02, 0.12, 13.20, 15.10, darkw))
-        meshes.append(box_along(band0 - 0.05, band1 + 0.05, -0.02, 0.12, 13.15, 13.25, darkw))
-        meshes.append(box_along(band0 - 0.05, band1 + 0.05, -0.02, 0.12, 15.05, 15.15, darkw))
-        for uu in (9.8, 12.2, 14.6):
-            meshes.append(box_along(uu - 0.38, uu + 0.38, -0.02, 0.06, 13.20, 15.00, [116, 152, 172, 235]))
-            meshes.append(box_along(uu - 0.44, uu + 0.44, -0.02, 0.10, 13.14, 13.22, darkw))
-            meshes.append(box_along(uu - 0.44, uu + 0.44, -0.02, 0.10, 14.98, 15.06, darkw))
-        eu0b, eu1b = L7 - 5.2, L7 - 2.8
-        meshes.append(box_along(eu0b, eu1b, -0.02, 0.06, 13.05, 15.10, [116, 152, 172, 235]))
-        meshes.append(box_along(eu0b - 0.06, eu0b + 0.06, -0.02, 0.12, 13.00, 15.15, darkw))
-        meshes.append(box_along(eu1b - 0.06, eu1b + 0.06, -0.02, 0.12, 13.00, 15.15, darkw))
+        # 5) 三层：统一 6 樘窗（宽窗 4W、正常窗 2W×4、宽窗 4W），下沿=楼面+0.40、上沿=层顶−0.40
+        _W3 = _W                              # 以二层窗宽为基准
+        _z3b, _z3t = 12.30 + 0.40, 15.30 - 0.40
+        _seq3 = [4, 2, 2, 2, 2, 4]            # 各樘宽度（×W3）
+        _tot3 = sum(_seq3) * _W3
+        _gap3 = (L7 - _tot3) / (len(_seq3) + 1)
+        _uu3 = _gap3
+        _g3 = [236, 234, 228, 255]
+        _d3 = [58, 54, 50, 255]
+        _gl3 = [96, 130, 152, 245]
+        for _n in _seq3:
+            _w3 = _n * _W3
+            _u0, _u1 = _uu3, _uu3 + _w3
+            meshes.append(box_along(_u0 + 0.04, _u1 - 0.04, 0.004, 0.040, _z3b + 0.04, _z3t - 0.04, _gl3))
+            # 外圈框
+            meshes.append(box_along(_u0, _u0 + 0.05, 0.0, 0.06, _z3b, _z3t, _d3))
+            meshes.append(box_along(_u1 - 0.05, _u1, 0.0, 0.06, _z3b, _z3t, _d3))
+            meshes.append(box_along(_u0, _u1, 0.0, 0.06, _z3b, _z3b + 0.05, _d3))
+            meshes.append(box_along(_u0, _u1, 0.0, 0.06, _z3t - 0.05, _z3t, _d3))
+            # 竖梃：宽窗 3 道、正常窗 1 道
+            _mn = 3 if _n == 4 else 1
+            for _k3 in range(1, _mn + 1):
+                _um3 = _u0 + _w3 * _k3 / (_mn + 1)
+                meshes.append(box_along(_um3 - 0.022, _um3 + 0.022, 0.0, 0.055, _z3b, _z3t, _d3))
+            _uu3 = _u1 + _gap3
 
         # 6) 双坡屋顶（脊沿长轴，檐口 15.3，脊 16.8，出檐 0.6）
         W7 = 17.7
