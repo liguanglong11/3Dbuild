@@ -1,7 +1,7 @@
 // 缺陷取证：把体检报出的问题渲染成图，并把缺陷点投影到屏幕上返回像素坐标（供外部打标）
 // 世界坐标换算：world.x = spec.x，world.y = spec.z(标高)，world.z = -spec.y
 // 用法：node regression/headless/shoot_defects.mjs
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -43,7 +43,7 @@ const CASES = [
 const ONLY = process.env.CASE_FILTER ? process.env.CASE_FILTER.split(',').map(x => x.trim()) : null
 const CHOsen = ONLY ? CASES.filter(c => ONLY.includes(c.id)) : CASES
 
-const browser = await chromium.launch({
+const browser = await launchBrowser({
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--disable-dev-shm-usage', '--no-sandbox'],
 })

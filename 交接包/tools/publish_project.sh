@@ -15,15 +15,15 @@ OUT="项目产物/MAIBuild-$KEY.html"
 mkdir -p 项目产物
 node viewer/build.mjs --spec="$SPEC" --out="$OUT" >/dev/null
 NAME=$(python3 -c "import json,sys;print((json.load(open(sys.argv[1])).get('文件说明') or {}).get('名称','(无名)'))" "$SPEC")
-SIZE=$(stat -c%s "$OUT")
+SIZE=$(wc -c < "$OUT" | tr -d " ")
 HASH=$(grep -o 'data-hash="[a-f0-9]*"' "$OUT" | head -1 | cut -d'"' -f2)
 PORT="${PORT:-8099}"
 
 # 预压缩：公网/隧道下裸传 6~10MB 太慢，serve_public.py 会直接发 .gz（约 1/6 体积）
 mkdir -p 发布 && cp "$OUT" 发布/ && gzip -9 -kf "发布/$(basename "$OUT")" 2>/dev/null || true
-echo "已生成：$OUT（$SIZE B）"
+echo "已生成：${OUT}（${SIZE} B）"
 echo "  项目：$NAME"
-echo "  规格：$SPEC（指纹 $HASH）"
+echo "  规格：${SPEC}（指纹 ${HASH}）"
 ENC=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$OUT")
 echo "  链接（本机）：http://127.0.0.1:$PORT/$ENC"
 echo "  产物路径：$(pwd)/$OUT"

@@ -2,7 +2,7 @@
 // 原理：摆件几何在「摆件局部坐标系」里构造（pbox/pcyl 的偏移已烘进 geometry），
 //       取所有部件的 geometry.boundingBox 并集 = 该类型的固有尺寸（宽/高/深），与摆位旋转无关。
 // 用法：node regression/headless/measure_sizes.mjs   → 写 tools/prop_sizes.json
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path'
 const here = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(here, '..', '..')
 
-const browser = await chromium.launch({
+const browser = await launchBrowser({
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'],
 })

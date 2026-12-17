@@ -2,7 +2,7 @@
 // window.THREE_ADDONS 真的可用（EffectComposer 后处理链 + PMREM/RoomEnvironment 环境光）。
 // 只验「API 能构造、能跑一帧、渲染器自身仍能启动」，不产像素基线（SwiftShader ≠ GPU，不可比）。
 // 用法：node regression/headless/addons_smoke.mjs <构建产物 html>
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
@@ -20,7 +20,7 @@ const args = [
   '--no-sandbox',
 ]
 
-const browser = await chromium.launch({ headless: true, args })
+const browser = await launchBrowser({ headless: true, args })
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
 const errors = []
 page.on('pageerror', e => errors.push(String(e)))

@@ -1,7 +1,7 @@
 // headless 回归驱动：替代「人工粘贴 capture.js / capture_orient.js」的自动化版本
 // 用法：node regression/headless/driver.mjs [main|orient|both]
 // 前置：8937 静态服务 + 8938 截图接收服务已就绪（由 bash 侧拉起）
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -25,7 +25,7 @@ const POLL_MS = 2000
 const capPath = join(ROOT, 'regression', 'capture.js')
 const orientPath = join(ROOT, 'regression', 'orient_matrix', 'capture_orient.js')
 
-const browser = await chromium.launch({ headless: true, args })
+const browser = await launchBrowser({ headless: true, args })
 const ctx = await browser.newContext({
   viewport: { width: CAP_W, height: CAP_H },
   // HD 素材包会随机化画面：必须在页面任何脚本执行前就告诉渲染器"这是采集"，

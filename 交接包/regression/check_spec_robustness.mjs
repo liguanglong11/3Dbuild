@@ -7,7 +7,7 @@
 //
 // 用法：node regression/check_spec_robustness.mjs               # 默认 8937
 //       BASE=http://127.0.0.1:8099 node regression/check_spec_robustness.mjs
-import { chromium } from 'playwright'
+import { launchBrowser } from './headless/browser.mjs'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,7 +18,7 @@ const FIX = join(here, 'fixtures/degenerate')
 const files = readdirSync(FIX).filter((f) => f.endsWith('.json')).sort()
 if (!files.length) { console.error('没有 fixture：' + FIX); process.exit(2) }
 
-const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] })
+const browser = await launchBrowser({ headless: true, args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] })
 let failed = 0
 for (const f of files) {
   const spec = JSON.parse(readFileSync(join(FIX, f), 'utf8'))

@@ -1,7 +1,7 @@
 // 夜景光比调参沙盘：一次渲染一组 {ceilEmissive, hemi, env, exposure, bloom...}，出图 + 亮度分布统计
 // 产物落 <REG_ARTIFACTS>/night/（子目录，diff.py 的 glob 不会误收）
 // 用法：node regression/headless/tune_night.mjs
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -22,7 +22,7 @@ const CANDIDATES = [
   { ...L4, emisK: 8, tag: 'e8_t35', bloom: true, clamp: 99, thr: 3.5, str: 0.30 },
 ]
 
-const browser = await chromium.launch({
+const browser = await launchBrowser({
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--disable-dev-shm-usage', '--no-sandbox'],
 })

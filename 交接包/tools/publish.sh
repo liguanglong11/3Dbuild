@@ -10,4 +10,4 @@ mkdir -p 发布 && cp MAIBuild.html 发布/ && gzip -9 -kf 发布/MAIBuild.html
 
 # 预压缩：公网/隧道下裸传太慢
 gzip -9 -kf MAIBuild.html
-echo "已发布公版：MAIBuild.html（$(stat -c%s MAIBuild.html) B，未内嵌项目规格）/ park-data.json"
+echo "已发布公版：MAIBuild.html（$(wc -c < MAIBuild.html | tr -d " ") B，未内嵌项目规格）/ park-data.json"

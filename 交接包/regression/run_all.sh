@@ -45,6 +45,7 @@ echo "基线集: regression/baseline${REG_BASELINE:+-$REG_BASELINE}"
 # ---- 采集产物目录：默认 regression/tmp（不用共享 /tmp——多会话并发会互删产物、串数据） ----
 export REG_ARTIFACTS="${REG_ARTIFACTS:-$ROOT/regression/tmp}"
 mkdir -p "$REG_ARTIFACTS"
+export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/../.pw-browsers}"
 
 # ---- 防休眠：采集窗口约 2-3 分钟，防 App Nap 冻结渲染进程（caffeinate -u 模拟用户活动） ----
 ( nohup caffeinate -u -t 600 >/dev/null 2>&1 & disown ) 2>/dev/null || true
@@ -73,7 +74,7 @@ if [ $SKIP_APPLY -eq 0 ]; then
     fi
   done
   WARNS=$(grep -ci "warn\|告警\|重叠" regression/last_apply.log || true)
-  echo "  告警行数：$WARNS（非零不阻断，但应人工确认是否预期）"
+  echo "  告警行数：${WARNS}（非零不阻断，但应人工确认是否预期）"
 else
   say "① 引擎重应用：跳过（--skip-apply）"
 fi

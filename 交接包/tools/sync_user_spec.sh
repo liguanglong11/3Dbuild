@@ -10,9 +10,9 @@
 #
 # 日志：/tmp/yp-sync.log
 set -uo pipefail
-ROOT=/root/3D建模
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PKG="$ROOT/交接包"
-LATEST=/host/dsh/apps/maicut/data/yp-spec/latest.json
+LATEST="${MAICUT_YP_LATEST:-$ROOT/../maicut/data/yp-spec/latest.json}"
 LOG=/tmp/yp-sync.log
 PY="$ROOT/.venv/bin/python"
 

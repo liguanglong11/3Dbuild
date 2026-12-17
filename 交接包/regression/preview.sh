@@ -16,10 +16,10 @@ export REG_ARTIFACTS="${REG_ARTIFACTS:-$ROOT/regression/tmp}"
 
 # 服务
 curl -sf -o /dev/null --max-time 2 http://localhost:8937/regression/shots.json \
-  || (setsid nohup python3 -m http.server 8937 --directory "$ROOT" >/tmp/s8737.log 2>&1 < /dev/null &)
+  || (nohup python3 -m http.server 8937 --directory "$ROOT" >/tmp/s8737.log 2>&1 < /dev/null &)
 sleep 1
 curl -s -o /dev/null --max-time 2 -X POST --data-binary x http://localhost:8938/__p \
-  || (setsid nohup python3 "$ROOT/regression/shot_server.py" >/tmp/s8938.log 2>&1 < /dev/null &)
+  || (nohup python3 "$ROOT/regression/shot_server.py" >/tmp/s8938.log 2>&1 < /dev/null &)
 sleep 1
 
 rm -f "$REG_ARTIFACTS"/*.raw "$REG_ARTIFACTS"/__p.b64

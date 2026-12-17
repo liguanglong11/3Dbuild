@@ -1,7 +1,7 @@
 // 只跑 orient 数值闸门（不渲染 14 张像素图）——用于快速验证 FRONT_ROT 未被破坏
 // 流程：载入 matrix.json → 遍历 InstancedMesh 实例矩阵 dump theta → 写 <REG_ARTIFACTS>/orient-thetas.b64
 // 产物目录 = 环境变量 REG_ARTIFACTS，缺省 regression/tmp（与 shot_server.py / check.py 一致）
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -11,7 +11,7 @@ const ROOT = join(here, '..', '..')
 const ART = process.env.REG_ARTIFACTS || join(ROOT, 'regression', 'tmp')
 mkdirSync(ART, { recursive: true })
 
-const browser = await chromium.launch({
+const browser = await launchBrowser({
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--disable-dev-shm-usage', '--no-sandbox'],
 })

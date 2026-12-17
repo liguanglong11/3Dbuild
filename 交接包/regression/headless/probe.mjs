@@ -1,5 +1,5 @@
 // headless WebGL 探针：确认 Chromium(SwiftShader) 能拿到 WebGL2 上下文并读回像素
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 
 const args = [
   '--enable-unsafe-swiftshader',
@@ -9,7 +9,7 @@ const args = [
   '--no-sandbox',
 ]
 
-const browser = await chromium.launch({ headless: true, args })
+const browser = await launchBrowser({ headless: true, args })
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 })
 const page = await ctx.newPage()
 page.on('console', m => { if (m.type() === 'error') console.log('[page:error]', m.text().slice(0, 200)) })

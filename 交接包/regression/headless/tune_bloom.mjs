@@ -1,7 +1,7 @@
 // Bloom 阈值调参沙盘：对指定夜景机位按多组 (threshold,strength,radius) 出图 + 统计
 // 产物落在 <REG_ARTIFACTS>/bloom/（子目录，diff.py 的 glob 不会误收）
 // 用法：node regression/headless/tune_bloom.mjs
-import { chromium } from 'playwright'
+import { launchBrowser } from './browser.mjs'
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -21,7 +21,7 @@ const CANDIDATES = [
   { on: false, exp: 0.4, tag: 'e04' },
 ]
 
-const browser = await chromium.launch({
+const browser = await launchBrowser({
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--disable-dev-shm-usage', '--no-sandbox'],
 })
