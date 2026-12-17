@@ -105,27 +105,30 @@ CHANGED 的行会多一列「分类」，帮助判断要不要目检：
 ## 基线集（多机并存）
 
 像素基线是**特定渲染后端**的产物，跨机不可比（实测 SwiftShader 与 macOS GPU 差 0.07%~10.9%）。
-因此仓库并存两套基线，用环境变量 `REG_BASELINE` 选择：
+因此仓库并存多套基线，用环境变量 `REG_BASELINE` 选择：
 
 | `REG_BASELINE` | 目录 | 来源 | 尺寸 |
 |---|---|---|---|
-| （空，默认） | `baseline/`、`orient_matrix/baseline/` | 本机 Linux/SwiftShader（v25 重采） | 1280×720 |
-| `mac` | `baseline-mac/`、`orient_matrix/baseline-mac/` | 原 macOS 开发机（v24 及以前） | 2560×1440 |
+| （空，默认） | `baseline/`、`orient_matrix/baseline/` | Linux/SwiftShader（v56；历史默认） | 1280×720 |
+| `mac-arm64` | `baseline-mac-arm64/`、`orient_matrix/baseline-mac-arm64/` | **当前开发机** macOS 27 / Apple M1 / angle-metal（2026-12-17 按 v56 重采） | 1280×720 |
+| `mac` | `baseline-mac/`、`orient_matrix/baseline-mac/` | 原 macOS 开发机（v24 及以前；仅历史参照） | 2560×1440 |
 
 ```bash
-bash regression/run_all.sh                      # 本机基线（默认）
-REG_BASELINE=mac bash regression/run_all.sh     # Mac 基线（必须用同一台 Mac 采集才能比）
+bash regression/run_all.sh                            # Linux/SwiftShader 基线（默认）
+REG_BASELINE=mac-arm64 bash regression/run_all.sh     # 当前 Mac 基线（必须用同一台 Mac 采集才能比）
+REG_BASELINE=mac bash regression/run_all.sh           # 旧 Mac 原件（仅历史参照）
 ```
 
 `--save-baseline` 只写入当前选中的基线集，不会碰另一套。尺寸不符时 `diff.py` 会直接报
 「尺寸不符 …（基线来自另一台机器？）」，先确认 `REG_BASELINE` 选对了再动手。
-新增第三台机器：`baseline-<后缀>/` + `REG_BASELINE=<后缀>`，脚本零改动。
+新增机器：`baseline-<后缀>/` + `REG_BASELINE=<后缀>`，脚本零改动。
 
-> ⚠️ **`baseline-mac/` 当前是 v24 时代存档（S1 环境光 / S2 后处理之前）**。拿它对**当前**渲染器
-> 比对，差异来自渲染改版而不是机器。在该 Mac 上做真实回归前，先在那台机采集一轮并
-> `REG_BASELINE=mac bash regression/run_all.sh --save-baseline` 刷新成现状；未刷新前它只作历史参照。
+> ⚠️ **`baseline-mac/` 是 v24 时代存档（2560×1440，S1 环境光 / S2 后处理之前），只作历史参照，别再拿它比当前渲染器。**
+> 当前 Mac（Apple M1）用 `REG_BASELINE=mac-arm64`（1280×720，2026-12-17 按 v56 重采）。它与 Linux/SwiftShader
+> v56 基线跨机差 0.096–7.597%（集中在木地板/水磨石纹理 + 轮廓边缘 → 后端差异，非内容回归）。
 
 ## 基线版本
+- **v56-mac（2026-12-17，`baseline-mac-arm64/`）** — **换机基线，不改画面内容**：当前开发机（macOS 27 / Apple M1 / ANGLE Metal）按 v56 的状态重采主套件 26 + orient 14 图（1280×720，DPR 1）。与 Linux/SwiftShader v56 比：主套件 15/26 超阈（0.53–7.60%，最大 `11-f1prairie-day` 7.597%）、orient 像素 14 张 0.36–0.73%、数值 108 全 PASS；热图集中在地面纹理与轮廓，判为后端差。**终验（全量复跑）26 机位全 PASS（最大 0.419%，噪声分类）、orient 双闸门 PASS**。`baseline/`（Linux）不动，`baseline-mac/` 的 v24 旧档仍留作历史。
 - **v56（当前）** — 2026-12-10 存档。变更原因：**沙发精修提升为默认**（车削木腿 Lathe + 3–4.5cm 大倒角座体/扶手/靠背 + 坐垫靠垫顶点噪声 + 斜置靠枕），面数 468 → 1712。至此摆件几何批次收口（树/车/展示柜/书架/吧椅/沙发）。**主套件 26 + orient 14/108 重采 PASS，终验分批全部 PASS**。
 - **v55** — 2026-12-09 存档。变更原因：**真实天空照片**替掉程序化天空背景（Poly Haven CC0，2048×1024 JPEG ≈110KB，内嵌 data URI），环境反射由该照片转浮点后补太阳圆盘（保留 HDR 高光）。同时做体积治理：项目产物不再内嵌演示园区、公版改回纯欢迎页（详见 docs/打开速度与体积预算.md）。**主套件 26 + orient 14/108 重采 PASS，终验分批全部 PASS**。
 - **v54** — 2026-12-09 存档。变更原因：**材质细节三处**——① 屋面按栋色差（按 id 哈希做 ±6% 明度、少许色相偏移，同一园区瓦面不再完全同色）；② 窗玻璃四档色调（暗/中/亮/暖，按洞口签名确定性分配，立面不再整片同色）；③ 环境反射改用浮点 HDR 天空（v53 前已接入，画面中性）。地面湿痕两次尝试均因 repeat=1 的平铺 UV 出现点阵，已回退。**主套件 26 + orient 14/108 重采 PASS，终验分批全部 PASS**。

@@ -20,6 +20,10 @@
 
 > 渲染器交付物 = `MAIBuild.html`（构建产物，**不要手改**）；正源 `viewer/viewer.js`。
 
+> **2026-12-17 更新**：当前开发机是 macOS 27 / Apple M1，工作区 `/Users/wang/projects/3D建模`；
+> 上面「一、环境事实」是 Linux 容器时代的历史记录。macOS 适配与 Mac 基线见文末
+> 「2026-12-17 macOS 适配 + Mac 基线集 mac-arm64」。
+
 ## 二、常用命令
 
 ```bash
@@ -276,3 +280,29 @@ E1 按 `外立面构造` 挂 `tex.corrugated` 波纹铁皮。
 允许清单 `docs/coverage_allowlist.json` 每条必须写原因与复核日期。
 
 流程规则见 `交接包/AGENTS.md` 的「五步落地检查表」：数据产出 → schema → 渲染器 → 清单/UI → 回归固化。
+
+## 2026-12-17 macOS 适配 + Mac 基线集 mac-arm64
+
+当前开发机：macOS 27.0.1 / Apple M1（arm64）/ ANGLE Metal；工作区 `/Users/wang/projects/3D建模`。
+容器时代的 `/root/3D建模`、SwiftShader 基线是历史记录。
+
+**适配**（commit 88a1b2e）：bash 3.2 花括号、`wc -c` 替 `stat -c`、去 setsid、
+`PLAYWRIGHT_BROWSERS_PATH` 前置、`regression/headless/browser.mjs` 统一启动
+（macOS 用完整 Chromium + ANGLE Metal，非 headless-shell）。
+验证：`source ~/projects/3D建模/.venv/bin/activate && cd 交接包 && bash regression/run_all.sh --fast` PASS。
+
+**换机 → 新增第三套基线 `baseline-mac-arm64/`（+ `orient_matrix/baseline-mac-arm64/`），1280×720**：
+
+- 先用 Linux/SwiftShader 基线（默认 `baseline/`）跑一轮全量（不存基线）：主套件 26 机位 **15 张 CHANGED**
+  （0.53–7.60%，最大 `11-f1prairie-day` 7.597%）、orient 数值 108 PASS、像素 14 张 CHANGED 0.36–0.73%。
+  差异热图集中在木地板/水磨石纹理区 + 轮廓边缘、平均幅度低 → **跨后端纹理过滤/抗锯齿差，不是内容回归**
+  （与 README「跨机 0.07–10.9%」一致）。
+- 用 `REG_BASELINE=mac-arm64` 重采并 `--save-baseline`（26 + 14 张）；随后再跑一轮全量终验：
+  **26 机位全 PASS（最大 0.419%，噪声分类）、orient 108 数值 + 14 像素全 PASS**。
+- 命令：
+
+  ```bash
+  REG_BASELINE=mac-arm64 bash regression/run_all.sh --save-baseline   # 重采（改视觉后也要重跑）
+  REG_BASELINE=mac-arm64 bash regression/run_all.sh                    # 终验
+  ```
+- `baseline-mac/`（2560×1440，v24 时代）仍只作历史参照；`baseline/`（Linux/SwiftShader）不动。
