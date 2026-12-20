@@ -375,8 +375,33 @@
     "L3": "672ad2040e3fe8fe8bc7fb34830ba0733238dae4ca91bf34eb7753457234d03c"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-20261221-05/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T21:00:01.186Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:cdb50b55e698488ec8548c4c0f2f42068374f2b2",
+        "report_hash:dc58543e199beb31ec00e048dc93be4ef1b163c9e48b97aa9f7fb1c6fa7c3ae9"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "cdb50b55e698488ec8548c4c0f2f42068374f2b2",
+    "published_at": "2026-12-20T21:00:01.186Z",
+    "verified": true,
+    "files_verified": 215,
+    "report_sha256": {
+      "L1": "75a12ada6384af7eb12617986e95b1b83c742e244d469a8f4926500bde32075a",
+      "L2": "4b74371fae3eeacc0a3610b41ed809d65998c92ddb351929f485e9500570563d",
+      "L3": "672ad2040e3fe8fe8bc7fb34830ba0733238dae4ca91bf34eb7753457234d03c"
+    },
+    "report_hash": "dc58543e199beb31ec00e048dc93be4ef1b163c9e48b97aa9f7fb1c6fa7c3ae9",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261221-05/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "816aa459436181a0e137a83c3f2fea7878d86c1b026429cc006131c0194d5531"
