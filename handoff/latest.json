@@ -11,5 +11,13 @@
   "request_path": "handoff/rounds/3DBUILD-20261220-07/review-request.txt",
   "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261220-07）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：5de5ac4c3176ac598310722dc9babd5fa719c576\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261220-07/handoff.md"
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261220-07/handoff.md",
+  "publication": {
+    "branch": "handoff",
+    "commit": "79e7285c92ff7dc9b50c088110e03dbab3af6656",
+    "published_at": "2026-12-20T11:55:10.615Z",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261220-07/handoff.md"
+  }
 }
