@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 15,
+  "revision": 16,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T12:00:38.539Z",
+  "updated_at": "2026-12-20T12:36:32.847667Z",
   "project_id": "3dbuild",
   "current_phase": "A3-1S",
   "current_milestone": "AM3-1S",
@@ -60,7 +60,14 @@
     "A3-1S-3": "completed",
     "A3-1S-4": "completed",
     "A3-1S-5": "completed",
-    "A3-1S-6": "completed"
+    "A3-1S-6": "completed",
+    "A3-1S-FR-0": "completed",
+    "A3-1S-FR-1": "completed",
+    "A3-1S-FR-2": "completed",
+    "A3-1S-FR-3": "completed",
+    "A3-1S-FR-4": "completed",
+    "A3-1S-FR-5": "completed",
+    "A3-1S-FR-6": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -210,6 +217,38 @@
       "交接包/docs/A3-1S_2026-12-20/A3_1S_OPEN_FINDINGS.md",
       "交接包/docs/A3-1S_2026-12-20/A3_1S_COST_AND_QUANTITY.md",
       "交接包/docs/A3-1S_2026-12-20/README.md"
+    ],
+    "A3-1S-FR-0": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_ROUND07_EVIDENCE_RECHECK.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/round07-recheck.json"
+    ],
+    "A3-1S-FR-1": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F01_OPERATION_COUNTS.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/operation-ledger.json",
+      "mbp/test/18_findings_resolution.test.mjs"
+    ],
+    "A3-1S-FR-2": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F02_ROUTES_AND_DOORS.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/validation.json",
+      "mbp/src/design.mjs"
+    ],
+    "A3-1S-FR-3": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F03_REQUIREMENT_CONFIRMATION.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/requirement-confirmation-checklist.json",
+      "mbp/examples/a3-1s/scenario.mjs"
+    ],
+    "A3-1S-FR-4": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/asset-reuse-review.json",
+      "mbp/examples/a3-1s/reuse-review.mjs"
+    ],
+    "A3-1S-FR-5": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/a31s-findings-resolution-tests.tap",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/round07-recheck-tests.tap"
+    ],
+    "A3-1S-FR-6": [
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/README.md"
     ]
   },
   "technical_state": "2026-12-20 A3-1S 最终交付 round 3DBUILD-20261220-07（commit 5de5ac4，base 6b73f85）已发布：publication 79e7285，94/94 handoff files verified，HARNESS_REPORTED。固定实现 commit ddde1ce + chore commit 5de5ac4（只加 .gitattributes -diff for 生成预览/旧 round diff）；round06 是未发布首次 build（publish readback 失败），round07 取代它；已说明。86/86 tests pass；A rev_5e0453…，B rev_177a20…；每方案 20 checks 9 PASS/0 FAIL/4 NOT_VERIFIED/7 ASSUMPTION_BASED；AC 7 PASS/5 NOT_VERIFIED。两方案同 base 独立 commit/revert 精确回 base；invalid/stale/expired 不污染。39 旧陈设逐件 not_participating（0 复用），35 新陈设；成本 A 31,400–78,000，B 28,000–70,000（仅家具软装）。A3-F-01/03 addressed；A3-1S-F-01..05 open。A3-1S 尚未由 ChatGPT/Human 验收（AC-12 NOT_VERIFIED）。",
@@ -220,7 +259,8 @@
     "2026-12-20 晚 A2-0：6 个任务 completed（evidence 见 task_evidence）；F-05..F-08 状态 open→addressed；current_phase A2-0 / AM2-0。",
     "2026-12-20 A3 Assessment：新增阶段 A3-AS / 里程碑 AM3-AS 与 A3-AS-1..5（5 任务 completed）；未启动任何 A2-1/A2-2 或 A3 实施。",
     "2026-12-20 A3-1S：新增 A3-1S 阶段/AM3-1S 与 A3-1S-0..6 任务；H-11-confirmed（Human 授权 A3-1S）。",
-    "2026-12-20 A3-1S 实施完成：A3-1S-1..6 completed，task evidence 已记；A3-F-01/03 addressed；新增 A3-1S-F-01..05 open；未启动任何后续授权。"
+    "2026-12-20 A3-1S 实施完成：A3-1S-1..6 completed，task evidence 已记；A3-F-01/03 addressed；新增 A3-1S-F-01..05 open；未启动任何后续授权。",
+    "round08 plan r9：新增 A3-1S-FR-0..6 任务（Findings Resolution）；current r16记录全部 completed；四项 review 问题→F-01/F-02/F-03 addressed + A3-1S-F-06 addressed；A3-1S-F-01..03 状态更新；新增 A3-1S-F-06/07；A3-1S-F-04/05 与继承 A3-F 仍有 open；未关闭 review/accepted。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -257,7 +297,12 @@
     "A3-1S open：program area/capacity targets 是 PROPOSED 假设，未 Human 确认",
     "A3-1S open：39 旧陈设全部 not_participating（0 复用），待 Human 接受",
     "A3-1S open：未调用独立 LLM planner；自然语言→plan 未验证",
-    "A3-1S open：Viewer 手工 Safari smoke，无自动像素/DOM 回归；3D 低对比"
+    "A3-1S open：Viewer 手工 Safari smoke，无自动像素/DOM 回归；3D 低对比",
+    "round08 仍未解决：A3-1S-F-01 跨房主要路线经0.9m内部门、门位为viewer假设→NOT_VERIFIED；需Human决策",
+    "round08 仍未解决：A3-1S-F-02 假设目标未获Human确认；面积区间A3-1S自拟（AC-07只有容量下限）",
+    "round08 仍未解决：A3-1S-F-03 旧39件是否复用需Human（23 REUSABLE候选/0 NOT_REUSABLE/16 INSUFFICIENT_DATA）",
+    "round08 新开放：A3-1S-F-07 旧道具尺寸参数矛盾（书架1.6vs1.8/接待台2.4vs2.92/壁灯2.2vs0.235）",
+    "round08 未做：交接包regression --fast在diff.py缺PIL处失败（工作区环境）；spec_coverage strict通过；未改viewer/数据"
   ],
   "blockers": [],
   "open_decision_ids": [
@@ -271,15 +316,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A3-1S 最终交付 round 3DBUILD-20261220-07（commit 5de5ac4，publication 79e7285，94/94 files verified，HARNESS_REPORTED）；请 Human 决定是否接受 A3-1S、是否澄清 1.2m 是否含内部门、是否确认 program/容量假设和 39 替换。未获新授权，不启动 A2-1/A2-2 或后续开发。",
+  "next_action": "等待 ChatGPT 独立审查 A3-1S-FINDINGS-RESOLUTION（round 3DBUILD-20261220-08，fixed commit见round记录）与 Human 决策：1) 0.9m内部门/1.2m主要路线的处置；2) 面积/容量/预算B确认（面积区间为A3-1S自拟、AC-07仅容量下限）；3) 39旧陈设是否接受全替换/是否授权复用候选。未获新授权不启动A2-1/A2-2/A4。",
   "last_change": {
-    "at": "2026-12-20T12:00:38.539Z",
+    "at": "2026-12-20T12:36:32.847667Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-20261220-07 @ 79e7285；94/94 verified；HARNESS_REPORTED",
+    "source": "A3-1S-FINDINGS-RESOLUTION：91 tests pass；四審查問題修正/分類；round08 evidence；findings更新",
     "evidence_refs": [
-      "handoff/current.md",
-      "state/rounds/3DBUILD-20261220-07.json",
-      "交接包/docs/A3-1S_2026-12-20/A3_1S_IMPLEMENTATION_REPORT.md"
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md",
+      "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/build-result.json"
     ]
   }
 }

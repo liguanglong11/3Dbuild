@@ -61,11 +61,13 @@ export function designPlan(state, optionId, baseRevision = state.manifest.revisi
       schema: 'a3-1s/1', scenarioId: 'B1-1F-rainforest', optionId, title: TITLES[optionId],
       floorId: 'vena.level.B1.0', entranceOpeningId: 'vena.opening.0067',
       sourceProjectId: state.manifest.projectId, baseRevision, author: ACTOR, status: 'concept-proposal',
+      requirementStatus: 'PROPOSED_ASSUMPTION', humanConfirmed: false,
+      programSetBasis: { experience: 'A3 brief / AC-07', lightfood: 'A3 brief / AC-07', retail: 'A3 brief / AC-07', welcome: 'A3-1S auxiliary planning assumption', circulation: 'A3-1S planning assumption' },
       requiredProgramKeys: ['experience', 'lightfood', 'retail', 'welcome', 'circulation'],
       accessProgramKeys: ['experience', 'lightfood', 'retail'],
       // These are assumptions, not facts about the real site/business.
       assumptions: [
-        { id: 'AS-01', status: 'ASSUMPTION_BASED', text: 'Program area/capacity targets are PROVISIONAL numbers from A3 Assessment AC-07; not confirmed by a business owner.' },
+        { id: 'AS-01', status: 'ASSUMPTION_BASED', text: 'Program targets are PROVISIONAL: capacity minima come from A3 Assessment AC-07; area ranges/targets were authored in A3-1S and are NOT in AC-07. None are confirmed by a business owner.' },
         { id: 'AS-02', status: 'ASSUMPTION_BASED', text: 'Interior room-door positions use the old viewer roomDoorSpec rule (0.9m doors, x=-38.265); the data has no door position.' },
         { id: 'AS-03', status: 'ASSUMPTION_BASED', text: 'Entrance swing direction is not in the data; the 1m clearance rectangle is taken inside the south facade.' },
         { id: 'AS-04', status: 'NOT_VERIFIED', text: 'No structural, MEP, fire/accessibility data; concept only, not for construction or compliance.' },
@@ -79,11 +81,12 @@ export function designPlan(state, optionId, baseRevision = state.manifest.revisi
     id: prefix(`program.${key}`), type: 'program_requirement', name: LABELS[key],
     attrs: {
       programKey: key, label: LABELS[key], category: key === 'circulation' ? 'circulation' : (key === 'welcome' ? 'welcome' : key),
-      areaRequirement: { ...AREA_TARGETS[key], basis: 'ASSUMPTION_BASED', source: 'A3 Assessment AC-07 / A3-1S provisional plan targets' },
-      capacityRequirement: { ...CAPACITY_TARGETS[key], basis: 'ASSUMPTION_BASED', source: 'A3 Assessment AC-07 / A3-1S provisional plan targets' },
+      requirementStatus: 'PROPOSED_ASSUMPTION', humanConfirmed: false, requirementAuthority: 'A3-1S provisional plan; capacity minima from A3 Assessment AC-07; not Human-confirmed',
+      areaRequirement: { ...AREA_TARGETS[key], basis: 'ASSUMPTION_BASED', source: 'A3-1S-authored provisional plan assumption; NOT in A3 Assessment AC-07; not Human-confirmed', confirmationRequired: true },
+      capacityRequirement: { ...CAPACITY_TARGETS[key], basis: 'ASSUMPTION_BASED', source: CAPACITY_TARGETS[key].min != null ? 'A3 Assessment AC-07 PROPOSED (capacity minimum only); not Human-confirmed' : 'A3-1S provisional plan (no capacity threshold); not Human-confirmed', confirmationRequired: true },
       must: key === 'experience' ? ['accessible from main entrance', '8 work stations'] : key === 'lightfood' ? ['accessible in the circulation design', '12 seats'] : key === 'retail' ? ['display frontage >= 8m'] : key === 'welcome' ? ['keep the 1m entrance apron clear', '4 waiting seats'] : ['keep a continuous clear route'],
       mustNot: ['change exterior envelope or structural walls', 'claim building-code compliance'],
-      source: 'A3 Assessment AC-07 (PROPOSED) + A3-1S instruction', confidence: 'low', assumptionStatus: 'ASSUMPTION_BASED',
+      source: 'A3-1S provisional plan; capacity minima from A3 Assessment AC-07; all PROPOSED and not Human-confirmed', confidence: 'low', assumptionStatus: 'ASSUMPTION_BASED', mustIsProposed: true,
     },
     provenance: [{ source: 'A3-1S structured design plan', date: '2026-12-20', optionId }],
   }))
@@ -183,8 +186,8 @@ export function dispositionsFor(state, optionId) {
     return {
       propId: p.id, name: p.name, type: p.attrs?.类型 || null, oldSpaceId: spaceId,
       oldPosition: p.transform?.position || null, oldRotationDeg: p.transform?.rotationDeg || 0,
-      action: 'not_participating', newZoneId: null, newPosition: null,
-      reason: 'NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option ' + optionId + '.',
+      action: 'not_participating', dispositionKind: 'DESIGN_SELECTION_NOT_REUSE_DETERMINATION', newZoneId: null, newPosition: null,
+      reason: 'DESIGN_CHOICE: not selected for this A/B concept because the original baseline was a generic engine lounge kit (same kit repeated in both rooms) and this concept uses a purpose-built programme. This is NOT a finding that the item is non-reusable; see the per-item asset-reuse review (A3-1S-FINDINGS-RESOLUTION) — not silently dropped. This record is for option ' + optionId + '.',
     }
   })
 }

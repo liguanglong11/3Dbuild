@@ -1,0 +1,123 @@
+{
+  "schema": "a3-1s-round07-evidence-recheck/1",
+  "checked_at": "2026-12-20T12:30:42.289Z",
+  "repo": "liguanglong11/3Dbuild",
+  "commits": {
+    "base": "6b73f8577012ae82c5fc7c43230dc3467871cb7e",
+    "preflight": "a700929a03b14403c25b8ac751053a5c7fd28996",
+    "implementation": "ddde1cef549de11319283d27c1dcb8460d5095e6",
+    "round06": "4923e40ac8246fe303a4c4bf4721df84bed092de",
+    "fixed": "5de5ac4c3176ac598310722dc9babd5fa719c576",
+    "round07Artifacts": "f47685817e86e224807c209b380181a7ed5eb151",
+    "mainAfterRecord": "328f5f7517cc6d1d1cceb5f980c5addcb07069fb"
+  },
+  "ancestry": {
+    "baseIsAncestorOfFixed": true,
+    "implementationIsAncestorOfFixed": true,
+    "fixedParent": "4923e40ac8246fe303a4c4bf4721df84bed092de",
+    "chain": [
+      "a700929 docs(a3-1s): Gate 0 preflight — B1 1F geometry/entrance/39 props, GO with limits",
+      "ddde1ce feat(a3-1s): B1 1F concept slice — design domain, deterministic checks, 2 alternatives, viewer HUD, 86 tests",
+      "4923e40 workbench: round 3DBUILD-20261220-06 A3-1S implementation（delivery，60 evidence）",
+      "5de5ac4 chore(a3-1s): mark generated preview HTML and round diff.patch -diff so handoff diff stays reviewable",
+      "f476858 workbench: round 3DBUILD-20261220-07 A3-1S final delivery (79 evidence; diff readback fixed)",
+      "328f5f7 workbench: 记录 3DBUILD-20261220-07 A3-1S 发布（HARNESS_REPORTED @ 79e7285）"
+    ]
+  },
+  "codeTree": {
+    "fixedToMainProductCodeDiff": [],
+    "note": "empty => the code/tests at main record commit are the same as fixed delivery commit"
+  },
+  "round07Record": {
+    "commit": "5de5ac4c3176ac598310722dc9babd5fa719c576",
+    "baseCommit": "6b73f85",
+    "mode": "delivery",
+    "publication": {
+      "branch": "handoff",
+      "commit": "79e7285c92ff7dc9b50c088110e03dbab3af6656",
+      "published_at": "2026-12-20T11:55:10.615Z",
+      "verified": true,
+      "files_verified": 94,
+      "report_sha256": {
+        "L1": "d96c137367fe382b6a0a77551367342926a7d9dbfefac68ddcc6935bf6d961f1",
+        "L2": "085c133fa298fb770962bd3ed8d25d226c1d4c88a31d0cbb3e376ed2ac9d6a3d",
+        "L3": "c0ebf09299a7c83d097e7dedd46b1e12464ea1abcbd388ceea137d29802a6053"
+      },
+      "report_hash": "dd731e664cf271c61d77f84e8ad36e99fde9299ed000e3fa14fc07851b9bbb1c",
+      "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+      "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261220-07/handoff.md",
+      "branch_created": false
+    },
+    "statuses": [
+      "HARNESS_REPORTED"
+    ]
+  },
+  "publicationTreeVerify": {
+    "repo": "liguanglong11/3Dbuild",
+    "publication_commit": "79e7285c92ff7dc9b50c088110e03dbab3af6656",
+    "publication_commit_tree": "79e7285c92ff7dc9b50c088110e03dbab3af6656",
+    "handoff_blobs_remote": 94,
+    "handoff_blobs_local_f476858": 94,
+    "mismatch": [],
+    "extra": []
+  },
+  "tests": {
+    "command": "node --test mbp/test/*.test.mjs (in /Users/wang/projects/3D建模 at HEAD 328f5f7; 0 dirty files under mbp)",
+    "oldEvidenceTAP": {
+      "path": "交接包/docs/A3-1S_2026-12-20/evidence/a31s-tests-2026-12-20.tap",
+      "sha256": "50fa47416a87d878ebc86ae6a46e7157ce8cbc9f43e376c798e600e26f05f407",
+      "tests": 86,
+      "pass": 86,
+      "fail": 0
+    },
+    "rerunTAP": {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/round07-recheck-tests.tap",
+      "sha256": "2bc2163758c0c330aafd346f6c9826319fd0e377d20e85d4006ea4aa78e1e556",
+      "tests": 86,
+      "pass": 86,
+      "fail": 0
+    },
+    "note": "rerun executed after the new worktree was created; command run in original clean-for-mbp worktree at 328f5f7"
+  },
+  "oldEvidenceReplay": {
+    "A": {
+      "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+      "revision": "rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2",
+      "changesetId": "cs_8d4736b6a2d448fea1af52c1",
+      "previewId": "pv_f165cd8e854e408ca99e92e0",
+      "approvalId": "apr_266bde3bf1d04cb2b60db12c",
+      "rollback": {
+        "revertChangesetId": "cs_46ed48c6aeef47e883650efb",
+        "resultRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+        "equalsBaseRevision": true,
+        "entitiesRestored": true,
+        "auditKind": "revert",
+        "reverts": "cs_8d4736b6a2d448fea1af52c1"
+      }
+    },
+    "B": {
+      "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+      "revision": "rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d",
+      "changesetId": "cs_e63dd99e6cc943eeb43ff8c4",
+      "previewId": "pv_d6c6eb0deb84400d8f96002e",
+      "approvalId": "apr_07a4f13fe31e45ef85303e54",
+      "rollback": {
+        "revertChangesetId": "cs_dacf0faea2814363a2e3946a",
+        "resultRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+        "equalsBaseRevision": true,
+        "entitiesRestored": true,
+        "auditKind": "revert",
+        "reverts": "cs_e63dd99e6cc943eeb43ff8c4"
+      }
+    }
+  },
+  "dataProtection": {
+    "oldJsonSha256": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "oldJsonSha256Expected": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "originalDirtyCount": 469,
+    "originalDirtyUnderMbp": 0,
+    "originalHead": "328f5f7517cc6d1d1cceb5f980c5addcb07069fb",
+    "note": "hash-object above is git SHA1; oldJsonSha256 is SHA-256",
+    "gitObjectId": "012f66b21edfefd8d427107ec6fa033ddb455c58"
+  }
+}

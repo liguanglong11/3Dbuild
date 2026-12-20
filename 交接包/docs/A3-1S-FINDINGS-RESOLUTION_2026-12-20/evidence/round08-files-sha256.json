@@ -1,0 +1,312 @@
+{
+  "schema": "a3-1s-findings-resolution-file-sha256/1",
+  "base_commit": "328f5f7517cc6d1d1cceb5f980c5addcb07069fb",
+  "generated_at": "2026-12-20T12:36:48.688Z",
+  "path_scope": "relative to repository root; sha256 of file bytes",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "mbp/README.md",
+      "status": "modified",
+      "bytes": 5119,
+      "sha256": "be399a0128e0abf6a206774ed6600cb9c0f50250167dfc401623286c88c0f075"
+    },
+    {
+      "path": "mbp/examples/a3-1s/build-a3-1s.mjs",
+      "status": "modified",
+      "bytes": 13491,
+      "sha256": "281b48db77cb8a32b5b5ba8fcf0a5aa8b12172d8f308c69e7c64bfd20d1409dd"
+    },
+    {
+      "path": "mbp/examples/a3-1s/reuse-review.mjs",
+      "status": "added",
+      "bytes": 6836,
+      "sha256": "29107412a5ab80b48d8a6e99118758c805521242c28ba344883e6dac4cd991b3"
+    },
+    {
+      "path": "mbp/examples/a3-1s/scenario.mjs",
+      "status": "modified",
+      "bytes": 16476,
+      "sha256": "3312f881cd846a794bebf520d7d84302c008baa274c22dabad83202faca3af44"
+    },
+    {
+      "path": "mbp/src/design.mjs",
+      "status": "modified",
+      "bytes": 50460,
+      "sha256": "e805743f473ea20c88281518d706d4667e6c294b14627ea4f9fcba83f3be586f"
+    },
+    {
+      "path": "mbp/src/op-ledger.mjs",
+      "status": "added",
+      "bytes": 3234,
+      "sha256": "1a929a17b19d56409d0d8b230784d2df240108a5932de885cda1097d4c0cfa6a"
+    },
+    {
+      "path": "mbp/test/18_findings_resolution.test.mjs",
+      "status": "added",
+      "bytes": 10345,
+      "sha256": "34063981979f79a5273ea1818fa210e22a0fd4afdf7e534f512af67cc6fe51cf"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "bytes": 16253,
+      "sha256": "42ecd69235885de963e6390c17bb2d46323321f28a9b8196a1afe7b2f74da66d"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "modified",
+      "bytes": 21553,
+      "sha256": "6396fdb9464961d80f1c102016a6af8f8457a3644120e4297abf58f97cd9e1a9"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "bytes": 26140,
+      "sha256": "e6ef50dd0b7120679384a4f7fc5bbbedb6b1ecef3972f7c9351df4edc5ca8637"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F01_OPERATION_COUNTS.md",
+      "status": "added",
+      "bytes": 3211,
+      "sha256": "56c29e3c66001439d7a874ee3347e59c66098465c88a0e086150c44fa5f44363"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F02_ROUTES_AND_DOORS.md",
+      "status": "added",
+      "bytes": 5745,
+      "sha256": "2228f684898a21228fe3b344df9b17f462f4d90173f8a2d714f2ec537d2619cd"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F03_REQUIREMENT_CONFIRMATION.md",
+      "status": "added",
+      "bytes": 6982,
+      "sha256": "da1976422c393df287fe4a9659103b6e8faa64585d09b3ea49c9530662174761"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md",
+      "status": "added",
+      "bytes": 13514,
+      "sha256": "c4fe4206c1081545c21ed9b44594e981722d75926b7e4faabb4fabaeb7a10054"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md",
+      "status": "added",
+      "bytes": 37786,
+      "sha256": "40754bdb30b5189869f9c9249de12add102552b05ea56e4206eee9e6a52f979d"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_ROUND07_EVIDENCE_RECHECK.md",
+      "status": "added",
+      "bytes": 5290,
+      "sha256": "aa405345dc80725fe8b53dcf24979b0d5193c107275a29f9818b04c2c2d78693"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/README.md",
+      "status": "added",
+      "bytes": 2573,
+      "sha256": "7c71c634695c66bc269362918ee0a0f3ea18db8c5b83094bab3c8dee3cd9f8fc"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/a31s-findings-resolution-tests.tap",
+      "status": "added",
+      "bytes": 20829,
+      "sha256": "0bb699d6520dfa2ec3b97a8ac15e2a714d2c7f4837721e08ae635ea971d71fdb"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/asset-reuse-review.json",
+      "status": "added",
+      "bytes": 67649,
+      "sha256": "b57ae6f571b5b2862c33f8fd77ba48ce911e9fea20bd08ce0d25843e92a2eb27"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/build-result.json",
+      "status": "added",
+      "bytes": 268663,
+      "sha256": "89c2cdbd4a02f8a4452f3945f4773fce9307ce7f2992ebf054c4811e44a4ec83"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/comparison.json",
+      "status": "added",
+      "bytes": 6794,
+      "sha256": "f1635fecb1ed1781f87dfc5b821f78c302a4b563eb07e7fc14cd117315336e81"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/approval.json",
+      "status": "added",
+      "bytes": 3475,
+      "sha256": "d70d793334e7cacdb441ff520685d803002e974eae52383c5b562ebd0bba2538"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/changeset.json",
+      "status": "added",
+      "bytes": 144915,
+      "sha256": "af1e819ea8d582b7861d0aa2c97cbc675e17809ec2e8e64f761d5838962eb9b9"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/dispositions.json",
+      "status": "added",
+      "bytes": 31110,
+      "sha256": "62963c40d43f11dc22afefb69306653ace9b69bc4d376c9f6f96b52c7dc29455"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/operation-ledger.json",
+      "status": "added",
+      "bytes": 47666,
+      "sha256": "ff15e87563be6ff20674e505e397cf7bf87f5e474a97ee15ef27c157a8d843b9"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/plan.json",
+      "status": "added",
+      "bytes": 37891,
+      "sha256": "784cc39023ba5518deecfc40ea80a386b8ae3e2ec6ef92810fbb3de13f5a8db3"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/preview.json",
+      "status": "added",
+      "bytes": 89541,
+      "sha256": "221ee7f57cd2974b5f55f0ae39433aae2ddc673aa4c29f7828cb0f69b0be87fa"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/summary.json",
+      "status": "added",
+      "bytes": 86094,
+      "sha256": "6a9afd3783bc67536c35ff4e3c28bd2a42dc0babfd8ffa749901731be8c8211d"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/validation.json",
+      "status": "added",
+      "bytes": 42311,
+      "sha256": "7199b299a39e6827a0276a6830319e4434ab5cce8d660a2af96c2486eda86ce1"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/approval.json",
+      "status": "added",
+      "bytes": 3477,
+      "sha256": "a3f7d6ee1c2dbde277c2be5fe9190af41f409b38c01c8f47f29c1b4978f5bb37"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/changeset.json",
+      "status": "added",
+      "bytes": 144849,
+      "sha256": "67f08a2ed19686ae482f17cfbd37043533343c39aac98d2fd80e76468b44e272"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/dispositions.json",
+      "status": "added",
+      "bytes": 31110,
+      "sha256": "b7c2e6db19e9b88b7310933399ea32d82a6ded40c7b16cfb5c8b7acb58bdcdf5"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/operation-ledger.json",
+      "status": "added",
+      "bytes": 47672,
+      "sha256": "4523cfd38f67407a40289e1d53e15cfd9189b9e80614acdff4cae0560ffb6d1b"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/plan.json",
+      "status": "added",
+      "bytes": 37855,
+      "sha256": "9bbefc448e4f73b01933c3cc573db6d9bfd0fcb1fa9b3cc4e6f5eedab842c4e2"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/preview.json",
+      "status": "added",
+      "bytes": 89514,
+      "sha256": "adcbac28450027c297c01362c67a888fc15fd55430b8f2b977d723fe3aaae1d5"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/summary.json",
+      "status": "added",
+      "bytes": 83586,
+      "sha256": "ea1c304f21c225005ce0248be234d479fbe0e699c28e87d831795812549eadc5"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/validation.json",
+      "status": "added",
+      "bytes": 39694,
+      "sha256": "89d967d972b4b66eccba9467040d03bd3d8971bc089cbaff885ac6e4883d69d6"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/requirement-confirmation-checklist.json",
+      "status": "added",
+      "bytes": 7259,
+      "sha256": "5eafa8d7b04da9bd892afbbc59979c318131f587b6c0e1ecb3523a4a1f9bd640"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/round07-recheck-tests.tap",
+      "status": "added",
+      "bytes": 19529,
+      "sha256": "2bc2163758c0c330aafd346f6c9826319fd0e377d20e85d4006ea4aa78e1e556"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/round07-recheck.json",
+      "status": "added",
+      "bytes": 5597,
+      "sha256": "05ac5c1a6c5045adb73f8910d175781a159bf5f911e05f3df8d28660fd2502bd"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_COST_AND_QUANTITY.md",
+      "status": "modified",
+      "bytes": 5103,
+      "sha256": "c577058c29e81847198d6b7ac300d5522385792e75bcc57220c015f32da68d77"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_DESIGN_A.md",
+      "status": "modified",
+      "bytes": 7183,
+      "sha256": "dfb2147e1334c1ff5b02ff86df8b734cc7c51b18abbb427d9f20336f86edd449"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_DESIGN_B.md",
+      "status": "modified",
+      "bytes": 6245,
+      "sha256": "8cd653caaaa77451f15f324f6c2daa004e73683f0bfa30a167b2370b227654da"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_DOMAIN_MODEL.md",
+      "status": "modified",
+      "bytes": 9695,
+      "sha256": "c96463d8d9f0f980c2b3935d0159dad4625867a84863471c94307e938e07573c"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_E2E_TEST_REPORT.md",
+      "status": "modified",
+      "bytes": 10485,
+      "sha256": "dcf6ae4c1444b7e87ac0a0163234b4f90b77fa3c86d4fbf7ea30127a62597d78"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_IMPLEMENTATION_REPORT.md",
+      "status": "modified",
+      "bytes": 14604,
+      "sha256": "069693b98d21202d93d6e6b221eeae8f2b98469de977cc4e09933c41de4fb3e2"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_OPEN_FINDINGS.md",
+      "status": "modified",
+      "bytes": 7721,
+      "sha256": "00c7a2ef504c9a4c2f4f8bce8437c6b5f756507c34deed6d74459bea98fc8dee"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_OPERATIONS.md",
+      "status": "modified",
+      "bytes": 7999,
+      "sha256": "48536a20c4dbb47b5d5a389b4b8e01506a17826a58ad6c52aaf58042a4f84574"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_VALIDATION_RULES.md",
+      "status": "modified",
+      "bytes": 12699,
+      "sha256": "70f62766b9e2809e19ce12386498dfec9be4368fe7352dbe360779cc5f4f80d3"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/README.md",
+      "status": "modified",
+      "bytes": 2631,
+      "sha256": "858e3e6957968203e85989ba74194c68b017732ce2c54f1e9744f86c9e55941c"
+    }
+  ],
+  "count": 50,
+  "excluded_self": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/round08-files-sha256.json",
+  "note": "Self file hash not included (self-reference impossible); its sha256 is recorded in round08 Workbench manifest / file-sha256 file verification. Workbench-generated records (state/rounds, handoff) are delivered after this manifest and tracked by round manifest."
+}

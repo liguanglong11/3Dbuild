@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 8,
-  "updated_at": "2026-12-20T11:38:13.052488Z",
+  "revision": 9,
+  "updated_at": "2026-12-20T12:36:32.847667Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -609,6 +609,80 @@
         "A3-1S-5"
       ],
       "acceptance": "九份 A3_1S 文档；报告/成本/量/证据；plan/current/findings/round 06；publication/SHA256；HARNESS_REPORTED。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-0",
+      "title": "A3-1S-FR-0 · 恢复/复核 round07 基线",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-6"
+      ],
+      "acceptance": "核实 round07 fixed/publication/94 files/86 tests；base 328f5f7；旧 JSON/469 dirty；不得只凭旧摘要。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-1",
+      "title": "A3-1S-FR-1 · F-01 op 数量审计",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-0"
+      ],
+      "acceptance": "实际 ops 172 的互斥分类/唯一 ledger；分清 cascade relationsRemoved=39 是效果不是 op；错误 211 纠正；新增测试。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-2",
+      "title": "A3-1S-FR-2 · F-02 主要路线/门洞重算",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-0"
+      ],
+      "acceptance": "明确入口/主要功能/主路线；passage 与 door 分开；0.9m<1.2 不得绕行；未知门位 NOT_VERIFIED；重算 A/B；新测试。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-3",
+      "title": "A3-1S-FR-3 · F-03 假设/来源校正",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-0"
+      ],
+      "acceptance": "5个 program 的 area/cap 来源；AC-07只有容量下限，面积A3-1S自拟；humanConfirmed:false；不把假设当正式 PASS；确认清单。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-4",
+      "title": "A3-1S-FR-4 · F-04 39 件旧陈设逐件分类",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-0"
+      ],
+      "acceptance": "逐件 ID/位置/尺寸/原功能/处置理由；REUSABLE 23/NOT_REUSABLE 0/INSUFFICIENT_DATA 16；A/B 新陈设对照；成本影响；不把设计未用当不能复用。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-5",
+      "title": "A3-1S-FR-5 · 原始证据复核 + targeted tests",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-0",
+        "A3-1S-FR-1",
+        "A3-1S-FR-2",
+        "A3-1S-FR-3",
+        "A3-1S-FR-4"
+      ],
+      "acceptance": "round07提交链/94文件/86 tests/回滚重放；新增5 tests；91/91 pass；旧JSON/469 dirty保护；file sha256清单。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-FR-6",
+      "title": "A3-1S-FR-6 · 报告/Workbench round08",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-5"
+      ],
+      "acceptance": "主报告+5支持文档；findings registry；plan/current；新唯一 round08；HARNESS_REPORTED；不改 ChatGPT/Human 状态。",
       "status": "planned"
     }
   ]

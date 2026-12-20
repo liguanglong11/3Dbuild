@@ -1,0 +1,1484 @@
+{
+  "schema": "mop-op-ledger/1",
+  "total": 172,
+  "byOp": {
+    "entity.delete": 39,
+    "entity.create": 46,
+    "constraint.add": 7,
+    "relation.add": 80
+  },
+  "byOpSum": 172,
+  "ledgerIdsUnique": true,
+  "contentHashesUnique": 172,
+  "createByType": {
+    "design_meta": 1,
+    "program_requirement": 5,
+    "zone": 5,
+    "prop": 35
+  },
+  "relationAddByKind": {
+    "located_in": 5,
+    "implements": 5,
+    "contains": 35,
+    "zone_contains_prop": 35
+  },
+  "entries": [
+    {
+      "sequence": 1,
+      "ledgerId": "MOP-0001",
+      "op": "entity.delete",
+      "contentSha256": "9e5b1bba50fe7e6a41bf2918d343ef0f95c6adfe886b90727911ae458f71c02c",
+      "entityId": "vena.prop.B1.0.0.0",
+      "cascade": true
+    },
+    {
+      "sequence": 2,
+      "ledgerId": "MOP-0002",
+      "op": "entity.delete",
+      "contentSha256": "d4004b8197ceb21c6a77f79e9c7fe558938671e75c9a1e9be9f594ddb9fa981c",
+      "entityId": "vena.prop.B1.0.0.1",
+      "cascade": true
+    },
+    {
+      "sequence": 3,
+      "ledgerId": "MOP-0003",
+      "op": "entity.delete",
+      "contentSha256": "6fa1edd8c7c17078c49864e322665fac89ae2869a37f10da3cf824be21c6e90a",
+      "entityId": "vena.prop.B1.0.0.10",
+      "cascade": true
+    },
+    {
+      "sequence": 4,
+      "ledgerId": "MOP-0004",
+      "op": "entity.delete",
+      "contentSha256": "bc45b24f89a4a7e196c062a7c26eb1cb0253823a510570fa52d3a7cf178f80a8",
+      "entityId": "vena.prop.B1.0.0.11",
+      "cascade": true
+    },
+    {
+      "sequence": 5,
+      "ledgerId": "MOP-0005",
+      "op": "entity.delete",
+      "contentSha256": "91167652b18be2f72f3c01d8fcf3106506ee0b779b838bde2217889acfbf1693",
+      "entityId": "vena.prop.B1.0.0.12",
+      "cascade": true
+    },
+    {
+      "sequence": 6,
+      "ledgerId": "MOP-0006",
+      "op": "entity.delete",
+      "contentSha256": "575f9022335fe2a6febe9a467714b83924f8d3f887a4fd4763da5fe92490239a",
+      "entityId": "vena.prop.B1.0.0.13",
+      "cascade": true
+    },
+    {
+      "sequence": 7,
+      "ledgerId": "MOP-0007",
+      "op": "entity.delete",
+      "contentSha256": "4cb1ef76dd0d214cca7d10c8717c2029ec40576bf8a8dec6772f657ac6ca6030",
+      "entityId": "vena.prop.B1.0.0.14",
+      "cascade": true
+    },
+    {
+      "sequence": 8,
+      "ledgerId": "MOP-0008",
+      "op": "entity.delete",
+      "contentSha256": "4d17394d16f59f91ff0420fdabf83b56ec46e25c35a6c76d821a9852118117f9",
+      "entityId": "vena.prop.B1.0.0.15",
+      "cascade": true
+    },
+    {
+      "sequence": 9,
+      "ledgerId": "MOP-0009",
+      "op": "entity.delete",
+      "contentSha256": "da5a9a8e3d050da4c27482d6c3ab1f655f4c9d3a3512631fc04ae6cd4bfa48b6",
+      "entityId": "vena.prop.B1.0.0.16",
+      "cascade": true
+    },
+    {
+      "sequence": 10,
+      "ledgerId": "MOP-0010",
+      "op": "entity.delete",
+      "contentSha256": "7a6c42fb8ad8ed29a6dbe0676d9312b0382aeda3203d7ff7bb795f516851ee40",
+      "entityId": "vena.prop.B1.0.0.2",
+      "cascade": true
+    },
+    {
+      "sequence": 11,
+      "ledgerId": "MOP-0011",
+      "op": "entity.delete",
+      "contentSha256": "64f99afb926a70eb9ac0dbe3a6c6e39d7f796bc855fa749407155223a2700f45",
+      "entityId": "vena.prop.B1.0.0.3",
+      "cascade": true
+    },
+    {
+      "sequence": 12,
+      "ledgerId": "MOP-0012",
+      "op": "entity.delete",
+      "contentSha256": "8b5bb509daea8a57aee58816f5a7de5db2cc6ebcf05965bd76087e1ea7a0ea18",
+      "entityId": "vena.prop.B1.0.0.4",
+      "cascade": true
+    },
+    {
+      "sequence": 13,
+      "ledgerId": "MOP-0013",
+      "op": "entity.delete",
+      "contentSha256": "a5f38ea3536bc783da27e54bb9cecedaea9df209d8f3a16d64bcb7044c1ddd78",
+      "entityId": "vena.prop.B1.0.0.5",
+      "cascade": true
+    },
+    {
+      "sequence": 14,
+      "ledgerId": "MOP-0014",
+      "op": "entity.delete",
+      "contentSha256": "1f46d69d456cda46d01c16792eaf566a2f867fb33ed76978afdb7e2cacdb09d3",
+      "entityId": "vena.prop.B1.0.0.6",
+      "cascade": true
+    },
+    {
+      "sequence": 15,
+      "ledgerId": "MOP-0015",
+      "op": "entity.delete",
+      "contentSha256": "7dd87a2b22f3798d5f620f5270fc78062096156fe0078c3d9c906d6a2d1a56a1",
+      "entityId": "vena.prop.B1.0.0.7",
+      "cascade": true
+    },
+    {
+      "sequence": 16,
+      "ledgerId": "MOP-0016",
+      "op": "entity.delete",
+      "contentSha256": "7caad8fce5bf0a03d2b4e6c19d5f3da2e4b423982455c15ee1844e4b84d29ac7",
+      "entityId": "vena.prop.B1.0.0.8",
+      "cascade": true
+    },
+    {
+      "sequence": 17,
+      "ledgerId": "MOP-0017",
+      "op": "entity.delete",
+      "contentSha256": "a494d9a51d3c41ec9a9c2d6866d392d4f14431e41ffe447595f0794485c0c938",
+      "entityId": "vena.prop.B1.0.0.9",
+      "cascade": true
+    },
+    {
+      "sequence": 18,
+      "ledgerId": "MOP-0018",
+      "op": "entity.delete",
+      "contentSha256": "f6c4670239a757f8d3677c4e19b0f197f847790497fe80f4c5040294b3b2034d",
+      "entityId": "vena.prop.B1.0.1.0",
+      "cascade": true
+    },
+    {
+      "sequence": 19,
+      "ledgerId": "MOP-0019",
+      "op": "entity.delete",
+      "contentSha256": "a98036beb6d421d1011a9580a489cacacf40fb8da4446004c4752fbd91a07ff6",
+      "entityId": "vena.prop.B1.0.1.1",
+      "cascade": true
+    },
+    {
+      "sequence": 20,
+      "ledgerId": "MOP-0020",
+      "op": "entity.delete",
+      "contentSha256": "65a2bf3a30d4cff86f9ef4ff4a91fc9a76535e6287f738b11926e1c76bccab0e",
+      "entityId": "vena.prop.B1.0.1.2",
+      "cascade": true
+    },
+    {
+      "sequence": 21,
+      "ledgerId": "MOP-0021",
+      "op": "entity.delete",
+      "contentSha256": "b4405ef0d61edc0f558e73d10e6087fd2cfaf6d91c8d5f0a255acfef9e57870d",
+      "entityId": "vena.prop.B1.0.1.3",
+      "cascade": true
+    },
+    {
+      "sequence": 22,
+      "ledgerId": "MOP-0022",
+      "op": "entity.delete",
+      "contentSha256": "fac15016f938806f5a84126accf30b0a9a9c2fa3521e94040e7e21f7cdb3ca00",
+      "entityId": "vena.prop.B1.0.1.4",
+      "cascade": true
+    },
+    {
+      "sequence": 23,
+      "ledgerId": "MOP-0023",
+      "op": "entity.delete",
+      "contentSha256": "09c169a2d975473529aa9612d441050adb779dcec4c18cb1716b6f92159312c0",
+      "entityId": "vena.prop.B1.0.2.0",
+      "cascade": true
+    },
+    {
+      "sequence": 24,
+      "ledgerId": "MOP-0024",
+      "op": "entity.delete",
+      "contentSha256": "a6d3dd9b823a2ec82880e7d67718dcc9cad7917b32f1c6f593b57cba47e83cbc",
+      "entityId": "vena.prop.B1.0.2.1",
+      "cascade": true
+    },
+    {
+      "sequence": 25,
+      "ledgerId": "MOP-0025",
+      "op": "entity.delete",
+      "contentSha256": "6ed96d26e3bf2fd5c34a7a2ff8d1a428f8259964c170d22da584932499308ff8",
+      "entityId": "vena.prop.B1.0.2.10",
+      "cascade": true
+    },
+    {
+      "sequence": 26,
+      "ledgerId": "MOP-0026",
+      "op": "entity.delete",
+      "contentSha256": "ce0f3dd4af18bb648e9976a469e85e9fdfb367793f8045058a3d7a9f776e1345",
+      "entityId": "vena.prop.B1.0.2.11",
+      "cascade": true
+    },
+    {
+      "sequence": 27,
+      "ledgerId": "MOP-0027",
+      "op": "entity.delete",
+      "contentSha256": "2a199cab7e79d98350f243857f219ce2388901ab60bf304493ceac0f65612416",
+      "entityId": "vena.prop.B1.0.2.12",
+      "cascade": true
+    },
+    {
+      "sequence": 28,
+      "ledgerId": "MOP-0028",
+      "op": "entity.delete",
+      "contentSha256": "2438fea8ad02c7b832bf5272afef0163b6af4d71c589155289310e0e63416668",
+      "entityId": "vena.prop.B1.0.2.13",
+      "cascade": true
+    },
+    {
+      "sequence": 29,
+      "ledgerId": "MOP-0029",
+      "op": "entity.delete",
+      "contentSha256": "867de62de9e7fbfaf256c6ab5d5b79cad583f8a77f155094ee6a10776108cd8b",
+      "entityId": "vena.prop.B1.0.2.14",
+      "cascade": true
+    },
+    {
+      "sequence": 30,
+      "ledgerId": "MOP-0030",
+      "op": "entity.delete",
+      "contentSha256": "13522fde83a87493ebc8a15d09892d65eb645abf85154e3a7027c60025f9ab2c",
+      "entityId": "vena.prop.B1.0.2.15",
+      "cascade": true
+    },
+    {
+      "sequence": 31,
+      "ledgerId": "MOP-0031",
+      "op": "entity.delete",
+      "contentSha256": "aa1079222e2fbea4c14ec14353ce3a0fb455b2ca8983a133bd0e04cc178000aa",
+      "entityId": "vena.prop.B1.0.2.16",
+      "cascade": true
+    },
+    {
+      "sequence": 32,
+      "ledgerId": "MOP-0032",
+      "op": "entity.delete",
+      "contentSha256": "661de2f67bb0bd6c1c8c14817e81cd24f4e4ffbe0a0ff3dddd5b16706a447c0a",
+      "entityId": "vena.prop.B1.0.2.2",
+      "cascade": true
+    },
+    {
+      "sequence": 33,
+      "ledgerId": "MOP-0033",
+      "op": "entity.delete",
+      "contentSha256": "0714ea3006db2d8774712a55b0c4a74da1be2738ce48c7ed75d4fcc614e9256c",
+      "entityId": "vena.prop.B1.0.2.3",
+      "cascade": true
+    },
+    {
+      "sequence": 34,
+      "ledgerId": "MOP-0034",
+      "op": "entity.delete",
+      "contentSha256": "b65a05231effa3dd310d031de169e74374a651c2091520062b2042fa96987f11",
+      "entityId": "vena.prop.B1.0.2.4",
+      "cascade": true
+    },
+    {
+      "sequence": 35,
+      "ledgerId": "MOP-0035",
+      "op": "entity.delete",
+      "contentSha256": "c92678fe064f40359b983aae2653ec32bc3c0782f1c8c3e8750e52ce4b23c075",
+      "entityId": "vena.prop.B1.0.2.5",
+      "cascade": true
+    },
+    {
+      "sequence": 36,
+      "ledgerId": "MOP-0036",
+      "op": "entity.delete",
+      "contentSha256": "fcb03dec342967700ef0314fca98df8db31914053e7c5ccec640921d3e3f50ce",
+      "entityId": "vena.prop.B1.0.2.6",
+      "cascade": true
+    },
+    {
+      "sequence": 37,
+      "ledgerId": "MOP-0037",
+      "op": "entity.delete",
+      "contentSha256": "2fccc3e2c2a35aa0654048d9bc66688460028361598f2698a96cd594bab94ddd",
+      "entityId": "vena.prop.B1.0.2.7",
+      "cascade": true
+    },
+    {
+      "sequence": 38,
+      "ledgerId": "MOP-0038",
+      "op": "entity.delete",
+      "contentSha256": "fefbe1d339affb683687aecea5a96238490f59a5406a9ea3f1a70f29db545288",
+      "entityId": "vena.prop.B1.0.2.8",
+      "cascade": true
+    },
+    {
+      "sequence": 39,
+      "ledgerId": "MOP-0039",
+      "op": "entity.delete",
+      "contentSha256": "5bf60c1933e824b280962c9386bbd4e52fe16195f040aeed027089f8dc71a2c0",
+      "entityId": "vena.prop.B1.0.2.9",
+      "cascade": true
+    },
+    {
+      "sequence": 40,
+      "ledgerId": "MOP-0040",
+      "op": "entity.create",
+      "contentSha256": "a92abaa54c07b2b90d37d918722a6bf86222f07faf918f95c6b141104e1c9778",
+      "entityId": "a3.1s.meta.A",
+      "entityType": "design_meta"
+    },
+    {
+      "sequence": 41,
+      "ledgerId": "MOP-0041",
+      "op": "entity.create",
+      "contentSha256": "bc2ea16e6c6e60f14e7a780ad1eca49de8e42680fa0948b3fe8729ccaba88040",
+      "entityId": "a3.1s.program.experience.A",
+      "entityType": "program_requirement"
+    },
+    {
+      "sequence": 42,
+      "ledgerId": "MOP-0042",
+      "op": "entity.create",
+      "contentSha256": "be76cf9068f8206dcaeafa4dec1bc3001da5e425a7cf7de49b4ee91d1e2108c7",
+      "entityId": "a3.1s.program.lightfood.A",
+      "entityType": "program_requirement"
+    },
+    {
+      "sequence": 43,
+      "ledgerId": "MOP-0043",
+      "op": "entity.create",
+      "contentSha256": "77eaa71c680a46edac4097d3c459a69faaf156e727918139e2554eeca7755862",
+      "entityId": "a3.1s.program.retail.A",
+      "entityType": "program_requirement"
+    },
+    {
+      "sequence": 44,
+      "ledgerId": "MOP-0044",
+      "op": "entity.create",
+      "contentSha256": "f4cfa4a760655aa7362fcba292bc90a11d37b9294759f7277c9bce5278b7f1b3",
+      "entityId": "a3.1s.program.welcome.A",
+      "entityType": "program_requirement"
+    },
+    {
+      "sequence": 45,
+      "ledgerId": "MOP-0045",
+      "op": "entity.create",
+      "contentSha256": "58e4a42b20d1c443e81193157d68c46563affefe3c746227ea66bf8d12477c04",
+      "entityId": "a3.1s.program.circulation.A",
+      "entityType": "program_requirement"
+    },
+    {
+      "sequence": 46,
+      "ledgerId": "MOP-0046",
+      "op": "constraint.add",
+      "contentSha256": "bdf24b942648af13333fc14da4101271154752eefb19f98c6d5c366e44e9c1d8",
+      "constraintId": "a3.1s.constraint.program-coverage.A",
+      "constraintKind": "program_coverage"
+    },
+    {
+      "sequence": 47,
+      "ledgerId": "MOP-0047",
+      "op": "constraint.add",
+      "contentSha256": "48d98abf9b8b980c6018f723a3d48b94a2b19673ae10cd1492e91c03e11448b5",
+      "constraintId": "a3.1s.constraint.zone-within-space.A",
+      "constraintKind": "zone_within_space"
+    },
+    {
+      "sequence": 48,
+      "ledgerId": "MOP-0048",
+      "op": "constraint.add",
+      "contentSha256": "48186fc92628c807d94b2e502dff61d05e7b5403dd64c34b8c574fc5ea2828c3",
+      "constraintId": "a3.1s.constraint.zone-non-overlap.A",
+      "constraintKind": "zone_non_overlap"
+    },
+    {
+      "sequence": 49,
+      "ledgerId": "MOP-0049",
+      "op": "constraint.add",
+      "contentSha256": "339b798e72f1ae77c29814bf46e7828ac92c08940c09b9f8d023a51bb4d767d2",
+      "constraintId": "a3.1s.constraint.prop-within-space.A",
+      "constraintKind": "prop_within_space"
+    },
+    {
+      "sequence": 50,
+      "ledgerId": "MOP-0050",
+      "op": "constraint.add",
+      "contentSha256": "1fc8774c1b18c7933f17902cd0bbf571a0b0269d453bdbec0e85a9347165a514",
+      "constraintId": "a3.1s.constraint.prop-non-overlap.A",
+      "constraintKind": "prop_non_overlap"
+    },
+    {
+      "sequence": 51,
+      "ledgerId": "MOP-0051",
+      "op": "constraint.add",
+      "contentSha256": "3fcadab1cb0ee9cee7eff52efcad689bd2ec20952ce983d12f384840fbca7201",
+      "constraintId": "a3.1s.constraint.entrance-clearance.A",
+      "constraintKind": "entrance_clearance"
+    },
+    {
+      "sequence": 52,
+      "ledgerId": "MOP-0052",
+      "op": "constraint.add",
+      "contentSha256": "e45849ede383b442cc0edab7bf89c4eb56cd9a7de05721a00c3382be2384e6a5",
+      "constraintId": "a3.1s.constraint.circulation-min-width.A",
+      "constraintKind": "circulation_min_width"
+    },
+    {
+      "sequence": 53,
+      "ledgerId": "MOP-0053",
+      "op": "entity.create",
+      "contentSha256": "4afaec862bcf7d7865ed56b9142073306d755e3e43c70bc6491eee7a5eb63092",
+      "entityId": "a3.1s.zone.experience.A",
+      "entityType": "zone"
+    },
+    {
+      "sequence": 54,
+      "ledgerId": "MOP-0054",
+      "op": "relation.add",
+      "contentSha256": "e842ad5d713be3ea3fc26e2d81e7c847ff3d9e2e6846b49b90c39dfc227f6851",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.0"
+    },
+    {
+      "sequence": 55,
+      "ledgerId": "MOP-0055",
+      "op": "relation.add",
+      "contentSha256": "f7e4ec85213923e006d19d68ee3669961f0e24473c2e80ea0db19f55ea996e24",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "implements",
+      "to": "a3.1s.program.experience.A"
+    },
+    {
+      "sequence": 56,
+      "ledgerId": "MOP-0056",
+      "op": "entity.create",
+      "contentSha256": "4a1d1e84dd805af6a9e9cf82f73164dfa174da3fea76029d2166ab68a2a1e628",
+      "entityId": "a3.1s.zone.welcome.A",
+      "entityType": "zone"
+    },
+    {
+      "sequence": 57,
+      "ledgerId": "MOP-0057",
+      "op": "relation.add",
+      "contentSha256": "5cb8a94ad10da7b03db99cad3d3acc0f1a0985785a96077de7c23253165ef644",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.0"
+    },
+    {
+      "sequence": 58,
+      "ledgerId": "MOP-0058",
+      "op": "relation.add",
+      "contentSha256": "91d54890e020c58bcf3c85261d1085d5cab2002601f2257e4767e129687518cd",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "implements",
+      "to": "a3.1s.program.welcome.A"
+    },
+    {
+      "sequence": 59,
+      "ledgerId": "MOP-0059",
+      "op": "entity.create",
+      "contentSha256": "6aeaff7173166bc45ea47571a96338559e3f52b15843b233a6c3a1ca4e58ea3c",
+      "entityId": "a3.1s.zone.lightfood.A",
+      "entityType": "zone"
+    },
+    {
+      "sequence": 60,
+      "ledgerId": "MOP-0060",
+      "op": "relation.add",
+      "contentSha256": "669386ad72013842abb507522b0ae64fc520764d98b568211c5f7f67692b3e2a",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.2"
+    },
+    {
+      "sequence": 61,
+      "ledgerId": "MOP-0061",
+      "op": "relation.add",
+      "contentSha256": "01485a6ba06562e36017cfc4fb3b4375c7c2440b9bd87503e920f2c88bc72cf7",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "implements",
+      "to": "a3.1s.program.lightfood.A"
+    },
+    {
+      "sequence": 62,
+      "ledgerId": "MOP-0062",
+      "op": "entity.create",
+      "contentSha256": "dc48b2b14d2f1cbc6f41db52acb24d4217432cff0dc0e8d8dd09760175ce32cb",
+      "entityId": "a3.1s.zone.retail.A",
+      "entityType": "zone"
+    },
+    {
+      "sequence": 63,
+      "ledgerId": "MOP-0063",
+      "op": "relation.add",
+      "contentSha256": "49bdf05d9e9a14186a050b092bd3065339d4dd0f70b7cce6290b3f549db2b130",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.2"
+    },
+    {
+      "sequence": 64,
+      "ledgerId": "MOP-0064",
+      "op": "relation.add",
+      "contentSha256": "9a5977d1a89dfa5d419844b4ff511fcae79c402661680b167098ddfdae09b4e7",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "implements",
+      "to": "a3.1s.program.retail.A"
+    },
+    {
+      "sequence": 65,
+      "ledgerId": "MOP-0065",
+      "op": "entity.create",
+      "contentSha256": "704b79b4915522dee6de05f48a3e91373a5e394ea75d68e0dd7affa520d2dd9e",
+      "entityId": "a3.1s.zone.circulation.A",
+      "entityType": "zone"
+    },
+    {
+      "sequence": 66,
+      "ledgerId": "MOP-0066",
+      "op": "relation.add",
+      "contentSha256": "a1b1c00ce55189418ab990e4373c74983005109e0f6ae95538e2dc0a0fb2d39d",
+      "from": "a3.1s.zone.circulation.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.1"
+    },
+    {
+      "sequence": 67,
+      "ledgerId": "MOP-0067",
+      "op": "relation.add",
+      "contentSha256": "ab5914f56e16d0dde9cb1e34da894a9ee704699b8eb332a0ab6451ca5001b311",
+      "from": "a3.1s.zone.circulation.A",
+      "kind": "implements",
+      "to": "a3.1s.program.circulation.A"
+    },
+    {
+      "sequence": 68,
+      "ledgerId": "MOP-0068",
+      "op": "entity.create",
+      "contentSha256": "c29a315238ba17aa6dbc0644d193520bcfaa89f69c6e5e1cbb9ab54ba39120d5",
+      "entityId": "a3.1s.prop.A.exp.table.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 69,
+      "ledgerId": "MOP-0069",
+      "op": "relation.add",
+      "contentSha256": "c5da583622abcfcc30725537f1c67e117786587c917be4ea5e8f6533efb8bb50",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.table.01"
+    },
+    {
+      "sequence": 70,
+      "ledgerId": "MOP-0070",
+      "op": "relation.add",
+      "contentSha256": "a605fa9fe91d5b1608fcd4a017e290124cb7a7b110572d75bfcbac2d7f853c8f",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.table.01"
+    },
+    {
+      "sequence": 71,
+      "ledgerId": "MOP-0071",
+      "op": "entity.create",
+      "contentSha256": "f6d419e24651921c7935d7b8e6a63a0cb45fd038ce02e854cfa9c5411dd1e8d9",
+      "entityId": "a3.1s.prop.A.exp.table.02",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 72,
+      "ledgerId": "MOP-0072",
+      "op": "relation.add",
+      "contentSha256": "9fa7dd747480ed21f8823aa551497d3c747c30c6035351d4c828f26cfe5be92f",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.table.02"
+    },
+    {
+      "sequence": 73,
+      "ledgerId": "MOP-0073",
+      "op": "relation.add",
+      "contentSha256": "51d142260b66a0777905af2ed393537c0ba7eba84801b1fc2e7098abe1de4afc",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.table.02"
+    },
+    {
+      "sequence": 74,
+      "ledgerId": "MOP-0074",
+      "op": "entity.create",
+      "contentSha256": "9b10357fd7810932308e465b29ce94f2ba20bc88a5c97b9e816e20a52bd90cb6",
+      "entityId": "a3.1s.prop.A.exp.chair.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 75,
+      "ledgerId": "MOP-0075",
+      "op": "relation.add",
+      "contentSha256": "85e4329ec9d99c8ec18cb476f3cb3c3c6fab4894775a0ab082f8b0a30fbb1fec",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.01"
+    },
+    {
+      "sequence": 76,
+      "ledgerId": "MOP-0076",
+      "op": "relation.add",
+      "contentSha256": "939e7c2b55390122faf0a2cacf68fd709efe2c3fbaedc035859987f7c7d4a0c8",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.01"
+    },
+    {
+      "sequence": 77,
+      "ledgerId": "MOP-0077",
+      "op": "entity.create",
+      "contentSha256": "c6d18bc8a9aab7ac7962b0228c17245f8468a36cf4deaecb668979bc7af4009a",
+      "entityId": "a3.1s.prop.A.exp.chair.02",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 78,
+      "ledgerId": "MOP-0078",
+      "op": "relation.add",
+      "contentSha256": "433131410ce710c8987e6ccce9a91417d0d2aaef4968b6991757523f1a115604",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.02"
+    },
+    {
+      "sequence": 79,
+      "ledgerId": "MOP-0079",
+      "op": "relation.add",
+      "contentSha256": "8654006dd2332cc92cfe13e1e72190afd45fec98c2bb841f4b1c09f8d9bec2ae",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.02"
+    },
+    {
+      "sequence": 80,
+      "ledgerId": "MOP-0080",
+      "op": "entity.create",
+      "contentSha256": "7b225c65cbf97d7ff2c2d8bcc91791abe5c4e1175748d24cdb3fb6eaf9f2d889",
+      "entityId": "a3.1s.prop.A.exp.chair.03",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 81,
+      "ledgerId": "MOP-0081",
+      "op": "relation.add",
+      "contentSha256": "4ff9ed3d35b042151e03e0893d1fa73a422dc12ea6588a73605a3fa83eda268b",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.03"
+    },
+    {
+      "sequence": 82,
+      "ledgerId": "MOP-0082",
+      "op": "relation.add",
+      "contentSha256": "d0be17676904d1a640aa13cd25840a9bf931cfaf2ad0f64f6bd744b916b5921c",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.03"
+    },
+    {
+      "sequence": 83,
+      "ledgerId": "MOP-0083",
+      "op": "entity.create",
+      "contentSha256": "747c50db54a18ce541ffa47d7e01ed5bc9a6928544718dd06d1cd186a1c52cda",
+      "entityId": "a3.1s.prop.A.exp.chair.04",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 84,
+      "ledgerId": "MOP-0084",
+      "op": "relation.add",
+      "contentSha256": "b02b4d95417035e50bdb822e38b7bde7af1c7994d62829387b98c10c0fe2cbce",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.04"
+    },
+    {
+      "sequence": 85,
+      "ledgerId": "MOP-0085",
+      "op": "relation.add",
+      "contentSha256": "49f43bbdaec4dc51186285400117ec723cb0256592388d675b6b2a41e15d29a0",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.04"
+    },
+    {
+      "sequence": 86,
+      "ledgerId": "MOP-0086",
+      "op": "entity.create",
+      "contentSha256": "ae3b7d849a01c858308abbaf4dc93ee9c6312a707c9361cc38f99dd05943119e",
+      "entityId": "a3.1s.prop.A.exp.chair.05",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 87,
+      "ledgerId": "MOP-0087",
+      "op": "relation.add",
+      "contentSha256": "0de80fd09be03deddc1704c8f9aded546752fdcc85ccfe8c3ea123454b696322",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.05"
+    },
+    {
+      "sequence": 88,
+      "ledgerId": "MOP-0088",
+      "op": "relation.add",
+      "contentSha256": "8d384174a0f20c0d9403a702319699e7a2a5a0ce7f077b3025c302efd27a48fe",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.05"
+    },
+    {
+      "sequence": 89,
+      "ledgerId": "MOP-0089",
+      "op": "entity.create",
+      "contentSha256": "a61b19788e6a2a870f277248141b8b90d0e22fe20292ccf837c18cf80942da25",
+      "entityId": "a3.1s.prop.A.exp.chair.06",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 90,
+      "ledgerId": "MOP-0090",
+      "op": "relation.add",
+      "contentSha256": "500351aac52008eb58b21de7372e4c0183f1938e342d7f87dc585e043d246be6",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.06"
+    },
+    {
+      "sequence": 91,
+      "ledgerId": "MOP-0091",
+      "op": "relation.add",
+      "contentSha256": "f741b8d1be021ebbfc83721563b43ac2f197c3a16e26527cb3c3f9ff34fbf6a5",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.06"
+    },
+    {
+      "sequence": 92,
+      "ledgerId": "MOP-0092",
+      "op": "entity.create",
+      "contentSha256": "4f98db9bccd4f0654cb1f60490433c7e5b294ed6d2f233830da518282b67bec4",
+      "entityId": "a3.1s.prop.A.exp.chair.07",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 93,
+      "ledgerId": "MOP-0093",
+      "op": "relation.add",
+      "contentSha256": "2ad4913b90ca0849617f44f6851e4a5659bd10dcd874c8c0815ee81a8647ab1e",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.07"
+    },
+    {
+      "sequence": 94,
+      "ledgerId": "MOP-0094",
+      "op": "relation.add",
+      "contentSha256": "94ae0bc419f5e8dcd1155c7d2d4ae8afa3f8d5b56220182631e1c8dd508350cf",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.07"
+    },
+    {
+      "sequence": 95,
+      "ledgerId": "MOP-0095",
+      "op": "entity.create",
+      "contentSha256": "e8586239004003911a48b4abe82986a8db0c89a2a0d2fff380dce19df9e78dd2",
+      "entityId": "a3.1s.prop.A.exp.chair.08",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 96,
+      "ledgerId": "MOP-0096",
+      "op": "relation.add",
+      "contentSha256": "893533d31dd418f43d83a3bac0830a3ca17348b3ba3ee5f7170361c21145c0a3",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.08"
+    },
+    {
+      "sequence": 97,
+      "ledgerId": "MOP-0097",
+      "op": "relation.add",
+      "contentSha256": "b9e1f4336fb757edc17801ece6efc27c1d43b31eec434900c6ab9bfaf0db803a",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.08"
+    },
+    {
+      "sequence": 98,
+      "ledgerId": "MOP-0098",
+      "op": "entity.create",
+      "contentSha256": "94078428a097a881f2d60dabf818ee2174a6951941f7ca0ce1e6e009123de542",
+      "entityId": "a3.1s.prop.A.welcome.desk.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 99,
+      "ledgerId": "MOP-0099",
+      "op": "relation.add",
+      "contentSha256": "e66a4d1ac97c9e2cfca38a5a13408f70e1b0fd9d1bf63bfd224b1fd7ba4db411",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.welcome.desk.01"
+    },
+    {
+      "sequence": 100,
+      "ledgerId": "MOP-0100",
+      "op": "relation.add",
+      "contentSha256": "6ea2f7ac34e990c2e37d2620e2dc89b6f1353c7dca1af3fd87699ae38dd67305",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.welcome.desk.01"
+    },
+    {
+      "sequence": 101,
+      "ledgerId": "MOP-0101",
+      "op": "entity.create",
+      "contentSha256": "68d1f766d1e7ac4fdb525581f4010cc3cd705d13c60e15d75e3bbfb39cab12b9",
+      "entityId": "a3.1s.prop.A.welcome.bench.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 102,
+      "ledgerId": "MOP-0102",
+      "op": "relation.add",
+      "contentSha256": "f8cc5e3fde7a02269e3fe9076ed8b9cb39074c6614edaefea6d7c120b4df4cc5",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.welcome.bench.01"
+    },
+    {
+      "sequence": 103,
+      "ledgerId": "MOP-0103",
+      "op": "relation.add",
+      "contentSha256": "26d0206e6918f8d94401dca1a771abf7b3bcff758fbc21603be53617d110b61a",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.welcome.bench.01"
+    },
+    {
+      "sequence": 104,
+      "ledgerId": "MOP-0104",
+      "op": "entity.create",
+      "contentSha256": "a3a15e96d0079e3fbf93f560db453cbc1bbb1b21fcbee502fa59d03b95b6bd4f",
+      "entityId": "a3.1s.prop.A.welcome.bench.02",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 105,
+      "ledgerId": "MOP-0105",
+      "op": "relation.add",
+      "contentSha256": "5bb78c0068faa723306b69175f5f5c6214ce4c0460ae49592e4e4d95614a1390",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.welcome.bench.02"
+    },
+    {
+      "sequence": 106,
+      "ledgerId": "MOP-0106",
+      "op": "relation.add",
+      "contentSha256": "667831d027a8835b964f3dbf92ae426a7806388f6e5682a27f8447ad782539e9",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.welcome.bench.02"
+    },
+    {
+      "sequence": 107,
+      "ledgerId": "MOP-0107",
+      "op": "entity.create",
+      "contentSha256": "87bae525d3da1f8f04a81e5ca0482bce28e64e81b11973335c79f4c5b82cf157",
+      "entityId": "a3.1s.prop.A.lf.table.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 108,
+      "ledgerId": "MOP-0108",
+      "op": "relation.add",
+      "contentSha256": "ce5fab99d138152814f142d98ed3f9bc434890e11b13659c8a17d928b7e02a70",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.01"
+    },
+    {
+      "sequence": 109,
+      "ledgerId": "MOP-0109",
+      "op": "relation.add",
+      "contentSha256": "3c425fdbec5d4f11392b7abb0453e9aeef683caa8ecdb2f23470261d1dd63bf7",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.01"
+    },
+    {
+      "sequence": 110,
+      "ledgerId": "MOP-0110",
+      "op": "entity.create",
+      "contentSha256": "ab13505b6af429399f5be77d3ccd663dd07c3fb14af1d5c4a8b46e8f8b716bfa",
+      "entityId": "a3.1s.prop.A.lf.table.02",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 111,
+      "ledgerId": "MOP-0111",
+      "op": "relation.add",
+      "contentSha256": "b51171b4c75daad8ecbc563c6ca47d56f4fc24fb948cd80c701322cae7c72ce3",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.02"
+    },
+    {
+      "sequence": 112,
+      "ledgerId": "MOP-0112",
+      "op": "relation.add",
+      "contentSha256": "fa019ff5df093d58aeb1f02de4a1b4661f2faf3f0d2717807f7de501fc128faa",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.02"
+    },
+    {
+      "sequence": 113,
+      "ledgerId": "MOP-0113",
+      "op": "entity.create",
+      "contentSha256": "5c8facb7e7094ce49985ce6657c12e6c5b47c3c70d1cc7c15f0961de7b174386",
+      "entityId": "a3.1s.prop.A.lf.table.03",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 114,
+      "ledgerId": "MOP-0114",
+      "op": "relation.add",
+      "contentSha256": "1047b332cc0448f3998cdae2d36e9c5b112150ff2b4d034615cdb4ad5bc15735",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.03"
+    },
+    {
+      "sequence": 115,
+      "ledgerId": "MOP-0115",
+      "op": "relation.add",
+      "contentSha256": "5c3304e9c4c1b98531a3c405989cabd5e773d53c5fe0195954216290e39ca83c",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.03"
+    },
+    {
+      "sequence": 116,
+      "ledgerId": "MOP-0116",
+      "op": "entity.create",
+      "contentSha256": "7e893b56ed640cb27e3952b76088afc64606589ba382276701fdc64de6a5c91f",
+      "entityId": "a3.1s.prop.A.lf.table.04",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 117,
+      "ledgerId": "MOP-0117",
+      "op": "relation.add",
+      "contentSha256": "802f295baae93e1b609e95390cce678989643205798a3963c89f8ed55238a427",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.04"
+    },
+    {
+      "sequence": 118,
+      "ledgerId": "MOP-0118",
+      "op": "relation.add",
+      "contentSha256": "322f11daa29f30b4ec88e7a49fc02aa0e496f9c8b4738ceaf907a1cc378186c1",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.04"
+    },
+    {
+      "sequence": 119,
+      "ledgerId": "MOP-0119",
+      "op": "entity.create",
+      "contentSha256": "cc15afcd9a3add8e932c0591acef2e21378ad807ede9c6def1f7dcc582ac5e7c",
+      "entityId": "a3.1s.prop.A.lf.chair.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 120,
+      "ledgerId": "MOP-0120",
+      "op": "relation.add",
+      "contentSha256": "6ccd10f1a22fb31cb1581e96c4ba2064c4350d1bff9cc0140222084fb2bbce43",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.01"
+    },
+    {
+      "sequence": 121,
+      "ledgerId": "MOP-0121",
+      "op": "relation.add",
+      "contentSha256": "9036675a5b5870ec1c36d4781bc6b354de0bdbee8f3325dc345caa447a3dd22e",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.01"
+    },
+    {
+      "sequence": 122,
+      "ledgerId": "MOP-0122",
+      "op": "entity.create",
+      "contentSha256": "6f498c414e70be4f8d66a8a87fb269ed66ee5bdf85d9bc03092d1f7cb47dda1b",
+      "entityId": "a3.1s.prop.A.lf.chair.02",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 123,
+      "ledgerId": "MOP-0123",
+      "op": "relation.add",
+      "contentSha256": "a8b44689b0e12365e5b2717fcd6056044a7bc2ce4c42f15f63cbef5dea355aaf",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.02"
+    },
+    {
+      "sequence": 124,
+      "ledgerId": "MOP-0124",
+      "op": "relation.add",
+      "contentSha256": "43083be299a78955f6308b0f7b58f9d1f3f3b3b261057ce983663f90156a0b69",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.02"
+    },
+    {
+      "sequence": 125,
+      "ledgerId": "MOP-0125",
+      "op": "entity.create",
+      "contentSha256": "3eea0228eec248bdaa628864c95fcea4ebc6b5a30a8804b3f50b5674c3b92af5",
+      "entityId": "a3.1s.prop.A.lf.chair.03",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 126,
+      "ledgerId": "MOP-0126",
+      "op": "relation.add",
+      "contentSha256": "f01a6be32e5b91b64735e76440584e6bfe15b0d67608ee7d60231ab367f7048c",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.03"
+    },
+    {
+      "sequence": 127,
+      "ledgerId": "MOP-0127",
+      "op": "relation.add",
+      "contentSha256": "602b79ab72f1bb1207197bc64bbd98a3ca0472f856a7aa7d4de5af20e41edc9e",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.03"
+    },
+    {
+      "sequence": 128,
+      "ledgerId": "MOP-0128",
+      "op": "entity.create",
+      "contentSha256": "202a2773aea868128f9bb2d29351c8e2c619a4dab045a83f82f8c93fe86431de",
+      "entityId": "a3.1s.prop.A.lf.chair.04",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 129,
+      "ledgerId": "MOP-0129",
+      "op": "relation.add",
+      "contentSha256": "474fb3e2273a631d5cd85c2178b53e0b6963b06cabbcd55e5acfb3719f662393",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.04"
+    },
+    {
+      "sequence": 130,
+      "ledgerId": "MOP-0130",
+      "op": "relation.add",
+      "contentSha256": "667c15030ea23eef20f87f2c4e32661cb145b0e8aae4cf485c4b14ca0c3e6f96",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.04"
+    },
+    {
+      "sequence": 131,
+      "ledgerId": "MOP-0131",
+      "op": "entity.create",
+      "contentSha256": "26dae6f93c6d47b4156d60927f55d256a62460da1a635c5f73b3bd16a7e2dd77",
+      "entityId": "a3.1s.prop.A.lf.chair.05",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 132,
+      "ledgerId": "MOP-0132",
+      "op": "relation.add",
+      "contentSha256": "d929aa74a0b5a3d9339ff4d74e45850ca2cba006b3dad6c5bf67a063074bea23",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.05"
+    },
+    {
+      "sequence": 133,
+      "ledgerId": "MOP-0133",
+      "op": "relation.add",
+      "contentSha256": "370912cb3200437fc9ef94e0eb612cff22e0dfea16910cb2c3f3e4eca293764e",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.05"
+    },
+    {
+      "sequence": 134,
+      "ledgerId": "MOP-0134",
+      "op": "entity.create",
+      "contentSha256": "e5c7539cd5e881b385e50e13e8f6689857dcd5fea383c20d6580c2d7dd3635a7",
+      "entityId": "a3.1s.prop.A.lf.chair.06",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 135,
+      "ledgerId": "MOP-0135",
+      "op": "relation.add",
+      "contentSha256": "2e5adf5ddad4ef55c62b38f443785fe203d1faa03dcdcb545459fa5f862f249c",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.06"
+    },
+    {
+      "sequence": 136,
+      "ledgerId": "MOP-0136",
+      "op": "relation.add",
+      "contentSha256": "7db40ccb081a1b3e6240fd4d90aadf7efbba10107d89eac4e1b7923874b7853e",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.06"
+    },
+    {
+      "sequence": 137,
+      "ledgerId": "MOP-0137",
+      "op": "entity.create",
+      "contentSha256": "d29e950b3dff5398da09601bef74b9b7644bba4c3884220726fc386ef1fa566e",
+      "entityId": "a3.1s.prop.A.lf.chair.07",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 138,
+      "ledgerId": "MOP-0138",
+      "op": "relation.add",
+      "contentSha256": "f589aa4487cc742b45b765dad856be9c57a24608163592abc631f1dd6f1fddbb",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.07"
+    },
+    {
+      "sequence": 139,
+      "ledgerId": "MOP-0139",
+      "op": "relation.add",
+      "contentSha256": "a23f51fc93b052e36921d268a82958ee626adee36e702468a4da03f92d357105",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.07"
+    },
+    {
+      "sequence": 140,
+      "ledgerId": "MOP-0140",
+      "op": "entity.create",
+      "contentSha256": "4ca21f7b70b7dce7e37ec1ee1b6325e72350faae9ff573aa3042e912a564122d",
+      "entityId": "a3.1s.prop.A.lf.chair.08",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 141,
+      "ledgerId": "MOP-0141",
+      "op": "relation.add",
+      "contentSha256": "d706da3e1e1b29c5189044817d72f1ed394e8d5f00e2af516210eeb3b63a8344",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.08"
+    },
+    {
+      "sequence": 142,
+      "ledgerId": "MOP-0142",
+      "op": "relation.add",
+      "contentSha256": "8c1e7acf4ec703f9aac5a184f47a40653ebe7745e901f68536f2872a73773c05",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.08"
+    },
+    {
+      "sequence": 143,
+      "ledgerId": "MOP-0143",
+      "op": "entity.create",
+      "contentSha256": "409a2086d762957afae4d70946be4321214956a9b0b51f7196a3a71ca08a95df",
+      "entityId": "a3.1s.prop.A.lf.chair.09",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 144,
+      "ledgerId": "MOP-0144",
+      "op": "relation.add",
+      "contentSha256": "855200d556246c920e1de1758540c59ee4396d41df67070de0df4bc0d68a49a6",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.09"
+    },
+    {
+      "sequence": 145,
+      "ledgerId": "MOP-0145",
+      "op": "relation.add",
+      "contentSha256": "2b00d2a71467b5a69fa6c6ee47ab6ab84075cef21b031ccc91a321d1f4c76220",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.09"
+    },
+    {
+      "sequence": 146,
+      "ledgerId": "MOP-0146",
+      "op": "entity.create",
+      "contentSha256": "33a640e394d0891b9046e1ba61225fd1aff9592de2d2446686dee0fcd0a6580d",
+      "entityId": "a3.1s.prop.A.lf.chair.10",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 147,
+      "ledgerId": "MOP-0147",
+      "op": "relation.add",
+      "contentSha256": "24ab59aa929ec7ba5170aa3841bd17a225b9ef2e94f304eb9baf179935a6f9d0",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.10"
+    },
+    {
+      "sequence": 148,
+      "ledgerId": "MOP-0148",
+      "op": "relation.add",
+      "contentSha256": "22c4f467f4735117e54cb470f492b715cfb352127a10e060b7ffa6ec5f40889d",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.10"
+    },
+    {
+      "sequence": 149,
+      "ledgerId": "MOP-0149",
+      "op": "entity.create",
+      "contentSha256": "a30ff783a6d9d414ec2ffade56e9ecef35fc4a0ed53b480c92c128ea2e25a2e4",
+      "entityId": "a3.1s.prop.A.lf.chair.11",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 150,
+      "ledgerId": "MOP-0150",
+      "op": "relation.add",
+      "contentSha256": "ddd8d5f5bb7c8a20d5ef4fb9749e352d56cd5a1ea3c2e70a71c0842499b03c29",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.11"
+    },
+    {
+      "sequence": 151,
+      "ledgerId": "MOP-0151",
+      "op": "relation.add",
+      "contentSha256": "1a6d724bd3d743256a2f0c3d43a6b8fff6f02f716c33eadb9097d9cc979694c1",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.11"
+    },
+    {
+      "sequence": 152,
+      "ledgerId": "MOP-0152",
+      "op": "entity.create",
+      "contentSha256": "2f1ddb8032b2704c038f83a6374a0c5e8155455b58c9012e778554a51da987f0",
+      "entityId": "a3.1s.prop.A.lf.chair.12",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 153,
+      "ledgerId": "MOP-0153",
+      "op": "relation.add",
+      "contentSha256": "8f55677d63425030ab505792fe53c8877e2680c07db203e580c726fb2bedbb01",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.12"
+    },
+    {
+      "sequence": 154,
+      "ledgerId": "MOP-0154",
+      "op": "relation.add",
+      "contentSha256": "4f1a4df3e701e0a83f5e3285b61d1dd1c2060f650a16a4c372073bd50b39730c",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.12"
+    },
+    {
+      "sequence": 155,
+      "ledgerId": "MOP-0155",
+      "op": "entity.create",
+      "contentSha256": "34d1ce35266609e4c66085e94f1c29489778a150d92a7816250d775607dc271e",
+      "entityId": "a3.1s.prop.A.retail.show.01",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 156,
+      "ledgerId": "MOP-0156",
+      "op": "relation.add",
+      "contentSha256": "02f4da55d29c2734c14db67bf654d5c8c28e285ed7b57ea20229f165e710eb92",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.01"
+    },
+    {
+      "sequence": 157,
+      "ledgerId": "MOP-0157",
+      "op": "relation.add",
+      "contentSha256": "4de55740930af4de3601dec6b07c76d79401757cecaca6d62ba7bbcc07b994bb",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.01"
+    },
+    {
+      "sequence": 158,
+      "ledgerId": "MOP-0158",
+      "op": "entity.create",
+      "contentSha256": "216136f8a320a55631615386d8c05105cc3f7926e5be5d6e012169629774a4e6",
+      "entityId": "a3.1s.prop.A.retail.show.02",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 159,
+      "ledgerId": "MOP-0159",
+      "op": "relation.add",
+      "contentSha256": "a1d4e31fc2e70b83788e7f189860398f33baf32877d740e28bf0f654831e5914",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.02"
+    },
+    {
+      "sequence": 160,
+      "ledgerId": "MOP-0160",
+      "op": "relation.add",
+      "contentSha256": "aeaab1c5538a2bafc4f3f40f264dba0e3823b51603850aefcbe7716e984f809f",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.02"
+    },
+    {
+      "sequence": 161,
+      "ledgerId": "MOP-0161",
+      "op": "entity.create",
+      "contentSha256": "66477af2e7b0ed635c02540a9dec53294c0193666694804ced6518043dedc284",
+      "entityId": "a3.1s.prop.A.retail.show.03",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 162,
+      "ledgerId": "MOP-0162",
+      "op": "relation.add",
+      "contentSha256": "b279b6369ced7140db17cda86e44ea7fc8cd96b6d064a1c1d5f566407e04bc28",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.03"
+    },
+    {
+      "sequence": 163,
+      "ledgerId": "MOP-0163",
+      "op": "relation.add",
+      "contentSha256": "a47c5d77a786a6fd7cb57cd0779fc4cd48011192166c376d60a888330eed6833",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.03"
+    },
+    {
+      "sequence": 164,
+      "ledgerId": "MOP-0164",
+      "op": "entity.create",
+      "contentSha256": "e3a65479a9c5d17e28ec7faad535fc63dea4be5859aefe3f31f16b1ba21ddeb4",
+      "entityId": "a3.1s.prop.A.retail.show.04",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 165,
+      "ledgerId": "MOP-0165",
+      "op": "relation.add",
+      "contentSha256": "af95e962c862e4e6a9773430075d2014d1ba62729c3cd66eef0641692d93eb9e",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.04"
+    },
+    {
+      "sequence": 166,
+      "ledgerId": "MOP-0166",
+      "op": "relation.add",
+      "contentSha256": "edb4ade609baba5f8c6614993fb8a454df14bb2e7bf28b1a6dc484eeeb42a5d5",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.04"
+    },
+    {
+      "sequence": 167,
+      "ledgerId": "MOP-0167",
+      "op": "entity.create",
+      "contentSha256": "c65ae831a9752b7033d3d81273b3379520ba95c6564bc4f126aa1d7475f95278",
+      "entityId": "a3.1s.prop.A.retail.show.05",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 168,
+      "ledgerId": "MOP-0168",
+      "op": "relation.add",
+      "contentSha256": "6555165adffbf7a3f139e69ed5bf5ccf372c4b3afdda6a99270eca4d6d5effeb",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.05"
+    },
+    {
+      "sequence": 169,
+      "ledgerId": "MOP-0169",
+      "op": "relation.add",
+      "contentSha256": "ba48f2e080f46b868022b8a1389c2940069097604c2c273b45a0b38b75e7e340",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.05"
+    },
+    {
+      "sequence": 170,
+      "ledgerId": "MOP-0170",
+      "op": "entity.create",
+      "contentSha256": "57c8e2a0bf97547839881ebf23c9600bfcd1fd9e75eff447b90946a2e73236ca",
+      "entityId": "a3.1s.prop.A.retail.show.06",
+      "entityType": "prop"
+    },
+    {
+      "sequence": 171,
+      "ledgerId": "MOP-0171",
+      "op": "relation.add",
+      "contentSha256": "777d579e2dcb71e49589c9e981c28c775bdbd8e0cb0dfebeeaf61c650f3de601",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.06"
+    },
+    {
+      "sequence": 172,
+      "ledgerId": "MOP-0172",
+      "op": "relation.add",
+      "contentSha256": "e6665c9305c1c1f26095ea04eb5bf820be0771358d5eebcc3af587db6ff7723d",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.06"
+    }
+  ],
+  "note": "MOP ops have no id; ledgerId is a deterministic audit ordinal, not canonical identity."
+}

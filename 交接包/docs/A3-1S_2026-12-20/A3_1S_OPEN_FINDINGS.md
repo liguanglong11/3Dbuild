@@ -1,5 +1,7 @@
 # A3_1S_OPEN_FINDINGS — 未决问题 / 风险 / 人工决定
 
+> **round08 findings-resolution 更新**：本轮审查后的最新状态见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md`。以下旧表保留 round07 视角；F-01 动线规则/F-02 来源已修正，新增 F-06/F-07，状态以 round08 为准。
+
 > 日期：2026-12-20 · 状态：**HARNESS_REPORTED**，等待 ChatGPT 独立审查与 Human 最终决定。
 > `state/findings.jsonl` 是机器可读台账；本文件是给 reviewer 的可读汇总。
 
@@ -8,7 +10,7 @@
 | ID | 严重度* | 问题 | 影响 | 下一步/谁决定 |
 |---|---|---|---|---|
 | **A3-1S-F-01** | 高 | 原数据 room `门洞.宽_m=0.9`，而本轮约束要求入口→主要功能区净宽 ≥1.2m；内部门的**位置**只有旧 viewer `roomDoorSpec` 的推导（x=-38.265，N/S），不是实测。 | `circulation_min_width` 只能 NOT_VERIFIED；按字面 0.9<1.2 无论方案都不通过；改门/墙超出本轮。 | Human 需澄清 1.2m 是否适用于内部门；若适用，需授权实测门位/改门（不能本轮自行改） |
-| **A3-1S-F-02** | 中 | Program 面积/容量目标（experience 34–60、lightfood 25–40、retail 12–30、welcome 10–25、circulation 28–29；8 工位/12 座/8m 展示/4 座）是从 A3 AC-07 的 PROPOSED 假设沿用，**未经业务确认**。 | `program_area_target.*` 与 `capacity_indicators_provisional` 全是 ASSUMPTION_BASED；不能当实际需求满足/容量结论；AC-07 NOT_VERIFIED | Human/运营确认目标；确认前所有方案只是假设下的可行解 |
+| **A3-1S-F-02** | 中 | Program 面积/容量目标（experience 34–60、lightfood 25–40、retail 12–30、welcome 10–25、circulation 28–29；8 工位/12 座/8m 展示/4 座）：**容量下限来自 A3 AC-07；面积区间为 A3-1S 自拟、不在 AC-07**，均未经业务确认（round08 更正）。 | `program_area_target.*` 与 `capacity_indicators_provisional` 全是 ASSUMPTION_BASED；不能当实际需求满足/容量结论；AC-07 NOT_VERIFIED | Human/运营确认目标；确认前所有方案只是假设下的可行解 |
 | **A3-1S-F-03** | 中 | 39 件现有陈设逐件记录为 `not_participating`（0 复用）。方案全部用 35 件新陈设；这是审美/功能选择，不是对旧物实际归属/可用的断言。 | 若 Human 要“最大化复用/保留旧家具”，当前方案需重排；old 39 的 dispositions 已全有但都是“不参与”。成本也没有旧物残值/搬运。 | Human 确认是否接受“全替换”；若需复用，下一轮改 plan 并重新验证 |
 | **A3-1S-F-04** | 中 | 本轮没有调用独立的 LLM planner：设计 intent 是 DeepSeek Harness 自己写定的结构化 plan；没有测自然语言→plan/错误率/模型泛化。 | “AI 原生操作路径”实现并通过工具验证；但“任意模型从 NL 自动完成设计”未验证。 | 下一轮若要 LLM planner，需独立评估（成本/错误/人工复核） |
 | **A3-1S-F-05** | 低-中 | Viewer 只做了 Safari 手工 smoke（页面/HUD/mini-map 正确显示；3D 画面明亮、对比度低）；没有自动 DOM/像素回归。Playwright Chromium 下载没完成；没有安装为依赖。 | 预演数据与 evidence 一致有自动测试；真实 3D 像素级/跨浏览器行为未验证；不能把截图当工程证明。 | 下一轮要不要固定截图/浏览器测试由 Human 决定；当前不要宣称“viewer 已完成验收” |
@@ -51,3 +53,20 @@
 - 没有 hard FAIL；所有 hard gate 均可被负向测试触发（不绕过）。
 
 **状态：HARNESS_REPORTED。下一阶段未授权。**
+
+
+## 6. round08 findings-resolution 状态（最新）
+
+| 项目 | 结果 | 说明 |
+|---|---|---|
+| F-01 operation count | **已修正** → A3-1S-F-06 addressed | 172 真 input ops；211 错在把 cascade relationsRemoved 当 op；测试/ledger |
+| F-02 main route/door | **规则已修正并重算；仍需要 Human / NOT_VERIFIED** → A3-1S-F-01 addressed | 逐路线：A exp PASS，A lf/retail NOTVER；B lf/retail PASS，B exp NOTVER；0.9m门不可绕行 |
+| F-03 assumptions | **状态/来源已修正；需 Human 确认** → A3-1S-F-02 addressed | 面积区间为A3-1S自拟、AC-07仅容量下限；area targets永ASSUMPTION_BASED当前 |
+| F-04 old assets | **逐件分类已补；是否复用需 Human** → A3-1S-F-03 addressed | 23 REUSABLE候选/0 NOT_REUSABLE/16 INSUFFICIENT_DATA；设计未改 |
+| A3-1S-F-04 | open | 未用独立LLM planner（未在本轮范围） |
+| A3-1S-F-05 | open | Viewer仅手测smoke；本轮未新增自动像素/浏览器测试或新预览 |
+| A3-1S-F-07 | open (new) | 旧书架/接待台/壁灯的参数与规则表尺寸矛盾；已归入 INSUFFICIENT_DATA，待数据拥有者确认 |
+| ChatGPT/Human review | NOT DONE | 不设 CHATGPT_REVIEWED/HUMAN_ACCEPTED；无“已验证关闭”项 |
+
+- tests: 91/91 pass（原86+新5）；原59/27未修改继续通过。
+- 数据保护：旧 JSON sha 69c7…7566 未变；原工作区469 dirty未动。

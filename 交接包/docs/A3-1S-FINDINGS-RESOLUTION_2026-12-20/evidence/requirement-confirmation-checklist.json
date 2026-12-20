@@ -1,0 +1,213 @@
+{
+  "schema": "a3-1s-requirement-confirmation-checklist/1",
+  "status": "UNCONFIRMED",
+  "humanConfirmed": false,
+  "source": "Generated from option-a plan (A/B program numbers identical); not a requirement approval",
+  "summary": {
+    "programAreaTargetsFromA31S": true,
+    "capacityMinimaFromA3AC07": true,
+    "humanConfirmed": false
+  },
+  "items": [
+    {
+      "id": "RC-00",
+      "kind": "source",
+      "question": "是否确认 A3-1S 的面积目标为自拟假设？",
+      "proposed": "当前 area targets 34–60/25–40/12–30/10–25/28–29 m² 不在 A3 Assessment AC-07 中；AC-07 只给出4项容量下限。",
+      "source": "A3-1S authored; A3 Assessment AC-07 only capacity minima",
+      "humanConfirmed": false,
+      "needs": "Human acknowledge corrected provenance and confirm/replace area targets"
+    },
+    {
+      "id": "RC-01",
+      "kind": "area",
+      "program": "experience",
+      "proposed": {
+        "min_m2": 34,
+        "target_m2": 45,
+        "max_m2": 60
+      },
+      "source": "A3-1S-authored provisional plan assumption; NOT in A3 Assessment AC-07; not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace area target"
+    },
+    {
+      "id": "RC-02",
+      "kind": "capacity",
+      "program": "experience",
+      "proposed": {
+        "metric": "workstations",
+        "min": 8,
+        "unit": "seat",
+        "counting": "each 椅子 in an experience zone = 1 workstation"
+      },
+      "source": "A3 Assessment AC-07 PROPOSED (capacity minimum only); not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace capacity target and counting convention"
+    },
+    {
+      "id": "RC-03",
+      "kind": "area",
+      "program": "lightfood",
+      "proposed": {
+        "min_m2": 25,
+        "target_m2": 31,
+        "max_m2": 40
+      },
+      "source": "A3-1S-authored provisional plan assumption; NOT in A3 Assessment AC-07; not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace area target"
+    },
+    {
+      "id": "RC-04",
+      "kind": "capacity",
+      "program": "lightfood",
+      "proposed": {
+        "metric": "seats",
+        "min": 12,
+        "unit": "seat",
+        "counting": "seat-equivalent: 椅子/吧椅/扶手椅/凳子=1; 长椅/沙发=2"
+      },
+      "source": "A3 Assessment AC-07 PROPOSED (capacity minimum only); not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace capacity target and counting convention"
+    },
+    {
+      "id": "RC-05",
+      "kind": "area",
+      "program": "retail",
+      "proposed": {
+        "min_m2": 12,
+        "target_m2": 20,
+        "max_m2": 30
+      },
+      "source": "A3-1S-authored provisional plan assumption; NOT in A3 Assessment AC-07; not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace area target"
+    },
+    {
+      "id": "RC-06",
+      "kind": "capacity",
+      "program": "retail",
+      "proposed": {
+        "metric": "display_frontage_m",
+        "min": 8,
+        "unit": "m",
+        "counting": "sum 宽 of 展示柜 and 书架 in retail zones"
+      },
+      "source": "A3 Assessment AC-07 PROPOSED (capacity minimum only); not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace capacity target and counting convention"
+    },
+    {
+      "id": "RC-07",
+      "kind": "area",
+      "program": "welcome",
+      "proposed": {
+        "min_m2": 10,
+        "target_m2": 15,
+        "max_m2": 25
+      },
+      "source": "A3-1S-authored provisional plan assumption; NOT in A3 Assessment AC-07; not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace area target"
+    },
+    {
+      "id": "RC-08",
+      "kind": "capacity",
+      "program": "welcome",
+      "proposed": {
+        "metric": "waiting_seats",
+        "min": 4,
+        "unit": "seat",
+        "counting": "same seat weights, welcome zone only"
+      },
+      "source": "A3 Assessment AC-07 PROPOSED (capacity minimum only); not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace capacity target and counting convention"
+    },
+    {
+      "id": "RC-09",
+      "kind": "area",
+      "program": "circulation",
+      "proposed": {
+        "min_m2": 28,
+        "target_m2": 28.57,
+        "max_m2": 29
+      },
+      "source": "A3-1S-authored provisional plan assumption; NOT in A3 Assessment AC-07; not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace area target"
+    },
+    {
+      "id": "RC-10",
+      "kind": "capacity",
+      "program": "circulation",
+      "proposed": {
+        "metric": null,
+        "min": null,
+        "unit": null,
+        "counting": "not applicable"
+      },
+      "source": "A3-1S provisional plan (no capacity threshold); not Human-confirmed",
+      "humanConfirmed": false,
+      "needs": "Human confirm/replace capacity target and counting convention"
+    },
+    {
+      "id": "RC-20",
+      "kind": "program_set",
+      "question": "5个 program（experience/lightfood/retail/welcome/circulation）是否都是正式必需？",
+      "proposed": {
+        "requiredProgramKeys": [
+          "experience",
+          "lightfood",
+          "retail",
+          "welcome",
+          "circulation"
+        ],
+        "programSetBasis": {
+          "experience": "A3 brief / AC-07",
+          "lightfood": "A3 brief / AC-07",
+          "retail": "A3 brief / AC-07",
+          "welcome": "A3-1S auxiliary planning assumption",
+          "circulation": "A3-1S planning assumption"
+        }
+      },
+      "humanConfirmed": false,
+      "needs": "Human confirm; welcome/circulation are A3-1S auxiliary choices"
+    },
+    {
+      "id": "RC-21",
+      "kind": "budget",
+      "question": "项目预算 B 与可接受成本范围？",
+      "proposed": null,
+      "status": "NOT_PROVIDED",
+      "humanConfirmed": false,
+      "needs": "Human provide budget B; current cost is furniture/soft only"
+    },
+    {
+      "id": "RC-22",
+      "kind": "cost_scope",
+      "question": "是否接受仅家具/软装估算，不含人工/辅材/机电/装修？",
+      "proposed": "asset_registry furniture/soft only; A 31,400–78,000; B 28,000–70,000; old39 reference 19,480–54,900 (not total)",
+      "humanConfirmed": false,
+      "needs": "Human confirm scope and whether full cost is required next"
+    },
+    {
+      "id": "RC-23",
+      "kind": "doors_and_routes",
+      "question": "1.2m 主要路线含内部门洞：接下来如何处置0.9m门洞与缺失的门位实测？",
+      "proposed": "clarified rule applied; cross-room main routes NOT_VERIFIED; no wall/door change authorized",
+      "humanConfirmed": false,
+      "needs": "Human decide: accept 0.9m door as limitation / authorize survey / authorize door change"
+    },
+    {
+      "id": "RC-24",
+      "kind": "asset_reuse",
+      "question": "是否接受39件旧陈设全部 not_participating？是否授权按资产分类继续评审复用？",
+      "proposed": "23 REUSABLE candidate, 0 NOT_REUSABLE, 16 INSUFFICIENT_DATA; no plan change",
+      "humanConfirmed": false,
+      "needs": "Human decision; no reuse applied"
+    }
+  ]
+}

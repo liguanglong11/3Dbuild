@@ -1,4 +1,6 @@
 # A3_1S_COST_AND_QUANTITY — 概念级数量与成本口径
+> **round08 findings-resolution 更新**：旧39逐件分类见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md`（23 REUSABLE候选/0 NOT_REUSABLE/16 INSUFFICIENT_DATA；0 复用未变；没有把“设计未用”当“不能复用”）。成本口径未变；若 Human 批准复用旧长椅2，条件算数每方案 -1,200–3,000 元（未实施，不是节省已实现）。
+
 
 > 证据：`evidence/option-{a,b}/summary.json`（`cost`/metrics）、`evidence/option-{a,b}/plan.json`。
 > 价格来源：`交接包/asset_registry.json` → `单价表.单价`（旧家具/软装估计，**不是报价**；sha 在 build-result）。
@@ -8,7 +10,7 @@
 
 - 只做 **家具/软装采购估算**：`类型 × 数量 × asset_registry 单价 [low, high]`。
 - **不计入**：装修人工、辅材/建材、机电/给排水/暖通、拆除/清运、运输、安装、税、设计费、不可预见费、设备（咖啡机/水槽/冰箱等未在目录内）。
-- 旧 39 件陈设已被本轮 design 明确 `not_participating`（39/39，0 复用），其旧参考价 **19,480–54,900 元** 只是一个旧数据对照；
+- 旧 39 件陈设是设计选择 `not_participating`（39/39，0 复用），**不是 NOT_REUSABLE**；round08 逐件分类见 F04。其旧参考价 **19,480–54,900 元** 只是一个旧数据对照；
   本轮新增 35 件估算 31,400–78,000（A）/ 28,000–70,000（B），**两者不可简单相加、旧价不抵作新增成本**，也不能当项目总价。
 - `asset_registry` 价格表的字段是 [低,高] 区间，静态（没有日期/地区/供应商保证）。每项的 `单价来源` 是同一个表；`是否已验证价格`=**否**（仅内部参考数据的静态估算）。
 - 每项已给 `数量`、`unitLow/unitHigh`、`low/high`、`priced`；未定价项会进 `unpriced`（本次为空）。

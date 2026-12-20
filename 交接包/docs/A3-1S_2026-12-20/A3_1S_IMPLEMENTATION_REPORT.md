@@ -1,6 +1,8 @@
 # A3_1S_IMPLEMENTATION_REPORT — B1 1F 概念设计垂直切片（2026-12-20）
 
-> Round `3DBUILD-20261220-06`（implementation）· 状态 **HARNESS_REPORTED**
+> **2026-12-20 A3-1S-FINDINGS-RESOLUTION（round 08）更正**：本文件是 round07 的初始实现报告。四项审查后的修正与证据见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md`：op 数 172 不应把 39 个 cascade relation removals 加进去（211 是误加）；circulation 改为逐主要路线、门/通道分离（A 10/0/3/7，B 11/0/2/7）；面积区间是 A3-1S 自拟、AC-07 只含容量下限；39 旧陈设已逐件分类。以下旧数字保留为历史；关键处已加更正。
+
+> Round `3DBUILD-20261220-07`（round07 初始 implementation；round06 是未发布首次 build）· 状态 **HARNESS_REPORTED**
 > base commit：`6b73f8577012ae82c5fc7c43230dc3467871cb7e`；固定交付 commit 见 round 06 记录（含本文件的 commit）。
 > 授权：仅 A3-1S — B1 栋一层 146.01 m² 概念设计垂直切片。**不是 A2-1 MCP/Agent API、不是 A2-2 几何、不是施工设计。**
 > **没有**改维纳生产 JSON、469 dirty、旧数据；没有引入 Blender/Manifold/OCCT/IfcOpenShell/Bonsai/MCP/新依赖。
@@ -12,7 +14,7 @@
 
 - 内部门宽度 0.9m < 本轮 1.2m 通行约束（门位置还是旧 viewer 的推导假设）→ 动线只能 NOT_VERIFIED；
 - 入口门扇摆向未知 → 入口 1m 净空是 ASSUMPTION_BASED；
-- 面积/容量目标是 A3 AC-07 的 PROPOSED 假设，尚未 Human 确认；
+- 容量下限来自 A3 AC-07；**面积区间是 A3-1S 自拟**（不在AC-07）；均未 Human 确认（round08 更正）；
 - 人工最终验收尚未发生（本轮只能 HARNESS_REPORTED）。
 
 **建议**：请 ChatGPT 独立审查 + Human 决定是否接受本轮、是否允许下一轮处理门/需求确认。**不能把这个结果当作已自动进入下一阶段。**
@@ -41,11 +43,11 @@
 ### 1.2 实现的大圆环（只 B1 1F）
 
 1. **plan → provenance**：`designPlan(state,'A'/'B')` = 结构化计划（5 programs、5 zones、7 constraints、35 new props，39 dispositions）。
-2. **compile → ops**：每方案 172 ops = 39 delete + 46 entity create（1 meta/5 program/5 zone/35 prop） + 7 constraint add + 80 relation add + 39 relation remove。
+2. **compile → ops**：每方案 **172 input ops** = 39 entity.delete + 46 entity.create（1 meta/5 program/5 zone/35 prop） + 7 constraint.add + 80 relation.add。**`changed.relationsRemoved=39` 是 cascade effect，不是 input op**。
 3. **propose → preview**：在隔离副本上 `applyOps` + `validateProject`；preview 有 previewDigest、scope、ops、predictedRevision。
 4. **approve**：因为 39 deletes 且 >100 ops，preview.requiresApproval=true；build 调 `approve`（actor=self）——**程序审批，不是 Human**。
 5. **commit**：A2 journal/atomic manifest switch/finalize 原机制；A rev=`rev_5e0453…`，B rev=`rev_177a20…`。
-6. **evaluate**：20 checks，9 PASS/0 FAIL/4 NOT_VERIFIED/7 ASSUMPTION_BASED；metrics 派生。
+6. **evaluate**：20 checks。round07 初始：9 PASS/0 FAIL/4 NOT_VERIFIED/7 ASSUMPTION_BASED。**round08 逐路线重算：A 10 PASS/0 FAIL/3 NOT_VERIFIED/7 ASSUMPTION_BASED；B 11/0/2/7**；metrics 派生。
 7. **rollback**：副本中 revert 当前 changeset → 精确回 base rev；审计 changeset kind=revert + reverts。
 8. **preview**：用现有 viewer 生成 A/B HTML（6.4MB each）+ HUD + zone 3D 薄片 + 2D mini-map + compare.html。
 9. **tests**：86 pass（原 59 + 新 27）；`buildA31s` 重跑同 base 得同 revisions/eval。
@@ -66,8 +68,7 @@
 不同：功能分配、场地分配、入口次序、家具布置都不同；不是换色/换 logo。详细见 `A3_1S_DESIGN_A.md` / `A3_1S_DESIGN_B.md`。
 
 **两方案都删除 39 个旧陈设、新增 35 件新陈设；旧陈设 39/39 逐件 `not_participating`（0 复用）**，逐件记录在
-`evidence/option-{a,b}/dispositions.json`。原因是旧 baseline 是通用的引擎 lounge kit（在两房重复同一套），不符合雨林主题/
-新功能；不默认为可保留。**这仍是设计选择，待 Human 接受/改写**（A3-1S-F-03）。
+`evidence/option-{a,b}/dispositions.json`。这是设计选择，**不等于“不能复用”**。round08 逐件分类：REUSABLE 23 / NOT_REUSABLE 0 / INSUFFICIENT_DATA 16（见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md`）；是否复用需 Human。
 
 ## 2. 关键数据/真实性核对
 
@@ -97,7 +98,7 @@
 | AC-12 人工审核 | **NOT_VERIFIED** | ChatGPT/Human 未发生；仅 HARNESS_REPORTED |
 
 **7 PASS / 5 NOT_VERIFIED / 0 FAIL / 0 BLOCKED / 0 NOT_APPLICABLE**。完整逐条说明与证据见 `A3_1S_E2E_TEST_REPORT.md`。
-没有把未实施/未测标成 PASS；`verified_pass_rate=1` 只指 9 PASS/(9 PASS+0 FAIL)，旁边另有 4 NOT_VERIFIED +7 ASSUMPTION_BASED。
+没有把未实施/未测标成 PASS；`verified_pass_rate=1` 只指 PASS/(PASS+FAIL)。round07 初始 9 PASS/4 NOTVER/7 AS；round08 重算 A 10/3/7、B 11/2/7。
 
 ## 4. 测试与原始输出
 

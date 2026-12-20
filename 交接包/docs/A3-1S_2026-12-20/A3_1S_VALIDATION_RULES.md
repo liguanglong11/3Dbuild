@@ -1,5 +1,7 @@
 # A3_1S_VALIDATION_RULES — 确定性空间 / 动线 / 来源规则
 
+> **round08 findings-resolution 更新**：规则/状态以 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F02_ROUTES_AND_DOORS.md`、`A3_1S_F03_REQUIREMENT_CONFIRMATION.md` 为准。主要变化：1.2m 逐主要路线（含路线内部门洞，不自动所有门）；passage 与门洞宽分开；未知门位 NOT_VERIFIED；area 区间是 A3-1S 自拟（AC-07只有容量下限）；所有未确认 area targets 永远 ASSUMPTION_BASED。新 count：A 10 PASS/0 FAIL/3 NOT_VERIFIED/7 ASSUMPTION_BASED；B 11/0/2/7。
+>
 > 实现：`mbp/src/design.mjs` → `evaluateDesign(state)` / `validateDesignProject(state)`；
 > rule snapshot：`mbp/design/a3-1s-rules.json`（来源/哈希见内）；原始结果：`evidence/option-{a,b}/validation.json`。
 > **所有 1.2m/1.0m 是 2026-12-20 本轮产品设计约束，不是消防、无障碍、卫生或任何正式建筑规范。**
@@ -14,7 +16,7 @@
 | `ASSUMPTION_BASED` | 结果在已明确写出的假设/阈值下成立；**不能算 PASS 事实** |
 
 `summary.verified_pass_rate = PASS/(PASS+FAIL)`，**明确排除 NOT_VERIFIED 与 ASSUMPTION_BASED**。它只是"已核实子集"的通过率，
-不能读成"全部通过"。当前方案每套：**PASS 9 / FAIL 0 / NOT_VERIFIED 4 / ASSUMPTION_BASED 7（共 20 checks）**。
+不能读成"全部通过"。round07 初始每套 PASS 9/NOTVER4/ASSUMP7；**round08 逐路线重算：A 10/0/3/7，B 11/0/2/7（各 20 checks）**。
 
 `validateDesignProject` 会把 `severity:'hard' && status:'FAIL'` 变 `design.<checkId>` 错误；`validateProject` 的结果会使
 `propose` 与 `commit` 抛 `E_VALIDATION`。`ASSUMPTION_BASED`/`NOT_VERIFIED` 不阻止提交，但必须在报告里留痕。
@@ -43,12 +45,11 @@
 4. `zone_area_balance`：每 space 的 zone 面积合计 ≤ space area（1e-6 容差）；同时输出 `unassigned_m2` 明细（当前两方案每 space 均 0；总利用率 100%）。
 5. `program_coverage`：`design_meta.attrs.requiredProgramKeys` 的每个 key 都必须有 >0 m² 的 zone；关联必须由 `implements` relation。
 
-### 3.2 程序面积目标（soft / ASSUMPTION_BASED）
-- `program_area_target.<key>`：将 `program_requirement.attrs.areaRequirement` 的 min/target/max 与 zone 面积和比较；**所有 range 是 PROPOSED 假设**，
-  所以在 range 内仍为 `ASSUMPTION_BASED`，不是 PASS。全部方案 5 个 program 都在范围内。
-- `program_area_targets` 是这组假设的总括（soft）。超出只记 FAIL(soft)、不阻止提交——因为阈值未确认；不得当实际需求违约。
-- 面积目标表（A3 Assessment AC-07 的 proposal；不是 Human 确认）：
-  `experience 34–60 (target45)`、`lightfood25–40 (31)`、`retail12–30 (20)`、`welcome10–25 (15)`、`circulation28–29 (28.57)`。
+### 3.2 程序面积/容量目标（soft / ASSUMPTION_BASED；round08 修正）
+- `program_area_target.<key>`：将 `areaRequirement` min/target/max 与 zone 面积和比较。**当前所有 area 区间值是 A3-1S 自拟的 PROPOSED 假设（不在 A3 AC-07）**；AC-07 仅有经验8工位、轻食12座、零售8m展示、入口4座最低容量。
+- 当 `design_meta.humanConfirmed=false`（当前）→ 即使 in_range 也只 `ASSUMPTION_BASED`，**不是 PASS**；outside 也只写 `comparison:'outside_proposed_range'`，**不是正式 FAIL**。`program_area_targets` 同。
+- 未确认字段：`humanConfirmed:false`, `requirementStatus:'PROPOSED_ASSUMPTION'`, `assumptionStatus:'ASSUMPTION_BASED'`, requirement basis=`ASSUMPTION_BASED`；`validateDesignStructure` 禁止 false+non-ASSUMPTION 的组合。
+- 详见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F03_REQUIREMENT_CONFIRMATION.md` 与 `requirement-confirmation-checklist.json`。
 
 ### 3.3 陈设（floor props，hard/derived）
 - 从 `floor` 的 `contains` relations 找 floor props（包含新创建，排除已删的）；不按 id 前缀猜。
@@ -72,34 +73,25 @@
 - `entrance_zone_owner`：入口净空中心必须落在 programKey=`welcome` 的 zone；当前 PASS。
 - 若 `entranceOpeningId` 无效/投影无解 → `entrance_opening_geometry=NOT_VERIFIED`，并继续输出 NOT_VERIFIED 而不猜。
 
-### 3.5 内部门 / 动线（hard but NOT_VERIFIED by data）
+### 3.5 内部门 / 主要路线（round08 规则修正；结果 NOT_VERIFIED）
 
-**数据事实**：每个 room has `门洞.宽_m=0.9,高_m=2.05`；没有位置/连接 ID；旧 viewer 的 `roomDoorSpec(room,rooms)` 用走廊中心夹取：
-- room1 `侧=N, x=-38.265, width=.9`；room2 `侧=S, x=-38.265, width=.9`（**假设，不是现场数据**）。
-- 0.9m < 1.2m：字面通行净宽无法通过内部门。**不是本次设计能修的**；不修改门/墙，也不宣布 1.2m 通过。
+**定义**：主要功能区=`design_meta.attrs.accessProgramKeys`（experience/lightfood/retail）；入口=`vena.opening.0067`，入口房间 room1。主要路线=入口→每个主要功能区；跨空间时按 floor 空间邻接 `room1→corridor→room2`。**1.2m 适用于该主要路线经过的内部门洞；不自动要求所有房间之间的所有门**。完整方法/数据表见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F02_ROUTES_AND_DOORS.md`。
 
-**模型实现**：
-1. floor 矩形合 `isInside`；(0.05m grid，2D)。
-2. 内部边界墙厚 0.08m（viewer 墙厚，旧值）：room1/走廊 y=60.42，走廊/room2 y=62.22，整段阻挡除了 assumed door 0.9m gap；外边界由 floor union 阻挡。
-3. floor obstacle（排除地毯、挂画、壁灯）栅格占位。
-4. 到 blocked 的 chamfer distance（8邻接，pixel step）；`clearance_m = d * 0.05`。
-5. 入口起步：door 净空矩形内所有 free cells；在未占用的栅格上做 **widest-path max-min clearance**。
-6. 对 `accessProgramKeys` 的每个 program：在属于该 program 的 zone 中取 `max(best clearance)`；`bottleneck_width_m=2×clearance`；
-   `reachable_at_1_2 = bottleneck_width>=1.2`。
-7. **整体 `circulation_min_width` = NOT_VERIFIED**，因为内部门位置是上面说的 viewer 推导假设（数据没有）。子项也只是 NOT_VERIFIED。
-   没有把"条件模型可达"写成 PASS，也没有把未验证计入通过率。
+**逐路线检查（A/B 重算）**
 
-**条件模型结果（assumption-based；仅信息量，供合理解释）**
+| | 主路线 | doors（假设位置） | 通道净宽 m | 门宽 m | 状态 |
+|---|---|---:|---:|---:|---|
+| A | experience | 0 | 3.6 | null | PASS |
+| A | lightfood | 2×0.9 | 3.6* | 0.9 | NOT_VERIFIED |
+| A | retail | 2×0.9 | 3.6* | 0.9 | NOT_VERIFIED |
+| B | experience | 2×0.9 | 1.4* | 0.9 | NOT_VERIFIED |
+| B | lightfood | 0 | 1.4 | null | PASS |
+| B | retail | 0 | 1.4 | null | PASS |
 
-| | A 方案 experience | A lightfood | A retail | B experience | B lightfood | B retail |
-|---|---:|---:|---:|---:|---:|---:|
-| 条件瓶颈净宽 m | **3.6** | **0.9** | **0.9** | **0.7** | **1.4** | **1.4** |
-| 条件 ≥1.2? | 是 | 否 | 否 | 否 | 是 | 是 |
-
-- A：room1 内 experience 可达；要走 0.9m 内部门去 room2 的轻食/零售 → 不达 1.2。
-- B：room1 内轻食/零售可达（≥1.2）；experience 在 room2 / 经内部门 → 0.7 不达。
-- 所有 program 在"any free route"（不计净宽）都有路径，但**净宽要求和门位假设不能算通过**。如果 Human 把 1.2 约束只适用于走廊/无门洞段，需明确变更本规则；如果要求内门也 ≥1.2m，则两方案都不能通过，需变更门/墙才可以。
-
+\* 跨门路线的 passage 是**开敞连接诊断**（房界开敞，隔离通道/家具瓶颈；不是完整有效路线）。`door_clear_width_m` 独立；`width_with_assumed_doors_m` 保留旧栅格（B exp0.7，栅格保守）；`combined_width_under_assumed_door_geometry_m=min(passage,door)=0.9` 只作条件。
+**0.9m 门洞不能靠绕行/栅格/开敞诊断被视为满足1.2。** 门位来自 viewer roomDoorSpec heuristic，不在数据 → 跨门路线 **NOT_VERIFIED**；即使把门宽临时改1.5，位置假设仍让路线 NOT_VERIFIED。整体 `circulation_min_width` A/B 都是 **NOT_VERIFIED**（A PASS1/2NOTVER；B PASS2/1NOTVER）。同室、无门且通道≥1.2 才是 PASS；同室且被挡 <1.2 是 FAIL（测试覆盖）。
+- `circulation_route.experience/.lightfood/.retail` 为3条逐路线 checks（替代旧 `circulation_model.*`，总20不变）。旧栅格条件值仍在 `circulation_min_width.details.programs` 保留作追踪。
+- `entrance_clearance_1m` 的 swing 假设仍是 ASSUMPTION_BASED；不在此变化。
 ### 3.6 容量指标（`ASSUMPTION_BASED`）
 `capacity_indicators_provisional`（from zone relations `zone_contains_prop`）：
 - seat weights：椅子/吧椅/扶手椅/凳子 1、长椅/沙发 2。
@@ -117,9 +109,9 @@
 
 ## 5. 本轮实际通过/失败列表（A/B 完全相同 except conditional）
 
-- **PASS (9)**：area_space_basis, zone_within_space, zone_non_overlap, zone_area_balance, program_coverage, prop_within_space, prop_non_overlap, entrance_opening_geometry, entrance_zone_owner。
+- **round08 PASS**：area_space_basis, zone_within_space, zone_non_overlap, zone_area_balance, program_coverage, prop_within_space, prop_non_overlap, entrance_opening_geometry, entrance_zone_owner（9）+ 逐路线PASS（A:experience=1；B:lightfood/retail=2）。合计 A10/B11。
 - **FAIL (0)**：无硬失败。（负向测试故意构造越界、重叠、入口占放，均能触发 FAIL/E_VALIDATION。）
-- **NOT_VERIFIED (4)**：circulation_min_width + 3 个 circulation_model.*（soft 子项）。原因：门位/门宽为 viewer 推导假设，且 0.9<1.2。
+- **NOT_VERIFIED（round08）**：整体 circulation_min_width + 跨门 routes（A lightfood/retail 2个；B experience 1个）。原因：门位 viewer 假设，0.9<1.2。
 - **ASSUMPTION_BASED (7)**：5 个 program_area_target + program_area_targets + entrance_clearance_1m（同样还有 1 个 soft capacity metric）。
 - **未编造**：无；missing data 被列为 NOT_VERIFIED/ASSUMPTION_BASED。
 

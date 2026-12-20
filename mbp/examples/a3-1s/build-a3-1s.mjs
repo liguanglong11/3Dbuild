@@ -14,6 +14,8 @@ import { loadState } from '../../src/store.mjs'
 import { propose, approve, commit, revert, readChangesetRecord, readPreviewRecord } from '../../src/ops.mjs'
 import { evaluateDesign, validateDesignProject, getRules, designView } from '../../src/design.mjs'
 import { ACTOR, designPlan, compilePlan, dispositionsFor } from './scenario.mjs'
+import { buildOperationLedger, summarizeChangedEffects } from '../../src/op-ledger.mjs'
+import { buildAssetReuseReview } from './reuse-review.mjs'
 
 export const EVIDENCE_SCHEMA = 'a3-1s-build-evidence/1'
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -64,6 +66,7 @@ export function buildA31s({ evidenceDir = null, tempRoot = null, quiet = false }
 
   // Re-import twice so both options truly start from the same immutable base.
   const opts = {}
+  const designStates = {}
   for (const o of ['A', 'B']) {
     const dir = join(work, `option-${o}.mbp`)
     cpSync(baseDir, dir, { recursive: true })
@@ -71,6 +74,7 @@ export function buildA31s({ evidenceDir = null, tempRoot = null, quiet = false }
     if (before.manifest.revision !== base.manifest.revision) throw new Error('copy base revision mismatch')
     const plan = designPlan(before, o)
     const ops = compilePlan(before, plan)
+    const opLedger = buildOperationLedger(ops)
     const p = propose(dir, { baseRevision: before.manifest.revision, ops, actor: ACTOR, intent: `A3-1S B1 1F concept design option ${o} (proposal; program targets provisional)` })
     let approvalId = null
     if (p.requiresApproval) { const a = approve(dir, { previewId: p.id, approver: ACTOR }); approvalId = a.id }
@@ -79,6 +83,15 @@ export function buildA31s({ evidenceDir = null, tempRoot = null, quiet = false }
     const ev = evaluateDesign(after)
     const changeset = readChangesetRecord(dir, c.changesetId)
     const preview = readPreviewRecord(dir, p.id)
+    const effects = summarizeChangedEffects(c.changed)
+    const operationAccounting = {
+      ledgerTotal: opLedger.total, ledgerByOp: opLedger.byOp, createByType: opLedger.createByType, relationAddByKind: opLedger.relationAddByKind,
+      idsUnique: opLedger.ledgerIdsUnique, contentHashesUnique: opLedger.contentHashesUnique,
+      effects, reconciled: opLedger.total === opLedger.byOpSum,
+      opTypeSum: opLedger.byOp['entity.create'] + opLedger.byOp['entity.delete'] + opLedger.byOp['constraint.add'] + opLedger.byOp['relation.add'],
+      effectsDoubleCountingCheck: 'effects.relationsRemoved are cascade effects of entity.delete, not separate input operations',
+      opsEqualChangesetOps: JSON.stringify(changeset.ops) === JSON.stringify(ops),
+    }
 
     // rollback probe: copy final state, revert this one changeset, verify exact base.
     const rbDir = join(work, `rollback-${o}.mbp`)
@@ -97,11 +110,13 @@ export function buildA31s({ evidenceDir = null, tempRoot = null, quiet = false }
     const summary = {
       optionId: o, title: plan.title, baseRevision: before.manifest.revision, revision: after.manifest.revision,
       changesetId: c.changesetId, previewId: p.id, approvalId, previewRequiredApproval: p.requiresApproval,
-      opsCount: ops.length, changeCounts: { created: c.changed.created.length, updated: c.changed.updated.length, deleted: c.changed.deleted.length, relationsAdded: c.changed.relationsAdded.length, relationsRemoved: c.changed.relationsRemoved.length, constraintsAdded: c.changed.constraintChanges?.filter((x) => x.action === 'add').length || 0 },
+      opsCount: ops.length, operationAccounting,
+      changeCounts: { created: effects.created, updated: effects.updated, deleted: effects.deleted, relationsAdded: effects.relationsAdded, relationsRemoved: effects.relationsRemoved, constraintsAdded: effects.constraintAdds, note: 'changed/diff effects; relationsRemoved includes 39 cascade removals from entity.delete and is NOT an input-op count' },
       eval: ev, metrics: simpleMetrics(ev), cost: { newFurniture: newCost, baselineOldFurnitureReference: oldCost, budget: { amount: null, status: 'NOT_PROVIDED', canJudgeBudgetCompliance: false }, excluded: ['construction labour', 'finishes', 'MEP', 'demolition', 'transport', 'tax', 'contingency', 'equipment not in catalogue'] },
       oldDispositions: dispo, oldIdsAbsentAfter, rollback, changesetIntent: changeset.intent, previewIntent: preview.intent,
     }
     opts[o] = summary
+    designStates[o] = after
     if (evidenceDir) {
       const dirOut = join(evidenceDir, `option-${o.toLowerCase()}`)
       mkdirSync(dirOut, { recursive: true })
@@ -109,6 +124,7 @@ export function buildA31s({ evidenceDir = null, tempRoot = null, quiet = false }
       writeFileSync(join(dirOut, 'dispositions.json'), JSON.stringify(dispo, null, 2) + '\n')
       writeFileSync(join(dirOut, 'summary.json'), JSON.stringify(summary, null, 2) + '\n')
       writeFileSync(join(dirOut, 'plan.json'), JSON.stringify(plan, null, 2) + '\n')
+      writeFileSync(join(dirOut, 'operation-ledger.json'), JSON.stringify(opLedger, null, 2) + '\n')
       if (changeset) writeFileSync(join(dirOut, 'changeset.json'), JSON.stringify(changeset, null, 2) + '\n')
       if (preview) writeFileSync(join(dirOut, 'preview.json'), JSON.stringify(preview, null, 2) + '\n')
       if (approvalId) { const ap = readJson(join(dir, 'runtime', 'approvals', approvalId + '.json')); writeFileSync(join(dirOut, 'approval.json'), JSON.stringify(ap, null, 2) + '\n') }
@@ -139,14 +155,17 @@ export function buildA31s({ evidenceDir = null, tempRoot = null, quiet = false }
     evalSummary: { A: opts.A.eval.summary, B: opts.B.eval.summary },
     cost: { A: opts.A.cost.newFurniture, B: opts.B.cost.newFurniture },
     statement: 'Two genuinely different program allocations: A = room1 experience + welcome, room2 lightfood + retail; B = room2 whole experience, room1 lightfood + retail + welcome. Neither is declared the winner; the comparison is input for Human/ChatGPT review.',
-    limitations: ['program area/capacity targets are assumptions (ASSUMPTION_BASED)', 'circulation is NOT_VERIFIED because interior door positions are viewer assumptions; conditional model at 1.2m is recorded', 'no construction/MEP/compliance cost'],
+    limitations: ['program area/capacity targets are assumptions (ASSUMPTION_BASED)', 'circulation is NOT_VERIFIED because interior door positions are viewer assumptions; door width and passage width are reported separately; 0.9m door < 1.2m and cannot pass', 'no construction/MEP/compliance cost'],
   }
   if (evidenceDir) writeFileSync(join(evidenceDir, 'comparison.json'), JSON.stringify(comparison, null, 2) + '\n')
+
+  const assetReuseReview = buildAssetReuseReview({ baseState: base, states: designStates })
+  if (evidenceDir) writeFileSync(join(evidenceDir, 'asset-reuse-review.json'), JSON.stringify(assetReuseReview, null, 2) + '\n')
 
   const result = {
     schema: EVIDENCE_SCHEMA, generatedAt: new Date().toISOString(), actor: ACTOR, scenarioId: 'B1-1F-rainforest',
     sourceSha256: baseFacts.sourceSha256, baseRevision: base.manifest.revision, base: baseFacts,
-    options: opts, comparison,
+    options: opts, comparison, assetReuseReview,
     checks: { legacy59NotReentered: true, sameBase: comparison.sameBase, oldPropsAbsentAfter: { A: opts.A.oldIdsAbsentAfter, B: opts.B.oldIdsAbsentAfter } },
     files: { evidenceDir: evidenceDir || null, workDir: work },
     limitation: 'The work dir is temporary and not part of the deliverable. Evidence JSONs are the fixed results. MBP store directories can be regenerated by this script.',

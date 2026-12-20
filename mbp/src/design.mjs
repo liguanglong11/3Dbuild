@@ -153,6 +153,8 @@ export function validateDesignStructure(state) {
   if (!Array.isArray(a.requiredProgramKeys) || a.requiredProgramKeys.length === 0) push('design_meta.attrs.requiredProgramKeys', 'must be a non-empty array')
   if (!Array.isArray(a.accessProgramKeys)) push('design_meta.attrs.accessProgramKeys', 'must be an array')
   if (!Array.isArray(a.assumptions)) push('design_meta.attrs.assumptions', 'must be an array')
+  if (typeof a.humanConfirmed !== 'boolean') push('design_meta.attrs.humanConfirmed', 'must be a boolean (false while targets are PROPOSED)')
+  if (typeof a.requirementStatus !== 'string' || !a.requirementStatus) push('design_meta.attrs.requirementStatus', 'must be a non-empty string')
 
   const pkeys = new Set()
   for (const p of v.programs) {
@@ -161,6 +163,12 @@ export function validateDesignStructure(state) {
     else if (pkeys.has(pa.programKey)) push(`program[${p.id}].attrs.programKey`, 'duplicate programKey: ' + pa.programKey)
     else pkeys.add(pa.programKey)
     for (const k of ['label', 'source', 'confidence', 'assumptionStatus']) if (typeof pa[k] !== 'string' || !pa[k]) push(`program[${p.id}].attrs.${k}`, 'must be a non-empty string')
+    if (typeof pa.humanConfirmed !== 'boolean') push(`program[${p.id}].attrs.humanConfirmed`, 'must be a boolean')
+    if (typeof pa.requirementStatus !== 'string' || !pa.requirementStatus) push(`program[${p.id}].attrs.requirementStatus`, 'must be a non-empty string')
+    if (pa.humanConfirmed === false) {
+      if (pa.assumptionStatus !== 'ASSUMPTION_BASED') push(`program[${p.id}].attrs.assumptionStatus`, 'must be ASSUMPTION_BASED while humanConfirmed is false')
+      for (const f of ['areaRequirement', 'capacityRequirement']) if (pa[f] && pa[f].basis !== 'ASSUMPTION_BASED') push(`program[${p.id}].attrs.${f}.basis`, 'must be ASSUMPTION_BASED while humanConfirmed is false')
+    }
     if (!pa.areaRequirement || typeof pa.areaRequirement !== 'object') push(`program[${p.id}].attrs.areaRequirement`, 'required object')
     if (!pa.capacityRequirement || typeof pa.capacityRequirement !== 'object') push(`program[${p.id}].attrs.capacityRequirement`, 'required object')
     if (!Array.isArray(pa.must)) push(`program[${p.id}].attrs.must`, 'required array')
@@ -291,10 +299,14 @@ export function evaluateDesign(state) {
     if (![ar.min_m2, ar.max_m2, ar.target_m2].some((x) => Number.isFinite(x))) continue
     const actual = areaByProgram[key] || 0
     const ok = (ar.min_m2 == null || actual >= ar.min_m2) && (ar.max_m2 == null || actual <= ar.max_m2)
-    areaTargets.push({ programKey: key, actual_m2: rounded(actual, 4), min_m2: ar.min_m2, target_m2: ar.target_m2, max_m2: ar.max_m2, inRange: ok })
-    push('program_area_target.' + key, 'program_area', ok ? 'ASSUMPTION_BASED' : 'FAIL', 'soft', ok ? `面积落在假设目标内 (${key}: ${rounded(actual, 4)}m²)` : `面积超出假设目标 (${key}: ${rounded(actual, 4)}m²)`, { programKey: key, actual_m2: rounded(actual, 4), areaRequirement: ar })
+    const confirmed = v.meta.attrs.humanConfirmed === true && p.attrs.humanConfirmed === true
+    const targetStatus = confirmed ? (ok ? 'PASS' : 'FAIL') : 'ASSUMPTION_BASED'
+    const comparison = ok ? 'within_proposed_range' : 'outside_proposed_range'
+    areaTargets.push({ programKey: key, actual_m2: rounded(actual, 4), min_m2: ar.min_m2, target_m2: ar.target_m2, max_m2: ar.max_m2, inRange: ok, requirementConfirmed: confirmed })
+    push('program_area_target.' + key, 'program_area', targetStatus, 'soft', confirmed ? (ok ? `面积在已确认需求内 (${key}: ${rounded(actual, 4)}m²)` : `面积超出已确认需求 (${key}: ${rounded(actual, 4)}m²)`) : (ok ? `与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (${key}: ${rounded(actual, 4)}m²)；不算正式需求 PASS` : `与未经 Human 确认的 PROPOSED 区间比较：超出此区间 (${key}: ${rounded(actual, 4)}m²)；不算正式需求 FAIL`), { programKey: key, actual_m2: rounded(actual, 4), areaRequirement: ar, requirementConfirmed: confirmed, comparison })
   }
-  if (areaTargets.length) push('program_area_targets', 'program_area', areaTargets.every((t) => t.inRange) ? 'ASSUMPTION_BASED' : 'FAIL', 'soft', 'program area targets 是 A3 assessment/本轮假设，不是用户确认的事实', { targets: areaTargets })
+  const confirmedTargets = areaTargets.length > 0 && areaTargets.every((t) => t.requirementConfirmed) && v.meta.attrs.humanConfirmed === true
+  if (areaTargets.length) push('program_area_targets', 'program_area', confirmedTargets ? (areaTargets.every((t) => t.inRange) ? 'PASS' : 'FAIL') : 'ASSUMPTION_BASED', 'soft', confirmedTargets ? '已确认的 program area targets' : 'program area targets 是 A3-1S 自拟的 PROPOSED 假设（不是 A3 Assessment AC-07 的值），未经 Human 确认；不是正式需求', { targets: areaTargets, requirementConfirmed: confirmedTargets, proposalSource: 'A3-1S-authored area targets (not AC-07)' })
 
   // floor props: membership via existing `space contains prop` relations
   const floorProps = v.floorPropIds.map((id) => v.byId.get(id)).filter(Boolean)
@@ -351,17 +363,26 @@ export function evaluateDesign(state) {
     addMetric('entrance_clearance_status', '入口净空状态', clearanceStatus, '', clearanceStatus, 'no floor prop intersects door-side 1m rect; swing assumption', [v.meta.attrs.entranceOpeningId])
   }
 
-  // Circulation: the room doors are viewer-derived assumptions (the data lacks
-  // their positions). We still run a deterministic raster model at 0.05m:
-  // occupancy -> clearance distance -> widest-path bottleneck for each access
-  // program. Because the door locations are assumptions, the check is
-  // NOT_VERIFIED (never counted as PASS).
+  // Circulation: the clarified rule applies to the primary route from the
+  // entrance to each listed access program, including any interior doorway
+  // that route crosses. It does NOT automatically require every room door.
+  // Passage clearance and doorway width are separate fields.
   const circ = circulationModel(state, v, entrance)
   const perProgram = circ.programs || {}
+  const routes = circ.routeChecks || {}
   const accessKeys = Array.isArray(v.meta.attrs.accessProgramKeys) ? v.meta.attrs.accessProgramKeys : []
-  push('circulation_min_width', 'circulation_min_width', 'NOT_VERIFIED', 'hard', '内部门位置是 viewer roomDoorSpec 假设而非数据；仅给出条件模型结果，不能算通过。' + (circ.reason ? ' ' + circ.reason : ''), { min_width_m: RULES.thresholds.circulationMinWidth_m, assumedInteriorDoors: circ.assumedDoors, programs: perProgram, accessProgramKeys: accessKeys, method: circ.method, note: '1.2m is a this-round product design constraint, not building code compliance' })
-  for (const [k, r] of Object.entries(perProgram)) push('circulation_model.' + k, 'circulation_min_width', 'NOT_VERIFIED', 'soft', `条件模型（假设门位）: ${k} ${r.reachable_at_1_2 ? '可达 (≥1.2m 净宽)' : '不可达 (≥1.2m 净宽)'}；瓶颈净宽≈${r.bottleneck_width_m} m`, { programKey: k, ...r })
-  addMetric('circulation_model_conditional_width_m', '条件动线瓶颈净宽 (assumed door)', Object.fromEntries(Object.entries(perProgram).map(([k, r]) => [k, r.bottleneck_width_m])), 'm', 'NOT_VERIFIED', '0.05m raster + chamfer clearance + widest path ×2; doors=viewer roomDoorSpec assumption', v.zoneInfos.filter((z) => accessKeys.includes(z.programKey)).map((z) => z.id))
+  const routeList = Object.values(routes)
+  const routeStatuses = routeList.map((r) => r.status)
+  const overallStatus = routeList.length === accessKeys.length && routeStatuses.every((x) => x === 'PASS') ? 'PASS'
+    : (routeStatuses.includes('FAIL') ? 'FAIL' : 'NOT_VERIFIED')
+  const countStatus = (st) => routeList.filter((r) => r.status === st).length
+  push('circulation_min_width', 'circulation_min_width', overallStatus, 'hard',
+    `入口→主要功能区的逐条主要路线：PASS ${countStatus('PASS')} / NOT_VERIFIED ${countStatus('NOT_VERIFIED')} / FAIL ${countStatus('FAIL')}。1.2m 适用于入口→每个主要功能区的路线及路线上经过的内部门洞；不自动适用于所有门。门洞宽与通道净宽分开计算；0.9m 门洞不能靠绕行/栅格/开敞诊断算作满足 1.2m。` + (circ.reason ? ' ' + circ.reason : ''),
+    { min_width_m: RULES.thresholds.circulationMinWidth_m, accessProgramKeys: accessKeys, routes, programs: perProgram, assumedInteriorDoors: circ.assumedDoors, method: circ.method, note: '1.2m is a this-round product design constraint, not building code compliance; only primary routes are checked' })
+  for (const [k, r] of Object.entries(routes)) push('circulation_route.' + k, 'circulation_min_width', r.status, 'soft', `主要路线入口→${k}：${r.status}。${r.reason}`, r)
+  addMetric('circulation_route_passage_width_m', '主要路线通道净宽（不含内部门洞宽）', Object.fromEntries(Object.entries(routes).map(([k, r]) => [k, r.passage_clear_width_m])), 'm', overallStatus, 'with-door routes: open-connection diagnostic (interior boundaries open, door width excluded); no-door routes: grid clearance with real walls', routeList.map((r) => r.targetZoneIds).flat())
+  addMetric('circulation_route_door_width_m', '主要路线内部门洞净宽（数据字段）', Object.fromEntries(Object.entries(routes).map(([k, r]) => [k, r.door_clear_width_m])), 'm', overallStatus, 'min room.attrs.门洞.宽_m for doors on route; door positions are viewer.roomDoorSpec assumption (NOT_VERIFIED). null means no interior door on route', routeList.flatMap((r) => r.doors.map((d) => d.id)))
+  addMetric('circulation_route_combined_width_under_door_assumption_m', '若假设门位成立的合并瓶颈', Object.fromEntries(Object.entries(routes).map(([k, r]) => [k, r.combined_width_under_assumed_door_geometry_m])), 'm', overallStatus, 'min(passage_clear_width_m, door_clear_width_m) for door routes; no-door routes use passage; conditional only', routeList.map((r) => r.targetZoneIds).flat())
 
   // Assumption-based capacity indicators: count conventions are explicit
   // assumptions; never canonical truth.
@@ -392,6 +413,7 @@ export function evaluateDesign(state) {
     applicable: true, schema: A31S_VALIDATION_SCHEMA, scenarioId: v.meta.attrs.scenarioId, optionId: v.meta.attrs.optionId,
     revision: state.manifest?.revision || null, checks, metrics, summary,
     blockingFailures: conflict.map((c) => c.id), assumptions: v.meta.attrs.assumptions || [],
+    requirementConfirmation: { humanConfirmed: v.meta.attrs.humanConfirmed === true, allProgramsHumanConfirmed: v.programs.every((p) => p.attrs.humanConfirmed === true), requirementStatus: v.meta.attrs.requirementStatus || null, source: 'A3-1S provisional plan; capacity minima from A3 Assessment AC-07; area targets authored in A3-1S; all unconfirmed', note: 'proposed numbers are not formal requirements; deterministic counts are separate from business acceptance' },
   }
 }
 
@@ -457,18 +479,54 @@ export function assumedRoomDoors(v) {
       side = dx > 0 ? 'E' : 'W'
       cAlong = Math.min(Math.max(ccy, r.y0 + dw / 2 + 0.25), r.y0 + r.depth_m - dw / 2 - 0.25)
     }
-    doors.push({ roomId: s.id, roomName: s.name, side, centerAlong_m: cAlong, width_m: dw, height_m: dh, source: 'viewer.roomDoorSpec heuristic; NOT in room data' })
+    doors.push({ id: 'assumed-door.' + s.id, roomId: s.id, roomName: s.name, side, centerAlong_m: cAlong, width_m: dw, height_m: dh, source: 'viewer.roomDoorSpec heuristic; NOT in room data', positionStatus: 'ASSUMPTION_BASED' })
   }
   return doors
+}
+
+function spacesShareBoundary(a, b) {
+  const eps = 1e-6
+  const yAdjacent = Math.abs(a.rect.y1 - b.rect.y0) < eps || Math.abs(b.rect.y1 - a.rect.y0) < eps
+  if (yAdjacent) return Math.min(a.rect.x1, b.rect.x1) - Math.max(a.rect.x0, b.rect.x0) > 0.3
+  const xAdjacent = Math.abs(a.rect.x1 - b.rect.x0) < eps || Math.abs(b.rect.x1 - a.rect.x0) < eps
+  if (xAdjacent) return Math.min(a.rect.y1, b.rect.y1) - Math.max(a.rect.y0, b.rect.y0) > 0.3
+  return false
+}
+
+function spacePathBetween(spaces, fromId, toId) {
+  if (fromId === toId) return [fromId]
+  const adj = new Map(spaces.map((s) => [s.id, []]))
+  for (let i = 0; i < spaces.length; i++) for (let j = i + 1; j < spaces.length; j++) {
+    if (spacesShareBoundary(spaces[i], spaces[j])) { adj.get(spaces[i].id).push(spaces[j].id); adj.get(spaces[j].id).push(spaces[i].id) }
+  }
+  const q = [fromId]; const prev = new Map([[fromId, null]])
+  for (let i = 0; i < q.length; i++) {
+    for (const nb of adj.get(q[i]) || []) if (!prev.has(nb)) { prev.set(nb, q[i]); q.push(nb) }
+  }
+  if (!prev.has(toId)) return null
+  const out = []; for (let cur = toId; cur !== null; cur = prev.get(cur)) out.push(cur)
+  return out.reverse()
+}
+
+function doorIsOnSpaceEdge(door, a, b) {
+  const eps = 1e-6
+  const room = door.roomId === a.id ? a : (door.roomId === b.id ? b : null)
+  if (!room) return false
+  const other = room === a ? b : a
+  if (door.side === 'N') return Math.abs(other.rect.y0 - room.rect.y1) < eps && Math.min(other.rect.x1, room.rect.x1) - Math.max(other.rect.x0, room.rect.x0) > 0.2
+  if (door.side === 'S') return Math.abs(other.rect.y1 - room.rect.y0) < eps && Math.min(other.rect.x1, room.rect.x1) - Math.max(other.rect.x0, room.rect.x0) > 0.2
+  if (door.side === 'E') return Math.abs(other.rect.x0 - room.rect.x1) < eps && Math.min(other.rect.y1, room.rect.y1) - Math.max(other.rect.y0, room.rect.y0) > 0.2
+  if (door.side === 'W') return Math.abs(other.rect.x1 - room.rect.x0) < eps && Math.min(other.rect.y1, room.rect.y1) - Math.max(other.rect.y0, room.rect.y0) > 0.2
+  return false
 }
 
 export function circulationModel(state, v = designView(state), entrance = null) {
   const rules = RULES
   const step = rules.thresholds.gridStep_m
-  const radius = rules.thresholds.circulationMinWidth_m / 2
+  const minWidth = rules.thresholds.circulationMinWidth_m
   const spaces = v.floorSpaces.map((e) => ({ id: e.id, name: e.name, rect: rectOfGeometry(e.geometry), entity: e })).filter((s) => s.rect)
-  if (!spaces.length) return { programs: {}, reason: 'no floor spaces', method: 'grid' }
-  if (!entrance || !entrance.clearRect) return { programs: {}, reason: 'entrance geometry unavailable', method: 'grid' }
+  if (!spaces.length) return { programs: {}, routeChecks: {}, reason: 'no floor spaces', method: 'grid' }
+  if (!entrance || !entrance.clearRect) return { programs: {}, routeChecks: {}, reason: 'entrance geometry unavailable', method: 'grid' }
   const assumedDoors = assumedRoomDoors(v)
   const x0 = Math.min(...spaces.map((s) => s.rect.x0)), x1 = Math.max(...spaces.map((s) => s.rect.x1))
   const y0 = Math.min(...spaces.map((s) => s.rect.y0)), y1 = Math.max(...spaces.map((s) => s.rect.y1))
@@ -478,94 +536,152 @@ export function circulationModel(state, v = designView(state), entrance = null) 
   const idx = (ix, iy) => iy * nx + ix
   const inb = (ix, iy) => ix >= 0 && iy >= 0 && ix < nx && iy < ny
   const isInside = (x, y) => spaces.some((s) => x >= s.rect.x0 - 1e-12 && x <= s.rect.x1 + 1e-12 && y >= s.rect.y0 - 1e-12 && y <= s.rect.y1 + 1e-12)
-  const doors = assumedDoors
-  const blocked = new Uint8Array(N)
-  // interior walls: block the room/corridor boundary except the assumed door gap.
-  // Only x-aligned boundaries occur in B1 1F; support E/W too for clarity.
-  const doorsByRoom = new Map(doors.map((d) => [d.roomId, d]))
-  for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
-    const [x, y] = center(ix, iy); let b = !isInside(x, y)
-    for (const d of doors) {
-      const r = spaces.find((s) => s.id === d.roomId)?.rect; if (!r) continue
-      const th = rules.thresholds.wallThickness_m / 2
-      if ((d.side === 'N' || d.side === 'S') && Math.abs(y - (d.side === 'N' ? r.y1 : r.y0)) <= th) {
-        if (!(Math.abs(x - d.centerAlong_m) <= d.width_m / 2)) b = true
-      } else if ((d.side === 'E' || d.side === 'W') && Math.abs(x - (d.side === 'E' ? r.x1 : r.x0)) <= th) {
-        if (!(Math.abs(y - d.centerAlong_m) <= d.width_m / 2)) b = true
+
+  // runRaster(true): the conditional model with wall boundaries and assumed
+  // door gaps (legacy diagnostic). runRaster(false): interior room boundaries
+  // are open, which isolates "passage / furniture obstruction" from the
+  // interior-door width. The latter must NOT be called a valid full route.
+  const runRaster = (useAssumedDoorGaps) => {
+    const blocked = new Uint8Array(N)
+    for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
+      const [x, y] = center(ix, iy); let b = !isInside(x, y)
+      if (!b && useAssumedDoorGaps) {
+        for (const d of assumedDoors) {
+          const r = spaces.find((s) => s.id === d.roomId)?.rect; if (!r) continue
+          const th = rules.thresholds.wallThickness_m / 2
+          if ((d.side === 'N' || d.side === 'S') && Math.abs(y - (d.side === 'N' ? r.y1 : r.y0)) <= th) {
+            if (!(Math.abs(x - d.centerAlong_m) <= d.width_m / 2)) b = true
+          } else if ((d.side === 'E' || d.side === 'W') && Math.abs(x - (d.side === 'E' ? r.x1 : r.x0)) <= th) {
+            if (!(Math.abs(y - d.centerAlong_m) <= d.width_m / 2)) b = true
+          }
+        }
+      }
+      if (b) blocked[idx(ix, iy)] = 1
+    }
+    for (const pid of v.floorPropIds) {
+      const p = v.byId.get(pid); if (!p || !isFloorObstacle(p)) continue
+      const f = propFootprint(p); if (!f) continue
+      const ix0 = Math.max(0, Math.floor((f.x0 - x0) / step)), ix1 = Math.min(nx - 1, Math.floor((f.x1 - x0) / step))
+      const iy0 = Math.max(0, Math.floor((f.y0 - y0) / step)), iy1 = Math.min(ny - 1, Math.floor((f.y1 - y0) / step))
+      for (let iy = iy0; iy <= iy1; iy++) for (let ix = ix0; ix <= ix1; ix++) {
+        const [x, y] = center(ix, iy)
+        if (x >= f.x0 && x <= f.x1 && y >= f.y0 && y <= f.y1) blocked[idx(ix, iy)] = 1
       }
     }
-    if (b) blocked[idx(ix, iy)] = 1
-  }
-  // floor obstacles (same definition as prop_non_overlap) — wall mounted and rugs are not blockers
-  for (const pid of v.floorPropIds) {
-    const p = v.byId.get(pid); if (!p || !isFloorObstacle(p)) continue
-    const f = propFootprint(p); if (!f) continue
-    const ix0 = Math.max(0, Math.floor((f.x0 - x0) / step)), ix1 = Math.min(nx - 1, Math.floor((f.x1 - x0) / step))
-    const iy0 = Math.max(0, Math.floor((f.y0 - y0) / step)), iy1 = Math.min(ny - 1, Math.floor((f.y1 - y0) / step))
-    for (let iy = iy0; iy <= iy1; iy++) for (let ix = ix0; ix <= ix1; ix++) { const [x, y] = center(ix, iy); if (x >= f.x0 && x <= f.x1 && y >= f.y0 && y <= f.y1) blocked[idx(ix, iy)] = 1 }
-  }
-  // Euclidean approx via two-pass chamfer distance on the blocked raster.
-  const INF = 1e9
-  const d = new Float32Array(N)
-  for (let i = 0; i < N; i++) d[i] = blocked[i] ? 0 : INF
-  const diag = Math.SQRT2
-  for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
-    const i = idx(ix, iy); if (!d[i]) continue
-    let v0 = d[i]
-    if (ix > 0) v0 = Math.min(v0, d[i - 1] + 1)
-    if (iy > 0) {
-      v0 = Math.min(v0, d[i - nx] + 1)
-      if (ix > 0) v0 = Math.min(v0, d[i - nx - 1] + diag)
-      if (ix < nx - 1) v0 = Math.min(v0, d[i - nx + 1] + diag)
+    const INF = 1e9
+    const d = new Float32Array(N)
+    for (let i = 0; i < N; i++) d[i] = blocked[i] ? 0 : INF
+    const diag = Math.SQRT2
+    for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
+      const i = idx(ix, iy); if (!d[i]) continue
+      let v0 = d[i]
+      if (ix > 0) v0 = Math.min(v0, d[i - 1] + 1)
+      if (iy > 0) { v0 = Math.min(v0, d[i - nx] + 1); if (ix > 0) v0 = Math.min(v0, d[i - nx - 1] + diag); if (ix < nx - 1) v0 = Math.min(v0, d[i - nx + 1] + diag) }
+      d[i] = v0
     }
-    d[i] = v0
-  }
-  for (let iy = ny - 1; iy >= 0; iy--) for (let ix = nx - 1; ix >= 0; ix--) {
-    const i = idx(ix, iy); if (!d[i]) continue
-    let v0 = d[i]
-    if (ix < nx - 1) v0 = Math.min(v0, d[i + 1] + 1)
-    if (iy < ny - 1) {
-      v0 = Math.min(v0, d[i + nx] + 1)
-      if (ix < nx - 1) v0 = Math.min(v0, d[i + nx + 1] + diag)
-      if (ix > 0) v0 = Math.min(v0, d[i + nx - 1] + diag)
+    for (let iy = ny - 1; iy >= 0; iy--) for (let ix = nx - 1; ix >= 0; ix--) {
+      const i = idx(ix, iy); if (!d[i]) continue
+      let v0 = d[i]
+      if (ix < nx - 1) v0 = Math.min(v0, d[i + 1] + 1)
+      if (iy < ny - 1) { v0 = Math.min(v0, d[i + nx] + 1); if (ix < nx - 1) v0 = Math.min(v0, d[i + nx + 1] + diag); if (ix > 0) v0 = Math.min(v0, d[i + nx - 1] + diag) }
+      d[i] = v0
     }
-    d[i] = v0
-  }
-  // widest-path Dijkstra (maximin clearance). clearance = d cells * step (approx ±step).
-  const best = new Float64Array(N).fill(-1)
-  const heap = []
-  const push = (i, val) => { let j = heap.length; heap.push({ i, v: val }); while (j > 0) { const p = (j - 1) >> 1; if (heap[p].v >= heap[j].v) break; const t = heap[p]; heap[p] = heap[j]; heap[j] = t; j = p } }
-  const pop = () => { const top = heap[0]; const last = heap.pop(); if (heap.length) { heap[0] = last; let j = 0; for (;;) { let c = j * 2 + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1].v > heap[c].v) c++; if (heap[c].v <= heap[j].v) break; const t = heap[j]; heap[j] = heap[c]; heap[c] = t; j = c } } return top }
-  // start cells: interior part of the entrance clearance rectangle.
-  const startCells = []
-  for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
-    const [x, y] = center(ix, iy)
-    if (x >= entrance.clearRect.x0 && x <= entrance.clearRect.x1 && y >= entrance.clearRect.y0 && y <= entrance.clearRect.y1 && !blocked[idx(ix, iy)]) startCells.push(idx(ix, iy))
-  }
-  for (const i of startCells) { const v0 = d[i] * step; if (v0 > best[i]) { best[i] = v0; push(i, v0) } }
-  while (heap.length) {
-    const { i, v: cv } = pop(); if (cv < best[i]) continue
-    const ix = i % nx, iy = Math.floor(i / nx)
-    for (const [dx2, dy2] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const jx = ix + dx2, jy = iy + dy2; if (!inb(jx, jy)) continue
-      const j = idx(jx, jy); if (blocked[j]) continue
-      const nv = Math.min(cv, d[j] * step)
-      if (nv > best[j]) { best[j] = nv; push(j, nv) }
+    const best = new Float64Array(N).fill(-1)
+    const heap = []
+    const heapPush = (i, val) => { let j = heap.length; heap.push({ i, v: val }); while (j > 0) { const p = (j - 1) >> 1; if (heap[p].v >= heap[j].v) break; const t = heap[p]; heap[p] = heap[j]; heap[j] = t; j = p } }
+    const heapPop = () => { const top = heap[0]; const last = heap.pop(); if (heap.length) { heap[0] = last; let j = 0; for (;;) { let c = j * 2 + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1].v > heap[c].v) c++; if (heap[c].v <= heap[j].v) break; const t = heap[j]; heap[j] = heap[c]; heap[c] = t; j = c } } return top }
+    const startCells = []
+    for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
+      const [x, y] = center(ix, iy)
+      if (x >= entrance.clearRect.x0 && x <= entrance.clearRect.x1 && y >= entrance.clearRect.y0 && y <= entrance.clearRect.y1 && !blocked[idx(ix, iy)]) startCells.push(idx(ix, iy))
     }
+    for (const i of startCells) { const v0 = d[i] * step; if (v0 > best[i]) { best[i] = v0; heapPush(i, v0) } }
+    while (heap.length) {
+      const { i, v: cv } = heapPop(); if (cv < best[i]) continue
+      const ix = i % nx, iy = Math.floor(i / nx)
+      for (const [dx2, dy2] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const jx = ix + dx2, jy = iy + dy2; if (!inb(jx, jy)) continue
+        const j = idx(jx, jy); if (blocked[j]) continue
+        const nv = Math.min(cv, d[j] * step)
+        if (nv > best[j]) { best[j] = nv; heapPush(j, nv) }
+      }
+    }
+    return best
   }
+
+  const best = runRaster(true)    // conditional: walls + assumed 0.9m door gaps
+  const bestOpen = runRaster(false) // diagnostic only: interior boundaries open, door width excluded
   const accessKeys = Array.isArray(v.meta.attrs.accessProgramKeys) ? v.meta.attrs.accessProgramKeys : []
   const programs = {}
+  const routeChecks = {}
   for (const key of accessKeys) {
-    let bottleneck = 0; let anyReachable = false
+    const targetZones = v.zoneInfos.filter((z) => z.programKey === key && z.rect)
+    const targetSpaceIds = [...new Set(targetZones.flatMap((z) => z.spaceIds))]
+    let bottleneck = 0, anyReachable = false, openBottleneck = 0
     for (let iy = 0; iy < ny; iy++) for (let ix = 0; ix < nx; ix++) {
       const [x, y] = center(ix, iy); const i = idx(ix, iy)
-      if (best[i] < 0) continue
-      const z = v.zoneInfos.find((z0) => z0.programKey === key && z0.rect && pointInRect(z0.rect, x, y, 0))
-      if (z) { anyReachable = true; bottleneck = Math.max(bottleneck, best[i]) }
+      const zhit = targetZones.some((z0) => pointInRect(z0.rect, x, y, 0))
+      if (!zhit) continue
+      if (best[i] >= 0) { anyReachable = true; bottleneck = Math.max(bottleneck, best[i]) }
+      if (bestOpen[i] >= 0) openBottleneck = Math.max(openBottleneck, bestOpen[i])
     }
-    programs[key] = { bottleneck_clearance_m: rounded(bottleneck, 3), bottleneck_width_m: rounded(2 * bottleneck, 3), reachable_at_1_2: bottleneck + 1e-9 >= radius, reachable_by_any_free_route: anyReachable }
+    const closedWidth = rounded(2 * bottleneck, 3)
+    const openWidth = rounded(2 * openBottleneck, 3)
+    programs[key] = {
+      bottleneck_clearance_m: rounded(bottleneck, 3), bottleneck_width_m: closedWidth,
+      reachable_at_1_2: bottleneck + 1e-9 >= minWidth / 2, reachable_by_any_free_route: anyReachable,
+      passage_width_without_door_limit_m: openWidth,
+    }
+
+    // Main route: entrance room -> target zone's space, following the floor
+    // adjacency graph. If the target is in another room, every shared boundary
+    // on the path must contain an interior door; its assumed position is NOT
+    // observed data. Only primary routes are checked (not every unrelated door).
+    let spacePath = null
+    if (targetSpaceIds.includes(entrance.roomId)) spacePath = [entrance.roomId]
+    else if (targetSpaceIds.length === 1) spacePath = spacePathBetween(spaces, entrance.roomId, targetSpaceIds[0])
+    const routeDoors = []
+    if (spacePath) {
+      for (let i = 0; i + 1 < spacePath.length; i++) {
+        const a = spaces.find((s) => s.id === spacePath[i]); const b = spaces.find((s) => s.id === spacePath[i + 1])
+        for (const d of assumedDoors) if (doorIsOnSpaceEdge(d, a, b) && !routeDoors.some((x) => x.id === d.id)) routeDoors.push(d)
+      }
+    }
+    const doorMin = routeDoors.length ? rounded(Math.min(...routeDoors.map((d) => d.width_m)), 3) : null
+    const hasDoor = routeDoors.length > 0
+    const passageWidth = hasDoor ? openWidth : closedWidth
+    let status = 'NOT_VERIFIED'
+    let reason = ''
+    if (!spacePath) {
+      reason = 'no unambiguous space path from entrance room to target zone; NOT_VERIFIED'
+    } else if (hasDoor) {
+      reason = `main route crosses ${routeDoors.length} interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=${doorMin}m < ${minWidth}m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).`
+    } else if (passageWidth + 1e-9 >= minWidth) {
+      status = 'PASS'
+      reason = `main route is in the entrance room (no interior door on this route); passage clear width ${passageWidth}m >= ${minWidth}m`
+    } else {
+      status = 'FAIL'
+      reason = `main route is in the entrance room (no interior door); passage clear width ${passageWidth}m < ${minWidth}m`
+    }
+    routeChecks[key] = {
+      programKey: key, fromOpeningId: v.meta.attrs.entranceOpeningId, entranceRoomId: entrance.roomId,
+      targetZoneIds: targetZones.map((z) => z.id), targetSpaceIds, spacePath, status, reason,
+      doors: routeDoors.map((d) => ({ id: d.id, roomId: d.roomId, roomName: d.roomName, side: d.side, centerAlong_m: d.centerAlong_m, width_m: d.width_m, source: d.source, positionStatus: d.positionStatus })),
+      door_clear_width_m: doorMin, door_width_source: hasDoor ? 'room.attrs.门洞.宽_m; location only viewer.roomDoorSpec assumption' : 'no interior door on this route',
+      door_position_basis: hasDoor ? 'ASSUMPTION_BASED (not in room data)' : 'NOT_APPLICABLE',
+      passage_clear_width_m: passageWidth,
+      passage_width_basis: hasDoor ? 'open-connection diagnostic: interior boundaries treated open to isolate passage/furniture; door width excluded — NOT a valid full route' : 'grid clearance with actual interior boundary walls; no door on route',
+      width_with_assumed_doors_m: closedWidth,
+      combined_width_under_assumed_door_geometry_m: hasDoor ? rounded(Math.min(openWidth, doorMin), 3) : closedWidth,
+      door_width_meets_1_2_if_position_assumed: hasDoor ? doorMin + 1e-9 >= minWidth : null,
+      door_requirement_applies_here: hasDoor,
+    }
   }
-  return { method: `raster ${step}m; chamfer clearance; widest 4-neighbour path; walls ${rules.thresholds.wallThickness_m}m with assumed doors`, assumedDoors, programs, grid: { nx, ny, step }, note: 'bottleneck ≈ 2×clearance distance; 0.05m raster approx; door positions are viewer-derived assumptions' }
+  return {
+    method: `raster ${step}m; chamfer clearance; widest 4-neighbour path; walls ${rules.thresholds.wallThickness_m}m with assumed doors; separate open-connection passage diagnostic`,
+    assumedDoors, programs, routeChecks, grid: { nx, ny, step },
+    note: 'bottleneck ≈ 2×clearance distance; 0.05m raster approx; door positions are viewer-derived assumptions. Door width and passage width are separate; door 0.9m cannot pass 1.2m via detours.',
+  }
 }
 
 /** Convenience wrapper used by validate.mjs: design structure + hard checks. */

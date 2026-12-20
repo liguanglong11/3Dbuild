@@ -1,6 +1,8 @@
 # A3_1S_OPERATIONS — 最小领域操作与 MBP 事务接线
 
-> 实现：`mbp/src/design-ops.mjs`、`mbp/examples/a3-1s/scenario.mjs`、`build-a3-1s.mjs`。
+> **round08 更正**：操作 input 是 172（`entity.delete 39 + entity.create 46 + constraint.add 7 + relation.add 80`）。`relationsRemoved=39` 是 `entity.delete cascade:true` 的派生效果，不是 input op。`changed` 不是 operation manifest。新证据/解释：`../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F01_OPERATION_COUNTS.md`。
+>
+> 实现：`mbp/src/design-ops.mjs`、`mbp/examples/a3-1s/scenario.mjs`、`build-a3-1s.mjs`、`op-ledger.mjs`。
 > 测试：`16_design_e2e.test.mjs`（9）。**没有**实施 MCP/公开 Agent API；这些是内部函数 + CLI/示例脚本。
 
 ## 1. 操作设计原则
@@ -17,7 +19,7 @@ propose → (approve if required) → commit → [revert]
 - `validateProject` 现在包含 `validateDesignProject`：结构错误或硬约束 FAIL → `E_VALIDATION`，preview 不写，HEAD 不变。
 - 方案 A/B 从同一个 `rev_5bf43b0d…` 的**两个独立副本**产生；没有覆盖生产 JSON。
 - `propose` 记录 `actor='agent:deepseek-harness-a3-1s'`、intent、previewDigest、scope；commit 写 changeset/tx/event。
-- 本次 build 的 proposal 为 **172 ops / 1 preview / 1 commit**（每方案）。因为含 39 个 `entity.delete`（且 >100 ops），
+- 本次 build 的 proposal 为 **172 input ops / 1 preview / 1 commit**（每方案；`entity.delete 39 + entity.create 46 + constraint.add 7 + relation.add 80`）。因为含 39 个 `entity.delete`（且 >100 ops），
   `requiresApproval=true`；自动化 build 调用了 `approve`（approver = 同一任务 actor）。**这是协议层面的 approval 记录，
   不是 Human 审批**；Human 最终 acceptance 尚未发生，不能假称已发生。
 
@@ -49,11 +51,11 @@ propose → (approve if required) → commit → [revert]
 - created entities: 46（meta 1 + program 5 + zone 5 + prop 35）
 - constraints added: 7
 - relations added: 80（zone↔space 5、zone↔program 5、prop↔space 35、prop↔zone 35）
-- relations removed: 39（旧 prop 的 contains/cascade）
-- 总 ops: **172**；`changeset.template` 保留全部 172 个 op，`changed` 摘要含 diff。
-- 方案 A 内容修订：`rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2`
-- 方案 B 内容修订：`rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d`
-  （重复 build 同一 base 得同修订；changeSet/preview/approval IDs 是审计随机 id，重跑不同）
+- **派生效果** relations removed: 39（旧 prop 的 contains/cascade；不是 input op）
+- 总 input ops: **172**（46 created + 39 deleted + 7 constraints + 80 relation add）；`changeset.template` 保留全部 172 个 op；`changed.relationsRemoved=39` 是 effect，不能加到 op 计数里变211。round08 生成 `operation-ledger.json`（172条、ledger id 唯一）。
+- round07 原修订（历史）：A `rev_5e0453ec…`；B `rev_177a20df…`。
+- **round08（F-03 修正假设状态/来源之后）**：A `rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2`；B `rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322`；新 evidence 见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/`。
+  （重复 build 同一 base 得同 revision；changeSet/preview/approval IDs 是审计随机 id，重跑不同）
 
 ## 3. 读取 / 查询（不需要新 API）
 

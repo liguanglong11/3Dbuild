@@ -1,17 +1,20 @@
 # A3-1S · B1 1F 概念设计垂直切片（2026-12-20）
 
-> Round `3DBUILD-20261220-06` · implementation · **HARNESS_REPORTED**，等待 ChatGPT/Human。
+> **round08 后续**：四项审查问题的修正/分类/新证据见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md`。原文档中 op 数/circulation/假设来源/39 陈设说明有轮次更新；以 round08 报告和 `state` 为准。
+
+> Round `3DBUILD-20261220-07`（round07 初始交付；round08 findings-resolution 见上）· implementation · **HARNESS_REPORTED**，等待 ChatGPT/Human。
 > 仅 B1 栋一层 146.01 m²；**不是** MCP/几何内核/施工/合规/生产迁移。
 
 ## 先读
 
 1. **[A3_1S_IMPLEMENTATION_REPORT.md](A3_1S_IMPLEMENTATION_REPORT.md)** — 结果、八个必答问题、AC 状态、未做。
 2. [A3_1S_PREFLIGHT.md](A3_1S_PREFLIGHT.md) — Gate 0 数据/空间/入口/门位 preflight。
+   · **最新：`../A3-1S-FINDINGS-RESOLUTION_2026-12-20/README.md`**
 3. [A3_1S_DOMAIN_MODEL.md](A3_1S_DOMAIN_MODEL.md) — ProgramRequirement/Zone/Constraint/Metric 最小语义。
 4. [A3_1S_OPERATIONS.md](A3_1S_OPERATIONS.md) — 结构化域操作 + MBP propose/preview/commit/revert。
 5. [A3_1S_VALIDATION_RULES.md](A3_1S_VALIDATION_RULES.md) — 确定性检查/状态/阈值/动线。
 6. [A3_1S_DESIGN_A.md](A3_1S_DESIGN_A.md) · [A3_1S_DESIGN_B.md](A3_1S_DESIGN_B.md) · [A3_1S_COST_AND_QUANTITY.md](A3_1S_COST_AND_QUANTITY.md)
-7. [A3_1S_E2E_TEST_REPORT.md](A3_1S_E2E_TEST_REPORT.md) — 86 tests、AC-01..12 表、viewer smoke。
+7. [A3_1S_E2E_TEST_REPORT.md](A3_1S_E2E_TEST_REPORT.md) — 86 tests（round07原）、AC-01..12 表、viewer smoke；round08 91 tests 见新报告。
 8. [A3_1S_OPEN_FINDINGS.md](A3_1S_OPEN_FINDINGS.md) — 未决/需 Human 决定。
 
 ## 一句话结果

@@ -1,5 +1,7 @@
 # A3_1S_DOMAIN_MODEL — 最小领域语义（B1 1F）
 
+> **round08 更新**：新增 `humanConfirmed:false`, `requirementStatus:'PROPOSED_ASSUMPTION'`, `programSetBasis` 等；面积区间为 A3-1S 自拟（AC-07只有容量下限）；逐主要路线 circulation 字段/状态见 `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/`。以下旧字段说明已修正。
+>
 > 实施：`mbp/src/design.mjs`、`mbp/src/design-ops.mjs`；计划：`mbp/examples/a3-1s/scenario.mjs`；
 > 规则快照：`mbp/design/a3-1s-rules.json`；证据：`evidence/option-{a,b}/plan.json`。
 > 所有金额/面积/容量结果是 `ASSUMPTION_BASED` 或 calculated，并不是现场测量或 Human 确认的运营事实。
@@ -38,6 +40,8 @@ ID：`a3.1s.meta.A` / `a3.1s.meta.B`；`type:"design_meta"`。字段位于 `attr
 | `requiredProgramKeys` | 5 个必需 program（experience/lightfood/retail/welcome/circulation） |
 | `accessProgramKeys` | 要从入口检视可达/净宽的 3 个主要功能：experience/lightfood/retail |
 | `assumptions` | 5 条 AS-01…05；含 ASSUMPTION_BASED/NOT_VERIFIED；见下 |
+| `humanConfirmed` / `requirementStatus` | **false** / `PROPOSED_ASSUMPTION`（未获 Human 确认） |
+| `programSetBasis` | 3个来自A3 brief；welcome/circulation 是A3-1S辅助规划假设 |
 
 `provenance`（通用 entity.provenance）记录来源：`A3-1S structured design plan, 2026-12-20`。
 
@@ -50,15 +54,14 @@ ID 例：`a3.1s.program.experience.A`；`type:"program_requirement"`。
 |---|---|
 | `programKey` | `experience / lightfood / retail / welcome / circulation` |
 | `label` / `category` | 中文名；classification |
-| **`areaRequirement`** | `{min_m2, target_m2, max_m2, basis:'ASSUMPTION_BASED', source}` |
-| **`capacityRequirement`** | `{metric, min, unit, counting, basis, source}`（无明确需求时 metric=null） |
-| `must` / `mustNot` | 明文条件数组 |
-| `source` / `confidence` | `A3 Assessment AC-07 (PROPOSED) + A3-1S instruction`；`low`（未确认） |
+| **`areaRequirement`** | `{min_m2, target_m2, max_m2, basis:'ASSUMPTION_BASED', source:'A3-1S-authored… NOT in A3 Assessment AC-07', confirmationRequired:true}` |
+| **`capacityRequirement`** | `{metric, min, unit, counting, basis, source:'A3 Assessment AC-07 PROPOSED (capacity minimum only)' 或 无阈值; confirmationRequired:true}` |
+| `humanConfirmed` / `requirementStatus` | false / `PROPOSED_ASSUMPTION` |
+| `must` / `mustNot` | 条件数组；`mustIsProposed:true`（不是正式要求） |
+| `source` / `confidence` | A3-1S provisional plan；capacity minima 来自 A3 AC-07；all PROPOSED；`low`（未确认） |
 | `assumptionStatus` | `ASSUMPTION_BASED` |
 
-**数值是暂定假设，不是既定面积/容量。** A3 Assessment 的 AC-07 给了体验 8 工位、轻食 12 座、零售 8m 展示面、入口 4 座等
-PROPOSED 数字；本轮沿用它们做可重复 design，但在 meta 的 assumptions 与 check 状态里都标明。Human 未确认前，任何
-"满足目标"的结果都不能作为实际经营/验收事实。
+**数值是暂定假设，不是既定面积/容量。** A3 Assessment AC-07 **只**给体验 8 工位、轻食 12 座、零售 8m 展示面、入口 4 座容量下限（PROPOSED）。**面积区间 34–60 等不在 AC-07，是 A3-1S 自拟的 PROPOSED 假设**（round08 纠正原来源）。所有值未 Human 确认；Human 未确认前，任何“满足目标”的结论都不能作为实际经营/验收事实。
 
 | program | area min/target/max (m²) | capacity (ASSUMPTION_BASED) |
 |---|---:|---|
@@ -91,7 +94,7 @@ ID 例：`a3.1s.zone.experience.A`；`type:"zone"`；`geometry:{kind:'rect',x_m,
 | `prop_within_space` | tolerance 0 | 陈设 AABB 在空间内 |
 | `prop_non_overlap` | threshold .02 m² + allowedAdjacentPairs | 不允许的陈设 overlap |
 | `entrance_clearance` | depth 1m, openingId vena.opening.0067 | 入口内 1m 净空 |
-| `circulation_min_width` | min 1.2m, from entrance to accessProgramKeys | 入口→3 主要功能区的连续通行净宽 |
+| `circulation_min_width` | min 1.2m, per primary route from entrance to each accessProgramKeys | 1.2m适用于入口→每个主要功能区的路线及路线经过的内部门洞；不自动所有门。通道净宽与门洞宽分开 |
 
 这些是**产品设计 gate，不是建筑规范合规**（文档与 attrs.description 都写明）。
 违反 hard 的 check 会由 `validateDesignProject` 产生 `design.<checkId>` 错误；`validateProject`（在 `propose` 和 `commit` 都会调用）会令 `E_VALIDATION`，无法绕过。`soft` 的假设目标不阻止提交。
@@ -106,14 +109,14 @@ ID 例：`a3.1s.zone.experience.A`；`type:"zone"`；`geometry:{kind:'rect',x_m,
 - `program_area.experience` 等；`space_utilization_pct=100`
 - `prop_count=35`；`prop_overlap_count=0`；`prop_boundary_fail_count=0`
 - `entrance_clearance_status='ASSUMPTION_BASED'`
-- `circulation_model_conditional_width_m`（假设门位，NOT_VERIFIED；A/B 见验证规则）
+- `circulation_route_passage_width_m` / `circulation_route_door_width_m` / `circulation_route_combined_width_under_door_assumption_m`（逐路线；通道/门洞分开；见 F02 新报告；旧 `circulation_model_conditional_width_m` 已移除）
 - `capacity_indicators_provisional`
 - 所有 formulas 见 `evidence/option-a/validation.json` 的 `metrics`。
 
 ### 2.6 assumptions / 可信度
 
 `design_meta.attrs.assumptions` 实际有：
-- AS-01 PROVISIONAL program area/capacity targets → ASSUMPTION_BASED
+- AS-01 PROVISIONAL program targets：capacity minima来自AC-07，**面积区间是A3-1S自拟** → ASSUMPTION_BASED
 - AS-02 interior doors from old viewer roomDoorSpec (0.9m, x=-38.265) → ASSUMPTION_BASED
 - AS-03 entrance swing unknown; 1m clearance inside south facade → ASSUMPTION_BASED
 - AS-04 no structural/MEP/fire/accessibility → NOT_VERIFIED
@@ -136,7 +139,7 @@ ID 例：`a3.1s.zone.experience.A`；`type:"zone"`；`geometry:{kind:'rect',x_m,
 
 ## 5. 未解决（参见 A3_1S_OPEN_FINDINGS）
 
-1. `0.9m` interior door vs `1.2m` net-width constraint → 必须由 Human 决定语义，不能自行改数据/放宽。
+1. `0.9m` interior door vs `1.2m` primary-route constraint（round08 已澄清规则；结果 NOT_VERIFIED）→ 需 Human 决定是否实测/授权改门或接受限制。
 2. 内部 door位置只有 viewer 推导；入口门扇摆向未知；所以相关检查是 NOT_VERIFIED/ASSUMPTION_BASED。
-3. 所有 program area/capacity 目标都是 PROPOSED；尚未由 Human/运营确认。
+3. 所有 program area/capacity 目标未 Human 确认；面积区间是 A3-1S 自拟，AC-07只有容量下限。
 4. 无真实装修量价、结构、MEP、现场尺寸/照片。

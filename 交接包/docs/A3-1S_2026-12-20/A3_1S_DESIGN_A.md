@@ -1,4 +1,6 @@
 # A3_1S_DESIGN_A — A · 亲子体验优先
+> **round08 findings-resolution 更新**：本文件为 round07 方案；上列 revision/evidence 是 round07 历史值。按 F-03 修正假设状态/来源（仅字段/状态变化，几何/陈设不变）后重新 build 的 round08 revision 为 `rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2`；新 evidence/validation `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-a/`。新 summary：A 10 PASS/0 FAIL/3 NOT_VERIFIED/7 ASSUMPTION_BASED（B 11/0/2/7）；逐路线结果见新主报告。
+
 
 > 预先固定于 A3-1S build：base `rev_5bf43b0d…` → **revision `rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2`**。
 > changeSet/preview/approval IDs 与完整 172 ops 见 `evidence/option-a/`（summary/changeset/preview/approval/plan）。
@@ -33,7 +35,7 @@
 | circulation | 无（原 5 件旧走廊陈设全部移除） | 全宽 15.87×1.8 保持通行 |
 
 - 35 件都是 `attrs.托管='设计稿'` 的新 prop；尺寸/type 用旧 `prop_sizes` 口径（不引入新内核）；全部有 `space contains` 与 `zone_contains_prop` relations。
-- **39 件旧陈设：逐件 `action:'not_participating'`（0 复用）**；记录在 `evidence/option-a/dispositions.json`。原因（每件）：原
+- **39 件旧陈设：逐件 `action:'not_participating'`（0 复用；设计选择，不是 NOT_REUSABLE）**；round08 已逐件分类（REUSABLE 23/INSUFFICIENT 16/NOT 0），见新 F04 文档；记录在 `evidence/option-a/dispositions.json`。原因（每件）：原
   baseline 是通用引擎 lounge kit，并在两房重复同一套（沙发/茶几/吧椅/青瓷赏碗/仙人掌…），不适合雨林主题与新的体验/轻餐/零售 program；
   本轮没有把它们默认为可保留，而是显式移除。旧数据仍在 base state/旧 JSON 中（可 revert）。
   被删除的 39 个 prop IDs 附原位置/原所属空间，全在 dispositions.json（逐个可追溯）。
@@ -71,7 +73,7 @@
 
 ## 7. 明确假设/未决
 
-- 所有面积目标/容量数字是 A3 Assessment AC-07 的 PROPOSED 假设，未获 Human 确认；
+- 容量下限来自 A3 AC-07；**面积区间是 A3-1S 自拟**（不在AC-07）；均未获 Human 确认（round08 更正）；
 - 内部门位/门宽来自 viewer.roomDoorSpec 推导，入口门扇摆向未知；不得将其当现场事实；
 - 无结构/MEP/消防/无障碍/施工/精确造价；**不是施工图**；
 - 39 旧陈设全部不参与，未复用；这是本轮美学/功能选择，不是对旧物实际情况的判断。

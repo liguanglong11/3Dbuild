@@ -1,4 +1,6 @@
 # A3_1S_DESIGN_B — B · 复合经营
+> **round08 findings-resolution 更新**：本文件为 round07 方案；上列 revision/evidence 是 round07 历史值。按 F-03 修正假设状态/来源（仅字段/状态变化，几何/陈设不变）后重新 build 的 round08 revision 为 `rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322`；新 evidence/validation `../A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/option-b/`。新 summary：A 10 PASS/0 FAIL/3 NOT_VERIFIED/7 ASSUMPTION_BASED（B 11/0/2/7）；逐路线结果见新主报告。
+
 
 > 预先固定于 A3-1S build：base `rev_5bf43b0d…` → **revision `rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d`**。
 > changeSet/preview/approval IDs 与完整 172 ops 见 `evidence/option-b/`。预览 `evidence/preview/option-b.html`；
@@ -33,7 +35,7 @@
 | circulation | 无 | 旧走廊 5 件全移除 |
 
 - 35 件 all `attrs.托管='设计稿'` new; 每个有 `space contains` + `zone_contains_prop` relation；尺寸/type 按旧 `prop_sizes` 口径。
-- **39 件旧陈设：逐件 `not_participating`，0 复用**（同 A 的通用 lounge kit 不适用于雨林主题/新 program）。逐件 ID/原位置/原空间/原因：
+- **39 件旧陈设：逐件 `not_participating`，0 复用；设计选择，不是 NOT_REUSABLE**（round08 F04：23候选/16不足/0不适用；见新文档）。逐件 ID/原位置/原空间/原因：
   `evidence/option-b/dispositions.json`。删除走 `entity.delete cascade`，可 revert；旧数据保留在 base snapshot。
 - 具体坐标/旋转/参数：`evidence/option-b/plan.json`；例如 `a3.1s.prop.B.exp.table.01` `[-45,64.0,0.45]` 0°；
   `...welcome.bench.01` `[-32.9,59.3,0.45]` 90°；`...retail.show.04` `[-33.9,56.94,0.45]` 0°。
@@ -70,4 +72,4 @@
 
 ## 7. 假设/未决
 
-同 A：area/capacity 为 PROPOSED 假设；内部门位置/门宽、门扇摆向未验证；无结构/MEP/合规/施工/精确造价；39 旧陈设全部不参与。
+同 A：area/capacity 未 Human 确认（面积 A3-1S自拟、容量 AC-07 下限）；内部门位置/门宽、门扇摆向未验证；无结构/MEP/合规/施工/精确造价；39 旧陈设全部不参与（设计选择；round08 分类 23可复用候选/16资料不足/0不适用）。
