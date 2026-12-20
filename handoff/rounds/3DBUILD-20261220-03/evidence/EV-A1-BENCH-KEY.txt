@@ -1,0 +1,1 @@
+Apple M1 8GB macOS27 Node20.19.5. old JSON 3,695,082 B → MBP 3,189,972; canonical 867,872; L0 warm median 0.091ms; QueryIndex load 20.9ms; local query p95 0.035ms; propose median 106.2ms; commit median 184.7ms; AI payload 3,598B (old/1027); engine reads assets 0; small change changed 6 files 760,587B assets untouched; concurrent commits 1 win+1 E_STALE.

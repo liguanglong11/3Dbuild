@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-03",
+  "project_id": "3dbuild",
+  "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+  "base_commit": "9e8ec95",
+  "generated_at": "2026-12-20T09:51:48.439Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 9e8ec95..ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "file": "handoff/rounds/3DBUILD-20261220-03/evidence/diff.patch",
+      "bytes": 203571,
+      "lines": 3746,
+      "sha256": "cd870c77d322537e99bd597763a13be457c3782332c7723d6a60a7353c83edbe"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261220-03/evidence/git-log.txt",
+      "bytes": 123,
+      "lines": 1,
+      "sha256": "ac43b65008ff5d41b1568243eba301d251bd38ded2791adf3d9f80fc51058c82"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "README.md",
+      "path": "README.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 4305,
+      "lines": 61,
+      "sha256": "54ecbeec40b81fddfc66a92ef9a12be5cbac160f3df20e8c68ff5c029522eba5"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/README.md",
+      "path": "mbp/README.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 2437,
+      "lines": 44,
+      "sha256": "88db8b7fcf901fd7f228a3237bb95caa47a4661e6bb5e64419d535232240574e"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/bench/fbench.mjs",
+      "path": "mbp/bench/fbench.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 11197,
+      "lines": 186,
+      "sha256": "ad0d8659a8fbc401566032199f199de1a77ec83d8ced26ffae3b60f6223db3aa"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "mbp/bench/probe.mjs",
+      "path": "mbp/bench/probe.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 1034,
+      "lines": 15,
+      "sha256": "952ad418fbecf7466151bfa5d5b96285a3fc108c75205fde46c01cc06c04f5f4"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "mbp/bench/results/a1-tests-2026-12-20.tap",
+      "path": "mbp/bench/results/a1-tests-2026-12-20.tap",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 6279,
+      "lines": 160,
+      "sha256": "da694896d6050f5dd25aaf20cbd95d08e701bf30755d5403ef4c775d2aaa48ce"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "mbp/bench/results/fbench-2026-12-20.json",
+      "path": "mbp/bench/results/fbench-2026-12-20.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 6712,
+      "lines": 248,
+      "sha256": "f6f03e38c7cae75c8bc41d140bcfaed80e124f5efb228c71b598181e77fa8be6"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "mbp/docs/A1_IMPLEMENTATION_REPORT.md",
+      "path": "mbp/docs/A1_IMPLEMENTATION_REPORT.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 17499,
+      "lines": 209,
+      "sha256": "7ca263376bfcf27f8a90fc56d5d9c5fdadaa62e17e01e1cf23dc1fcb2b9e1eb1"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "mbp/docs/REVISION_HASH_SPEC.md",
+      "path": "mbp/docs/REVISION_HASH_SPEC.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 8061,
+      "lines": 135,
+      "sha256": "b4be1e3835505e8c5cca9149342629d4eee9c85a3b5b490b73bf72ff30936651"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "mbp/docs/TRANSACTION_SAFETY.md",
+      "path": "mbp/docs/TRANSACTION_SAFETY.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 7352,
+      "lines": 87,
+      "sha256": "e3bfb1b0dd09a27544ec6da65e9a089903d33c64602d7803d19eb5b0b434cafe"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "mbp/package.json",
+      "path": "mbp/package.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 317,
+      "lines": 11,
+      "sha256": "c896fcda6616a6394c1f957414f1c5d18219061e2777337c617677a61ccec238"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "mbp/schema/constraint.schema.json",
+      "path": "mbp/schema/constraint.schema.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 459,
+      "lines": 15,
+      "sha256": "02c0ee968b820e666f23d01637ec084c22920ca74dd2a4c839edeb2ee9a9eefe"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "mbp/schema/entity.schema.json",
+      "path": "mbp/schema/entity.schema.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 1517,
+      "lines": 41,
+      "sha256": "754c110362b397a14082f6da73721f7467a6704bc93184ff235152e425335eb3"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "mbp/schema/manifest.schema.json",
+      "path": "mbp/schema/manifest.schema.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 1718,
+      "lines": 42,
+      "sha256": "065436d9ee9f6ac384ed62a34870336bd2c1a6deb8dc11220a070509dc6ef084"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "mbp/schema/relation.schema.json",
+      "path": "mbp/schema/relation.schema.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 624,
+      "lines": 15,
+      "sha256": "06d02f45feaf5efc183ac4f9b179351b3f1a863697edf283ef6c8df0ad6ebbe6"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "mbp/src/canonical.mjs",
+      "path": "mbp/src/canonical.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 5745,
+      "lines": 147,
+      "sha256": "8cde9f18e4aefe99b1cda9cc883b4e44f0177c51f1a24a96d6023031bf84ecd3"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "mbp/src/cli.mjs",
+      "path": "mbp/src/cli.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 3299,
+      "lines": 65,
+      "sha256": "aa3aff0270b81363ecf221ed7a62f32b04f33256e838fd20ef3e09e38178e4e5"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "mbp/src/legacy-vena.mjs",
+      "path": "mbp/src/legacy-vena.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 13968,
+      "lines": 251,
+      "sha256": "b89c98b0e29440d55004edd1b698ecce209258f3b1f0e34e0bfcf83c3c462745"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "mbp/src/ops.mjs",
+      "path": "mbp/src/ops.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 20123,
+      "lines": 371,
+      "sha256": "b895077e3f81e47cff4f0a93d7c35a417fe9ec5037cf3d2f9e782c098b23f79e"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "mbp/src/query.mjs",
+      "path": "mbp/src/query.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 7364,
+      "lines": 169,
+      "sha256": "73a6a32ef47264a8f80e201f06b5400539964360859d9947f7479b8bb36213a3"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "mbp/src/store.mjs",
+      "path": "mbp/src/store.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 11222,
+      "lines": 285,
+      "sha256": "42372fa461b2664bb8315cd3a3259657a055ff583a96c56e1b76aa04084d0376"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "mbp/src/validate.mjs",
+      "path": "mbp/src/validate.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 7431,
+      "lines": 157,
+      "sha256": "7adb1183270ca1eb6f6d5906183032e3a098fbfac45f36a7f0b2d1c754169513"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "mbp/test/01_canonical_revision.test.mjs",
+      "path": "mbp/test/01_canonical_revision.test.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 3394,
+      "lines": 70,
+      "sha256": "7ee3d06c8263f31f16327947e3d6475c401c2ce34cae3df7b8c4f5d88c967b46"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "mbp/test/02_schema_validation.test.mjs",
+      "path": "mbp/test/02_schema_validation.test.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 4583,
+      "lines": 72,
+      "sha256": "25adc3ff408d0876a7851b1f3aa410899b368dad3ffb8232c00f2a99aea90061"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "mbp/test/03_legacy_adapter.test.mjs",
+      "path": "mbp/test/03_legacy_adapter.test.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 4283,
+      "lines": 87,
+      "sha256": "804ce3b9a67d30fdf3bfd12de90e654a0d21812ce1c7467fba777a8a3d291466"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "mbp/test/04_ops_transactions.test.mjs",
+      "path": "mbp/test/04_ops_transactions.test.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 12333,
+      "lines": 177,
+      "sha256": "2be6ae42faeaf66db3a2b92607255fa24b2659405ed20b32d3d14c618e122d30"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "mbp/test/05_query_l0.test.mjs",
+      "path": "mbp/test/05_query_l0.test.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 3645,
+      "lines": 73,
+      "sha256": "7a488cad256c01262a50fec459cc14d8549d7254a6efaa4f43ca204919de546e"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "mbp/test/06_concurrency.test.mjs",
+      "path": "mbp/test/06_concurrency.test.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 2019,
+      "lines": 40,
+      "sha256": "94b310846dc5599261c4955011c25b785ec5d786c7e55242d13e67dca29050d5"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "mbp/test/commit-child.mjs",
+      "path": "mbp/test/commit-child.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 463,
+      "lines": 9,
+      "sha256": "16af6135d6b18c9a1b243fbdafa972181ef9976e1a3c61de088153ceed91f5bf"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "mbp/test/helpers.mjs",
+      "path": "mbp/test/helpers.mjs",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 936,
+      "lines": 24,
+      "sha256": "03d743b0cdddf055c6b5c41dc829458850d6906f42d675dbd6c9768f1575a248"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 7142,
+      "lines": 143,
+      "sha256": "7b8a8f21a3c14c44f2f88634d1fb605730fe60f81be7c95f01aac5f7d50c317d"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 5312,
+      "lines": 18,
+      "sha256": "ad14146d056592e8a2e33f909430b61a335d8af66f2adfb4d19214e28cf6fcf1"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 14922,
+      "lines": 401,
+      "sha256": "5d3107b6b6e6435dff2243ae7ad19ba0abafc6bdd4fc975b95b8cfef7316c866"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 17569,
+      "lines": 246,
+      "sha256": "603df8dc530f9355826aecd230abe3cceb0f952b1ba970a48b50a781ff504158"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 12774,
+      "lines": 137,
+      "sha256": "ceb6d8e34eb61a6addb0c45efcc3d4d42455bd727a2714519a396ed89d3b25cf"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+      "bytes": 6689,
+      "lines": 65,
+      "sha256": "93a14a91be2cdb41c706dca3800882a45343048ffdca46a53048dd0a234e5e31"
+    },
+    {
+      "id": "EV-038",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261220-03/evidence/checks.txt",
+      "bytes": 808,
+      "lines": 1,
+      "sha256": "a64af8a0f19ca2f58403a2ff957985cabf22fcf6bbbc3a3fbdb9537979014738"
+    },
+    {
+      "id": "EV-A1-BENCH-KEY",
+      "kind": "note",
+      "title": "F-Bench 关键原始读数（full JSON 在 mbp/bench/results/）",
+      "file": "handoff/rounds/3DBUILD-20261220-03/evidence/EV-A1-BENCH-KEY.txt",
+      "bytes": 357,
+      "lines": 1,
+      "sha256": "59d7d8ac99aa7801db0d55846d44865438bef004a770f6a93c43d5b9ca8d86cf",
+      "note": ""
+    },
+    {
+      "id": "EV-A1-LEGACY-ISSUES",
+      "kind": "note",
+      "title": "Legacy 导入差异事实",
+      "file": "handoff/rounds/3DBUILD-20261220-03/evidence/EV-A1-LEGACY-ISSUES.txt",
+      "bytes": 284,
+      "lines": 1,
+      "sha256": "bf13136e4ff6bc20907525479fac3406cf2e062b77c12916be8fbd5631cb5702",
+      "note": ""
+    },
+    {
+      "id": "EV-A1-F01",
+      "kind": "note",
+      "title": "F-01 hash 结论",
+      "file": "handoff/rounds/3DBUILD-20261220-03/evidence/EV-A1-F01.txt",
+      "bytes": 318,
+      "lines": 1,
+      "sha256": "1b28924461968d391fa62daddf6181d88e39c94b87982454c66dee65ad1bec89",
+      "note": ""
+    }
+  ]
+}

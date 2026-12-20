@@ -1,0 +1,1 @@
+ad259af feat(mbp): A1 内核种子试点 — MBP schema/validator、维纳只读导入、revision/ops、L0/query、F-Bench

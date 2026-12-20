@@ -1,0 +1,1 @@
+1583 entities,1657 relations,2 assets. Report issues: 703 duplicate legacy id rows (634 unique), 237 groups; 15 openings unmatched (B building says 2层 vs 二层); __layerCy 42/__corr 42 derived fields skipped; 2 base64 assets externalized. No unmapped fields under declared mapping.
