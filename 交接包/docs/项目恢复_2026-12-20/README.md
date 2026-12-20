@@ -55,8 +55,9 @@
    `砚坪乐/`（YEPLO：DWG→室外规格→照片 1:1 立面还原）。
 3. 当前是**内部可用的成熟原型**：205 个提交、`v56`（Linux 基线）+ `v56-mac`（macOS arm64 基线）；
    `bash regression/run_all.sh --fast` 于 2026-12-20 重跑 PASS（本轮 VERIFIED）。
-4. **未接 Project Workbench**（registry 里没有本项目）；**未配置 GitHub remote、无 GitHub 仓库地址**；
-   工作区是脏的（11 个已修改 + 458 个未跟踪，来自并行/更早会话，本轮未纳入审计结论）。
+4. **审计当时**未接 Project Workbench、未配置 GitHub remote；2026-12-20 晚已补建公开仓库
+   <https://github.com/liguanglong11/3Dbuild> 与 Workbench（handoff/current.md）。工作区仍是脏的
+   （11 个已修改 + 458 个未跟踪，来自并行/更早会话，本轮未纳入审计结论）。
 5. 最大技术风险不是“渲染”，而是**数据/几何内核与工程化**：没有真正的几何内核（手写几何）、
    没有单元测试/CI、单文件 7102 行、Mac 上原 Python 建模链依赖缺失、一次 dirty worktree。
    详见 `03` 的替换建议与 `05` 的风险表。

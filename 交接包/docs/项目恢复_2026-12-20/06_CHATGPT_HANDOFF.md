@@ -107,7 +107,7 @@ AI 闭环 pass rate；跨机截图稳定性；1 万摆件性能。
 
 ## 10. 当前最大技术风险
 
-1. **无 GitHub 远端 / 无 CI / 无 tag** → 本地单点，交付不可复核。
+1. **无 CI / 无 tag**（GitHub 远端已于 2026-12-20 晚补建；`ffd5a82` 审计快照 → main `48e25ae`）→ 交付仍需自动化验证。
 2. **469 项脏工作区**（11 M + 458 ??）→ 归属不明、易冲突/丢失，**不能当成果**。
 3. **Mac 数据链不可复现**（缺 numpy/ezdxf/trimesh/shapely、LibreDWG 是 Linux x86 ELF、`/root` 绝对路径）。
 4. **文档过期/数字矛盾**（v43、47 提交、46 生成器、0 体检 → 本轮实测不同）。
@@ -149,7 +149,11 @@ AI 闭环 pass rate；跨机截图稳定性；1 万摆件性能。
 | 旧 v10 交接包 | `~/Desktop/MyDoc/纳维乐园/维纳乐园交接包-v10/` |
 | git | `git log`；关键 commit `d42e3f3`(v56)、`0cdc002`(v43)、`88a1b2e`(mac)、`ffd5a82`(mac baseline) |
 
-**外部可点击链接**：本轮**没有** GitHub/Workbench 链接（原因见 §1）。请用户先建远端/接入，或直接索取本机文件。
+**外部可点击链接（2026-12-20 晚已建）**：
+- GitHub 仓库：<https://github.com/liguanglong11/3Dbuild>
+- 恢复包：<https://github.com/liguanglong11/3Dbuild/blob/main/交接包/docs/项目恢复_2026-12-20/README.md>
+- Workbench 交接页：<https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md>
+- 本轮 round：<https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261220-01/handoff.md>
 
 ---
 

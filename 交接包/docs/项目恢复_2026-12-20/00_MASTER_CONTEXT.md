@@ -26,7 +26,7 @@
 | GitHub remote | **审计当时未配置**；2026-12-20 晚已补 `origin` → `https://github.com/liguanglong11/3Dbuild.git`（public；默认分支 main）。本地 `master` 已推送并 track `origin/main` | 审计实查 + 本轮追加 |
 | GitHub 仓库地址 | **https://github.com/liguanglong11/3Dbuild**（用户 2026-12-20 新建的公开仓） | 用户消息 + GitHub API |
 | 工作区 | **不干净**：`git status --porcelain` 469 行 = 11 个已修改 tracked + 458 个 untracked。均为早于本轮/并行会话留下，本轮未纳入变更（本轮只新增文档） | `git status`，详见 `05` §3 |
-| Project Workbench | **未接入**。`~/.dsh/project-workbench/registry.json` 的 5 个项目是 project-workbench / aipm / maisland-studio / maicut / ai-dos，无 3D 建模；`workbench_status` 报 “No Project Workbench project matches this workspace” | 实查 |
+| Project Workbench | **审计当时未接入**；2026-12-20 晚已接入：project id `3dbuild`，round `3DBUILD-20261220-01`（HARNESS_REPORTED），`state/` + `handoff/current.md` | 本轮 workbench_init/build/publish |
 | 仓库内正式名称 | 「维纳乐园陈设工具链」（交接README 标题）/「维纳乐园 · 离线三维陈设工具」（交付说明）/ 产品文件 `MAIBuild.html` | 文档 |
 | 三个共址子项目 | `交接包/`（主工具 + 维纳乐园数据，199 commits）；`新项目/`（马丁的生命岛屿，2 commits 但大量运行产物）；`砚坪乐/`（YEPLO，66 commits） | git log |
 
@@ -177,7 +177,7 @@
    （macOS 27/M1/ANGLE Metal，1280×720，2026-12-17 新采）、`baseline-mac/`（v24 旧 2560×1440，仅历史参照）。
 7. AI 目前**只在离线造件**（Tripo API → GLB → 模板），渲染器运行时不联网；没有渲染器内 AI 入口。
 8. 同一仓库里还有两个独立数据项目（马丁的生命岛屿、砚坪乐）；不要把它们的产品目标混成主工具目标。
-9. 本轮**没有** GitHub URL、**没有** Workbench 接入；可用证据都在本地文件与 git；公网链接 2026-12-20 实测 404。
+9. **审计当时**没有 GitHub URL、没有 Workbench 接入；2026-12-20 晚已补建 <https://github.com/liguanglong11/3Dbuild> 与 Workbench（见 §1）；公网链接 2026-12-20 实测 404。
 10. 下一阶段的建议（PROPOSED）：先做**可复现/可信任的工程基线**（schema+单测+CI+干净仓库+Mac 工具链），
     再做**几何内核与 AI 读写契约**；不要直接继续堆视觉参数（收益已见底，`docs/材质与HDRI_结论.md`）。
 

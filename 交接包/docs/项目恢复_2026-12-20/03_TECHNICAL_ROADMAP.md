@@ -95,8 +95,8 @@
 
 | 项 | 建议 | 说明 |
 |---|---|---|
-| GitHub remote + 私有仓库 | ✅ PROPOSED | 现在无远端=最大单点风险；或至少定期 bundle 备份 |
-| Project Workbench 接入 | ⏸ 由用户决定 | 目前未接；若接，按规范 L1/L2/L3 + 固定 commit + 轮次。**不要擅自做** |
+| GitHub remote + 私有仓库 | ✅ 已做（2026-12-20，public 仓库 `liguanglong11/3Dbuild`）| 审计时无远端=最大单点风险；现已补建并推送全历史 |
+| Project Workbench 接入 | ✅ 已做（2026-12-20，id `3dbuild`，round `3DBUILD-20261220-01`）| state/ + handoff/current.md；HARNESS_REPORTED |
 | CI（GitHub Actions/本地 runner）| ✅ | 至少 fast gate；PR 必过 |
 | 关系数据库 | ❌ 暂不需要 | JSON+git 足够；等协作/并发需求 |
 | 版本 | 打 git tag `v56-mac` / `audit-20261220` | 现在只有 commit，没 tag |

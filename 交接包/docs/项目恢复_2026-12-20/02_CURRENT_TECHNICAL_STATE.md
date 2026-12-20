@@ -221,7 +221,7 @@
 
 ## 7. 已知问题 / 技术债（本轮新发现标 ★）
 
-1. ★ **无 GitHub remote、无 CI、无标签** → 只有本地 .git；`ffd5a82` 是当前唯一可引用快照。
+1. ★ **无 CI、无标签**（审计时也无 GitHub remote；2026-12-20 晚已建 `liguanglong11/3Dbuild`）→ 只有本地 .git；`ffd5a82` 是审计快照。
 2. ★ **工作区 469 项脏**：11 个 tracked 修改（含 `项目产物/MAIBuild-vena.html`、`新项目/out/*`、
    `砚坪乐/params/*`、`model_preview`、`B03`）+ 458 untracked（新项目为主，含 55 张 `立面图`）。
    来源可能是并行会话/更早工作的遗留。**本轮未审计它们，也不能把它们算作 HEAD 的成果**。

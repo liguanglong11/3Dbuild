@@ -131,7 +131,7 @@
 
 | ID | 风险 | 证据/说明 | 级别 |
 |---|---|---|---|
-| X-01 | **无远端/无 CI/无 tag**，只有本地 git | 本轮 `git remote -v` 空；`.git/config` 无 remote | 高 |
+| X-01 | **无 CI / 无 tag**（审计时也无远端）；2026-12-20 晚已建 remote + Workbench | 审计 `git remote -v` 空；现 origin = https://github.com/liguanglong11/3Dbuild.git | 中 |
 | X-02 | **工作区 469 项脏**（11 M + 458 ??），可能丢失/冲突/重复 | `git status`；本包未审 | 高 |
 | X-03 | **Mac 数据产线不可复现**（缺 numpy/ezdxf/trimesh、libredwg ELF、/root 路径）| 本轮实测 | 高 |
 | X-04 | **文档/数字过期**（v43、47 提交、46 生成器、0 体检）→ 决策依据失真 | 对比本轮实测 | 高 |
