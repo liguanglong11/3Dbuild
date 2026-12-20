@@ -1,0 +1,1 @@
+91 prior tests retained unchanged; +6 negative tests (missing/duplicate IDs, missing/unknown type, missing/NaN/out-of-space position, missing/NaN rotation, invalid/conflicting sizes, wrong/missing provenance, whitelisted type w/ missing position fail); total 97/97 pass. No test expectation weakened.

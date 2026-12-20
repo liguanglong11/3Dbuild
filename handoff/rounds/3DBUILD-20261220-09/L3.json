@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-09",
+  "project_id": "3dbuild",
+  "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+  "base_commit": "e551b62a0d73e75aee1dc7ddfce83ad21aa8329f",
+  "generated_at": "2026-12-20T13:21:48.182Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff e551b62a0d73e75aee1dc7ddfce83ad21aa8329f..4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/diff.patch",
+      "bytes": 259115,
+      "lines": 5804,
+      "sha256": "f0e51952cdf7055287dee1f0fb78aa0315213a142b92b7c1a3f6be5e967dbcde"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/git-log.txt",
+      "bytes": 90,
+      "lines": 1,
+      "sha256": "376d21c82ad79c845433629239b77d116c7d8980411dac2b45c450a0b6441375"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "mbp/README.md",
+      "path": "mbp/README.md",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 5317,
+      "lines": 64,
+      "sha256": "3791d465f7188545f7a2dd4d6e2d5603cef3f2696959c1628a08660cfd41e6c5"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/examples/a3-1s/reuse-review.mjs",
+      "path": "mbp/examples/a3-1s/reuse-review.mjs",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 17573,
+      "lines": 225,
+      "sha256": "a1bf2dbdfd61f2176e64c7473b659741212626a96020ac02ec8f47d6705e5c12"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/test/19_f08_evidence_completeness.test.mjs",
+      "path": "mbp/test/19_f08_evidence_completeness.test.mjs",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 7585,
+      "lines": 125,
+      "sha256": "71f390f875d8815aab94d23b5fc7e3dac4ea1ea175c885a9eaa14bd090a92d54"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 18785,
+      "lines": 355,
+      "sha256": "2ae39b5e2eae8ed95e7d0dbecc07f2f5f0b7786c7ccb327231e24caafc0673cd"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "state/findings.jsonl",
+      "path": "state/findings.jsonl",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 23511,
+      "lines": 18,
+      "sha256": "8d64c9eddfe88dd5e93b0ec6bd43b02fd5b7a3df744449e30ef64a5cd09e5d42"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 28061,
+      "lines": 739,
+      "sha256": "bcd44de636e1b6a59bab7ac6fd6238581c0ce4bd56ade84fa7e5098d15aebecd"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md",
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 11445,
+      "lines": 113,
+      "sha256": "c42695d39c9d437f6b4e92069430240a2bef67205e50db5c3a2b0db27bcb0636"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-F08_2026-12-20/README.md",
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/README.md",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 1439,
+      "lines": 18,
+      "sha256": "ad12dc8f8e428a78a2854bb90201ee82e11786dba4d11936d4640d89833e5ce7"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-F08_2026-12-20/evidence/a31s-f08-tests.tap",
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/a31s-f08-tests.tap",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 22157,
+      "lines": 495,
+      "sha256": "533c546252df71310ca996ec403e245f0464905e843061dbb733999f95815038"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-F08_2026-12-20/evidence/asset-reuse-review.json",
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/asset-reuse-review.json",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 158558,
+      "lines": 4316,
+      "sha256": "4ccb920aca43cb6a66039874c3619c2954e33a803964d0e5fe54fc326a8147ca"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-F08_2026-12-20/evidence/f08-evidence-audit.json",
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/f08-evidence-audit.json",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 4915,
+      "lines": 122,
+      "sha256": "d912b7644809dac78e31c12f4aebbfbc6ece77967c610320b839d8d600804f24"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-F08_2026-12-20/evidence/round09-files-sha256.json",
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/round09-files-sha256.json",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 3262,
+      "lines": 94,
+      "sha256": "37b2769252d5dd0e0f2834f9a6c504ce879ce21f0f31a5beb227b558ad2cba34"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md",
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 13901,
+      "lines": 105,
+      "sha256": "685c2a9e9afc7ea3ba06a60d9345e7fa74740d0fa1b9a7d5afb7907b561e1141"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md",
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 38025,
+      "lines": 344,
+      "sha256": "377c6c864c827fcdb9e76d8ed64a5bbf03b18f909d81abc14ce0a12684d9788b"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/A3-1S_2026-12-20/A3_1S_OPEN_FINDINGS.md",
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_OPEN_FINDINGS.md",
+      "commit": "4e81dc7c7b0fd7ce9803f94c72fb49608e103941",
+      "bytes": 8338,
+      "lines": 77,
+      "sha256": "de1644cec2aedcb31c2a5e64616dbca1b84f910a2bc908561784dfc9e2b7bdf7"
+    },
+    {
+      "id": "EV-018",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/checks.txt",
+      "bytes": 1108,
+      "lines": 1,
+      "sha256": "77a6a34946968f592610e0426bfeab955d6e1eb5982a5f42fa9c81f854b04ccd"
+    },
+    {
+      "id": "F08-EV-01-FIELDS",
+      "kind": "note",
+      "title": "F-08 required fields",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/F08-EV-01-FIELDS.txt",
+      "bytes": 442,
+      "lines": 1,
+      "sha256": "9b01234e1a37769deb221b433d543e6407ab79862dada9d924e4990ab538319c",
+      "note": ""
+    },
+    {
+      "id": "F08-EV-02-RESULTS",
+      "kind": "note",
+      "title": "F-08 39-item rerun",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/F08-EV-02-RESULTS.txt",
+      "bytes": 306,
+      "lines": 1,
+      "sha256": "c6ce7e72009f1a54d93e91f83bdf3f37230ed4f500ad3954683d202e98b9236e",
+      "note": ""
+    },
+    {
+      "id": "F08-EV-03-TESTS",
+      "kind": "note",
+      "title": "F-08 tests",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/F08-EV-03-TESTS.txt",
+      "bytes": 300,
+      "lines": 1,
+      "sha256": "5a9a01a73db96a1d67f2e07b7d043cb9cb0ecde91c479f19217612398da1a2ac",
+      "note": ""
+    },
+    {
+      "id": "F08-EV-04-AB",
+      "kind": "note",
+      "title": "F-08 A/B unchanged",
+      "file": "handoff/rounds/3DBUILD-20261220-09/evidence/F08-EV-04-AB.txt",
+      "bytes": 278,
+      "lines": 1,
+      "sha256": "09d6aebed73f3e64497cf2c872f1bdc04f38ff45f30fc8e567f2a8e80f509f5e",
+      "note": ""
+    }
+  ]
+}
