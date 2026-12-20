@@ -1,0 +1,1 @@
+A3-4 is design/contract only: no implementation, no Alpha run, no external benchmark, no real data/professional reviewer. 19/19 structural consistency checks (design-level). SELF_REVIEW_PASS research/architecture only; dev BLOCKED_BY_HUMAN_DECISION; field/prof BLOCKED_BY_EXTERNAL_DEPENDENCY; product/deploy NOT_AUTHORIZED.

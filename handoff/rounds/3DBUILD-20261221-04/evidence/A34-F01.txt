@@ -1,0 +1,1 @@
+Only evidence: T2 internal prototype + env probe (no Blender/Rhino/Revit/Archicad; no ortools/shapely/ifcopenshell etc). 12 candidate tools/6 NOT RUN experiments E-S1/E-G1/E-IFC/E-R1/E-CU/E-M. Alpha baseline = internal 2D/enumeration minimal-dependency, not performance winner. No claim CP-SAT/Blender/IFC better.
