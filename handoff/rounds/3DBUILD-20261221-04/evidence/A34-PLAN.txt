@@ -1,0 +1,1 @@
+A0 decision→A1 Design Core→A2 AC-01→A3 AR-01/hidden→P1 conditional; 18–26 weeks,44–83 person-weeks, direct external cost CNY50k–250k low confidence; defer B-Rep/BIM/high-fidelity render/full ontology. 22 decisions: 10 evidence-ready/5 human/2 real-data/3 professional/2 unknown; alpha development requires Human D-11; no authorization.

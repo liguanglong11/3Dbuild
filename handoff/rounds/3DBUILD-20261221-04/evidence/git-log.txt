@@ -1,0 +1,1 @@
+b63e33b docs(a3-4): Product Definition & Design Core Alpha — capability map, 9-object contracts, method runtime, AC-01/AR-01, roadmap

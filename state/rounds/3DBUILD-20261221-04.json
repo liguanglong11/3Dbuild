@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261221-04",
+  "project_id": "3dbuild",
+  "mode": "assessment",
+  "created_at": "2026-12-20T20:23:52.878Z",
+  "task": {
+    "task_id": "A3-4",
+    "title": "MAIBuild A3-4 — Product Definition & Design Core Alpha Architecture（文档/契约设计 only）。基于A3-3定义商业空间第一专业域+住宅跨域泛化+中国大陆可配置市场；完成G1-G8：产品能力、商业模型、住宅模型、Design Core Alpha（9对象）、可执行DesignMethod契约、Agent Runtime/工具接口、评估/证据、AC-01商业与AR-01住宅端到端验证、G5工具实证计划、Alpha路线资源与决策登记；回应F-01..F-05并自审。不得开发、合main、改生产/旧JSON/结构/A-B，或启动A4/A2-1/A2-2/Viewer重构。",
+    "text_path": "state/tasks/3DBUILD-20261221-04.md",
+    "text_sha256": "426953b4cf3c8816be24280f4acc4047eea18f44f3fc160c34cbfe6b1c195993"
+  },
+  "commit": "b63e33b264a252ebc4949b158994461397cc96f0",
+  "base_commit": "ed90debdf7b2e13478e65c33986a06738bde028b",
+  "branch": "a3-4-research",
+  "changed_files": [
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 606,
+      "bytes": 28842,
+      "sha256": "ebf7467ccd1c3107813e6c284c3b5464ab2da527d3d1a3f673c874cc53d24f94"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 26,
+      "bytes": 10334,
+      "sha256": "88f963c84b598a013470e4255041d1075a909584add69f1adc1d4fc14e706098"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1312,
+      "bytes": 48146,
+      "sha256": "4760b31ba78108802076ef67ba8cd54442620b24dd3fdf830553f3e0ac6e7052"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/00_EXECUTIVE_SUMMARY.md",
+      "status": "added",
+      "lines": 41,
+      "bytes": 6109,
+      "sha256": "5f09fa80c053c064f6854343ea9f46b7e6549fb04addf48cfab5d0393441f8d1"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/01_PRODUCT_DEFINITION_CAPABILITY_MAP.md",
+      "status": "added",
+      "lines": 39,
+      "bytes": 8460,
+      "sha256": "cffd88641417167cea8f16fea19cda21f2f0e3da162d6a9f895aa017679e9c8b"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/02_COMMERCIAL_SPACE_CAPABILITY_MODEL.md",
+      "status": "added",
+      "lines": 61,
+      "bytes": 6899,
+      "sha256": "1dbb151370c5d65c773f855f51f20ca257ff2695b41a2fe103b679ea28f26d8e"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/03_RESIDENTIAL_GENERALIZATION_MODEL.md",
+      "status": "added",
+      "lines": 41,
+      "bytes": 4162,
+      "sha256": "edc24129ff613cf6226281c4fdbc877fd9641f3b854b6538e708514aeed5ba45"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/04_DESIGN_CORE_ARCHITECTURE.md",
+      "status": "added",
+      "lines": 118,
+      "bytes": 12759,
+      "sha256": "937cab7ce7f4fe59f32650f3b0582b7f216d5baa3c2f0f3b8a841bcca8619897"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/05_DESIGN_METHOD_EXECUTION_CONTRACT.md",
+      "status": "added",
+      "lines": 106,
+      "bytes": 8819,
+      "sha256": "6f2d36f352765eb5d597c0a3a7f75355e5ea037a20a6f2731d56a82f758e9f6a"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/06_CORE_DATA_CONTRACTS.md",
+      "status": "added",
+      "lines": 93,
+      "bytes": 10054,
+      "sha256": "ba6809ad36bfcb48e475113cc11866285c64746a4375c0be3cc480a6a972d531"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/07_AGENT_RUNTIME_AND_TOOL_INTERFACE.md",
+      "status": "added",
+      "lines": 118,
+      "bytes": 8637,
+      "sha256": "ca077ccf1f48d2e55cf29276af22607265920cae7fd34a2603dc8d2f9f04ccb1"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/08_EVALUATION_AND_BENCHMARK.md",
+      "status": "added",
+      "lines": 57,
+      "bytes": 5565,
+      "sha256": "2093ede95c84877b4494846c1a6afc6cc4e725f4471005cca0408885eecf5074"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/09_TOOL_STRATEGY_F01_VALIDATION.md",
+      "status": "added",
+      "lines": 46,
+      "bytes": 5562,
+      "sha256": "f91318e947c963753ac1285c60de3d4c49afe590210926caefcf1dfeff0ecc39"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/10_ALPHA_E2E_VALIDATION_TASKS.md",
+      "status": "added",
+      "lines": 60,
+      "bytes": 6643,
+      "sha256": "8c6f8d594d9423249b56e7fc0c5defa13685166b0c3b3e1c9d804fb7014ae6af"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/11_ALPHA_ROADMAP_AND_RESOURCES.md",
+      "status": "added",
+      "lines": 49,
+      "bytes": 4679,
+      "sha256": "d22828527d29460ba79efd22a3024c5e5a26e2b5a3018ee6a61b91a744abf9d3"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/12_DECISION_REGISTER.md",
+      "status": "added",
+      "lines": 36,
+      "bytes": 6522,
+      "sha256": "1eda229251ad545c9e853c71280e5f377f00ebb7f383d0d778cb355f83ba698a"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/13_FINDINGS_AND_SELF_REVIEW.md",
+      "status": "added",
+      "lines": 44,
+      "bytes": 7183,
+      "sha256": "fc7ecfde0a5158ea8b317be1867fa8f8a73667d72ce3954a591d3e1aadb0569d"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/A3_4_ALPHA_BLUEPRINT.md",
+      "status": "added",
+      "lines": 971,
+      "bytes": 102571,
+      "sha256": "2587e8f86079b4c803f31d988f207dc876c27c2b89bcb5ab2ecfa1f178cc1d85"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/README.md",
+      "status": "added",
+      "lines": 50,
+      "bytes": 5015,
+      "sha256": "7df928527e78fc8b456874dcccfcc66080c2015c55cfe07144c80a03430ca8bd"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/alpha-e2e-tasks.json",
+      "status": "added",
+      "lines": 245,
+      "bytes": 10518,
+      "sha256": "ab295f651bacbbaaf6155686cf2a3550799a39086f8dba99a1697d7e0b7a25a4"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/benchmark-plan.json",
+      "status": "added",
+      "lines": 161,
+      "bytes": 6737,
+      "sha256": "c797224e2c43ad229cd1795e304b64609f41b910837f89243cf50e68b6984f0c"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/capability-map.json",
+      "status": "added",
+      "lines": 155,
+      "bytes": 8803,
+      "sha256": "13ef769df8ce0b1097e2401ab0672892b4a73e789647d6d48c9dd1a94069e5fd"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/consistency-checks.json",
+      "status": "added",
+      "lines": 192,
+      "bytes": 3621,
+      "sha256": "82a1c887c624390372129ecf9cc38c72a492747670aed26b036e280bc253f78a"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/core-contracts.json",
+      "status": "added",
+      "lines": 529,
+      "bytes": 13378,
+      "sha256": "56e02e9bc7b34a82dca18b6329570a78c0bfb29406992ffed43bcec9d0b1af04"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/decision-register.json",
+      "status": "added",
+      "lines": 224,
+      "bytes": 10893,
+      "sha256": "45e865fea95c33373f95019c146d6c8c411bc7225a79aeb360bbe550e5ccbf84"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/design-method-registry.json",
+      "status": "added",
+      "lines": 112,
+      "bytes": 3185,
+      "sha256": "dfb0b656a96dc18cf011d5c9bff2913bb14333a838cf23bdab47837d641d15f1"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/design-method.example.json",
+      "status": "added",
+      "lines": 329,
+      "bytes": 8507,
+      "sha256": "41b43938831c4468c7e62efabb801a7047e8ad4d488409dda7c856fa0a1a65fb"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/design-method.schema.json",
+      "status": "added",
+      "lines": 244,
+      "bytes": 4705,
+      "sha256": "62a1104b2b9f3d5027ee32bc93c3d13e8acf690df130dee6c89a85a652d0cd77"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/environment-probe.json",
+      "status": "added",
+      "lines": 37,
+      "bytes": 921,
+      "sha256": "55fc64f1588a9e6b8bfb683902397102d973d3b216b965a41361a7262c37b9b3"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/main_files_sha256.json",
+      "status": "added",
+      "lines": 166,
+      "bytes": 6282,
+      "sha256": "492088cf1b84b84239b451383dfaa43f3319eb02e5b0bdacfe37a05bc25324a0"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/research-index.json",
+      "status": "added",
+      "lines": 58,
+      "bytes": 1113,
+      "sha256": "a03de6cfda80e0894bec1e698970a5d226e6f805c801c309735233e30cf50da9"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/roadmap.json",
+      "status": "added",
+      "lines": 170,
+      "bytes": 6637,
+      "sha256": "bd05c885256dfb170469f687b40a25e627f0259736196797e2c733d6c7d5906f"
+    },
+    {
+      "path": "交接包/docs/A3-4_2026-12-21/evidence/tool-validation-plan.json",
+      "status": "added",
+      "lines": 289,
+      "bytes": 12469,
+      "sha256": "a4ddd1dddf3f00d73498965b997c1d3dcf5bb874baff0b5531fc89151d27f6b7"
+    }
+  ],
+  "plan_changes": [
+    "plan r15/current r28: 新增phase A3-4、milestone AM3-4、tasks A3-4-0..12 completed；docs/contracts only",
+    "H-16记录Human授权及边界；未改review/accepted",
+    "next_action waits ChatGPT independent review + Human D-11 etc；blockers: Alpha development BLOCKED_BY_HUMAN_DECISION, real data/professional BLOCKED_BY_EXTERNAL_DEPENDENCY, production NOT_AUTHORIZED"
+  ],
+  "question": "请独立审查 A3-4「Product Definition & Design Core Alpha Architecture」（round 3DBUILD-20261221-04；main only docs/contracts/evidence, fixed b63e33b, base ed90deb）。重点：1) 是否坚持商业空间第一域+住宅泛化+中国大陆可配置、未把商业简化装修/效果图；2) G1 12能力 map 是否含goal/inputs/outputs/deps/Alpha范围/验收，是否诚实标注部分/建议/未知；3) G2 9个对象是否清晰区分DesignEvaluation计划 vs EvaluationRecord结果、DesignIntent vs Execution vs Decision；数据流/生命周期/API/多域多模型多工具/失败/复杂度是否一致；4) G3 DesignMethod是完整可执行契约（typed inputs、bound steps/tool refs、validators、failure/degrade、executionClass、implementationState/lifecycle）而不是自然语言步骤冒充；SPEC_ONLY不能调用；5) G4商业能力是否可验证，是否区分几何proxy与真实客流/POS/用户/运营数据，未预测收入；6) G5/F-01是否区分已实测 vs 待测；环境探测无外部工具，CP-SAT/Shapely/IFC/Blender都是待实验，未凭文档下结论；7) G6 Benchmark 8 suites/16维/防泄漏/独立盲评；8) G7 AC-01新合成商业 fixture 与AR-01住宅探针是否真正独立于旧B1/旧答案，unknown/专业/失败/迭代明确；9) G8路线/资源/成本/风险是否具体且仍只是建议（44–83人周、18–26周、外部费用范围低置信度）；10) J决策是否分类并有推荐而未擅自授权；11) F-01..F-05是否逐项回应；12) consistency 19/19是否足够，是否仍有矛盾/过度承诺；13) 授权边界：无开发/合main/生产/旧JSON/469dirty/结构/A-B修改；SELF_REVIEW_PASS只研究/架构自审，不是Alpha通过。请给通过/需返工/需Human决定项。",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261221-04/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261221-04/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261221-04/L3.json"
+  },
+  "report_sha256": {
+    "L1": "09aa9fff3febdf95479c119562194af5f4abdbe3226becbd972233de565f06d7",
+    "L2": "65350d045efec233eda16e50129b1411164bb1994221ae66d02afe6117b9c662",
+    "L3": "0f96a4b06da631871076ea5dc5cc0672adec765fa73ff363f3e3a909d3c810b2"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-20261221-04/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "2f6d32ad6deb84e66d1fd46d81c333414e3e248ecc541e94c1285fbc4a63a271"
+}
