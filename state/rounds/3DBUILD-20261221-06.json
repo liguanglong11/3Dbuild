@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261221-06",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-20T21:24:42.427Z",
+  "task": {
+    "task_id": "A0-A1",
+    "title": "MAIBuild A0+A1 Design Core Foundation (Human authorized): A0 architecture freeze (9 core objects, DesignMethod seven-state lifecycle with single authority, F-06 exact illegal set, five-field execution outcome, Evidence/Evaluation/Decision/Version contracts, Agent boundary, A1 scope vs deferred) + A1 real foundation implementation (DesignMethod Registry, Runner with real deterministic bounded method, Evidence, Evaluation, Decision, Version/Revision/rollback), automated tests and E2E scenarios A–H. Do not start AC-01/AR-01/A4, do not merge A3-2 experiment branch, do not modify production Vena JSON/469 dirty/structures/A-B; wait Human acceptance.",
+    "text_path": "state/tasks/3DBUILD-20261221-06.md",
+    "text_sha256": "a25df489f7d18b97e803e029347f6dc9464fc6c3e21e8fd67a543d640141214c"
+  },
+  "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+  "base_commit": "0397dffb3c434752b39d6c04fd1f7aa8b98414e6",
+  "branch": "a0-a1-design-core",
+  "changed_files": [
+    {
+      "path": "mbp/design-core/builtins.mjs",
+      "status": "added",
+      "lines": 103,
+      "bytes": 7347,
+      "sha256": "48579f7d0fc35bf6f38e602eaac9d8fac2c416a046e4ce68ec6af1640e45e610"
+    },
+    {
+      "path": "mbp/design-core/contracts/lifecycle-state-machine.json",
+      "status": "added",
+      "lines": 319,
+      "bytes": 5703,
+      "sha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba"
+    },
+    {
+      "path": "mbp/design-core/core.mjs",
+      "status": "added",
+      "lines": 569,
+      "bytes": 45491,
+      "sha256": "24645c3e6023fe2d6f346c7e2289bbea84edc4aa14c22e489bda16b599a14b16"
+    },
+    {
+      "path": "mbp/design-core/errors.mjs",
+      "status": "added",
+      "lines": 13,
+      "bytes": 346,
+      "sha256": "ece6d90baefdce2f35d01c5161c416c64bc9f072734fdc577846eceecd2446bd"
+    },
+    {
+      "path": "mbp/design-core/index.mjs",
+      "status": "added",
+      "lines": 4,
+      "bytes": 266,
+      "sha256": "77bc3cfd2c15cc86f29fcffb8b15fe3caaac812be3cae69312e2ed78feeb846c"
+    },
+    {
+      "path": "mbp/design-core/utils.mjs",
+      "status": "added",
+      "lines": 101,
+      "bytes": 5069,
+      "sha256": "aa091f11c36338a84f03c15d06e832337536c2eac452f0f08a3a60d571e0c215"
+    },
+    {
+      "path": "mbp/test/03_legacy_adapter.test.mjs",
+      "status": "modified",
+      "lines": 90,
+      "bytes": 4473,
+      "sha256": "fd7c6d05214d0c57d7ec41c28a4f4bffac96d5c2f958f07655cbdc9bc96de416"
+    },
+    {
+      "path": "mbp/test/20_design_core_a0_contracts.test.mjs",
+      "status": "added",
+      "lines": 96,
+      "bytes": 6242,
+      "sha256": "393111f060745622b72899c65374fbeff868fd690ad425f1e9cacbdab4c074ad"
+    },
+    {
+      "path": "mbp/test/21_design_core_a1_scenarios.test.mjs",
+      "status": "added",
+      "lines": 331,
+      "bytes": 23411,
+      "sha256": "7137f26383a15b43556359656eeecdbe28e1025ab57a0ecf359016640633462b"
+    },
+    {
+      "path": "mbp/test/design-core-helpers.mjs",
+      "status": "added",
+      "lines": 65,
+      "bytes": 4472,
+      "sha256": "489a01f5c0d7535aefd037b6e1f2c692c19cf3b33ca07b4273c86a502043394a"
+    },
+    {
+      "path": "mbp/test/helpers.mjs",
+      "status": "modified",
+      "lines": 24,
+      "bytes": 930,
+      "sha256": "0689a7bb30e22d30f019e657b491a6dbfd6e3b8f3ef5612010c44ef5acaa7f92"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 696,
+      "bytes": 32864,
+      "sha256": "5b4e4330e614a0538ab6c04cfb7edd07918ef0584c25003d5d4fd38657fbcd42"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 28,
+      "bytes": 11616,
+      "sha256": "20d931f73bac0f2bf8197731e662f032f57814a3ab026e7da5be65e7508d2882"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1504,
+      "bytes": 55151,
+      "sha256": "47cc9a84f612b53a67e027562a1203b9cb06750a25128c606aa6905ac0407ac7"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/00_A0_ARCHITECTURE_FREEZE.md",
+      "status": "added",
+      "lines": 140,
+      "bytes": 17591,
+      "sha256": "97ce66b6f75568ec4a7680c30199eca35ea86eb1d8131950ddf186dc2ca4b358"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/01_A1_IMPLEMENTATION_REPORT.md",
+      "status": "added",
+      "lines": 59,
+      "bytes": 8407,
+      "sha256": "4648d86931903ca36c1379d364c473855cb1b8ebb7705b1fd546807b9a97842f"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/02_A1_VERIFICATION_REPORT.md",
+      "status": "added",
+      "lines": 40,
+      "bytes": 5056,
+      "sha256": "9cf5d0ca379b17b4dbb84262e150b946eb3c933d979508651e7fee411bed76c8"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/03_TECHNICAL_CHOICES_AND_DEVIATIONS.md",
+      "status": "added",
+      "lines": 37,
+      "bytes": 4647,
+      "sha256": "d860eb698c22adde407f31ba223a78d9b0c551b863b9ae2d70b77ac112fde3cc"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/04_SELF_REVIEW_AND_LIMITATIONS.md",
+      "status": "added",
+      "lines": 53,
+      "bytes": 7170,
+      "sha256": "f8a5b9c6b6f9e5d5b21c399fe7dd6a3980aaa2e9cdc9532accefcd94b6f112ba"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/A0_A1_DESIGN_CORE_REPORT.md",
+      "status": "added",
+      "lines": 384,
+      "bytes": 45854,
+      "sha256": "97a854f439fe3befe533849c250a039f5186f6fa8524c9a6c3c3607bb77b813f"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/README.md",
+      "status": "added",
+      "lines": 28,
+      "bytes": 2669,
+      "sha256": "8d922949bc22554baa27ff9d67d79057f535044fe44b8123641c398283ee8792"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/contract-checklist.json",
+      "status": "added",
+      "lines": 70,
+      "bytes": 2077,
+      "sha256": "eee28b112de8881d97d92ab38efd1a4e49972bc66166999d6787953aa9629ebf"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/freeze-manifest.json",
+      "status": "added",
+      "lines": 71,
+      "bytes": 2362,
+      "sha256": "2924eaccbdbe453daf80ebaa5ddd0022a1540aa1cae68b43b9066b8bee9480d3"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/lifecycle-state-machine.frozen.json",
+      "status": "added",
+      "lines": 319,
+      "bytes": 5703,
+      "sha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/scenarios.json",
+      "status": "added",
+      "lines": 139,
+      "bytes": 4227,
+      "sha256": "6c72327c035c341b8cf869750abb6e60c5aa9bc6697e77a4d79fbbd140eea7a1"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/test-summary.json",
+      "status": "added",
+      "lines": 16,
+      "bytes": 536,
+      "sha256": "75e1213eea2ed58bbcbc819500ff39a5e474776eca01768c3d210894330aea86"
+    },
+    {
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/tests.tap",
+      "status": "added",
+      "lines": 560,
+      "bytes": 25667,
+      "sha256": "5cae6c0c1de895a72ce329a7527304146a492a646d4b29c5f33913c6ad8d8833"
+    }
+  ],
+  "plan_changes": [
+    "plan r17/current r32: new phase A0-A1/AM-A0A1/tasks A0-A1-0..9 completed; A1 implementation + 110 tests.",
+    "H-18: Human authorized A0+A1 implementation; next stage still BLOCKED_BY_HUMAN_DECISION",
+    "current next_action waits Human/ChatGPT evaluation; no auto AC01/AR01/A4"
+  ],
+  "question": "请评估 MAIBuild A0+A1 Design Core Foundation（round 3DBUILD-20261221-06，fixed 87edf32a，base main 0397dffb）。这是Human正式授权的A0架构冻结+A1基础实现，完成后等待验收，不得自动进入AC01/AR01。重点：1) A0九对象契约/关系/生命周期/五字段/证据-评价-决策-版本/Agent边界是否完整一致；2) F-06：代码canonical JSON与A0文档冻结副本是否byte-identical，非法集合是否为完整38对（7×7-11 allowed）且测试比较具体pair集合而非只比数量，A3-4-FR的10个示例是否明确被supersede；3) A1 Registry/ lifecycle：lifecycleState唯一权威，无implementationState/active canonical；DRAFT/REVIEWED blocked；role/独立审核/门证据/eligibility真实校验；4) Runner是否真正计算（非mock），builtin capability steps/results/证据记录/超时/错误/缺失/不可用/取消如何区分，是否误把异常当设计FAIL；5) Evidence/Evaluation/Decision：证据来源/grade/状态、EvaluationRecord五字段、PASS需SUFFICIENT、无证PASS无；PROVISIONAL→独立APPROVER APPROVED且supersedes不覆盖旧记录；6) Revision/rollback：atomic write、stateHash/snapshots/history、stale reject、duplicate idempotency、精确rollback新revision/revertOf、旧记录不被篡改；7) 场景A–H测试是否真正覆盖并通过（13新tests+97旧=110/110），是否有隐藏mock/硬编码假PASS；8) 边界：未启动AC01/AR01/A4，未改Vena JSON/469dirty/A3-2 branch，仅允许代码/测试/文档；9) 技术选型/与A3-4差异/限制/未解决是否诚实，单writer store/无生产auth/无外部tool/无LLM是否被误称成更强能力；10) 一个既有 legacy adapter test helper 共享临时report路径的并发flake是否被正确修复且披露。",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261221-06/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261221-06/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261221-06/L3.json"
+  },
+  "report_sha256": {
+    "L1": "c70e5a92a3adeb78ac8e855f4b91dd8132b6399d1cbf8b0547d04e2339df13b7",
+    "L2": "7abf6d117fb27549bc6dbf772629a6b74f7ec0ccb4709822f962933f1612e1d9",
+    "L3": "65928015e07724bd4a5f30ef2209ac0e70d45d8938c77b59eb306ae6e5709ef2"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-20261221-06/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "7ffc398688e6578174fb68ac0b0e0630b5aeab3a035f1bf89b5b058b6e0c3bc6"
+}

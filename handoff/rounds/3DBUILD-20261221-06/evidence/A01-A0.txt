@@ -1,0 +1,1 @@
+A0 freezes nine objects and single authority lifecycleState (DRAFT/REVIEWED/IMPLEMENTED/TESTED/VALIDATED/ACTIVE/DEPRECATED). F-06 canonical exact allowed11/illegal38 complement; doc copy byte identical; allowed roles/gates; five-field outcome; no implementationState/active authority; Agent boundary/errors/idempotency/version compatibility; A1 scope vs deferred.

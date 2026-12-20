@@ -1,0 +1,1 @@
+Controlled foundation only: no AC01/AR01 design, no geometry/BIM/LLM/external tools/network, no production auth/deploy. Single-writer JSON store/full snapshots; one arithmetic method; only first plan dimension auto; manual recordEvaluation for others. Existing test helper shared temp report race fixed to per-base path.

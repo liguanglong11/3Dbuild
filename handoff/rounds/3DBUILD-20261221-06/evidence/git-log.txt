@@ -1,0 +1,1 @@
+87edf32 feat(design-core): A0 freeze + A1 registry, runner, evidence/eval/decision, revision/rollback (13 new tests)
