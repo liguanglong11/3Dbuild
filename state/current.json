@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 18,
+  "revision": 19,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T13:20:56.806834Z",
+  "updated_at": "2026-12-20T13:28:01.790Z",
   "project_id": "3dbuild",
   "current_phase": "A3-1S",
   "current_milestone": "AM3-1S",
@@ -275,7 +275,7 @@
       "交接包/docs/A3-1S-F08_2026-12-20/README.md"
     ]
   },
-  "technical_state": "2026-12-20 A3-1S-FINDINGS-RESOLUTION 最终交付 round 3DBUILD-20261220-08（base 328f5f7, fixed 7e1da23, publication e65d4417, 109/109 handoff files verified, HARNESS_REPORTED）。round07 基线已复核：94/94 blob一致、86 tests重跑pass、A/B ops replay得 rev_5e0453…/rev_177a20…、旧JSON sha 69c7f89b…7566不变、469 dirty未动。本轮 tests 91/91 pass（A2-0 59 + 原 A3-1S 27 + 新 5）。F-01 操作172=input: delete39+create46+constraint.add7+relation.add80；39 relationsRemoved是entity.delete cascade effect（211为误加）；未改ops。F-02 1.2m适用于入口→主要功能区主路线含内部门洞（不自动所有门）；door width与passage分开；A exp PASS/lightfood+retail NOT_VERIFIED；B exp NOT_VERIFIED / lightfood+retail PASS；整体NOT_VERIFIED；每方案20 checks：A 10 PASS/0 FAIL/3 NOT_VERIFIED/7 ASSUMPTION_BASED，B 11/0/2/7。F-03 5 program humanConfirmed:false/PROPOSED_ASSUMPTION；面积区间是A3-1S自拟（AC-07只有容量下限）；所有area targets永远ASSUMPTION_BASED（out-of-range非正式FAIL）；16项确认清单。F-04 39旧陈设=REUSABLE 23/NOT_REUSABLE 0/INSUFFICIENT_DATA 16；0复用；未改方案；同型低风险候选旧长椅2（未实施；条件减少1200–3000/方案，未计）。新修订 A rev_5a0613cd… B rev_423a3404…。F-01/F-02/F-03/A3-1S-F-06 addressed；A3-1S-F-04/F-05、新F-07及A3-F-02/04/05/06仍open；AC仍7 PASS/5 NOT_VERIFIED。未设置CHATGPT_REVIEWED/HUMAN_ACCEPTED；未改旧JSON/469 dirty；无新依赖/内核。round08 publish first failed on 14.96MB old round06 diff readback; after excluding that one inherited file from upload/readback (it remained remote via base tree) -> 109/109 new snapshot verified; round08 publication record stands. Witness: report links/state in worktree. | ROUND09 F08: reuse-review schema v2 强制证据6组 uniqueId/type/originalPosition/rotation/sizeSource/provenance；whitelist 必要不充分；字段通过数 39/39/39/39/34/39；allRequiredFields34；whiteList23 all pass -> counts REUSABLE23/NOTREUSABLE0/INSUFFICIENT16；6 new negative tests -> total97/97 pass；A/B revisions rev_5a0613…/rev_423a34… unchanged；old JSON sha69c7…7566 & 469dirty unchanged；no A2-1/A2-2/A4.",
+  "technical_state": "2026-12-20 A3-1S-F-08 Evidence Completeness 最终交付 round 3DBUILD-20261220-09（base e551b62, fixed 4e81dc7, publication a7caff22, 123/123 handoff files verified, HARNESS_REPORTED）。reuse-review.mjs schema v2 强制 REUSABLE 六组必要证据：uniqueId(39/39 pass), type(39/39; whitelist必要不充分), originalPosition(39/39), rotation(39/39), sizeSource(34/39; 5个参数冲突: 书架2/接待台2/壁灯1), provenance(39/39; legacy.sourceSha256==旧规格sha69c7…7566, legacy.path解析到源且id匹配)。allRequiredEvidence34; whitelistCandidates23且全部通过→ REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；与round08数字同但现由强制门禁得出；REUSABLE仅记录级候选非实物验收。新增6项F08负向tests（缺/重复ID、unknown type、缺/NaN/越界位置、缺/NaN旋转、无效尺寸、错provenance、白名单缺position）全部降级；原91 tests未改；总97/97 pass。A/B未改：候选revision仍 rev_5a0613…/rev_423a34…；旧JSONsha69c7…7566、469dirty未动。new finding A3-1S-F-08 addressed(待审)；此前F-04/F-05/F-07等open不变。Human接受/round07-08 ChatGPT审查为输入，未写review/accepted字段。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -342,14 +342,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立复审 A3-1S-F-08（round 3DBUILD-20261220-09）与 Human 后续决定。F-08 已修正：REUSABLE 强制六组证据字段，39件重跑仍23/0/16，97/97测试。未改 A/B、旧 JSON、469dirty；未设审查/接受状态；不启动 A4。",
+  "next_action": "等待 ChatGPT 独立复审 A3-1S-F-08 round 3DBUILD-20261220-09（fixed 4e81dc7，publication a7caff22，123/123 handoff files verified，HARNESS_REPORTED）与 Human 后续决定。F-08 已修：REUSABLE 强制六组证据字段，39件重跑仍23/0/16，97/97测试。未改A/B/旧JSON/469dirty；未设置审查或接受状态；不启动A4。",
   "last_change": {
-    "at": "2026-12-20T13:20:56.806834Z",
+    "at": "2026-12-20T13:28:01.790Z",
     "by": "agent",
-    "source": "A3-1S-F-08 evidence completeness：reuse-review v2 gate +6 tests + round09 evidence",
+    "source": "workbench_handoff_publish 3DBUILD-20261220-09 @ a7caff22；123/123 files verified；HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md",
-      "交接包/docs/A3-1S-F08_2026-12-20/evidence/f08-evidence-audit.json"
+      "state/rounds/3DBUILD-20261220-09.json",
+      "handoff/rounds/3DBUILD-20261220-09/publication.json",
+      "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md"
     ]
   }
 }
