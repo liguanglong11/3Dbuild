@@ -1,0 +1,1177 @@
+{
+  "ok": true,
+  "method": "deterministic feasible-topology enumeration + min-slack uniform area allocation + catalog furniture kits; no external solver",
+  "candidateCount": 3,
+  "feasible": [
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "lightfood",
+          "retail"
+        ]
+      },
+      "areas": {
+        "experience": 41.36,
+        "welcome": 17.36,
+        "lightfood": 35.86,
+        "retail": 22.86,
+        "circulation": 28.566
+      },
+      "capacity": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.2,
+        "welcome_seats": 4
+      },
+      "totalArea": 146.004
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "lightfood",
+          "retail",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "experience"
+        ]
+      },
+      "areas": {
+        "lightfood": 28.906,
+        "retail": 15.906,
+        "welcome": 13.906,
+        "experience": 58.719,
+        "circulation": 28.566
+      },
+      "capacity": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.2,
+        "welcome_seats": 4
+      },
+      "totalArea": 146.004
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "lightfood",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "retail"
+        ]
+      },
+      "areas": {
+        "lightfood": 36.86,
+        "welcome": 21.86,
+        "experience": 40.36,
+        "retail": 18.36,
+        "circulation": 28.566
+      },
+      "capacity": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.2,
+        "welcome_seats": 4
+      },
+      "totalArea": 146.004
+    }
+  ],
+  "rejected": [
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience",
+          "lightfood",
+          "retail"
+        ],
+        "vena.space.B1.0.2": [
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience",
+          "lightfood",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "retail"
+        ]
+      },
+      "reason": "vena.space.B1.0.0: min area sum 69 > available 58.719"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience",
+          "lightfood"
+        ],
+        "vena.space.B1.0.2": [
+          "retail",
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience",
+          "retail",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "lightfood"
+        ]
+      },
+      "reason": "vena.space.B1.0.2: max area sum 40 < available 58.719"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience",
+          "retail"
+        ],
+        "vena.space.B1.0.2": [
+          "lightfood",
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "experience"
+        ],
+        "vena.space.B1.0.2": [
+          "lightfood",
+          "retail",
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "lightfood",
+          "retail"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "lightfood"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "retail",
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "retail",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "lightfood"
+        ]
+      },
+      "reason": "vena.space.B1.0.0: max area sum 55 < available 58.719"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "retail"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "lightfood",
+          "welcome"
+        ]
+      },
+      "reason": "no welcome zone in entrance space"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "lightfood",
+          "retail"
+        ]
+      },
+      "reason": "vena.space.B1.0.0: max area sum 25 < available 58.719"
+    }
+  ],
+  "selected": [
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "lightfood",
+          "retail",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "experience"
+        ]
+      },
+      "areas": {
+        "lightfood": 28.906,
+        "retail": 15.906,
+        "welcome": 13.906,
+        "experience": 58.719,
+        "circulation": 28.566
+      },
+      "zones": [
+        {
+          "key": "lightfood",
+          "label": "轻食咖啡",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -46.2,
+          "y_m": 56.72,
+          "width_m": 7.813,
+          "depth_m": 3.7,
+          "area_m2": 28.908
+        },
+        {
+          "key": "retail",
+          "label": "文创零售",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -38.387,
+          "y_m": 56.72,
+          "width_m": 4.299,
+          "depth_m": 3.7,
+          "area_m2": 15.906
+        },
+        {
+          "key": "welcome",
+          "label": "入口接待 / 导览 / 等候",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -34.088,
+          "y_m": 56.72,
+          "width_m": 3.758,
+          "depth_m": 3.7,
+          "area_m2": 13.905
+        },
+        {
+          "key": "circulation",
+          "label": "通行与集散",
+          "spaceId": "vena.space.B1.0.1",
+          "x_m": -46.2,
+          "y_m": 60.42,
+          "width_m": 15.87,
+          "depth_m": 1.8,
+          "area_m2": 28.566
+        },
+        {
+          "key": "experience",
+          "label": "亲子自然体验 / 手作区",
+          "spaceId": "vena.space.B1.0.2",
+          "x_m": -46.2,
+          "y_m": 62.22,
+          "width_m": 15.87,
+          "depth_m": 3.7,
+          "area_m2": 58.719
+        }
+      ],
+      "props": [
+        {
+          "name": "轻食桌01",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.898,
+            59.05,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食南椅01-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.248,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅01-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.248,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食南椅01-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.548,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅01-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.548,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食桌02",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -42.293,
+            59.05,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食南椅02-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -42.643,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅02-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -42.643,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食南椅02-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.943,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅02-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.943,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食桌03",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -39.689,
+            59.05,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食南椅03-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.039,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅03-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.039,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食南椅03-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -39.339,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅03-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -39.339,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "零售展示柜1",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -37.587,
+            60.109,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售展示柜2",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -36.087,
+            60.109,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售书架3",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -37.387,
+            59.638,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售书架4",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -35.487,
+            59.638,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售书架5",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -37.387,
+            59.218,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "入口长椅01",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -33.188,
+            60.063,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "入口长椅02",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -31.488,
+            60.063,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌01",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -44.216,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅01-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -44.566,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅01-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -43.866,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌02",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -40.249,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅02-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -40.599,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅02-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.899,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌03",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -36.281,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅03-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -36.631,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅03-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -35.931,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌04",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -32.314,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅04-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -32.664,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅04-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -31.964,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        }
+      ],
+      "capacity": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.2,
+        "welcome_seats": 4
+      },
+      "areaByProgram": {
+        "lightfood": 28.906333333333333,
+        "retail": 15.906333333333334,
+        "welcome": 13.906333333333333,
+        "experience": 58.719
+      },
+      "totalArea": 146.004,
+      "id": "A",
+      "name": "体验主导（最大化 experience 面积）",
+      "objective": {
+        "experience": 1,
+        "lightfood": 0,
+        "retail": 0,
+        "welcome": 0
+      },
+      "objectiveScore": 58.719,
+      "profileId": "A"
+    },
+    {
+      "assignment": {
+        "vena.space.B1.0.0": [
+          "lightfood",
+          "welcome"
+        ],
+        "vena.space.B1.0.2": [
+          "experience",
+          "retail"
+        ]
+      },
+      "areas": {
+        "lightfood": 36.86,
+        "welcome": 21.86,
+        "experience": 40.36,
+        "retail": 18.36,
+        "circulation": 28.566
+      },
+      "zones": [
+        {
+          "key": "lightfood",
+          "label": "轻食咖啡",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -46.2,
+          "y_m": 56.72,
+          "width_m": 9.962,
+          "depth_m": 3.7,
+          "area_m2": 36.859
+        },
+        {
+          "key": "welcome",
+          "label": "入口接待 / 导览 / 等候",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -36.238,
+          "y_m": 56.72,
+          "width_m": 5.908,
+          "depth_m": 3.7,
+          "area_m2": 21.86
+        },
+        {
+          "key": "circulation",
+          "label": "通行与集散",
+          "spaceId": "vena.space.B1.0.1",
+          "x_m": -46.2,
+          "y_m": 60.42,
+          "width_m": 15.87,
+          "depth_m": 1.8,
+          "area_m2": 28.566
+        },
+        {
+          "key": "experience",
+          "label": "亲子自然体验 / 手作区",
+          "spaceId": "vena.space.B1.0.2",
+          "x_m": -46.2,
+          "y_m": 62.22,
+          "width_m": 10.908,
+          "depth_m": 3.7,
+          "area_m2": 40.36
+        },
+        {
+          "key": "retail",
+          "label": "文创零售",
+          "spaceId": "vena.space.B1.0.2",
+          "x_m": -35.292,
+          "y_m": 62.22,
+          "width_m": 4.962,
+          "depth_m": 3.7,
+          "area_m2": 18.359
+        }
+      ],
+      "props": [
+        {
+          "name": "轻食桌01",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.54,
+            59.05,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食南椅01-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.89,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅01-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.89,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食南椅01-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.19,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅01-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.19,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食桌02",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.219,
+            59.05,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食南椅02-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.569,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅02-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.569,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食南椅02-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.869,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅02-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.869,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食桌03",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -37.898,
+            59.05,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食南椅03-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -38.248,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅03-a",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -38.248,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食南椅03-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -37.548,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食北椅03-b",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -37.548,
+            59.85,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "入口长椅01",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -35.338,
+            60.063,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "入口长椅02",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -33.638,
+            60.063,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌01",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -44.836,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅01-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -45.186,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅01-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -44.486,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌02",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -42.11,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅02-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -42.46,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅02-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -41.759,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌03",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -39.382,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅03-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.732,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅03-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.032,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验桌04",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -36.655,
+            64.55,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅04-a",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -37.006,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验南椅04-b",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -36.305,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售展示柜1",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -34.492,
+            65.609,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售展示柜2",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -32.992,
+            65.609,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售书架3",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -34.292,
+            65.138,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售书架4",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -32.392,
+            65.138,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "零售书架5",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -34.292,
+            64.718,
+            0.45
+          ],
+          "rotationDeg": 0
+        }
+      ],
+      "capacity": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.2,
+        "welcome_seats": 4
+      },
+      "areaByProgram": {
+        "lightfood": 36.8595,
+        "welcome": 21.8595,
+        "experience": 40.3595,
+        "retail": 18.3595
+      },
+      "totalArea": 146.004,
+      "id": "B",
+      "name": "轻食主导（最大化 lightfood 面积）",
+      "objective": {
+        "experience": 0,
+        "lightfood": 1,
+        "retail": 0,
+        "welcome": 0
+      },
+      "objectiveScore": 36.86,
+      "profileId": "B"
+    }
+  ],
+  "diagnostics": {
+    "assignmentCount": 14,
+    "rejectedCount": 11,
+    "circulationSpace": "vena.space.B1.0.1"
+  }
+}

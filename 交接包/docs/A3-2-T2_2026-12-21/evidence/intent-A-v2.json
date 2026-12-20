@@ -1,0 +1,592 @@
+{
+  "schema": "a3-2-t2-design-intent/1",
+  "optionId": "A",
+  "title": "体验主导（最大化 experience 面积）",
+  "revisionNote": "v2: 把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。",
+  "requestId": "A3-2-T2-B1-1F-rainforest",
+  "floorId": "vena.level.B1.0",
+  "entranceOpeningId": "vena.opening.0067",
+  "baseRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+  "requiredProgramKeys": [
+    "experience",
+    "lightfood",
+    "retail",
+    "welcome",
+    "circulation"
+  ],
+  "accessProgramKeys": [
+    "experience",
+    "lightfood",
+    "retail"
+  ],
+  "programs": [
+    {
+      "programKey": "experience",
+      "label": "亲子自然体验 / 手作区",
+      "category": "experience",
+      "areaRequirement": {
+        "min_m2": 34,
+        "target_m2": 45,
+        "max_m2": 60,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION; not Human-confirmed)"
+      },
+      "capacityRequirement": {
+        "metric": "workstations",
+        "min": 8,
+        "unit": "seat",
+        "counting": "each 椅子 in an experience zone = 1 workstation",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "lightfood",
+      "label": "轻食咖啡",
+      "category": "lightfood",
+      "areaRequirement": {
+        "min_m2": 25,
+        "target_m2": 31,
+        "max_m2": 40,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": "seats",
+        "min": 12,
+        "unit": "seat",
+        "counting": "seat-equivalent: 椅子/吧椅/扶手椅/凳子=1; 长椅/沙发=2",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "retail",
+      "label": "文创零售",
+      "category": "retail",
+      "areaRequirement": {
+        "min_m2": 12,
+        "target_m2": 20,
+        "max_m2": 30,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": "display_frontage_m",
+        "min": 8,
+        "unit": "m",
+        "counting": "sum width of 展示柜 and 书架 in retail zones",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "welcome",
+      "label": "入口接待 / 导览 / 等候",
+      "category": "welcome",
+      "areaRequirement": {
+        "min_m2": 10,
+        "target_m2": 15,
+        "max_m2": 25,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": "waiting_seats",
+        "min": 4,
+        "unit": "seat",
+        "counting": "same seat weights, welcome zone only",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "circulation",
+      "label": "通行与集散",
+      "category": "circulation",
+      "areaRequirement": {
+        "min_m2": 28,
+        "target_m2": 28.57,
+        "max_m2": 29,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": null,
+        "min": null,
+        "unit": null,
+        "counting": "not applicable",
+        "basis": "ASSUMPTION_BASED",
+        "source": "no capacity target"
+      }
+    }
+  ],
+  "zones": [
+    {
+      "key": "lightfood",
+      "label": "轻食咖啡",
+      "spaceId": "vena.space.B1.0.0",
+      "x_m": -46.2,
+      "y_m": 56.72,
+      "width_m": 7.813,
+      "depth_m": 3.7,
+      "area_m2": 28.908
+    },
+    {
+      "key": "retail",
+      "label": "文创零售",
+      "spaceId": "vena.space.B1.0.0",
+      "x_m": -38.387,
+      "y_m": 56.72,
+      "width_m": 4.299,
+      "depth_m": 3.7,
+      "area_m2": 15.906
+    },
+    {
+      "key": "welcome",
+      "label": "入口接待 / 导览 / 等候",
+      "spaceId": "vena.space.B1.0.0",
+      "x_m": -34.088,
+      "y_m": 56.72,
+      "width_m": 3.758,
+      "depth_m": 3.7,
+      "area_m2": 13.905
+    },
+    {
+      "key": "circulation",
+      "label": "通行与集散",
+      "spaceId": "vena.space.B1.0.1",
+      "x_m": -46.2,
+      "y_m": 60.42,
+      "width_m": 15.87,
+      "depth_m": 1.8,
+      "area_m2": 28.566
+    },
+    {
+      "key": "experience",
+      "label": "亲子自然体验 / 手作区",
+      "spaceId": "vena.space.B1.0.2",
+      "x_m": -46.2,
+      "y_m": 62.22,
+      "width_m": 15.87,
+      "depth_m": 3.7,
+      "area_m2": 58.719
+    }
+  ],
+  "props": [
+    {
+      "name": "轻食桌01",
+      "type": "桌子",
+      "zoneKey": "lightfood",
+      "position": [
+        -44.898,
+        59.05,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食南椅01-a",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -45.248,
+        58.25,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食北椅01-a",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -45.248,
+        59.85,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "轻食南椅01-b",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -44.548,
+        58.25,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食北椅01-b",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -44.548,
+        59.85,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "轻食桌02",
+      "type": "桌子",
+      "zoneKey": "lightfood",
+      "position": [
+        -42.293,
+        59.05,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食南椅02-a",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -42.643,
+        58.25,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食北椅02-a",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -42.643,
+        59.85,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "轻食南椅02-b",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -41.943,
+        58.25,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食北椅02-b",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -41.943,
+        59.85,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "轻食桌03",
+      "type": "桌子",
+      "zoneKey": "lightfood",
+      "position": [
+        -39.689,
+        59.05,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食南椅03-a",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -40.039,
+        58.25,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食北椅03-a",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -40.039,
+        59.85,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "轻食南椅03-b",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -39.339,
+        58.25,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "轻食北椅03-b",
+      "type": "椅子",
+      "zoneKey": "lightfood",
+      "position": [
+        -39.339,
+        59.85,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "零售展示柜1",
+      "type": "展示柜",
+      "zoneKey": "retail",
+      "position": [
+        -37.587,
+        60.109,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "零售展示柜2",
+      "type": "展示柜",
+      "zoneKey": "retail",
+      "position": [
+        -36.087,
+        60.109,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "零售书架3",
+      "type": "书架",
+      "zoneKey": "retail",
+      "position": [
+        -37.387,
+        59.638,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "零售书架4",
+      "type": "书架",
+      "zoneKey": "retail",
+      "position": [
+        -35.487,
+        59.638,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "零售书架5",
+      "type": "书架",
+      "zoneKey": "retail",
+      "position": [
+        -37.387,
+        59.218,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "入口长椅01",
+      "type": "长椅",
+      "zoneKey": "welcome",
+      "position": [
+        -33.188,
+        60.063,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "入口长椅02",
+      "type": "长椅",
+      "zoneKey": "welcome",
+      "position": [
+        -31.488,
+        60.063,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验桌01",
+      "type": "桌子",
+      "zoneKey": "experience",
+      "position": [
+        -44.216,
+        64.55,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅01-a",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -44.566,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅01-b",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -43.866,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验桌02",
+      "type": "桌子",
+      "zoneKey": "experience",
+      "position": [
+        -40.249,
+        64.55,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅02-a",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -40.599,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅02-b",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -39.899,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验桌03",
+      "type": "桌子",
+      "zoneKey": "experience",
+      "position": [
+        -36.281,
+        64.55,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅03-a",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -36.631,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅03-b",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -35.931,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验桌04",
+      "type": "桌子",
+      "zoneKey": "experience",
+      "position": [
+        -32.314,
+        64.55,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅04-a",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -32.664,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "体验南椅04-b",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -31.964,
+        63.75,
+        0.45
+      ],
+      "rotationDeg": 0
+    },
+    {
+      "name": "修订新增体验工位椅01",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -44.57,
+        65.35,
+        0.45
+      ],
+      "rotationDeg": 180
+    },
+    {
+      "name": "修订新增体验工位椅02",
+      "type": "椅子",
+      "zoneKey": "experience",
+      "position": [
+        -40.6,
+        65.35,
+        0.45
+      ],
+      "rotationDeg": 180
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "T2-AS-01",
+      "statement": "All numeric/business values are PROPOSED_TEST_ASSUMPTION from the frozen A3-2-T1 brief; not Human-confirmed."
+    },
+    {
+      "id": "T2-AS-02",
+      "statement": "No field measurement; door swing, internal door positions, structural/MEP data are unknown."
+    },
+    {
+      "id": "T2-AS-03",
+      "statement": "The 39 old engine props are placeholder baseline records; this concept design does not reuse or dispose of physical assets."
+    }
+  ],
+  "dispositions": {
+    "policy": "replace-baseline-engine-props",
+    "note": "old 39 records not used in this concept design; not a physical disposition decision"
+  }
+}

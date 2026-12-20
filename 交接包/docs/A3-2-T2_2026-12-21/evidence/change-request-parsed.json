@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "kind": "increaseCapacity",
+  "programKey": "experience",
+  "metric": "workstations",
+  "delta": 2,
+  "targetTotal": 10,
+  "text": "把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。",
+  "parser": "deterministic-keyword-v1"
+}

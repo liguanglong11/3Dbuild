@@ -1,0 +1,168 @@
+{
+  "calls": [
+    {
+      "at": "2026-12-20T17:51:50.474Z",
+      "method": "solveLayout",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:50.570Z",
+      "method": "openAgentToolchain",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:50.571Z",
+      "method": "getProject",
+      "ok": true,
+      "resultSummary": {
+        "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2"
+      }
+    },
+    {
+      "at": "2026-12-20T17:51:50.571Z",
+      "method": "getSpaces",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:50.972Z",
+      "method": "proposeIntent",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:51.055Z",
+      "method": "approvePreview",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:51.602Z",
+      "method": "commitPreview",
+      "ok": true,
+      "resultSummary": {
+        "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027"
+      }
+    },
+    {
+      "at": "2026-12-20T17:51:51.688Z",
+      "method": "getValidationReport",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:51.688Z",
+      "method": "getCostReport",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:51.907Z",
+      "method": "openAgentToolchain",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:52.130Z",
+      "method": "proposeIntent",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:52.586Z",
+      "method": "commitPreview",
+      "ok": true,
+      "resultSummary": {
+        "revision": "rev_e981ff0233a8796379edc3158e83c68443f5becd16a899a8915226f109154c68"
+      }
+    },
+    {
+      "at": "2026-12-20T17:51:52.787Z",
+      "method": "parseChangeRequest",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:52.987Z",
+      "method": "proposeIntent",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.208Z",
+      "method": "commitPreview",
+      "ok": true,
+      "resultSummary": {
+        "revision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b"
+      }
+    },
+    {
+      "at": "2026-12-20T17:51:53.387Z",
+      "method": "queryObjects",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.387Z",
+      "method": "queryRelations",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.387Z",
+      "method": "queryConstraints",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.387Z",
+      "method": "getHistory",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.387Z",
+      "method": "getChangeset",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.387Z",
+      "method": "getPreview",
+      "ok": true
+    },
+    {
+      "at": "2026-12-20T17:51:53.932Z",
+      "method": "rollback",
+      "ok": true,
+      "resultSummary": {
+        "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027"
+      }
+    }
+  ],
+  "timing": [
+    {
+      "label": "solveLayout",
+      "ms": 628.566
+    },
+    {
+      "label": "A_initial_compile_propose",
+      "ms": 399.478
+    },
+    {
+      "label": "A_initial_validatePreview",
+      "ms": 63.315
+    },
+    {
+      "label": "A_initial_commit",
+      "ms": 546.814
+    },
+    {
+      "label": "B_initial_compile_propose",
+      "ms": 222.924
+    },
+    {
+      "label": "B_initial_commit",
+      "ms": 439.255
+    },
+    {
+      "label": "A_v2_delta_compile_propose",
+      "ms": 199.222
+    },
+    {
+      "label": "A_v2_delta_commit",
+      "ms": 188.413
+    },
+    {
+      "label": "rollback_A_v2",
+      "ms": 252.35
+    }
+  ],
+  "note": "single-run timings used only for e2e context; dedicated benchmark repeated separately"
+}

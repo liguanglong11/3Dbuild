@@ -1,0 +1,307 @@
+{
+  "id": "cs_23ac0ba332c24907b67fa724",
+  "projectId": "vena-a1",
+  "kind": "change",
+  "status": "committed",
+  "intent": "把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。",
+  "actor": "agent:deepseek-harness-a3-2-t2",
+  "createdAt": "2026-12-20T17:51:53.020Z",
+  "baseRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+  "revision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b",
+  "template": [
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a32t2.prop.A.035",
+        "type": "prop",
+        "name": "修订新增体验工位椅01",
+        "transform": {
+          "position": [
+            -44.57,
+            65.35,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        "attrs": {
+          "名称": "修订新增体验工位椅01",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a32t2.prop.A.036",
+        "type": "prop",
+        "name": "修订新增体验工位椅02",
+        "transform": {
+          "position": [
+            -40.6,
+            65.35,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        "attrs": {
+          "名称": "修订新增体验工位椅02",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+        }
+      }
+    },
+    {
+      "op": "entity.update",
+      "id": "a32t2.meta.A",
+      "set": {
+        "attrs": {
+          "schema": "a3-1s/1",
+          "scenarioId": "A3-2-T2-B1-1F-rainforest",
+          "optionId": "A",
+          "title": "体验主导（最大化 experience 面积）",
+          "floorId": "vena.level.B1.0",
+          "entranceOpeningId": "vena.opening.0067",
+          "sourceProjectId": "vena-a1",
+          "baseRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+          "author": "agent:deepseek-harness-a3-2-t2",
+          "status": "concept-proposal",
+          "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+          "humanConfirmed": false,
+          "requiredProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail",
+            "welcome",
+            "circulation"
+          ],
+          "accessProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail"
+          ],
+          "assumptions": [
+            {
+              "id": "T2-AS-01",
+              "statement": "All numeric/business values are PROPOSED_TEST_ASSUMPTION from the frozen A3-2-T1 brief; not Human-confirmed."
+            },
+            {
+              "id": "T2-AS-02",
+              "statement": "No field measurement; door swing, internal door positions, structural/MEP data are unknown."
+            },
+            {
+              "id": "T2-AS-03",
+              "statement": "The 39 old engine props are placeholder baseline records; this concept design does not reuse or dispose of physical assets."
+            }
+          ],
+          "programSetBasis": "A3-2-T1 frozen test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+          "revisionNote": "v2: 把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.035"
+    },
+    {
+      "op": "relation.add",
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.036"
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a32t2.prop.A.035"
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a32t2.prop.A.036"
+    }
+  ],
+  "ops": [
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a32t2.prop.A.035",
+        "type": "prop",
+        "name": "修订新增体验工位椅01",
+        "transform": {
+          "position": [
+            -44.57,
+            65.35,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        "attrs": {
+          "名称": "修订新增体验工位椅01",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+        }
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a32t2.prop.A.036",
+        "type": "prop",
+        "name": "修订新增体验工位椅02",
+        "transform": {
+          "position": [
+            -40.6,
+            65.35,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        "attrs": {
+          "名称": "修订新增体验工位椅02",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+        }
+      }
+    },
+    {
+      "op": "entity.update",
+      "id": "a32t2.meta.A",
+      "set": {
+        "attrs": {
+          "schema": "a3-1s/1",
+          "scenarioId": "A3-2-T2-B1-1F-rainforest",
+          "optionId": "A",
+          "title": "体验主导（最大化 experience 面积）",
+          "floorId": "vena.level.B1.0",
+          "entranceOpeningId": "vena.opening.0067",
+          "sourceProjectId": "vena-a1",
+          "baseRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+          "author": "agent:deepseek-harness-a3-2-t2",
+          "status": "concept-proposal",
+          "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+          "humanConfirmed": false,
+          "requiredProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail",
+            "welcome",
+            "circulation"
+          ],
+          "accessProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail"
+          ],
+          "assumptions": [
+            {
+              "id": "T2-AS-01",
+              "statement": "All numeric/business values are PROPOSED_TEST_ASSUMPTION from the frozen A3-2-T1 brief; not Human-confirmed."
+            },
+            {
+              "id": "T2-AS-02",
+              "statement": "No field measurement; door swing, internal door positions, structural/MEP data are unknown."
+            },
+            {
+              "id": "T2-AS-03",
+              "statement": "The 39 old engine props are placeholder baseline records; this concept design does not reuse or dispose of physical assets."
+            }
+          ],
+          "programSetBasis": "A3-2-T1 frozen test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+          "revisionNote": "v2: 把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.035"
+    },
+    {
+      "op": "relation.add",
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.036"
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a32t2.prop.A.035"
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a32t2.prop.A.036"
+    }
+  ],
+  "changed": {
+    "created": [
+      "a32t2.prop.A.035",
+      "a32t2.prop.A.036"
+    ],
+    "updated": [
+      "a32t2.meta.A"
+    ],
+    "deleted": [],
+    "relationsAdded": [
+      "a32t2.zone.A.experience zone_contains_prop a32t2.prop.A.035",
+      "a32t2.zone.A.experience zone_contains_prop a32t2.prop.A.036",
+      "vena.space.B1.0.2 contains a32t2.prop.A.035",
+      "vena.space.B1.0.2 contains a32t2.prop.A.036"
+    ],
+    "relationsRemoved": [],
+    "relationChanges": [
+      {
+        "action": "add",
+        "from": "a32t2.zone.A.experience",
+        "kind": "zone_contains_prop",
+        "to": "a32t2.prop.A.035"
+      },
+      {
+        "action": "add",
+        "from": "a32t2.zone.A.experience",
+        "kind": "zone_contains_prop",
+        "to": "a32t2.prop.A.036"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a32t2.prop.A.035"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a32t2.prop.A.036"
+      }
+    ],
+    "constraintChanges": []
+  },
+  "scope": [
+    "a32t2.meta.A",
+    "a32t2.prop.A.035",
+    "a32t2.prop.A.036",
+    "a32t2.zone.A.experience",
+    "vena.space.B1.0.2"
+  ],
+  "previewId": "pv_49b9f5420fda4f14b1bdc835",
+  "previewDigest": "sha256:386cf55fd60d5603d0265e03d96390582962bd2dafda9cfca00c8a107c832d25",
+  "approvalId": null,
+  "approver": null,
+  "sourceRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027"
+}

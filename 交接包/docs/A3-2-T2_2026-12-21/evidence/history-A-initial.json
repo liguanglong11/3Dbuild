@@ -1,0 +1,36 @@
+{
+  "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+  "events": [
+    {
+      "at": "2026-12-20T17:51:49.877Z",
+      "kind": "initial",
+      "actor": "system:legacy-import",
+      "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+      "parentRevision": null,
+      "changeSetId": null,
+      "intent": "initial import"
+    },
+    {
+      "at": "2026-12-20T17:51:51.056Z",
+      "kind": "commit",
+      "actor": "agent:deepseek-harness-a3-2-t2",
+      "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+      "parentRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+      "changeSetId": "cs_c94330f6db904199a5a6e9aa",
+      "intent": "A3-2-T2 auto-layout candidate A (experience-led) from frozen request"
+    }
+  ],
+  "changesets": [
+    {
+      "id": "cs_c94330f6db904199a5a6e9aa",
+      "kind": "change",
+      "status": "committed",
+      "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+      "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+      "actor": "agent:deepseek-harness-a3-2-t2",
+      "intent": "A3-2-T2 auto-layout candidate A (experience-led) from frozen request",
+      "opCount": 169,
+      "seq": null
+    }
+  ]
+}

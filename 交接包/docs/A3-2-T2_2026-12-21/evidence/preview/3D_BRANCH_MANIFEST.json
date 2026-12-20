@@ -1,0 +1,26 @@
+{
+  "schema": "a3-2-t2-3d-delivery-manifest/1",
+  "branch": "a3-2-t2-exp",
+  "branchCommit": "baa33a12a1d17dcd0e78ea996155b70e335c4bdc",
+  "note": "Real three.js viewer HTML is 6.4MB each and stays in the experiment branch; main keeps hash/size manifest + link. 2D HTML is in main.",
+  "files": [
+    {
+      "file": "evidence/preview/plan3d-A.html",
+      "bytes": 6721367,
+      "sha256": "f50c139b5cf3937874a3109f7d872ad7795540c0e456adbe53dfa1a1ca526a9e",
+      "branchPath": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan3d-A.html"
+    },
+    {
+      "file": "evidence/preview/plan3d-B.html",
+      "bytes": 6721553,
+      "sha256": "88fdb33dcdb0d322e2f84dbbb56698f19cdb4769fd79949b7032a97ad98c0bbd",
+      "branchPath": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan3d-B.html"
+    },
+    {
+      "file": "evidence/preview/plan3d-A-v2.html",
+      "bytes": 6721817,
+      "sha256": "fc11e957f2a2a81e9e65610c69ef4fbe4f3a7e9528b4a56680ae481b4fbcb0c9",
+      "branchPath": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan3d-A-v2.html"
+    }
+  ]
+}

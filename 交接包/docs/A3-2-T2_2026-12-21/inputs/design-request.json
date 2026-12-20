@@ -1,0 +1,171 @@
+{
+  "schema": "a3-2-t2-design-request/1",
+  "requestId": "A3-2-T2-B1-1F-rainforest",
+  "status": "PROPOSED_TEST_ASSUMPTION",
+  "createdFrom": "A3-2-T1 frozen blind brief + building-facts; no A3-1S design answer used",
+  "source": {
+    "brief": "交接包/docs/A3-2-T1_2026-12-21/inputs/blind_brief.md",
+    "briefSha256": "f4b7c607750d3b0754548ec5ff4679c279b2d857c7a48728fa922bd63efb5757",
+    "buildingFacts": "交接包/docs/A3-2-T1_2026-12-21/inputs/building-facts.json",
+    "buildingFactsSha256": "d11391566c8fdd2467c3b98e848b0ff291842928978aae75b486579478e6c224",
+    "unitPrices": "交接包/docs/A3-2-T1_2026-12-21/inputs/unit-prices.json",
+    "unitPricesSha256": "e096d309ed7e6fdeeddad664cc265eda2b7d649d0b7af79a7efea2451127b51f",
+    "baselineManifest": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline_manifest.json",
+    "baselineManifestSha256": "da92fbd874892270dbcd32e2553cf270980de4b72861922ee0ab73e6516b8258"
+  },
+  "theme": "雨林主题亲子体验 + 轻食 + 文创零售",
+  "testOnly": true,
+  "humanConfirmed": false,
+  "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+  "floorId": "vena.level.B1.0",
+  "entranceOpeningId": "vena.opening.0067",
+  "entranceSpaceId": "vena.space.B1.0.0",
+  "requiredProgramKeys": [
+    "experience",
+    "lightfood",
+    "retail",
+    "welcome",
+    "circulation"
+  ],
+  "accessProgramKeys": [
+    "experience",
+    "lightfood",
+    "retail"
+  ],
+  "programs": [
+    {
+      "programKey": "experience",
+      "label": "亲子自然体验 / 手作区",
+      "category": "experience",
+      "areaRequirement": {
+        "min_m2": 34,
+        "target_m2": 45,
+        "max_m2": 60,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION; not Human-confirmed)"
+      },
+      "capacityRequirement": {
+        "metric": "workstations",
+        "min": 8,
+        "unit": "seat",
+        "counting": "each 椅子 in an experience zone = 1 workstation",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "lightfood",
+      "label": "轻食咖啡",
+      "category": "lightfood",
+      "areaRequirement": {
+        "min_m2": 25,
+        "target_m2": 31,
+        "max_m2": 40,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": "seats",
+        "min": 12,
+        "unit": "seat",
+        "counting": "seat-equivalent: 椅子/吧椅/扶手椅/凳子=1; 长椅/沙发=2",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "retail",
+      "label": "文创零售",
+      "category": "retail",
+      "areaRequirement": {
+        "min_m2": 12,
+        "target_m2": 20,
+        "max_m2": 30,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": "display_frontage_m",
+        "min": 8,
+        "unit": "m",
+        "counting": "sum width of 展示柜 and 书架 in retail zones",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "welcome",
+      "label": "入口接待 / 导览 / 等候",
+      "category": "welcome",
+      "areaRequirement": {
+        "min_m2": 10,
+        "target_m2": 15,
+        "max_m2": 25,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": "waiting_seats",
+        "min": 4,
+        "unit": "seat",
+        "counting": "same seat weights, welcome zone only",
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief capacity reference (PROPOSED_TEST_ASSUMPTION)"
+      }
+    },
+    {
+      "programKey": "circulation",
+      "label": "通行与集散",
+      "category": "circulation",
+      "areaRequirement": {
+        "min_m2": 28,
+        "target_m2": 28.57,
+        "max_m2": 29,
+        "basis": "ASSUMPTION_BASED",
+        "source": "A3-2-T1 brief area reference (PROPOSED_TEST_ASSUMPTION)"
+      },
+      "capacityRequirement": {
+        "metric": null,
+        "min": null,
+        "unit": null,
+        "counting": "not applicable",
+        "basis": "ASSUMPTION_BASED",
+        "source": "no capacity target"
+      }
+    }
+  ],
+  "constraints": {
+    "circulationMinWidth_m": 1.2,
+    "entranceClearance_m": 1,
+    "boundaryTolerance_m": 0.001,
+    "propOverlapMin_m2": 0.02,
+    "noStructuralChange": true,
+    "assumptionSource": "A3-2-T1 brief; 1.2m is a HUMAN_CONFIRMED concept rule, not building code"
+  },
+  "solver": {
+    "circulationSpacePolicy": "space with smallest depth/area",
+    "profiles": [
+      {
+        "id": "A",
+        "name": "体验主导（最大化 experience 面积）",
+        "objective": {
+          "experience": 1,
+          "lightfood": 0,
+          "retail": 0,
+          "welcome": 0
+        }
+      },
+      {
+        "id": "B",
+        "name": "轻食主导（最大化 lightfood 面积）",
+        "objective": {
+          "experience": 0,
+          "lightfood": 1,
+          "retail": 0,
+          "welcome": 0
+        }
+      }
+    ],
+    "selection": "feasible topology enumeration, uniform min-slack area allocation, take each profile optimum; require entrance welcome zone"
+  }
+}

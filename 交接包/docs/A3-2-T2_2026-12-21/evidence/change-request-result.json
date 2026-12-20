@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "addedProps": [
+    {
+      "name": "修订新增体验工位椅01",
+      "type": "椅子",
+      "position": [
+        -44.57,
+        65.35,
+        0.45
+      ],
+      "rotationDeg": 180,
+      "table": "体验桌01"
+    },
+    {
+      "name": "修订新增体验工位椅02",
+      "type": "椅子",
+      "position": [
+        -40.6,
+        65.35,
+        0.45
+      ],
+      "rotationDeg": 180,
+      "table": "体验桌02"
+    }
+  ],
+  "beforeCapacity": {
+    "experience_workstations": 8,
+    "lightfood_seats": 12,
+    "retail_display_m": 8.2,
+    "welcome_seats": 4
+  },
+  "afterCapacity": {
+    "experience_workstations": 10,
+    "lightfood_seats": 12,
+    "retail_display_m": 8.2,
+    "welcome_seats": 4
+  },
+  "deltaRequested": 2,
+  "targetTotal": 10,
+  "otherMetricsNonDecrease": true
+}

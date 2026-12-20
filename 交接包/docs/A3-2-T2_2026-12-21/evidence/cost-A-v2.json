@@ -1,0 +1,139 @@
+{
+  "schema": "a3-2-t2-quantity-cost/1",
+  "revision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b",
+  "currency": "CNY",
+  "quantitySource": "derived from design state entity counts + property type (schema/state revisions linked below)",
+  "stateRevision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b",
+  "priceSource": {
+    "path": "交接包/asset_registry.json",
+    "sourceSha256": "1b14c7cc626ceb65c2d2a13ec87888b62141eedc5fbc485d5b9cc674268edd8c",
+    "description": "官方静态估算价表，元/件 [低,高]；不是报价。仅用于成本估算；基准时未包含在原始盲测输入中，基线 v1.1 前补作成本更正。全部为原始项目资料，不含A3-1S方案答案。",
+    "priceDate": null,
+    "dateKnown": false,
+    "retrievedAt": "2026-12-21",
+    "grade": "reference_price",
+    "notQuote": true
+  },
+  "scope": "furniture & soft goods only; not a construction budget; equipment list not supplied",
+  "priceClasses": {
+    "fixed_price": "确定价格：有生效报价/合同（本项目当前无）",
+    "reference_price": "参考价格：项目已有静态参考估算表（asset_registry 单价表）",
+    "estimate_price": "估算价格：agent/经验假设（本轮未用它填补价表缺口）",
+    "unknown_price": "未知价格：没有可用价，不计入合计"
+  },
+  "items": [
+    {
+      "type": "书架",
+      "quantity": 3,
+      "unitLow": 800,
+      "unitHigh": 2000,
+      "low": 2400,
+      "high": 6000,
+      "priceClass": "reference_price",
+      "priceBasis": "asset_registry 单价表 static reference range; not a quote",
+      "priceSource": "交接包/asset_registry.json",
+      "priceDate": null
+    },
+    {
+      "type": "椅子",
+      "quantity": 22,
+      "unitLow": 300,
+      "unitHigh": 800,
+      "low": 6600,
+      "high": 17600,
+      "priceClass": "reference_price",
+      "priceBasis": "asset_registry 单价表 static reference range; not a quote",
+      "priceSource": "交接包/asset_registry.json",
+      "priceDate": null
+    },
+    {
+      "type": "展示柜",
+      "quantity": 2,
+      "unitLow": 2500,
+      "unitHigh": 6000,
+      "low": 5000,
+      "high": 12000,
+      "priceClass": "reference_price",
+      "priceBasis": "asset_registry 单价表 static reference range; not a quote",
+      "priceSource": "交接包/asset_registry.json",
+      "priceDate": null
+    },
+    {
+      "type": "长椅",
+      "quantity": 2,
+      "unitLow": 600,
+      "unitHigh": 1500,
+      "low": 1200,
+      "high": 3000,
+      "priceClass": "reference_price",
+      "priceBasis": "asset_registry 单价表 static reference range; not a quote",
+      "priceSource": "交接包/asset_registry.json",
+      "priceDate": null
+    },
+    {
+      "type": "桌子",
+      "quantity": 7,
+      "unitLow": 1200,
+      "unitHigh": 3000,
+      "low": 8400,
+      "high": 21000,
+      "priceClass": "reference_price",
+      "priceBasis": "asset_registry 单价表 static reference range; not a quote",
+      "priceSource": "交接包/asset_registry.json",
+      "priceDate": null
+    }
+  ],
+  "pricedTypes": 5,
+  "subtotalLow": 23600,
+  "subtotalHigh": 59600,
+  "unpriced": [],
+  "unpricedUnits": 0,
+  "total": {
+    "low": 23600,
+    "high": 59600,
+    "coverage": "all counted items priced at reference grade",
+    "includes": "furniture/soft reference estimate only"
+  },
+  "nonFurnitureQuantities": [
+    {
+      "kind": "floor_area_m2",
+      "quantity": 146.004,
+      "source": "geometry width×depth recompute",
+      "priceClass": "no_rate_supplied",
+      "includedInTotal": false,
+      "note": "applicable construction quantity can be counted; construction rates (labor/material/MEP etc.) are not supplied"
+    }
+  ],
+  "constructionCost": {
+    "status": "NOT_AVAILABLE",
+    "reason": "no labor/material/MEP/demolition/transport/tax rates provided; do not infer a construction budget"
+  },
+  "equipment": {
+    "status": "NOT_AVAILABLE",
+    "reason": "no equipment list/spec supplied"
+  },
+  "budget": {
+    "supplied": false,
+    "status": "UNKNOWN",
+    "compliance": "UNKNOWN",
+    "note": "budget B was not provided; cannot judge compliance"
+  },
+  "uncertain": [
+    "price table is static reference not quote; no date field; no supplier confirmation",
+    "quantity assumes design state is final candidate concept; not a procurement takeoff"
+  ],
+  "excluded": [
+    "施工人工",
+    "辅材",
+    "机电",
+    "拆除清运",
+    "运输",
+    "安装",
+    "税费",
+    "设计费",
+    "审批",
+    "设备采购",
+    "照明/布艺/导视制作",
+    "运营"
+  ]
+}
