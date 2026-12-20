@@ -1,0 +1,57 @@
+{
+  "schema": "a3-2-t1-tool-evolution-assessment/1",
+  "notForced": "No new external tool installed; no kernel adopted. An in-house incremental bridge was the experimental upgrade because it addressed measured traceability gap.",
+  "items": [
+    {
+      "criterion": "found real important tool defects",
+      "result": "YES",
+      "evidence": [
+        "10 gaps classified; top: no generic compile/agent interface, no layout solver, no incremental lineage, check reporting; baseline/repro logs."
+      ]
+    },
+    {
+      "criterion": "reasonable solution",
+      "result": "PARTIAL",
+      "evidence": [
+        "Bridge incremental change-set + quantity/cost black-box + 4 tests; no auto-layout solver (research only)."
+      ]
+    },
+    {
+      "criterion": "effective experimental upgrade",
+      "result": "YES (limited)",
+      "evidence": [
+        "A→A-v2 via 7 ops vs 181 full rebuild; capacity10; same 20 checks; rollback exact; 4/4 bridge tests"
+      ]
+    },
+    {
+      "criterion": "reproducible before/after",
+      "result": "YES",
+      "evidence": [
+        "baseline tag/commit 8d1820b; same brief/inputs; after retest; before_after_metrics.json; op counts/time; file hashes."
+      ]
+    },
+    {
+      "criterion": "solves actual original task problem",
+      "result": "PARTIAL",
+      "evidence": [
+        "Iteration/traceability improved; B area target compliance & multi option improved in retest. Layout solver/real data still missing."
+      ]
+    },
+    {
+      "criterion": "introduced new severe issue",
+      "result": "NO severe; minor regressions disclosed",
+      "evidence": [
+        "incremental prototype slower median96.92ms vs54.58ms; retest B has 3 NV routes; cost has2 unpriced types. No wrong PASS/FAIL claim or data corruption."
+      ]
+    },
+    {
+      "criterion": "continuing tool route",
+      "result": "YES",
+      "evidence": [
+        "Next: harden bridge, add explicit capacity/soft target report, experiment CP-SAT layout solver in isolated env; no A4/general API before decisions."
+      ]
+    }
+  ],
+  "verdict": "Tool evolution exploration valid and partially successful; not ready for production main. Design capability self-score 84.5/100; below85 gate.",
+  "roundStatus": "SELF_REVIEW_PASS (experiment self-review complete; design capability gate NOT PASSED)"
+}

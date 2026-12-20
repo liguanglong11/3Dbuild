@@ -1,0 +1,28 @@
+{
+  "schema": "a3-2-t1-external-tool-availability/1",
+  "checked_local": true,
+  "node": "/Users/wang/.local/node/bin/node",
+  "python3": "/usr/bin/python3",
+  "blender": null,
+  "python_modules": {
+    "shapely": false,
+    "ortools": false,
+    "ifcopenshell": false,
+    "trimesh": false,
+    "ezdxf": false,
+    "numpy": false,
+    "PIL": false
+  },
+  "node_modules": {
+    "three": false,
+    "playwright": false,
+    "manifold-3d": false
+  },
+  "note": "No external tool install performed; no geometry kernel integration. Local availability only, not a judgement of product fit.",
+  "package_json": {
+    "package.json": {
+      "playwright": "^1.65.1"
+    },
+    "mbp/package.json": {}
+  }
+}

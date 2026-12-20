@@ -1,0 +1,82 @@
+[
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A.inc.1000",
+      "type": "prop",
+      "name": "A-v2-新增体验工位椅09",
+      "transform": {
+        "position": [
+          -40.9,
+          65.35,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-v2-新增体验工位椅09",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A.inc.1000"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A.inc.1000"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A.inc.1001",
+      "type": "prop",
+      "name": "A-v2-新增体验工位椅10",
+      "transform": {
+        "position": [
+          -37.8,
+          65.35,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-v2-新增体验工位椅10",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A.inc.1001"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A.inc.1001"
+  },
+  {
+    "op": "entity.update",
+    "id": "a32t1.meta.A",
+    "set": {
+      "name": "A3-2-T1 blind design A-v2",
+      "attrs.optionId": "A-v2",
+      "attrs.title": "雨林种子站 · Seed & Sip v2（10 工位）",
+      "attrs.baseRevision": "rev_04564753ad0553557fdb64be61f856b957dc89e4b94adca7ef9fd5e43d4b099d"
+    }
+  }
+]
