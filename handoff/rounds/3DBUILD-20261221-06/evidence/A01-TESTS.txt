@@ -1,0 +1,1 @@
+Scenarios A normal SUCCEEDED/PASS/FEASIBLE; B DRAFT blocked; C infeasible SUCCEEDED/FAIL/INFEASIBLE; D missing/invalid/unavailable/crash/timeout/cancel not design FAIL; E missing evidence NOT_VERIFIED, D-grade ASSUMPTION_BASED; F revision/rollback exact; G permission/idempotency/stale/legacy rejected; H trace decision→eval→evidence→execution→method→input. Final full110/110.

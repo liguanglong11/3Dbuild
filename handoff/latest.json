@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "round": "3DBUILD-20261221-05",
-  "slug": "3DBUILD-20261221-05",
-  "generated_at": "2026-12-20T20:58:28.423Z",
-  "commit": "b27eebdb9a5897f5f0dc7f32c6779cfb170560b5",
-  "base": "97a8b82570330e9103b18ee23056f62ab10360c5",
+  "round": "3DBUILD-20261221-06",
+  "slug": "3DBUILD-20261221-06",
+  "generated_at": "2026-12-20T21:24:42.427Z",
+  "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+  "base": "0397dffb3c434752b39d6c04fd1f7aa8b98414e6",
   "repo": "liguanglong11/3Dbuild",
-  "page_path": "handoff/rounds/3DBUILD-20261221-05/handoff.md",
-  "manifest_path": "handoff/rounds/3DBUILD-20261221-05/manifest.json",
-  "request_path": "handoff/rounds/3DBUILD-20261221-05/review-request.txt",
-  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261221-05）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：b27eebdb9a5897f5f0dc7f32c6779cfb170560b5\n",
+  "page_path": "handoff/rounds/3DBUILD-20261221-06/handoff.md",
+  "manifest_path": "handoff/rounds/3DBUILD-20261221-06/manifest.json",
+  "request_path": "handoff/rounds/3DBUILD-20261221-06/review-request.txt",
+  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261221-06）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：87edf32a610c466b4eacb801b45fd2bb478e46f5\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261221-05/handoff.md"
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261221-06/handoff.md"
 }

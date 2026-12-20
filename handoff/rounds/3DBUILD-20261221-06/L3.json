@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261221-06",
+  "project_id": "3dbuild",
+  "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+  "base_commit": "0397dffb3c434752b39d6c04fd1f7aa8b98414e6",
+  "generated_at": "2026-12-20T21:24:42.427Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 0397dffb3c434752b39d6c04fd1f7aa8b98414e6..87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/diff.patch",
+      "bytes": 258731,
+      "lines": 3975,
+      "sha256": "ff4465f071a53b46da0fb31f844881cf0012fd98ebdea795e0fdca8c5311c4cd"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/git-log.txt",
+      "bytes": 117,
+      "lines": 1,
+      "sha256": "0caf504a58fd7c5553f7c5aa59460503384ae7241a577757d6e1fef53c1edbc2"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "mbp/design-core/builtins.mjs",
+      "path": "mbp/design-core/builtins.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 7347,
+      "lines": 103,
+      "sha256": "48579f7d0fc35bf6f38e602eaac9d8fac2c416a046e4ce68ec6af1640e45e610"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/design-core/contracts/lifecycle-state-machine.json",
+      "path": "mbp/design-core/contracts/lifecycle-state-machine.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 5703,
+      "lines": 319,
+      "sha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/design-core/core.mjs",
+      "path": "mbp/design-core/core.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 45491,
+      "lines": 569,
+      "sha256": "24645c3e6023fe2d6f346c7e2289bbea84edc4aa14c22e489bda16b599a14b16"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "mbp/design-core/errors.mjs",
+      "path": "mbp/design-core/errors.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 346,
+      "lines": 13,
+      "sha256": "ece6d90baefdce2f35d01c5161c416c64bc9f072734fdc577846eceecd2446bd"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "mbp/design-core/index.mjs",
+      "path": "mbp/design-core/index.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 266,
+      "lines": 4,
+      "sha256": "77bc3cfd2c15cc86f29fcffb8b15fe3caaac812be3cae69312e2ed78feeb846c"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "mbp/design-core/utils.mjs",
+      "path": "mbp/design-core/utils.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 5069,
+      "lines": 101,
+      "sha256": "aa091f11c36338a84f03c15d06e832337536c2eac452f0f08a3a60d571e0c215"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "mbp/test/03_legacy_adapter.test.mjs",
+      "path": "mbp/test/03_legacy_adapter.test.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 4473,
+      "lines": 90,
+      "sha256": "fd7c6d05214d0c57d7ec41c28a4f4bffac96d5c2f958f07655cbdc9bc96de416"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "mbp/test/20_design_core_a0_contracts.test.mjs",
+      "path": "mbp/test/20_design_core_a0_contracts.test.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 6242,
+      "lines": 96,
+      "sha256": "393111f060745622b72899c65374fbeff868fd690ad425f1e9cacbdab4c074ad"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "mbp/test/21_design_core_a1_scenarios.test.mjs",
+      "path": "mbp/test/21_design_core_a1_scenarios.test.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 23411,
+      "lines": 331,
+      "sha256": "7137f26383a15b43556359656eeecdbe28e1025ab57a0ecf359016640633462b"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "mbp/test/design-core-helpers.mjs",
+      "path": "mbp/test/design-core-helpers.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 4472,
+      "lines": 65,
+      "sha256": "489a01f5c0d7535aefd037b6e1f2c692c19cf3b33ca07b4273c86a502043394a"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "mbp/test/helpers.mjs",
+      "path": "mbp/test/helpers.mjs",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 930,
+      "lines": 24,
+      "sha256": "0689a7bb30e22d30f019e657b491a6dbfd6e3b8f3ef5612010c44ef5acaa7f92"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 32864,
+      "lines": 696,
+      "sha256": "5b4e4330e614a0538ab6c04cfb7edd07918ef0584c25003d5d4fd38657fbcd42"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 11616,
+      "lines": 28,
+      "sha256": "20d931f73bac0f2bf8197731e662f032f57814a3ab026e7da5be65e7508d2882"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 55151,
+      "lines": 1504,
+      "sha256": "47cc9a84f612b53a67e027562a1203b9cb06750a25128c606aa6905ac0407ac7"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/00_A0_ARCHITECTURE_FREEZE.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/00_A0_ARCHITECTURE_FREEZE.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 17591,
+      "lines": 140,
+      "sha256": "97ce66b6f75568ec4a7680c30199eca35ea86eb1d8131950ddf186dc2ca4b358"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/01_A1_IMPLEMENTATION_REPORT.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/01_A1_IMPLEMENTATION_REPORT.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 8407,
+      "lines": 59,
+      "sha256": "4648d86931903ca36c1379d364c473855cb1b8ebb7705b1fd546807b9a97842f"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/02_A1_VERIFICATION_REPORT.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/02_A1_VERIFICATION_REPORT.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 5056,
+      "lines": 40,
+      "sha256": "9cf5d0ca379b17b4dbb84262e150b946eb3c933d979508651e7fee411bed76c8"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/03_TECHNICAL_CHOICES_AND_DEVIATIONS.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/03_TECHNICAL_CHOICES_AND_DEVIATIONS.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 4647,
+      "lines": 37,
+      "sha256": "d860eb698c22adde407f31ba223a78d9b0c551b863b9ae2d70b77ac112fde3cc"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/04_SELF_REVIEW_AND_LIMITATIONS.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/04_SELF_REVIEW_AND_LIMITATIONS.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 7170,
+      "lines": 53,
+      "sha256": "f8a5b9c6b6f9e5d5b21c399fe7dd6a3980aaa2e9cdc9532accefcd94b6f112ba"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/A0_A1_DESIGN_CORE_REPORT.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/A0_A1_DESIGN_CORE_REPORT.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 45854,
+      "lines": 384,
+      "sha256": "97a854f439fe3befe533849c250a039f5186f6fa8524c9a6c3c3607bb77b813f"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/README.md",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/README.md",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 2669,
+      "lines": 28,
+      "sha256": "8d922949bc22554baa27ff9d67d79057f535044fe44b8123641c398283ee8792"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/contract-checklist.json",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/contract-checklist.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 2077,
+      "lines": 70,
+      "sha256": "eee28b112de8881d97d92ab38efd1a4e49972bc66166999d6787953aa9629ebf"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/freeze-manifest.json",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/freeze-manifest.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 2362,
+      "lines": 71,
+      "sha256": "2924eaccbdbe453daf80ebaa5ddd0022a1540aa1cae68b43b9066b8bee9480d3"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/lifecycle-state-machine.frozen.json",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/lifecycle-state-machine.frozen.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 5703,
+      "lines": 319,
+      "sha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/scenarios.json",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/scenarios.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 4227,
+      "lines": 139,
+      "sha256": "6c72327c035c341b8cf869750abb6e60c5aa9bc6697e77a4d79fbbd140eea7a1"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/test-summary.json",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/test-summary.json",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 536,
+      "lines": 16,
+      "sha256": "75e1213eea2ed58bbcbc819500ff39a5e474776eca01768c3d210894330aea86"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/tests.tap",
+      "path": "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/tests.tap",
+      "commit": "87edf32a610c466b4eacb801b45fd2bb478e46f5",
+      "bytes": 25667,
+      "lines": 560,
+      "sha256": "5cae6c0c1de895a72ce329a7527304146a492a646d4b29c5f33913c6ad8d8833"
+    },
+    {
+      "id": "EV-030",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/checks.txt",
+      "bytes": 1129,
+      "lines": 1,
+      "sha256": "d6e772affd3d8147b6608f7cf5beda58f1b8b69e881aa7c284cf51990c2891e4"
+    },
+    {
+      "id": "A01-A0",
+      "kind": "note",
+      "title": "A0 freeze nine object contracts",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/A01-A0.txt",
+      "bytes": 363,
+      "lines": 1,
+      "sha256": "f6b0209cace1792ed77e45f28ce091b2d73aa27dfbd74e1994767501d3186cde",
+      "note": ""
+    },
+    {
+      "id": "A01-A1",
+      "kind": "note",
+      "title": "A1 implementation closed loop",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/A01-A1.txt",
+      "bytes": 273,
+      "lines": 1,
+      "sha256": "0c2370de1834a677b5565abeef5bd7eab4c59eda82f15b1d14099ebaed7da433",
+      "note": ""
+    },
+    {
+      "id": "A01-TESTS",
+      "kind": "note",
+      "title": "A0+A1 verification",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/A01-TESTS.txt",
+      "bytes": 386,
+      "lines": 1,
+      "sha256": "4c24d8a4b7d68e7390557ffcd89cc636a0e7198adbfdae091ce14271c06ce238",
+      "note": ""
+    },
+    {
+      "id": "A01-LIMITS",
+      "kind": "note",
+      "title": "A1 boundary and limitations",
+      "file": "handoff/rounds/3DBUILD-20261221-06/evidence/A01-LIMITS.txt",
+      "bytes": 320,
+      "lines": 1,
+      "sha256": "7cf170ab49f45362cfb36eb2820ce727ad88774b1b9f429ab9a0081148696571",
+      "note": ""
+    }
+  ]
+}

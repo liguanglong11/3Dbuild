@@ -1,0 +1,1 @@
+mbp/design-core implements persistent DesignMethod registry/Runner/Evidence/Evaluation/Decision/Version. Real deterministic area_range_feasibility method uses 3 builtins. Evidence gates, statuses, no-solution vs tool failure distinguished. 13 new tests+97 baseline=110/110.
