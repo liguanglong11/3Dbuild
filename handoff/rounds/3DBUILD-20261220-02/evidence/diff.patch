@@ -1,0 +1,2211 @@
+diff --git a/README.md b/README.md
+index df4022f..c2c5389 100644
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,7 @@
+ 
+ **公开仓库**：<https://github.com/liguanglong11/3Dbuild>（默认分支 `main`）
+ **知识恢复包（2026-12-20）**：[`交接包/docs/项目恢复_2026-12-20/README.md`](交接包/docs/项目恢复_2026-12-20/README.md)
++**下一代架构规划（2026-12-20，PROPOSED）**：[`交接包/docs/下一代架构_2026-12-20/README.md`](交接包/docs/下一代架构_2026-12-20/README.md)
+ 
+ ## 先读这些
+ 
+diff --git a/state/current.json b/state/current.json
+index 2ee47db..a8d51f3 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,11 +1,11 @@
+ {
+   "schema_version": 1,
+-  "revision": 3,
++  "revision": 4,
+   "as_of": "2026-12-20",
+-  "updated_at": "2026-12-20T09:01:27.533Z",
++  "updated_at": "2026-12-20T09:28:28.259440Z",
+   "project_id": "3dbuild",
+-  "current_phase": "P1",
+-  "current_milestone": "M1",
++  "current_phase": "A1",
++  "current_milestone": "AM1",
+   "task_status": {
+     "R0-1": "completed",
+     "R0-2": "completed",
+@@ -22,7 +22,27 @@
+     "P3-2": "not_started",
+     "P3-3": "not_started",
+     "P4-1": "not_started",
+-    "P4-2": "not_started"
++    "P4-2": "not_started",
++    "A0-1": "completed",
++    "A1-1": "not_started",
++    "A1-2": "not_started",
++    "A1-3": "not_started",
++    "A1-4": "not_started",
++    "A1-5": "not_started",
++    "A2-1": "not_started",
++    "A2-2": "not_started",
++    "A2-3": "not_started",
++    "A2-4": "not_started",
++    "A3-1": "not_started",
++    "A3-2": "not_started",
++    "A3-3": "not_started",
++    "A3-4": "not_started",
++    "A4-1": "not_started",
++    "A4-2": "not_started",
++    "A4-3": "not_started",
++    "A5-1": "not_started",
++    "A5-2": "not_started",
++    "A5-3": "not_started"
+   },
+   "task_evidence": {
+     "R0-1": [
+@@ -35,10 +55,17 @@
+       "state/project.json",
+       "commit 208a6e4",
+       "https://github.com/liguanglong11/3Dbuild"
++    ],
++    "A0-1": [
++      "交接包/docs/下一代架构_2026-12-20/README.md",
++      "交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md",
++      "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md"
+     ]
+   },
+-  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。",
+-  "plan_changes": [],
++  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。 2026-12-20 下午：AI-Native 架构规划（A0）完成 10 份文档（docs/下一代架构_2026-12-20/）：核心结论=MBP 模块项目包 + MOP 事务型 Agent API + Manifold/Blender 外置内核 + 任务分层上下文；实测 base64 占 spec 83.5%（3,085,688B）、剥后 543KB/gzip 125KB；路线 A0→A5，旧 P1–P4 保留并映射。待 Human 决定 H-01..H-06（产品定位/架构押注/A1 授权/AI 数据边界/精度目标/旧数据保护）。",
++  "plan_changes": [
++    "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。"
++  ],
+   "risks": [
+     "无 CI / 无 tag（P1-1）",
+     "469 项脏工作区：11 M + 458 ??（未审，不能当成果）",
+@@ -46,16 +73,28 @@
+     "文档数字过期（v43/v56 混用）、92 条低体检口径未定",
+     "无 JSON Schema / 无单测 / 无几何内核",
+     "公网 404 / 发布 manifest 过期",
+-    "跨机像素基线不可比"
++    "跨机像素基线不可比",
++    "A1 范围膨胀/过度设计",
++    "MBP 迁移可能丢数据（先只读双跑）",
++    "Manifold/Blender 能力/许可未验证",
++    "LLM 改错/幻觉需要 validator 门禁",
++    "GPL/LGPL 合规需确认",
++    "模型/协议锁定风险（MCP 只作 adapter）"
+   ],
+   "blockers": [],
+   "open_decision_ids": [
++    "H-01",
++    "H-02",
++    "H-03",
++    "H-04",
++    "H-05",
++    "H-06",
+     "Q-01",
+     "Q-02",
+     "Q-03",
+     "Q-04"
+   ],
+-  "next_action": "等待 ChatGPT 独立审查 3DBUILD-20261220-01（HARNESS_REPORTED，handoff/current.md）；之后用户确认下一阶段主线（建议 P1 工程基座）。",
++  "next_action": "等待 ChatGPT 审查 3DBUILD-20261220-02（A0 架构规划）；请 Human 对 09_HUMAN_DECISIONS 的 H-01..H-06 做决定（尤其 H-03 是否批准 A1 限时 2–4 周试点）。批准前不启动实施。",
+   "last_change": {
+     "at": "2026-12-20T09:01:27.533Z",
+     "by": "agent",
+diff --git a/state/decisions.jsonl b/state/decisions.jsonl
+index 5d0e679..903a4ad 100644
+--- a/state/decisions.jsonl
++++ b/state/decisions.jsonl
+@@ -7,3 +7,10 @@
+ {"id":"Q-02","title":"是否接入运行时 AI 入口","decision":"是否允许联网 AI 入口，以及如何与离线铁律共存（可插拔/降级）。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-07","recorded_at":"2026-12-20"}
+ {"id":"Q-03","title":"是否投入 BIM/IFC 精度","decision":"BIM 化导出目前是 CSV；是否上 IFC/OCCT 需确认。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-09","recorded_at":"2026-12-20"}
+ {"id":"Q-04","title":"三子项目是否合成一个产品","decision":"是否统一入口/发布/索引；目前三线独立。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-10","recorded_at":"2026-12-20"}
++{"id": "H-00", "title": "本轮仅规划：无代码/迁移授权", "decision": "2026-12-20 用户 AI-Native 架构任务书：「本轮只评估、研究、设计和规划，不启动代码实施」", "status": "confirmed", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-01", "title": "产品定位：全面转 AI-Native（agent-first）？", "decision": "选项：A agent-first（推荐）/ B 人用工具+AI 助手 / C 通用 3D 建模软件。详见 09_HUMAN_DECISIONS H-01", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-02", "title": "架构押注：自研语义内核+操作协议，外部借几何内核？", "decision": "选项：A 混合（推荐）/ B 基于 Blender/OCCT / C 全部自研。详见 09 H-02", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-03", "title": "是否批准 A1 限时 2–4 周试点（只做内核种子/基准）？", "decision": "选项：A 批准 A1（推荐，带硬门）/ B 只批只读分析 / C 不批。详见 09 H-03", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-04", "title": "AI 接入与数据边界：允许多 Provider 联网吗？", "decision": "选项：A 模型无关网关 + 项目级策略（推荐）/ B 只本地 / C 保持离线。详见 09 H-04", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-05", "title": "12 个月精度目标：设计可信级 vs 施工级 BIM？", "decision": "选项：A 设计可信级（推荐）/ B 施工级 BIM / C 只视觉。详见 09 H-05", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-06", "title": "旧数据与 469 项 dirty 处置？", "decision": "选项：A 只读保护+归档（推荐）/ B 丢弃 / C 直接迁移。详见 09 H-06", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
+diff --git a/state/plan.json b/state/plan.json
+index cd4a824..f9c4d19 100644
+--- a/state/plan.json
++++ b/state/plan.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 1,
+-  "updated_at": "2026-12-20T08:57:33.685Z",
+-  "objective": "把维纳乐园陈设工具链做成「JSON 即真相、离线可看可改、规则驱动可验证、AI 可读写」的园区/建筑 3D 规格与设计工具；2026-12-20 完成知识恢复审计后，先补工程基座，再验证几何内核与 AI 读写契约。",
++  "revision": 2,
++  "updated_at": "2026-12-20T09:28:28.259440Z",
++  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议；A0 完成架构规划，A1 限时试点待 Human 授权（旧 P1–P4 计划保留为历史，见 08_ROADMAP.md 映射）。",
+   "phases": [
+     {
+       "id": "R0",
+@@ -28,6 +28,36 @@
+       "id": "P4",
+       "title": "P4 · 长期形态（待用户确认）",
+       "detail": "多用户/云端/WebGPU/最终产品形态；本轮全部为 PROPOSED。"
++    },
++    {
++      "id": "A0",
++      "title": "A0 · 2026-12-20 AI-Native 架构决策与蓝图",
++      "detail": "只读研究/设计/规划；产物=下一代架构 10 文档 + Workbench round；无实施授权。"
++    },
++    {
++      "id": "A1",
++      "title": "A1 · 项目内核种子：MBP + 版本/变更 + 查询 + 基准（2–4 周限时）",
++      "detail": "只读 legacy 导入、schema/validator、revision/ops、L0/query、F-Bench、工程门。"
++    },
++    {
++      "id": "A2",
++      "title": "A2 · Agent-native 几何与操作 MVP（4–8 周）",
++      "detail": "MOP/MCP、Manifold 布尔、多边形房间、Blender worker、事务权限、5 任务基准。"
++    },
++    {
++      "id": "A3",
++      "title": "A3 · 专业设计闭环（6–12 周）",
++      "detail": "业态 program、动线、陈设 v2、工程量/造价、方案比较。"
++    },
++    {
++      "id": "A4",
++      "title": "A4 · 多模态 + 自动设计闭环（8–16 周）",
++      "detail": "CAD/照片/视频→assertions→实体；Planner–Executor–Validator；评测集。"
++    },
++    {
++      "id": "A5",
++      "title": "A5 · 平台/互操作/生态（视 A4 结果）",
++      "detail": "IFC 交换、多 Agent/协作、插件、WebGPU（后置）。"
+     }
+   ],
+   "milestones": [
+@@ -60,6 +90,36 @@
+       "id": "M5",
+       "title": "M5 · 最终产品形态（待确认）",
+       "phase": "P4"
++    },
++    {
++      "id": "AM0",
++      "title": "AM0 · 2026-12-20 下一代架构蓝图 + Workbench 交付",
++      "phase": "A0"
++    },
++    {
++      "id": "AM1",
++      "title": "AM1 · MBP schema + 只读 legacy 内核 + bench + 工程门",
++      "phase": "A1"
++    },
++    {
++      "id": "AM2",
++      "title": "AM2 · MOP/MCP + Manifold/多边形/Blender spike + 事务",
++      "phase": "A2"
++    },
++    {
++      "id": "AM3",
++      "title": "AM3 · 商业设计专业闭环样例（动线/陈设/量价/比较）",
++      "phase": "A3"
++    },
++    {
++      "id": "AM4",
++      "title": "AM4 · 多模态→结构化→自动设计 + benchmark",
++      "phase": "A4"
++    },
++    {
++      "id": "AM5",
++      "title": "AM5 · IFC/生态/协作（后置）",
++      "phase": "A5"
+     }
+   ],
+   "tasks": [
+@@ -79,85 +139,245 @@
+       "id": "P1-1",
+       "title": "CI + tag + 清理 469 项脏工作区",
+       "milestone": "M1",
+-      "acceptance": "CI 跑 --fast；git status 干净；tag 与 audit snapshot 一致"
++      "acceptance": "CI 跑 --fast；git status 干净；tag 与 audit snapshot 一致",
++      "status": "deferred",
++      "superseded_by": "A1",
++      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P1-2",
+       "title": "修 Mac 数据链（numpy/ezdxf/trimesh + dwg2dxf + 去 /root 绝对路径）",
+       "milestone": "M1",
+-      "acceptance": "新项目/砚坪乐 任一生成脚本可在本机复跑"
++      "acceptance": "新项目/砚坪乐 任一生成脚本可在本机复跑",
++      "status": "deferred",
++      "superseded_by": "A1",
++      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P1-3",
+       "title": "文档数字对齐与 92 条低体检处置",
+       "milestone": "M1",
+-      "acceptance": "v56/v56-mac、205→206 commits、42 生成器、92 低 的口径写清"
++      "acceptance": "v56/v56-mac、205→206 commits、42 生成器、92 低 的口径写清",
++      "status": "deferred",
++      "superseded_by": "A1",
++      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P1-4",
+       "title": "规格 JSON Schema + version + validator",
+       "milestone": "M2",
+-      "acceptance": "schema 文件 + validator 通过现有 spec；字段级校验"
++      "acceptance": "schema 文件 + validator 通过现有 spec；字段级校验",
++      "status": "deferred",
++      "superseded_by": "A1",
++      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P1-5",
+       "title": "TS/esbuild + Vitest 单测（几何/规则/判定）",
+       "milestone": "M2",
+-      "acceptance": "build 仍产出 single HTML；单测覆盖 core helpers"
++      "acceptance": "build 仍产出 single HTML；单测覆盖 core helpers",
++      "status": "deferred",
++      "superseded_by": "A1",
++      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P2-1",
+       "title": "AI 读写契约（CLI / JSON Patch / dry-run / validator）",
+       "milestone": "M2",
+-      "acceptance": "5 个固定编辑任务通过 validator + 人工确认"
++      "acceptance": "5 个固定编辑任务通过 validator + 人工确认",
++      "status": "deferred",
++      "superseded_by": "A2",
++      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P2-2",
+       "title": "Manifold 布尔 + 多边形房间原型",
+       "milestone": "M3",
+-      "acceptance": "墙开洞 demo 与截图对照；非矩形房间可陈设"
++      "acceptance": "墙开洞 demo 与截图对照；非矩形房间可陈设",
++      "status": "deferred",
++      "superseded_by": "A2",
++      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P2-3",
+       "title": "Blender headless 真实建筑支线（B01 样本）",
+       "milestone": "M3",
+-      "acceptance": "图纸→glTF；尺寸与人工对照≤5cm；可复现"
++      "acceptance": "图纸→glTF；尺寸与人工对照≤5cm；可复现",
++      "status": "deferred",
++      "superseded_by": "A2",
++      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P2-4",
+       "title": "性能压测（1 万摆件）",
+       "milestone": "M3",
+-      "acceptance": "首帧≤5s、交互≥30fps（记录机器）"
++      "acceptance": "首帧≤5s、交互≥30fps（记录机器）",
++      "status": "deferred",
++      "superseded_by": "A2",
++      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P3-1",
+       "title": "Planner–Executor–Validator AI 闭环 + 10 任务 benchmark",
+       "milestone": "M4",
+-      "acceptance": "≥7/10 无需人工修复；全部可回滚"
++      "acceptance": "≥7/10 无需人工修复；全部可回滚",
++      "status": "deferred",
++      "superseded_by": "A3/A4",
++      "note": "旧计划（2026-12-20-01）历史：被 A3/A4 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P3-2",
+       "title": "IFC / BIM 导出验证",
+       "milestone": "M4",
+-      "acceptance": "常见 viewer 可打开并能核对尺寸/字段"
++      "acceptance": "常见 viewer 可打开并能核对尺寸/字段",
++      "status": "deferred",
++      "superseded_by": "A3/A4",
++      "note": "旧计划（2026-12-20-01）历史：被 A3/A4 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P3-3",
+       "title": "VLM 评审 + 评测集",
+       "milestone": "M4",
+-      "acceptance": "评审结果不能单独作为真值；写清局限"
++      "acceptance": "评审结果不能单独作为真值；写清局限",
++      "status": "deferred",
++      "superseded_by": "A3/A4",
++      "note": "旧计划（2026-12-20-01）历史：被 A3/A4 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P4-1",
+       "title": "多用户/云端协作（待确认）",
+       "milestone": "M5",
+-      "status": "deferred"
++      "status": "deferred",
++      "superseded_by": "A5",
++      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+     },
+     {
+       "id": "P4-2",
+       "title": "WebGPU 渲染升级（待确认）",
+       "milestone": "M5",
+-      "status": "deferred"
++      "status": "deferred",
++      "superseded_by": "A5",
++      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
++    },
++    {
++      "id": "A0-1",
++      "title": "完成 AI-Native 产品架构与下一代技术路线规划（本轮）",
++      "milestone": "AM0",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A1-1",
++      "title": "MBP v0.1 schema + validator + legacy read adapter（去 base64 资产）",
++      "milestone": "AM1",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A1-2",
++      "title": "revision / change set / ops 最小内核（propose→preview→commit→revert）",
++      "milestone": "AM1",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A1-3",
++      "title": "L0 manifest + query CLI + snapshot diff",
++      "milestone": "AM1",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A1-4",
++      "title": "F-Bench v0.1 + 当前基线测量（冷/热、查询、修改、保存、内存）",
++      "milestone": "AM1",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A1-5",
++      "title": "工程基座门：CI/tag/清 469 dirty（与人确认）/Mac 数据链/文档数字/TS+Vitest",
++      "milestone": "AM1",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A2-1",
++      "title": "MCP 工具注册/CLI/统一 JSON Schema + provider 无关调用",
++      "milestone": "AM2",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A2-2",
++      "title": "Manifold 布尔（墙开洞）+ 多边形房间/面积邻接",
++      "milestone": "AM2",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A2-3",
++      "title": "Blender headless worker spike（B01 样本；≤5cm）",
++      "milestone": "AM2",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A2-4",
++      "title": "事务/权限/审批/审计 + 5 任务静态编辑 benchmark",
++      "milestone": "AM2",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A3-1",
++      "title": "商业业态 program（zone/mix/面积配比/约束）",
++      "milestone": "AM3",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A3-2",
++      "title": "动线/可达性/路径宽度分析（图模型；可选仿真）",
++      "milestone": "AM3",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A3-3",
++      "title": "陈设 v2（旧 4 风格/13 卡/6 模板/48 尺寸 → MBP domain）",
++      "milestone": "AM3",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A3-4",
++      "title": "工程量/造价/方案比较（口径/区间/假设显式）",
++      "milestone": "AM3",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A4-1",
++      "title": "CAD/GLB/图纸 → assertions → 实体候选（来源/置信度）",
++      "milestone": "AM4",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A4-2",
++      "title": "照片/视频 → VLM → assertions → 人工确认",
++      "milestone": "AM4",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A4-3",
++      "title": "Planner–Executor–Validator 闭环 + 20 任务评测集",
++      "milestone": "AM4",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A5-1",
++      "title": "IFC/glTF 交换（导出优先；IfcOpenShell）",
++      "milestone": "AM5",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A5-2",
++      "title": "多用户/多 Agent 协作、权限、插件生态",
++      "milestone": "AM5",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    },
++    {
++      "id": "A5-3",
++      "title": "WebGPU 渲染升级（后置）",
++      "milestone": "AM5",
++      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+     }
+   ]
+ }
+diff --git a/state/project.json b/state/project.json
+index 4a74c6f..6c0427c 100644
+--- a/state/project.json
++++ b/state/project.json
+@@ -1,11 +1,11 @@
+ {
+   "schema_version": 1,
+-  "revision": 1,
+-  "updated_at": "2026-12-20T08:57:33.685Z",
++  "revision": 2,
++  "updated_at": "2026-12-20T09:28:28.259440Z",
+   "created_at": "2026-12-20T08:57:33.685Z",
+   "id": "3dbuild",
+   "name": "维纳乐园陈设工具链（MAIBuild）",
+   "repo": "liguanglong11/3Dbuild",
+   "default_branch": "main",
+-  "description": "数据驱动的园区/建筑 3D 规格与陈设工具：单文件离线 MAIBuild.html + furnish 引擎 + 规则 + 回归。仓库含交接包（主产品/维纳乐园）、新项目（马丁）、砚坪乐三个子项目。"
++  "description": "数据驱动 + AI 原生建筑设计与工程执行平台（MAIBuild）：MBP 项目事实源 / MOP Agent 操作协议 / 专业设计能力（规划中，2026-12-20 A0）。含交接包(维纳乐园)、新项目(马丁)、砚坪乐三个业务数据线。"
+ }
+diff --git a/交接包/docs/PROJECT.md b/交接包/docs/PROJECT.md
+index b411697..c6aa898 100644
+--- a/交接包/docs/PROJECT.md
++++ b/交接包/docs/PROJECT.md
+@@ -5,6 +5,9 @@
+ >
+ > **2026-12-20 全量恢复包**：[`项目恢复_2026-12-20/README.md`](项目恢复_2026-12-20/README.md)
+ > （00 主上下文 / 01 产品 / 02 技术现状 / 03 路线 / 04 决策 / 05 状态 / 06 ChatGPT 交接）。本文件仍是运行手册。
++>
++> **2026-12-20 · 下一代架构规划（PROPOSED）**：[`下一代架构_2026-12-20/README.md`](下一代架构_2026-12-20/README.md)
++> — AI-Native 产品战略、MBP 项目格式草案、Agent API（MOP）、性能与 A0–A5 路线。
+ 
+ ---
+ 
+diff --git a/交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md b/交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md
+new file mode 100644
+index 0000000..22d84bc
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md
+@@ -0,0 +1,113 @@
++# A · 产品战略与架构结论
++
++> 证据等级：本节主要为 **PROPOSED**，其事实前提来自 `02_ASSET_AUDIT.md`（VERIFIED）与 `10_EVIDENCE_AND_RESEARCH.md`（RESEARCH）。
++
++## A1. 一句话定位
++
++> **MAIBuild = 面向 AI Agent 的「建筑设计操作系统」：一份可查询、可验证、可演进的建筑项目事实源 + 一套有事务语义的设计操作协议 + 一组专业求解/验证能力。**
++>
++> 人可以用它；但**不是围绕人先点鼠标设计**，然后让 AI 模拟点击。**AI 是第一类用户（agent-first）**，人类是监督者与最终授权者。
++
++更准确的产品层级：
++1. **项目事实内核（Project Kernel）**——AI 的“眼睛 + 记忆”；
++2. **受约束的操作协议（Agent API / MOP）**——AI 的“手”；
++3. **专业能力（空间、陈设、动线、工程量、造价…）**——AI 的“专业工具”；
++4. **验证与渲染（validation / view）**——AI 的“反馈回路”；
++5. **交互前端（MAIBuild.html / 未来工作台）**——只是这个系统的一个客户端。
++
++## A2. 最终应该是什么产品
++
++**把“建筑改造/园区更新”的整个设计流程，从“人来操作软件”变成“AI 负责理解-规划-建模-分析-优化-交付，人来定目标与拍板”。**
++
++目标闭环（真实场景）：
++
++```
++资料（CAD/DWG、3D 模型、照片、视频、自然语言）
++   ↓ 感知/抽取（附带证据与置信度）
++项目事实源（对象/空间/约束/成本口径）
++   ↓ Agent 规划（任务分解、方案比较）
++提案（操作计划/变更集）
++   ↓ 几何执行 + 专业求解 + 规则校验
++可验证的结果（面积/动线/工程量/预算/渲染）
++   ↓ 人类批准（必要时）
++可交付成果（模型、GLB/IFC、清单、造价、图纸、可视化）
++```
++
++最终形态（PROPOSED）：
++- **Agent 首先读 L0 manifest 了解项目**，按需 query 任务切片；不用读取整份 JSON、更不靠截图猜 UI。
++- **Agent 发出结构化操作**（创建/修改墙、洞、房间、陈设、业态；应用风格；算量/算价；比较方案）。
++- **每次改变都是事务**：preview → validate → commit（带 baseRevision、证据、回滚）。
++- 人类与 UI 看到的每个按钮都调用同一条 API——**UI 没有任何“AI 不会用”的私有能力**。
++
++## A3. 与 Blender / Revit / AutoCAD 的本质区别
++
++| 维度 | Blender | Revit | AutoCAD | **MAIBuild（目标）** |
++|---|---|---|---|---|
++| 第一用户 | 艺术家/建模师 | 建筑师/BIM 工程师 | 绘图员 | **AI Agent**（人监督） |
++| 核心资产 | mesh / 场景 / 材质 | BIM 构件+族+文档 | DWG 图元 | **语义对象图 + 约束 + 证据 + 变更史** |
++| 输入 | 人操作/脚本 | 人点族/参数 | 人画线 | **资料+目标（多模态）+ 结构化操作** |
++| 模型精度 | 视觉级 | 文档/工程级 | 矢量图 | 先“设计可信级”，可选接工程级 |
++| 自动化 | Python/Geometry Nodes | API/插件（重） | AutoLISP | **工具协议优先，MCP/CLI 一等公民** |
++| 验证 | 靠眼睛 | 明细表/检查 | 靠人工 | **一等公民：规则+数值+图/证据** |
++| 文件 | .blend | .rvt（专有） | .dwg（专有） | **开放 MBP（JSONL + 内容哈希 + 标准导出）** |
++| 可替换性 | 中 | 低 | 低 | 内核/渲染/LLM 均可替换 |
++| 协作 | 工作室 | 多人中心 | 文件 | 版本化变更集 + 可审计 Agent 操作 |
++
++**一句话**：传统软件优化“人如何画/建”；MAIBuild 优化“**AI 如何理解、决策、执行、验证并交付一个设计**”。
++
++## A4. 最核心的竞争力
++
++1. **端到端闭环**：从资料到可交付成果，不只是一步“生成图”。
++2. **可验证的专业性**：不是聊天生成，而是每条结论/改动可追溯、可度量、可回退。
++3. **任务级上下文效率**：AI 只读需要的那一小块（见 F），从而在同样 token/时间内做更多设计迭代。
++4. **沉淀的设计知识**：陈设规则/风格包/大师卡/体检规则/成本口径——从旧项目继承的领域资产。
++5. **开放与可迁移**：项目数据不锁死在某引擎；引擎可替换，数据长期可读。
++6. **多项目复用**：维纳乐园、马丁的生命岛屿、砚坪乐三套真实数据（业务边界见 B）。
++
++## A5. 哪些能力必须自己掌握 / 哪些调用外部
++
++| 能力 | 决定 | 理由 |
++|---|---|---|
++| **项目数据协议 + 对象模型** | **自研（核心）** | 竞争壁垒、长期可读、AI 可理解；外部格式无法表达我们的设计语义 |
++| **对象 ID / 关系 / 约束 / 证据 / 版本** | **自研（核心）** | 一切操作、验证、回溯的基础 |
++| **Agent API + 事务 + 校验 + 权限** | **自研（核心）** | 不能让 AI 直接改底表；“提案-验证-提交”是产品护城河 |
++| **设计规则 / 风格 / 规则求解 / 造价口径** | **自研（核心）** | 流程已经验证；可复用的领域资产 |
++| **Benchmark / 验证体系** | **自研（核心）** | 没有它就没法证明 AI 的修改可靠 |
++| 几何内核（B-Rep/NURBS/布尔） | 外部：Manifold / OCCT | 几十年 C++ 积累，自研不现实；用 adapter 隔离 |
++| 复杂网格/建筑建模 | 外部：Blender headless | 成熟；作为离线 worker |
++| 实时渲染 | 外部：three.js（保留）；未来 WebGPU/其他 | 已投入大量回归；可换但别先换 |
++| WHL/图像/视频/3D 生成 | 外部 LLM/VLM/生成模型 | 模型进步快；必须可换 provider |
++| CAD 读取 | 外部：DWG 解析 / ezdxf / ODA 等 | 标准复杂；不重复造 |
++| BIM/IFC | 外部：IfcOpenShell + IFC4.3 | 行业标准，适合做交换而非事实源 |
++
++**结论：采用「混合」而不是「全部自研」或「只做胶水」**：**Own the Kernel & Contract; rent the engines**。
++（注：这句话指控制数据/协议/规则，不是“把 B-Rep 数学写一遍”。）
++
++## A6. 必须纠正的几种错误思路（本轮主动指出）
++
++1. **“由 3D 建模软件升级”这个表述低估了问题**：我们真正要解决的是“AI 替代设计师完成整个设计流程”。
++   只把渲染器/建模 UI 做好，不会让 AI 能做设计。
++2. **“AI 是设计师，所以 AI 可直接改数据”** 错。AI 的提议不等于正确；必须通过 schema/约束/几何/工程验证与人工授权，
++   否则一个上下文幻觉就能悄悄放大面积/把承重墙删掉。
++3. **“一次只用一个巨大 JSON 就是轻量”** 错。当前 3.7MB 里 2.9MB 是一张 GLB 的 base64；复制/序列化/给 AI 读都是浪费。
++   “轻”要用预算管理，不是靠“一个文件”。
++4. **“先接 MCP/某个模型再说”** 错。MCP 只是 transports/adapter（RESEARCH：官方规范 2026-07-28）；
++   没有稳定的对象模型、事务与验证，接谁的协议都只是噪声。
++5. **“先把 Blender 当内核再想数据”** 错。Blender 是 GPL 重型桌面程序，调度成本高；它适合做 worker，不适合做项目事实源。
++6. **“为了 AI 原生重建一切”** 错。旧数据、规则、回归、项目样例是最贵的资产；先**兼容导入、双跑**，再做内核替换。
++
++## A7. 产品成功判据（North Star，PROPOSED）
++
++- **任务成功**：给一个真实的“改造方案”任务（如：雨林主题商业综合空间），AI 在**不经人工逐条纠错**的情况下产出一个满足约束的方案，
++  包含分区、动线、工程量、预算与可看图/模型；至少 7/10 的基准任务达到可交付初稿水平（需评测集验证）。
++- **可验证**：任何一次改动可追溯到“谁/什么工具/基于哪个 revision/哪条证据”；验证失败全部有结构化信息。
++- **效率**：典型任务 AI 读取 ≤50KB、≤30 次工具调用、1–5 分钟内拿到第一版（目标待校准，见 F）。
++- **轻量**：同等项目数据（剥掉 base64 后）持续低于现状；冷启动与第一次可交互进入秒级。
++- **可迁移**：能导出 GLB/IFC；更换几何后端不改变项目语义与对象 ID。
++
++## A8. 明确不做（至少这一阶段）
++
++- 不做“通用雕塑/电影 CG 建模软件”（Blender 的赛道）。
++- 不做“传统施工图级 CAD/BIM 文档编辑器”（Revit 的赛道；但**可导出/可查**）。
++- 不自己训练大模型；不自研 B-Rep 内核；不先做 WebGPU。
++- 不在本轮写任何业务代码；不在未经验证时迁移旧数据（本轮全部是 PROPOSED）。
+diff --git a/交接包/docs/下一代架构_2026-12-20/02_ASSET_AUDIT.md b/交接包/docs/下一代架构_2026-12-20/02_ASSET_AUDIT.md
+new file mode 100644
+index 0000000..55579e2
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/02_ASSET_AUDIT.md
+@@ -0,0 +1,176 @@
++# B · 现状审计（真实资产 / 能力缺口 / 技术债务）
++
++> 本轮 **VERIFIED**（2026-12-20 再查）：`main = 4fc0819`（213 commits），本地 HEAD 相同；working tree 仍 469 项脏（11 M + 458 ??，全部未动）。
++> 上一轮完整审计：[`../项目恢复_2026-12-20/02_CURRENT_TECHNICAL_STATE.md`](../项目恢复_2026-12-20/02_CURRENT_TECHNICAL_STATE.md)。本节只重列与“下一代架构”相关的证据。
++
++## B1. 当前系统事实（先读这三张表）
++
++### B1.1 交付物
++
++| 物件 | 现值 | 证据 |
++|---|---|---|
++| `交接包/MAIBuild.html`（公版） | 3,279,578 B | 本轮 stat |
++| `项目产物/MAIBuild-vena.html` | 6,974,745 B | 同上（本轮因并行改动有 uncommitted 版本） |
++| 维纳乐园规格 JSON | **3,695,082 B** | json.load 实测 |
++| `viewer/viewer.js` | **7,102 行 / 377,020 B**，单一 IIFE | wc |
++| `furnish_engine.mjs` | 1,434 行 | wc |
++| `viewer/build.mjs` | 407 行 | wc |
++| `regression/run_all.sh` | 12,346 B；--fast 7 道闸门 | 本轮重跑 PASS（上一轮记录）|
++| 提交 | 213 commits；main=`4fc0819`；无 tag | git |
++| 工作区 | 469 行 dirty（11 已修改 + 458 未跟踪）| `git status --porcelain` |
++
++### B1.2 数据规模（本轮实测）
++
++- 维纳乐园：9 建筑 / 17 层 / 51 房 / 房内摆件 987 + 园区摆件 350 = **1337**；在用类型去重 46；
++  模板 12；材质 22；4 风格包；13 张设计卡；6 功能模板；48 家具尺寸。
++- `新项目/out/MAI_spec.json`：3 建筑（B01/B02/B03）· 5 层 · 14 房间（此前文档曾说 7 栋 → 记录差异，待用户澄清）；无摆件。
++- `砚坪乐/out/砚坪乐_渲染器规格.json`：3 建筑（Z06/Z07/Z09）· 123 园区摆件 · 有 `园区构件`（地形/平台/楼梯）。
++- 三套共址项目共用 `园区→建筑→楼层→房间→摆件` 五级 schema 与本渲染器；**内容独立**。
++
++### B1.3 数据体积的真相（最重要的一条，本轮新量）
++
++| 项 | 字节 | 占比 |
++|---|---:|---:|
++| 原 JSON | 3,695,082 | 100% |
++| 其中 base64 GLB 摆件（2 条：`p1-nhzs` 2,891,100 + 1 条 194,588）| **3,085,688** | **83.5%** |
++| 去除 base64 后的 JSON（minified, ensure_ascii=False）| 543,008 | 14.7% |
++| 去除 base64 后 gzip(9) | **125,039** | 原 JSON gzip 2,224,714 的 5.6% |
++
++- 3.70MB 里的 2.89MB 是 **B1 三层的一件「青瓷梅瓶」GLB 的 base64 字符串**。
++- 这说明：**当前“又大又慢”的主要原因是内嵌二进制资产，不是语义数据多**。  
++  去除后根级结构/对象语义只有 ~543KB（可再压缩到 125KB）。
++- 读取/解析实测（Node 20.19.5，M1，冷盘）：`readFileSync` 2ms，`JSON.parse` 13ms，连续 3 次 parse 29ms，`JSON.stringify` 9ms → **解析不是瓶颈**；
++  真正的成本是渲染构建、几何生成与大对象传输（本轮未重新测 first-frame）。
++- 因此性能架构的第一刀不是“换数据库”，而是 **assets 外部化 + 内容寻址 + 按需读取 + 增量计算**（详见 04/06）。
++
++## B2. 现有代码架构（实际）
++
++```
++交接包/
++  viewer/viewer.js  (7,102 行)  — three.js r186 场景构建 + 全部 UI + 交互 + 导出
++  viewer/build.mjs  (407 行)   — 把 three/GLTFLoader/GLTFExporter/addons/规则/引擎/工具/spec 内联成单 HTML
++  furnish_engine.mjs (1,434)   — 纯 JS 同构：陈设/规则/几何判定
++  furnish_rules.json 34,807 B   — 4 风格 / 13 卡 / 6 功能模板 / 48 尺寸
++  asset_registry.json 16,716 B  — 46 素材 / 6 缺口 / 48 单价
++  tools/ (24 项)               — audit, schedule, park_*, spec_coverage, spec_diff, 等
++  regression/ (10 headless + 4 py + baselines) — 快闸门 + 26 机位 + orient
++  维纳乐园_园区规格.json 3,695,082 B
++新项目/tools/ 74 个 py + out/
++砚坪乐/tools/ 28 个 py + out/
++state/, handoff/, AGENTS.md    — 本轮前的 Workbench 元数据
++```
++
++**调用关系**（实读代码）：
++- `build.mjs` 内联 `three.core/three.module`、GLTFLoader/Exporter、vendor addons、`furnish_rules.json`、引擎、`tools/schedule`/`audit`/`park_tools`（IIFE），最后内联 `viewer.js` 与可选 `--spec`。
++  `--spec=… --out=…` 才生成项目产物；默认公版不内嵌规格。
++- `viewer.js` 运行: `loadFromFile → rebuild(spec) → disposeScene() → buildScene(spec, glbMap) → buildBuilding/buildRoom/buildProps/... → renderFrame()`。
++- **`rebuild()`（viewer.js:5746）每次都 `disposeScene()` 后全场景重建**；`collectPropGLBs(spec)` 也全量遍历、GLB 全量解析；
++  → 每次面板改参数都重造整个场景（当前 1337 件规模可接受，但对“大型项目/每秒多次 AI 改”不成立）。
++- `window.__vena` 测试钩子（viewer.js:6896）：loadFile/focusTo/renderFrame/setFX/furnish/exportGLB…（大量 read/execute）；
++  所有 UI 状态仍是模块内全局可变 JS 变量。
++- `viewer.js:3390` `ensureHierarchy` 允许旧格式迁移；`viewer.js:6647` 起 `/api/yp-spec` 做砚坪乐“存回服务器”；
++  `build.mjs` 把内嵌 spec 放入 `<script id="yp-spec" data-hash=...>`（sha256 前 16 位）；`tools/gen_landing.mjs` 读它做产物校验。
++- 数据管线：`新项目/tools` 74 个 py、`砚坪乐/tools` 28 个 py（DWG/DXF→site→placement→构件→GLB→立面/造价）；
++  当前 Mac `.venv` 只有 Pillow、zstandard；numpy/ezdxf/trimesh 缺；`libredwg` 是 **Linux x86-64 ELF**（86MB/66MB）。
++- 发布：`tools/publish_all.sh` → `viewer/build.mjs` → `gen_landing.mjs` → 复制 `发布/` → `tools/deploy_web.sh`；
++  `projects.json` 里 martins 规格路径仍 `/root/3D建模/...`（Mac 不存在）；`发布/manifest.json` 是 12-09 旧数据；公网 3 URL 404。
++- **测试**：`regression/run_all.sh --fast` 7 道闸门（本轮前 12-20 16:23 PASS）；
++  26 张主像素图 + 108 朝向数值 + 14 orient 像素（12-17 mac-arm64 终验 PASS，最大 0.419% 噪声；跨后端差已解释）；
++  `node --check` 12 个 JS 通过；无 unit test runner / 无 CI / 无 schema validator / 无性能基准。
++
++## B3. 以“AI 原生平台”标准看，当前缺口（不是否定旧成果）
++
++| 能力 | 现状 | 差距 |
++|---|---|---|
++| 机器可读的完整语义 schema | 字段名覆盖检查（`spec_coverage` 近似法）+ 文档；无 JSON Schema/版本 | **阻断**：AI 无法可靠地知道哪些字段、何单位、何关系 |
++| 对象身份/关系/约束 | 数组嵌套；无全局 ID 规范（只有 `id` 字符串）; 无 relation 模型 | 不能做依赖检查/影响分析 |
++| 操作协议 / 事务 | `window.__vena` 函数 + UI 隐式状态；无 preview/commit/版本 | **阻断**：AI 不能安全改数据 |
++| 修订/撤销/并发 | 内存 undo（50步）；无 revision/分支/并发 | 无法审计、比较方案、回退 |
++| 按需读取 | 整个 JSON 必须读入；全量 rebuild | 大型项目/token 成本不可接受 |
++| 领域能力边界 | 矩形房间；无真布尔；无商业业态/人流模拟；成本是粗估 | 无法支持“商业综合空间”闭环 |
++| 多模态输入 | 照片 SOP 靠人读图；CAD/GLB 的 Python 工具离线存在但 Mac 不可复现 | 不能“资料进→结构化事实”自动/可追溯 |
++| 资产隔离 | base64 内嵌 spec 里（83.5% 体积）| 无法去重/版本化/共享 |
++| 测试 | 只有截图回归；无单元测试/几何不变量/契约测试 | 改动不可证明；AI 改更不可信 |
++
++## B4. 资产分类（A 直接保留 / B 保留升级 / C 替换 / D 外部 / E 新增）
++
++### A. 直接保留（作为能力/领域资产，不要丢）
++
++| 资产 | 为什么 |
++|---|---|
++| `维纳乐园_园区规格.json` / `新项目/out/MAI_spec.json` / `砚坪乐_渲染器规格.json` | 三套真业务数据；本轮**不动**；是回归/迁移/验收基准 |
++| `furnish_rules.json` 的**规则语义**：4 风格包、13 张卡、6 功能模板、48 家具尺寸、6 常识规则 | 已试错沉淀的设计知识，v2 要迁语义而不是重编 |
++| `asset_registry.json`：46 素材 / 48 单价 / 6 缺口 | 成本数据的口径来源 |
++| `props/` 6 个 GLB + 6 风格变体 + 12 个 `摆件模板库` 模板 | 可复用的资产来源 |
++| `docs/规格字段_结构.md`、`砚坪乐/照片1比1还原SOP.md`、`docs/数据落地缺口_2026-12-07.md` | 字段语义/流程方法/踩坑 |
++| `regression/` 的 26 机位、orient 108、权重与基线策略 | **可以作为验收辅助**（未来结构与视觉验收的一部分） |
++| 旧恢复包 00–06（产品/决策/边界/历史用户原话） | 产品决策与需求的真来源 |
++
++### B. 保留但必须升级
++
++| 资产 | 升级方向 |
++|---|---|
++| `viewer/viewer.js` | 拆模块 + TS；**UI 变成 Agent API 的一个 client**；移除“UI/状态/数据逻辑”混写；保留 three.js 交互渲染 |
++| `furnish_engine.mjs` | 语义迁到 MBP 的 domain ops；几何判定同源继续；公式求值器 → 真实约束/求解层（可保留旧规则兼容） |
++| `维纳乐园_园区规格.json` 格式 | **legacy adapter 读入**；不立即迁移；后续 `mbp import` 后 byte/diff 可对；导出可回旧格式 |
++| `regression/` | 保留像素；**新增单元/属性/契约/性能 test**；把“截图是主门”变“多门之一” |
++| `tools/spec_coverage.mjs` | 从字段名近似→schema 类型/显式 cunsume 声明 + CI |
++| `tools/park_tools.mjs` / `schedule.mjs` / `audit.mjs` | 提取 domain service；作为 MOP 高级工具（先只读） |
++| `viewer/build.mjs` | 保留单 HTML 交付（评审用）；构建换成 esbuild bundle（本轮不动） |
++| `projects.json` / publish | 去绝对路径；统一 registry；解耦 maicut 8902（本轮不动） |
++
++### C. 需要替换 / 淘汰（不是现在做）
++
++| 现状 | 换成 | 理由 |
++|---|---|---|
++| giant JSON + base64 资产内嵌 | **MBP 模块包 + 内容寻址资产** | 83.5% 体积是 base64；冗余/跨项目重复 |
++| `viewer.js` 7,102 行全局状态 + 每次 `disposeScene()` 全重建 | 模块化 + revision + dirty/incremental rebuild | 无法支撑 AI 高频改；无法测试 |
++| `window.__vena` 私有函数作为“AI 接口” | **typed Operations Protocol** | 不稳定/无校验/无事务；UI 与数据逻辑耦合 |
++| `/root/3D建模/...` 绝对路径、Linux x86 ELF、不在 lock 的 Python 依赖 | 相对路径 + 统一 CLI + 可复现环境 | Mac 上不可复现（见上一轮 02）|
++| `report`/README 里的过期数字（v43、46 生成器 等） | 从 live schema/bench 生成 | 无法作为决策依据 |
++| 手工 `cp` 到 `maicut/web` 的发布耦合 | 独立部署/CI（后续） | 公网 404、角色断言历史踩坑 |
++
++### D. 暂时保留为外部工具
++
++| 工具 | 角色 |
++|---|---|
++| **three.js r186**（MIT） | 交互预览（保留，不叫“内核”）|
++| **Manifold**（Apache-2.0，WASM） | 首选精确 mesh 布尔（验证中，见 07）|
++| **Blender**（GPL-3.0-or-later） | 复杂几何/高质渲染 headless worker（不在 runtime）|
++| **OCCT**（LGPL-2.1+exception） | 只有在需要 B-Rep/STEP 精度时接（别现在）|
++| **IfcOpenShell**（LGPL-3.0-or-later）| IFC 导入/导出（别当事实源）|
++| **开源 DWG/DXF 工具、ezdxf** | CAD 读取；Mac 需要修环境 |
++| **LLM/VLM/3D 生成模型** | 通过 provider 无关的网关；不把产品绑死某个模型 |
++
++### E. 需要新增（本轮的 PROPOSED 设计对象）
++
++1. **MBP 项目协议**（manifest / entities / relations / constraints / evidence / revisions / assets / derived）
++2. **Project Kernel** 库（read/query/validate，无 UI）
++3. **MOP（MAIBuild Operations Protocol）**：原子/组合/任务工具 + preview/commit/undo + error/limits
++4. **Validator/Rule Engine**：schema + 关系/约束 + 几何 + 设计规则，可机器读的 report
++5. **索引/检索**：manifest、query、R-tree、FTS5、依赖/影响分析（derived, disposable）
++6. **Provenance**：source/assertion/confidence 的每字段可追踪
++7. **Benchmark 套件** + 指标
++8. **Agent planner/eval loop**（后置）
++9. **迁移/兼容层**：legacy JSON ↔ MBP，**只读双跑**开始
++
++## B5. 关键债务、风险（从架构角度）
++
++| # | 债务 | 影响 | 本轮建议 |
++|---|---|---|---|
++| 1 | **没有“项目事实源”的强 schema**，只有 docs+近似检查 | AI 无法安全知道语义 | A1 的 MBP schema + validator |
++| 2 | **对象 ID 不是全局稳定契约**（列表中定位；id 字符串靠约定） | 引用/增量/回滚不可靠 | ID 规范（ULID/稳定 ref）+ 引用完整性测试 |
++| 3 | **全量 rebuild**：改一个值即 `disposeScene`+重建（viewer.js:5746） | 无法支撑频繁 Agent 迭代 | dirty graph + incremental（A1→A2）|
++| 4 | **无事务**：改坏不可回退/并发覆盖 | 不能授权 AI 改数据 | change set + baseRevision + preview/commit |
++| 5 | **资产内嵌 base64**（占 83.5%）| 文件大/重复/版本膨胀 | content-addressed assets，spec 只存引用 |
++| 6 | **无单元测试/CI**；截图回归跨机不稳 | 架构变动无安全网 | 新 kernel 单测 + contract tests + CI |
++| 7 | 规则/几何自写，无 kernel | 非矩形/真布尔做不了 | Manifold pilot；Blender worker；OCCT 后置 |
++| 8 | `新项目/ MAI_spec` 只 3 栋（文档早说 7）; 数据 provenance 不完整 | 业务事实不清 | 不在本轮解决；flag 给 Human |
++| 9 | 公网 404 + manifest 旧 + `/root` 路径 | 交付链不可信 | 单列整改，不进架构主线 |
++| 10 | 469 项脏工作区（11M+458??） | 可能被覆盖/丢失 | **本轮绝不动**；A1 前由人决定归档策略 |
++
++## B6. 本轮的“不改变”声明
++
++- 本轮**没有**修改 `viewer/viewer.js`、`furnish_engine.mjs`、`维纳乐园_园区规格.json`、任何 `新项目/out/`、`砚坪乐/out/`、baselines 或生产配置。
++- 本轮的改动只会是 `交接包/docs/下一代架构_2026-12-20/` 新文档 + Workbench state/handoff + 文档级入口。
++- 上一轮存在的 469 项 dirty 仍全部原样；没有 `git clean`, `reset --hard`，也没有替别人提交。
+diff --git a/交接包/docs/下一代架构_2026-12-20/03_TARGET_ARCHITECTURE.md b/交接包/docs/下一代架构_2026-12-20/03_TARGET_ARCHITECTURE.md
+new file mode 100644
+index 0000000..76a6b31
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/03_TARGET_ARCHITECTURE.md
+@@ -0,0 +1,157 @@
++# C · 下一代总体架构（目标架构，PROPOSED）
++
++> 这是设计提案，不是现状。空口无凭的实现都会在 A1–A4 验收点检验。
++
++## C1. 一张图
++
++```
++┌────────────────────────────────  Clients  ─────────────────────────────────┐
++│  ChatGPT / Claude / 本地 LLM / 自研 Agent      人类 Web UI (MAIBuild.html)  │
++│  （通过工具调用，不模拟点击）                     （同一层 API 的另一个客户端）│
++└───────────────┬───────────────────────────────────────────┬────────────────┘
++                │  MCP (tools/resources) / CLI / JSON-RPC   │
++                ▼                                           ▼
++┌──────────────────────────── Agent Access Layer ───────────────────────────────┐
++│  MOP Gateway: tool registry · capability negotiation · budgets · audit log     │
++│  Session/task state · approval gates · idempotency · rate/long-op jobs         │
++└────────────────────────────────┬──────────────────────────────────────────────┘
++                                 ▼
++┌──────────────────────────── Operation Kernel ────────────────────────────────┐
++│  propose(changeset) → dry-run in an isolated overlay → validate → commit     │
++│  baseRevision CAS · dependency impact · undo/revert · branch/alternatives    │
++│  Validators: schema | referential | constraints | geometry | design rules     │
++└──────┬────────────────────┬─────────────────────┬────────────────┬───────────┘
++       │                    │                     │                │
++       ▼                    ▼                     ▼                ▼
++┌─ Domain Services ─┐ ┌─ Geometry Service ─┐ ┌─ Ingest/Perception ─┐ ┌─ View ─────┐
++│ Space planner      │ │ param compiler     │ │ source registry      │ │ three.js   │
++│ Commercial program │ │ mesh/solid ops     │ │ CAD/GLB readers      │ │ LOD/render │
++│ Furnishing         │ │ Manifold adapter   │ │ photo/video -> VLM   │ │ snapshot   │
++│ Circulation        │ │ Blender worker     │ │ -> assertions        │ │ export glb │
++│ Quantity & cost    │ │ OCCT (optional)    │ │ confidence/evidence  │ │ export ifc │
++│ Compliance/audit   │ │ geometry cache     │ │ conflict/reconcile   │ │ viewers    │
++└────────┬───────────┘ └────────┬───────────┘ └──────────┬───────────┘ └─────┬──────┘
++         └──────────────────────┴────────────────────────┴───────────────┬───┘
++                                                                          ▼
++┌────────────────────────────── Project Kernel (MBP) ───────────────────────────┐
++│  CANONICAL : entities · relations · constraints · parametrizations · evidence  │
++│  HISTORY   : revisions · change sets · approvals · provenance                  │
++│  ASSETS    : immutable content-addressed source blobs (CAD/photo/glb/texture)  │
++│  DERIVED   : index.sqlite · mesh cache · analysis cache · thumbnails (可删可重) │
++└───────────────────────────────────────────────────────────────────────────────┘
++```
++
++## C2. 七层的职责与边界
++
++| 层 | 职责 | 绝不做 | 输入→输出 |
++|---|---|---|---|
++| **L-AI（Agent，外部）** | 理解意图、制定 plan、选择工具、迭代、提案 | 不直接读写底层 JSON/表；不绕过校验 | 目标/上下文 → 操作调用序列 |
++| **L-Access（MOP Gateway）** | 工具发现/调用/参数校验、结果信封、预算、任务与权限、审计 | 不含业务规则；不渲染 | 工具调用 → 结果/错误/句柄 |
++| **L-Ops（Operation Kernel）** | 变更集事务、preview/commit、冲突检测、依赖影响、撤销/分支、validators | 不做几何/不调 LLM | change set → 新 revision |
++| **L-Domain（专业服务）** | 空间规划、业态、陈设、动线、工程量、造价、合规 | 不写文件；不直接改 table，只出 ops | 查询事实/约束 → 操作/分析结果 |
++| **L-Geom（几何执行）** | 参数化解释、精确几何/布尔、LOD/网格、几何校验与缓存 | 不成为事实源（不存唯一语义）| 参数/对象 → 几何表示（带 hash）|
++| **L-Ingest（感知）** | CAD/3D/照片/视频/文档→evidence/assertion→候选实体；带置信度与来源 | 不把“推测”当事实；不静默改数据 | 资料 → 证据/候选（待确认）|
++| **L-View（展示）** | three.js 实时预览、截图、LOD；人可读面板（读同一 API）| 不直接改真值；不拥有私有业务逻辑 | 模型视图 → 图像/可交互页面 |
++| **L-Kernel（MBP）** | 唯一事实 + 历史 + 资产 + 派生缓存 | 不依赖 any engine/LLM | 持久化/查询 |
++
++### 依赖方向（必须单向）
++
++`Clients → Access → Ops → Domain → Kernel`；`Domain/Geom` 可读取 Kernel 的只读视图，并**只通过 ops** 写回。
++Kernel 不 import three/Manifold/LLM；任何外部引擎都通过接口（`GeometryBackend`, `RenderBackend`, `ModelProvider`, `SourceParser`）。
++**这条规则是“引擎可替换”和“数据不锁死”的实现约束。**
++
++## C3. 数据流
++
++### 读（AI 看）
++
++```
++project.open                     → L0 manifest (5–20KB)：schema/revision/counts/地图/视口/能力列表
++query.entities(filter,fields)    → 任务切片（≤20–50 条/页、字段投影、只读）
++entity.get(id, depth=1)          → 对象 + 邻接（1 层关系，按需展开）
++query.relations / spatial.query  → 邻接/包含/相交的 ID 集合（非常小）
++geom.measure(id) / analysis.*    → 数值结果（含输入 revision 与计算版本）
++view.capture(view, size)         → 图片 URL / artifact ref（不进 LLM 文本）
++```
++
++原则：**默认返回摘要；`limit`/`cursor`/`fields` 必填或默认；不返回整份项目**；所有结果带 `revision` 与 `summary`。
++
++### 写（AI 做）
++
++```
++1) 读 manifest 取得 baseRevision
++2) 读所需切片
++3) ops.propose(changeset)  ← 不带副作用，进入 transaction overlay
++     ├─ schema validation
++     ├─ referential/integrity
++     ├─ constraint/design-rule validation
++     ├─ geometry rebuild in overlay + measured assertions
++     └─ impact: dependents/changed objects/cost delta/estimated work
++   → 返回 Preview{previewId, diff summary, violations[], metrics, requiredApprovals[]}
++4) (可选) 人类确认：approve(previewId) —— 或在同一 `commit` 调用的 permission token
++5) ops.commit(previewId, baseRevision)  ← 乐观并发校验，写新 revision + change set（原子）
++6) 发布/导出：project.export(...)（GLB/IFC/CSV） / view.capture
++```
++
++- **失败不改状态**：preview 不落盘（只需写临时 cache），commit 失败回滚。
++- **每次 commit 新 revision**，旧 revision 永远可读；可 `history.revert` 生成反向变更集（不重写历史）。
++- **影响分析**（谁依赖被删的墙/空间）在执行前给出，不只靠 LLM 记得。
++- 高风险动作（删除承重墙、批量替换、改全楼业态）默认 `requiresApproval=true`（策略表，非 hardcode）。
++
++## C4. 专业能力归属（Core vs Plugin vs External）
++
++| 能力 | 归属 | 说明 |
++|---|---|---|
++| 对象/空间/构件/关系 schema | **Core（自研）** | MBP |
++| 户型/空间/面积/房间边界拓扑 | **Core**（多边形升级） | 现 `furnish_engine` 的矩形假设要升级 |
++| 墙/门窗/楼板/屋面/柱梁（参数化构件） | **Core**（A1/A2 起慢慢扩） | 现有 `viewer` 的手写几何迁移或作为 renderer adapter |
++| 陈设/风格/规则卡/密度/朝向 | **Core 业务**（承接旧规则语义） | 现规则资产是护城河；在新 kernel 上重实现 |
++| 动线/视线/空间句法 | **Core 接口 + 外部求解器** | 图模型/面积/通行宽度先做；复杂仿真（agent-based）可外接 |
++| 工程量（面积/体积/构件）| **Core**（从 canonical 几何算）| 需明确规则/损耗率/口径 |
++| 造价 | **Core 模型 + 外部价库** | 价库可配置；口径需保留来源；不是“最终报价” |
++| 几何布尔/精确 B-Rep | **External**（Manifold → OCCT/Blender） | adapter |
++| 高质渲染 / 出图 | **External/Worker**（three.js 预览；Blender 可选）| 生成交付画面，不成为事实 |
++| 多模态抽取 | **Core 流程 + 外部模型** | 证据链是我们的，模型可换 |
++| IFC/STEP | **External lib + Core adapter** | 导出/交换优先，不立即当事实源 |
++| 多用户/权限/审计 | **Core**（后） | 事务层已为其留位 |
++
++## C5. 插件与可替换接口（关键 contract）
++
++```
++GeometryBackend v0:
++  build(entityDescriptor, ctx) → {meshRef, bbox, metrics, diagnostics[]}
++  boolean(aRef, bRef, op) → meshRef
++  measure(meshRef, query) → number
++  validates(meshRef) → bool
++  capabilities(): {solidModeling, brep, constraints, …}
++
++RenderBackend: buildScene(viewModel) → frame | imageRef
++SourceParser: parse(fileRef) → {sourceFacts, diagnostics}  (CAD/DXF/GLB/IFC)
++ModelProvider: reason(messages, tools) / understand(media) →结构化结果（永远经网关）
++DesignSolver: propose(input, kernelView) → changeSetDraft | report
++```
++- 每个 adapter 有 **version + capability manifest**；换了引擎只换 adapter + 重新生成 derived。
++- 任何 write path 不能绕过 Ops（即使内部 worker 也一样）。
++- 派生几何存 `{entityId, repKind, inputHash, backendVersion, hash}`，backend 换→自动失效重算。
++
++## C6. 多项目/业务边界
++
++- `Workspace → Projects`: 一个 Workspace 可含多个 MBP。**项目间不共享 truth**（只共享模板/素材/规则）。
++- 三个业务方向：维纳乐园、马丁的生命岛屿、砚坪乐 → **数据/基线独立**，共用核心与领域服务。
++- 项目身份不靠目录名/绝对路径；用 MBP manifest `projectId` + content hash。
++- 模板/规则/素材用单独 registry（样式/资产库可版本化、可引用）。
++- 旧 JSON 产物视为 **legacy input**；`mbp import` 只读它，不原地改。
++
++## C7. 安全、权限与审计（AI 原生必须）
++
++- **Actor**：`human:<id>` / `agent:<model>:<runId>` / `tool:<name>`。每次 change set 记录 actor 与计划。
++- **授权**：读/草稿（无副作用）/提交/发布四级；`policy` 可按风险（改承重、删对象、大面积、花预算）要求审批 token。
++- **沙箱**：Agent 只能用工具（白名单）；不能拿 shell/文件系统式全权（除非显式 `admin` 模式）。
++- **不变性**：所有 commit 生成 revision（追加），修改历史只能追加 revert——不覆写。
++- **可审计**：evidence → assertion → entity → change → validation → asset 全链哈希；错误原因机器可读。
++- **数据离境**：模型调用走 provider policy（本地/内网/外部）；敏感图纸可只在本地脱敏。
++
++## C8. 实施景观（后述细化）
++
++- 第一阶段只落：**MBP v0 manifest + entity schema + legacy read adapter + revision/change set 最小内核**。
++- 所有旧能力（furnishing/audit/schedule/render）**不重写**：先包装成只读 introspection + 单一写操作。
++- 现有 `MAIBuild.html` 单文件/公版/项目产物仍可工作（独立于新内核）——**并行，不互断**。
+diff --git a/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md b/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md
+new file mode 100644
+index 0000000..385fbc7
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md
+@@ -0,0 +1,246 @@
++# D · 新项目文件协议 MBP（MAIBuild Project Format）v0.1 草案
++
++> **PROPOSED 草案，未实现，未迁移任何旧数据。** 目的：给 ChatGPT 审查、给 A1 实施一个可测试的目标。
++> 核心原则：**语义是权威、资产按哈希保存、几何/渲染/分析是可重建缓存、历史只追加。**
++
++## D1. 先回答四个“什么是真值”
++
++| 类别 | 是否权威事实 | 存储位置 | 能否删除重建 | 例 |
++|---|---|---|---|---|
++| **Canonical**（语义事实）| ✅ 唯一事实 | `model/*.jsonl`、`manifest.json`、`constraints` | ❌ 不能；要备份 | 房间多边形、墙厚、窗尺寸、业态、材料赋值、参数、约束、provenance |
++| **Parametric**（参数定义）| ✅ 是事实的一部分 | `model/…` 的 `geometry.param` | 否（重建要 inputs）；可重新解释 | 墙中心线+高度、洞的 u/v/w/h、楼梯跑数、陈设参数 |
++| **Source assets**（原始资料）| ✅ 不可变的外部原始材料 | `assets/<sha256>.*` | 否（历史证据） | DWG、照片、视频、参考图、输入 GLB、纹理 |
++| **Derived**（派生）| ❌ 不是事实 | `derived/…`、`geometry cache` | ✅ 随时可删，按 hash 重建 | mesh、LOD、空间索引、面积/动线/造价结果、缩略图 |
++| **History**（变更史）| ✅ 事实（审计）| `history/*` | 否 | change set、审批、revision、revert |
++
++**三种身份不混**：`entity.id` 标识对象；`asset hash` 标识字节内容；`revision` 标识一次一致快照。
++任何 Derived 都必须能回答“从哪个 revision、哪些输入哈希、哪个 backend 版本生成”。**换引擎不改变事实**。
++
++## D2. 物理布局（项目目录；单文件包 `.mbpz` 为可选 transport）
++
++```
++my-project.mbp/
++  manifest.json                    # ~2–20 KB：身份/版本/统计/目录/能力
++  model/
++    entities.part-000.jsonl        # canonical entities（每行一个 JSON 对象）
++    relations.part-000.jsonl
++    constraints.jsonl
++    vocab.json                     # 本项目使用的 type/material 等枚举引用（引用 schema）
++  evidence/
++    sources.jsonl                  # 原始资料登记（hash、类型、时间、来源、权利）
++    assertions.jsonl               # “某个事实”的证据断言 + confidence + source slice
++  assets/
++    blobs/<sha256>.<ext>           # 不可变原始资产（GLB、照片、DXF…）
++  geometry/
++    params/<entityId>.json         # 小的参数化定义（可选；也可写在 entity）
++    cache/<sha256>.mesh            # derived mesh（二进制；glTF-compatible buffer）
++    index.jsonl                    # entityId → [{role, lod, hash, bbox, tris, backend}]
++  derived/
++    index.sqlite                   # 可选索引（FTS5/RTree），删除可重建
++    analysis/<inputHash>.json
++    thumbnails/<hash>.png
++  history/
++    revisions.jsonl                # {revision, parent, changeset, createdAt, actor}
++    changesets/<id>.json
++  views/
++    cameras.json, presets.json     # 视角/展示设置（非几何事实）
++```
++
++- 目录形式是**规范形式**：允许局部读写/增量保存/扫描；适合工具和 AI。
++- 单个 `.mbpz`：按**规范顺序**将目录 zip（binary store 用 stored，JSONL 用 zstd/gzip）+ `manifest` 的 `contentHash`——
++  用于发送、归档、备份；打开时解包到 cache。**压缩是副本，不是第二种格式**。
++- `manifest.json` 例子（示意）：
++
++```json
++{
++  "format": "mbp", "formatVersion": "0.1",
++  "project": { "id": "prj_01JB6Q9K7D0F6W5W5Z5V8H2M8N", "name": "维纳乐园" },
++  "units": { "length": "m", "angle": "deg", "cost": "CNY" },
++  "crs": { "type": "local", "originNote": "site-local, x east y north", "epsg": null },
++  "revision": "rev_sha256:ab12…",
++  "stats": { "buildings": 9, "levels": 17, "spaces": 51, "entities": 1402, "bytes": 543008 },
++  "capabilities": ["spaces", "wall-openings", "furnish", "audit", "cost"],
++  "parts": { "entities": ["model/entities.part-000.jsonl"], "relations": ["…"], "assets": ["assets/blobs/…"] },
++  "provenance": { "legacySource": "维纳乐园_园区规格.json", "legacyHash": "69c7f89b…" }
++}
++```
++
++**“L0 索引”不是另一份数据**：直接由 manifest + 轻量 `stats/outline` 构成；~5–20KB；**不需要读 entities 文件**。
++20k 个实体时 `stats` 仍只是计数与按建筑/层/类的 outline。
++
++## D3. 实体模型（Entity）
++
++公共 envelope（所有对象都有；可选字段缺省不写）：
++
++```jsonc
++{
++  "id": "ent_01JB6Q9K7D0F6W5W5Z5V8H2M8N",  // 不可变全局 ID（推荐 ULID / UUIDv7）
++  "type": "wall",                          // 封闭枚举 + 可扩展 namespace
++  "ref": "B1.F3.W03",                      // 人可读 code（可变但唯一；用于图纸对照）
++  "name": "三层房间1 北墙",
++  "status": "existing",                    // existing | proposed | demolished | temporary
++  "parent": "ent_…",                       // 所属空间/层；关系也可以用 relations 表（二选一约定）
++  "geometry": { ... },                      // 参数化定义或 mesh 引用（见 D4）
++  "materials": [ { "surface": "south", "material": "mat_light" } ],
++  "attrs": { "thickness_m": 0.24, "height_m": 3.2, "function": "bedroom" },
++  "provenance": [ { "source": "asset:sha256:…", "locator": "layer:WALL handle:1A2F", "confidence": 0.98 } ],
++  "rev": "rev_sha256:ab12…"               // 该实体最后所在 revision（由内核写）
++}
++```
++
++主要 `type`（v0.1 建议；后缀可扩展）：
++
++| 领域 | type | 关键字段/关系 |
++|---|---|---|
++| 项目/场所 | `site`, `site_boundary`, `building`, `level` | 轮廓、标高、朝向、CRS |
++| 空间 | `space`（room/corridor/atrium，**多边形**）、`zone`（业态/功能区）| `area_m2` derived; `function`; `zoneMix` |
++| 结构 | `wall`, `slab`, `roof`, `column`, `beam`, `foundation` | 参数、材料、承重/可拆；`hosts` |
++| 开口 | `door`, `window`, `curtainwall`, `opening` | 在墙上的 `u/v/w/h`、过梁、扇/启闭 |
++| 竖向 | `stair`, `ramp`, `elevator`, `railing` | 级数、踏步、扶手；`connects` |
++| 室内 | `furniture`, `fixture`, `appliance`, `decor`, `signage` | 参数化类型（template）、位置/旋转/尺寸 |
++| 饰面 | `material`, `surface_finish`, `style_pack` | 颜色/纹理引用/粗糙度/应用面 |
++| 业务 | `business_tenant`, `capacity`, `program_requirement`, `budget` | 业态/面积/预算/容量 |
++| 元 | `constraint`, `evidence`, `analysis_result`, `view` | 约束/断言/分析结果 |
++
++**枚举/字段名固定为英文**（避免中文键做 API 路径）；`name` 可中文。
++**IDs**：`id` 不可变+全局唯一；`ref` 可变但唯一；外部 CAD handle→`sourceRef`；重名不是身份。
++**坐标/单位**：数值一律 SI（m, m², m³, deg），字段名带单位后缀；局部坐标必须含 `crs/origin/rotation`。
++
++### 复核实例：wall（示意图）
++
++```json
++{
++  "id": "ent_01JB6QZ9W03", "type": "wall", "ref": "B1.F3.W03", "status": "existing",
++  "parent": "ent_01JB6QZ9F3",
++  "geometry": {
++    "kind": "parametric", "form": "wall_polyline",
++    "line": [[0.0, 7.8], [8.2, 7.8]], "height_m": 3.2, "thickness_m": 0.24,
++    "openings": ["ent_01JB6QZ9D02"]
++  },
++  "materials": [{"surface":"all","material":"mat_light"}],
++  "attrs": {"loadBearing": true, "removable": false},
++  "provenance": [{"source":"asset:sha256:8b…", "locator":"dwg:WALL:L23", "confidence":0.97}]
++}
++```
++
++**尺寸/几何的“权威”分档**：`用户确认` > `实测/测绘` > `图纸精确` > `GLB 实测` > `照片/视频估算` > `智能推测`
++（写入 `confidence` 与 `method`；推测值不能冒充实测，迁移时保留）。
++
++## D4. 几何的多表示（同一对象、同一 ID、同坐标）
++
++| 表示 | 用途 | 存放 | 是否权威 |
++|---|---|---|---|
++| `param` | 可编辑的定义（墙线、高度、洞口、楼梯等） | entity 或 `geometry/params` | ✅ 是（“这个对象是什么”的一部分）|
++| `solid/mesh` | 精确的布尔后结果、glTF-ready 几何 | `geometry/cache/<hash>` | ❌ derived（可由 param/kernel 重算）|
++| `render` | 按材质/贴图/LOD 的渲染网格 | `geometry/cache` | ❌ derived |
++| `analysis` | 2D 脚印/网格/朝向/面积/连通图 | `derived/analysis` | ❌ derived |
++| `voxel`/`sdf` | 空间/光照/碰撞近似 | `derived` 或外置 | ❌ derived，永不作为几何真值 |
++| `source_mesh`（GLB 导入）| 外部造型：无参数可言的资产 | `assets/blobs/<hash>` + entity `geometry.kind = "mesh_ref"` | ✅“引用的原件就是事实”|
++
++**规则**：
++- 所有表示共享 `entity.id`、`revision`、`transform` 与 `geometry` 的输入哈希；`geometry.index.jsonl` 记录 `{kind, lod, hash, tris, bbox}`。
++- 生成的 mesh 必须有 `producer`（backend/version）与 `inputHash`；backend 变更→`stale`（按需重算）。
++- **禁止**让 mesh/GLB 反向覆盖 canonical 参数。只有 `import` 显式建立 `mesh_ref` 时，mesh 才是来源事实。
++- 两个“体元/体素”等近似只能用于分析，不能代替精确尺寸/工程算量。
++
++## D5. 关系与约束（不能只靠嵌套 JSON 的隐含结构）
++
++- `relations.jsonl`（有向边，一行一条）：`{from, kind, to, attrs?}`；建议 kind：
++  `contains`（层级）、`hosts`（墙→窗）、`adjacent`、`connects`（通行/楼梯）、`covers`、`supports`、`serves`、`belongs_to_zone`、`derived_from`、`blocks`。
++- 冗余的父子字段（`parent`）要能由 relations 重建（以 relations 为准或反向；二选一并在 schema 写明）。
++- 约束 `constraints.jsonl`：`{id, scope, kind, expr, hard:true, source}`。
++  例：`area(zone) <= requirement.maxArea`、`path_width >= 1.2`、`loadBearing wall cannot be deleted`。
++- **约束有声明式与可执行 two forms**：LLM 可以读`expr`；validator 必须能算；不能用“只有自然语言”的约束。
++- 置信度/来源：每条事实（尤其尺寸）可挂 `provenance`；冲突时按 D3 的优先级 + 用户裁决，不静默覆盖。
++- 依赖图：`entity → usedBy` 可由 relations + geometry（如 wall→opening）导出，作为 `impact` 的基础。
++
++## D6. 证据与断言（Evidence）
++
++- `sources.jsonl`：`{id, sha256, kind: dwg|dxf|glb|image|video|pdf|txt|…, filename, bytes, importedAt, rights, notes}`。
++  **原件放 `assets/blobs/<sha256>`；永不改。**
++- `assertions.jsonl`：`{id, subject?, predicate, value, unit, confidence, method, sourceId, locator, observedAt, model?}`
++  `locator` 可以是页/行/图层/几何坐标/视频时间戳/图片框。**每个数都可回指原图/原文件。**
++- 用户确认可用 `confirmedBy: human:...` 提升置信度；估算值标记 `method:"photo-estimate"` 不得与实测混。
++- 未来多模态：VLM/LLM 只生成 `assertion`（候选），不是直接改 entity；需要规则/用户确认后 promote。
++- 冲突：同 subject 同一 predicate 多个值 → validator 报 `CONTRADICTION`，展示候选与来源。
++
++## D7. 索引、缓存与依赖
++
++- **索引派生**：`derived/index.sqlite`（可选）—— FTS5（给 `query.text`）、R-tree（bbox/空间范围）、
++  对象属性表（`entity`, `type`, `building`, `level`, `z_range`, `area`, `updated_rev`）。
++  **删除可重建**；它是给 PDF/大项目用的加速缓存，不是真值。
++- 对 <10k 实体：A1 可先用内存 JSONL 扫描 + 倒排索引，<50ms 足够；是否就上 SQLite 由 benchmark 定。
++- **依赖缓存**：`derived/analysis/<hash>`，hash = `H(revision | query inputs | tool version)`。相同输入不重算。
++- **增量失效**：每个 entity 有 `rev`；change set 记录变更 entity id 与关系闭包；派生计算只重算脏闭包；
++  几何 cache 由 `inputHash` 命中。
++- **空间索引**：RTree 用 bbox（2D/3D）；3D 可 z-range（SQLite R*Tree 支持最多 5 维，2D+minZ/maxZ）；点/面查询。
++- **对象索引**：`type + building + level` 分区；`id → offset` 哈希索引供快速定位（可在 `derived/index/` 内）。
++- **默认仅读 manifest**；AI 的检索先 `query`，无需构建整个 index。
++
++## D8. 版本、变更集与撤销
++
++- `revision`：`rev_<sha256>`（manifest + canonical parts 的 canonical JSON 哈希，JCS 规范化）；`revision` 不可变；
++  `revisions.jsonl` 记录 `{revision, parent, changeset, createdAt, actor}`。
++- **change set**：
++
++```jsonc
++{
++  "id": "cs_01JB…", "parentRevision": "rev_…", "actor": "agent:deepseek:run-7",
++  "intent": "把 1F 餐饮区扩大到 220m²",
++  "ops": [
++    {"op":"entity.patch","id":"ent_…","path":"/attrs/function","value":"restaurant"},
++    {"op":"space.split","id":"ent_…","by":"polyline","points":[[…]]}
++  ],
++  "previewHash": "sha256:…", "status": "committed",   // proposed|previewed|committed|reverted
++  "approval": {"by":"human:wang","at":"…","previewHash":"sha256:…"},
++  "createdAt": "2026-12-20T…"
++}
++```
++- **并发**：`baseRevision` 必须等于当前 head，否则 `REVISION_CONFLICT`（返回谁改了/hunk 摘要）；乐观锁。
++- **撤销**：`history.revert(changeSetId)` = 生成反向 changeset 的新 revision；**不改写**。可 `compare(revA, revB)`。
++- **分支/方案**：同一 parent 建不同分支 revision；可合并（未来 3-way）；**A1 只需线性 + revert**。
++- **操作日志**：`history/ops.log` 追加 `{ts, actor, tool, argsHash, result, duration, tokens?}`。
++- **审批**：`proposal` 和 `approval` 的 hash 绑定，防止“看过的是 A、提交的是 B”。
++
++## D9. 增量保存与缓存（如何真的做最小写）
++
++1. 内核在内存维护 `revision → {entity hash, relation bits}`；一次 change set 只产生少量新 entity JSON 行。
++2. 保存：把新版本 entity 行写入 `model/entities.part-…` 新的 append 段/新建 part；更新 manifest 的 `revision/root`；
++   未变 part 不改。**只重写改动对象，而不是整个项目。**
++3. 将“删/改”用 tombstone/新版本行表示；compaction 在阈值触发（写新 part、更新索引；旧 part 可留档）。
++4. 与 git 的关系：MBP 自身有 revision 历史；git 只作为仓库/备份，不让 `.git` 成为运行时版本系统（可选导出）。
++5. 对 `< 1MB` 的小项目，可退化“整体 JSON 快照”简单化（A1 需要实现两个后端？不必：先统一内容寻址够用）。
++
++**预算（初值，A1 测）：** manifest ≤20KB；一条 query 响应 ≤16KB；默认 limit=20；单个 entity JSON 通常 <2KB；
++`derived` 不应进入版本库（可重新生成）；asset 压缩由原始文件自身决定（不要把图片 base64 进 JSON）。
++（本轮实测：当前 spec 去掉 base64 后 543KB / gzip 125KB；这就是 A1 的对标。）
++
++## D10. Schema/版本/长期可读
++
++- JSON Schema **Draft 2020-12** 描述 manifest/entity/relations/change set/ops 的公开表面（RESEARCH：2020-12 是 2022-06-16 发布的正式 draft）。
++- `formatVersion` 语义化（0.1→0.2；major 不兼容→migration function）。**每次格式演进都带 `migrate` 测试**。
++- 字段只增不删（废弃 → `deprecated` + 别名）；`unknown` 字段保留。
++- 开放枚举：类型/材质可用 `x-` 或 plugin namespace；不因小版本增字段而破坏旧 reader。
++- 全部是 UTF-8 JSON/JSONL + 二进制（glTF buffer/PNG/JPG）；**无私有数据库依赖**。
++- 打包稳定：JSON 规范化（RFC 8785/JCS 可选用）+ 固定排序；目录/哈希可重现。
++- 逃逸出口：任一 revision 可导 legacy JSON（损失可接受字段有 list）、glTF 2.0（visual）与未来 IFC 4.3（BIM）。
++- `assets/blobs` 内容哈希（SHA-256）；`manifest.parts` 记录哈希；打开时校验并报告损坏。
++
++## D11. 与旧 schema 的兼容（legacy）
++
++- 新内核 **不原地改** `维纳乐园_园区规格.json`。A1 先实现 `legacy-read`：
++  - 读旧 JSON → MBP entity/relation（**保留原始数组路径/字段名**于 `legacy` 命名空间）；
++  - `roundtrip(legacy→MBP→legacy)` 必须与原文 **语义等价**（JSON diff 0 或显式白名单）；
++- 旧的一些字段（如 `依据与置信度` 文本）先原样带入 `provenanceText`，不强行变断言（后续 A4 再结构化）。
++- 对 `摆件模板库`/`材质表` 做资产引用抽取；对 base64 GLB 首先抽成 `assets/blob/<sha256>` 并把 list 的 base64 换成 `assetRef`。
++- `yp-spec` 内嵌机制不成为 MBP 一部分；`build.mjs` 未来可以 `MBP → viewer view model → 单 HTML`（保留评审能力）。
++- 迁移规则：**先只读双跑、再 shadow read、最后才考虑写**；任何阶段都要能回退到旧 JSON。双跑结果要 hash/diff 一致。
++
++## D12. 未定/待验证问题（不是现在就解决）
++
++- ULID vs UUIDv7 vs 自生成前缀 ID：性能/排序/可读性权衡（A1 基准）。
++- JSONL part 的分片粒度（按 building 还是 hash-range？）——先按 building，测再定。
++- SQLite 索引在浏览器内（sql.js/wa-sqlite）还是 Node-only？A1 先 CLI/Node 索引，viewer 只消费 view model。
++- 是否将 IFC 作为交换标准首选；几何用 glTF 2.0（含 `EXT_mesh_manifold` 可选）待 A2 实测。
++- 压缩：zstd vs gzip；容器 `.mbpz` vs tar/zip。
++- 是否要“像素级 hash”与可视化回归 hook；先保留 regression 作为工程侧，不污染 MBP。
+diff --git a/交接包/docs/下一代架构_2026-12-20/05_AGENT_API.md b/交接包/docs/下一代架构_2026-12-20/05_AGENT_API.md
+new file mode 100644
+index 0000000..527d509
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/05_AGENT_API.md
+@@ -0,0 +1,275 @@
++# E · AI Agent API 设计（MAIBuild Operations Protocol · MOP v0.1 草案）
++
++> **PROPOSED，未实现。** 目标不是“再包一层 REST”，而是让任何模型/Agent 可以直接、可验证地操作 MAIBuild。
++> 本文件与 04（MBP）、03（架构）配套。
++
++## E1. 设计目标（必须满足）
++
++- **任何 Agent 客户端**（ChatGPT MCP、Claude tools、本地模型、自研 planner、CLI）都能用**同一套工具语义**；
++- **读少、问准**：默认返回摘要/投影，避免把整个项目塞进 context；
++- **写安全**：所有写操作都是 transaction：`propose → preview → validate → commit`，失败绝不改 state；
++- **可观测**：每次调用的参数/结果/耗时/revision/错误码都是可审计的；
++- **可替换**：工具描述是 JSON Schema 单一来源，MCP 是适配器，不是本体；
++- **不绑模型**：没有任何 tool 名/参数依赖 OpenAI/Anthropic/DeepSeek 的专有格式。
++
++## E2. 协议/传输选择（RESEARCH → 选择）
++
++- **内部规范 = 一个 typed Tool Registry**（每个工具：name、description、inputSchema、outputSchema、sideEffects、approval、cost hint）。
++- 传输 1：**local CLI**（`maibuild meta list`, `maibuild call ...`）→ 最快、最容易自动化/评测。
++- 传输 2：**JSON-RPC 2.0 stdio/HTTP**（MCP 协议直接支持）。
++- 传输 3：**MCP adapter**（2026-07-28 官方规范：`tools/list` → `tools/call`；`inputSchema`/`outputSchema` 基于 JSON Schema；
++  `structuredContent`；`isError`；对工具错误要返回给模型；`resources` 用于只读上下文材料；`tools` 是 model-controlled，
++  官方也明确“应有 human in the loop 可拒绝调用”）。**仅作为适配器，不写任何只有 MCP 才有的业务逻辑。**
++- 不用：把某厂商 function calling JSON 写进核心；REST-only；让 AI 读 DOM/截图操作（拒绝 UI 自动化路线）。
++- 参考：[MCP Tools 规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md)（访问 2026-12-20）；
++  [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12)。
++
++## E3. 工具分层（原子 → 组合 → 任务）
++
++### L0 · 原子工具（single-purpose, ~pure）
++
++**Project / context**
++- `project.manifest` → L0 manifest（stats/outline/capabilities/revision） **默认只读这个**
++- `project.capabilities` → 已装 backend / 可用 domain / 权限
++- `project.get_view` → 面向 UI/者的 viewmodel（可选）
++
++**Query（read-only）**
++- `query.entities`：filter（type/building/level/空间/attrs 范围）、fields 投影、limit、cursor、sort
++- `query.relations`：from/to → 邻接（默认 depth=1，可 capped）
++- `query.spatial`：bbox / point / polygon 相交 → ID 列表
++- `query.summary`：按 type/level 汇总（counts、面积、体积、造价…），小
++- `entity.get`：对象 + 可选 neighbors
++- `query.grep` / `query.find_related`（文本、同类型、同材质）
++- `validate.check`：schema/约束/规则检查（只读，带结构化 report）
++
++**Object mutators（语义操作；带副作用但只有 propose 时走 overlay）**
++- `entity.create`, `entity.patch`, `entity.delete`, `entity.move`, `entity.batch`
++- `entity.set_material`, `entity.set_function`, `entity.rename`, `entity.add_tag`
++- `entity.link`, `entity.unlink`
++- `relation.add`, `relation.remove`
++- `constraint.add`, `constraint.remove`
++
++**Geometry**
++- `geom.measure`：distance/area/volume/clearance（输入 id / 点）
++- `geom.rebuild`：建立指定实体的派生几何（强制/失效）
++- `geom.boolean`：union/difference/intersection（Manifold backend）
++- `geom.check`：manifoldness/自交/间隙/单位检查
++
++**History**
++- `history.revisions`（列表）、`history.diff(revA,revB)`、`history.revert(changeSetId)`
++- `history.blame(entityId)` → 最后修改/证据
++- `workbench`（可选外部 Project Workbench 集成；不是产品必须）
++
++**Ingest（异步任务）**
++- `ingest.register_source(file)` → sourceId+sha
++- `ingest.parse`（cad/gltf/ifc/photo/video）；返回 assertions/jobs
++- `ingest.assertion.list` / `ingest.assertion.review`
++
++### L1 · 组合工具（domain-level，多步骤语义 + 默认参数）
++
++- `design.space.program`：按需求/面积/动线分配 `function/zone`
++- `design.space.plan`：非矩形/多边形房间、分割/合并
++- `design.furnish.apply_style`（把旧 furnish 引擎以规则/风格包作为 domain solver）
++- `design.layout.apply_card`（旧 13 张卡 → 有解释的约束/操作）
++- `analysis.audit`（室内/户外/规则）
++- `analysis.circulation`（空间连通图、路径宽度、可达性；严重模拟/A-B 后）
++- `analysis.quantity`（面积/长度/体积/件数）
++- `cost.estimate`（按价库+口径，输出区间和来源）
++- `design.compare`（方案差异：面积/造价/指标）
++- `view.capture`（指定视角/分辨率/图层；返回 artifact）
++- `export.glb` / `export.ifc` / `export.csv`
++
++### L2 · 任务工具（给 Agent 的高层“可用服务”）
++
++这些**不能是黑盒**：必须返回最终 `changeSet`、执行 trace、每步 validation，并只能调用 L0/L1。
++- `task.renovation.propose`：从 brief 出发 → 多方案/执行 → 预览。
++- `task.compliance.check`：对当前 revision 做完整合规校验。
++- `task.cost.report`：量/价/假设的完整报告。
++
++“task 工具”在 A1 不实现；A2 后逐步加。**先把 L0 做对，L1/L2 只是编排**。
++
++## E4. 工具描述 schema（注册中心里的一个工具）
++
++```jsonc
++{
++  "name": "entity.patch",
++  "version": "0.1.0",
++  "layer": "L0",
++  "title": "修改实体字段",
++  "summary": "对一个实体做字段级修改（进入 changeset；必须 commit 才生效）",
++  "inputSchema": { "$ref": "schemas/ops/entity.patch.input.json" },
++  "outputSchema": { "$ref": "schemas/ops/preview.output.json" },
++  "sideEffect": "propose_only",          // none | propose_only | writes_derived | writes_canonical
++  "idempotent": true,
++  "requiresRevision": true,
++  "requiresApproval": "policy:entity.patch",   // 可在 policy 表按属性提升为 true
++  "costHint": { "estTokens": 120, "estMs": 20 },
++  "errorCodes": ["E_STALE", "E_NOT_FOUND", "E_SCHEMA", "E_CONSTRAINT"]
++}
++```
++
++- 所有 tool 的 name 稳定、语义 versioned；参数由 JSON Schema 2020-12 验证；`$ref` 集中，仓库一份 schema。
++- `tools/list` 可按 `layer`/`scope` 过滤（MCP 的 `listChanged` 可用）。
++- 工具**不**接收“整份文档”参数（禁止 `spec: {...}` 大 blob）；只接收 ids/query/filter。
++- 写工具**默认只产生 preview**；要真正落盘必须走 `ops.commit`。
++
++## E5. 结果信封 & 错误码（所有调用统一）
++
++```jsonc
++{
++  "ok": true,
++  "tool": "query.entities", "version": "0.1.0",
++  "revision": "rev_sha256:ab12…",       // 本次读取/基于的 revision
++  "data": { "items": [ … ], "nextCursor": null, "total": 13 },
++  "summary": "13 spaces on B1-F1; 3 with function=retail",
++  "warnings": [],
++  "budget": { "bytes": 5312, "estTokens": 1280, "ms": 11 },
++  "evidence": ["assertion:…", "source:…"] // 可选
++}
++```
++
++错误：
++
++```jsonc
++{ "ok": false, "code": "E_CONSTRAINT", "message": "area of zone…",
++  "details": { "violations":[{"code":"AREA_EXCEEDED","subject":"ent_…","path":"/attrs/area_m2","limit":120,"actual":135.4}],
++               "fixHint":"reduce to ≤120 m² or change program requirement" },
++  "revision": "rev_sha256:ab12…" }
++```
++
++**错误码规范**（稳定）：`E_SCHEMA`, `E_NOT_FOUND`, `E_STALE`（baseRevision 过期）, `E_CONFLICT`,
++`E_CONSTRAINT`, `E_GEOMETRY`, `E_PERMISSION`, `E_APPROVAL_REQUIRED`, `E_BUDGET`, `E_TIMEOUT`,
++`E_ENGINE_UNAVAILABLE`。错误必须是给模型可读-可修正的（`details`/`fixHint`），不只堆栈。
++
++## E6. 事务协议（核心）
++
++### E6.1 状态机
++
++```
++OPEN revision   --ops.propose-->   PREVIEW (id, digest, baseRevision, diff, violations[])
++   │                                  │  ├─ validate fail → returns ok:false but preview kept?
++   │                                  │  └─ requiredApproval
++   │                                  ▼
++   │                       human approve(previewId) → approvalToken
++   │                                  ▼
++   └────────────— ops.commit(previewId, baseRevision[, approvalToken]) → NEW revision + changeset
++                                      │
++                                      └─ abort(optional) → discard preview
++```
++
++- **preview 是隔离的**：只修改内存/临时 overlay，不写 canonical；derived 也只在临时 cache；
++- **preview 内容有 digest**（sha256 of ops + baseRevision）；`commit` 用 previewId/digest，防“换包”；
++- `commit` 必带 `baseRevision` 或 `expectedHead`；和当前不一致 → `E_STALE` + `diff(revBase..revHead)`；
++- 重放安全：每 op 有 `idempotencyKey`；commit 先查 change sets，重复请求返回原结果。
++
++### E6.2 Preview 返回什么
++
++```jsonc
++{
++  "ok": true, "previewId": "pv_01JB…", "baseRevision": "rev_…",
++  "changeset": {
++    "ops": [ … ], "digest": "sha256:…"
++  },
++  "diff": { "entitiesCreated":1, "entitiesUpdated":3, "entitiesDeleted":0,
++            "fields": [{"id":"ent_w03","path":"/attrs/thickness_m","before":0.24,"after":0.30}] },
++  "impact": { "dependentEntityIds": ["ent_…"], "affectedSpaces": ["…"], "estimatedRebuildMs": 40 },
++  "validation": { "schema":"pass", "referential":"pass",
++                  "constraints":[{"code":"FIRE_EGRESS","severity":"error","message":"…"}],
++                  "geometry":"pass" },
++  "metrics": { "areaDelta_m2": 0, "quantityDelta": {"wall_m2": 2.4}, "costDelta_CNY":[120,300] },
++  "requiresApproval": false
++}
++```
++
++### E6.3 边界/风险规则
++
++- `policy` 表（可配置）：例如删除“承重墙”→ `requiresApproval`；`building.delete` 永远 high-risk；
++  批量 >100 entities → approval；改变成本口径/发布 → approval。
++- **AI 不能直接向 `state/*.json` 或 MBP file 写入**；写必须经 `ops.commit`。CLI 也只是 API 客户端。
++- **回滚** = `history.revert(changesetId)` 建新 revision；undo 不改变历史。
++- **依赖检查**：commit 前由 kernel 做 references/hosted-by/constraint/affected derived 的检查。
++- 任何 preview/commit 的输出都带 `revision`（读到的是哪个）。模型要自己用最新 revision 重试。
++
++## E7. 典型调用示例（真实场景·示意）
++
++任务：`把 B1 一层改成雨林主题商业综合空间：餐饮/零售/体验分区，估算工程量与预算。`
++
++```jsonc
++// 1) 先看全局（<=20KB）
++{ "tool": "project.manifest", "args": {} }
++// → stats: buildings 9, spaces 51, revision rev_…, capabilities […]
++```
++
++```jsonc
++// 2) 取本层空间（投影字段、分页）
++{ "tool": "query.entities", "args": {
++    "filter": { "type": "space", "building": "B1", "level": 0 },
++    "fields": ["id","ref","name","area_m2","function","adjacent"],
++    "limit": 30
++}}
++```
++
++```jsonc
++// 3) 提案：改 3 个空间 function + 加一个 zone 约束
++{ "tool": "ops.propose", "args": {
++    "baseRevision": "rev_sha256:ab12…",
++    "intent": "B1 一层改为雨林主题商业：餐饮 220㎡ / 零售 120㎡ / 体验 200㎡",
++    "ops": [
++      { "op": "entity.patch", "id": "ent_…", "patch": { "attrs": { "function": "food" } } },
++      { "op": "zone.create", "attrs": { "name": "rainforest_food", "areaTarget_m2": 220 } }
++    ]
++}}
++// → { ok:true, previewId:"pv_…", diff:…, validation:…, metrics:{ costDelta_CNY:[…] } }
++```
++
++```jsonc
++// 4) 人类确认后（或 policy 允许时直接）
++{ "tool": "ops.commit", "args": { "previewId": "pv_…", "baseRevision": "rev_sha256:ab12…" } }
++// → { ok:true, revision:"rev_…", changesetId:"cs_…" }
++```
++
++```jsonc
++// 5) 验证与交付
++{ "tool": "analysis.circulation", "args": { "scope": "building:B1:level:0" } }
++{ "tool": "analysis.quantity", "args": { "scope": "building:B1:level:0" } }
++{ "tool": "cost.estimate", "args": { "scope": "…", "priceBook": "default-2026" } }
++{ "tool": "view.capture", "args": { "view": "B1-F1-entry", "size": "1280x720" } }
++```
++
++> 注：工具名/字段是**设计**，A1 会先把 `project.manifest`, `query.entities`, `entity.get`, `ops.propose`, `ops.commit`, `history.diff` 等最小集做成原型；其余 A2+。
++
++## E8. 高层工具与低层操作的关系（硬约束）
++
++```
++task.renovation.propose
++   └─ parses brief → builds a plan (visible)
++       ├─ design.space.program(...) → changeSet #1 → ops.propose/commit
++       ├─ design.furnish.apply_style(...) → changeSet #2
++       ├─ analysis.circulation / quantity / cost (read-only)
++       └─ design.compare(altA, altB) → report
++Returns: plan, ops trace, previews, validations, costs, artifacts.
++```
++
++- **高层工具不得绕过 ops**；它只能编排 L0/L1；每一步可单独重放/审阅。
++- 高层工具失败 → 返回失败 step + 已完成的部分（若已 commit，不偷偷撤回，除非显式 revert）。
++- 不做“一个 prompt 直接改 800 个对象然后说成功”——那无法审计/定位。
++- 任务上下文可存 `agent notes`（不进 canonical truth；存 `history/agent-notes` 或外部）；计划也应该可存为 `task plan` 对象（可选）。
++
++## E9. 上下文/token 预算（与 06 配套）
++
++- `query.entities` 默认 `limit=20`、返回 `summary` + 前几条; 有 `total` 与 `nextCursor`；
++- `fields` 投影（server 端裁剪）；禁止把 mesh、base64、整份 JSON 通过 tool result 传；
++- `view.capture` 返回 artifact ref/短 URL，不返回 base64 图（由客户端/模型用图片工具按需查看）；
++- `project.manifest` 仅统计+outline，不含实体清单；
++- 所有 results include `budget`（bytes/estTokens/ms），给模型/预算系统决策；超过上限 `E_BUDGET`。
++- 一次“普通修改”应 ≤5 次工具调用；大任务由 planner 分片，每片小结果。
++
++## E10. 安全/权限（AI-native 的护城河）
++
++- **Actor & auth**：每个 request 有 actor id + capability (read/readwrite/admin) + provider key；
++- **Policy engine**：基于 op type/risk/scope 的 `requireApproval` 判定；返回 `approvalToken` 才可 commit high-risk。
++- **Scope**：token 可以限定 project/building/level；不允许读 `assets` 敏感原件（按权限）。
++- **No arbitrary code**：不接受“JS eval”式工具；所有操作 schema-defined。
++- **Rate / budget**：单次响应 maxBytes、maxOps、maxTime、maxTokens；超限拒绝而不是慢慢跑。
++- **Audit**：ops log 不可变；可重放；每个 commit 有 actor/revision/preview hash。
++- **MCP**：官方提示“server MUST validate all inputs, access controls, rate limit, sanitize; clients SHOULD prompt for sensitive ops” —— 我们的 ops 层最终负责这些（不把安全责任推给模型/客户端）。
+diff --git a/交接包/docs/下一代架构_2026-12-20/06_PERFORMANCE.md b/交接包/docs/下一代架构_2026-12-20/06_PERFORMANCE.md
+new file mode 100644
+index 0000000..3457073
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/06_PERFORMANCE.md
+@@ -0,0 +1,125 @@
++# F · 性能设计与基准测试方案
++
++> 本轮 **VERIFIED** 的基线测量 + **PROPOSED** 的目标。所有“目标”数字都只是起始预算，必须通过基准测试校准；
++> 不能当成已经达到的指标。
++
++## F1. 本轮实测基线（2026-12-20，Apple M1，Node 20.19.5）
++
++| 指标 | 实测 |
++|---|---:|
++| `维纳乐园_园区规格.json` | 3,695,082 B |
++| 其中 base64 GLB 资产（2 条） | **3,085,688 B = 83.5%** |
++| 去掉 base64 后的 minified JSON | 543,008 B |
++| 原 JSON gzip(9) | 2,224,714 B |
++| 去 base64 后 gzip(9) | **125,039 B（原 gzip 的 5.6%）** |
++| `readFileSync` | 2 ms |
++| `JSON.parse` | 13 ms（3 次 29 ms） |
++| `JSON.stringify` | 9 ms → 3,320,628 B |
++| 对象 | 9 建筑 / 17 层 / 51 房间 / 987 室内摆件 + 350 园区摆件 = 1337 |
++| git 仓库 | `.git` ≈ 690 MB；最大 2 个 blob 86.4 MB + 66.8 MB（LibreDWG 二进制）；全历史 213 commits |
++| 首帧/构建 | 本轮**未测**（只读代码：`rebuild()` 每次 `disposeScene()` 全场景重建，`viewer.js:5746`）|
++
++**结论**：当前“大”的根因是 **base64 内嵌资产** 而非语义量；解析本身不是瓶颈（13ms 级）。
++所以性能第一优先级 = 资产外部化（content-addressed）+ 按需读取 + 增量重建，而不是换数据库/压测协议。
++
++## F2. 访问分层（L0–L3 的建议版；不是机械照搬）
++
++**这里有两根正交的轴，必须分开：**
++
++- **真值状态轴**：canonical / source-asset / derived（见 04 §D1）；
++- **访问层级轴**（下表）：可被读取的粒度。
++
++| 层 | 内容 | 大小预算 | 谁读 | 加载策略 |
++|---|---|---:|---|---|
++| **L0 · Manifest** | id/version/revision/stats/outline/capabilities/part list | 5–20 KB；100k 实体也控制在 ~100 KB（聚合）| 所有 Agent 的第一读 | 常驻内存 |
++| **L1 · Task slice** | query 返回的 entity 投影/关系/少量 constraints | 一页 ≤16 KB；默认 20 条 | Agent / 查询工具 | 按需；cursor |
++| **L2 · Precise** | 精确参数、完整属性、几何定义、实测尺寸、关系闭包 | 单对象 KB–几十 KB；按对象/邻域 | kernel/domain solver | 按 id 取；不外泄 bulk |
++| **L3 · Assets/Derived** | mesh、图像、渲染、分析、索引 | MB–GB | renderer/solver | 不进 LLM 文本；artifact ref |
++
++**建议**：`L0` 由 manifest 直接提供，**不另做第二份顶层索引文件**（避免漂移）；
++大项目时 manifest 中 `outline` 用聚合（counts by building/level/type），详细索引放 derived 的 sqlite。
++正式命名可改叫 `access tiers` 而非 L0–L3，因为业界“LOD”被用于几何精度（本文件用 rep LOD 表示几何）。
++
++## F3. 架构约束（性能即设计）
++
++1. **不读整份项目**：`project.manifest` 只读 stats/outline；`query.entities` 带 fields/limit；默认不分页全表。
++2. **按需 content-addressed**：entity→ asset/hash；未读 asset 不下载；不 base64 顶到 JSON 里。
++3. **增量失效**：`revision` 变化的 dirty 闭包；派生结果 key=`H(revision subset, toolVersion, params)`；命中缓存闭包不重算。
++4. **一次修改不重建全部**：kernel 上 diff 只触及几个 entity → geometry cache/validators 仅重算受影响项 + 依赖；
++   `viewer` 的 current `disposeScene()` 全重建要逐步淘汰（A2）。
++5. **惰性/可流式**：L1（index/outline）先出；L2 几何后台加载；L3 视觉不阻塞可交互时间。
++6. **流式进度 & 取消**：长操作是 job（`jobId` + `status` + `cancel`），不堵 tool 调用。
++7. **并行**：读取/几何构建可 worker pool；同一 project 写作串行（revision CAS），读多写少。
++8. **去重**：同一几何/材料/模板按 hash 只存一份；instanced props 仍保留（已有）。
++9. **不要把“换成 SQLite”当性能方案**：SQLite 只是可删的派生索引；A1 先 benchmark 再决定是否值得。
++10. **byte/token budgets**：每工具调用有限额/字段投影/兜底摘要；超过 → E_BUDGET，而不是无返回。
++
++## F4. 初始性能目标（**PROPOSED，待 test 校准**）
++
++参考尺寸：**S** ≈ 当前维纳（1337 摆件/51 房间）；**M** ≈ 1 万实体；**L** ≈ 10 万实体。
++
++| 指标 | S | M | L | 备注 |
++|---|---:|---:|---:|---|
++| manifest parse（warm）| ≤30 ms | ≤50 ms | ≤150 ms | 不用读 entities |
++| L0 大小 | ≤20 KB | ≤50 KB | ≤100 KB | 聚合 |
++| `query.entities` p95 | ≤20 ms | ≤50 ms | ≤150 ms | 20 条投影/page |
++| 首屏可交互（warm）| ≤1.5 s | ≤3 s | ≤6 s | M1；LOD/延迟 |
++| 冷启动到首屏 | ≤3 s | ≤5 s | ≤10 s | 含启动、非首卡 |
++| 单对象 preview-validate（不涉几何）| ≤100 ms | ≤150 ms | ≤300 ms | 无 commit |
++| 单对象几何 rebuild（简单 primitive）| ≤200 ms | ≤500 ms | ≤1 s | LOD 可延迟 |
++| 单对象几何 rebuild（Manifold 布尔）| ≤1 s（典型）| — | — | 需实测 |
++| 增量保存（一个 changeset）| ≤100 ms | ≤300 ms | ≤1 s | 不重写全项目 |
++| 全量重建（作为对照/回归）| ≤10 s | ≤60 s | — | 不允许在用户热路径 |
++| AI 一次修改任务读取量 | ≤50 KB | ≤80 KB | — | 全工具响应累计 |
++| AI 典型任务工具调用 | ≤30 次 | — | — | 含查询/提案/验证 |
++| AI 任务端到端（1 次修改，含验证）| ≤3 min（本地/云端模型依赖）| — | — | 模型时间不计预算前需分列 |
++| AI 任务首次提案有效通过率 | ≥70%（要定义基准与模型）| — | — | 不是性能，但同套 benchmark |
++
++**注意**：
++- “≤”是**软预算/门禁**，实际必须 M1 上测，记录 warm/cold、缓存、数据版本、backend 版本。
++- 涉及 LLM 的时间/Token 受模型/provider/网络影响，要分开测量（只算我们系统的耗时；另报 provider 时间）。
++- 不要以“把文件变小”置换精度（04 §D4：精度层级是语义定义，不允许有损）。
++- LOD 的视觉变化有独立 preview，不是随便降采样。
++
++## F5. 基准测试方案（F-Bench v0.1）
++
++### F5.1 数据集
++- **S0**：当前 `维纳乐园_园区规格.json`（通过 legacy adapter/去 base64 版本）——对照真实旧数据。
++- **M1**：程序化生成（确定性 seed）10 万实体 / 10 建筑 / 1000 房间 / 1 万陈设（结构真实比例）。
++- **L1**：10 万对象；另加 1 个 100MB 外部 asset/1 个 20MB Sky/若干 4K 贴图。
++- （可选）**砚坪乐**：989KB、含园区构件；**马丁** 328KB。用于跨项目形状的泛化性。
++- 所有这些 fixture 只是基准，**不是**业务数据，不进生产 truth。
++
++### F5.2 测量脚本/流程（建议路径 `tools/bench/`）
++1. `bench/cold.mjs`：清空 OS 缓存（需谨慎；或不强求），启动进程→读 manifest→build index→调用 `project.manifest`；
++   记录墙钟、CPU、peak RSS、IO bytes。
++2. `bench/query.mjs`：2k 随机 `query.entities`（seed 固定）→ p50/p95/p99，结果字节量。
++3. `bench/edit.mjs`：单 entity patch 的 `propose` + validate；`commit`；`diff`；量测；“1 个/ 10 个/ 100 个”规模。
++4. `bench/geometry.mjs`：几何 rebuild 1/10/100 实体、Manifold `subtract` 1 次（墙开洞）与 no-op 重算，缓存命中 vs miss。
++5. `bench/save.mjs`：单次增量保存 bytes written + ms；`commit` 的 fsync/复制成本。
++6. `bench/ai_task.mjs`：固定任务列表（如“把 B1 一层分 3 个业态并出体检/算量/成本”），记录
++   `read_bytes`、`tool_calls`、`llm_tokens`、`wall_ms`、`revision_conflicts`、`validation_errors`、`success`。
++7. `bench/startup.mjs`：若保留 `MAIBuild.html`：读 `console` 的 `构建/首帧` 日志（看 `viewer.js` bootMs）——
++   最好用 Playwright Performance+Memory；记录 GPU/后端。
++8. `bench/compare.mjs`：输出 JSON (`bench/results/YYYYMMDD-<sha>.json`)，CI 里存 artifact。
++
++### F5.3 测什么（至少覆盖用户要求）
++- 冷启动/热启动；索引读取；首次可交互时间；
++- 局部对象查询；局部模型修改；几何重新生成；增量保存；
++- AI 完成典型任务的读取量、工具调用次数、计算时间；
++- 还要：峰值内存、写入文件 bytes、缓存命中率、失败/重试、并发读写冲突。
++
++### F5.4 通过标准（A1/A2 阶段）
++- F-Bench 能一键跑；结果有 JSON + 对照上一轮 baselines；与 hardware/OS/node/backend 版本一起记录；
++- 性能回归>20% 要能触发告警（CI 可选）。
++- 对 §F4 的每项目标填“measured/未达/需校准”；不达标先解释原因，不偷偷改口径。
++
++## F6. 反模式（禁止）
++
++- 用 single huge JSON 取代 buffer 问题（还是 O(N) 全读）；
++- 不设分页 `limit`，让 Agent 读整表；
++- 用截图 base64 塞进 tool result → 一次吃光 token；
++- 把 derived 缓存写进 canonical/git 反复变大；
++- 换数据库/加“向量库”却不测查询分布；
++- 每次小改都 `disposeScene` 全场景重建；
++- “测最有利的 warm ms” 不测冷启动/内存/bytes。
+diff --git a/交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md b/交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md
+new file mode 100644
+index 0000000..cf83ff5
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md
+@@ -0,0 +1,143 @@
++# G · 技术选型报告（内核 / 格式 / 索引 / 缓存 / Agent 接口 / 专业工具）
++
++> 证据：**RESEARCH**（官方文档/GitHub，2026-12-20 访问）+ 本轮 VERIFIED 现状 + PROPOSED。
++> 原则：**不因为流行/已用而选；不重复造成熟内核；不要为了小文件牺牲精度**。
++> 外部结论都附链接；许可/版本可能变化，选型前复核 LICENSE 与版本。
++
++## G0. 评审维度与权重（建议的初版权重）
++
++| 维度 | 权重 | 说明 |
++|---|---:|---|
++| AI 可操作性（程序化 API、稳定的契约、可测试）| 30% | 这是第一目标，不是“UI 好不好看” |
++| 精度/建筑表达力 | 20% | 参数化构件、布尔、精确尺寸、BIM |
++| 性能/体积 | 15% | 大场景、增量、启动 |
++| 许可/长期维护/社区 | 10% | 商用合法性、活跃度、可替换 |
++| 与现有资产兼容 | 10% | 现 JSON/规则/回归/数据 |
++| 迁移/集成成本 | 10% | 周/人；不要大爆炸 |
++| 跨平台 | 5% | macOS/Win/Linux/browser |
++
++## G1. 建模与几何内核比较
++
++| 候选 | 是什么 / AI 可操作性 | 优点 | 局限 | 许可（RESEARCH）| 结论 |
++|---|---|---|---|---|---|
++| **three.js r186** | WebGL 渲染库 + 几何 primitive | 已有 7k 行 viewer、回归、浏览体验 | **不是 CAD/建模内核**；无布尔/无 B-Rep/无参数历史 | MIT（本地 LICENSE） | **保留为 view 层**；不称内核 |
++| **Manifold** | 保证 manifold 三角网格的 C++ 库，JS/WASM API；布尔/变换/属性 | 快、稳健、可嵌入浏览器、小（npm manifold-3d@4.0.0 **unpackedSize 841,432 B**，8 files）| 仅三角形 mesh（非 B-Rep）；不提供建筑语义/参数化历史 | Apache-2.0（GitHub） | **首选精确 mesh 布尔后端（A2 验证）** |
++| **OpenCASCADE OCCT** | 工业级 B-Rep/CAD 内核（NURBS、布尔、STEP 等）| 精度、工程通用；Python bindings（pythonocc 等） | 大、C++重、学习/集成成本高；浏览器端 WASM 会很大；API 复杂 | LGPL-2.1 + OCCT exception | **不做首个核**；有明确 B-Rep/STEP 精度需求时另做试验（A5）|
++| **IfcOpenShell** | IFC 读写/检查（C++ + Python）| IFC4/4x3 解析支持；能出/读 IFC；BIM 行业接口 | IFC 非我们内部事实源；大规模 IFC 性能需测 | LGPL-3.0-or-later（docs）| **IFC 适配器（导出优先）**；不当 truth |
++| **Blender (bpy)** | 全功能 3D 建模/渲染；Python 脚本 + 后台模式 | 布尔/细分/Geometry Nodes/渲染/大量技能；作为**离线 worker** 强 | 体量大、启动慢；状态/文件导向；GPL-3.0-or-later 合规；不是 web runtime | GPL-3.0-or-later | **离线复杂几何/高质量渲染 worker**（A2 spike）|
++| **FreeCAD** | 开源参数化 CAD（Python console/宏）| 基于 OCCT；参数化零件/文档 | GUI/文档模型重，headless 自动化成本高；不如直接接 OCCT/IfcOpenShell | LGPL-2.1+ | **不优先**（A5 再看）|
++| **自己写 B-Rep/CSG 内核** | — | 完全可控 | 远超团队规模的长期大工程，重复造轮子 | — | **否决（PROPOSED）** |
++| 其他新兴（如 browser CAD via OCCT WASM / sketch/constraint 库） | — | 可能有前景 | 许可/成熟度/维护不确定 → 只列观察 | 需评估 | **观察**，不在 A1 引入 |
++
++**综合推荐（2026-12-20）**：
++- **A1/A2：Manifold 做布尔/精确 mesh 后端 + 参数化 semantic builder（自研）**；
++- **Blender 作为离线 worker**（只在需要复杂 geometry/渲染的 job；独立进程，输出 glb/图片回来）；
++- **OCCT/IfcOpenShell 只在“要 BIM 或精确 STEP/IFC”时再上**；
++- **three.js 保留为交互预览**（无需替换；但要去除它承担的业务/状态中心角色）。
++- 我们自研的“内核”是**语义内核（对象/关系/参数→ops）**，不是几何数学。
++
++### 为什么不是“直接上 Blender 当内核”
++- `bpy` 是 Python-first 的桌面应用 API；它擅长“脚本建模”，但**没有 AI 原生事务/校验/对象身份/版本**；靠 `.blend` 会锁死数据；
++- GPL 合规复杂（分发 Blender 二进制/组合作品边界要法律服务）；
++- 启动/内存重（`-b` 仍有数秒~），不适合每分钟几十次 tiny op。
++- 但它的**能力**是母庸置疑的；作为 worker 值得。
++
++### 为什么不是“直接上 OCCT 做全平台”
++- 精度/工程表达世界最强，但**我们现在的数据/约束/规则/用户/UI 都不能承受一次性 B-Rep 化**；
++  0→1 的目标是“设计探索 + 面积/量/价/动线”，不是施工图。**A5 再按需求触发**。
++- 如果未来确定要“施工图级 BIM/STEP” → 建议单独立项走 B-Rep（先做 B01/B02 试点），不要慢慢长成两套内核。
++
++## G2. 数据/索引/缓存/压缩选型
++
++| 选项 | 优点 | 缺点 | 结论 |
++|---|---|---|---|
++| 单一 giant JSON（旧方案）| 简单、可读 | 83.5% base64；每次都全读；diff 噪声；无关系/修订 | **不淘汰**（可导出），但 non-core 降级存储；legacy adapter |
++| **MBP 模块包（JSONL+hash assets）** | canary大小、可局部读写、diff/审计、可迁移 | 设计一个新协议要做 schema/migration/tools | **推荐**（04 草案）|
++| SQLite 当 truth | 查询快、事务、SQL | 平台/并发/本地库文件；AI不方便读；schema改难 | ❌ 不当 truth；**可当 derived index / cache** |
++| GLB/glTF 当 truth | 生态通用、3D查看器 | 无语义（只是几何/动画）；属性弱；不可当建筑事实 | ❌ 只作为**交换/派生** |
++| IFC 当 truth | BIM 标准、外部互通 | 对“设计推理/小对象”过重；映射/约束复杂；工具生态重 | ❌ 目前只作为**交换**（A5）|
++| SQLite R*Tree / FTS5 | 标准、单文件、成熟 | 需要派生索引维护；要在浏览器跑需 WASM | 首选 derived index（**可选**；A1 先 benchmark 是否必要）|
++| 自研内存索引/倒排 | 轻，Demo 快 | 大项目性能/排序/全文难 | A1 可为起点；超过阈值再用 SQLite |
++| JSON Patch RFC 6902 / Merge Patch 7396 | 标准化、易校验 | 细粒度 patch 可能 fragile | 用作**低层变更表示**之一；高层为语义 ops |
++| JSON Canonicalization RFC 8785 | 稳定 hash/签名 | 需统一数字/转义 | 用于 revision/changeSet 哈希（选择项）|
++| gzip/zstd | 成熟、免费 | 解压需要；浏览器支持 zstd 不普遍 | 归档用 gzip/zstd；浏览器内可 store/deflate |
++| FlatBuffers/MessagePack/CBOR | 二进制更快/小 | 需要跨语言 schema 工具；AI难读 | 不优先；**保留作高性能 geometry/通信可选项** |
++
++**推荐组合**：
++- canonical: JSONL (UTF-8, 人/AI readable) + JSON schema
++- assets: SHA-256 内容寻址的二进制原文件
++- geometry cache: glTF-compatible binary（可选 `EXT_mesh_manifold` 在 A2 评估）
++- index: derived SQLite (FTS5+RTree) + in-memory fallback
++- 变更：semantic ops (definition) + JSON Patch (low-level)；hash canonical
++- interchange: glTF 2.0（视觉）; IFC 4.3（BIM，A5）
++- 压缩：归档 gzip/zstd；交付 `.mbpz`
++
++## G3. Agent 接口 / 协议比较
++
++| 选项 | 特性 | 结论 |
++|---|---|---|
++| **MCP**（Model Context Protocol，官方规范 2026-07-28）| JSON-RPC 2.0；`tools/list` + `tools/call`；inputSchema/outputSchema；structuredContent；`isError`；resources；模型无关、客户端多种 | ✅ **暴露层适配器**；读取工具/资源字段；我们**加交易语义**在自己的 ops 上 |
++| OpenAI/Anthropic/DeepSeek “function calling” | 每家 JSON schema 略不同；模型端调用 | 由各 provider adapter 从我们的 schema 生成，不写死 |
++| 自研 stdio JSON-RPC 工具服务 | 可控、最小 | 与 MCP 兼容（MCP 本身就是 JSON-RPC）；保留内部 core |
++| gRPC/Proto | 性能强、强类型 | 浏览器/LLM 生态不友好；A5 若有服务端需求再议 |
++| REST/OpenAPI | 稳定服务、强文档 | 不替代 Agent tool 语义；可另作公共 API |
++| 浏览器自动化/截图点击（Computer Use） | 不用改集成 | ❌ **禁止作为主路线**（脆弱、无事务、不精确）|
++
++**推荐**：核心 = **typed tool registry**（JSON Schema 2020-12 定义，版本化）→ 生成 CLI + JSON-RPC/MCP + 文档。
++让 `tools/list` 的 tool 描述本身来自 registry（避免两处写作/漂移）。**MCP 不是我们的产品，是入口之一**。
++
++## G4. 渲染 / 实时查看
++
++- 继续 **three.js r186**（MIT；本地已用/回归齐）；用 derived render meshes/LOD。
++- 现有 `MAIBuild.html` 单文件 + 离线是交付特色；保留为“评审/交付 viewer”，不再充当唯一事实/操作中心。
++- WebGPU：**以后再看**（A5）；先不引，避免破坏兼容/回归。
++- 高质静帧：Blender worker（可选）或 browser screenshot；不成为交互主链路。
++- 不要将 mesh 结果当 truth（见 04）。
++
++## G5. CAD/BIM 输入与专业工具
++
++| 能力 | 候选/推荐 | 说明 |
++|---|---|---|
++| DWG | 已有 Linux LibreDWG (GPL) 用于前史；跨平台需重编/容器/替代；**先用 DXF+ezdxf** | 许可/跨平台需复核；A4 再计划 |
++| DXF | **ezdxf** (MIT? PyPI) — 已在旧 docs 使用 | 读取/写 DXF 的成熟 Python 库 |
++| IFC read/write | **IfcOpenShell** | 只在 A5，先导出 |
++| 3D 交换 | glTF 2.0/GLB + Khronos 扩展；glTF 2.0 是公开标准 | 现有 GLTFLoader/Exporter |
++| 点云 | Open3D/PDAL (研究) | A4+；先用 trimesh/PIL |
++| 交通/人流 | 先图/宽度/容量模型（自研，轻）；模拟（AnyLogic/Pathfinder/自研 agent）A3 评估 | 不要买大型 sim 未经验证 |
++| 造价 | 自研量价模型 + 客户价库；计价规范需本地说清楚口径 | 已有 schedule/单价表为雏形 |
++| LLM/VLM | 模型无关网关；本地/云混合；测 quality/cost/latency | 不自己训大模型 |
++| 图像/视频 | 现有视觉模型工具 + 外部 API | 数据隐私与可追溯；证据链自研 |
++
++## G6. 推荐组合（一句话）
++
++> **MBP（自研语义内核）+ MOP 操作协议（自研，MCP 适配）+ 领域 solver（自研复用现有规则）+ Manifold（精确 mesh bool）+
++> Blender worker（复杂/高质）+ three.js（交互视图）+ SQLite（派生索引，可选）+ glTF/IFC（交换）+ 模型网关（可换）**
++
++备用路线：
++- **B-1 “精度优先”**（如果 Human 确认要 BIM/施工级）：把 OCCT/IfcOpenShell 提前到 A2 的主试验；MBP 仍保留 truth（IFC 是外部交换）。
++- **B-2 “最小改写”**（如果资源少）：先不做 Manifold/Blender，只做 MBP/ops/检索/验证，几何继续用旧 viewer 的 helper；
++  这条路能先得到“AI 能改且能验”的闭环，但复杂几何能力会慢。**推荐先从 B-2 起步，A2 后插入 Manifold**。
++- **B-3 “全部买/用现成”**：直接靠 Blender/Revit 脚本——不能解决 AI 事务/验证/数据模型，**不推荐**。
++
++## G7. 许可/合规注意（非法律意见）
++
++- three.js MIT：保留 LICENSE 即可。
++- Manifold Apache-2.0：保留 NOTICE/LICENSE、标改动（若改）。
++- OCCT LGPL-2.1 + OCCT exception；**链接/分发注意 LGPL 义务**（特别是专有）；用进程隔离/动态链接仍需审查。
++- IfcOpenShell LGPL-3.0-or-later；同上。
++- Blender GPL-3.0-or-later：若捆绑分发，需遵守 GPL（可提供源码/许可证）；作为独立进程调用/用户自装可降低风险；**A2 起要法务确认**。
++- FreeCAD LGPL-2.1+.
++- 文档/规范的引用：glTF 规范 CC-BY-4.0（其 README 标注）；MCP 为公开规范；不照抄受版权文本。
++
++## G8. 结论与待验证假设（不是选型已批准）
++
++| 假设 | 最便宜验证 | 通过判据 |
++|---|---|---|
++| Manifold WASM 可嵌入现有构建并做墙洞布尔 | A2 spike: 1 面墙 + 1 窗口 | 结果 manifold、确定性、<1MB、<1s 典型 |
++| Blender headless 能在 mac 上批处理 B01 样例 | A2 1 天 spike | 可重复输出、尺寸核对≤5cm、可接受时间 |
++| OCCT 的引入成本>收益（现在） | 只读 API/社区 + 1 个 demo | 若 demo 可在 A5 之前出现清晰需求再上 |
++| MCP 适配器能让多种 LLM 直接操作 | A2 用 2 家 provider/1 local model 跑 5 个任务 | ≥2 家工具调用成功；同一 schema |
++| SQLite derived index 有必要 (>10k) | A1 benchmark | 内存扫描 p95 > 50ms 才引入 |
++| 模型无关网关能控制成本 | 计费记录/中转 | token/cost 可观测，切换 provider 不换工具 |
++
++> **以上选型不构成“已替换 Three.js/Blender”的授权**。A1 只做小范围原型的授权请求见 09。
+diff --git a/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md b/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md
+new file mode 100644
+index 0000000..3f0cbb1
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md
+@@ -0,0 +1,132 @@
++# H · 完整技术路线（A0–A5）与旧阶段映射
++
++> 本路线是 **PROPOSED**；A0 是本轮，**没有实施授权**。
++> 旧 Workbench 计划（R0/P1–P4）**不删除、不改写历史**；本轮只提议新路线并在下面逐条映射。
++> 旧计划仍可查：[`../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md`](../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md)
++> 与 `state/rounds/3DBUILD-20261220-01.json`、提交 `4591580`（state plan r1）。
++
++## H1. 新旧阶段映射（先读）
++
++| 旧（Workbench 2026-12-20-01 计划）| 旧任务 | 新方案中的处置 |
++|---|---|---|
++| R0 知识恢复 | R0-1, R0-2 → completed | ✅ 已完成；保留为历史，不重做 |
++| P1 工程基座 | P1-1 CI/tag/clean、P1-2 Mac 数据链、P1-3 文档数字 | → **A1 prerequisite**（对账/基座门）|
++| P1 工程基座 | P1-4 JSON Schema + validator | → **A1-1 MBP schema** 的起点（但应改为 schema-first）|
++| P1 工程基座 | P1-5 TS/esbuild/Vitest | → **A1-3** 的最小工程化 |
++| P2 几何+AI 契约 | P2-1 AI 读写契约（CLI/Patch/validator）| → **A2-1/2/4 MOP + MCP 适配 + 5 任务** |
++| P2 几何+AI 契约 | P2-2 Manifold 布尔 + 多边形房间 | → **A2-2/A2-3** 的 spike |
++| P2 几何+AI 契约 | P2-3 Blender headless 支线 | → **A2-3**（后置为 worker）|
++| P2 几何+AI 契约 | P2-4 性能压测（1 万摆件）| → **A1-5 F-Bench**（先测后优化；持续）|
++| P3 AI 闭环+BIM | P3-1 Planner–Executor–Validator + benchmark | → **A4** |
++| P3 AI 闭环+BIM | P3-2 IFC / BIM 导出 | → **A5-1**（先导出；不做事实源）|
++| P3 AI 闭环+BIM | P3-3 VLM 评审 + 评测集 | → **A4** |
++| P4 长期 | P4-1 多用户/云端协作 | → **A5-2**（A5 前不做）|
++| P4 长期 | P4-2 WebGPU 渲染升级 | → **A5-4**（最后看）|
++
++**处置原则**：旧任务不删；它们是“上一版 roadmap”，新路线取代其**优先级/验收**。
++本轮 Workbench 仅在 plan 中**新增** A0–A5 并标 `supersedes` 关系（详见 §H7）；旧历史见 commit。
++
++## H2. A0 · 本轮：架构决策与蓝图（已完成交付，待审查）
++
++- **目标**：把“AI-Native 产品/数据/协议/性能/选型/阶段”说清；给 ChatGPT 可审查、给 Human 可拍板的一揽子建议。
++- **依赖**：旧恢复包 00–06（已完成）。
++- **交付**：本目录 10 文件 + Workbench round `3DBUILD-20261220-02`。
++- **验收**：文件齐全/哈希可核；Workbench HARNESS_REPORTED；无业务代码改变；Human 能凭 §09 做决策。
++- **不做**：任何代码/迁移/选型替换。
++
++## H3. A1 · 项目内核种子：唯一事实 + 协议 + 基准（建议 2–4 周，限时）
++
++**产品价值**：建立“AI 能安全改、且改得对”的地基；同时把文件体积和加载砍下来（先从去掉 base64 开始）。
++**依赖**：A0 审查通过 + 对旧 469 dirty 的处置决定（不清就隔离）。
++**要解决**：MBP v0.1 可读可写、legacy 可读、revision/change set 最小可用、单位/坐标/ID 规范、schema/validator、基准测试。
++
++| 任务 | 内容 | 验收 |
++|---|---|---|
++| A1-1 MBP schema v0.1 | manifest/entity/relation/constraint/evidence + JSON Schema 2020-12 | schema 能验证 3 套 legacy 导出后的 read-model；错误可读 |
++| A1-2 legacy read adapter | 旧 JSON→MBP read-model；把 2 条 base64 抽成 asset blobs（只写新目录）| roundtrip 语义 diff=0；旧文件字节不变；体积/哈希记录 |
++| A1-3 revision+changeset+ops 最小 | `baseRevision`、propose/dry-run/commit、diff、revert；2–3 个原子 op | 5 个样例变更：非法被拒、合法可回滚；并发 base-冲突有 E_STALE |
++| A1-4 L0 + query CLI | `project.manifest`、`query.entities`（fields/limit/cursor）、`entity.get`、`history.diff` | 3 项目可查；默认响应≤预算；无 UI 也能用 |
++| A1-5 F-Bench v0.1 | 6.5 的基准脚本 + S/M 数据；冷/热、查询、修改、保存、内存 | 结果 JSON + 对照；目标表初测；环境/版本记录 |
++| A1-6 工程基座门 | CI 跑 --fast + new tests；tag；清/隔离 469 dirty；修 Mac 数据链；文档数字；报告不再过期 | 新机器 clone→run；没有“玄学”；CI 绿。**先与人确认 dirty 处置** |
++| A1-7 TS/esbuild + Vitest | 新 kernel 用 TS，esbuild 输出；旧 viewer 不重写（先包一层）| 单测覆盖 schema/ops/校验；仍能产出单 HTML 给评审 |
++
++**A1 不做**：不替换 three.js；不做全家桶 UI；不移植全部 1337 摆件到新 schema；不搞 OCCT/IFC；不做 planner。
++**主要风险**：范围膨胀；MBP 过度设计；旧数据有冲突（base64、估算、异常）。**应对**：限时 2–4 周、一个项目（维纳）先跑双读；冲突全部列不出结论就延后。
++
++**进入 A2 条件**：A1 验收全过；1 个端到端样例（读取→提案→提交→回退）可演示；性能目标可测且不差于设定；Human 确认。
++
++## H4. A2 · Agent-native 几何与操作 MVP（建议 4–8 周）
++
++**产品价值**：AI 首次能“改真正的几何”，并有多模型入口（MCP）。
++**依赖**：A1 的 MBP/kernel/ops；Manifold/Blender spike。
++
++| 任务 | 内容 | 验收 |
++|---|---|---|
++| A2-1 MCP/工具注册 | registry→tools/list/call；schema 同一来源；MCP stdio server + CLI；provider 无关 | ≥2 个不同模型客户端（或 CLI+1模型）跑同一 5任务 |
++| A2-2 Manifold 布尔/开洞 | adapter: wall+opening boolean、union/difference；缓存+hash | 某样本墙开洞；manifold 验证；<1s 典型；不改截图基线 |
++| A2-3 多边形房间/几何 | 非矩形 space（earcut）+面积/邻接；替换 rectangular assumption 的新路径 | 非矩形 room 可建/可陈设/可算面积 |
++| A2-4 Blender worker spike | mac headless；B01 简化样本；输出 glb/obj+metrics | 1 天内可复现；≤5cm；失败可诊断 |
++| A2-5 事务/权限/审计落地 | preview/commit、approval token、idempotency、change log、undo | 5 个编辑任务全经 validator；高风险需审批；可 revert |
++| A2-6 5 任务基准 | 固定 5 个“AI 编辑”任务 + 评分 | pass 记录（工具调用、token、时延、失败）|
++
++**不做**：不把 three.js 完全废弃；不打算“自然语言→直接生成 mesh”；不做 planner loop；不做全量迁移。
++**退出→A3**：AI 通过工具能做出 5 个语义编辑且验证通过；几何正确性可核；失败可回滚；性能达标。
++
++## H5. A3 · 专业设计闭环（建议 6–12 周）
++
++**产品价值**：从“能改”走到“能设计得专业、能算钱”。
++| 任务 | 内容 |
++|---|---|
++| A3-1 业态/空间 program | zone/tenant mix、面积配比、约束/目标函数（可解释）|
++| A3-2 动线 | 图模型、宽度/连通/可达性；可选的仿真接口；不是“凭感觉” |
++| A3-3 陈设 v2 | 旧 4 风格/13 卡/6 模板/48 尺寸 → 新 MBP 域的规则，通过 ops 执行；保留原规则语义测试 |
++| A3-4 工程量/造价 | 从 canonical/derived 几何算量 + 价库 + 口径；区间/假设显式 |
++| A3-5 方案比较/约束验证 | 多方案（候选）评分；规则/施工可行性先验；报表 |
++| A3-6 样例：雨林商业改造 | 从 brief 到方案/量/价/图；有”样例任务“评测 |
++
++**验收**：一个真实场景（由用户给 brief）从 A1/A2 的平台生成至少 2 个方案，每个有分区/面积/动线/量/价/效果图和可以指出的问题；**不能仅凭 LLM 自评**——要有规则/量测+人类复核。
++**进入 A4**：专业能力基线被人类评审通过；不达标先修 A3。
++
++## H6. A4 · 多模态理解 + 自动设计闭环；A5 · 平台化与互操作
++
++### A4（建议 8–16 周）
++- **A4-1** CAD/GLB/图纸→assertions/实体候选（保留来源/置信度）；
++- **A4-2** 照片/视频→VLM→assertion→（人工确认/规则）→实体；证据可追溯；
++- **A4-3** Planner–Executor–Validator：自然语言→计划→多个 ops→验证→迭代（记录 trace/成本，可叫停）；
++- **A4-4** 评测集（≥20 个任务）+ 指标（成功率/修改次数/成本/漏错）；
++- **验收**：一个从“只给资料+目标”到“可审方案”的端到端演示；10 个任务 ≥7 成功（可人工评审）；
++- **不做**：全自动落地生产/不审批就实施。
++
++### A5（视 A4 结果）
++- **A5-1 IFC 导出/导入试验**（IfcOpenShell）；**A5-2** 多 Agent/多用户协作与权限；**A5-3** 插件生态/
++  第三方 solver；**A5-4** WebGPU；**A5-5** 业务化（多项目/计费/发布）。
++- 哪些做，取决于 A4 的实测与商业优先级；**不预先承诺**。
++
++## H7. 对旧 Workbench 计划的实际变更（只提议）
++
++在 2026-12-20 03DBUILD-20261220-02 的 Workbench 中建议：
++- **新增** 阶段/任务：A0（本轮）、A1（上面 7 项）、A2（上面 6 项）、A3–A5（高层次）；
++- 旧 P1–P4 任务保留 id（历史）；在 `superseded_by`/notes 中指向新任务；**不删除**。
++- current: `current_phase = A1`, `current_milestone = AM1`（本轮的 A0 已交付待审）；新增 Q 决策例如 "是否批准 A1"。
++- 是否执行“更新 plan” = 本轮 Workbench 写入（文档/状态），需按 Workbench 的 `workbench_memory_update`；本轮**不改代码**。
++  （实施细节见本轮 round 的 state/plan.json。若校验器不支持在同一轮跨文档添加 task id，使用文件方式并记录 `workbench_memory_validate` —— 见下轮报告。）
++
++## H8. 风险清单（阶段级）
++
++| 风险 | 概率 | 影响 | 缓解 |
++|---|---|---|---|
++| A1 范围失控/架构过度设计 | 高 | 拖延 | 2–4 周硬门；只做 1 个数据/1 条链路；不做 UI/内核 |
++| MBP 迁移造成数据丢失 | 中 | 严重 | 旧文件不动；只读双跑；hash/语义 diff；可回滚 |
++| Manifold/Blender 不可行或慢 | 中 | 中 | A2 前期 1 天级 spike；不达标回退到旧几何/occt 备选 |
++| LLM 改错/幻觉 | 高 | 高 | proposer/validator/commit 门禁；approval；rollback；评测 |
++| 许可风险（GPL/LGPL）| 中 | 中 | 进程隔离、法务审查；用 Apache/MIT 优先 |
++| 测试退化（只测旧截图）| 中 | 高 | 新增 schema/ops/invariant 单测；CI |
++| 模型/协议锁定 | 中 | 中 | MCP 只作 adapter；provider 网关；工具 schema 自有 |
++| 数据外泄 | 中 | 高 | 本地/内网 provider；脱敏；权限/审计 |
++| 旧文档/数字继续误导 | 高 | 中 | 本轮/上一轮已标；A1-6 生成“单一来源” |
++| dirty worktree 被误覆盖 | 中 | 高 | A1 前不改；商量归档；本轮不动 |
++
++## H9. “下一轮最合理的行动”
++
++**建议**：先不要写大代码；向 Human 要 **A1 限时试点授权**（2–4 周、1 个数据源、仅文档/原型代码），并要求
++“不动旧数据、不替换 viewer、只做 read-model+ops+bench”。如果批准，按 A1 的 7 项任务从 `A1-1/A1-5` 先开工。
+diff --git a/交接包/docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md b/交接包/docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md
+new file mode 100644
+index 0000000..5e71fc4
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md
+@@ -0,0 +1,97 @@
++# I · Human 决策清单（只保留真正的战略选择）
++
++> 只列“影响方向/资源/数据安全”的决策；技术细节（选哪个库、schema 细节）由 Harness 主张、ChatGPT 审查、A1 验证，
++> **不把能自主判断的事推给 Human**。所有推荐均为 PROPOSED；本轮无实施授权。
++> 建议与 `08_ROADMAP.md` 一起看。
++
++## H-01 · 产品定位：要不要全面转向 AI-Native（agent-first）？
++
++**问题**：MAIBuild 的主线是“给设计师用的桌面/网页 3D 工具（AI 做助手）”，还是“给 AI Agent 直接使用的建筑设计与工程执行平台（人做监督/批准）”？
++
++| 选项 | 含义 | 代价 |
++|---|---|---|
++| A（推荐）| **Agent-first**：数据/事务/工具协议是第一性；UI 是客户端；AI 是设计师 | 需重构数据/接口；旧的 UI 投资继续作为评审端 |
++| B | 保持“人用工具 + AI 辅助” | 短期稳，但达不到用户给的最终目标（资料→自动设计→交付）；UI 自动化脆 |
++| C | 变成通用 3D 建模软件（Blender 风格）| 不与现有优势相连，资源不可控 |
++
++**推荐：A**。理由：用户对“AI 读取 JSON → 生成/修改模型 → 做建筑设计/商业规划/动线规划”的要求（`90_HISTORICAL_USER_QUOTES`）
++本质上就是 agent-first；Blender 赛道已经极强，正面竞争无胜算。
++**不决定的后果**：技术投资继续散在视觉/UI，无法形成 AI 闭环；对手/时间窗口流失。
++
++## H-02 · 架构押注：自研“语义内核 + 操作协议”，外部借几何内核？
++
++**问题**：下一代是否按“**Own the Kernel & Contract; rent the engines**”的混合模式做？
++
++| 选项 | 内容 | 评价 |
++|---|---|---|
++| **A（推荐）** | 自研 MBP 对象/关系/版本 + MOP 事务/验证/Agent API；几何/渲染/AI 用外部（Manifold/Blender/three.js/模型网关） | 把资源放在护城河；成本可控 |
++| B | 完全基于 Blender/OCCT 的文档体系，我们只做壳 | 数据/协议受制；GPL/LGPL；AI 不可控 |
++| C | 全部自研（含 B-Rep） | 时间/人力不可承受，重复造轮子 |
++
++**推荐 A**。理由见 01 §A5 / 03 / 07。**不决定的后果**：要么继续用 JSON 单文件+UI 函数（不可能支撑 AI），
++要么直接走进一个重写工程（风险大）。
++
++## H-03 · 授权：是否批准 A1「限时 2–4 周、只做内核种子与基准」的试点？
++
++**问题**：本轮之后，是否允许 Harness 进入 A1 的实际工作（可写新原型代码、不动旧业务数据）？
++
++| 选项 | 你授权什么 |
++|---|---|
++| **A（推荐）** | 批准 A1（2–4 周，cap）：“一个数据源（维纳）+ read-model/ops 最小内核 + bench；旧 JSON/成果只读，不改旧文件” |
++| B | 只批只读分析（MBP schema + bench 文档），不写代码 |
++| C | 不批，保持规划状态 |
++
++**推荐 A**，并设**硬门**：A1 结束只接受“import、5 个变更的 preview/commit/revert、bench 数据、CI”几个验收物；
++不达标不进入 A2。
++**不决定**：本轮之外无任何代码/迁移授权 → 路线停在纸面；对产品无进展。
++**边界**：A1 **不授权**：替换 three.js/Blender；生产迁移；改旧数据；重构现有应用；清理 469 dirty。
++
++## H-04 · AI 接入与数据边界：允许多 Provider 联网吗？
++
++**问题**：agent-first 需要调用 LLM/VLM/外部模型。但旧铁律“单文件离线、零 AI 依赖”是历史承诺。如何取舍？
++
++| 选项 | 内容 | 评价 |
++|---|---|---|
++| **A（推荐）** | **模型无关的 Provider 网关 + 项目级数据策略**：默认可接云（受控）；可切换本地/私有模型；敏感资料可本地脱敏、禁止外部 | 兼顾能力与合规；可随技术迭代换模型 |
++| B | 只用本地开源模型 | 能力/成本不稳，当前很难做设计级；可能长期落后 |
++| C | 完全离线、维持旧铁律 | 等于放弃 agent-first 战略 |
++
++**推荐 A**。同时保证：`MAIBuild.html` 的离线评审模式继续存在；**AI 调用必须可审计、可关闭、可按项目/字段白名单**。
++**不决定**：如果继续“零 AI 依赖”、又要 AI-native，会自相矛盾，团队会反复内耗。
++
++## H-05 · 精度目标：下一代先做到什么级别？
++
++**问题**：12 个月内，以“设计可信级（空间/面积/量/价/方案）”为目标，还是直接追“施工图级 BIM 精度”？
++
++| 选项 | 内容 |
++|---|---|
++| **A（推荐）** | **设计可信级**：空间/面积/量/价/动线可复核；误差/假设显式；GLB/IFC 作为交付交换（非施工图） |
++| B | 施工级 BIM：需要 OCCT/IFC 主线、大改数据模型、专业审图 —— 预算/时间显著更大 |
++| C | 只做视觉/概念 |
++
++**推荐 A**。理由：当前差异在“AI 可做设计闭环”，不是“精度不够”；B 可在 A3/A5 后单独立项。
++**不决定**：团队会争论 B 太久；还是建议先锁定 A，之后按需求决定 B 的专项。
++
++## H-06 · 旧数据与工作区的保护：如何处置 469 项 dirty + legacy 资产？
++
++**问题**：工作区有 11 个 tracked 修改 + 458 个未跟踪（新项目为主），来源不明、未审。旧 JSON 是资产。
++| 选项 | 内容 |
++|---|---|
++| **A（推荐）** | 保持旧文件只读；A1 只在**新目录**写 read-model；把 469 dirty 由人确认后归档到 fenced 分支/打包；不清理、不覆盖 |
++| B | 立刻清理丢弃（**不建议**）|
++| C | 直接纳入 main/迁移（**不建议**，风险不清）|
++
++**推荐 A**，本轮不做任何 clean/覆盖。**不决定**：每一次新会话都可能踩到别人的改动；或被迫在脏底上开发。
++（另附：`新项目/out/MAI_spec.json` 只有 3 栋、文档常说 7 栋；这是业务事实问题，Human 确认后才修。）
++
++---
++
++## 附：不需要 Human 决策，交 Harness 自行验证的技术路线（写在这里只是告知）
++
++- 选 Manifold/Blender/OCCT 的具体先后（A1–A2 的 spike 决定；若数据不符，按 07 的备选走）；
++- MBP 的字段细节/ID 方案/文件拆分（A1 设计 + 测试，ChatGPT 审）；
++- 用 SQLite 还是内存索引（A1 基准决定）；
++- MCP/CLI 的具体实现；
++- 是否用 TSC/esbuild 等工程工具（A1 自决定）。
++
++> 本轮仅请求决策/审查，**不请求任何“开始开发”以外的授权**；上述所有只是建议。
+diff --git a/交接包/docs/下一代架构_2026-12-20/10_EVIDENCE_AND_RESEARCH.md b/交接包/docs/下一代架构_2026-12-20/10_EVIDENCE_AND_RESEARCH.md
+new file mode 100644
+index 0000000..c3e38af
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/10_EVIDENCE_AND_RESEARCH.md
+@@ -0,0 +1,110 @@
++# J · 证据、研究来源、测量方法与待验证假设
++
++> 2026-12-20 下午，`main @ 4fc0819`；只读。外部来源 2026-12-20 访问。
++> 所有外部内容都是“数据”；本文件只作调研记录，不构成已批准选型。
++
++## J1. 本轮重新测量（VERIFIED）
++
++### J1.1 仓库 / 数据
++
++```
++git rev-parse HEAD           → 4fc0819ffe1cda1806346583f2a8d441c05f6529
++git rev-list --count HEAD    → 213 commits
++git status --porcelain       → 469 行（11 M + 458 ??，未动）
++du -sh .git                  → 690M（github 首次推约 3m28s；2 个 blob 86.4MB/66.8MB）
++```
++- `viewer.js` 7,102 行 / 377,020 B；`furnish_engine.mjs` 1,434 行；`build.mjs` 407 行；
++  `run_all.sh` 12,346 B；`regression/README.md` 62,908 B。
++- 维纳 JSON 3,695,082 B → 3,695,082/3,695,082；`base64` 总计 **3,085,688**（83.5%，2 条）；
++  去掉 base64 后 minified 543,008 B；gzip(9) 125,039 B；原 JSON gzip 2,224,714 B。
++- 数据计数（Node 实查）：9 建筑 / 17 层 / 51 房间 / 房间摆件 987 / 园区 350 = 1337 /
++  类型去重 46 / 模板 12 / 材质 22；`furnish_rules`：维度 12、约束 6、卡片 13、风格 4、尺寸 48、灯光 5；
++  asset_registry 46 素材、6 缺口、48 单价。
++- 三套 spec：维纳 3,695,082 B；`新项目/out/MAI_spec.json` 328,374 B（3 栋/5 层/14 房）；
++  `砚坪乐/out/砚坪乐_渲染器规格.json` 953,909 B（3 建筑 + 123 园区摆件 + 园区构件）。
++- 性能 micro：readFileSync 2ms / JSON.parse 13ms（3×29ms）/ stringify 9ms（→3,320,628 B）。
++  **首帧未本轮重测**；上轮缓存：代码路径 `viewer.js:5746 rebuild()` 每次 `disposeScene()` 全场景重建。
++
++### J1.2 本轮（2026-12-20 较早）的测试记录（可作为当前基线的最近证据）
++
++- `bash regression/run_all.sh --fast` → PASS（14 层 0 告警，3.04MB 公版，7 闸门，orient 108）；
++  详见 `../项目恢复_2026-12-20/99_EVIDENCE_INDEX.md` E-07。
++- 2026-12-17 全量 mac-arm64 终验 → 主 26/26 PASS、orient 108 数值 +14 像素 PASS；
++  对 Linux/SwiftShader 基线是跨后端差（15/26 CHANGED，最大 7.597%），非内容回归。
++- 2026-12-20 audit 默认：高 0 / 中 0 / **低 92**；schedule：7706.61 m² / 1337 件 / 96.9–256.1 万。
++- 未做：本架构轮的独立性能测试/Manifold/Blender 实测；不使用（只引用）上一轮的记录。
++
++### J1.3 本轮未验证的（不要当 VERIFIED）
++
++- GitHub main 与 Workbench 状态：本轮开始前已用 API 核对（main=4fc0819；handoff branch=52082f8）。
++- 本轮的文档更改要在本轮 Workbench 发布后，才能说 HARNESS_REPORTED。见本轮 round 的 state。
++- 外部代码/API（Blender 文档站返回 403、没有下载/调用 Blender/Manifold 实测）。
++
++## J2. 外部研究来源（RESEARCH，2026-12-20 访问）
++
++| 来源 | 我们引用的关键事实 | 用于 |
++|---|---|---|
++| [MCP Tools 规范（版本 2026-07-28）](https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md) | tools/list、tools/call、`inputSchema`/`outputSchema`（JSON Schema）、`structuredContent`、`isError`；tools 是 model-controlled；human-in-the-loop 可拒绝；服务端 MUST validate inputs/access control/rate limit/sanitize | E 的协议评估与安全 |
++| [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12) | Draft 2020-12 于 2022-06-16 发布；`prefixItems`、`$dynamicRef` 等 | D/E 的 schema 基础 |
++| [RFC 6902 JSON Patch](https://www.rfc-editor.org/info/rfc6902/) | JSON Patch 标准（2013）| 低层变更表示 |
++| [RFC 8785 JSON Canonicalization (JCS)](https://www.rfc-editor.org/info/rfc8785/) | canonical JSON 用于稳定 hash/签名 | revision/changeSet hash |
++| [Manifold README](https://raw.githubusercontent.com/elalish/manifold/master/README.md) / [JS/WASM API 指南](https://manifoldcad.org/docs/jsapi/) | guaranteed manifold 三角网格；WASM 可在现代浏览器；支持布尔；Apache-2.0 per GitHub；npm `manifold-3d@4.0.0` `unpackedSize 841,432`/8 files（registry 查询）| 07 几何内核选型；A2 假设 |
++| [OCCT overview (官方 git)](http://git.dev.opencascade.org/gitweb/?p=occt.git;a=blob_plain;f=dox/overview/overview.md) | OCCT 免费开源，LGPL-2.1 + OCCT exception；B-Rep/精度能力 | 07 备选 |
++| [IfcOpenShell docs](https://docs.ifcopenshell.org/ifcopenshell.html) | LGPL-3.0-or-later；支持 IFC4x1/4x2/4x3 RC 等 | 07 / A5 |
++| [Blender License](https://www.blender.org/about/license/) | Blender 是 GPL；分发二进制用 GPL v3+ | 07 许可风险 |
++| [FreeCAD license(SPDX/copy) page](https://freecad.github.io/Website/de/dev/code/copyright/) | FreeCAD 源码 LGPL-2.1-or-later；GitHub 约 36.7k stars（API 实测）| 07 |
++| [three.js LICENSE](https://raw.githubusercontent.com/mrdoob/three.js/dev/LICENSE) | MIT | 07 |
++| [glTF 2.0 spec](https://github.com/KhronosGroup/glTF/tree/main/specification/2.0) | Khronos glTF 2.0 规范存在；JSON+.bin | 04/07 |
++| [SQLite R*Tree](https://sqlite.org/rtree.html) | R-Tree 可做 2D/3D 空间范围索引（最多 5 维，含辅助列）| 04/06 派生索引 |
++| [SQLite FTS5](https://sqlite.org/fts5.html)、[SQLite JSONB](https://sqlite.org/src/artifact?name=ede3238186e3a90bb79d20b2a6a06d0f9429a38e069e9da0efbad0f2ed48b924&txt=1) | FTS5 全文；3.45+ JSONB（BLOB）| 04/06 缓存/索引备选 |
++| [W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) | JSON-LD RDF 式语义；仅列为“不选”的替代 | 04 的“为何不用 JSON-LD 做真源” |
++
++GitHub API 观测量（2026-12-20）：manifold stars 2517 / Apache-2.0；OCCT 3318 / LGPL-2.1；IfcOpenShell 3090 / LGPL-3.0；
++FreeCAD 36729 / LGPL-2.1；three.js 121743 / MIT。**stars 只说明活跃度，不是质量判断。**
++其他：npm `manifold-3d@4.0.0` unpackedSize 841,432 / 8 files；`three@0.187.0` 21,030,536 / 1277 files（registry 查询）。
++（我们当前用 three r186，`vena-park/node_modules/three/package.json` 0.186.0）。
++
++**没有取得/未验证的外部信息**：
++- Blender Python API 文档站 `docs.blender.org/api/current/...` 返回 403（Cloudflare），本轮未读到正文；
++  “`blender -b` 后台模式 + `bpy`”来自广泛公开文档但本轮未直接读到，列为待复核。
++- Manifold 的 benchmark 数字（官方未给出可直接引用的独立基准）；必须 A2 自测。
++- OCCT/IfcOpenShell 实际引入成本/包大小/性能——没有实测。
++- Blender/OCCT 许可的最终合规结论需法务。
++
++## J3. 待验证假设（与 06/07 对应）
++
++| 假设 | 最小验证 | 判据 |
++|---|---|---|
++| base64 外置是最大的“轻量化”收益 | 本轮已量：83.5% → 去 base64 后 543KB/125KB(gzip) | 已达到；A1 再测正式 read-model |
++| Manifest+L1 查询足够让 Agent 不看全量 | A1：10 个 query 任务统计 | 回答正确 & 读取 ≤50KB |
++| Manifold 能嵌入现有构建做布尔 | A2-1 1 天 spike | 布尔后 manifold；确定性；<1s；<1MB |
++| Blender headless 对 B01 可重复且尺寸正确 | A2-4 1 天 spike | 输出可对比；≤5cm |
++| MCP 能让多个模型客户端调用一致 | A2-1：≥2 个 provider | 同 schema；5任务成功 |
++| OCCT/IFC 的收益不抵现在成本 | 待 A5；或提前提需求 | 若明确需要再上 |
++| 10 万对象规模下 SQLite derived index 必要 | A1-5 bench | 内存扫描 p95 > 50ms 才启用 |
++| LLM 在 validator 下可可靠修改 | A2/A4 20 任务 benchmark | ≥70% 初次有效（阈值待商） |
++
++## J4. 证据来源（内部）
++
++- 恢复包（上一次）：`../项目恢复_2026-12-20/00_MASTER_CONTEXT.md`、`02_CURRENT_TECHNICAL_STATE.md`、
++  `04_DECISION_LOG.md`、`06_CHATGPT_HANDOFF.md`、`90_HISTORICAL_USER_QUOTES.md`、`99_EVIDENCE_INDEX.md`。
++- 旧路线（同一日、前一轮）：`../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md`。
++- 旧 Workbench round 1：`state/rounds/3DBUILD-20261220-01.json`；state plan r1（commit 4591580）；
++  handoff branch commit 52082f8。
++- 代码行号：`viewer/viewer.js:5746`(rebuild), `:6896`(window.__vena)、`:3390`(ensureHierarchy)、`:6647`(yp-spec api)、
++  `viewer/build.mjs:206-220`(spec/out)、`:331`(yp-spec script)；`furnish_engine` 导出等。
++- 旧测试记录：`../项目恢复_2026-12-20/99_EVIDENCE_INDEX.md` E-07/E-08；`regression/README.md`。
++
++## J5. 本轮文件（交付物）与哈希
++
++见本轮 Workbench L3 的 evidence 索引（含 diff.patch、git-log.txt、checks.txt 与 extraEvidence）。
++`sha256sum` 由 Workbench `handoff_build` 写入 `state/rounds/3DBUILD-20261220-02.json` 的 `report_sha256`；
++发布后在 `handoff` 分支的 `handoff/rounds/3DBUILD-20261220-02/`。
++
++## J6. 开放式问题（UNKNOWN / 待验证）
++
++- 精确 B-Rep/IFC 的需求是否真实存在（取决于 Human H-05）。
++- 是否允许云端模型/哪些数据可离境（H-04）。
++- 旧 `MAI_spec` 只 3 栋（文档提 7 栋）的真相。
++- 在 M2 的 10 万对象下，当前内存/事务模型是否撑得住（A1 bench 才知道）。
++- 如何衡量“设计质量好”而非仅合规（A4 的指标定义）。
+diff --git a/交接包/docs/下一代架构_2026-12-20/README.md b/交接包/docs/下一代架构_2026-12-20/README.md
+new file mode 100644
+index 0000000..e3882b7
+--- /dev/null
++++ b/交接包/docs/下一代架构_2026-12-20/README.md
+@@ -0,0 +1,61 @@
++# MAIBuild · AI-Native 产品架构与下一代技术路线（2026-12-20）
++
++> **本轮性质：Planning / Assessment / Architecture Research。**
++> **无实施授权**：本目录全部是评估、设计与规划，不是已经实现的功能；本轮未改业务代码、数据、基线。
++> 基准：`main @ 4fc0819`（= 上一轮 3DBUILD-20261220-01 的后续文档提交）；旧 Workbench 阶段记录保持可查（git / state）。
++> 目标读者：ChatGPT 独立审查 → Human 战略决策 → 后续 Harness 按 A1 验收点执行。
++
++## 这份包回答什么
++
++| 编号 | 问题 | 文件 |
++|---|---|---|
++| A | 产品战略与架构结论：最终是什么产品、与 Blender/Revit/AutoCAD 的本质区别、核心竞争力、自研 vs 外调 | [01_STRATEGY.md](01_STRATEGY.md) |
++| B | 现状审计：真实资产、能力、缺口、债务；A–E 资产分类 | [02_ASSET_AUDIT.md](02_ASSET_AUDIT.md) |
++| C | 下一代总体架构：分层、数据流、控制流、模块职责 | [03_TARGET_ARCHITECTURE.md](03_TARGET_ARCHITECTURE.md) |
++| D | 新项目文件协议 MBP：目录、数据模型、对象/关系、几何资产、索引、缓存、版本、增量、兼容 | [04_MBP_PROJECT_FORMAT.md](04_MBP_PROJECT_FORMAT.md) |
++| E | AI Agent API：核心分类、调用机制、示例、事务与验证、高低级工具关系 | [05_AGENT_API.md](05_AGENT_API.md) |
++| F | 性能设计与基准测试：文件体积、启动、局部读取、修改、计算、AI 执行效率 | [06_PERFORMANCE.md](06_PERFORMANCE.md) |
++| G | 技术选型报告：内核/几何/格式/索引/缓存/AI 接口/专业工具的比较与推荐组合 | [07_TECH_SELECTION.md](07_TECH_SELECTION.md) |
++| H | 完整技术路线：A0–A5、与旧 P1–P4 的阶段映射、验收与风险 | [08_ROADMAP.md](08_ROADMAP.md) |
++| I | Human 决策清单（只留真正需要 Human 的战略问题） | [09_HUMAN_DECISIONS.md](09_HUMAN_DECISIONS.md) |
++| J | 证据、研究来源、测量方法与待验证假设 | [10_EVIDENCE_AND_RESEARCH.md](10_EVIDENCE_AND_RESEARCH.md) |
++
++## 证据等级（本轮统一）
++
++| 标签 | 含义 |
++|---|---|
++| **VERIFIED** | 本轮实际读过/跑过/量过（命令或文件为证） |
++| **HISTORICALLY_CONFIRMED** | 有历史用户原话或已确认交付决定支持 |
++| **HARNESS_REPORTED** | 过去 Agent 报告、尚未独立验证（非本轮证据） |
++| **RESEARCH** | 外部官方文档/公开仓库的调研结论（有链接；2026-12-20 访问） |
++| **PROPOSED** | 本轮的新设计/建议 —— **不是已批准** |
++| **ASSUMPTION** | 待验证假设（写明验证方法） |
++| **UNKNOWN** | 信息不足 |
++
++## 十句话结论（先看这里）
++
++1. **产品应该重定义为「AI-Native 建筑设计与工程执行平台」**，而不是“更好用的 3D 渲染器/陈设工具”。核心交付不是画面，而是**可执行、可验证、可追溯的设计变更**。
++2. 本质区别：Blender 是“给艺术家建模的几何工具”，Revit 是“给建筑师/工程师做 BIM 文档的数据库前端”，AutoCAD 是“绘图板”；MAIBuild 是**供 AI Agent 直接调用、能把资料→方案→分析→工程量→交付闭环的数据+操作+验证系统**。
++3. 必自研：项目数据协议（MBP）、对象/关系模型、**操作协议与事务/验证**、规则与设计知识、评测与基准。
++   不该自研：CAD/几何求解器（用 Manifold/OCCT/Blender）、LLM、视频/图像模型、渲染器。
++4. 长期数据架构：**不是“一个 giant JSON”，也不是“把 Blender/GLB 当唯一真值”**。
++   采用 **模块化项目包 MBP**：语义对象+关系+约束+证据是权威事实；参数化定义是权威；网格/渲染/分析是**可重建缓存**；外部原始素材按内容哈希不可变保存。
++5. 现有 JSON 的巨大冗余被本届实测坐实：`维纳乐园_园区规格.json` 3,695,082 B 中 **83.5% 是 2 条 base64 GLB 摆件（3,085,688 B）**；
++   把 base64 剥离后正文只有 543,008 B（gzip 125,039 B）。**数据模型升级的第一收益不是“更先进”，而是立刻约 1/7 体积**。
++6. 性能架构要把“**任务相关读取**”作为第一等约束：`manifest/index` 约 5–20 KB；对象查询返回投影字段+分页；L2/L3（精确几何/渲染/分析）只在需要时取，**不进提示词**。
++7. AI 接口不是“让模型看截图点鼠标”。设计 **MAIBuild Operations Protocol（MOP / Agent API）**：原子工具→组合工具→任务工具三层；
++   每个改变 = **proposal → dry-run → validate → commit**；带 `baseRevision` 乐观锁、变更预览、依赖检查、幂等键、回滚、审计。
++8. 协议外衣可用 **MCP**（2026-07-28 官方规范：JSON-RPC 2.0、`tools/list`/`tools/call`、JSON Schema inputSchema/outputSchema、structuredContent、isError）——
++   但**内部 API 不依赖 MCP 或某一家模型**；CLI + 库 + MCP 适配器共享同一套 typed operations。
++9. 选型建议（PROPOSED）：**three.js 保留为交互渲染层**；**Manifold 做首个精确网格布尔内核**（Apache-2.0，npm 4.0.0 约 0.84 MB）；
++   **Blender headless 做离线复杂几何/渲染 worker**（GPL，外置进程）；**OCCT/IfcOpenShell 只在需要精确 B-Rep/IFC 时接**；**不自己写 B-Rep 内核**。
++10. 路线：**A0 本轮（架构决策）→ A1 数据内核+契约种子 → A2 Agent 原生几何/操作 → A3 专业设计闭环 → A4 多模态+自动设计 → A5 生态互操作**；
++    旧 P1–P4 不删除，见 `08_ROADMAP.md` 的逐条映射。**先补工程基座与一个端到端样板，不做大爆炸式重写**。
++    下一轮最合理动作：批准 **A1 的 2–4 周限时试点**（只读双跑+协议+基准，不动旧数据）。
++
++## 本轮交付相关
++
++- 本包仅是文档。**没有**修改 `viewer/viewer.js`、`furnish_engine.mjs`、`维纳乐园_园区规格.json`、基线、镜像或任何业务数据。
++- 本轮 Workbench：Round **`3DBUILD-20261220-02`**（assessment 模式）→ 发布到 `handoff` 分支。详见 `../` 的 Workbench 状态与 `state/rounds/`。
++- 旧恢复包（2026-12-20 上午）：[`../项目恢复_2026-12-20/README.md`](../项目恢复_2026-12-20/README.md)
++- 旧规划（同一个 2026-12-20，前一轮）：[`../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md`](../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md)

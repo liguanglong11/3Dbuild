@@ -1,0 +1,1 @@
+维纳 JSON 3,695,082 B；base64 2条共 3,085,688 B（83.5%）；去 base64 后 minified 543,008 B / gzip9 125,039 B / 原 gzip 2,224,714 B；read 2ms / parse 13ms(3x 29ms) / stringify 9ms。用 Node 20.19.5 / M1。

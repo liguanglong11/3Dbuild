@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-02",
+  "project_id": "3dbuild",
+  "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+  "base_commit": "4fc0819ffe1cda1806346583f2a8d441c05f6529",
+  "generated_at": "2026-12-20T09:28:51.522Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 4fc0819ffe1cda1806346583f2a8d441c05f6529..d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "file": "handoff/rounds/3DBUILD-20261220-02/evidence/diff.patch",
+      "bytes": 151352,
+      "lines": 2211,
+      "sha256": "1201e724a5a71bb8df784f4221cd3b2d3fee34d3bbad527fe8cc708d883f565c"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261220-02/evidence/git-log.txt",
+      "bytes": 112,
+      "lines": 1,
+      "sha256": "ae92770906c8848a62b7ab5c9f7dbaca649f161f11fa8c986ebcd670c915f016"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "README.md",
+      "path": "README.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 4170,
+      "lines": 60,
+      "sha256": "1812526218bc7c0e0b0ef3836e656a0508f1c10f62ac0069fd3cba983763654f"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 4615,
+      "lines": 107,
+      "sha256": "40a4c2c48b0f66e1bec16a4842fc69dd5b9c08e2966d9a3cdc4618849ad4f09d"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 4632,
+      "lines": 16,
+      "sha256": "05a8959dc507bce57e316aafa833a72ba81656ce2243ee3804bd224055b7dd0a"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 13979,
+      "lines": 383,
+      "sha256": "062898003f623ba450eed137851a8932f5a4f2bf71b78d47d647688bb019bedb"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "state/project.json",
+      "path": "state/project.json",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 547,
+      "lines": 11,
+      "sha256": "23c0bfbd48a15886bc27f7111ac991d74b1a21080ff5e1ba8b8f61a3663a8869"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "交接包/docs/PROJECT.md",
+      "path": "交接包/docs/PROJECT.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 25184,
+      "lines": 314,
+      "sha256": "0981e0e360427be520b6c3154ecdf7cd741cb697c9583f15116027227f937e57"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 8520,
+      "lines": 113,
+      "sha256": "08f0e84a113f78be086af05a87dab64c5f9f2112ba132d1485358665600da46d"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/02_ASSET_AUDIT.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/02_ASSET_AUDIT.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 14003,
+      "lines": 176,
+      "sha256": "5352705fa716b40fa18d1ea050c51040626fda8b668e46aba9394c2791c25609"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/03_TARGET_ARCHITECTURE.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/03_TARGET_ARCHITECTURE.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 12718,
+      "lines": 157,
+      "sha256": "a5b2b9d5ce9c316489dbb6edc4c574d30e09402d03fd0b1851ae91e64bd50f48"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 17323,
+      "lines": 246,
+      "sha256": "a9ac902c3971fde61e69b24fd7cf969f9a44aa1b427412a3c2bde9bf83d340c0"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/05_AGENT_API.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/05_AGENT_API.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 14893,
+      "lines": 275,
+      "sha256": "d9fb03a038e8cc920683b83dc87776f073ad9e5dda9f7445818a59806fdb494c"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/06_PERFORMANCE.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/06_PERFORMANCE.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 9044,
+      "lines": 125,
+      "sha256": "d2104814de4b4ac4ca8b024acd547af51741f5d43ecf394d73396d3bf2e02c1e"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 12488,
+      "lines": 143,
+      "sha256": "dbf178af8f2cb02befef0e8b7894710eae588a7877bc965919ca653e6b032d08"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 10914,
+      "lines": 132,
+      "sha256": "e9e7efa785a006914e6fb31ff1693b6ac4e96b455446fa532ef91123f1650e2f"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 6396,
+      "lines": 97,
+      "sha256": "040ef8e54156de035966e172dd9f5cab9d57075676251cb14ac6677455325491"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/10_EVIDENCE_AND_RESEARCH.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/10_EVIDENCE_AND_RESEARCH.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 9064,
+      "lines": 110,
+      "sha256": "ae5fa53d46443a0b612ff4f710dc726b6393adafeb4ebd91fd4e05df273aaf36"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "path": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+      "bytes": 6392,
+      "lines": 61,
+      "sha256": "63802400a5643b79108a4d6f7ce5808398e8b27981f95c2ac9a809efac1e22d7"
+    },
+    {
+      "id": "EV-020",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261220-02/evidence/checks.txt",
+      "bytes": 598,
+      "lines": 1,
+      "sha256": "ce4602c049d25b88df8cac94ac984d643010d6f4c8884d1d3a735bb76f9b7c58"
+    },
+    {
+      "id": "EV-MEASURE-20261220",
+      "kind": "note",
+      "title": "本轮测量：base64 占比 & parse 时间",
+      "file": "handoff/rounds/3DBUILD-20261220-02/evidence/EV-MEASURE-20261220.txt",
+      "bytes": 216,
+      "lines": 1,
+      "sha256": "7e6706c4c529d5b48728e503ca7ca92ac4c06f944d2ff6c612eaf70aa285cbe2",
+      "note": ""
+    },
+    {
+      "id": "EV-VS-OLD",
+      "kind": "note",
+      "title": "新旧路线映射",
+      "file": "handoff/rounds/3DBUILD-20261220-02/evidence/EV-VS-OLD.txt",
+      "bytes": 148,
+      "lines": 1,
+      "sha256": "eeae5b14396724a4a1b017dbf55b54ebb05f4140789e958e13108b1e56c8ff53",
+      "note": ""
+    }
+  ]
+}

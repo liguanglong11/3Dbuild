@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T09:28:51.522Z",
+  "round": "3DBUILD-20261220-02",
+  "slug": "3DBUILD-20261220-02",
+  "project": {
+    "name": "维纳乐园陈设工具链（MAIBuild）",
+    "id": "3dbuild"
+  },
+  "repo": "liguanglong11/3Dbuild",
+  "mode": "assessment",
+  "branch": "master",
+  "commit": "d1ba593cab2e0b8ae951b8363e548cf14c13647d",
+  "base": "4fc0819ffe1cda1806346583f2a8d441c05f6529",
+  "question": "请独立审查本轮「AI-Native 产品架构与下一代技术路线」规划（assessment，无实施授权）：1) A/B/C 的定位判断与现状审计是否被证据支持，是否把 PROPOSED 冒充已批准/已实现？2) MBP 文件协议 v0.1 与 MOP Agent API 是否足以指导 A1（有没有致命缺陷/遗漏，如 ID、版本、事务、证据、兼容）？3) 性能预算是否合理，测量方案是否可执行？4) 技术选型（Manifold/Blender/OCCT/three.js、MCP、JSONL+SQLite）证据是否充分？5) A0–A5 路线与旧 P1–P4 的映射是否清楚；下一轮最该批准/拒绝什么？",
+  "declared_change_count": 17,
+  "cumulative_change_count": 17,
+  "files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "lines": 60,
+      "bytes": 4170,
+      "sha256": "1812526218bc7c0e0b0ef3836e656a0508f1c10f62ac0069fd3cba983763654f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/README.md"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 107,
+      "bytes": 4615,
+      "sha256": "40a4c2c48b0f66e1bec16a4842fc69dd5b9c08e2966d9a3cdc4618849ad4f09d",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 16,
+      "bytes": 4632,
+      "sha256": "05a8959dc507bce57e316aafa833a72ba81656ce2243ee3804bd224055b7dd0a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/decisions.jsonl"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 383,
+      "bytes": 13979,
+      "sha256": "062898003f623ba450eed137851a8932f5a4f2bf71b78d47d647688bb019bedb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/plan.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/plan.json"
+    },
+    {
+      "path": "state/project.json",
+      "status": "modified",
+      "lines": 11,
+      "bytes": 547,
+      "sha256": "23c0bfbd48a15886bc27f7111ac991d74b1a21080ff5e1ba8b8f61a3663a8869",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/project.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/state/project.json"
+    },
+    {
+      "path": "交接包/docs/PROJECT.md",
+      "status": "modified",
+      "lines": 314,
+      "bytes": 25184,
+      "sha256": "0981e0e360427be520b6c3154ecdf7cd741cb697c9583f15116027227f937e57",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md",
+      "status": "added",
+      "lines": 113,
+      "bytes": 8520,
+      "sha256": "08f0e84a113f78be086af05a87dab64c5f9f2112ba132d1485358665600da46d",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/01_STRATEGY.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/01_STRATEGY.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/02_ASSET_AUDIT.md",
+      "status": "added",
+      "lines": 176,
+      "bytes": 14003,
+      "sha256": "5352705fa716b40fa18d1ea050c51040626fda8b668e46aba9394c2791c25609",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/02_ASSET_AUDIT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/02_ASSET_AUDIT.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/03_TARGET_ARCHITECTURE.md",
+      "status": "added",
+      "lines": 157,
+      "bytes": 12718,
+      "sha256": "a5b2b9d5ce9c316489dbb6edc4c574d30e09402d03fd0b1851ae91e64bd50f48",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/03_TARGET_ARCHITECTURE.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/03_TARGET_ARCHITECTURE.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "status": "added",
+      "lines": 246,
+      "bytes": 17323,
+      "sha256": "a9ac902c3971fde61e69b24fd7cf969f9a44aa1b427412a3c2bde9bf83d340c0",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/04_MBP_PROJECT_FORMAT.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/05_AGENT_API.md",
+      "status": "added",
+      "lines": 275,
+      "bytes": 14893,
+      "sha256": "d9fb03a038e8cc920683b83dc87776f073ad9e5dda9f7445818a59806fdb494c",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/05_AGENT_API.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/05_AGENT_API.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/06_PERFORMANCE.md",
+      "status": "added",
+      "lines": 125,
+      "bytes": 9044,
+      "sha256": "d2104814de4b4ac4ca8b024acd547af51741f5d43ecf394d73396d3bf2e02c1e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/06_PERFORMANCE.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/06_PERFORMANCE.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md",
+      "status": "added",
+      "lines": 143,
+      "bytes": 12488,
+      "sha256": "dbf178af8f2cb02befef0e8b7894710eae588a7877bc965919ca653e6b032d08",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/07_TECH_SELECTION.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/07_TECH_SELECTION.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md",
+      "status": "added",
+      "lines": 132,
+      "bytes": 10914,
+      "sha256": "e9e7efa785a006914e6fb31ff1693b6ac4e96b455446fa532ef91123f1650e2f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/08_ROADMAP.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md",
+      "status": "added",
+      "lines": 97,
+      "bytes": 6396,
+      "sha256": "040ef8e54156de035966e172dd9f5cab9d57075676251cb14ac6677455325491",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/09_HUMAN_DECISIONS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/09_HUMAN_DECISIONS.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/10_EVIDENCE_AND_RESEARCH.md",
+      "status": "added",
+      "lines": 110,
+      "bytes": 9064,
+      "sha256": "ae5fa53d46443a0b612ff4f710dc726b6393adafeb4ebd91fd4e05df273aaf36",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/10_EVIDENCE_AND_RESEARCH.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/10_EVIDENCE_AND_RESEARCH.md"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "status": "added",
+      "lines": 61,
+      "bytes": 6392,
+      "sha256": "63802400a5643b79108a4d6f7ce5808398e8b27981f95c2ac9a809efac1e22d7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/d1ba593cab2e0b8ae951b8363e548cf14c13647d/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E4%B8%8B%E4%B8%80%E4%BB%A3%E6%9E%B6%E6%9E%84_2026-12-20/README.md"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261220-02/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261220-02/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261220-02/L3.json"
+  },
+  "report_sha256": {
+    "L1": "7835ad0da0c87c2a99c428ff108978ddc3773d44f24bb98a9d42f3b0eb935182",
+    "L2": "4e4278250d6c86db78893eb8d23285918e8a8df12dab82bbefad180629114acb",
+    "L3": "dd3faf8b38ed2c34d0613bd19f7558ae24e7a7a6a1c422528211c64d0e1594e7"
+  }
+}
