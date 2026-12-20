@@ -200,8 +200,33 @@
     "L3": "8fce122dad9242437be8205a041fc0b0fd8968394589c37ab8395d3bc9e5c50b"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T21:45:35.816Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:16e42280fefb4d959b6884ddae029dc447ec5725",
+        "report_hash:869e76197cf126bcc92549380f350cbe665ff4502698d67f62f8db9db361f834"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "16e42280fefb4d959b6884ddae029dc447ec5725",
+    "published_at": "2026-12-20T21:45:35.816Z",
+    "verified": true,
+    "files_verified": 240,
+    "report_sha256": {
+      "L1": "3b0921d3b8d441b61c6fe1ec3b265a9e26e7cdb209d4ce1319d1cb4b0379c0f1",
+      "L2": "aefdca59146ce0c0dfe85f7f5433a7fc2fa26acfa21f008246b6bd9d696efa41",
+      "L3": "8fce122dad9242437be8205a041fc0b0fd8968394589c37ab8395d3bc9e5c50b"
+    },
+    "report_hash": "869e76197cf126bcc92549380f350cbe665ff4502698d67f62f8db9db361f834",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "cb5eb1710eb9d6c4de401acfafa4acfd5118fdd72445fa7a8c0f4b99d85e1e0b"
