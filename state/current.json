@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 26,
+  "revision": 27,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-20T19:39:51.567538Z",
+  "updated_at": "2026-12-20T19:45:40.770Z",
   "project_id": "3dbuild",
   "current_phase": "A3-3",
   "current_milestone": "AM3-3",
@@ -443,7 +443,7 @@
       "交接包/docs/A3-3_2026-12-21/README.md"
     ]
   },
-  "technical_state": "2026-12-21 A3-2-T2 完整实验交付 round 3DBUILD-20261221-02，main fixed 821a53a7 publication 256e4fc2，168/168 verified, HARNESS_REPORTED; round SELF_REVIEW_PASS; design self-score89.0/100 (T1 84.5, rubric unchanged, pending independent). 7 modules G1-G7 integrated; 25checks, A 11/0/2/11/1 B10/0/3/11/1; solver14→3 feasible A/B; initial169ops, NL A→A-v2 7ops, rollback exact, CAS/stale; 110/110 tests; 5-run median initial768ms vs delta432ms(1.78x); in-memory delta75.9>full43.9ms regression reported. 3D real existing viewer 3 files 6.4MB branch only; output costs23000–58000; budget unknown. Branch a3-2-t2-exp @baa33a12 (not merged), main report only; oldJSONsha69c7…7566, 469dirty unchanged. | A3-3 RESEARCH (round 3DBUILD-20261221-03): 33 capability matrix (部分8/experimental7/缺失18; alsoNeeds: external6/data11/prof12); 10 executable methods; 12 benchmark tasks/16 dims; 20 decisions (7 evidence-ready/5 human/3 real-data/3 professional/2 unknown); architecture=Design Core+Runtime+Tool Mesh (7 core objects). No code/main/data change; T2 89 self-score limited; 5 subagents quota-failed -> single lead; sources26.",
+  "technical_state": "2026-12-21 A3-3 Design Intelligence & AI-Native Capability Research 交付 round 3DBUILD-20261221-03，main fixed 54b9c888 publication 42f6db81，184/184 verified，HARNESS_REPORTED；round SELF_REVIEW_PASS（研究完成/自审）。A–J：8类专业领域/8知识类；10可执行method schema；commercial model；26来源；33能力=部分8/实验7/缺失18（alsoNeeds external6/data11/prof9）；target Design Core+Runtime+Tool Mesh（7 core objects）；12任务16维四层评测；0–4路线；20决策（7 evidence-ready/5 human/3 real/3 professional/2 unknown）。未改代码/main/生产/旧JSON/469dirty；T2 89仅B1隔离自评；无外部工具/真实用户运营验证；5 subagent quota失败/单研究者；限制已披露。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -528,14 +528,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A3-3（round 3DBUILD-20261221-03；fixed/publication见round record）及 Human 对 D-08..11/D-20 等产品方向/地区/数据预算/试验授权选择。研究完成，不授权下一步开发；main only research report/evidence。",
+  "next_action": "等待 ChatGPT 独立审查 A3-3（round 3DBUILD-20261221-03，fixed 54b9c88，publication 42f6db81，184/184 verified，HARNESS_REPORTED）与 Human 对 J 中产品方向/地区/预算/数据/责任/试验授权的选择。研究完成不等于开发授权；main only report/evidence；未启动新开发。",
   "last_change": {
-    "at": "2026-12-20T19:39:51.567538Z",
+    "at": "2026-12-20T19:45:40.770Z",
     "by": "agent",
-    "source": "A3-3 design intelligence research; SELF_REVIEW_PASS research only; development blocked",
+    "source": "workbench_handoff_publish 3DBUILD-20261221-03 @ 42f6db81; 184/184 files verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/A3-3_2026-12-21/00_EXECUTIVE_SUMMARY.md",
-      "交接包/docs/A3-3_2026-12-21/evidence/capability-matrix.json"
+      "state/rounds/3DBUILD-20261221-03.json",
+      "handoff/rounds/3DBUILD-20261221-03/publication.json",
+      "交接包/docs/A3-3_2026-12-21/README.md"
     ]
   }
 }
