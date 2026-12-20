@@ -1,23 +1,15 @@
 {
   "schema_version": 1,
-  "round": "3DBUILD-20261221-01",
-  "slug": "3DBUILD-20261221-01",
-  "generated_at": "2026-12-20T17:27:14.856Z",
-  "commit": "01ad86712d39015e93be2363a305a3d8c65e762a",
-  "base": "30e220f85d3c03cf768ddb9694a8fb6af62cf8be",
+  "round": "3DBUILD-20261221-02",
+  "slug": "3DBUILD-20261221-02",
+  "generated_at": "2026-12-20T17:56:12.613Z",
+  "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+  "base": "d01d4996d44e5d0e76d8b90502db07ae5eb2c6fd",
   "repo": "liguanglong11/3Dbuild",
-  "page_path": "handoff/rounds/3DBUILD-20261221-01/handoff.md",
-  "manifest_path": "handoff/rounds/3DBUILD-20261221-01/manifest.json",
-  "request_path": "handoff/rounds/3DBUILD-20261221-01/review-request.txt",
-  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261221-01）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：01ad86712d39015e93be2363a305a3d8c65e762a\n",
+  "page_path": "handoff/rounds/3DBUILD-20261221-02/handoff.md",
+  "manifest_path": "handoff/rounds/3DBUILD-20261221-02/manifest.json",
+  "request_path": "handoff/rounds/3DBUILD-20261221-02/review-request.txt",
+  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261221-02）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：821a53a7f50bf8144bc1bf91e9b64d30bf3ca273\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261221-01/handoff.md",
-  "publication": {
-    "branch": "handoff",
-    "commit": "60e2c81243cb6326eb3ec6eba30e3914377f37cd",
-    "published_at": "2026-12-20T17:29:00.800Z",
-    "verified": true,
-    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261221-01/handoff.md"
-  }
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-20261221-02/handoff.md"
 }

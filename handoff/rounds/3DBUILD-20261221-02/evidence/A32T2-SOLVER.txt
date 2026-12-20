@@ -1,0 +1,1 @@
+14 assignments enumerated, 11 rejected with reasons, 3 feasible, selected A experience-led 58.719/28.908/15.906/13.905/28.566, B lightfood-led 40.36/36.859/18.359/21.86/28.566; 34 props each; capacities 8/12/8.2/4; no external solver installed.

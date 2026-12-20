@@ -1,0 +1,1 @@
+initial169ops; A→A-v2 natural language +2 workstations=7ops no approval; revision + changeSet + history parent pointers; rollback exact in e2e and 5/5 benchmark; two same-base previews -> first commit, second E_STALE; invalid -> E_VALIDATION no state change. Median actual transaction initial768ms vs delta432ms (1.78x); in-memory compiler delta75.9 vs full43.9ms remains slower.
