@@ -1,0 +1,1 @@
+A: experience45.14(30.9%)/retail28.379(19.4%)/welcome13.579; B: experience58.719(40.2%)/retail17.76(12.2%)/lightfood30.34 equal; B display9.2 vs A8.4; A route experience PASS but lightfood/retail NOT_VERIFIED; B inverse; both only in self-authored targets; no winner.

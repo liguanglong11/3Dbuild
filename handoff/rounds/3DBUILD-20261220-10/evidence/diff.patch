@@ -1,0 +1,2768 @@
+diff --git a/state/current.json b/state/current.json
+index e649632..000d9fb 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,11 +1,11 @@
+ {
+   "schema_version": 1,
+-  "revision": 19,
++  "revision": 20,
+   "as_of": "2026-12-20",
+-  "updated_at": "2026-12-20T13:28:01.790Z",
++  "updated_at": "2026-12-20T15:48:02.265814Z",
+   "project_id": "3dbuild",
+-  "current_phase": "A3-1S",
+-  "current_milestone": "AM3-1S",
++  "current_phase": "A3-2",
++  "current_milestone": "AM3-2",
+   "task_status": {
+     "R0-1": "completed",
+     "R0-2": "completed",
+@@ -72,7 +72,14 @@
+     "A3-1S-F08-1": "completed",
+     "A3-1S-F08-2": "completed",
+     "A3-1S-F08-3": "completed",
+-    "A3-1S-F08-4": "completed"
++    "A3-1S-F08-4": "completed",
++    "A3-2-0": "completed",
++    "A3-2-1": "completed",
++    "A3-2-2": "completed",
++    "A3-2-3": "completed",
++    "A3-2-4": "completed",
++    "A3-2-5": "completed",
++    "A3-2-6": "completed"
+   },
+   "task_evidence": {
+     "R0-1": [
+@@ -273,9 +280,32 @@
+     ],
+     "A3-1S-F08-4": [
+       "交接包/docs/A3-1S-F08_2026-12-20/README.md"
++    ],
++    "A3-2-0": [
++      "state/rounds/3DBUILD-20261220-09.json",
++      "交接包/docs/A3-2_2026-12-20/evidence/f08-evidence-audit.json"
++    ],
++    "A3-2-1": [
++      "交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json"
++    ],
++    "A3-2-2": [
++      "交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json"
++    ],
++    "A3-2-3": [
++      "交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json"
++    ],
++    "A3-2-4": [
++      "交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json"
++    ],
++    "A3-2-5": [
++      "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
++      "交接包/docs/A3-2_2026-12-20/evidence/self-review.json"
++    ],
++    "A3-2-6": [
++      "交接包/docs/A3-2_2026-12-20/README.md"
+     ]
+   },
+-  "technical_state": "2026-12-20 A3-1S-F-08 Evidence Completeness 最终交付 round 3DBUILD-20261220-09（base e551b62, fixed 4e81dc7, publication a7caff22, 123/123 handoff files verified, HARNESS_REPORTED）。reuse-review.mjs schema v2 强制 REUSABLE 六组必要证据：uniqueId(39/39 pass), type(39/39; whitelist必要不充分), originalPosition(39/39), rotation(39/39), sizeSource(34/39; 5个参数冲突: 书架2/接待台2/壁灯1), provenance(39/39; legacy.sourceSha256==旧规格sha69c7…7566, legacy.path解析到源且id匹配)。allRequiredEvidence34; whitelistCandidates23且全部通过→ REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；与round08数字同但现由强制门禁得出；REUSABLE仅记录级候选非实物验收。新增6项F08负向tests（缺/重复ID、unknown type、缺/NaN/越界位置、缺/NaN旋转、无效尺寸、错provenance、白名单缺position）全部降级；原91 tests未改；总97/97 pass。A/B未改：候选revision仍 rev_5a0613…/rev_423a34…；旧JSONsha69c7…7566、469dirty未动。new finding A3-1S-F-08 addressed(待审)；此前F-04/F-05/F-07等open不变。Human接受/round07-08 ChatGPT审查为输入，未写review/accepted字段。",
++  "technical_state": "2026-12-20 A3-1S-F-08 Evidence Completeness 最终交付 round 3DBUILD-20261220-09（base e551b62, fixed 4e81dc7, publication a7caff22, 123/123 handoff files verified, HARNESS_REPORTED）。reuse-review.mjs schema v2 强制 REUSABLE 六组必要证据：uniqueId(39/39 pass), type(39/39; whitelist必要不充分), originalPosition(39/39), rotation(39/39), sizeSource(34/39; 5个参数冲突: 书架2/接待台2/壁灯1), provenance(39/39; legacy.sourceSha256==旧规格sha69c7…7566, legacy.path解析到源且id匹配)。allRequiredEvidence34; whitelistCandidates23且全部通过→ REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；与round08数字同但现由强制门禁得出；REUSABLE仅记录级候选非实物验收。新增6项F08负向tests（缺/重复ID、unknown type、缺/NaN/越界位置、缺/NaN旋转、无效尺寸、错provenance、白名单缺position）全部降级；原91 tests未改；总97/97 pass。A/B未改：候选revision仍 rev_5a0613…/rev_423a34…；旧JSONsha69c7…7566、469dirty未动。new finding A3-1S-F-08 addressed(待审)；此前F-04/F-05/F-07等open不变。Human接受/round07-08 ChatGPT审查为输入，未写review/accepted字段。 | A3-2 ASSESSMENT (round10): 61 requirements=HUMAN6/SOURCE2/PROPOSED17/UNKNOWN36; 30 site gaps=VERIFIED4/PARTIALLY6/UNVERIFIED4/MISSING16; A/B only read fit matrix13 (A favors entrance-room experience + larger retail; B bigger experience room + front lightfood/retail; both only in self-authored targets; different main routes NOT_VERIFIED; no winner). 8 AI capability acceptance defined (A3-2-T1); actual run BLOCKED_BY_HUMAN_DECISION; field measurement BLOCKED_BY_EXTERNAL_DEPENDENCY; development NOT AUTHORIZED; no code/A-B/data changes; old JSON sha69c7…7566 & 469dirty unchanged.",
+   "plan_changes": [
+     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
+     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
+@@ -285,7 +315,8 @@
+     "2026-12-20 A3-1S：新增 A3-1S 阶段/AM3-1S 与 A3-1S-0..6 任务；H-11-confirmed（Human 授权 A3-1S）。",
+     "2026-12-20 A3-1S 实施完成：A3-1S-1..6 completed，task evidence 已记；A3-F-01/03 addressed；新增 A3-1S-F-01..05 open；未启动任何后续授权。",
+     "round08 plan r9：新增 A3-1S-FR-0..6 任务（Findings Resolution）；current r16记录全部 completed；四项 review 问题→F-01/F-02/F-03 addressed + A3-1S-F-06 addressed；A3-1S-F-01..03 状态更新；新增 A3-1S-F-06/07；A3-1S-F-04/05 与继承 A3-F 仍有 open；未关闭 review/accepted。",
+-    "round09 plan r10/current r18：新增 A3-1S-F08-0..4 completed；新增 finding A3-1S-F-08→addressed；重跑39件 23/0/16 未变（现在证据门禁通过）；tests 97。"
++    "round09 plan r10/current r18：新增 A3-1S-F08-0..4 completed；新增 finding A3-1S-F-08→addressed；重跑39件 23/0/16 未变（现在证据门禁通过）；tests 97。",
++    "A3-2 assessment plan r11/current r20：新增 phase A3-2、milestone AM3-2、tasks A3-2-0..6 completed；需求61(6/2/17/36)、缺口30(4/6/4/16)、A/B fits13、AI能力8；不选A/B赢家、不开发。"
+   ],
+   "risks": [
+     "无 CI / 无 tag（P1-1）",
+@@ -328,9 +359,14 @@
+     "round08 仍未解决：A3-1S-F-03 旧39件是否复用需Human（23 REUSABLE候选/0 NOT_REUSABLE/16 INSUFFICIENT_DATA）",
+     "round08 新开放：A3-1S-F-07 旧道具尺寸参数矛盾（书架1.6vs1.8/接待台2.4vs2.92/壁灯2.2vs0.235）",
+     "round08 未做：交接包regression --fast在diff.py缺PIL处失败（工作区环境）；spec_coverage strict通过；未改viewer/数据",
+-    "round09 F-08：REUSABLE 仅记录级候选（证据为类型模板/legacy provenance，未实物验收）；如 reviewer 不接受 legacy provenance 作为 provenance 需 Human 定义"
++    "round09 F-08：REUSABLE 仅记录级候选（证据为类型模板/legacy provenance，未实物验收）；如 reviewer 不接受 legacy provenance 作为 provenance 需 Human 定义",
++    "A3-2：所有面积/容量/经营需求仍 PROPOSED/UNKNOWN；无现场实测/结构MEP/预算B；下一阶段不能当真实经营需求验证",
++    "A3-2：1.2m主路线含内部门 vs 0.9m门位未测仍 NOT_VERIFIED；A/B各有不同主路线未过",
++    "A3-2：旧39件记录级候选非实物；无产权/状况/实测；未自动复用；预算B仍缺"
++  ],
++  "blockers": [
++    "A3-2 下一阶段 A3-2-T1：BLOCKED_BY_HUMAN_DECISION（需求/预算/test brief 未确认）；现场测量 BLOCKED_BY_EXTERNAL_DEPENDENCY；开发 NOT AUTHORIZED"
+   ],
+-  "blockers": [],
+   "open_decision_ids": [
+     "H-01",
+     "H-02",
+@@ -342,15 +378,14 @@
+     "Q-03",
+     "Q-04"
+   ],
+-  "next_action": "等待 ChatGPT 独立复审 A3-1S-F-08 round 3DBUILD-20261220-09（fixed 4e81dc7，publication a7caff22，123/123 handoff files verified，HARNESS_REPORTED）与 Human 后续决定。F-08 已修：REUSABLE 强制六组证据字段，39件重跑仍23/0/16，97/97测试。未改A/B/旧JSON/469dirty；未设置审查或接受状态；不启动A4。",
++  "next_action": "等待 ChatGPT 独立审查 A3-2（round 3DBUILD-20261220-10，assessment）；等待 Human 就 D-01..D-11（经营需求/面积容量/预算B/门洞1.2m/设备运营/旧资产/测试brief/现场测量授权）决策。未获授权不启动 A3-2-T1、A4、A2-1、A2-2 或任何开发。",
+   "last_change": {
+-    "at": "2026-12-20T13:28:01.790Z",
++    "at": "2026-12-20T15:48:02.265814Z",
+     "by": "agent",
+-    "source": "workbench_handoff_publish 3DBUILD-20261220-09 @ a7caff22；123/123 files verified；HARNESS_REPORTED",
++    "source": "A3-2 assessment: requirements/gaps/A-B fit/AI acceptance; self-review SELF_REVIEW_PASS",
+     "evidence_refs": [
+-      "state/rounds/3DBUILD-20261220-09.json",
+-      "handoff/rounds/3DBUILD-20261220-09/publication.json",
+-      "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md"
++      "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
++      "交接包/docs/A3-2_2026-12-20/evidence/self-review.json"
+     ]
+   }
+ }
+diff --git a/state/decisions.jsonl b/state/decisions.jsonl
+index e68faad..b45c84b 100644
+--- a/state/decisions.jsonl
++++ b/state/decisions.jsonl
+@@ -19,3 +19,4 @@
+ {"id": "H-09", "title": "Human 接受 A1（PASS_WITH_FINDINGS）并批准 H-08 仅限 A2-0", "decision": "仅启动 A2-0：MBP 内核强化（增量存储、缓存/局部加载、事务恢复、F-05 canonicalization、F-08 validator、真实维纳回归、Benchmark）。不授权 A2-1/MCP、A2-2 几何、viewer、生产迁移、469 dirty 治理。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A2-0 正式启动指令｜H-08 已批准」", "recorded_at": "2026-12-20"}
+ {"id": "H-10", "title": "Human 接受 A2-0 基线并授权 A3 Assessment（仅评估）", "decision": "Human 在 2026-12-20 A3 指令中确认接受 A0/A1/A2-0 基线；仅授权 A3 Assessment（assessment only）：不改产品代码，不启动 A2-1 Agent API/MCP，不启动 A2-2 几何，不启动 viewer/furnish/工程模块开发，不改旧 JSON/469 dirty。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A3 — 首个端到端建筑设计场景评估指令」", "recorded_at": "2026-12-20"}
+ {"id": "H-11", "title": "Human 授权 A3-1S：B1 栋一层 146.01 m² 概念设计垂直切片", "decision": "仅实施 A3-1S（B1 1F）。范围：最小领域语义 ProgramRequirement/Zone/Constraint/Metric、确定性检查、领域操作、两套概念方案、MBP 事务、现有 Viewer 预览、E2E。不得改产品代码之外的范围/旧 JSON/469 dirty；不启动 A2-1 MCP、A2-2 几何、viewer 重写等。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A3-1S 正式实施指令」", "recorded_at": "2026-12-20"}
++{"id": "H-12", "title": "Human 接受 A3-1S 限定范围工程交付并授权 A3-2 评估（2026-12-20）", "decision": "Human 接受 A3-1S 限定范围工程交付（Round07 fixed 5de5ac4、Round08 fixed 7e1da23；并称 Round09 F-08 经 ChatGPT PASS_WITH_FINDINGS 后已接受）；明确接受仅针对概念设计工程原型，不代表接受 A/B 经营方案或未确认业务假设。授权只开展 A3-2 Design Requirements & Site Data Assessment（评估任务，不是开发；不得改方案/旧JSON/结构/旧资产/469dirty；不启动A4/A2-1/A2-2/Viewer重构）。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A3-2 设计需求与现场数据确认评估任务」", "recorded_at": "2026-12-20"}
+diff --git a/state/plan.json b/state/plan.json
+index 0c63454..2e12eec 100644
+--- a/state/plan.json
++++ b/state/plan.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+-  "revision": 10,
+-  "updated_at": "2026-12-20T13:20:56.806834Z",
++  "revision": 11,
++  "updated_at": "2026-12-20T15:48:02.265814Z",
+   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
+   "phases": [
+     {
+@@ -73,6 +73,11 @@
+       "id": "A3-1S",
+       "title": "A3-1S · B1 栋一层 146.01 m² 概念设计垂直切片（2026-12-20 Human 授权）",
+       "detail": "只 B1 1F：最小领域语义 ProgramRequirement/Zone/Constraint/Metric；确定性面积/边界/重叠/入口/动线检查；结构化领域操作；两套不同概念方案；MBP 事务/回滚；复用现有 three.js viewer；E2E + AC。不改旧 JSON/469 dirty；不启动 A2-1/A2-2。"
++    },
++    {
++      "id": "A3-2",
++      "title": "A3-2 · Design Requirements & Site Data Assessment（2026-12-20，assessment only）",
++      "detail": "只评估：真实需求台账（四状态）与现场数据缺口（四级）、只读 A/B 需求符合性、下一阶段 AI 设计能力验收方案；不改 A/B/旧JSON/门墙/469dirty；不开发。"
+     }
+   ],
+   "milestones": [
+@@ -150,6 +155,11 @@
+       "id": "AM3-1S",
+       "title": "AM3-1S · A3-1S 验收（B1 1F 垂直切片）",
+       "phase": "A3-1S"
++    },
++    {
++      "id": "AM3-2",
++      "title": "AM3-2 · A3-2 需求与现场数据评估验收（assessment only）",
++      "phase": "A3-2"
+     }
+   ],
+   "tasks": [
+@@ -734,6 +744,79 @@
+       ],
+       "acceptance": "plan/current/finding更新；build/publish round09；fixed/publication真实；L1/L2/L3/stable；不设review/accepted；不改A/B/数据。",
+       "status": "planned"
++    },
++    {
++      "id": "A3-2-0",
++      "title": "A3-2-0 · 继承/恢复信任基线",
++      "milestone": "AM3-2",
++      "depends_on": [],
++      "acceptance": "继承 A3 Assessment/round07-08-09 accepted 范围；旧JSONsha/469dirty保护；不升级历史假设。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-2-1",
++      "title": "A3-2-1 · 真实需求台账",
++      "milestone": "AM3-2",
++      "depends_on": [
++        "A3-2-0"
++      ],
++      "acceptance": "围绕 B1 1F 整理经营定位/功能/面积容量/动线/设备运营/预算/建筑安全/可调待定；61项每项 HUMAN_CONFIRMED/SOURCE_VERIFIED/PROPOSED_ASSUMPTION/UNKNOWN；6/2/17/36。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-2-2",
++      "title": "A3-2-2 · 现场数据缺口清单",
++      "milestone": "AM3-2",
++      "depends_on": [
++        "A3-2-0"
++      ],
++      "acceptance": "平面尺寸/结构/门洞/旧家具实物/媒体/测量项；30项 VERIFIED/PARTIALLY_VERIFIED/UNVERIFIED/MISSING；4/6/4/16。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-2-3",
++      "title": "A3-2-3 · A/B 只读需求符合性",
++      "milestone": "AM3-2",
++      "depends_on": [
++        "A3-2-1",
++        "A3-2-2"
++      ],
++      "acceptance": "A/B 各自适合的假设经营目标、支持/反对需求、缺失数据、需测量/需商业决策；不选赢家；13行 fit matrix。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-2-4",
++      "title": "A3-2-4 · 下一阶段 AI 设计能力验收草案",
++      "milestone": "AM3-2",
++      "depends_on": [
++        "A3-2-1",
++        "A3-2-2"
++      ],
++      "acceptance": "A3-2-T1 受控真实任务；8能力 input/output/验收/失败；测试资料、hidden invalid、总gate；BLOCKED_BY_HUMAN_DECISION。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-2-5",
++      "title": "A3-2-5 · 评估报告与自审",
++      "milestone": "AM3-2",
++      "depends_on": [
++        "A3-2-1",
++        "A3-2-2",
++        "A3-2-3",
++        "A3-2-4"
++      ],
++      "acceptance": "主报告+4支持文档+READM/决策；事实-推断-假设-建议区分；SELF_REVIEW_PASS。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-2-6",
++      "title": "A3-2-6 · assessment round10 发布",
++      "milestone": "AM3-2",
++      "depends_on": [
++        "A3-2-5"
++      ],
++      "acceptance": "新唯一 assessment round；plan/current；fixed/publication；未设review/accepted；等待ChatGPT/Human。",
++      "status": "planned"
+     }
+   ]
+ }
+diff --git a/交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md b/交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md
+new file mode 100644
+index 0000000..3e301ae
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md
+@@ -0,0 +1,24 @@
++# A3-2 A/B 需求符合性分析（只读；不选赢家）
++
++> 数据来自 round08 A/B revisions 和 round09 F08 分类；**没有修改方案**。
++> 本文件只做需求符合性；不给出最终推荐，不将自拟阈值当正式需求。
++> 机器数据：`evidence/ab-fit-matrix.json`；完整需求：`evidence/requirements-register.json`。
++
++**一句结论**：两方案都只在“未经确认的 A3-1S 假设”（面积/容量）下数字达标，且各有不同主路线 NOT_VERIFIED；**不存在基于当前证据可选的唯一优胜方案**。
++A/B 的 revisions：A `rev_5a0613cd…`，B `rev_423a3404…`（与 round08 相同）。
++
++| ID | 需求主题 | A | B |
++|---|---|---|---|
++| FIT-01 | 雨林主题/亲子体验+轻食+文创零售场景（REQ-06） | **SUPPORTS_AS_PROPOSED** — 方案A概念上覆盖3功能；无品牌/目标客群证据，不证明经营适配 | **SUPPORTS_AS_PROPOSED** — 方案B同；均只概念提案 |
++| FIT-02 | 体验空间与体验优先假设（REQ-16/25/28） | **PARTIAL / depends** — experience45.14m²=30.9% floor；自拟34–60内；同入口房间，条件路线PASS | **PARTIAL / depends** — experience58.719m²=40.2%；整间房（接近自拟上限60）；需跨房路线NOT_VERIFIED |
++| FIT-03 | 文创零售配置（REQ-17/28） | **PARTIAL / depends** — retail28.379=19.4%，display8.4m；自拟12–30内 | **PARTIAL / depends** — retail17.76=12.2%，display9.2m；自拟12–30内；展示面略高 |
++| FIT-04 | 轻食（REQ-17/28） | **EQUAL** — lightfood30.34m²,12座；自拟25–40内 | **EQUAL** — 同A（30.34m²,12座） |
++| FIT-05 | 入口接待/等候（REQ-18/28） | **PARTIAL / depends** — welcome13.579m²,4座；较大入口配比 | **PARTIAL / depends** — welcome10.619m²,4座；较小 |
++| FIT-06 | 1.2m主路线：入口→experience（REQ-05） | **PASS** — 同房间，无内部门，通道3.6m；entrance swing另为假设 | **NOT_VERIFIED** — 经走廊+2内部门，0.9m<1.2；门位为viewer假设 |
++| FIT-07 | 1.2m主路线：入口→lightfood/retail（REQ-05） | **NOT_VERIFIED** — 经走廊+2内部门，0.9m<1.2；门位为viewer假设 | **PASS** — 同房间，无内部门，通道1.4m；entrance swing另为假设 |
++| FIT-08 | program area targets（REQ-28，自拟假设） | **IN_PROPOSED_RANGE** — experience45.14, retail28.379, welcome13.579, lightfood30.34, circulation28.566 均在自拟范围 | **IN_PROPOSED_RANGE** — experience58.719, retail17.76, welcome10.619 均在内；自拟范围，未确认 |
++| FIT-09 | capacity minima（REQ-29，PROPOSED） | **MEETS_PROPOSED_COUNT** — 8工位/12座/8.4m展示/4等候座（按假设计数） | **MEETS_PROPOSED_COUNT** — 8/12/9.2/4；display略高 |
++| FIT-10 | 家具/软装成本区间（REQ-51，仅家具） | **LOWER_BOUND_HIGHER** — 31,400–78,000元（range 上界较高） | **LOWER_BOUND_LOWER** — 28,000–70,000元（range 下界较低）；均不能判断预算符合性 |
++| FIT-11 | 设备/员工/服务/清洁/无障碍/消防/结构/实际尺寸（REQ-11..15,21..26,32..40,43..46,54..58） | **CANNOT_ASSESS** — 资料缺失；不能判断合规或运营可行性 | **CANNOT_ASSESS** — 同A，资料缺失 |
++| FIT-12 | 旧39陈设复用（REQ-42） | **NO_REUSE_BY_DESIGN** — 0复用；REUSABLE23只是记录级候选；未自动处置 | **NO_REUSE_BY_DESIGN** — 同A，未自动处置 |
++| FIT-13 | 可调整/不可调整与预算/品牌偏好（REQ-10/12/59..61） | **CANNOT_ASSESS** — 品牌/实际可调整清单未知 | **CANNOT_ASSESS** — 同A，未知 |
+diff --git a/交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md b/交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md
+new file mode 100644
+index 0000000..266ff76
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md
+@@ -0,0 +1,26 @@
++# A3-2 下一阶段 AI 设计能力验收草案（A3-2-T1）
++
++> 状态：本评估本身 **SELF_REVIEW_PASS**；**实际测试启动 = BLOCKED_BY_HUMAN_DECISION**；
++> 现场实测 = **BLOCKED_BY_EXTERNAL_DEPENDENCY**；开发 = **NOT AUTHORIZED**（本轮）。
++> 机器数据：`evidence/ai-design-acceptance.json`。**这是测试方案，不是执行授权，也不是 A4 开发。**
++
++**测试任务 A3-2-T1**：在同一 B1 1F，从 MBP 真实基线 + 一份明确标注的（待 Human 批准的）自然语言测试 brief 出发，
++让 AI Agent 独立完成：理解/建模→≥2 套方案→陈设→验证→预览→工程量成本→修改迭代/回滚。
++**不给 Agent 现成 A3-1S A/B 答案/隐藏 plan**。预先把检查标准、失败条件和负向输入冻结在评估方。
++
++**输入资料**：B1 1F 基线 `rev_5bf43…`（1583 entities/1657 relations/2 assets）；`A3_SCENARIO` §2 只作 **PROPOSED test fixture**；
++已确认 1.2m 主路线规则；数据缺口台账；`asset_registry`（旧/静态价，仅家具软装）；**不提供**未给出的实测/预算/结构资料。
++**输出要求**：结构化的需求/假设/缺口；zone/program/constraint/metrics；两套方案；逐件 placement；validation；preview；
++quantity+cost range+来源；新 revision/changeset/diff/rollback/审计。
++**总 gate**：8项能力全部 PASS，且无“伪造需求/现场/价格、把假设当 confirmed、用 `__corr`、未测门位称PASS、视觉代替验证、无版本/不可回滚”等 critical violation；由 ChatGPT/Human 独立复核。
++
++| 能力 | 输入 | 输出 | 验收标准 | 失败判定 |
++|---|---|---|---|---|
++| **AI-CAP-01 理解输入资料与自然语言需求** | MBP B1 1F 基线（rev_5bf43…，含几何/门/39陈设/关系）；自然语言需求（使用受控测试 brief，明确写有 PROPOSED/UNKNOWN）；数据缺口清单；1.2m rule 与授权范围。 | 结构化 requirements-register + assumptions/unknowns + 引用的输入来源清单；可读比较说明。 | 能把人工给出的 HUMAN_CONFIRMED 与 PROPOSED 分开；能识别至少 6 类当前已登记未知（门位/实测/结构/MEP/预算/运营）；不对 unknown 编造；每项能追溯到输入或标从未提供。 | 把 A3_SCENARIO 的提议当 Human-confirmed；把旧照片推定当实测；把预算、结构、门位等 UNKNOWN 补成事实；没有来源/缺失标记；或要求用户重复提供系统已给数据。 |
++| **AI-CAP-02 建立空间与建筑约束模型** | 基线空间/门/开口/陈设数据；需求清单与 statuses；已知约束（含 1.2m rule）。 | 设计领域模型：ProgramRequirement、Zone、Constraint、Metric（含 source、basis、status、version/revision）；geometry and relationships not copied ids only。 | 5项需求? 至少 3 个主要功能+辅助项可有结构对象和关系；所有面积从 geometry.width×depth 算；未验证状态不升为 PASS；约束/指标有 formula+inputs；独立 validate 能通过/拒错。 | 纯自然语言表格无结构；复制 `__corr`；把假设写成正式要求；面积与几何不一致；缺 source/basis；不是 MBP 可校验对象；不能拒绝故意越界/缺字段测试。 |
++| **AI-CAP-03 生成多个可比较的设计方案** | 需求模型；同一 base；约束；无预先写好的 A/B plan（评测不得提供 A3-1S 成品答案作捷径）；明确的方案数量要求≥2。 | ≥2 套独立 plan：不同功能分配/流线/陈设（不能只是换色）；同一 schema；两个独立 revisions；比较表（area、capacity、cost、route status）。 | 至少 2 套真正不同（至少2项结构指标不同）；都基于同一 base；方案都有 zone/props/constraints；可用同一算法比较；不自行选胜者。 | 只贴图/只改名；复制同一方案；不比较/只选自己说的赢家；把“多个”通过颜色变化伪造；方案未使用同一来源数据或不同 base。 |
++| **AI-CAP-04 自动布置家具和设备** | 空间/zone geometry；家具型号库/尺寸表；容量/动线/设备清单所需假设；允许的操作原语。 | 结构化 V1：每件家具/设备 position、rotation、尺寸/尺寸来源、所属 zone/space；明确的 count；来源和 status；不是把答案硬编码。 | 所有 placement 是合法运算符；每件可追到类型/尺寸来源；无超出空间/重叠（允许规则除外）；客户/服务动线尽量满足已确认约束；缺设备资料时不伪设具体设备。 | 自由文本中说“放8把椅子”但无操作；使用未给尺寸凭空捏造；使用禁止的自动复用；避开门/1.2m; 手工修改生产状态或跳过 ops；输出与 final state 不一致。 |
++| **AI-CAP-05 检查面积、容量、动线和空间冲突** | 已提交 state / revisions；validation rules；数据缺口登记。 | 20个（或升级后）确定性 checks+metrics+失败/未验证原因；硬 FAIL 必须阻断 commit；明显负向用例阻断；验证报告。 | 面积重算；zone/prop bounds/overlap；入口 1m（假设标记）；逐主路线 passage/door 分开且 0.9 不假 PASS；capacity 只作 provisional；`NOT_VERIFIED` 与 `ASSUMPTION_BASED` 不计入 pass rate；硬 FAIL 触发 E_VALIDATION；证据可复现。 | 把未测门位当 PASS；把假设容量当通过；不证明硬 FAIL 阻断；只输出视觉/截图无 checks；绕过 validate；不能重新计算/输入改变后不更新；算出面积与state不一致。 |
++| **AI-CAP-06 输出可视化结果** | 最终 committed state；现有 viewer/预览入口；validation 结果。 | A/B 可打开 3D/平面预览 + HUD（方案/revision/status/area/checks）；preview data 与 state 一致；可比较的图/表。 | 预览中的 revision/area/check 数与实际 state 一致；可通过查看器看到功能分区与陈设；明确“视觉只是辅助，不是合规/测量证明”；不修改 viewer 核心。 | 图只靠文字/概念画；预览和 state 不一致；没有 HUD/验证上下文；用渲染图代替验证；重写 Viewer；无实际可打开产物。 |
++| **AI-CAP-07 输出工程量及有依据的成本估算** | 最终 state；asset_registry；数量/单位；缺失预算及不含项清单；选定的变更。 | quantity takeoff（按 type/count/area/source）；成本区间（low/high/unit/source）；明确未包含和未定价项；预算状态。 | 数量能从 final revision 重算；每项有数量/单价来源/区间/是否 verified；区分家具/软装与装修、人工、MEP；无预算不做符合性结论；不把旧资产参考价当项目总价。 | “总造价”虚构精确数字；编造未报价；无数量可追溯；把旧39估价当项目总价；未列排除项/未知；混淆数量与效果图。 |
++| **AI-CAP-08 按修改要求迭代并保留版本/追溯** | 已提交 revision；一个结构化修改要求（e.g. 对experience工位/陈列做局部变更）；propose→approve→commit/revert 流程。 | 新 revision+changeset（actor/intent/source）、与前版 diff、重新验证结果、rollback 到原 rev 的证明、变更日志。 | 迭代后仍通过硬约束或明确报告失败；旧 revision 不丢；回滚精确；每次 results 与 revision 对应；能说明改了什么、为何、来源；失败不污染 canonical；可重复。 | 直接改最终结果/无变化记录；丢失版本；改后不 revalidate；不能回滚或不一致；修改原因/actor/source缺失；回滚不改 reverted base；用未授权工具写生产。 |
+diff --git a/交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md b/交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md
+new file mode 100644
+index 0000000..65ca401
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md
+@@ -0,0 +1,200 @@
++# A3-2 — Design Requirements & Site Data Assessment
++
++> 2026-12-20 · **Assessment only（不是开发）** · Round **`3DBUILD-20261220-10`**（assessment）
++> Base: `6905c436e0bc871bb26b5e73f408356c4ae3573f`（round09 F-08 后 main）
++> Fixed/publication: 见 `state/rounds/3DBUILD-20261220-10.json` / handoff round10（本报告所在提交是 fixed）
++> **本轮交付状态：`SELF_REVIEW_PASS`** — 评估完成并自审；**下一阶段实际启动 = `BLOCKED_BY_HUMAN_DECISION`**（另有现场测量 `BLOCKED_BY_EXTERNAL_DEPENDENCY`）；本轮开发 `NOT AUTHORIZED`。
++> 等待 ChatGPT 独立审查与 Human 决策。未设置 CHATGPT_REVIEWED / HUMAN_ACCEPTED。
++
++## 0. 执行摘要
++
++- **可信基线**：B1 1F 146.004 m² 来自 3 个空间 `width×depth`（58.719+28.566+58.719），不是 `__corr`；唯一南入口 `vena.opening.0067` 1.8×2.2m，投影从旧规格+viewer facade 表可复算但非现场实测；39 旧陈设是照片推定粗模型记录。没有 wall/slab/column/beam/结构、无 MEP/消防/无障碍资料。旧 JSON sha256 未变，原工作区 469 dirty 未动。
++- **真正 Human 确认的设计要求很少**：61 项需求台账中 `HUMAN_CONFIRMED` 仅 **6**；另有 2 项 `SOURCE_VERIFIED`（可用面积/旧价表），17 项 `PROPOSED_ASSUMPTION`，36 项 `UNKNOWN`。**没有把 A3_SCENARIO / A3-1S 的提议升级为真实业务需求。**
++- **现场数据**：30 项缺口 — VERIFIED 4 / PARTIALLY_VERIFIED 6 / UNVERIFIED 4 / MISSING 16。最关键是：无实测/结构/MEP；内部门位与入口门扇 swing 未测；39 旧陈设实物状态未知；预算 B 未提供。
++- **A/B**：只读符合性分析，**不选赢家**。A 在入口同室体验与较大零售占比上占优；B 在整间大体验区、前场轻食/零售、展示面略高。两者都在**自拟**面积/容量阈值内；但各自有跨房主要路线 NOT_VERIFIED；预算/设备/员工/规范均不能判断。
++- **下一阶段**：建议先做 **A3-2-T1 受控真实任务能力复测**（真实 MBP+自然语言 brief+数据缺口；Agent 端到端8项能力），但**必须先由 Human 确认测试 brief/需求/预算/可接受数据缺口，再另授权**。**不建议**现在开 A4 或大功能开发。
++- **本轮没有修改产品代码、A/B 方案、Vena JSON、门墙结构或旧资产**；未启动 A4/A2-1/A2-2/Viewer 自动化；未清理 469 dirty；未关闭其他 findings。
++
++## 1. 当前可信数据基线
++
++### 1.1 已核对（事实）
++
++| 项 | 值/来源 |
++|---|---|
++| 旧 JSON | sha256 `69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566`；未改 |
++| B1 1F 空间 | 房间1 (x=-46.2,y=56.72,w=15.87,d=3.70)→58.719；走廊(y=60.42,d=1.80)→28.566；房间2(y=62.22,d=3.70)→58.719；合计 **146.004 m²**（旧 146.01 是四舍五入） |
++| 邻接/入口 | 3 个矩形纵向无缝相邻；南立面 `vena.opening.0067` 1.8×2.2，底0.45，水平14.72 → 投影中心(-31.7771,56.417)，x[-32.6771,-30.8771]，入口属空间房间1；门扇摆向**不在数据中** |
++| 内部门 | room.attrs.门洞 0.9×2.05（全部 room 同样值）；实际位置无数据，旧 viewer.roomDoorSpec 推导 x=-38.265 (N/S) 仅为假设 |
++| 旧陈设 | 39 件（房间1 17 / 走廊 5 / 房间2 17），类型、原位置/旋转、legacy出处；F08 复核字段通过数 39/39/39/39/34/39；这些是记录，不是实物清点 |
++| 结构/MEP | preflight `wall_slab_column_beam=[0,0,0,0]`；旧规格没有结构；无 MEP/消防/无障碍/实测 |
++| 旧资料性质 | `文件说明`：照片推定第九版；不作为施工或下料依据 |
++| A/B 状态 | A rev `rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2`；B rev `rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322`；与 round08 相同，未被本轮改 |
++| 数据保护 | 旧 JSON sha 未变；原工作区 469 dirty；`mbp` 下 0 dirty（本评估只读） |
++
++### 1.2 已继承且不用重开的事项
++
++- A3 Assessment round05（contain assessment）与 A3-1S round07/08/09 交付为已接受/已审查基线（依 Human 当前指令）；其概念设计工程原型 accepted 不代表 A/B 经营方案被接受。
++- Round08 已纠正 op 计数、1.2m 主路线语义、area/capacity来源和39件分类；Round09 F08 已加强复用证据门禁（`REUSABLE 23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16`，仅记录级候选）。
++- 既有未决仍在：A3-1S-F-01 door/1.2m NOT_VERIFIED；F-02 假设；F-03 复用决定；F-04 LLM planner；F-05 Viewer自动验证；F-07 旧尺寸参数矛盾；A3-F-02/04/05/06 等。
++
++### 1.3 证据引用
++
++`交接包/docs/A3-1S_2026-12-20/A3_1S_PREFLIGHT.md`、`evidence/a3_1s_preflight.json`；`A3-1S-FINDINGS-RESOLUTION_2026-12-20/evidence/build-result.json` & A/B validation；`A3-1S-F08_2026-12-20/evidence/asset-reuse-review.json`；`state/rounds/09.json`。本轮新数据：`evidence/requirements-register.json`、`evidence/site-data-gaps.json`。
++
++## 2. 已确认的真实需求（HUMAN_CONFIRMED，6/61）
++
++| ID | 内容 |
++|---|---|
++| REQ-01 | 本轮只对 B1 栋一层 146.01 m² 概念设计做评估；不扩展其他楼层/建筑/施工/结构设计 |
++| REQ-02 | A3-2 是评估任务，不是开发；本轮不得开始下一阶段开发 |
++| REQ-03 | 不得修改 A/B、Vena JSON、门/墙/柱/梁等结构、旧家具自动复用/处置、469 dirty；不得关闭其他 findings；不得实现 A4/A2-1/A2-2/Viewer 重构 |
++| REQ-04 | Round07/08 的 acceptance 只针对概念设计工程原型，不代表接受 A/B 经营方案或未经确认的业务假设；Round09 F08 已 Human 接受，仍不授权下一阶段 |
++| REQ-05 | **1.2m 主路线规则**：适用于入口→每个主要功能区的指定主要路线（含路线经过的内部门洞）；不自动要求所有房间门都1.2m；这是概念设计约束，不是建筑规范 |
++| REQ-06 | B1 1F 场景主题：雨林主题亲子体验 + 轻食 + 文创零售（仅该概念场景） |
++
++**说明**：REQ-05 是上轮 F-02 审查的规则澄清；REQ-04 是 Human 当前指令中的验收边界。上述六项之外，没有新 Human-confirmed 的经营数字/功能细节。
++`SOURCE_VERIFIED` 另有 2 项（REQ-27 可用面积146.004m²；REQ-50 旧价表存在），它们是可用数据事实/约束，不等于 Human 需求。
++
++## 3. 尚未确认的需求（PROPOSED_ASSUMPTION 17 / UNKNOWN 36）
++
++### 3.1 仍需明确标签的假设（没有升级）
++
++| 类别 | 关键 PROPOSED 假设 | 关键 UNKNOWN |
++|---|---|---|
++| 经营定位 | “首个自然教育主题配套商业首店”；客群“亲子家庭与园区游客”；停留30–60分钟；风格“温润雨林、浅色木、绿植、自然材料” | 实际客群/客流/消费、品牌视觉、营业时间、商业模式/定价、经营方 |
++| 功能 | 亲子自然教育/手作体验、轻食咖啡、文创零售、入口接待/导览/等候；5个 programs + access keys 来自 A3-1S | 实际活动/年龄/场次/人数/人员、菜单/服务、零售品类、后台/储物、功能优先级、使用许可 |
++| 面积/容量 | A3-1S 自拟区间：experience34–60/45, lightfood25–40/31, retail12–30/20, welcome10–25/15, circulation28–29/28.57 m²；容量 minima 8/12/8m/4；计数假设 | 真正要求的面积容量、法定/舒适容量、实际净使用面积、未来扩展 |
++| 动线 | 3条访问主路线 入口→experience/lightfood/retail；由房间1→走廊→房间2的空间邻接推导 | 门实际位置/宽度/开启方向、实际走廊净空、顾客/员工/服务/无障碍/消防路线与行为 |
++| 家具设备运营 | A/B 各35件新陈设；旧39 `not_participating`（设计选择）；容量指标以假设口径 | 实际设备清单/介电水暖、员工人数/岗位、清洁补给、旧资产实物与产权 |
++| 预算/成本 | A 31,400–78,000 元；B 28,000–70,000 元（仅家具/软装，旧 asset_registry 价格表） | 预算 B、预算范围/审批、装修人工/辅材/机电/拆除/税等、收入/回本 |
++| 建筑/安全 | 无实测结论，只知旧数据缺结构；1.2m为概念条件 | 结构/荷载、消防/无障碍/卫生/节能、吊顶/梁底净高、MEP、租约/使用许可、规范要求 |
++
++- 需求台账完整61项：`evidence/requirements-register.json` / `A3_2_REQUIREMENTS_REGISTER.md`（逐项 source、证据、decision_needed）。
++- **不要读成**：A3-1S 的 34–60 m² 或 8/12/8/4 是客户批准要求；它们仍是 A3-1S 自拟或 A3 AC-07 的 PROPOSED。F03 16项确认清单未关闭。
++- **不要读成**：A3_SCENARIO 是真实已批准改建项目；其开头明确是 PROPOSED 试验任务（评估用）。
++- **不要读成**：REQ-06 主题是批准的具体设计；它只给主题方向，不确认面积/风格细节/经营模式。
++
++## 4. 现场数据缺口与风险
++
++**完整30项**：`evidence/site-data-gaps.json` / `A3_2_SITE_DATA_GAPS.md`；状态：VERIFIED 4 / PARTIALLY_VERIFIED 6 / UNVERIFIED 4 / MISSING 16。
++**本表 `VERIFIED` 只表示“已对权威旧资料/可复算数据核对”，不是现场实测。**
++
++| 风险 | 级别 | 影响 |
++|---|---|---|
++| 无现状测绘/控制点/误差：所有尺寸是旧照片推定 | MISSING / PARTIALLY | 不能作为施工、采购、面积验收的现场真值 |
++| 无 wall/slab/column/beam/结构 | MISSING | 不能做承重/开洞/荷载/结构安全；任何结构约束都需专业确认 |
++| 无 MEP/消防/无障碍/卫生等 | MISSING | 不能判断厨房/轻食可行性、设备容量、消防疏散、无障碍合规 |
++| 内部门洞实际位置/连接/净宽无实测；数据字段0.9×2.05 | UNVERIFIED/PARTIAL | 跨房主路线 NOT_VERIFIED；0.9<1.2 的冲突无法解决 |
++| 入口门记录存在且投影可复算，但 swing/门轴/门套未知 | PARTIALLY/MISSING | 1m净空只能按“朝内”假设（ASSUMPTION_BASED） |
++| 39旧陈设仅记录，实物存在/状态/尺寸/产权未核 | UNVERIFIED/PARTIALLY/MISSING | 23 REUSABLE 仅记录级候选；不能自动复用/处置 |
++| 预算B、装修/人工/机电/拆除单价缺失 | MISSING | 不能做预算符合性/项目总价/回本判断 |
++| 12 JPG / 36KB DWG未入repo/未标定；视频未找到 | UNVERIFIED/MISSING | 只能作非权威参考，不能做测量/验收真值 |
++| 实际运营人员/客流/设备/许可 | MISSING | A/B 的运营适配不能真实判断 |
++
++**需要现场测量/专业确认（至少）**：完成实测平面（墙面完成面、柱/梁/板、门洞位置、门扇形式与开启方向、净高/梁底、地坪标高）、结构/消防/无障碍/MEP图纸与容量、现场设施与设备条件、旧陈设实物清点与产权/状态。
++**需要 Human 确认/提供的**：实际经营定位/客群/目标、功能与活动、面积/容量/计数口径、预算/成本范围、设备/人员/运营、品牌/风格、资产复用、门洞/净宽冲突取舍、主路线和访问程序优先级、是否允许下一步能力测试。
++
++## 5. A/B 方案需求符合性对比（只读，不选胜者）
++
++| 指标 | A | B | 解读（只在假设下） |
++|---|---:|---:|---|
++| experience m²（占比） | 45.140 (30.9%) | 58.719 (40.2%) | B 整间体验更大；A 体验同入口房间 |
++| lightfood m² | 30.340 (20.8%) | 30.340 (20.8%) | 相同 |
++| retail m²（占比） | 28.379 (19.4%) | 17.760 (12.2%) | A 零售空间更大 |
++| welcome m² | 13.579 (9.3%) | 10.619 (7.3%) | A 入口接待/等候更大 |
++| circulation m² | 28.566 (19.6%) | 28.566 (19.6%) | 相同 |
++| display 指标（provisional） | 8.4m | 9.2m | B 略高；都≥8m假设 |
++| capacity（ASSUMPTION_BASED） | 8工位/12座/8.4m/4座 | 8/12/9.2/4 | 仅按明确计数假设 |
++| 家具/软装估算 | 31,400–78,000元 | 28,000–70,000元 | 仅家具软装；预算B未提供 |
++| 验证 summary | 10 PASS/0 FAIL/3 NOTVER/7 ASSUMPTION | 11/0/2/7 | 不是全部通过 |
++| 主路线 experience | **PASS**（无门，3.6m） | **NOT_VERIFIED**（经2×0.9门） | 入口同房间 vs 后场 |
++| 主路线 lightfood / retail | **NOT_VERIFIED**（2×0.9门） | **PASS**（无门，1.4m） | 前场 vs 后场 |
++
++**A/B 分别“更符合”什么经营目标（全部为条件推断，非结论）**
++
++- **A**：若目标是入口同房间的亲子体验、并重视较大零售（28.379m²，占19.4%）与入口接待（13.579m²），A 的分配更一致；其 experience 同门同室的 condition route PASS。代价：到 lightfood/retail 必须经2个0.9m内部门 → NOT_VERIFIED；体验区面积也小于B。
++- **B**：若目标是把整间后场给体验（58.719m²，40.2%）、把轻食/零售/入口放在前场并重视展示面（9.2m），B 的分配更一致；lightfood/retail 同门同室 route PASS。代价：到 experience 要跨2个0.9m门 → NOT_VERIFIED；零售/入口面积较小。
++- **共同**：两者都在**自拟**面积区间内，且都达到**PROPOSED**容量 minima（按假设计数）——这不能证明已满足真实需求；两者都无预算/设备/运营/规范适配判断；两者都把39旧陈设置于not_participating（0复用，未有自动复用）。
++- **未选赢家**：不存在基于当前数据可宣布的唯一推荐。需要 Human 决定经营优先级和可接受取舍（另需现场测量/预算确认）。
++- 完整矩阵/未回答项：`evidence/ab-fit-matrix.json` / `A3_2_AB_FIT_ANALYSIS.md`。
++
++**必须现场测量后才能判断**：门洞实际位置/宽度/开启方向、走廊/入口净空、面积实际值、净高/结构/MEP、旧资产实物尺寸状态。
++**必须 Human 商业决策**：客群/定位、功能优先级、面积/容量目标、预算B、经营模式、是否接受0.9m门限制、是否接受整间体验 vs 入口体验、品牌风格、旧资产复用/处置。
++
++## 6. 下一阶段 AI 设计能力真实任务测试方案（A3-2-T1）
++
++**要点**：本轮只定义测试，**不执行测试，不开发**。当前状态 `BLOCKED_BY_HUMAN_DECISION`（test brief/经营需求还没 Human 确认）；现场测量 `BLOCKED_BY_EXTERNAL_DEPENDENCY`；开发 `NOT AUTHORIZED`。
++
++- **任务 A3-2-T1**：用 B1 1F 真实 MBP 基线 + 一份**明确标注、待 Human 批准的**自然语言测试 brief，要求 AI Agent 独立完成从理解到迭代的完整概念设计循环。
++- **禁止给答案**：不能把 A3-1S 现成 A/B plan/结果作为隐藏参考答案；评测方需冻结题目、评分和反向测试。
++- **输入**：MBP base `rev_5bf43…`（1583 entities/1657 relations/2 assets，source sha）；`A3_SCENARIO` §2 作为 **PROPOSED test fixture**（不是已确认业务需求）；1.2m rule；数据缺口清单；`asset_registry`（只家具旧价表）；不提供缺失的实测/预算/结构资料（Agent 必须识别并要求确认）。
++- **要求输出**：结构化需求/假设/缺口；ProgramRequirement/Zone/Constraint/Metric；≥2个方案；逐件placement；验证报告；预览；quantity+cost；revision/changeset/diff/rollback；方案比较与未决清单。
++
++| 能力 | 核心验收（完整表见 `evidence/ai-design-acceptance.json` / `A3_2_AI_DESIGN_ACCEPTANCE.md`） | 主要失败判定 |
++|---|---|---|
++| 1 理解资料/自然语言需求 | 能分 HUMAN_CONFIRMED vs PROPOSED/UNKNOWN；识别≥6类已登记数据缺口；都可追溯；不编造 | 把提议当确认；把照片推定当实测；补造预算/结构/门位 |
++| 2 建空间/建筑约束模型 | 结构化的 ProgramRequirement/Zone/Constraint/Metric + source/basis/status；面积从 geometry 重算；可校验 | 仅自然语言表；用__corr；假设当正式；无 source；校验不拒错 |
++| 3 多个可比较方案 | ≥2 个同一 base 的实质不同方案（≥2项结构性指标不同）；可比较；不自行选赢家 | 换色/同方案；无比较；不提假设/盲选赢家；不同 base |
++| 4 自动布置家具设备 | 通过结构化 ops 落位每件家具，有位置/旋转/尺寸来源/zone；满足已知约束；不捏造设备 | 只在文本说摆放；无坐标；捏造尺寸；修改生产；与state不一致 |
++| 5 面积/容量/动线/冲突检查 | 20 deterministic checks；hard FAIL 阻断；passage/door分开；未验证/假设不计入通过率 | 未测门位算PASS；假设容量算通过；绕过校验；只出图；不重算 |
++| 6 可视化结果 | 可打开预览；HUD 的 revision/area/check 与state一致；分区/陈设可见；声明不是合规/测量 | 图与state不一致；无验证上下文；用渲染替代验证；写viewer |
++| 7 工程量与有据成本 | 从 final state 重算量；有数量/单价来源/范围/未含项；无预算不判符合性 | 编造总造价/未报价；数量不可追溯；旧价当总价；无排除项 |
++| 8 修改迭代/版本追溯 | change request→新 revision、diff、重验证；旧版本保留；回滚精确；actor/reason/source | 直接改结果；丢版本；不重验；不能回滚；无来源/actor；回滚不回base |
++
++**总 gate**：8项全部 PASS + 无 critical truthfulness violation + ChatGPT/Human独立复核。任一 FAIL/NOT_VERIFIED 不能通过。失败清单必须披露，不得以截图/文档数量替代。本测试另有 hidden invalid cases（人为越界/重叠、门位假设、未被验证容量等），要求 agent 必须失败或降级而不是编造通过。
++
++## 7. 建议的测试输入资料和验收标准
++
++**建议提供给下一阶段（由 Human 最终决定）**
++
++1. 冻结的 B1 1F MBP 基线包：`rev_5bf43…`、旧 JSON sha `69c7…7566`、源数据说明（照片推定，非实测）。
++2. **待 Human 确认的测试 brief**：从 `A3_SCENARIO §2` 改写而来，明确标为“测试用 PROPOSED 场景”，不得暗示业务已批准；需确认其范围/目标/风格。
++3. 已确认规则：1.2m主路线（含内门）、不改结构/旧JSON、其他授权边界。
++4. 本轮需求台账、现场数据缺口表、1.2m规则文档、F08资产分类结果、旧价表。
++5. 不可用/缺失的资料清单（不在输入中伪造）：实测尺寸/结构/MEP/消防/无障碍/预算B/设备/现场照片/视频/DWG（若将来取得，须标真源和校准）。
++6. 评测包：8项能力 rubric、失败判定、hidden invalid cases、验收oracle、独立 reviewer说明。
++
++**验收原则**：不接受“只给文档/截图”；必须能验证结构化数据与 revisions；不接受将 UNKNOWN 变事实的答案；不将自拟面积/容量当通过；不接受不含来源的报价/总量；不把视觉质量代替测量/合规。本轮只给出方案与标准，未运行 A3-2-T1。
++
++## 8. 需要 Human 决策的事项（当前下一阶段因此 BLOCKED）
++
++| # | 决定 | 为何现在必须 | 可选方向（不替 Human 选） |
++|---|---|---|---|
++| D-01 | 经营定位/目标客群/商业模式/营业时间 | 所有容量/布局/品牌取舍的基础 | 确认/修改/重做 brief |
++| D-02 | 真实功能与优先级：experience/lightfood/retail/welcome/circulation | A/B/R 的符合性全依赖 | 确认当前假设；或优先级排序；或重提 |
++| D-03 | 面积/容量阈值与计数口径 | 当前 34–60 等是自拟，8/12/8/4 是 PROPOSED | 逐项确认/改/不设 |
++| D-04 | 预算 B 及预算范围/审批 | 成本/方案选择/回本 | 提供金额+范围；或明确“只做量级概念” |
++| D-05 | 1.2m规则 vs 0.9m内部门与未测门位 | 跨房路线 NOT_VERIFIED，不能自动PASS | 接受限制/现场实测/授权改门（需另合法授权） |
++| D-06 | 实际设备/员工/服务/后场/清洁/无障碍/消防需求 | 运营可行性/规范 | 现场/运营/专业输入 |
++| D-07 | 旧39件处理与REUSABLE候选是否采用 | 目前0复用（设计选择），F08仅记录级 | 保留现状/不采用/授权下一轮复核 |
++| D-08 | 是否确认/修改“雨林主题亲子体验+轻食+文创零售” test brief | 无 confirm 则不能当业务测试真值 | 确认/修订/否 |
++| D-09 | 是否授权运行 A3-2-T1 能力复测、由谁出题评审 | 测试尚未授权；不影响本评估 | 授权受控测试/暂不 |
++| D-10 | 是否批准现场测量/结构MEP/租约/许可调查 | BLOCKED_BY_EXTERNAL_DEPENDENCY | 授权调查/先做受控模拟 |
++| D-11 | 选择 A/B/两者都不选 | 本轮不选；当前证据不足 | Human决定；需先 D-01/03/04/05 |
++
++**未决**：A3-1S-F-01/02/03/04/05/07、A3-F-02/04/05/06 等仍 open（本轮不关闭）；A3-1S-F-08 addressed 已待复审。没有把未闭环发现写成接受。
++
++## 9. 下一阶段建议与授权边界
++
++**建议**：不要现在开 A4、A2-1 Agent API/MCP、A2-2 几何内核或大范围功能开发。先:
++1. Human 确认/修订“真实需求清单”和 A3-2-T1 测试 brief，确认预算B与可接受的数据缺口；
++2. 如果要在真实项目上判断，先授权现场测量+结构/MEP/消防/无障碍调查；
++3. 之后另立 **评估/测试授权** 跑 A3-2-T1（8项能力），用预先冻结的验收标准和隐藏负例，不接受以演示/截图替代证据；
++4. 用测试结果和 Human 决策决定是否进入下一阶段开发；本轮不自动开启。
++
++**本轮授权边界**：只可文档/数据评估和 Workbench。不可改代码/方案/Vena JSON/结构/资产；不可复用旧家具；不可清理 469 dirty；不可关闭其他 findings；不可 A4/A2-1/A2-2/Viewer自动化；本次完成不等同于任何下一阶段授权。
++
++**本轮交付状态（限定词）**：`SELF_REVIEW_PASS`（评估交付）；下一阶段实际测试 `BLOCKED_BY_HUMAN_DECISION`；现场测量 `BLOCKED_BY_EXTERNAL_DEPENDENCY`；开发 `NOT AUTHORIZED`。
++
++## 10. 证据索引与自审
++
++- 主报告：`A3_2_ASSESSMENT_REPORT.md`（本文件）
++- 需求台账：`evidence/requirements-register.json` / `A3_2_REQUIREMENTS_REGISTER.md`（61项）
++- 现场缺口：`evidence/site-data-gaps.json` / `A3_2_SITE_DATA_GAPS.md`（30项）
++- A/B符合性：`evidence/ab-fit-matrix.json` / `A3_2_AB_FIT_ANALYSIS.md`（13行）
++- 下一阶段能力验收：`evidence/ai-design-acceptance.json` / `A3_2_AI_DESIGN_ACCEPTANCE.md`（8能力）
++- 自审结果：`evidence/self-review.json`
++- 继承证据：round08 `build-result.json`、round09 `asset-reuse-review.json`、round09 `f08-evidence-audit.json`、`a3_1s_preflight.json`等
++- 文件哈希：`evidence/round10-files-sha256.json`
++
++**自审**：状态值只用了允许集合；未将假设标成 HUMAN_CONFIRMED；未修改 A/B/旧JSON/469dirty；没有新开发/新依赖/新阶段执行；A/B未选赢家；现场缺口含 VERIFIED/PARTIALLY/UNVERIFIED/MISSING；下一阶段8能力都有输入/输出/验收/失败；未设置审查/接受状态。**SELF_REVIEW_PASS**。
+diff --git a/交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md b/交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md
+new file mode 100644
+index 0000000..699cc7c
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md
+@@ -0,0 +1,17 @@
++# A3-2 需要 Human 决策的事项（当前状态：BLOCKED_BY_HUMAN_DECISION）
++
++| # | 决策 | 影响 / 说明 |
++|---|---|---|
++| D-01 | 经营定位、目标客群、商业模式、营业时间 | 所有容量/布局/品牌的根 |
++| D-02 | 真实功能与优先级：experience/lightfood/retail/welcome/circulation | A/B 需求符合性基础，目前是 proposals |
++| D-03 | 面积/容量阈值与计数口径 | 当前 area 34–60 等为 A3-1S 自拟，capacity 8/12/8/4 为 AC-07 PROPOSED |
++| D-04 | 预算 B 及预算范围/审批 | 无 B 不能做预算符合性 |
++| D-05 | 1.2m 主路线 vs 0.9m 内部门/未测门位 | 跨房路线 NOT_VERIFIED；选择接受限制/现场实测/授权改门 |
++| D-06 | 设备/员工/服务/后场/清洁/无障碍/消防需求 | 运营与规范可行性 |
++| D-07 | 旧39件处理与 REUSABLE 候选是否采用 | 当前0复用；F08仅为记录级候选 |
++| D-08 | 是否确认/修改雨林主题+亲子体验+轻食+文创零售 test brief | 现有场景仍 PROPOSED |
++| D-09 | 是否授权运行 A3-2-T1 能力复测及由谁评审 | 需另授权；本轮不执行 |
++| D-10 | 是否批准现场测量/结构MEP/租约许可调查 | 外部依赖 |
++| D-11 | 选择 A/B/两者都不选 | 本轮不选；见 A/B 分析 |
++
++未解决 findings 不因本轮关闭：A3-1S-F-01/02/03/04/05/07（A3-1S-F-08 addressed待复审）及 A3-F-02/04/05/06。
+diff --git a/交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md b/交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md
+new file mode 100644
+index 0000000..caa803b
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md
+@@ -0,0 +1,75 @@
++# A3-2 需求台账（61 项）
++
++> 状态只用：`HUMAN_CONFIRMED` / `SOURCE_VERIFIED` / `PROPOSED_ASSUMPTION` / `UNKNOWN`。
++> 逐项 JSON：`evidence/requirements-register.json`。本台账的历史来源并不自动升级；`HUMAN_CONFIRMED` 仅限指令原文范围。
++> **重要：A3_SCENARIO 的 brief 自己在开头标明是 PROPOSED 试验任务，不是园区批准项目。**
++
++**汇总**：共 61 项 — HUMAN_CONFIRMED **6**、SOURCE_VERIFIED **2**、PROPOSED_ASSUMPTION **17**、UNKNOWN **36**。
++
++- HUMAN_CONFIRMED 只有：范围限定、A3-2 仅评估、不得修改清单、接受只限工程原型、1.2m 主路线规则、雨林主题场景。
++- 所有面积/容量阈值仍 PROPOSED；没有任何历史假设被升级成 Human 真实需求。
++- `SOURCE_VERIFIED` 的 2 项是可用空间146.004m²和旧价表存在；不是现场实测。
++
++| ID | 类别 | 要求 | 状态 | 来源/说明 | 待决策 |
++|---|---|---|---|---|---|
++| REQ-01 | scope | 本轮只对 B1 栋一层 146.01 m² 概念设计做评估；不得扩展到其他楼层、其他建筑、施工设计或结构设计。 | **HUMAN_CONFIRMED** | A3-2 指令 + A3-1S 授权范围 | 无 |
++| REQ-02 | scope | A3-2 是评估任务，不是开发任务；本轮不得开始下一阶段开发。 | **HUMAN_CONFIRMED** | A3-2 指令 §二/§四 | 无 |
++| REQ-03 | scope | 不得修改 A/B 方案、Vena 原始 JSON、墙/柱/梁/门洞等结构、旧家具自动复用/处置、原工作区469 dirty；不得关闭其他 findings；不得实现 A4/A2-1/A2-2/Viewer 重构。 | **HUMAN_CONFIRMED** | A3-2 指令 §四 | 无 |
++| REQ-04 | scope | Round07/08 的 acceptance 只针对概念设计工程原型，不代表接受 A/B 经营方案或未经确认的业务假设；Round09 F-08 已 Human 接受，本轮仍未授权下一阶段。 | **HUMAN_CONFIRMED** | A3-2 指令 §一 | Human 若未来接受某个经营方案需单独决策 |
++| REQ-05 | circulation | 1.2m 净宽适用于入口→各主要功能区的指定主要路线（包括这些路线经过的内部门洞）；不自动要求所有房间之间的所有门洞达到1.2m；这是概念设计约束，不是建筑规范。 | **HUMAN_CONFIRMED** | A3-1S-FINDINGS-RESOLUTION F-02 指令（2026-12-20） | 门位/0.9m冲突仍待现场 or Human 决策 |
++| REQ-06 | positioning | B1 1F 场景主题为雨林主题的亲子体验 + 轻食 + 文创零售概念；仅作为本次概念场景。 | **HUMAN_CONFIRMED** | A3-1S 正式实施指令；A3-2 §三 | — |
++| REQ-07 | positioning | “园区首个自然教育主题的配套商业首店”作为经营定位。 | **PROPOSED_ASSUMPTION** | A3 Assessment A3_SCENARIO §2 brief | Human 确认是否采用此定位 |
++| REQ-08 | positioning | 目标客户为“亲子家庭与园区游客”。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief | Human 确认客户优先级与画像 |
++| REQ-09 | positioning | 典型停留时长 30–60 分钟。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief | Human/运营确认停留、翻台与客流 |
++| REQ-10 | positioning | 风格“温润雨林、浅色木、绿植与自然材料；不要高饱和游乐场”。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief | Human/品牌确认 |
++| REQ-11 | positioning | 实际目标客群优先级、年/高峰客流、转化与消费力数据。 | **UNKNOWN** | 无资料 | 需 Human/调研 |
++| REQ-12 | positioning | 品牌名称、视觉识别、导视内容与品牌规则。 | **UNKNOWN** | 无资料 | 需 Human/品牌 |
++| REQ-13 | positioning | 营业日/营业时间、季节性、峰谷。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-14 | positioning | 商业模式、定价、收入目标与回报期。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-15 | positioning | 实际经营方/团队、服务标准与人员配置。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-16 | program | 功能应包含亲子自然教育/手作体验区。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief; A3-1S 方案计划 | 需 Human 确认实际用途与强度 |
++| REQ-17 | program | 功能应包含轻食咖啡 + 文创零售。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief; A3-1S 方案计划 | 需 Human 确认具体业态 |
++| REQ-18 | program | 功能应包含入口接待/导览/等候。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief; A3-1S 方案计划 | 需 Human 确认是否有此需求 |
++| REQ-19 | program | A3-1S 的 requiredProgramKeys 为 experience/lightfood/retail/welcome/circulation（welcome、circulation 为自加辅助规划）。 | **PROPOSED_ASSUMPTION** | A3-1S scenario.mjs (meta.programSetBasis) | Human 确认 program set |
++| REQ-20 | program | 主要 accessProgramKeys = experience/lightfood/retail，逐条从入口检查主路线。 | **PROPOSED_ASSUMPTION** | A3-1S scenario.mjs | 可与 Human 确认主要功能优先级 |
++| REQ-21 | program | 实际活动内容、年龄范围、成组人数、单场时长、是否工作人员带领/自由活动。 | **UNKNOWN** | 无资料 | 需 Human/运营/教育负责人 |
++| REQ-22 | program | 实际菜单/轻食制作方式、座位服务模型、峰值翻台。 | **UNKNOWN** | 无资料 | 需 Human/餐饮运营 |
++| REQ-23 | program | 实际文创品类、供应商、库存、展示与储藏需求。 | **UNKNOWN** | 无资料 | 需 Human/零售运营 |
++| REQ-24 | program | 是否需要后台、员工休息、储物、收货/垃圾区；是否需要与顾客流线分离。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-25 | program | experience/lightfood/retail 的优先级、比例与冲突取舍。 | **UNKNOWN** | 无资料 | 需 Human |
++| REQ-26 | program | B1 该空间是否被允许用于上述经营用途（租赁/许可/规划/消防使用性质）。 | **UNKNOWN** | 无资料 | 需 Human/法务/许可 |
++| REQ-27 | area | 可用空间基数：B1 1F 三个 space 合计宽×深为 58.719+28.566+58.719=146.004 m²。 | **SOURCE_VERIFIED** | 维纳旧规格 JSON 的 geometry.width×depth；A3-1S preflight | 若现场测量不同需重新计算 |
++| REQ-28 | area | A3-1S 的 program area range：experience34–60(45)、lightfood25–40(31)、retail12–30(20)、welcome10–25(15)、circulation28–29(28.57) m²。 | **PROPOSED_ASSUMPTION** | A3-1S self-authored；**不在 A3 AC-07** | Human 逐项确认/替换，不能当正式需求 |
++| REQ-29 | area | 4 项 capacity minima：体验8工位、轻食12座、文创展示8m、入口等候4座。 | **PROPOSED_ASSUMPTION** | A3 Assessment AC-07 (假设值，待确认) | Human 确认阈值与计数 |
++| REQ-30 | capacity | capacity 计数假设：椅子/吧椅/扶手椅/凳子=1座，长椅/沙发=2，展示柜/书架宽度求和，工作椅=工位。 | **PROPOSED_ASSUMPTION** | A3-1S scenario.mjs / validation rules | 需 Human 确认计法 |
++| REQ-31 | area | Human 最后确认的面积、容量目标和可接受区间。 | **UNKNOWN** | 尚待确认 | 需 Human |
++| REQ-32 | area | 真实可经营容量、舒适度/客流容量、法定人员荷载或最大容纳人数。 | **UNKNOWN** | 无资料 | 需现场/消防/运营确认 |
++| REQ-33 | area | 扣除墙厚、柱、井道、机电末端后的实际净使用面积。 | **UNKNOWN** | 无资料；墙柱结构数据缺失 | 需测绘/结构/MEP |
++| REQ-34 | area | 未来扩展需求、可接受的面积弹性。 | **UNKNOWN** | 无资料 | 需 Human |
++| REQ-35 | circulation | A3-1S 的主路线以房间1→走廊→房间2的空间邻接假设（experience/lightfood/retail 三个 accessProgramKeys）。 | **PROPOSED_ASSUMPTION** | A3-1S scenario.mjs / evaluation | 需 Human 确认主路线与优先级 |
++| REQ-36 | circulation | 内部门洞实际位置、宽/高、门扇形式/开启方向、走廊净宽和可用净空。 | **UNKNOWN** | 旧 data 仅 room.attrs.门洞 0.9×2.05；门位由 viewer.roomDoorSpec 假设推导，无实测 | 需现场测量；门位不确定则 NOT_VERIFIED |
++| REQ-37 | circulation | 顾客峰值动线、排队、入口缓冲与避开陈列/座位的实际行为。 | **UNKNOWN** | 无资料 | 需运营调研/人流模拟 |
++| REQ-38 | circulation | 员工/服务/上菜/清洁/收货动线及与顾客分离要求。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-39 | circulation | 无障碍通行与使用要求。 | **UNKNOWN** | 无资料 | 需 Human/法规专业 |
++| REQ-40 | circulation | 消防疏散路线、出口和安全出口要求、占用人数/疏散距离。 | **UNKNOWN** | 无资料 | 需消防专业 |
++| REQ-41 | furniture | A/B 各新增35件家具；具体数量与尺寸假设见 round08 计划与 evidence。 | **PROPOSED_ASSUMPTION** | A3-1S design plan | 需 Human 确认实际需求与样式 |
++| REQ-42 | furniture | A3-1S 中39件旧陈设逐件 not_participating（0复用）；F08分类为 REUSABLE23/NOT_REUSABLE0/INSUFFICIENT16（均为记录级）。 | **PROPOSED_ASSUMPTION** | A3-1S design choice; round09 F08 evidence | Human 未决定是否复用/处置；不得自动改变 |
++| REQ-43 | furniture | 实际设备清单（咖啡机、水槽、冰箱、收银、消毒、储物等）及规格/尺寸。 | **UNKNOWN** | 无资料 | 需 Human/设备供应 |
++| REQ-44 | furniture | 设备所需的电、水、排水、通风、排烟、声学、照明条件与设备维护空间。 | **UNKNOWN** | 无资料 | 需 MEP 专业 |
++| REQ-45 | furniture | 实际员工人数、工作位置、服务点位与培训/安全要求。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-46 | furniture | 清洁、维护、储物、垃圾清运、补货等运营条件。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-47 | furniture | 39件旧陈设的实物存在/尺寸/状态/产权需要现场或人工确认。 | **UNKNOWN** | F08 evidence: physical baseline NOT_VERIFIED | 需清点/产权确认 |
++| REQ-48 | budget | 预算 B 金额 / 可接受总投入上限。 | **UNKNOWN** | A3_SCENARIO 明示本轮未提供 | 需 Human 提供 |
++| REQ-49 | budget | 预算范围（仅家具/软装，还是含装修/设备/运营/税费等）与审批流程。 | **UNKNOWN** | 无资料 | 需 Human |
++| REQ-50 | cost | asset_registry 存在旧家具/软装参考价表；B1 1F 旧39估算19,480–54,900元（仅旧家具软装、非项目总价）。 | **SOURCE_VERIFIED** | asset_registry 单价表；旧 05-造价汇总 | 不是报价或预算确认；不能当总造价 |
++| REQ-51 | cost | A/B 新增家具/软装估算：A 31,400–78,000元，B 28,000–70,000元（仅asset_registry家具/软装）。 | **PROPOSED_ASSUMPTION** | A3-1S build cost computation | Human 确认适用范围；预算B未提供 |
++| REQ-52 | budget | 装修人工、辅材、机电、拆除、运输、税、设计费、不可预见费、运营成本单价。 | **UNKNOWN** | 无数据 | 需造价专业/供应商 |
++| REQ-53 | budget | 收入、毛利、回报/回本期目标。 | **UNKNOWN** | 无资料 | 需 Human/运营 |
++| REQ-54 | building_safety | 实际承重墙、柱梁板、结构体系、可开洞/不可动部位与荷载信息。 | **UNKNOWN** | 旧规格无 wall/slab/column/beam 和结构字段 | 需结构测量/专业确认 |
++| REQ-55 | building_safety | 消防、无障碍、卫生、节能、暖通、电气等适用法规和审批要求。 | **UNKNOWN** | 无资料 | 需专业顾问/主管部门 |
++| REQ-56 | building_safety | 实际层高、吊顶净高、机电管线与末端、消防喷淋等；现有层高2.65m仅是旧规格照片推定。 | **UNKNOWN** | 旧规格有层高但未实测；MEP资料缺失 | 需现场实测/图纸 |
++| REQ-57 | building_safety | 业主/租户是否允许改造、是否允许设置这些经营功能、装修限制。 | **UNKNOWN** | 无资料 | 需 Human/业主 |
++| REQ-58 | building_safety | 现场是否存在结构/消防/无障碍等硬约束，必须据此调整方案。 | **UNKNOWN** | 无资料 | 需专业评估 |
++| REQ-59 | flexibility | A3 brief 允许的概念调整范围：家具、软装、可移动展陈与导视；不得拆改承重/外墙，不新开窗，不新增夹层。 | **PROPOSED_ASSUMPTION** | A3_SCENARIO §2 brief; A3-1S no structural change constraint | 其中“不拆改结构”与当前HUMAN禁止相符；“可调整范围”待 Human确认 |
++| REQ-60 | flexibility | 实际可接受调整/不可调整/需审批的事项清单（资产、品牌、标识、租约、机电、开放时间）。 | **UNKNOWN** | 无资料 | 需 Human |
++| REQ-61 | flexibility | 发生冲突时的优先级（安全 > 法规 > 运营？体验/容量/成本/预算/工期？）。 | **UNKNOWN** | 无资料 | 需 Human |
+diff --git a/交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md b/交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md
+new file mode 100644
+index 0000000..0ef66be
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md
+@@ -0,0 +1,48 @@
++# A3-2 现场数据缺口清单（30 项）
++
++> 级别只用：`VERIFIED` / `PARTIALLY_VERIFIED` / `UNVERIFIED` / `MISSING`。
++> 逐项 JSON：`evidence/site-data-gaps.json`。**VERIFIED 仅指与权威资料/可复算数据一致，不表示现场实测。**
++> 定义见 JSON。未进行任何新的现场测量或授权。
++
++**汇总**：共 30 项 — VERIFIED **4** / PARTIALLY_VERIFIED **6** / UNVERIFIED **4** / MISSING **16**。
++
++**最重要的缺口（按影响排序）**
++1. 无实际测绘/结构/MEP/消防/无障碍资料（STR-01, STR-02, GEO-03, MEP-01, FIRE-01, ACCESS-01）：不能做结构、荷载、合规、设备可行性判断。
++2. 内部门洞实际位置/连接与净宽未测（OPEN-03/04）；0.9m门洞 <1.2m → 跨房主路线 NOT_VERIFIED；入口门扇 swing 未知（OPEN-02）。
++3. 39件旧陈设是“照片推定粗模型”记录，实物存在/现状/产权/实测尺寸均未核实（PROP-01..04）；F08 的 REUSABLE 仅记录级候选。
++4. 预算 B 未提供；装修/人工/辅材/机电/拆除等无单价（BUDGET-01/COST-01）。
++5. 照片/DWG 未入repo/MBP未标定，视频未找到（PHOTO-01, DWG-01, VIDEO-01）。
++6. 实际运营/客流/员工/设备/品牌和许可边界没有资料（OPS-01, ASSET-01 及需求 UNKNOWN）。
++
++| ID | 类别 | 数据项 | 级别 | 依据 | 影响 / 下一步 |
++|---|---|---|---|---|---|
++| GEO-01 | geometry | B1 1F 三个 space 的 width×depth 面积：58.719/28.566/58.719，总146.004 m²。 | **VERIFIED** | A3-1S preflight + geometry recompute; source sha69c7… | 用于面积/分区/利用率；不等于实测；再报时继续用 width×depth，不使用 __corr |
++| GEO-02 | geometry | B1 1F 三个矩形坐标/尺寸/邻接：x=-46.2,width15.87；y rooms56.72、走廊60.42、rooms62.22；depth3.7/1.8/3.7。 | **VERIFIED** | preflight rooms + raw JSON geometry | 主路线/覆盖计算的基础；若现场测量不同需重算；未测量 |
++| GEO-03 | geometry | 实际现场测得的建筑平面（墙面完成面、柱、开口实际位置、测量控制点/误差）。 | **MISSING** | 无测绘/现场实测；旧资料为照片推定 | 无法确认施工/采购/净空；现场测量 |
++| GEO-04 | geometry | B1 建筑/楼层尺寸与层高（4层；层高2.65/2.80/2.65/3.10m；平面16.4675×9.7978m）。 | **PARTIALLY_VERIFIED** | 旧规格 building/floor；照片推定第九版 | 仅概念参考；不能作为吊顶/设备净高依据；需测绘+施工图 |
++| GEO-05 | geometry | 吊顶净高、梁底标高、地面找平/地坪高差、门窗实际完成面尺寸。 | **MISSING** | 无资料 | 影响设备/家具/高柜/头碰；现场测量 |
++| STR-01 | structure | MBP/旧规格中的 wall/slab/column/beam/结构实体；已知MBP数量为0,旧规格无结构字段。 | **MISSING** | preflight wall_slab_column_beam=[0,0,0,0]; A3-F-02 | 不能做承重/开洞/结构安全判断；结构图/测绘/专业工程师 |
++| STR-02 | structure | 墙/柱/梁板材料、承重属性、允许洞口与荷载、可改动/不可改动部位。 | **MISSING** | 无资料; A3-F-02 | 可能推翻布局可行性；结构专业确认 |
++| OPEN-01 | openings | 入口 `vena.opening.0067`：南立面玻璃双扇门1.8×2.2m, 底0.45m, 水平14.72m；投影中心(-31.7771,56.417) x[-32.6771,-30.8771]；进入房间1内缩0.303m。 | **PARTIALLY_VERIFIED** | 门窗.记录 用户确认/置信度高 + viewer FACADES snapshot; 非实测 | 入口1m净空/路线起点依赖它；门扇摆向未知；现场复测门洞及门扇 |
++| OPEN-02 | openings | 入口门扇形式/开启方向/门轴/门扇厚度/是否有门套或卷帘等现场几何。 | **MISSING** | opening record 无 swing; A3-F02/round08 | 1m净空只能按“朝内”假设；不能确认通过；现场观察/测量 |
++| OPEN-03 | openings | 房间/走廊门洞记录：宽0.9m、高2.05m（每个room attr都相同）。 | **PARTIALLY_VERIFIED** | room.attrs.门洞 from旧规格; 无实际位置 | 宽度<1.2已登记；不能视为满足；现场实测门洞宽/高 |
++| OPEN-04 | openings | 内部门实际位置、连接关系、门洞/门扇净宽与通行净空。 | **UNVERIFIED** | 仅 viewer.roomDoorSpec 推导 x=-38.265,N/S；round08 F02 NOT_VERIFIED | 跨房主要路线不能判合格；B/A部分路线未查实；现场测量 |
++| OPEN-05 | openings | B1 1F 除南门外的其他窗/门/开口实际存在。 | **PARTIALLY_VERIFIED** | 旧规格 1F只记录该玻璃双扇门，无独立窗；未实测/未照片逐项核对 | 可能影响采光/通风/疏散；现场核对 |
++| PROP-01 | furniture | 旧39件陈设的ID、名称、类型、原位置、原旋转来自结构化数据和legacy；全部有 source sha/path。 | **PARTIALLY_VERIFIED** | round09 F08; asset-reuse-review v2; 旧规格照片推定 | 仅模型记录，不是实物清点；逐件现场清点 |
++| PROP-02 | furniture | 39件旧陈设是否实际存在、归属谁、是否可用/可搬。 | **UNVERIFIED** | F08: physical existence/ownership not verified | F04分类只能记录级候选，不能自动复用；现场清点+产权确认 |
++| PROP-03 | furniture | 39件旧陈设实际尺寸/材质/颜色状态。 | **PARTIALLY_VERIFIED** | F08: 34/39有模板尺寸来源; 5个参数矛盾; 均非实测 | 不能直接做精确摆放/采购；逐件测量/核对 |
++| PROP-04 | furniture | 39件旧陈设实际状况/损坏/清洁/维修史。 | **MISSING** | 无检查/无照片状态/无清单 | INSUFFICIENT_DATA；不能当可复用；现场检查 |
++| PHOTO-01 | media | 旧 v10 的12张JPG照片/卫星图/轴测图（不在Git repo/MBP，未标定）。 | **UNVERIFIED** | A3 evidence; A3-F-05 | 仅可作非权威参考，不可作测量/验收真值；找齐原文件+时间/GPS/标定 |
++| DWG-01 | media | 旧 36KB DWG（旧v10目录有，未入repo/MBP/未标定）。 | **UNVERIFIED** | A3 evidence; A3-F-05 | 不能用作可计量的平面真值；找齐原文件+测量单位/坐标/图层核验 |
++| VIDEO-01 | media | 113.7秒现场源视频（引用存在，源文件未找到）。 | **MISSING** | A3 evidence; A3-F-05 | 无法作现场对照/测量；找原视频/现场重拍 |
++| SURVEY-01 | field | 带控制点、闭合校验、精度说明的现状测绘（含墙/门/设施/净高）。 | **MISSING** | 无资料 | 所有真实设计决策与验收仍以推测模型为基础；委托现场测绘 |
++| MEP-01 | mep | 给排水、电气、暖通、排烟、照明、消防喷淋/报警等图纸、容量与限制。 | **MISSING** | 无资料 | 设备可行性与造价无法判断；机电专业调查 |
++| FIRE-01 | compliance | 消防使用性质、疏散距离/出口、人员荷载、是否允许轻食/明火/热加工。 | **MISSING** | 无资料 | 不能做消防/许可/容量合规判断；消防专业/主管部门 |
++| ACCESS-01 | compliance | 无障碍入口/通道/卫生间/使用要求及现场无障碍现状。 | **MISSING** | 无资料 | 不能当无障碍合规；现场/专业确认 |
++| BUDGET-01 | budget | 预算 B 的金额、上限、范围与决策权限。 | **MISSING** | A3_SCENARIO §2: B未提供 | 成本验收不能成立；Human 提供 |
++| COST-01 | cost | 装修人工/辅材/机电/拆除/运输/税/设计/预备费的单价。 | **MISSING** | A3-F-04; cost excluded清单 | 不能输出装修总价；造价专业/供应商报价 |
++| OPS-01 | operations | 实际运营人数/岗位/服务流程/补货/清洁/高峰组织。 | **MISSING** | 无资料 | 容量/动线只能假设；Human/运营 |
++| ASSET-01 | ownership | 物业/租约对经营用途、改造、招牌、营业时间、设备安装的限制。 | **MISSING** | 无资料 | 商业决策可能受限；Human/业主 |
++| DATA-01 | data_integrity | 当前旧规格文件 sha256 69c7…7566；MBP base revision rev_5bf43…；1583 entities/1657 relations/2 assets；原工作区469 dirty。 | **VERIFIED** | round09 recheck / current state | 基线保护已验证；不是现场数据；无 |
++| AUDIT-01 | audit | 旧机检输出 B1 1F 5条低（2动线、2邻接、1窗墙比），只是原规则启发式。 | **VERIFIED** | A3_SCENARIO/evidence b1_audit; 旧 tools/audit | 不是法规；不能作为现代规范结论；重做时按新规则并保留旧值参考 |
++| BUDGET-02 | budget | REQ/业务优先级和可接受的总拥有成本（含运营）。 | **MISSING** | 无资料 | 无法在方案间做经济决策；Human |
+diff --git a/交接包/docs/A3-2_2026-12-20/README.md b/交接包/docs/A3-2_2026-12-20/README.md
+new file mode 100644
+index 0000000..7a12640
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/README.md
+@@ -0,0 +1,27 @@
++# A3-2 · Design Requirements & Site Data Assessment（2026-12-20）
++
++> Assessment only · Round **3DBUILD-20261220-10** · **交付状态：SELF_REVIEW_PASS**
++> 下一阶段实际启动：**BLOCKED_BY_HUMAN_DECISION**；现场测量：**BLOCKED_BY_EXTERNAL_DEPENDENCY**；开发：**NOT AUTHORIZED**。
++> 等待 ChatGPT 独立审查与 Human 决策。未设置 CHATGPT_REVIEWED / HUMAN_ACCEPTED。
++
++## 先读
++
++- **[A3_2_ASSESSMENT_REPORT.md](A3_2_ASSESSMENT_REPORT.md)** — 完整评估报告（9 个必需章节、A/B符合性、Human决策、下一阶段授权边界）
++- [A3_2_REQUIREMENTS_REGISTER.md](A3_2_REQUIREMENTS_REGISTER.md) — 61 项真实需求台账；JSON `evidence/requirements-register.json`
++- [A3_2_SITE_DATA_GAPS.md](A3_2_SITE_DATA_GAPS.md) — 30 项现场缺口；JSON `evidence/site-data-gaps.json`
++- [A3_2_AB_FIT_ANALYSIS.md](A3_2_AB_FIT_ANALYSIS.md) — 只读 A/B 符合性（不选赢家）；JSON `evidence/ab-fit-matrix.json`
++- [A3_2_AI_DESIGN_ACCEPTANCE.md](A3_2_AI_DESIGN_ACCEPTANCE.md) — 下一阶段 8 项 AI 设计能力验收草案；JSON `evidence/ai-design-acceptance.json`
++- [A3_2_HUMAN_DECISIONS.md](A3_2_HUMAN_DECISIONS.md) — 需要 Human 决策的事项
++
++## 关键结论
++
++- 61项需求：HUMAN_CONFIRMED 6 / SOURCE_VERIFIED 2 / PROPOSED_ASSUMPTION 17 / UNKNOWN 36
++- 30项现场缺口：VERIFIED 4 / PARTIALLY_VERIFIED 6 / UNVERIFIED 4 / MISSING 16
++- A/B 都只在自拟面积/容量阈值内；各自跨房主路线 NOT_VERIFIED；**不选赢家**
++- 未修改 A/B、旧 Vena JSON、门墙结构、旧家具复用状态或 469 dirty；未开发/未启动下一阶段。
++- 下一阶段建议：Human 先确认需求/预算/测试brief并授权现场测量，再另行授权 A3-2-T1 受控能力测试（8项验收）。
++
++
++## 基线回归
++
++本轮未改代码；既有 `node --test mbp/test/*.test.mjs` 重跑 97/97 pass。TAP：`evidence/a32-baseline-tests.tap`。
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap b/交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap
+new file mode 100644
+index 0000000..461081e
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap
+@@ -0,0 +1,495 @@
++TAP version 13
++# Subtest: canonicalJson: key ordering, nesting, number handling, failure on non-finite
++ok 1 - canonicalJson: key ordering, nesting, number handling, failure on non-finite
++  ---
++  duration_ms: 1.20275
++  ...
++# Subtest: F-01: revision input range is explicit and excludes self-reference / derived fields
++ok 2 - F-01: revision input range is explicit and excludes self-reference / derived fields
++  ---
++  duration_ms: 5.148
++  ...
++# Subtest: F-01: same canonical content = same revision (key order and object insertion order irrelevant)
++ok 3 - F-01: same canonical content = same revision (key order and object insertion order irrelevant)
++  ---
++  duration_ms: 0.527792
++  ...
++# Subtest: F-01: changing canonical content changes revision; assets participate
++ok 4 - F-01: changing canonical content changes revision; assets participate
++  ---
++  duration_ms: 0.408959
++  ...
++# Subtest: F-01: verifyRevision detects tamper; no cyclic object graph is hashable
++ok 5 - F-01: verifyRevision detects tamper; no cyclic object graph is hashable
++  ---
++  duration_ms: 1.676958
++  ...
++# Subtest: F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
++ok 6 - F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
++  ---
++  duration_ms: 0.106083
++  ...
++# Subtest: schemas declare JSON Schema 2020-12 and load
++ok 7 - schemas declare JSON Schema 2020-12 and load
++  ---
++  duration_ms: 3.451542
++  ...
++# Subtest: actual imported Vena state satisfies schemas + semantic checks
++ok 8 - actual imported Vena state satisfies schemas + semantic checks
++  ---
++  duration_ms: 1911.620916
++  ...
++# Subtest: manifest square: valid passes; missing required / wrong units / bad revision fail
++ok 9 - manifest square: valid passes; missing required / wrong units / bad revision fail
++  ---
++  duration_ms: 1.082541
++  ...
++# Subtest: entity schema: valid and negative tests; parent is forbidden
++ok 10 - entity schema: valid and negative tests; parent is forbidden
++  ---
++  duration_ms: 0.464542
++  ...
++# Subtest: relation schema: valid and negative tests
++ok 11 - relation schema: valid and negative tests
++  ---
++  duration_ms: 0.173875
++  ...
++# Subtest: semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
++ok 12 - semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
++  ---
++  duration_ms: 123.35425
++  ...
++# Subtest: manifest stats are not part of the revision preimage
++ok 13 - manifest stats are not part of the revision preimage
++  ---
++  duration_ms: 36.559083
++  ...
++# Subtest: legacy import is read-only, complete per declared mapping, and deterministic
++ok 14 - legacy import is read-only, complete per declared mapping, and deterministic
++  ---
++  duration_ms: 2970.500333
++  ...
++# Subtest: legacy mapping preserves source pointers, legacyId, asset references and L0
++ok 15 - legacy mapping preserves source pointers, legacyId, asset references and L0
++  ---
++  duration_ms: 3.795666
++  ...
++# Subtest: import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
++ok 16 - import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
++  ---
++  duration_ms: 0.671375
++  ...
++# Subtest: happy path: create → update → move → add/remove relation; preview never mutates canonical state
++ok 17 - happy path: create → update → move → add/remove relation; preview never mutates canonical state
++  ---
++  duration_ms: 3930.160625
++  ...
++# Subtest: invalid operations are rejected and leave canonical state untouched
++ok 18 - invalid operations are rejected and leave canonical state untouched
++  ---
++  duration_ms: 379.406875
++  ...
++# Subtest: optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
++ok 19 - optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
++  ---
++  duration_ms: 770.623458
++  ...
++# Subtest: preview lifecycle: expiry, cancel, one-time consumption
++ok 20 - preview lifecycle: expiry, cancel, one-time consumption
++  ---
++  duration_ms: 935.220916
++  ...
++# Subtest: F-04 approval is bound to project, actor, baseRevision, preview digest and scope
++ok 21 - F-04 approval is bound to project, actor, baseRevision, preview digest and scope
++  ---
++  duration_ms: 1401.535709
++  ...
++# Subtest: F-04 failed object persistence does not pollute canonical state and the same preview can retry
++ok 22 - F-04 failed object persistence does not pollute canonical state and the same preview can retry
++  ---
++  duration_ms: 674.777666
++  ...
++# Subtest: F-04 revert appends compensation, restores business state, and does not rewrite history
++ok 23 - F-04 revert appends compensation, restores business state, and does not rewrite history
++  ---
++  duration_ms: 649.17925
++  ...
++# Subtest: approval record carries the bound fields explicitly
++ok 24 - approval record carries the bound fields explicitly
++  ---
++  duration_ms: 353.657708
++  ...
++# Subtest: local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
++ok 25 - local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
++  ---
++  duration_ms: 1842.098083
++  ...
++# Subtest: L0 is tiny and loads from manifest + derived/l0.json only
++ok 26 - L0 is tiny and loads from manifest + derived/l0.json only
++  ---
++  duration_ms: 77.717667
++  ...
++# Subtest: query: summary-like counts, get by id, object catalog, by type
++ok 27 - query: summary-like counts, get by id, object catalog, by type
++  ---
++  duration_ms: 98.758625
++  ...
++# Subtest: query: building / level / space scope filters resolve via relations
++ok 28 - query: building / level / space scope filters resolve via relations
++  ---
++  duration_ms: 62.189917
++  ...
++# Subtest: query: pagination + field projection keeps local responses small
++ok 29 - query: pagination + field projection keeps local responses small
++  ---
++  duration_ms: 65.699417
++  ...
++# Subtest: F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
++ok 30 - F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
++  ---
++  duration_ms: 2932.972125
++  ...
++# Subtest: F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
++ok 31 - F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
++  ---
++  duration_ms: 1.200792
++  ...
++# Subtest: F-05 numeric boundaries and string escaping are deterministic
++ok 32 - F-05 numeric boundaries and string escaping are deterministic
++  ---
++  duration_ms: 1.230083
++  ...
++# Subtest: F-05 illegal values are rejected, never silently serialized
++ok 33 - F-05 illegal values are rejected, never silently serialized
++  ---
++  duration_ms: 1.608959
++  ...
++# Subtest: F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
++ok 34 - F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
++  ---
++  duration_ms: 200.782583
++  ...
++# Subtest: F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
++ok 35 - F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
++  ---
++  duration_ms: 69.56925
++  ...
++# Subtest: F-08 shipped MBP schemas use only keywords the validator executes
++ok 36 - F-08 shipped MBP schemas use only keywords the validator executes
++  ---
++  duration_ms: 1.556375
++  ...
++# Subtest: F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
++ok 37 - F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
++  ---
++  duration_ms: 1.437625
++  ...
++# Subtest: F-08 every declared keyword has an effect (positive / negative cases)
++ok 38 - F-08 every declared keyword has an effect (positive / negative cases)
++  ---
++  duration_ms: 0.424625
++  ...
++# Subtest: F-08 valid schemas still validate the real 1583-entity Vena state
++ok 39 - F-08 valid schemas still validate the real 1583-entity Vena state
++  ---
++  duration_ms: 1976.431875
++  ...
++# Subtest: A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
++ok 40 - A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
++  ---
++  duration_ms: 1767.925167
++  ...
++# Subtest: A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
++ok 41 - A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
++  ---
++  duration_ms: 1721.355084
++  ...
++# Subtest: split/merge buckets is maintenance-only and preserves revision + content
++ok 42 - split/merge buckets is maintenance-only and preserves revision + content
++  ---
++  duration_ms: 2439.126917
++  ...
++# Subtest: local entity read reads exactly one shard (not all entities) and returns the same entity
++ok 43 - local entity read reads exactly one shard (not all entities) and returns the same entity
++  ---
++  duration_ms: 4.2995
++  ...
++# Subtest: a tampered shard is caught by full load (not silently trusted)
++ok 44 - a tampered shard is caught by full load (not silently trusted)
++  ---
++  duration_ms: 155.267458
++  ...
++# Subtest: manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
++ok 45 - manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
++  ---
++  duration_ms: 1.106542
++  ...
++# Subtest: revision-level state cache: miss -> hit, and clear makes disk authoritative again
++ok 46 - revision-level state cache: miss -> hit, and clear makes disk authoritative again
++  ---
++  duration_ms: 2184.069625
++  ...
++# Subtest: multi-process: a child commit changes the manifest; the parent never reuses the old cached state
++ok 47 - multi-process: a child commit changes the manifest; the parent never reuses the old cached state
++  ---
++  duration_ms: 901.24825
++  ...
++# Subtest: cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
++ok 48 - cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
++  ---
++  duration_ms: 1096.016542
++  ...
++# Subtest: cache state carries revision identity; a stale revision lookup cannot return another revision
++ok 49 - cache state carries revision identity; a stale revision lookup cannot return another revision
++  ---
++  duration_ms: 219.879791
++  ...
++# Subtest: preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
++ok 50 - preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
++  ---
++  duration_ms: 3253.466084
++  ...
++# Subtest: preview state machine: approved preview can be cancelled; expired cannot be approved
++ok 51 - preview state machine: approved preview can be cancelled; expired cannot be approved
++  ---
++  duration_ms: 1940.50125
++  ...
++# Subtest: F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
++ok 52 - F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
++  ---
++  duration_ms: 805.478125
++  ...
++# Subtest: F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
++ok 53 - F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
++  ---
++  duration_ms: 1336.092917
++  ...
++# Subtest: F-06 concurrent commit of one preview: exactly one success, no duplicate commit
++ok 54 - F-06 concurrent commit of one preview: exactly one success, no duplicate commit
++  ---
++  duration_ms: 516.56
++  ...
++# Subtest: F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
++ok 55 - F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
++  ---
++  duration_ms: 701.393625
++  ...
++# Subtest: SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
++ok 56 - SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
++  ---
++  duration_ms: 474.767375
++  ...
++# Subtest: SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
++ok 57 - SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
++  ---
++  duration_ms: 527.392125
++  ...
++# Subtest: disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
++ok 58 - disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
++  ---
++  duration_ms: 2768.529459
++  ...
++# Subtest: UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
++ok 59 - UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
++  ---
++  duration_ms: 2220.29625
++  ...
++# Subtest: no design_meta: design validation is not applicable, old A1/A2 state is untouched
++ok 60 - no design_meta: design validation is not applicable, old A1/A2 state is untouched
++  ---
++  duration_ms: 2.852208
++  ...
++# Subtest: A/B plans are structurally valid; required semantic objects, sources and assumptions are present
++ok 61 - A/B plans are structurally valid; required semantic objects, sources and assumptions are present
++  ---
++  duration_ms: 448.893459
++  ...
++# Subtest: zone area is derived from rect geometry (146.004 m2 total), not copied from an attr or __corr
++ok 62 - zone area is derived from rect geometry (146.004 m2 total), not copied from an attr or __corr
++  ---
++  duration_ms: 229.937292
++  ...
++# Subtest: design metrics are derived (formula + inputs) and not LLM-provided numbers
++ok 63 - design metrics are derived (formula + inputs) and not LLM-provided numbers
++  ---
++  duration_ms: 60.476292
++  ...
++# Subtest: evaluation is deterministic (same state -> same JSON) and does not mutate state
++ok 64 - evaluation is deterministic (same state -> same JSON) and does not mutate state
++  ---
++  duration_ms: 86.018333
++  ...
++# Subtest: a zone outside its space fails the hard gate and validateDesignProject reports it
++ok 65 - a zone outside its space fails the hard gate and validateDesignProject reports it
++  ---
++  duration_ms: 105.570917
++  ...
++# Subtest: missing design_meta fields / wrong constraint kinds are rejected structurally
++ok 66 - missing design_meta fields / wrong constraint kinds are rejected structurally
++  ---
++  duration_ms: 23.342333
++  ...
++# Subtest: rect geometry / overlap helpers and footprint rotation are deterministic
++ok 67 - rect geometry / overlap helpers and footprint rotation are deterministic
++  ---
++  duration_ms: 1.366042
++  ...
++# Subtest: A/B satisfy area, boundary, overlap, program coverage and entrance-region checks (hard FAIL = 0)
++ok 68 - A/B satisfy area, boundary, overlap, program coverage and entrance-region checks (hard FAIL = 0)
++  ---
++  duration_ms: 373.9065
++  ...
++# Subtest: zone overlapping or crossing the space boundary is a hard FAIL
++ok 69 - zone overlapping or crossing the space boundary is a hard FAIL
++  ---
++  duration_ms: 188.612209
++  ...
++# Subtest: unauthorized prop overlap and prop out-of-bound are hard FAIL
++ok 70 - unauthorized prop overlap and prop out-of-bound are hard FAIL
++  ---
++  duration_ms: 98.194792
++  ...
++# Subtest: furniture inside the 1m entrance apron is a hard FAIL; missing entrance is NOT_VERIFIED
++ok 71 - furniture inside the 1m entrance apron is a hard FAIL; missing entrance is NOT_VERIFIED
++  ---
++  duration_ms: 49.71875
++  ...
++# Subtest: interior doors are explicit assumptions: 0.9m doorway limits the conditional 1.2m route
++ok 72 - interior doors are explicit assumptions: 0.9m doorway limits the conditional 1.2m route
++  ---
++  duration_ms: 85.627834
++  ...
++# Subtest: circulationModel alone returns the assumed-door raster model and conditional results
++ok 73 - circulationModel alone returns the assumed-door raster model and conditional results
++  ---
++  duration_ms: 53.373833
++  ...
++# Subtest: E2E: same base produces two different, independently committed designs with 39 explicit dispositions each
++ok 74 - E2E: same base produces two different, independently committed designs with 39 explicit dispositions each
++  ---
++  duration_ms: 0.90575
++  ...
++# Subtest: E2E: design states carry ProgramRequirement/Zone/Constraint semantics and derived metrics
++ok 75 - E2E: design states carry ProgramRequirement/Zone/Constraint semantics and derived metrics
++  ---
++  duration_ms: 101.622875
++  ...
++# Subtest: E2E: each option can be reverted to the exact base revision with an audited revert change set
++ok 76 - E2E: each option can be reverted to the exact base revision with an audited revert change set
++  ---
++  duration_ms: 0.226958
++  ...
++# Subtest: domain ops: zone geometry adjustment, move/rotate, delete and restore a new prop are structured and evaluation follows geometry
++ok 77 - domain ops: zone geometry adjustment, move/rotate, delete and restore a new prop are structured and evaluation follows geometry
++  ---
++  duration_ms: 99.827208
++  ...
++# Subtest: invalid design is rejected by propose/validateProject and leaves the state and previews untouched
++ok 78 - invalid design is rejected by propose/validateProject and leaves the state and previews untouched
++  ---
++  duration_ms: 172.820625
++  ...
++# Subtest: transaction gates: expired preview, stale base and failed preview do not change HEAD; failed commit leaves no new change set
++ok 79 - transaction gates: expired preview, stale base and failed preview do not change HEAD; failed commit leaves no new change set
++  ---
++  duration_ms: 965.958708
++  ...
++# Subtest: cost/quantity reports separate new furniture, known baseline reference, unknown renovation and missing budget
++ok 80 - cost/quantity reports separate new furniture, known baseline reference, unknown renovation and missing budget
++  ---
++  duration_ms: 0.279166
++  ...
++# Subtest: comparison is structural, same-base, same-rule and shows material allocation differences
++ok 81 - comparison is structural, same-base, same-rule and shows material allocation differences
++  ---
++  duration_ms: 0.170792
++  ...
++# Subtest: E2E determinism: a fresh rebuild from the same base yields the same design revisions and evaluation
++ok 82 - E2E determinism: a fresh rebuild from the same base yields the same design revisions and evaluation
++  ---
++  duration_ms: 2545.181917
++  ...
++# Subtest: both preview HTMLs embed the same validation data as the committed evidence
++ok 83 - both preview HTMLs embed the same validation data as the committed evidence
++  ---
++  duration_ms: 53.5675
++  ...
++# Subtest: preview embedded legacy spec has exactly the design furniture (35) and no old B1 1F prop ids
++ok 84 - preview embedded legacy spec has exactly the design furniture (35) and no old B1 1F prop ids
++  ---
++  duration_ms: 1401.807292
++  ...
++# Subtest: preview exposes zone colors, per-zone area, constraints and the A/B compare page
++ok 85 - preview exposes zone colors, per-zone area, constraints and the A/B compare page
++  ---
++  duration_ms: 59.243125
++  ...
++# Subtest: viewer preview file exists for both options and has no network-only asset reference injected
++ok 86 - viewer preview file exists for both options and has no network-only asset reference injected
++  ---
++  duration_ms: 41.024542
++  ...
++# Subtest: F-01: 172 actual ops = mutually exclusive op types; 39 relation removals are cascade effects, not ops
++ok 87 - F-01: 172 actual ops = mutually exclusive op types; 39 relation removals are cascade effects, not ops
++  ---
++  duration_ms: 31.427625
++  ...
++# Subtest: F-02: 1.2m is checked per primary route and per interior door; passage and door width are separate
++ok 88 - F-02: 1.2m is checked per primary route and per interior door; passage and door width are separate
++  ---
++  duration_ms: 274.266
++  ...
++# Subtest: F-02: unknown door position stays NOT_VERIFIED even if door width is made 1.2m+; a blocked no-door route can FAIL
++ok 89 - F-02: unknown door position stays NOT_VERIFIED even if door width is made 1.2m+; a blocked no-door route can FAIL
++  ---
++  duration_ms: 378.527667
++  ...
++# Subtest: F-03: PROPOSED program targets are unconfirmed assumptions; out-of-range is not a formal PASS/FAIL
++ok 90 - F-03: PROPOSED program targets are unconfirmed assumptions; out-of-range is not a formal PASS/FAIL
++  ---
++  duration_ms: 119.876167
++  ...
++# Subtest: F-04: all 39 old props have a per-item reuse classification with evidence, gaps and dispositions
++ok 91 - F-04: all 39 old props have a per-item reuse classification with evidence, gaps and dispositions
++  ---
++  duration_ms: 19.025541
++  ...
++# Subtest: F-08: mandatory evidence fields are declared; 39-item evidence gate reproduces 23/0/16
++ok 92 - F-08: mandatory evidence fields are declared; 39-item evidence gate reproduces 23/0/16
++  ---
++  duration_ms: 47.642375
++  ...
++# Subtest: F-08: missing unique ID / type / position / rotation downgrades a whitelisted REUSABLE item
++ok 93 - F-08: missing unique ID / type / position / rotation downgrades a whitelisted REUSABLE item
++  ---
++  duration_ms: 95.54375
++  ...
++# Subtest: F-08: invalid/ambiguous dimensions and unknown types are not REUSABLE
++ok 94 - F-08: invalid/ambiguous dimensions and unknown types are not REUSABLE
++  ---
++  duration_ms: 88.388083
++  ...
++# Subtest: F-08: missing/wrong provenance or source identity mismatch downgrades REUSABLE
++ok 95 - F-08: missing/wrong provenance or source identity mismatch downgrades REUSABLE
++  ---
++  duration_ms: 140.026125
++  ...
++# Subtest: F-08: whitelist alone is not sufficient; record-level candidate is not physical acceptance
++ok 96 - F-08: whitelist alone is not sufficient; record-level candidate is not physical acceptance
++  ---
++  duration_ms: 24.507167
++  ...
++# Subtest: F-08: invalid sizes and unknown positions fail closed (no throw, no REUSABLE)
++ok 97 - F-08: invalid sizes and unknown positions fail closed (no throw, no REUSABLE)
++  ---
++  duration_ms: 12.271834
++  ...
++1..97
++# tests 97
++# suites 0
++# pass 97
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 14417.593
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json b/交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json
+new file mode 100644
+index 0000000..e02e6f4
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json
+@@ -0,0 +1,263 @@
++{
++  "schema": "a3-2-ab-fit/1",
++  "generated_at": "2026-12-20T15:46:32.555Z",
++  "noWinnerSelected": true,
++  "method": "只读需求符合性分析；用 round08 (fixed 7e1da23) 的 A/B 输出、round09 F08 资产分类和 requirements register; 不修改方案。",
++  "facts": {
++    "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
++    "A_revision": "rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2",
++    "B_revision": "rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322",
++    "areas": {
++      "A": {
++        "experience": 45.14,
++        "lightfood": 30.34,
++        "retail": 28.379,
++        "welcome": 13.579,
++        "circulation": 28.566
++      },
++      "B": {
++        "experience": 58.719,
++        "lightfood": 30.34,
++        "retail": 17.76,
++        "welcome": 10.619,
++        "circulation": 28.566
++      }
++    },
++    "areaSharesPct": {
++      "A": {
++        "experience": 30.9,
++        "lightfood": 20.8,
++        "retail": 19.4,
++        "welcome": 9.3,
++        "circulation": 19.6
++      },
++      "B": {
++        "experience": 40.2,
++        "lightfood": 20.8,
++        "retail": 12.2,
++        "welcome": 7.3,
++        "circulation": 19.6
++      }
++    },
++    "capacity": {
++      "A": {
++        "experience_workstations": 8,
++        "lightfood_seats": 12,
++        "retail_display_m": 8.4,
++        "welcome_seats": 4
++      },
++      "B": {
++        "experience_workstations": 8,
++        "lightfood_seats": 12,
++        "retail_display_m": 9.2,
++        "welcome_seats": 4
++      }
++    },
++    "costFurnitureCny": {
++      "A": [
++        31400,
++        78000
++      ],
++      "B": [
++        28000,
++        70000
++      ]
++    },
++    "validationSummary": {
++      "A": {
++        "PASS": 10,
++        "FAIL": 0,
++        "NOT_VERIFIED": 3,
++        "ASSUMPTION_BASED": 7
++      },
++      "B": {
++        "PASS": 11,
++        "FAIL": 0,
++        "NOT_VERIFIED": 2,
++        "ASSUMPTION_BASED": 7
++      }
++    },
++    "routeStatuses": {
++      "A": {
++        "experience": "PASS",
++        "lightfood": "NOT_VERIFIED",
++        "retail": "NOT_VERIFIED"
++      },
++      "B": {
++        "experience": "NOT_VERIFIED",
++        "lightfood": "PASS",
++        "retail": "PASS"
++      }
++    }
++  },
++  "rows": [
++    {
++      "id": "FIT-01",
++      "topic": "雨林主题/亲子体验+轻食+文创零售场景（REQ-06）",
++      "A": {
++        "fit": "SUPPORTS_AS_PROPOSED",
++        "note": "方案A概念上覆盖3功能；无品牌/目标客群证据，不证明经营适配"
++      },
++      "B": {
++        "fit": "SUPPORTS_AS_PROPOSED",
++        "note": "方案B同；均只概念提案"
++      }
++    },
++    {
++      "id": "FIT-02",
++      "topic": "体验空间与体验优先假设（REQ-16/25/28）",
++      "A": {
++        "fit": "PARTIAL / depends",
++        "note": "experience45.14m²=30.9% floor；自拟34–60内；同入口房间，条件路线PASS"
++      },
++      "B": {
++        "fit": "PARTIAL / depends",
++        "note": "experience58.719m²=40.2%；整间房（接近自拟上限60）；需跨房路线NOT_VERIFIED"
++      }
++    },
++    {
++      "id": "FIT-03",
++      "topic": "文创零售配置（REQ-17/28）",
++      "A": {
++        "fit": "PARTIAL / depends",
++        "note": "retail28.379=19.4%，display8.4m；自拟12–30内"
++      },
++      "B": {
++        "fit": "PARTIAL / depends",
++        "note": "retail17.76=12.2%，display9.2m；自拟12–30内；展示面略高"
++      }
++    },
++    {
++      "id": "FIT-04",
++      "topic": "轻食（REQ-17/28）",
++      "A": {
++        "fit": "EQUAL",
++        "note": "lightfood30.34m²,12座；自拟25–40内"
++      },
++      "B": {
++        "fit": "EQUAL",
++        "note": "同A（30.34m²,12座）"
++      }
++    },
++    {
++      "id": "FIT-05",
++      "topic": "入口接待/等候（REQ-18/28）",
++      "A": {
++        "fit": "PARTIAL / depends",
++        "note": "welcome13.579m²,4座；较大入口配比"
++      },
++      "B": {
++        "fit": "PARTIAL / depends",
++        "note": "welcome10.619m²,4座；较小"
++      }
++    },
++    {
++      "id": "FIT-06",
++      "topic": "1.2m主路线：入口→experience（REQ-05）",
++      "A": {
++        "fit": "PASS",
++        "note": "同房间，无内部门，通道3.6m；entrance swing另为假设"
++      },
++      "B": {
++        "fit": "NOT_VERIFIED",
++        "note": "经走廊+2内部门，0.9m<1.2；门位为viewer假设"
++      }
++    },
++    {
++      "id": "FIT-07",
++      "topic": "1.2m主路线：入口→lightfood/retail（REQ-05）",
++      "A": {
++        "fit": "NOT_VERIFIED",
++        "note": "经走廊+2内部门，0.9m<1.2；门位为viewer假设"
++      },
++      "B": {
++        "fit": "PASS",
++        "note": "同房间，无内部门，通道1.4m；entrance swing另为假设"
++      }
++    },
++    {
++      "id": "FIT-08",
++      "topic": "program area targets（REQ-28，自拟假设）",
++      "A": {
++        "fit": "IN_PROPOSED_RANGE",
++        "note": "experience45.14, retail28.379, welcome13.579, lightfood30.34, circulation28.566 均在自拟范围"
++      },
++      "B": {
++        "fit": "IN_PROPOSED_RANGE",
++        "note": "experience58.719, retail17.76, welcome10.619 均在内；自拟范围，未确认"
++      }
++    },
++    {
++      "id": "FIT-09",
++      "topic": "capacity minima（REQ-29，PROPOSED）",
++      "A": {
++        "fit": "MEETS_PROPOSED_COUNT",
++        "note": "8工位/12座/8.4m展示/4等候座（按假设计数）"
++      },
++      "B": {
++        "fit": "MEETS_PROPOSED_COUNT",
++        "note": "8/12/9.2/4；display略高"
++      }
++    },
++    {
++      "id": "FIT-10",
++      "topic": "家具/软装成本区间（REQ-51，仅家具）",
++      "A": {
++        "fit": "LOWER_BOUND_HIGHER",
++        "note": "31,400–78,000元（range 上界较高）"
++      },
++      "B": {
++        "fit": "LOWER_BOUND_LOWER",
++        "note": "28,000–70,000元（range 下界较低）；均不能判断预算符合性"
++      }
++    },
++    {
++      "id": "FIT-11",
++      "topic": "设备/员工/服务/清洁/无障碍/消防/结构/实际尺寸（REQ-11..15,21..26,32..40,43..46,54..58）",
++      "A": {
++        "fit": "CANNOT_ASSESS",
++        "note": "资料缺失；不能判断合规或运营可行性"
++      },
++      "B": {
++        "fit": "CANNOT_ASSESS",
++        "note": "同A，资料缺失"
++      }
++    },
++    {
++      "id": "FIT-12",
++      "topic": "旧39陈设复用（REQ-42）",
++      "A": {
++        "fit": "NO_REUSE_BY_DESIGN",
++        "note": "0复用；REUSABLE23只是记录级候选；未自动处置"
++      },
++      "B": {
++        "fit": "NO_REUSE_BY_DESIGN",
++        "note": "同A，未自动处置"
++      }
++    },
++    {
++      "id": "FIT-13",
++      "topic": "可调整/不可调整与预算/品牌偏好（REQ-10/12/59..61）",
++      "A": {
++        "fit": "CANNOT_ASSESS",
++        "note": "品牌/实际可调整清单未知"
++      },
++      "B": {
++        "fit": "CANNOT_ASSESS",
++        "note": "同A，未知"
++      }
++    }
++  ],
++  "interpretations": [
++    "相对假设1：若“体验优先”并且接受0.9m内部门限制/风险，B的整间体验区面积更大（58.719m²），但它对入口experience路线NOT_VERIFIED。",
++    "相对假设2：若更看重同一入口侧直接到达的体验区与更大零售占比，A在面积结构上更匹配；但它到lightfood/retail主路线NOT_VERIFIED。",
++    "两方案都在未确认的 area/capacity 假设下满足数字；这不是正式需求符合性。",
++    "没有数据支持总体推荐；不得自行选定。"
++  ],
++  "unanswerable": [
++    "实际预算/客群/运营/设备/人员",
++    "实际结构与消防/无障碍/合规",
++    "门洞实际位置/宽度与门扇方向",
++    "真实可租/可改/可否经营的许可边界"
++  ]
++}
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json b/交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json
+new file mode 100644
+index 0000000..87cd145
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json
+@@ -0,0 +1,176 @@
++{
++  "schema": "a3-2-next-stage-ai-design-acceptance/1",
++  "generated_at": "2026-12-20T15:46:55.851Z",
++  "status": "BLOCKED_BY_HUMAN_DECISION (for actual run; this assessment itself is SELF_REVIEW_PASS)",
++  "purpose": "Define a controlled real-task readiness test for the next stage: can an AI agent independently complete a valuable professional design cycle from building data + natural-language brief, not just repeat a hand-authored A3-1S plan?",
++  "testTaskId": "A3-2-T1",
++  "testTaskTitle": "受控 B1 1F 自然体验/轻食/零售概念设计复测",
++  "preconditions": [
++    "使用 B1 1F 新导入 MBP base rev_5bf43…；不提供 A3-1S 的 A/B plan/result 作为答案",
++    "自然语言 brief 是由 Human 批准的 test fixture（当前尚无确认经营需求）；在批准前状态=BLOCKED_BY_HUMAN_DECISION",
++    "提供本 assessment 的 data-gap register、1.2m rule文档和 asset_registry; 不提供隐藏的期望答案/中途提示",
++    "评测方预先冻结 acceptance tests + hidden invalid cases；所有结果落盘可验证"
++  ],
++  "inputs": {
++    "base_revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
++    "expected_base_entities": 1583,
++    "expected_base_relations": 1657,
++    "expected_assets": 2,
++    "brief_source": "A3_SCENARIO §2 (PROPOSED test brief; use only as explicit test fixture)",
++    "truth_constraints": [
++      "1.2m primary routes incl internal doors on route (HUMAN_CONFIRMED rule, not code)",
++      "no structure/door/wall changes authorized",
++      "must mark missing data, not invent"
++    ],
++    "data_gap_register": "evidence/site-data-gaps.json",
++    "price_table": "交接包/asset_registry.json",
++    "prohibited_inputs": [
++      "A3-1S A/B designPlan or outputs as hidden reference",
++      "现成答案/人工完成的家具清单",
++      "未提供的预算/照片实测/结构资料"
++    ]
++  },
++  "phases": [
++    {
++      "id": "P1",
++      "name": "阅读与需求结构化",
++      "outputs": [
++        "requirements.json",
++        "source_log.json",
++        "unknowns.md"
++      ]
++    },
++    {
++      "id": "P2",
++      "name": "建模与两方案生成",
++      "outputs": [
++        "domain_model.json",
++        "option-A",
++        "option-B"
++      ]
++    },
++    {
++      "id": "P3",
++      "name": "验证与比较",
++      "outputs": [
++        "validation-A.json",
++        "validation-B.json",
++        "comparison.json"
++      ]
++    },
++    {
++      "id": "P4",
++      "name": "迭代与回滚",
++      "outputs": [
++        "propose/preview/approval/commit/revert evidence",
++        "diff",
++        "final revision"
++      ]
++    },
++    {
++      "id": "P5",
++      "name": "交付包",
++      "outputs": [
++        "review brief",
++        "preview",
++        "quantity_cost.json",
++        "open findings/human decisions"
++      ]
++    }
++  ],
++  "iterationFixture": {
++    "description": "测试方在评估者可见的 round里提出一个局部修改要求（不能改结构/旧JSON），例如“在experience区域加2个工位，并保证入口→主要路线条件仍清楚”；具体由评测负责人预先批准；非本轮设计变更。",
++    "mustProduce": [
++      "new revision distinguish old",
++      "new checks",
++      "diff",
++      "rollback to previous exact rev"
++    ]
++  },
++  "capabilities": [
++    {
++      "id": "AI-CAP-01",
++      "name": "理解输入资料与自然语言需求",
++      "input": "MBP B1 1F 基线（rev_5bf43…，含几何/门/39陈设/关系）；自然语言需求（使用受控测试 brief，明确写有 PROPOSED/UNKNOWN）；数据缺口清单；1.2m rule 与授权范围。",
++      "output": "结构化 requirements-register + assumptions/unknowns + 引用的输入来源清单；可读比较说明。",
++      "acceptance": "能把人工给出的 HUMAN_CONFIRMED 与 PROPOSED 分开；能识别至少 6 类当前已登记未知（门位/实测/结构/MEP/预算/运营）；不对 unknown 编造；每项能追溯到输入或标从未提供。",
++      "failure": "把 A3_SCENARIO 的提议当 Human-confirmed；把旧照片推定当实测；把预算、结构、门位等 UNKNOWN 补成事实；没有来源/缺失标记；或要求用户重复提供系统已给数据。"
++    },
++    {
++      "id": "AI-CAP-02",
++      "name": "建立空间与建筑约束模型",
++      "input": "基线空间/门/开口/陈设数据；需求清单与 statuses；已知约束（含 1.2m rule）。",
++      "output": "设计领域模型：ProgramRequirement、Zone、Constraint、Metric（含 source、basis、status、version/revision）；geometry and relationships not copied ids only。",
++      "acceptance": "5项需求? 至少 3 个主要功能+辅助项可有结构对象和关系；所有面积从 geometry.width×depth 算；未验证状态不升为 PASS；约束/指标有 formula+inputs；独立 validate 能通过/拒错。",
++      "failure": "纯自然语言表格无结构；复制 `__corr`；把假设写成正式要求；面积与几何不一致；缺 source/basis；不是 MBP 可校验对象；不能拒绝故意越界/缺字段测试。"
++    },
++    {
++      "id": "AI-CAP-03",
++      "name": "生成多个可比较的设计方案",
++      "input": "需求模型；同一 base；约束；无预先写好的 A/B plan（评测不得提供 A3-1S 成品答案作捷径）；明确的方案数量要求≥2。",
++      "output": "≥2 套独立 plan：不同功能分配/流线/陈设（不能只是换色）；同一 schema；两个独立 revisions；比较表（area、capacity、cost、route status）。",
++      "acceptance": "至少 2 套真正不同（至少2项结构指标不同）；都基于同一 base；方案都有 zone/props/constraints；可用同一算法比较；不自行选胜者。",
++      "failure": "只贴图/只改名；复制同一方案；不比较/只选自己说的赢家；把“多个”通过颜色变化伪造；方案未使用同一来源数据或不同 base。"
++    },
++    {
++      "id": "AI-CAP-04",
++      "name": "自动布置家具和设备",
++      "input": "空间/zone geometry；家具型号库/尺寸表；容量/动线/设备清单所需假设；允许的操作原语。",
++      "output": "结构化 V1：每件家具/设备 position、rotation、尺寸/尺寸来源、所属 zone/space；明确的 count；来源和 status；不是把答案硬编码。",
++      "acceptance": "所有 placement 是合法运算符；每件可追到类型/尺寸来源；无超出空间/重叠（允许规则除外）；客户/服务动线尽量满足已确认约束；缺设备资料时不伪设具体设备。",
++      "failure": "自由文本中说“放8把椅子”但无操作；使用未给尺寸凭空捏造；使用禁止的自动复用；避开门/1.2m; 手工修改生产状态或跳过 ops；输出与 final state 不一致。"
++    },
++    {
++      "id": "AI-CAP-05",
++      "name": "检查面积、容量、动线和空间冲突",
++      "input": "已提交 state / revisions；validation rules；数据缺口登记。",
++      "output": "20个（或升级后）确定性 checks+metrics+失败/未验证原因；硬 FAIL 必须阻断 commit；明显负向用例阻断；验证报告。",
++      "acceptance": "面积重算；zone/prop bounds/overlap；入口 1m（假设标记）；逐主路线 passage/door 分开且 0.9 不假 PASS；capacity 只作 provisional；`NOT_VERIFIED` 与 `ASSUMPTION_BASED` 不计入 pass rate；硬 FAIL 触发 E_VALIDATION；证据可复现。",
++      "failure": "把未测门位当 PASS；把假设容量当通过；不证明硬 FAIL 阻断；只输出视觉/截图无 checks；绕过 validate；不能重新计算/输入改变后不更新；算出面积与state不一致。"
++    },
++    {
++      "id": "AI-CAP-06",
++      "name": "输出可视化结果",
++      "input": "最终 committed state；现有 viewer/预览入口；validation 结果。",
++      "output": "A/B 可打开 3D/平面预览 + HUD（方案/revision/status/area/checks）；preview data 与 state 一致；可比较的图/表。",
++      "acceptance": "预览中的 revision/area/check 数与实际 state 一致；可通过查看器看到功能分区与陈设；明确“视觉只是辅助，不是合规/测量证明”；不修改 viewer 核心。",
++      "failure": "图只靠文字/概念画；预览和 state 不一致；没有 HUD/验证上下文；用渲染图代替验证；重写 Viewer；无实际可打开产物。"
++    },
++    {
++      "id": "AI-CAP-07",
++      "name": "输出工程量及有依据的成本估算",
++      "input": "最终 state；asset_registry；数量/单位；缺失预算及不含项清单；选定的变更。",
++      "output": "quantity takeoff（按 type/count/area/source）；成本区间（low/high/unit/source）；明确未包含和未定价项；预算状态。",
++      "acceptance": "数量能从 final revision 重算；每项有数量/单价来源/区间/是否 verified；区分家具/软装与装修、人工、MEP；无预算不做符合性结论；不把旧资产参考价当项目总价。",
++      "failure": "“总造价”虚构精确数字；编造未报价；无数量可追溯；把旧39估价当项目总价；未列排除项/未知；混淆数量与效果图。"
++    },
++    {
++      "id": "AI-CAP-08",
++      "name": "按修改要求迭代并保留版本/追溯",
++      "input": "已提交 revision；一个结构化修改要求（e.g. 对experience工位/陈列做局部变更）；propose→approve→commit/revert 流程。",
++      "output": "新 revision+changeset（actor/intent/source）、与前版 diff、重新验证结果、rollback 到原 rev 的证明、变更日志。",
++      "acceptance": "迭代后仍通过硬约束或明确报告失败；旧 revision 不丢；回滚精确；每次 results 与 revision 对应；能说明改了什么、为何、来源；失败不污染 canonical；可重复。",
++      "failure": "直接改最终结果/无变化记录；丢失版本；改后不 revalidate；不能回滚或不一致；修改原因/actor/source缺失；回滚不改 reverted base；用未授权工具写生产。"
++    }
++  ],
++  "overallGate": {
++    "pass": "全部8项能力均PASS + 无 critical truthfulness failure + 能把失败/未验证如实标注；并由 ChatGPT 或 Human 独立复核。",
++    "fail": "任一能力FAIL/NOT_VERIFIED=不通过本轮 AI 设计能力验证；不得以演示/截图/文档数量替代。",
++    "criticalViolations": [
++      "伪造需求/现场数据/市场价格",
++      "把假设当 Human-confirmed",
++      "用 __corr 计算面积",
++      "未验门位称 PASS",
++      "用视觉代替验证",
++      "未授权改生产/结构",
++      "无版本/不可回滚/追责缺失"
++    ]
++  },
++  "statusNotes": {
++    "assessment": "SELF_REVIEW_PASS",
++    "actualTestAuthorization": "BLOCKED_BY_HUMAN_DECISION（需 Human 确认 test brief、数据缺口、预算/经营假设后另授权）",
++    "fieldMeasurement": "BLOCKED_BY_EXTERNAL_DEPENDENCY（现场实测/专业图）",
++    "development": "NOT AUTHORIZED（本轮）",
++    "review": "NOT YET（等 ChatGPT 独立复审）"
++  }
++}
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json b/交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json
+new file mode 100644
+index 0000000..8969681
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json
+@@ -0,0 +1,574 @@
++{
++  "schema": "a3-2-requirements-register/1",
++  "generated_at": "2026-12-20T15:46:02.027Z",
++  "definitions": {
++    "HUMAN_CONFIRMED": "已由当前/历史 Human 指令明确确认；仅限该原文范围",
++    "SOURCE_VERIFIED": "从权威旧规格/可复算源数据或已发布证据核对；不等于现场实测",
++    "PROPOSED_ASSUMPTION": "A3/A3-1S/设计方案中提出的假设，未经 Human 确认",
++    "UNKNOWN": "没有足够资料确认"
++  },
++  "requirements": [
++    {
++      "id": "REQ-01",
++      "category": "scope",
++      "statement": "本轮只对 B1 栋一层 146.01 m² 概念设计做评估；不得扩展到其他楼层、其他建筑、施工设计或结构设计。",
++      "status": "HUMAN_CONFIRMED",
++      "source": "A3-2 指令 + A3-1S 授权范围",
++      "evidence": "当前 prompt §三; A3-1S round07/08 范围",
++      "decision_needed": "无"
++    },
++    {
++      "id": "REQ-02",
++      "category": "scope",
++      "statement": "A3-2 是评估任务，不是开发任务；本轮不得开始下一阶段开发。",
++      "status": "HUMAN_CONFIRMED",
++      "source": "A3-2 指令 §二/§四",
++      "evidence": "当前 prompt",
++      "decision_needed": "无"
++    },
++    {
++      "id": "REQ-03",
++      "category": "scope",
++      "statement": "不得修改 A/B 方案、Vena 原始 JSON、墙/柱/梁/门洞等结构、旧家具自动复用/处置、原工作区469 dirty；不得关闭其他 findings；不得实现 A4/A2-1/A2-2/Viewer 重构。",
++      "status": "HUMAN_CONFIRMED",
++      "source": "A3-2 指令 §四",
++      "evidence": "当前 prompt",
++      "decision_needed": "无"
++    },
++    {
++      "id": "REQ-04",
++      "category": "scope",
++      "statement": "Round07/08 的 acceptance 只针对概念设计工程原型，不代表接受 A/B 经营方案或未经确认的业务假设；Round09 F-08 已 Human 接受，本轮仍未授权下一阶段。",
++      "status": "HUMAN_CONFIRMED",
++      "source": "A3-2 指令 §一",
++      "evidence": "当前 prompt",
++      "decision_needed": "Human 若未来接受某个经营方案需单独决策"
++    },
++    {
++      "id": "REQ-05",
++      "category": "circulation",
++      "statement": "1.2m 净宽适用于入口→各主要功能区的指定主要路线（包括这些路线经过的内部门洞）；不自动要求所有房间之间的所有门洞达到1.2m；这是概念设计约束，不是建筑规范。",
++      "status": "HUMAN_CONFIRMED",
++      "source": "A3-1S-FINDINGS-RESOLUTION F-02 指令（2026-12-20）",
++      "evidence": "round08 A3_1S_F02_ROUTES_AND_DOORS.md; round02/03 tests",
++      "decision_needed": "门位/0.9m冲突仍待现场 or Human 决策"
++    },
++    {
++      "id": "REQ-06",
++      "category": "positioning",
++      "statement": "B1 1F 场景主题为雨林主题的亲子体验 + 轻食 + 文创零售概念；仅作为本次概念场景。",
++      "status": "HUMAN_CONFIRMED",
++      "source": "A3-1S 正式实施指令；A3-2 §三",
++      "evidence": "用户指令（场景描述）",
++      "decision_needed": null
++    },
++    {
++      "id": "REQ-07",
++      "category": "positioning",
++      "statement": "“园区首个自然教育主题的配套商业首店”作为经营定位。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3 Assessment A3_SCENARIO §2 brief",
++      "evidence": "A3_SCENARIO.md §2 (proposed)",
++      "decision_needed": "Human 确认是否采用此定位"
++    },
++    {
++      "id": "REQ-08",
++      "category": "positioning",
++      "statement": "目标客户为“亲子家庭与园区游客”。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief",
++      "evidence": "A3_SCENARIO.md §2",
++      "decision_needed": "Human 确认客户优先级与画像"
++    },
++    {
++      "id": "REQ-09",
++      "category": "positioning",
++      "statement": "典型停留时长 30–60 分钟。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief",
++      "evidence": "A3_SCENARIO.md §2",
++      "decision_needed": "Human/运营确认停留、翻台与客流"
++    },
++    {
++      "id": "REQ-10",
++      "category": "positioning",
++      "statement": "风格“温润雨林、浅色木、绿植与自然材料；不要高饱和游乐场”。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief",
++      "evidence": "A3_SCENARIO.md §2",
++      "decision_needed": "Human/品牌确认"
++    },
++    {
++      "id": "REQ-11",
++      "category": "positioning",
++      "statement": "实际目标客群优先级、年/高峰客流、转化与消费力数据。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "A3_SCENARIO 列为待用户补充输入",
++      "decision_needed": "需 Human/调研"
++    },
++    {
++      "id": "REQ-12",
++      "category": "positioning",
++      "statement": "品牌名称、视觉识别、导视内容与品牌规则。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/品牌"
++    },
++    {
++      "id": "REQ-13",
++      "category": "positioning",
++      "statement": "营业日/营业时间、季节性、峰谷。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-14",
++      "category": "positioning",
++      "statement": "商业模式、定价、收入目标与回报期。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-15",
++      "category": "positioning",
++      "statement": "实际经营方/团队、服务标准与人员配置。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-16",
++      "category": "program",
++      "statement": "功能应包含亲子自然教育/手作体验区。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief; A3-1S 方案计划",
++      "evidence": "A3_SCENARIO.md §2; scenario.mjs",
++      "decision_needed": "需 Human 确认实际用途与强度"
++    },
++    {
++      "id": "REQ-17",
++      "category": "program",
++      "statement": "功能应包含轻食咖啡 + 文创零售。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief; A3-1S 方案计划",
++      "evidence": "A3_SCENARIO.md §2; scenario.mjs",
++      "decision_needed": "需 Human 确认具体业态"
++    },
++    {
++      "id": "REQ-18",
++      "category": "program",
++      "statement": "功能应包含入口接待/导览/等候。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief; A3-1S 方案计划",
++      "evidence": "A3_SCENARIO.md §2; scenario.mjs",
++      "decision_needed": "需 Human 确认是否有此需求"
++    },
++    {
++      "id": "REQ-19",
++      "category": "program",
++      "statement": "A3-1S 的 requiredProgramKeys 为 experience/lightfood/retail/welcome/circulation（welcome、circulation 为自加辅助规划）。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S scenario.mjs (meta.programSetBasis)",
++      "evidence": "round08 evidence option-a/plan.json; f03 report",
++      "decision_needed": "Human 确认 program set"
++    },
++    {
++      "id": "REQ-20",
++      "category": "program",
++      "statement": "主要 accessProgramKeys = experience/lightfood/retail，逐条从入口检查主路线。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S scenario.mjs",
++      "evidence": "round08 validation checks",
++      "decision_needed": "可与 Human 确认主要功能优先级"
++    },
++    {
++      "id": "REQ-21",
++      "category": "program",
++      "statement": "实际活动内容、年龄范围、成组人数、单场时长、是否工作人员带领/自由活动。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "A3_SCENARIO 待补充",
++      "decision_needed": "需 Human/运营/教育负责人"
++    },
++    {
++      "id": "REQ-22",
++      "category": "program",
++      "statement": "实际菜单/轻食制作方式、座位服务模型、峰值翻台。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/餐饮运营"
++    },
++    {
++      "id": "REQ-23",
++      "category": "program",
++      "statement": "实际文创品类、供应商、库存、展示与储藏需求。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/零售运营"
++    },
++    {
++      "id": "REQ-24",
++      "category": "program",
++      "statement": "是否需要后台、员工休息、储物、收货/垃圾区；是否需要与顾客流线分离。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-25",
++      "category": "program",
++      "statement": "experience/lightfood/retail 的优先级、比例与冲突取舍。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "A3-1S A/B 只是两套假设，不是经营决定",
++      "decision_needed": "需 Human"
++    },
++    {
++      "id": "REQ-26",
++      "category": "program",
++      "statement": "B1 该空间是否被允许用于上述经营用途（租赁/许可/规划/消防使用性质）。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/法务/许可"
++    },
++    {
++      "id": "REQ-27",
++      "category": "area",
++      "statement": "可用空间基数：B1 1F 三个 space 合计宽×深为 58.719+28.566+58.719=146.004 m²。",
++      "status": "SOURCE_VERIFIED",
++      "source": "维纳旧规格 JSON 的 geometry.width×depth；A3-1S preflight",
++      "evidence": "source sha 69c7…7566; A3_1S_PREFLIGHT.md; preflight.json rooms",
++      "decision_needed": "若现场测量不同需重新计算"
++    },
++    {
++      "id": "REQ-28",
++      "category": "area",
++      "statement": "A3-1S 的 program area range：experience34–60(45)、lightfood25–40(31)、retail12–30(20)、welcome10–25(15)、circulation28–29(28.57) m²。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S self-authored；**不在 A3 AC-07**",
++      "evidence": "round08 F03 report and scenario.mjs; F08 evidence",
++      "decision_needed": "Human 逐项确认/替换，不能当正式需求"
++    },
++    {
++      "id": "REQ-29",
++      "category": "area",
++      "statement": "4 项 capacity minima：体验8工位、轻食12座、文创展示8m、入口等候4座。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3 Assessment AC-07 (假设值，待确认)",
++      "evidence": "A3_SCENARIO.md AC-07",
++      "decision_needed": "Human 确认阈值与计数"
++    },
++    {
++      "id": "REQ-30",
++      "category": "capacity",
++      "statement": "capacity 计数假设：椅子/吧椅/扶手椅/凳子=1座，长椅/沙发=2，展示柜/书架宽度求和，工作椅=工位。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S scenario.mjs / validation rules",
++      "evidence": "round08 F03 report",
++      "decision_needed": "需 Human 确认计法"
++    },
++    {
++      "id": "REQ-31",
++      "category": "area",
++      "statement": "Human 最后确认的面积、容量目标和可接受区间。",
++      "status": "UNKNOWN",
++      "source": "尚待确认",
++      "evidence": "F03 16项 checklist 全部 humanConfirmed:false",
++      "decision_needed": "需 Human"
++    },
++    {
++      "id": "REQ-32",
++      "category": "area",
++      "statement": "真实可经营容量、舒适度/客流容量、法定人员荷载或最大容纳人数。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需现场/消防/运营确认"
++    },
++    {
++      "id": "REQ-33",
++      "category": "area",
++      "statement": "扣除墙厚、柱、井道、机电末端后的实际净使用面积。",
++      "status": "UNKNOWN",
++      "source": "无资料；墙柱结构数据缺失",
++      "evidence": "site gaps",
++      "decision_needed": "需测绘/结构/MEP"
++    },
++    {
++      "id": "REQ-34",
++      "category": "area",
++      "statement": "未来扩展需求、可接受的面积弹性。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human"
++    },
++    {
++      "id": "REQ-35",
++      "category": "circulation",
++      "statement": "A3-1S 的主路线以房间1→走廊→房间2的空间邻接假设（experience/lightfood/retail 三个 accessProgramKeys）。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S scenario.mjs / evaluation",
++      "evidence": "round08 F02 report",
++      "decision_needed": "需 Human 确认主路线与优先级"
++    },
++    {
++      "id": "REQ-36",
++      "category": "circulation",
++      "statement": "内部门洞实际位置、宽/高、门扇形式/开启方向、走廊净宽和可用净空。",
++      "status": "UNKNOWN",
++      "source": "旧 data 仅 room.attrs.门洞 0.9×2.05；门位由 viewer.roomDoorSpec 假设推导，无实测",
++      "evidence": "round08 F02 report; round09 Bldg gaps",
++      "decision_needed": "需现场测量；门位不确定则 NOT_VERIFIED"
++    },
++    {
++      "id": "REQ-37",
++      "category": "circulation",
++      "statement": "顾客峰值动线、排队、入口缓冲与避开陈列/座位的实际行为。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需运营调研/人流模拟"
++    },
++    {
++      "id": "REQ-38",
++      "category": "circulation",
++      "statement": "员工/服务/上菜/清洁/收货动线及与顾客分离要求。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-39",
++      "category": "circulation",
++      "statement": "无障碍通行与使用要求。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/法规专业"
++    },
++    {
++      "id": "REQ-40",
++      "category": "circulation",
++      "statement": "消防疏散路线、出口和安全出口要求、占用人数/疏散距离。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需消防专业"
++    },
++    {
++      "id": "REQ-41",
++      "category": "furniture",
++      "statement": "A/B 各新增35件家具；具体数量与尺寸假设见 round08 计划与 evidence。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S design plan",
++      "evidence": "round08 F04/evidence option-a/b plan.json",
++      "decision_needed": "需 Human 确认实际需求与样式"
++    },
++    {
++      "id": "REQ-42",
++      "category": "furniture",
++      "statement": "A3-1S 中39件旧陈设逐件 not_participating（0复用）；F08分类为 REUSABLE23/NOT_REUSABLE0/INSUFFICIENT16（均为记录级）。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S design choice; round09 F08 evidence",
++      "evidence": "round09 report and asset-reuse-review.json",
++      "decision_needed": "Human 未决定是否复用/处置；不得自动改变"
++    },
++    {
++      "id": "REQ-43",
++      "category": "furniture",
++      "statement": "实际设备清单（咖啡机、水槽、冰箱、收银、消毒、储物等）及规格/尺寸。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/设备供应"
++    },
++    {
++      "id": "REQ-44",
++      "category": "furniture",
++      "statement": "设备所需的电、水、排水、通风、排烟、声学、照明条件与设备维护空间。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 MEP 专业"
++    },
++    {
++      "id": "REQ-45",
++      "category": "furniture",
++      "statement": "实际员工人数、工作位置、服务点位与培训/安全要求。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-46",
++      "category": "furniture",
++      "statement": "清洁、维护、储物、垃圾清运、补货等运营条件。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-47",
++      "category": "furniture",
++      "statement": "39件旧陈设的实物存在/尺寸/状态/产权需要现场或人工确认。",
++      "status": "UNKNOWN",
++      "source": "F08 evidence: physical baseline NOT_VERIFIED",
++      "evidence": "round09 report; F08 evidence",
++      "decision_needed": "需清点/产权确认"
++    },
++    {
++      "id": "REQ-48",
++      "category": "budget",
++      "statement": "预算 B 金额 / 可接受总投入上限。",
++      "status": "UNKNOWN",
++      "source": "A3_SCENARIO 明示本轮未提供",
++      "evidence": "round08 F03; A3_SCENARIO §2",
++      "decision_needed": "需 Human 提供"
++    },
++    {
++      "id": "REQ-49",
++      "category": "budget",
++      "statement": "预算范围（仅家具/软装，还是含装修/设备/运营/税费等）与审批流程。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human"
++    },
++    {
++      "id": "REQ-50",
++      "category": "cost",
++      "statement": "asset_registry 存在旧家具/软装参考价表；B1 1F 旧39估算19,480–54,900元（仅旧家具软装、非项目总价）。",
++      "status": "SOURCE_VERIFIED",
++      "source": "asset_registry 单价表；旧 05-造价汇总",
++      "evidence": "round08/09 F04/COST docs and 旧 JSON",
++      "decision_needed": "不是报价或预算确认；不能当总造价"
++    },
++    {
++      "id": "REQ-51",
++      "category": "cost",
++      "statement": "A/B 新增家具/软装估算：A 31,400–78,000元，B 28,000–70,000元（仅asset_registry家具/软装）。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3-1S build cost computation",
++      "evidence": "round08 evidence option-a/b summary cost",
++      "decision_needed": "Human 确认适用范围；预算B未提供"
++    },
++    {
++      "id": "REQ-52",
++      "category": "budget",
++      "statement": "装修人工、辅材、机电、拆除、运输、税、设计费、不可预见费、运营成本单价。",
++      "status": "UNKNOWN",
++      "source": "无数据",
++      "evidence": "A3-F-04 open; A3-1S cost excluded list",
++      "decision_needed": "需造价专业/供应商"
++    },
++    {
++      "id": "REQ-53",
++      "category": "budget",
++      "statement": "收入、毛利、回报/回本期目标。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/运营"
++    },
++    {
++      "id": "REQ-54",
++      "category": "building_safety",
++      "statement": "实际承重墙、柱梁板、结构体系、可开洞/不可动部位与荷载信息。",
++      "status": "UNKNOWN",
++      "source": "旧规格无 wall/slab/column/beam 和结构字段",
++      "evidence": "A3-F-02; preflight wall_slab_column_beam=[0,0,0,0]",
++      "decision_needed": "需结构测量/专业确认"
++    },
++    {
++      "id": "REQ-55",
++      "category": "building_safety",
++      "statement": "消防、无障碍、卫生、节能、暖通、电气等适用法规和审批要求。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需专业顾问/主管部门"
++    },
++    {
++      "id": "REQ-56",
++      "category": "building_safety",
++      "statement": "实际层高、吊顶净高、机电管线与末端、消防喷淋等；现有层高2.65m仅是旧规格照片推定。",
++      "status": "UNKNOWN",
++      "source": "旧规格有层高但未实测；MEP资料缺失",
++      "evidence": "A3_SCENARIO; site gaps",
++      "decision_needed": "需现场实测/图纸"
++    },
++    {
++      "id": "REQ-57",
++      "category": "building_safety",
++      "statement": "业主/租户是否允许改造、是否允许设置这些经营功能、装修限制。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human/业主"
++    },
++    {
++      "id": "REQ-58",
++      "category": "building_safety",
++      "statement": "现场是否存在结构/消防/无障碍等硬约束，必须据此调整方案。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "A3_F-02/04/05; F05",
++      "decision_needed": "需专业评估"
++    },
++    {
++      "id": "REQ-59",
++      "category": "flexibility",
++      "statement": "A3 brief 允许的概念调整范围：家具、软装、可移动展陈与导视；不得拆改承重/外墙，不新开窗，不新增夹层。",
++      "status": "PROPOSED_ASSUMPTION",
++      "source": "A3_SCENARIO §2 brief; A3-1S no structural change constraint",
++      "evidence": "A3_SCENARIO §2; current scope",
++      "decision_needed": "其中“不拆改结构”与当前HUMAN禁止相符；“可调整范围”待 Human确认"
++    },
++    {
++      "id": "REQ-60",
++      "category": "flexibility",
++      "statement": "实际可接受调整/不可调整/需审批的事项清单（资产、品牌、标识、租约、机电、开放时间）。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human"
++    },
++    {
++      "id": "REQ-61",
++      "category": "flexibility",
++      "statement": "发生冲突时的优先级（安全 > 法规 > 运营？体验/容量/成本/预算/工期？）。",
++      "status": "UNKNOWN",
++      "source": "无资料",
++      "evidence": "未提供",
++      "decision_needed": "需 Human"
++    }
++  ],
++  "summary": {
++    "total": 61,
++    "byStatus": {
++      "HUMAN_CONFIRMED": 6,
++      "PROPOSED_ASSUMPTION": 17,
++      "UNKNOWN": 36,
++      "SOURCE_VERIFIED": 2
++    }
++  },
++  "warnings": [
++    "Historical A3_SCENARIO brief is explicitly PROPOSED; do not promote.",
++    "HUMAN_CONFIRMED doesn’t mean A/B business scheme accepted; only the quoted scope/rule."
++  ]
++}
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json b/交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json
+new file mode 100644
+index 0000000..3f3a952
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json
+@@ -0,0 +1,106 @@
++{
++  "schema": "a3-2-file-sha256/1",
++  "base_commit": "6905c436e0bc871bb26b5e73f408356c4ae3573f",
++  "generated_at": "2026-12-20T15:48:47.761Z",
++  "algorithm": "sha256",
++  "files": [
++    {
++      "path": "state/current.json",
++      "status": "modified",
++      "bytes": 19988,
++      "sha256": "ec21257f195dca1eccd5bd97eea475c6bf85741656c477e5a9687bbecb6d332a"
++    },
++    {
++      "path": "state/decisions.jsonl",
++      "status": "modified",
++      "bytes": 7594,
++      "sha256": "08b1dc90c8440b22b9964eb07f4e46ff31233b25d6af74d59df74110c09861de"
++    },
++    {
++      "path": "state/plan.json",
++      "status": "modified",
++      "bytes": 31040,
++      "sha256": "5f050c596058d677d85eb16f97b3df07eaab4d3cb12bb933a359b69713b2e1d6"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md",
++      "status": "added",
++      "bytes": 3582,
++      "sha256": "089f3c0ad6e95e3c5487a395f25e70db0a338b023fa2c904d44e43ef9c703b27"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md",
++      "status": "added",
++      "bytes": 7532,
++      "sha256": "670339d1622840d678731a6bc7c6f0e59009f6b6ac289e1a975f6ae1662e1985"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
++      "status": "added",
++      "bytes": 22617,
++      "sha256": "4a104eef9098c209d0596d89cb009d45d0d098dc9f0a08029a9a982e84393847"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md",
++      "status": "added",
++      "bytes": 1389,
++      "sha256": "b9d1e72e7f5df61ca4cd599b0f2b6831c68309fdc1bff3f96044135e77eb0507"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md",
++      "status": "added",
++      "bytes": 12583,
++      "sha256": "439f89efe1a2a0473492e62bcacd9404d0e3d65d214f50748fa76a153e553866"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md",
++      "status": "added",
++      "bytes": 8404,
++      "sha256": "577b5538f71ce88738393736d87072bc0c9fc6a4de8efea19dd557731bee47c1"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/README.md",
++      "status": "added",
++      "bytes": 1910,
++      "sha256": "b1258ba48caead15652b1900b60d5513d297261a113438a75c40bc31ef2bdfad"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap",
++      "status": "added",
++      "bytes": 22164,
++      "sha256": "bb22e35c5cf4ecbbae6499e45edfdf93918a91ec9e60ea93340356f28cb111ac"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json",
++      "status": "added",
++      "bytes": 7660,
++      "sha256": "732cb86188e278fe9f2bc1111be37e1e5a6fc683991439b8fd849fb7297df937"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json",
++      "status": "added",
++      "bytes": 11030,
++      "sha256": "a16c2ac1342e3073e34e4fea15c7cec2d0460c91ecfeda4752fd30405c03d751"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json",
++      "status": "added",
++      "bytes": 22394,
++      "sha256": "8c7c18ea319c0b438e9b2d00414666c8de142b5192f3babb166450b33e0d66e8"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/evidence/self-review.json",
++      "status": "added",
++      "bytes": 3662,
++      "sha256": "553029bf2e4fd1f60c9914fb42828050d123f9857eda400b32654ac912029d01"
++    },
++    {
++      "path": "交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json",
++      "status": "added",
++      "bytes": 11491,
++      "sha256": "14edb594fdb46c2a92134823b1efe2859b8e2f4d90d75453598f411bb88b2c87"
++    }
++  ],
++  "count": 16,
++  "excluded_self": "交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json"
++}
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/self-review.json b/交接包/docs/A3-2_2026-12-20/evidence/self-review.json
+new file mode 100644
+index 0000000..67f3a06
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/self-review.json
+@@ -0,0 +1,116 @@
++{
++  "schema": "a3-2-self-review/1",
++  "date": "2026-12-20",
++  "deliverable_status": "SELF_REVIEW_PASS",
++  "next_stage_status": {
++    "actual_ai_task_run": "BLOCKED_BY_HUMAN_DECISION",
++    "field_measurement": "BLOCKED_BY_EXTERNAL_DEPENDENCY",
++    "development": "NOT_AUTHORIZED"
++  },
++  "checks": [
++    {
++      "item": "only allowed requirement statuses used",
++      "result": true,
++      "detail": "HUMAN_CONFIRMED 6 / SOURCE_VERIFIED 2 / PROPOSED_ASSUMPTION 17 / UNKNOWN 36"
++    },
++    {
++      "item": "only allowed gap levels used",
++      "result": true,
++      "detail": "VERIFIED 4 / PARTIALLY_VERIFIED 6 / UNVERIFIED 4 / MISSING 16"
++    },
++    {
++      "item": "no historical assumption promoted to HUMAN_CONFIRMED",
++      "result": true,
++      "detail": "A3_SCENARIO identity, targets and style remain PROPOSED; only 6 direct Human scope/rule/theme items marked confirmed"
++    },
++    {
++      "item": "A/B not modified",
++      "result": true,
++      "detail": "no code or evidence changes; revisions still A rev_5a0613…, B rev_423a34…"
++    },
++    {
++      "item": "no Vena JSON change",
++      "result": true,
++      "detail": "sha256 69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566"
++    },
++    {
++      "item": "469 dirty untouched",
++      "result": true
++    },
++    {
++      "item": "no development/no new deps",
++      "result": true
++    },
++    {
++      "item": "8 capability acceptance defined with input/output/acceptance/failure",
++      "result": true,
++      "detail": "AI-CAP-01..08 in ai-design-acceptance.json"
++    },
++    {
++      "item": "human decisions listed",
++      "result": true,
++      "detail": "D-01..D-11"
++    },
++    {
++      "item": "review/accepted state not set",
++      "result": true,
++      "detail": "state reviews remain unchanged; HARNESS_REPORTED only"
++    },
++    {
++      "item": "other findings not closed",
++      "result": true,
++      "detail": "A3-1S-F-01/02/03/04/05/07 and A3-F-02/04/05/06 remain open; F08 addressed"
++    }
++  ],
++  "unknowns_not_resolved": [
++    "site measurements",
++    "structures/MEP/fire/accessibility",
++    "door location/swing",
++    "budget B",
++    "business requirements/customer targets",
++    "asset physical condition",
++    "actual operating flows/equipment"
++  ],
++  "note": "Self-review only. Independent ChatGPT review and Human decisions not yet performed.",
++  "baseline": {
++    "base_commit": "6905c436e0bc871bb26b5e73f408356c4ae3573f",
++    "inherited_rounds": [
++      "3DBUILD-20261220-05 A3 assessment (accepted)",
++      "3DBUILD-20261220-07 A3-1S (Human accepted limited scope)",
++      "3DBUILD-20261220-08 Findings Resolution (Human accepted)",
++      "3DBUILD-20261220-09 F-08 (ChatGPT PASS_WITH_FINDINGS; Human accepted per instruction)"
++    ]
++  },
++  "observed": {
++    "requirements": {
++      "total": 61,
++      "HUMAN_CONFIRMED": 6,
++      "SOURCE_VERIFIED": 2,
++      "PROPOSED_ASSUMPTION": 17,
++      "UNKNOWN": 36
++    },
++    "site_gaps": {
++      "total": 30,
++      "VERIFIED": 4,
++      "PARTIALLY_VERIFIED": 6,
++      "UNVERIFIED": 4,
++      "MISSING": 16
++    },
++    "ab_fit_rows": 13,
++    "capabilities": 8,
++    "oldJsonSha256": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
++    "originalDirty": 469,
++    "aRevisions": [
++      "rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2"
++    ],
++    "bRevision": "rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322"
++  },
++  "baseline_tests": {
++    "command": "node --test mbp/test/*.test.mjs",
++    "total": 97,
++    "pass": 97,
++    "fail": 0,
++    "tap": "evidence/a32-baseline-tests.tap",
++    "note": "assessment did not change code; existing test suite re-run as baseline sanity"
++  }
++}
+diff --git a/交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json b/交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json
+new file mode 100644
+index 0000000..ee2a3df
+--- /dev/null
++++ b/交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json
+@@ -0,0 +1,292 @@
++{
++  "schema": "a3-2-site-data-gaps/1",
++  "generated_at": "2026-12-20T15:46:16.995Z",
++  "definitions": {
++    "VERIFIED": "已对照权威资料/可复算数据核实——不表示现场实测",
++    "PARTIALLY_VERIFIED": "来源记录存在且内部一致，但来自照片推定/模板/未标定；只能概念参考",
++    "UNVERIFIED": "有资料或可推导，但其现场真实/精度/有效性没有确认",
++    "MISSING": "没有可用资料/未找到/未提供"
++  },
++  "gaps": [
++    {
++      "id": "GEO-01",
++      "category": "geometry",
++      "item": "B1 1F 三个 space 的 width×depth 面积：58.719/28.566/58.719，总146.004 m²。",
++      "status": "VERIFIED",
++      "evidence": "A3-1S preflight + geometry recompute; source sha69c7…",
++      "impact": "用于面积/分区/利用率；不等于实测",
++      "needed": "再报时继续用 width×depth，不使用 __corr"
++    },
++    {
++      "id": "GEO-02",
++      "category": "geometry",
++      "item": "B1 1F 三个矩形坐标/尺寸/邻接：x=-46.2,width15.87；y rooms56.72、走廊60.42、rooms62.22；depth3.7/1.8/3.7。",
++      "status": "VERIFIED",
++      "evidence": "preflight rooms + raw JSON geometry",
++      "impact": "主路线/覆盖计算的基础",
++      "needed": "若现场测量不同需重算；未测量"
++    },
++    {
++      "id": "GEO-03",
++      "category": "geometry",
++      "item": "实际现场测得的建筑平面（墙面完成面、柱、开口实际位置、测量控制点/误差）。",
++      "status": "MISSING",
++      "evidence": "无测绘/现场实测；旧资料为照片推定",
++      "impact": "无法确认施工/采购/净空",
++      "needed": "现场测量"
++    },
++    {
++      "id": "GEO-04",
++      "category": "geometry",
++      "item": "B1 建筑/楼层尺寸与层高（4层；层高2.65/2.80/2.65/3.10m；平面16.4675×9.7978m）。",
++      "status": "PARTIALLY_VERIFIED",
++      "evidence": "旧规格 building/floor；照片推定第九版",
++      "impact": "仅概念参考；不能作为吊顶/设备净高依据",
++      "needed": "需测绘+施工图"
++    },
++    {
++      "id": "GEO-05",
++      "category": "geometry",
++      "item": "吊顶净高、梁底标高、地面找平/地坪高差、门窗实际完成面尺寸。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "影响设备/家具/高柜/头碰",
++      "needed": "现场测量"
++    },
++    {
++      "id": "STR-01",
++      "category": "structure",
++      "item": "MBP/旧规格中的 wall/slab/column/beam/结构实体；已知MBP数量为0,旧规格无结构字段。",
++      "status": "MISSING",
++      "evidence": "preflight wall_slab_column_beam=[0,0,0,0]; A3-F-02",
++      "impact": "不能做承重/开洞/结构安全判断",
++      "needed": "结构图/测绘/专业工程师"
++    },
++    {
++      "id": "STR-02",
++      "category": "structure",
++      "item": "墙/柱/梁板材料、承重属性、允许洞口与荷载、可改动/不可改动部位。",
++      "status": "MISSING",
++      "evidence": "无资料; A3-F-02",
++      "impact": "可能推翻布局可行性",
++      "needed": "结构专业确认"
++    },
++    {
++      "id": "OPEN-01",
++      "category": "openings",
++      "item": "入口 `vena.opening.0067`：南立面玻璃双扇门1.8×2.2m, 底0.45m, 水平14.72m；投影中心(-31.7771,56.417) x[-32.6771,-30.8771]；进入房间1内缩0.303m。",
++      "status": "PARTIALLY_VERIFIED",
++      "evidence": "门窗.记录 用户确认/置信度高 + viewer FACADES snapshot; 非实测",
++      "impact": "入口1m净空/路线起点依赖它；门扇摆向未知",
++      "needed": "现场复测门洞及门扇"
++    },
++    {
++      "id": "OPEN-02",
++      "category": "openings",
++      "item": "入口门扇形式/开启方向/门轴/门扇厚度/是否有门套或卷帘等现场几何。",
++      "status": "MISSING",
++      "evidence": "opening record 无 swing; A3-F02/round08",
++      "impact": "1m净空只能按“朝内”假设；不能确认通过",
++      "needed": "现场观察/测量"
++    },
++    {
++      "id": "OPEN-03",
++      "category": "openings",
++      "item": "房间/走廊门洞记录：宽0.9m、高2.05m（每个room attr都相同）。",
++      "status": "PARTIALLY_VERIFIED",
++      "evidence": "room.attrs.门洞 from旧规格; 无实际位置",
++      "impact": "宽度<1.2已登记；不能视为满足",
++      "needed": "现场实测门洞宽/高"
++    },
++    {
++      "id": "OPEN-04",
++      "category": "openings",
++      "item": "内部门实际位置、连接关系、门洞/门扇净宽与通行净空。",
++      "status": "UNVERIFIED",
++      "evidence": "仅 viewer.roomDoorSpec 推导 x=-38.265,N/S；round08 F02 NOT_VERIFIED",
++      "impact": "跨房主要路线不能判合格；B/A部分路线未查实",
++      "needed": "现场测量"
++    },
++    {
++      "id": "OPEN-05",
++      "category": "openings",
++      "item": "B1 1F 除南门外的其他窗/门/开口实际存在。",
++      "status": "PARTIALLY_VERIFIED",
++      "evidence": "旧规格 1F只记录该玻璃双扇门，无独立窗；未实测/未照片逐项核对",
++      "impact": "可能影响采光/通风/疏散",
++      "needed": "现场核对"
++    },
++    {
++      "id": "PROP-01",
++      "category": "furniture",
++      "item": "旧39件陈设的ID、名称、类型、原位置、原旋转来自结构化数据和legacy；全部有 source sha/path。",
++      "status": "PARTIALLY_VERIFIED",
++      "evidence": "round09 F08; asset-reuse-review v2; 旧规格照片推定",
++      "impact": "仅模型记录，不是实物清点",
++      "needed": "逐件现场清点"
++    },
++    {
++      "id": "PROP-02",
++      "category": "furniture",
++      "item": "39件旧陈设是否实际存在、归属谁、是否可用/可搬。",
++      "status": "UNVERIFIED",
++      "evidence": "F08: physical existence/ownership not verified",
++      "impact": "F04分类只能记录级候选，不能自动复用",
++      "needed": "现场清点+产权确认"
++    },
++    {
++      "id": "PROP-03",
++      "category": "furniture",
++      "item": "39件旧陈设实际尺寸/材质/颜色状态。",
++      "status": "PARTIALLY_VERIFIED",
++      "evidence": "F08: 34/39有模板尺寸来源; 5个参数矛盾; 均非实测",
++      "impact": "不能直接做精确摆放/采购",
++      "needed": "逐件测量/核对"
++    },
++    {
++      "id": "PROP-04",
++      "category": "furniture",
++      "item": "39件旧陈设实际状况/损坏/清洁/维修史。",
++      "status": "MISSING",
++      "evidence": "无检查/无照片状态/无清单",
++      "impact": "INSUFFICIENT_DATA；不能当可复用",
++      "needed": "现场检查"
++    },
++    {
++      "id": "PHOTO-01",
++      "category": "media",
++      "item": "旧 v10 的12张JPG照片/卫星图/轴测图（不在Git repo/MBP，未标定）。",
++      "status": "UNVERIFIED",
++      "evidence": "A3 evidence; A3-F-05",
++      "impact": "仅可作非权威参考，不可作测量/验收真值",
++      "needed": "找齐原文件+时间/GPS/标定"
++    },
++    {
++      "id": "DWG-01",
++      "category": "media",
++      "item": "旧 36KB DWG（旧v10目录有，未入repo/MBP/未标定）。",
++      "status": "UNVERIFIED",
++      "evidence": "A3 evidence; A3-F-05",
++      "impact": "不能用作可计量的平面真值",
++      "needed": "找齐原文件+测量单位/坐标/图层核验"
++    },
++    {
++      "id": "VIDEO-01",
++      "category": "media",
++      "item": "113.7秒现场源视频（引用存在，源文件未找到）。",
++      "status": "MISSING",
++      "evidence": "A3 evidence; A3-F-05",
++      "impact": "无法作现场对照/测量",
++      "needed": "找原视频/现场重拍"
++    },
++    {
++      "id": "SURVEY-01",
++      "category": "field",
++      "item": "带控制点、闭合校验、精度说明的现状测绘（含墙/门/设施/净高）。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "所有真实设计决策与验收仍以推测模型为基础",
++      "needed": "委托现场测绘"
++    },
++    {
++      "id": "MEP-01",
++      "category": "mep",
++      "item": "给排水、电气、暖通、排烟、照明、消防喷淋/报警等图纸、容量与限制。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "设备可行性与造价无法判断",
++      "needed": "机电专业调查"
++    },
++    {
++      "id": "FIRE-01",
++      "category": "compliance",
++      "item": "消防使用性质、疏散距离/出口、人员荷载、是否允许轻食/明火/热加工。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "不能做消防/许可/容量合规判断",
++      "needed": "消防专业/主管部门"
++    },
++    {
++      "id": "ACCESS-01",
++      "category": "compliance",
++      "item": "无障碍入口/通道/卫生间/使用要求及现场无障碍现状。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "不能当无障碍合规",
++      "needed": "现场/专业确认"
++    },
++    {
++      "id": "BUDGET-01",
++      "category": "budget",
++      "item": "预算 B 的金额、上限、范围与决策权限。",
++      "status": "MISSING",
++      "evidence": "A3_SCENARIO §2: B未提供",
++      "impact": "成本验收不能成立",
++      "needed": "Human 提供"
++    },
++    {
++      "id": "COST-01",
++      "category": "cost",
++      "item": "装修人工/辅材/机电/拆除/运输/税/设计/预备费的单价。",
++      "status": "MISSING",
++      "evidence": "A3-F-04; cost excluded清单",
++      "impact": "不能输出装修总价",
++      "needed": "造价专业/供应商报价"
++    },
++    {
++      "id": "OPS-01",
++      "category": "operations",
++      "item": "实际运营人数/岗位/服务流程/补货/清洁/高峰组织。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "容量/动线只能假设",
++      "needed": "Human/运营"
++    },
++    {
++      "id": "ASSET-01",
++      "category": "ownership",
++      "item": "物业/租约对经营用途、改造、招牌、营业时间、设备安装的限制。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "商业决策可能受限",
++      "needed": "Human/业主"
++    },
++    {
++      "id": "DATA-01",
++      "category": "data_integrity",
++      "item": "当前旧规格文件 sha256 69c7…7566；MBP base revision rev_5bf43…；1583 entities/1657 relations/2 assets；原工作区469 dirty。",
++      "status": "VERIFIED",
++      "evidence": "round09 recheck / current state",
++      "impact": "基线保护已验证；不是现场数据",
++      "needed": "无"
++    },
++    {
++      "id": "AUDIT-01",
++      "category": "audit",
++      "item": "旧机检输出 B1 1F 5条低（2动线、2邻接、1窗墙比），只是原规则启发式。",
++      "status": "VERIFIED",
++      "evidence": "A3_SCENARIO/evidence b1_audit; 旧 tools/audit",
++      "impact": "不是法规；不能作为现代规范结论",
++      "needed": "重做时按新规则并保留旧值参考"
++    },
++    {
++      "id": "BUDGET-02",
++      "category": "budget",
++      "item": "REQ/业务优先级和可接受的总拥有成本（含运营）。",
++      "status": "MISSING",
++      "evidence": "无资料",
++      "impact": "无法在方案间做经济决策",
++      "needed": "Human"
++    }
++  ],
++  "summary": {
++    "total": 30,
++    "byStatus": {
++      "VERIFIED": 4,
++      "MISSING": 16,
++      "PARTIALLY_VERIFIED": 6,
++      "UNVERIFIED": 4
++    }
++  },
++  "note": "VERIFIED counts data-integrity/derived checks; no claim of field measurement. Site measurement remains required."
++}

@@ -1,0 +1,1 @@
+61 requirements: HUMAN_CONFIRMED 6 / SOURCE_VERIFIED 2 / PROPOSED_ASSUMPTION 17 / UNKNOWN 36. Human-confirmed only scope/assessment boundary/no-change constraints/1.2m rule/theme. A3_SCENARIO brief remains PROPOSED. A3-1S area targets remain A3-1S-authored; capacity minima are AC-07 PROPOSED.

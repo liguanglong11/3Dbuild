@@ -1,0 +1,1 @@
+8 capabilities with input/output/acceptance/failure; task uses real B1 base + approved NL brief, no hidden A3-1S answer; full gate requires all8 PASS + no critical truthfulness violation + independent review. Actual run BLOCKED_BY_HUMAN_DECISION; field measurement BLOCKED_BY_EXTERNAL_DEPENDENCY; dev NOT_AUTHORIZED.
