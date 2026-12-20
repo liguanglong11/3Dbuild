@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 28,
+  "revision": 29,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-20T20:23:28.690631Z",
+  "updated_at": "2026-12-20T20:29:50.627Z",
   "project_id": "3dbuild",
   "current_phase": "A3-4",
   "current_milestone": "AM3-4",
@@ -504,7 +504,7 @@
       "交接包/docs/A3-4_2026-12-21/README.md"
     ]
   },
-  "technical_state": "2026-12-21 A3-3 Design Intelligence & AI-Native Capability Research 交付 round 3DBUILD-20261221-03，main fixed 54b9c888 publication 42f6db81，184/184 verified，HARNESS_REPORTED；round SELF_REVIEW_PASS（研究完成/自审）。A–J：8类专业领域/8知识类；10可执行method schema；commercial model；26来源；33能力=部分8/实验7/缺失18（alsoNeeds external6/data11/prof9）；target Design Core+Runtime+Tool Mesh（7 core objects）；12任务16维四层评测；0–4路线；20决策（7 evidence-ready/5 human/3 real/3 professional/2 unknown）。未改代码/main/生产/旧JSON/469dirty；T2 89仅B1隔离自评；无外部工具/真实用户运营验证；5 subagent quota失败/单研究者；限制已披露。 | A3-4 PRODUCT/DESIGN CORE ALPHA (round 3DBUILD-20261221-04): 12 capabilities (4 IN_ALPHA/7 PARTIAL/1 ADVISORY); 9 core objects; 10 method seed registry all SPEC_ONLY; 8 benchmark suites/16 dims; 12 tool candidates/6 NOT-RUN experiments; AC-01 new commercial fixture + AR-01 residential; 22 decisions (10 evidence-ready/5 human/2 real-data/3 professional/2 unknown); roadmap A0-A3 18–26w/44–83person-weeks; consistency 19/19. No code/main/data change; alpha not implemented/tested.",
+  "technical_state": "2026-12-21 A3-4 Product Definition & Design Core Alpha Architecture 交付 round 3DBUILD-20261221-04，main fixed b63e33b264 publication 172a56c4fa，201/201 verified，HARNESS_REPORTED；round SELF_REVIEW_PASS（研究/架构自审，非Alpha验收）。G1–G8：12能力(4 IN_ALPHA/7 PARTIAL/1 ADVISORY)，9对象契约/10方法seed全SPEC_ONLY、8 benchmark suites/16 dims、AC-01新252m²商业fixture+AR-01 88m²住宅探针、12工具候选/6实验NOT RUN、22决策(10 evidence-ready/5 human/2 real/3 prof/2 unknown)，roadmap A0–A3 18–26周/44–83人周/外部费用¥50–250k低置信度，consistency19/19。无代码/生产/旧JSON/469dirty改动；无实现/外部实测/真实专业数据。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -593,14 +593,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A3-4（round 3DBUILD-20261221-04；fixed/publication见round record）及 Human 对 D-11 等是否批准 Alpha A0/A1、预算/地区/数据/审核/法律责任的决定。研究/架构完成，不授权开发；main only docs/contracts/evidence。",
+  "next_action": "等待 ChatGPT 独立审查 A3-4（round 3DBUILD-20261221-04，fixed b63e33b，publication 172a56c4，201/201 verified，HARNESS_REPORTED）及 Human 对 D-11 等是否批准 Alpha A0/A1、预算/地区/数据/审核/法律责任的决定。研究/架构完成，不授权开发；main only docs/contracts/evidence。",
   "last_change": {
-    "at": "2026-12-20T20:23:28.690631Z",
+    "at": "2026-12-20T20:29:50.627Z",
     "by": "agent",
-    "source": "A3-4 product definition & Design Core Alpha architecture; self-review pass design only; development blocked",
+    "source": "workbench_handoff_publish 3DBUILD-20261221-04 @ 172a56c4; 201/201 handoff files verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/A3-4_2026-12-21/A3_4_ALPHA_BLUEPRINT.md",
-      "交接包/docs/A3-4_2026-12-21/evidence/consistency-checks.json"
+      "state/rounds/3DBUILD-20261221-04.json",
+      "handoff/rounds/3DBUILD-20261221-04/publication.json",
+      "交接包/docs/A3-4_2026-12-21/README.md"
     ]
   }
 }
