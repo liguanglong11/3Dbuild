@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-COMMERCIAL-ALPHA-01",
+  "project_id": "3dbuild",
+  "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+  "base_commit": "d9f152809dfe4984bf47635accd86930e241d9a8",
+  "generated_at": "2026-12-20T21:44:43.420Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff d9f152809dfe4984bf47635accd86930e241d9a8..10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "file": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/evidence/diff.patch",
+      "bytes": 206970,
+      "lines": 4412,
+      "sha256": "e316c8aa08f00b1ae48e1bf8834a1f700127f40fc829718412a58dfeb084e237"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/evidence/git-log.txt",
+      "bytes": 136,
+      "lines": 1,
+      "sha256": "aaa52e59319c0bb30a78f419c1f9ce2592a3b6dfeaa3cb1fe723505f460f418e"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "mbp/examples/commercial-alpha-01/alpha-methods.mjs",
+      "path": "mbp/examples/commercial-alpha-01/alpha-methods.mjs",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 9386,
+      "lines": 65,
+      "sha256": "cbfff509f060527df1241faa6180f13b6e2ec221b0936cc0a5cf472356c69638"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/examples/commercial-alpha-01/g3-requirements.txt",
+      "path": "mbp/examples/commercial-alpha-01/g3-requirements.txt",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 60,
+      "lines": 3,
+      "sha256": "2efcfd884890327ecebff6c3cf4db69002838410bd0eb2a84720ed8d6af54458"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/examples/commercial-alpha-01/g3_ac01_geometry.py",
+      "path": "mbp/examples/commercial-alpha-01/g3_ac01_geometry.py",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 6725,
+      "lines": 59,
+      "sha256": "53082a6011ca5a9a24673fc37af3e944bfea895441574409a9d54c4910dfd153"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "mbp/examples/commercial-alpha-01/g3_ifc_experiment.py",
+      "path": "mbp/examples/commercial-alpha-01/g3_ifc_experiment.py",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 2054,
+      "lines": 26,
+      "sha256": "8bfecb5c1b03564d719e6da0a04cb692b9d0d34124df176683da89e7d58d864f"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "mbp/examples/commercial-alpha-01/g3_solver_compare.py",
+      "path": "mbp/examples/commercial-alpha-01/g3_solver_compare.py",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 3592,
+      "lines": 42,
+      "sha256": "177b2cdedae21237366fad62f900649476570b6b18ac4bd6dccc897f263c9ede"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "mbp/examples/commercial-alpha-01/run-alpha.mjs",
+      "path": "mbp/examples/commercial-alpha-01/run-alpha.mjs",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 10178,
+      "lines": 82,
+      "sha256": "9cc50dca415748abd37d86d1bce1cd3f2aee70de3e9f01047a1b5993f6548df4"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "mbp/test/22_commercial_alpha_01.test.mjs",
+      "path": "mbp/test/22_commercial_alpha_01.test.mjs",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 2125,
+      "lines": 35,
+      "sha256": "deac4a5d7fc374002b95c367241e47ba0298b6c054d652980e436661a9ee4b54"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 34661,
+      "lines": 726,
+      "sha256": "0124976328d17c56317d411d8943e1eb5c40bebb2025caa6f9b3a9971df2277e"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 12175,
+      "lines": 29,
+      "sha256": "7f23c72ddba9e9f688b9eda0e2d86d0d50380a5c239b4fd7616acea490c953d2"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 57084,
+      "lines": 1554,
+      "sha256": "ade84d1079428b1f0ca7e48b535600c0aafb993cc9b738059fb0403356827cb5"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 12605,
+      "lines": 94,
+      "sha256": "589cbac19a9835e3791ff460f75eaf6b81b23c030168b562d4eb1680acf00885"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/README.md",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/README.md",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 2593,
+      "lines": 25,
+      "sha256": "b0350a26b28f5f532c6746ef0095e09488192cd03a247be2e74a862a1edd9991"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-evaluation.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-evaluation.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 5241,
+      "lines": 146,
+      "sha256": "4bc448506a4388813b377c6d2da74bf9d7cb176fdc85a64045dc06008fb44162"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-geometry.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-geometry.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 10998,
+      "lines": 567,
+      "sha256": "37d11046cba184fd119aa38a5a5fb3c7d4726712e9f7bf344c07cfd3631ac4be"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-plans.html",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-plans.html",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 5366,
+      "lines": 1,
+      "sha256": "eb9d90ea0e198d7a32d55654a1901f520354251315bcf72152d7b00697f70b29"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/agent-tool-manifest.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/agent-tool-manifest.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 2017,
+      "lines": 55,
+      "sha256": "ff93daf2ad259d60c99786641432fd4b0ccc9b187fd802e2579a4e1c5bca073e"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/alpha-run.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/alpha-run.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 59881,
+      "lines": 1699,
+      "sha256": "7d18db9ac2daacbe8671a6b46a4cdb0f9a7d40464641065c7a9661298440102c"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ar01-generalization.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ar01-generalization.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 1744,
+      "lines": 51,
+      "sha256": "77cee9b37842bf6223d1885e5a9e236e61cca073dff302cbdccd55041c84ff98"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/benchmark-v0.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/benchmark-v0.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 1861,
+      "lines": 64,
+      "sha256": "640cdd8049d9f0525034301139b3d1320866d6b446d33c2c72c192138b607a09"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.ifc",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.ifc",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 1285,
+      "lines": 23,
+      "sha256": "4ff96f04aaf095a7876915b5ed730ffbe0682b46fe77a1a0768282c01faa4a5f"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 400,
+      "lines": 19,
+      "sha256": "9a095b90daadd1dbe4d1847445643d5094c289596d1e7186d94cbe8f9da72965"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-solver-compare.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-solver-compare.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 1631,
+      "lines": 87,
+      "sha256": "c24092b91fe0bf8184d7a9e7d4e04a47dada5758a9d2df70c83aaf3e704031ff"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/method-library.json",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/method-library.json",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 16817,
+      "lines": 370,
+      "sha256": "807dbba28fafb7264b1cf5021a4f057739e785663633e5c0ab1d44e19d231107"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/tests.tap",
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/tests.tap",
+      "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+      "bytes": 25963,
+      "lines": 565,
+      "sha256": "5b4baffe65d01e76d5530393e3a0267330d0ea4ee66a2d261bbe589936efeaa4"
+    },
+    {
+      "id": "EV-027",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/evidence/checks.txt",
+      "bytes": 1257,
+      "lines": 1,
+      "sha256": "e0ba906642491582edf96d5e4ad8c4cd3203f3fc592b164b49ee381ea306e0a1"
+    },
+    {
+      "id": "CA-STATUS",
+      "kind": "note",
+      "title": "Commercial Alpha status",
+      "file": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/evidence/CA-STATUS.txt",
+      "bytes": 317,
+      "lines": 1,
+      "sha256": "1f25b1d87b9e376588832eb119c767e48413a13832b91ea481269d84a301e39c",
+      "note": ""
+    }
+  ]
+}

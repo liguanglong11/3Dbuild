@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T21:44:43.420Z",
+  "round": "3DBUILD-COMMERCIAL-ALPHA-01",
+  "slug": "3DBUILD-COMMERCIAL-ALPHA-01",
+  "project": {
+    "name": "维纳乐园陈设工具链（MAIBuild）",
+    "id": "3dbuild"
+  },
+  "repo": "liguanglong11/3Dbuild",
+  "mode": "delivery",
+  "branch": "a0-a1-design-core",
+  "commit": "10fb9a288357f1fd220eb116631e9ef7b1e6aa8a",
+  "base": "d9f152809dfe4984bf47635accd86930e241d9a8",
+  "question": "请评估 MAIBuild Commercial Design Intelligence Alpha（Round 3DBUILD-COMMERCIAL-ALPHA-01，fixed 10fb9a28，base main d9f1528；A0+A1代码固定 87edf32a）。重点验证：这是否只是文档/测试自评分，还是有实际DesignCore执行？请重点审查本轮诚实限制：1) ≥10结构化方法（method-library.json 11个，6 ACTIVE/5 DRAFT）是否真实满足字段/生命周期；6个ACTIVE是否实际经A0+A1 Registry/Runner执行/断言（含既有area_range、4商业+1住宅），有没有DRAFT绕过；2) AC-01两方案是否只有面积按需求、几何Shapely确实全在net/无重叠/connected/249.48；两方案差异是否真的实质（Studio-led vs Retail-led），还是只是数值/同一拓扑；3) AC-01 16维评价是否保持NOT_VERIFIED/ASSUMPTION_BASED，是否没有用加权平均宣布合格，是否没有把假设计算当专业签章；4) AR-01是否真复用同DesignCore和3共享+住宅方法，是否有领域污染或另起schema；5) G3实际实验：Shapely实算、CP-SAT vs枚举（仅单区studio块找位，同最优50m²/16.3ms vs70.25ms），IfcOpenShell IFC4 6空间write/readback；是否夸大成了全布局/专业BIM；6) G4：仅程序化DesignCore客户端，真实LLM Agent未运行，是否明确标记BLOCKED_BY_EXTERNAL_DEPENDENCY/NOT RUN；7) G5 16维权重/硬门/unknown/professional盲评是否诚实，有无自评替代；8) 是否进行了真实AC-01“完整”任务——本报告是否应判定部分成功，而不是完整成功；9) 测试111/111（110旧+1新alphaE2E）是否真实，是否有遗漏/claim；10) 是否越界修改生产JSON/469dirty/A3-2 branch/真实数据/付费/部署；11) G9必要补强与负面/失败经验是否保留；12) 下一阶段只能由Human决定。",
+  "declared_change_count": 24,
+  "cumulative_change_count": 24,
+  "files": [
+    {
+      "path": "mbp/examples/commercial-alpha-01/alpha-methods.mjs",
+      "status": "added",
+      "lines": 65,
+      "bytes": 9386,
+      "sha256": "cbfff509f060527df1241faa6180f13b6e2ec221b0936cc0a5cf472356c69638",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/alpha-methods.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/alpha-methods.mjs"
+    },
+    {
+      "path": "mbp/examples/commercial-alpha-01/g3-requirements.txt",
+      "status": "added",
+      "lines": 3,
+      "bytes": 60,
+      "sha256": "2efcfd884890327ecebff6c3cf4db69002838410bd0eb2a84720ed8d6af54458",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3-requirements.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3-requirements.txt"
+    },
+    {
+      "path": "mbp/examples/commercial-alpha-01/g3_ac01_geometry.py",
+      "status": "added",
+      "lines": 59,
+      "bytes": 6725,
+      "sha256": "53082a6011ca5a9a24673fc37af3e944bfea895441574409a9d54c4910dfd153",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3_ac01_geometry.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3_ac01_geometry.py"
+    },
+    {
+      "path": "mbp/examples/commercial-alpha-01/g3_ifc_experiment.py",
+      "status": "added",
+      "lines": 26,
+      "bytes": 2054,
+      "sha256": "8bfecb5c1b03564d719e6da0a04cb692b9d0d34124df176683da89e7d58d864f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3_ifc_experiment.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3_ifc_experiment.py"
+    },
+    {
+      "path": "mbp/examples/commercial-alpha-01/g3_solver_compare.py",
+      "status": "added",
+      "lines": 42,
+      "bytes": 3592,
+      "sha256": "177b2cdedae21237366fad62f900649476570b6b18ac4bd6dccc897f263c9ede",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3_solver_compare.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/g3_solver_compare.py"
+    },
+    {
+      "path": "mbp/examples/commercial-alpha-01/run-alpha.mjs",
+      "status": "added",
+      "lines": 82,
+      "bytes": 10178,
+      "sha256": "9cc50dca415748abd37d86d1bce1cd3f2aee70de3e9f01047a1b5993f6548df4",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/run-alpha.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/examples/commercial-alpha-01/run-alpha.mjs"
+    },
+    {
+      "path": "mbp/test/22_commercial_alpha_01.test.mjs",
+      "status": "added",
+      "lines": 35,
+      "bytes": 2125,
+      "sha256": "deac4a5d7fc374002b95c367241e47ba0298b6c054d652980e436661a9ee4b54",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/test/22_commercial_alpha_01.test.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/mbp/test/22_commercial_alpha_01.test.mjs"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 726,
+      "bytes": 34661,
+      "sha256": "0124976328d17c56317d411d8943e1eb5c40bebb2025caa6f9b3a9971df2277e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 29,
+      "bytes": 12175,
+      "sha256": "7f23c72ddba9e9f688b9eda0e2d86d0d50380a5c239b4fd7616acea490c953d2",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/state/decisions.jsonl"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1554,
+      "bytes": 57084,
+      "sha256": "ade84d1079428b1f0ca7e48b535600c0aafb993cc9b738059fb0403356827cb5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/state/plan.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/state/plan.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md",
+      "status": "added",
+      "lines": 94,
+      "bytes": 12605,
+      "sha256": "589cbac19a9835e3791ff460f75eaf6b81b23c030168b562d4eb1680acf00885",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/README.md",
+      "status": "added",
+      "lines": 25,
+      "bytes": 2593,
+      "sha256": "b0350a26b28f5f532c6746ef0095e09488192cd03a247be2e74a862a1edd9991",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/README.md"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-evaluation.json",
+      "status": "added",
+      "lines": 146,
+      "bytes": 5241,
+      "sha256": "4bc448506a4388813b377c6d2da74bf9d7cb176fdc85a64045dc06008fb44162",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-evaluation.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-evaluation.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-geometry.json",
+      "status": "added",
+      "lines": 567,
+      "bytes": 10998,
+      "sha256": "37d11046cba184fd119aa38a5a5fb3c7d4726712e9f7bf344c07cfd3631ac4be",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-geometry.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-geometry.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-plans.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 5366,
+      "sha256": "eb9d90ea0e198d7a32d55654a1901f520354251315bcf72152d7b00697f70b29",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-plans.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ac01-plans.html"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/agent-tool-manifest.json",
+      "status": "added",
+      "lines": 55,
+      "bytes": 2017,
+      "sha256": "ff93daf2ad259d60c99786641432fd4b0ccc9b187fd802e2579a4e1c5bca073e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/agent-tool-manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/agent-tool-manifest.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/alpha-run.json",
+      "status": "added",
+      "lines": 1699,
+      "bytes": 59881,
+      "sha256": "7d18db9ac2daacbe8671a6b46a4cdb0f9a7d40464641065c7a9661298440102c",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/alpha-run.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/alpha-run.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ar01-generalization.json",
+      "status": "added",
+      "lines": 51,
+      "bytes": 1744,
+      "sha256": "77cee9b37842bf6223d1885e5a9e236e61cca073dff302cbdccd55041c84ff98",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ar01-generalization.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/ar01-generalization.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/benchmark-v0.json",
+      "status": "added",
+      "lines": 64,
+      "bytes": 1861,
+      "sha256": "640cdd8049d9f0525034301139b3d1320866d6b446d33c2c72c192138b607a09",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/benchmark-v0.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/benchmark-v0.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.ifc",
+      "status": "added",
+      "lines": 23,
+      "bytes": 1285,
+      "sha256": "4ff96f04aaf095a7876915b5ed730ffbe0682b46fe77a1a0768282c01faa4a5f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.ifc",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.ifc"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.json",
+      "status": "added",
+      "lines": 19,
+      "bytes": 400,
+      "sha256": "9a095b90daadd1dbe4d1847445643d5094c289596d1e7186d94cbe8f9da72965",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-ifc-experiment.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-solver-compare.json",
+      "status": "added",
+      "lines": 87,
+      "bytes": 1631,
+      "sha256": "c24092b91fe0bf8184d7a9e7d4e04a47dada5758a9d2df70c83aaf3e704031ff",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-solver-compare.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/g3-solver-compare.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/method-library.json",
+      "status": "added",
+      "lines": 370,
+      "bytes": 16817,
+      "sha256": "807dbba28fafb7264b1cf5021a4f057739e785663633e5c0ab1d44e19d231107",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/method-library.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/method-library.json"
+    },
+    {
+      "path": "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/tests.tap",
+      "status": "added",
+      "lines": 565,
+      "bytes": 25963,
+      "sha256": "5b4baffe65d01e76d5530393e3a0267330d0ea4ee66a2d261bbe589936efeaa4",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/tests.tap",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/10fb9a288357f1fd220eb116631e9ef7b1e6aa8a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/tests.tap"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/L1.md",
+    "L2": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/L2.md",
+    "L3": "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/L3.json"
+  },
+  "report_sha256": {
+    "L1": "3b0921d3b8d441b61c6fe1ec3b265a9e26e7cdb209d4ce1319d1cb4b0379c0f1",
+    "L2": "aefdca59146ce0c0dfe85f7f5433a7fc2fa26acfa21f008246b6bd9d696efa41",
+    "L3": "8fce122dad9242437be8205a041fc0b0fd8968394589c37ab8395d3bc9e5c50b"
+  }
+}

@@ -1,0 +1,1 @@
+MAIBuild — Commercial Design Intelligence Alpha：Commercial AC-01 + AR-01有限跨领域验证 + 专业知识/DesignMethod + 几何/求解器/IFC工具实验 + Agent调用原型/阻塞 + 16维评价/Benchmark + Core补强与完整技术选型/下一阶段路线。必须诚实标 SELF_REVIEW_PASS / BLOCKED_BY_HUMAN_DECISION / BLOCKED_BY_EXTERNAL_DEPENDENCY / NOT_AUTHORIZED；不生产部署/不修改生产数据/不付费/不启动后续。
