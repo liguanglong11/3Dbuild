@@ -1,0 +1,51 @@
+{
+  "schema": "maibuild/commercial-alpha-01/ar01-generalization/1",
+  "date": "2026-12-21",
+  "base": "A3-4 AR-01 synthetic 88m2, household assumptions only",
+  "optionsA": {
+    "living": 24,
+    "mainBed": 14,
+    "childRoom": 9,
+    "flexOffice": 4,
+    "kitchen": 6,
+    "bath": 4,
+    "storage": 7,
+    "circulation": 20
+  },
+  "optionsB": {
+    "living": 21,
+    "mainBed": 13,
+    "childRoom": 12,
+    "flexOffice": 5,
+    "kitchen": 5.5,
+    "bath": 4,
+    "storage": 9,
+    "circulation": 18.5
+  },
+  "sharedMethods": [
+    "dm.area_range_feasibility.v1",
+    "dm.alpha.circulation_ratio.v1",
+    "dm.alpha.option_divergence.v1"
+  ],
+  "residentialSpecificDefined": [
+    "dm.residential.storage_per_occupant.v1",
+    "dm.residential.lifestyle_requirements.v1",
+    "dm.residential.daylight_ventilation.v1"
+  ],
+  "residentialSpecificExecuted": [
+    "dm.residential.storage_per_occupant.v1"
+  ],
+  "commercialOnly": [
+    "dm.alpha.capacity_target.v1 (cafe seats/studio participants)",
+    "dm.alpha.cost_coverage.v1 (commercial furniture quantities)"
+  ],
+  "pollutionCheck": "All AR runs used domain=residential; only generic area/circulation/divergence and residential storage. No commercial seat targets/revenue/customer conversion/BOH service flow assumptions; same DesignCore objects/methods.",
+  "results": "alpha-run ar01: per option area_range, circulation, storage all ASSUMPTION_BASED/FEASIBLE_CONDITIONAL; divergence ASSUMPTION_BASED/FEASIBLE_CONDITIONAL.",
+  "notRun": [
+    "daylight/ventilation/thermal simulation",
+    "real occupancy/furniture/anthropometry",
+    "fire/accessibility",
+    "professional residential review"
+  ],
+  "status": "LIMITED_SYNTHETIC_GENERALIZATION_RUN; PROFESSIONAL_QUALITY_NOT_VERIFIED"
+}

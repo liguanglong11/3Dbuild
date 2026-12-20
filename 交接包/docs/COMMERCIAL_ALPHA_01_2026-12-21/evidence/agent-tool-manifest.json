@@ -1,0 +1,55 @@
+{
+  "schema": "maibuild/commercial-alpha-01/agent-tool-manifest/1",
+  "date": "2026-12-21",
+  "interface": "DesignCore programmatic API (ESM) + this manifest; no HTTP/MCP/CLI implemented",
+  "tools": [
+    {
+      "name": "get_methods",
+      "native": "DesignCore.listMethods/getMethod",
+      "purpose": "discover methods and lifecycle"
+    },
+    {
+      "name": "get_capabilities",
+      "native": "DesignCore.listCapabilities",
+      "purpose": "discover registered capabilities"
+    },
+    {
+      "name": "plan_evaluation",
+      "native": "DesignCore.createEvaluationPlan"
+    },
+    {
+      "name": "create_intent",
+      "native": "DesignCore.createIntent/freezeIntent"
+    },
+    {
+      "name": "run_method",
+      "native": "DesignCore.runMethod",
+      "purpose": "execute active method and get execution/evaluation/evidence"
+    },
+    {
+      "name": "revise_intent",
+      "native": "DesignCore.reviseIntent"
+    },
+    {
+      "name": "history_rollback",
+      "native": "DesignCore.getHistory/rollback"
+    },
+    {
+      "name": "trace",
+      "native": "DesignCore.traceDecision"
+    }
+  ],
+  "programmatic_client": "mbp/examples/commercial-alpha-01/run-alpha.mjs actually drove the above via DesignCore using deterministic code",
+  "real_llm_agent_test": {
+    "status": "NOT_RUN",
+    "reason": "no model provider credential/session/tool transport available in this environment; cannot use own harness as independent real-agent proof",
+    "evidence": "explicitly no LLM/HTTP/ComputerUse in alpha-run"
+  },
+  "call_metrics": {
+    "llm_token_counts": "NOT_MEASURED",
+    "wall_time_total": "not captured in alpha-run",
+    "tool_call_count": "programmatic actions: 131 revisions; approximate many core calls; not a comparative benchmark"
+  },
+  "compared_interfaces": "native programmatic only; CLI/MCP/HTTP/ComputerUse NOT implemented/compared this round",
+  "conclusion": "programmatic tool path works for controlled analysis; real Agent end-to-end remains unverified/external dependency."
+}

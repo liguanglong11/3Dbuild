@@ -1,0 +1,1699 @@
+{
+  "schema": "maibuild/commercial-alpha-01/alpha-run/1",
+  "date": "2026-12-21",
+  "scope": "controlled synthetic alpha: AC-01 and AR-01 only; no real project, no professional review",
+  "coreRevisionAtEnd": "rev_66586718891000d2",
+  "historyCount": 131,
+  "ac01": {
+    "A": {
+      "areas": {
+        "welcome": 20,
+        "retail": 79.8,
+        "cafe": 48,
+        "studio": 47.64,
+        "boh": 24,
+        "circulation": 30.04
+      },
+      "supply": {
+        "cafeSeats": 17,
+        "studioParticipants": 15
+      },
+      "checks": {
+        "area_range": {
+          "intentId": "di_e3d174e46250aa4e",
+          "planId": "de_4f97e41800ff69bc",
+          "executionId": "dx_40739281435485c4",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE",
+            "evaluationStatus": "PASS",
+            "errorCode": null,
+            "evidenceStatus": "SUFFICIENT",
+            "summary": "normal execution completed: PASS/FEASIBLE",
+            "missingRequirements": [],
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation"
+            ],
+            "observedValue": {
+              "minSumM2": 249.48,
+              "maxSumM2": 249.48,
+              "totalAreaM2": 249.48,
+              "feasible": true
+            },
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evaluationRecordRefs": [
+              "er_5139448985577e21"
+            ],
+            "evidenceRefs": [
+              "ev_2845716b008fc603"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_5139448985577e21",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_4f97e41800ff69bc",
+            "candidateRef": "dx_40739281435485c4",
+            "revisionRef": "rev_c4bf6ed9a809c466",
+            "dimensionId": "dm.area_range_feasibility.v1",
+            "methodRef": {
+              "id": "dm.area_range_feasibility.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "PASS",
+            "resultStatus": "FEASIBLE",
+            "evidenceStatus": "SUFFICIENT",
+            "errorCode": null,
+            "observedValue": {
+              "minSumM2": 249.48,
+              "maxSumM2": 249.48,
+              "totalAreaM2": 249.48,
+              "feasible": true
+            },
+            "unit": "boolean",
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evidenceRefs": [
+              "ev_e4b3888fbb3ab92a",
+              "ev_2845716b008fc603"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.area_range_feasibility.v1",
+              "independent": false
+            },
+            "inputsHash": "fce0aa981309a9fe0a3f88378e3bfea69b2de77a33626f0b7dfd8624599e2f19",
+            "evaluatedAt": "2026-12-20T21:42:30.290Z",
+            "executionRef": "dx_40739281435485c4",
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation"
+            ]
+          },
+          "revisionId": "rev_c4bf6ed9a809c466"
+        },
+        "circulation": {
+          "intentId": "di_b15babbd22d67783",
+          "planId": "de_7dc49cc10957d604",
+          "executionId": "dx_de54a84ebd62a65d",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "circulationM2": 30.04,
+              "totalM2": 249.48,
+              "share": 0.1204,
+              "minShare": 0.08,
+              "maxShare": 0.16
+            },
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evaluationRecordRefs": [
+              "er_647e60d956787d1c"
+            ],
+            "evidenceRefs": [
+              "ev_b1c51212a9ee7695"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_647e60d956787d1c",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_7dc49cc10957d604",
+            "candidateRef": "dx_de54a84ebd62a65d",
+            "revisionRef": "rev_69f8cf3a5e6a6592",
+            "dimensionId": "dm.alpha.circulation_ratio.v1",
+            "methodRef": {
+              "id": "dm.alpha.circulation_ratio.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "circulationM2": 30.04,
+              "totalM2": 249.48,
+              "share": 0.1204,
+              "minShare": 0.08,
+              "maxShare": 0.16
+            },
+            "unit": "boolean",
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evidenceRefs": [
+              "ev_cd60cf25014ce98c",
+              "ev_b1c51212a9ee7695"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.circulation_ratio.v1",
+              "independent": false
+            },
+            "inputsHash": "461782605138a32a876019b67036547ae4deebd68b1c953c44690d28b674adf2",
+            "evaluatedAt": "2026-12-20T21:42:30.568Z",
+            "executionRef": "dx_de54a84ebd62a65d",
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_69f8cf3a5e6a6592"
+        },
+        "capacity": {
+          "intentId": "di_9f6be27e5995d4cd",
+          "planId": "de_66dbae081a9059d7",
+          "executionId": "dx_450cfc695604e637",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "targets are proposed test assumptions, not confirmed operator requirements; no actual furniture/occupancy validation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "rows": [
+                {
+                  "metric": "cafeSeats",
+                  "target": 16,
+                  "supply": 17,
+                  "margin": 1
+                },
+                {
+                  "metric": "studioParticipants",
+                  "target": 12,
+                  "supply": 15,
+                  "margin": 3
+                }
+              ]
+            },
+            "threshold": "supply >= proposed target for each metric",
+            "evaluationRecordRefs": [
+              "er_fd989d453ccbdd73"
+            ],
+            "evidenceRefs": [
+              "ev_35923ee3bb96e983"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_fd989d453ccbdd73",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_66dbae081a9059d7",
+            "candidateRef": "dx_450cfc695604e637",
+            "revisionRef": "rev_d9c9a10298518990",
+            "dimensionId": "dm.alpha.capacity_target.v1",
+            "methodRef": {
+              "id": "dm.alpha.capacity_target.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "rows": [
+                {
+                  "metric": "cafeSeats",
+                  "target": 16,
+                  "supply": 17,
+                  "margin": 1
+                },
+                {
+                  "metric": "studioParticipants",
+                  "target": 12,
+                  "supply": 15,
+                  "margin": 3
+                }
+              ]
+            },
+            "unit": "boolean",
+            "threshold": "supply >= proposed target for each metric",
+            "evidenceRefs": [
+              "ev_cd60cf25014ce98c",
+              "ev_35923ee3bb96e983"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.capacity_target.v1",
+              "independent": false
+            },
+            "inputsHash": "d6f611d75633e0239ce36643e7cd4e9599d993efb880eefc42950ffeb6a3cd53",
+            "evaluatedAt": "2026-12-20T21:42:30.888Z",
+            "executionRef": "dx_450cfc695604e637",
+            "limitations": [
+              "targets are proposed test assumptions, not confirmed operator requirements; no actual furniture/occupancy validation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_d9c9a10298518990"
+        },
+        "cost": {
+          "intentId": "di_09cdcccb7b88ef8b",
+          "planId": "de_8e4019aa95646777",
+          "executionId": "dx_5fc103678d23fd00",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE",
+            "evaluationStatus": "PASS",
+            "errorCode": null,
+            "evidenceStatus": "SUFFICIENT",
+            "summary": "normal execution completed: PASS/FEASIBLE",
+            "missingRequirements": [],
+            "limitations": [
+              "furniture/soft reference price only; NOT construction/MEP/labour budget; price source static/no date; quantities are design assumptions"
+            ],
+            "observedValue": {
+              "low": 30200,
+              "high": 75600,
+              "unpriced": [],
+              "lineItems": 7
+            },
+            "threshold": "all declared items have reference price low/high; no unpriced types",
+            "evaluationRecordRefs": [
+              "er_bc37323ea38eb582"
+            ],
+            "evidenceRefs": [
+              "ev_fd0ca2e2d8c2cefa"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_bc37323ea38eb582",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_8e4019aa95646777",
+            "candidateRef": "dx_5fc103678d23fd00",
+            "revisionRef": "rev_08c0241199d3824e",
+            "dimensionId": "dm.alpha.cost_coverage.v1",
+            "methodRef": {
+              "id": "dm.alpha.cost_coverage.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "PASS",
+            "resultStatus": "FEASIBLE",
+            "evidenceStatus": "SUFFICIENT",
+            "errorCode": null,
+            "observedValue": {
+              "low": 30200,
+              "high": 75600,
+              "unpriced": [],
+              "lineItems": 7
+            },
+            "unit": "boolean",
+            "threshold": "all declared items have reference price low/high; no unpriced types",
+            "evidenceRefs": [
+              "ev_e4b3888fbb3ab92a",
+              "ev_fd0ca2e2d8c2cefa"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.cost_coverage.v1",
+              "independent": false
+            },
+            "inputsHash": "9faa61f9fc9f1d2e78c2213c9e2526355f33bda1652ba18b5ecabfd5678399ce",
+            "evaluatedAt": "2026-12-20T21:42:31.256Z",
+            "executionRef": "dx_5fc103678d23fd00",
+            "limitations": [
+              "furniture/soft reference price only; NOT construction/MEP/labour budget; price source static/no date; quantities are design assumptions"
+            ]
+          },
+          "revisionId": "rev_08c0241199d3824e"
+        }
+      },
+      "revisions": [
+        "rev_c4bf6ed9a809c466",
+        "rev_69f8cf3a5e6a6592",
+        "rev_d9c9a10298518990",
+        "rev_08c0241199d3824e"
+      ],
+      "originalRangeConformance": [
+        {
+          "program": "welcome",
+          "area": 20,
+          "min": 12,
+          "max": 24,
+          "inRange": true
+        },
+        {
+          "program": "retail",
+          "area": 79.8,
+          "min": 68,
+          "max": 94,
+          "inRange": true
+        },
+        {
+          "program": "cafe",
+          "area": 48,
+          "min": 42,
+          "max": 62,
+          "inRange": true
+        },
+        {
+          "program": "studio",
+          "area": 47.64,
+          "min": 32,
+          "max": 50,
+          "inRange": true
+        },
+        {
+          "program": "boh",
+          "area": 24,
+          "min": 22,
+          "max": 36,
+          "inRange": true
+        },
+        {
+          "program": "circulation",
+          "area": 30.04,
+          "min": 22,
+          "max": 34,
+          "inRange": true
+        }
+      ],
+      "allInOriginalRanges": true,
+      "areaTotal": 249.48,
+      "totalEqualsNet": true
+    },
+    "B": {
+      "areas": {
+        "welcome": 22,
+        "retail": 90.64,
+        "cafe": 48,
+        "studio": 40.09,
+        "boh": 24,
+        "circulation": 24.75
+      },
+      "supply": {
+        "cafeSeats": 17,
+        "studioParticipants": 13
+      },
+      "checks": {
+        "area_range": {
+          "intentId": "di_6f0712afe6c533e3",
+          "planId": "de_a4f96a36fc69e5be",
+          "executionId": "dx_247b47741f87efd5",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE",
+            "evaluationStatus": "PASS",
+            "errorCode": null,
+            "evidenceStatus": "SUFFICIENT",
+            "summary": "normal execution completed: PASS/FEASIBLE",
+            "missingRequirements": [],
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation"
+            ],
+            "observedValue": {
+              "minSumM2": 249.48,
+              "maxSumM2": 249.48,
+              "totalAreaM2": 249.48,
+              "feasible": true
+            },
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evaluationRecordRefs": [
+              "er_4f76fb7f49ab30c4"
+            ],
+            "evidenceRefs": [
+              "ev_fde65a969af8fa50"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_4f76fb7f49ab30c4",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_a4f96a36fc69e5be",
+            "candidateRef": "dx_247b47741f87efd5",
+            "revisionRef": "rev_c06c69ff7224507b",
+            "dimensionId": "dm.area_range_feasibility.v1",
+            "methodRef": {
+              "id": "dm.area_range_feasibility.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "PASS",
+            "resultStatus": "FEASIBLE",
+            "evidenceStatus": "SUFFICIENT",
+            "errorCode": null,
+            "observedValue": {
+              "minSumM2": 249.48,
+              "maxSumM2": 249.48,
+              "totalAreaM2": 249.48,
+              "feasible": true
+            },
+            "unit": "boolean",
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evidenceRefs": [
+              "ev_e4b3888fbb3ab92a",
+              "ev_fde65a969af8fa50"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.area_range_feasibility.v1",
+              "independent": false
+            },
+            "inputsHash": "bb23b9723e32419d06e6d17593e1325ca56ddd9b66f939e4b3d76a84489cdb80",
+            "evaluatedAt": "2026-12-20T21:42:31.578Z",
+            "executionRef": "dx_247b47741f87efd5",
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation"
+            ]
+          },
+          "revisionId": "rev_c06c69ff7224507b"
+        },
+        "circulation": {
+          "intentId": "di_26dc60b0383c49be",
+          "planId": "de_1ca43e32799fc466",
+          "executionId": "dx_7270287094bfb9f9",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "circulationM2": 24.75,
+              "totalM2": 249.48,
+              "share": 0.0992,
+              "minShare": 0.08,
+              "maxShare": 0.16
+            },
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evaluationRecordRefs": [
+              "er_df2899ab8e3ce2b0"
+            ],
+            "evidenceRefs": [
+              "ev_f195aa7700973336"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_df2899ab8e3ce2b0",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_1ca43e32799fc466",
+            "candidateRef": "dx_7270287094bfb9f9",
+            "revisionRef": "rev_0640f1c14228a91d",
+            "dimensionId": "dm.alpha.circulation_ratio.v1",
+            "methodRef": {
+              "id": "dm.alpha.circulation_ratio.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "circulationM2": 24.75,
+              "totalM2": 249.48,
+              "share": 0.0992,
+              "minShare": 0.08,
+              "maxShare": 0.16
+            },
+            "unit": "boolean",
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evidenceRefs": [
+              "ev_cd60cf25014ce98c",
+              "ev_f195aa7700973336"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.circulation_ratio.v1",
+              "independent": false
+            },
+            "inputsHash": "0728fc386dc9705f220fb3c3b0059982fb17344bee73ea4ce04ea60a821cd621",
+            "evaluatedAt": "2026-12-20T21:42:31.939Z",
+            "executionRef": "dx_7270287094bfb9f9",
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_0640f1c14228a91d"
+        },
+        "capacity": {
+          "intentId": "di_68ce6c3ed4ee0e92",
+          "planId": "de_f58abdacfc7072a9",
+          "executionId": "dx_0f4b6e86e6c28550",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "targets are proposed test assumptions, not confirmed operator requirements; no actual furniture/occupancy validation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "rows": [
+                {
+                  "metric": "cafeSeats",
+                  "target": 16,
+                  "supply": 17,
+                  "margin": 1
+                },
+                {
+                  "metric": "studioParticipants",
+                  "target": 12,
+                  "supply": 13,
+                  "margin": 1
+                }
+              ]
+            },
+            "threshold": "supply >= proposed target for each metric",
+            "evaluationRecordRefs": [
+              "er_08fbbb90659c0e88"
+            ],
+            "evidenceRefs": [
+              "ev_03429c2e63a6111a"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_08fbbb90659c0e88",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_f58abdacfc7072a9",
+            "candidateRef": "dx_0f4b6e86e6c28550",
+            "revisionRef": "rev_0ea7dca19ff5d1cb",
+            "dimensionId": "dm.alpha.capacity_target.v1",
+            "methodRef": {
+              "id": "dm.alpha.capacity_target.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "rows": [
+                {
+                  "metric": "cafeSeats",
+                  "target": 16,
+                  "supply": 17,
+                  "margin": 1
+                },
+                {
+                  "metric": "studioParticipants",
+                  "target": 12,
+                  "supply": 13,
+                  "margin": 1
+                }
+              ]
+            },
+            "unit": "boolean",
+            "threshold": "supply >= proposed target for each metric",
+            "evidenceRefs": [
+              "ev_cd60cf25014ce98c",
+              "ev_03429c2e63a6111a"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.capacity_target.v1",
+              "independent": false
+            },
+            "inputsHash": "aac2b1bf89d420380e00d739ede62d3474eaa5bf9426f03ed5a0ebb05aebb043",
+            "evaluatedAt": "2026-12-20T21:42:32.343Z",
+            "executionRef": "dx_0f4b6e86e6c28550",
+            "limitations": [
+              "targets are proposed test assumptions, not confirmed operator requirements; no actual furniture/occupancy validation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_0ea7dca19ff5d1cb"
+        },
+        "cost": {
+          "intentId": "di_0d6b458d0017283a",
+          "planId": "de_a060636acc47fffd",
+          "executionId": "dx_32d4e3ab8fefdb3a",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE",
+            "evaluationStatus": "PASS",
+            "errorCode": null,
+            "evidenceStatus": "SUFFICIENT",
+            "summary": "normal execution completed: PASS/FEASIBLE",
+            "missingRequirements": [],
+            "limitations": [
+              "furniture/soft reference price only; NOT construction/MEP/labour budget; price source static/no date; quantities are design assumptions"
+            ],
+            "observedValue": {
+              "low": 33200,
+              "high": 82800,
+              "unpriced": [],
+              "lineItems": 7
+            },
+            "threshold": "all declared items have reference price low/high; no unpriced types",
+            "evaluationRecordRefs": [
+              "er_8d8aac7ffd938661"
+            ],
+            "evidenceRefs": [
+              "ev_fb86875b4068571d"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_8d8aac7ffd938661",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_a060636acc47fffd",
+            "candidateRef": "dx_32d4e3ab8fefdb3a",
+            "revisionRef": "rev_0f1d03125b8b69d5",
+            "dimensionId": "dm.alpha.cost_coverage.v1",
+            "methodRef": {
+              "id": "dm.alpha.cost_coverage.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "PASS",
+            "resultStatus": "FEASIBLE",
+            "evidenceStatus": "SUFFICIENT",
+            "errorCode": null,
+            "observedValue": {
+              "low": 33200,
+              "high": 82800,
+              "unpriced": [],
+              "lineItems": 7
+            },
+            "unit": "boolean",
+            "threshold": "all declared items have reference price low/high; no unpriced types",
+            "evidenceRefs": [
+              "ev_e4b3888fbb3ab92a",
+              "ev_fb86875b4068571d"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.cost_coverage.v1",
+              "independent": false
+            },
+            "inputsHash": "336f970dc11f8901cc5d98d5fca5076e691558842202b2fcfdeea1976d190ee7",
+            "evaluatedAt": "2026-12-20T21:42:32.751Z",
+            "executionRef": "dx_32d4e3ab8fefdb3a",
+            "limitations": [
+              "furniture/soft reference price only; NOT construction/MEP/labour budget; price source static/no date; quantities are design assumptions"
+            ]
+          },
+          "revisionId": "rev_0f1d03125b8b69d5"
+        }
+      },
+      "revisions": [
+        "rev_c06c69ff7224507b",
+        "rev_0640f1c14228a91d",
+        "rev_0ea7dca19ff5d1cb",
+        "rev_0f1d03125b8b69d5"
+      ],
+      "originalRangeConformance": [
+        {
+          "program": "welcome",
+          "area": 22,
+          "min": 12,
+          "max": 24,
+          "inRange": true
+        },
+        {
+          "program": "retail",
+          "area": 90.64,
+          "min": 68,
+          "max": 94,
+          "inRange": true
+        },
+        {
+          "program": "cafe",
+          "area": 48,
+          "min": 42,
+          "max": 62,
+          "inRange": true
+        },
+        {
+          "program": "studio",
+          "area": 40.09,
+          "min": 32,
+          "max": 50,
+          "inRange": true
+        },
+        {
+          "program": "boh",
+          "area": 24,
+          "min": 22,
+          "max": 36,
+          "inRange": true
+        },
+        {
+          "program": "circulation",
+          "area": 24.75,
+          "min": 22,
+          "max": 34,
+          "inRange": true
+        }
+      ],
+      "allInOriginalRanges": true,
+      "areaTotal": 249.48,
+      "totalEqualsNet": true
+    },
+    "divergence": {
+      "intentId": "di_a93d8a0ec068707a",
+      "planId": "de_fbe6921ee8547826",
+      "executionId": "dx_35b5ad42c7ef71d1",
+      "outcome": {
+        "executionStatus": "SUCCEEDED",
+        "resultStatus": "FEASIBLE",
+        "evaluationStatus": "PASS",
+        "errorCode": null,
+        "evidenceStatus": "SUFFICIENT",
+        "summary": "normal execution completed: PASS/FEASIBLE",
+        "missingRequirements": [],
+        "limitations": [
+          "only declared program area differences; not a qualitative strategy review and not proof of design quality"
+        ],
+        "observedValue": {
+          "threshold": 0.05,
+          "significantDimensions": [
+            "welcome",
+            "retail",
+            "studio",
+            "circulation"
+          ],
+          "allDiffs": [
+            {
+              "dimension": "welcome",
+              "a": 20,
+              "b": 22,
+              "absDiff": 2,
+              "relDiff": 0.09090909090909091
+            },
+            {
+              "dimension": "retail",
+              "a": 79.8,
+              "b": 90.64,
+              "absDiff": 10.84,
+              "relDiff": 0.11959399823477497
+            },
+            {
+              "dimension": "cafe",
+              "a": 48,
+              "b": 48,
+              "absDiff": 0,
+              "relDiff": 0
+            },
+            {
+              "dimension": "studio",
+              "a": 47.64,
+              "b": 40.09,
+              "absDiff": 7.55,
+              "relDiff": 0.15848026868177995
+            },
+            {
+              "dimension": "boh",
+              "a": 24,
+              "b": 24,
+              "absDiff": 0,
+              "relDiff": 0
+            },
+            {
+              "dimension": "circulation",
+              "a": 30.04,
+              "b": 24.75,
+              "absDiff": 5.29,
+              "relDiff": 0.17609853528628494
+            }
+          ]
+        },
+        "threshold": ">=2 functional-area dimensions differ by >= threshold (not furniture/colour)",
+        "evaluationRecordRefs": [
+          "er_f00a911972c38d90"
+        ],
+        "evidenceRefs": [
+          "ev_94d2b82b93076e2e"
+        ]
+      },
+      "evaluationRecord": {
+        "id": "er_f00a911972c38d90",
+        "schema": "maibuild/design-core/EvaluationRecord/1",
+        "evaluationRef": "de_fbe6921ee8547826",
+        "candidateRef": "dx_35b5ad42c7ef71d1",
+        "revisionRef": "rev_f7680c9725fa0863",
+        "dimensionId": "dm.alpha.option_divergence.v1",
+        "methodRef": {
+          "id": "dm.alpha.option_divergence.v1",
+          "version": "1.0.0"
+        },
+        "evaluationStatus": "PASS",
+        "resultStatus": "FEASIBLE",
+        "evidenceStatus": "SUFFICIENT",
+        "errorCode": null,
+        "observedValue": {
+          "threshold": 0.05,
+          "significantDimensions": [
+            "welcome",
+            "retail",
+            "studio",
+            "circulation"
+          ],
+          "allDiffs": [
+            {
+              "dimension": "welcome",
+              "a": 20,
+              "b": 22,
+              "absDiff": 2,
+              "relDiff": 0.09090909090909091
+            },
+            {
+              "dimension": "retail",
+              "a": 79.8,
+              "b": 90.64,
+              "absDiff": 10.84,
+              "relDiff": 0.11959399823477497
+            },
+            {
+              "dimension": "cafe",
+              "a": 48,
+              "b": 48,
+              "absDiff": 0,
+              "relDiff": 0
+            },
+            {
+              "dimension": "studio",
+              "a": 47.64,
+              "b": 40.09,
+              "absDiff": 7.55,
+              "relDiff": 0.15848026868177995
+            },
+            {
+              "dimension": "boh",
+              "a": 24,
+              "b": 24,
+              "absDiff": 0,
+              "relDiff": 0
+            },
+            {
+              "dimension": "circulation",
+              "a": 30.04,
+              "b": 24.75,
+              "absDiff": 5.29,
+              "relDiff": 0.17609853528628494
+            }
+          ]
+        },
+        "unit": "boolean",
+        "threshold": ">=2 functional-area dimensions differ by >= threshold (not furniture/colour)",
+        "evidenceRefs": [
+          "ev_e4b3888fbb3ab92a",
+          "ev_94d2b82b93076e2e"
+        ],
+        "evaluator": {
+          "type": "AUTO_DETERMINISTIC",
+          "id": "runner:dm.alpha.option_divergence.v1",
+          "independent": false
+        },
+        "inputsHash": "a22011c3e58fe4276f1962695b853e6ec1067f5ae2a590728251ded74287a3b6",
+        "evaluatedAt": "2026-12-20T21:42:33.298Z",
+        "executionRef": "dx_35b5ad42c7ef71d1",
+        "limitations": [
+          "only declared program area differences; not a qualitative strategy review and not proof of design quality"
+        ]
+      },
+      "revisionId": "rev_f7680c9725fa0863"
+    },
+    "iteration": {
+      "fromSeatTarget": 16,
+      "toSeatTarget": 18,
+      "supply": 17,
+      "newVersion": 2,
+      "outcome": {
+        "executionStatus": "SUCCEEDED",
+        "resultStatus": "INFEASIBLE",
+        "evaluationStatus": "ASSUMPTION_BASED",
+        "errorCode": "E_DESIGN_INFEASIBLE",
+        "evidenceStatus": "PROVISIONAL",
+        "summary": "normal execution completed: ASSUMPTION_BASED/INFEASIBLE",
+        "missingRequirements": [],
+        "limitations": [
+          "targets are proposed test assumptions, not confirmed operator requirements; no actual furniture/occupancy validation",
+          "one or more evidence records are assumption-grade or not active"
+        ],
+        "observedValue": {
+          "rows": [
+            {
+              "metric": "cafeSeats",
+              "target": 18,
+              "supply": 17,
+              "margin": -1
+            },
+            {
+              "metric": "studioParticipants",
+              "target": 12,
+              "supply": 15,
+              "margin": 3
+            }
+          ]
+        },
+        "threshold": "supply >= proposed target for each metric",
+        "evaluationRecordRefs": [
+          "er_2b3430d5f3c4a80b"
+        ],
+        "evidenceRefs": [
+          "ev_1bd68d47af4a6a7f"
+        ]
+      },
+      "evaluationRecord": {
+        "id": "er_2b3430d5f3c4a80b",
+        "schema": "maibuild/design-core/EvaluationRecord/1",
+        "evaluationRef": "de_66dbae081a9059d7",
+        "candidateRef": "dx_b7580f44cbecbaab",
+        "revisionRef": "rev_308bbf185b0043b1",
+        "dimensionId": "dm.alpha.capacity_target.v1",
+        "methodRef": {
+          "id": "dm.alpha.capacity_target.v1",
+          "version": "1.0.0"
+        },
+        "evaluationStatus": "ASSUMPTION_BASED",
+        "resultStatus": "INFEASIBLE",
+        "evidenceStatus": "PROVISIONAL",
+        "errorCode": "E_DESIGN_INFEASIBLE",
+        "observedValue": {
+          "rows": [
+            {
+              "metric": "cafeSeats",
+              "target": 18,
+              "supply": 17,
+              "margin": -1
+            },
+            {
+              "metric": "studioParticipants",
+              "target": 12,
+              "supply": 15,
+              "margin": 3
+            }
+          ]
+        },
+        "unit": "boolean",
+        "threshold": "supply >= proposed target for each metric",
+        "evidenceRefs": [
+          "ev_cd60cf25014ce98c",
+          "ev_1bd68d47af4a6a7f"
+        ],
+        "evaluator": {
+          "type": "AUTO_DETERMINISTIC",
+          "id": "runner:dm.alpha.capacity_target.v1",
+          "independent": false
+        },
+        "inputsHash": "8f4648e9908e22719a7451ef869184df3766b1088ea7a668e9a47bc2aadfc8a1",
+        "evaluatedAt": "2026-12-20T21:42:33.691Z",
+        "executionRef": "dx_b7580f44cbecbaab",
+        "limitations": [
+          "targets are proposed test assumptions, not confirmed operator requirements; no actual furniture/occupancy validation",
+          "one or more evidence records are assumption-grade or not active"
+        ]
+      },
+      "revisionId": "rev_308bbf185b0043b1",
+      "rollback": {
+        "currentRevisionId": "rev_069b1d045896d8d0",
+        "revertOf": "rev_f7680c9725fa0863",
+        "restoredIntentVersion": 1,
+        "restoredTargets": {
+          "cafeSeats": 16,
+          "studioParticipants": 12
+        },
+        "expectedTargetRev": "rev_f7680c9725fa0863"
+      }
+    }
+  },
+  "ar01": {
+    "A": {
+      "areas": {
+        "living": 24,
+        "mainBed": 14,
+        "childRoom": 9,
+        "flexOffice": 4,
+        "kitchen": 6,
+        "bath": 4,
+        "storage": 7,
+        "circulation": 20
+      },
+      "checks": {
+        "area": {
+          "intentId": "di_3ecc71bd47d87c09",
+          "planId": "de_e99d06474d4d75da",
+          "executionId": "dx_65f6b67be33db320",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "minSumM2": 88,
+              "maxSumM2": 88,
+              "totalAreaM2": 88,
+              "feasible": true
+            },
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evaluationRecordRefs": [
+              "er_c7eea138e0643f4c"
+            ],
+            "evidenceRefs": [
+              "ev_2edf90c43bdcb7f9"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_c7eea138e0643f4c",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_e99d06474d4d75da",
+            "candidateRef": "dx_65f6b67be33db320",
+            "revisionRef": "rev_c01f0271d5e0e673",
+            "dimensionId": "dm.area_range_feasibility.v1",
+            "methodRef": {
+              "id": "dm.area_range_feasibility.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "minSumM2": 88,
+              "maxSumM2": 88,
+              "totalAreaM2": 88,
+              "feasible": true
+            },
+            "unit": "boolean",
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evidenceRefs": [
+              "ev_ee8cc7c1d7c58db3",
+              "ev_2edf90c43bdcb7f9"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.area_range_feasibility.v1",
+              "independent": false
+            },
+            "inputsHash": "a60e7010c9a02a0f06b3a3830c70d4a3a670f6a70541430d88f3659f73ffbd82",
+            "evaluatedAt": "2026-12-20T21:42:34.792Z",
+            "executionRef": "dx_65f6b67be33db320",
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_c01f0271d5e0e673"
+        },
+        "circulation": {
+          "intentId": "di_b61b2f38a46a0578",
+          "planId": "de_577ce0d972722e5e",
+          "executionId": "dx_a1564b2b65e78297",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "circulationM2": 20,
+              "totalM2": 88,
+              "share": 0.2273,
+              "minShare": 0.18,
+              "maxShare": 0.26
+            },
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evaluationRecordRefs": [
+              "er_fc47f3d51f973dbf"
+            ],
+            "evidenceRefs": [
+              "ev_1406743ccce6c4f8"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_fc47f3d51f973dbf",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_577ce0d972722e5e",
+            "candidateRef": "dx_a1564b2b65e78297",
+            "revisionRef": "rev_d356e9dbe07e97b1",
+            "dimensionId": "dm.alpha.circulation_ratio.v1",
+            "methodRef": {
+              "id": "dm.alpha.circulation_ratio.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "circulationM2": 20,
+              "totalM2": 88,
+              "share": 0.2273,
+              "minShare": 0.18,
+              "maxShare": 0.26
+            },
+            "unit": "boolean",
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evidenceRefs": [
+              "ev_ee8cc7c1d7c58db3",
+              "ev_1406743ccce6c4f8"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.circulation_ratio.v1",
+              "independent": false
+            },
+            "inputsHash": "3a8399a5d80e717cce8d66acdfb681cb920e7447115b3b91787461990439bfef",
+            "evaluatedAt": "2026-12-20T21:42:35.283Z",
+            "executionRef": "dx_a1564b2b65e78297",
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_d356e9dbe07e97b1"
+        },
+        "storage": {
+          "intentId": "di_f1f93fce0e1b1da6",
+          "planId": "de_1a406c0685e38235",
+          "executionId": "dx_3497da462096e849",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "storage area declaration only; household needs are synthetic assumptions; not a residential norm",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "storageM2": 7,
+              "occupants": 3,
+              "m2PerOccupant": 2.33,
+              "minM2PerOccupant": 2
+            },
+            "threshold": "storageM2 / occupants >= minM2PerOccupant",
+            "evaluationRecordRefs": [
+              "er_6714b7438118f1fe"
+            ],
+            "evidenceRefs": [
+              "ev_7e384db0e486f3e7"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_6714b7438118f1fe",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_1a406c0685e38235",
+            "candidateRef": "dx_3497da462096e849",
+            "revisionRef": "rev_8435253f6f7aa7be",
+            "dimensionId": "dm.residential.storage_per_occupant.v1",
+            "methodRef": {
+              "id": "dm.residential.storage_per_occupant.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "storageM2": 7,
+              "occupants": 3,
+              "m2PerOccupant": 2.33,
+              "minM2PerOccupant": 2
+            },
+            "unit": "boolean",
+            "threshold": "storageM2 / occupants >= minM2PerOccupant",
+            "evidenceRefs": [
+              "ev_ee8cc7c1d7c58db3",
+              "ev_7e384db0e486f3e7"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.residential.storage_per_occupant.v1",
+              "independent": false
+            },
+            "inputsHash": "e0efe26ef449ce25b90ccab8d53b3e6932b363694afdb7cc14167c7b3fcda09f",
+            "evaluatedAt": "2026-12-20T21:42:35.775Z",
+            "executionRef": "dx_3497da462096e849",
+            "limitations": [
+              "storage area declaration only; household needs are synthetic assumptions; not a residential norm",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_8435253f6f7aa7be"
+        }
+      }
+    },
+    "B": {
+      "areas": {
+        "living": 21,
+        "mainBed": 13,
+        "childRoom": 12,
+        "flexOffice": 5,
+        "kitchen": 5.5,
+        "bath": 4,
+        "storage": 9,
+        "circulation": 18.5
+      },
+      "checks": {
+        "area": {
+          "intentId": "di_40b3d647c88922b5",
+          "planId": "de_14a66fe487f895cd",
+          "executionId": "dx_f599edee4c3caf9a",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "minSumM2": 88,
+              "maxSumM2": 88,
+              "totalAreaM2": 88,
+              "feasible": true
+            },
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evaluationRecordRefs": [
+              "er_e19f57379e2ea4b5"
+            ],
+            "evidenceRefs": [
+              "ev_33cee96de72a61c3"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_e19f57379e2ea4b5",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_14a66fe487f895cd",
+            "candidateRef": "dx_f599edee4c3caf9a",
+            "revisionRef": "rev_5dc2749b7c6ba52d",
+            "dimensionId": "dm.area_range_feasibility.v1",
+            "methodRef": {
+              "id": "dm.area_range_feasibility.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "minSumM2": 88,
+              "maxSumM2": 88,
+              "totalAreaM2": 88,
+              "feasible": true
+            },
+            "unit": "boolean",
+            "threshold": "sum(min) <= totalAreaM2 <= sum(max)",
+            "evidenceRefs": [
+              "ev_ee8cc7c1d7c58db3",
+              "ev_33cee96de72a61c3"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.area_range_feasibility.v1",
+              "independent": false
+            },
+            "inputsHash": "65d796013e4e90bbda7695d2444c67d8d9008d22fc6af501cf135b76e875cdde",
+            "evaluatedAt": "2026-12-20T21:42:36.331Z",
+            "executionRef": "dx_f599edee4c3caf9a",
+            "limitations": [
+              "numerical interval feasibility only; not geometry/professional/real-world validation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_5dc2749b7c6ba52d"
+        },
+        "circulation": {
+          "intentId": "di_79d8972eaf383e24",
+          "planId": "de_da5f850af5cbd0e7",
+          "executionId": "dx_60a43bfb8d763cf5",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "circulationM2": 18.5,
+              "totalM2": 88,
+              "share": 0.2102,
+              "minShare": 0.18,
+              "maxShare": 0.26
+            },
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evaluationRecordRefs": [
+              "er_7581e72621851240"
+            ],
+            "evidenceRefs": [
+              "ev_7c69b3da7e86f7de"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_7581e72621851240",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_da5f850af5cbd0e7",
+            "candidateRef": "dx_60a43bfb8d763cf5",
+            "revisionRef": "rev_d470001378f2bb11",
+            "dimensionId": "dm.alpha.circulation_ratio.v1",
+            "methodRef": {
+              "id": "dm.alpha.circulation_ratio.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "circulationM2": 18.5,
+              "totalM2": 88,
+              "share": 0.2102,
+              "minShare": 0.18,
+              "maxShare": 0.26
+            },
+            "unit": "boolean",
+            "threshold": "minShare <= circulation/total <= maxShare",
+            "evidenceRefs": [
+              "ev_ee8cc7c1d7c58db3",
+              "ev_7c69b3da7e86f7de"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.alpha.circulation_ratio.v1",
+              "independent": false
+            },
+            "inputsHash": "8fe7fe0bffe6fa67c7da9bb9ba368f7d90dd0bb1b90261306fd06ee66f35411c",
+            "evaluatedAt": "2026-12-20T21:42:37.100Z",
+            "executionRef": "dx_60a43bfb8d763cf5",
+            "limitations": [
+              "area-share screen only; no corridor/path/emergency interpretation",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_d470001378f2bb11"
+        },
+        "storage": {
+          "intentId": "di_26943e549c9716e6",
+          "planId": "de_05cd7a2bbbbc5c32",
+          "executionId": "dx_6137a216e172b9f0",
+          "outcome": {
+            "executionStatus": "SUCCEEDED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "errorCode": null,
+            "evidenceStatus": "PROVISIONAL",
+            "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+            "missingRequirements": [],
+            "limitations": [
+              "storage area declaration only; household needs are synthetic assumptions; not a residential norm",
+              "one or more evidence records are assumption-grade or not active"
+            ],
+            "observedValue": {
+              "storageM2": 9,
+              "occupants": 3,
+              "m2PerOccupant": 3,
+              "minM2PerOccupant": 2
+            },
+            "threshold": "storageM2 / occupants >= minM2PerOccupant",
+            "evaluationRecordRefs": [
+              "er_cf347ab86422884d"
+            ],
+            "evidenceRefs": [
+              "ev_78dddb4fbc3dfea1"
+            ]
+          },
+          "evaluationRecord": {
+            "id": "er_cf347ab86422884d",
+            "schema": "maibuild/design-core/EvaluationRecord/1",
+            "evaluationRef": "de_05cd7a2bbbbc5c32",
+            "candidateRef": "dx_6137a216e172b9f0",
+            "revisionRef": "rev_ba6fe64fdb9fc1f0",
+            "dimensionId": "dm.residential.storage_per_occupant.v1",
+            "methodRef": {
+              "id": "dm.residential.storage_per_occupant.v1",
+              "version": "1.0.0"
+            },
+            "evaluationStatus": "ASSUMPTION_BASED",
+            "resultStatus": "FEASIBLE_CONDITIONAL",
+            "evidenceStatus": "PROVISIONAL",
+            "errorCode": null,
+            "observedValue": {
+              "storageM2": 9,
+              "occupants": 3,
+              "m2PerOccupant": 3,
+              "minM2PerOccupant": 2
+            },
+            "unit": "boolean",
+            "threshold": "storageM2 / occupants >= minM2PerOccupant",
+            "evidenceRefs": [
+              "ev_ee8cc7c1d7c58db3",
+              "ev_78dddb4fbc3dfea1"
+            ],
+            "evaluator": {
+              "type": "AUTO_DETERMINISTIC",
+              "id": "runner:dm.residential.storage_per_occupant.v1",
+              "independent": false
+            },
+            "inputsHash": "33aae6d9dfc638c4f3e48e12b6cdca4f9bea5cadf7759fa16fdd2d5fc0d425c3",
+            "evaluatedAt": "2026-12-20T21:42:37.698Z",
+            "executionRef": "dx_6137a216e172b9f0",
+            "limitations": [
+              "storage area declaration only; household needs are synthetic assumptions; not a residential norm",
+              "one or more evidence records are assumption-grade or not active"
+            ]
+          },
+          "revisionId": "rev_ba6fe64fdb9fc1f0"
+        }
+      }
+    },
+    "divergence": {
+      "intentId": "di_327611c5e61503af",
+      "planId": "de_92dfaf454c0a676a",
+      "executionId": "dx_7fe1e3418122d70b",
+      "outcome": {
+        "executionStatus": "SUCCEEDED",
+        "resultStatus": "FEASIBLE_CONDITIONAL",
+        "evaluationStatus": "ASSUMPTION_BASED",
+        "errorCode": null,
+        "evidenceStatus": "PROVISIONAL",
+        "summary": "normal execution completed: ASSUMPTION_BASED/FEASIBLE_CONDITIONAL",
+        "missingRequirements": [],
+        "limitations": [
+          "only declared program area differences; not a qualitative strategy review and not proof of design quality",
+          "one or more evidence records are assumption-grade or not active"
+        ],
+        "observedValue": {
+          "threshold": 0.05,
+          "significantDimensions": [
+            "living",
+            "mainBed",
+            "childRoom",
+            "flexOffice",
+            "kitchen",
+            "storage",
+            "circulation"
+          ],
+          "allDiffs": [
+            {
+              "dimension": "living",
+              "a": 24,
+              "b": 21,
+              "absDiff": 3,
+              "relDiff": 0.125
+            },
+            {
+              "dimension": "mainBed",
+              "a": 14,
+              "b": 13,
+              "absDiff": 1,
+              "relDiff": 0.07142857142857142
+            },
+            {
+              "dimension": "childRoom",
+              "a": 9,
+              "b": 12,
+              "absDiff": 3,
+              "relDiff": 0.25
+            },
+            {
+              "dimension": "flexOffice",
+              "a": 4,
+              "b": 5,
+              "absDiff": 1,
+              "relDiff": 0.2
+            },
+            {
+              "dimension": "kitchen",
+              "a": 6,
+              "b": 5.5,
+              "absDiff": 0.5,
+              "relDiff": 0.08333333333333333
+            },
+            {
+              "dimension": "bath",
+              "a": 4,
+              "b": 4,
+              "absDiff": 0,
+              "relDiff": 0
+            },
+            {
+              "dimension": "storage",
+              "a": 7,
+              "b": 9,
+              "absDiff": 2,
+              "relDiff": 0.2222222222222222
+            },
+            {
+              "dimension": "circulation",
+              "a": 20,
+              "b": 18.5,
+              "absDiff": 1.5,
+              "relDiff": 0.075
+            }
+          ]
+        },
+        "threshold": ">=2 functional-area dimensions differ by >= threshold (not furniture/colour)",
+        "evaluationRecordRefs": [
+          "er_36a16bfe4df8baf2"
+        ],
+        "evidenceRefs": [
+          "ev_b246f83b8d4ffff7"
+        ]
+      },
+      "evaluationRecord": {
+        "id": "er_36a16bfe4df8baf2",
+        "schema": "maibuild/design-core/EvaluationRecord/1",
+        "evaluationRef": "de_92dfaf454c0a676a",
+        "candidateRef": "dx_7fe1e3418122d70b",
+        "revisionRef": "rev_66586718891000d2",
+        "dimensionId": "dm.alpha.option_divergence.v1",
+        "methodRef": {
+          "id": "dm.alpha.option_divergence.v1",
+          "version": "1.0.0"
+        },
+        "evaluationStatus": "ASSUMPTION_BASED",
+        "resultStatus": "FEASIBLE_CONDITIONAL",
+        "evidenceStatus": "PROVISIONAL",
+        "errorCode": null,
+        "observedValue": {
+          "threshold": 0.05,
+          "significantDimensions": [
+            "living",
+            "mainBed",
+            "childRoom",
+            "flexOffice",
+            "kitchen",
+            "storage",
+            "circulation"
+          ],
+          "allDiffs": [
+            {
+              "dimension": "living",
+              "a": 24,
+              "b": 21,
+              "absDiff": 3,
+              "relDiff": 0.125
+            },
+            {
+              "dimension": "mainBed",
+              "a": 14,
+              "b": 13,
+              "absDiff": 1,
+              "relDiff": 0.07142857142857142
+            },
+            {
+              "dimension": "childRoom",
+              "a": 9,
+              "b": 12,
+              "absDiff": 3,
+              "relDiff": 0.25
+            },
+            {
+              "dimension": "flexOffice",
+              "a": 4,
+              "b": 5,
+              "absDiff": 1,
+              "relDiff": 0.2
+            },
+            {
+              "dimension": "kitchen",
+              "a": 6,
+              "b": 5.5,
+              "absDiff": 0.5,
+              "relDiff": 0.08333333333333333
+            },
+            {
+              "dimension": "bath",
+              "a": 4,
+              "b": 4,
+              "absDiff": 0,
+              "relDiff": 0
+            },
+            {
+              "dimension": "storage",
+              "a": 7,
+              "b": 9,
+              "absDiff": 2,
+              "relDiff": 0.2222222222222222
+            },
+            {
+              "dimension": "circulation",
+              "a": 20,
+              "b": 18.5,
+              "absDiff": 1.5,
+              "relDiff": 0.075
+            }
+          ]
+        },
+        "unit": "boolean",
+        "threshold": ">=2 functional-area dimensions differ by >= threshold (not furniture/colour)",
+        "evidenceRefs": [
+          "ev_ee8cc7c1d7c58db3",
+          "ev_b246f83b8d4ffff7"
+        ],
+        "evaluator": {
+          "type": "AUTO_DETERMINISTIC",
+          "id": "runner:dm.alpha.option_divergence.v1",
+          "independent": false
+        },
+        "inputsHash": "c853326a97a4648ec76fa8c348b4060f80b9168773e3087b22fe79f602d3c33b",
+        "evaluatedAt": "2026-12-20T21:42:38.502Z",
+        "executionRef": "dx_7fe1e3418122d70b",
+        "limitations": [
+          "only declared program area differences; not a qualitative strategy review and not proof of design quality",
+          "one or more evidence records are assumption-grade or not active"
+        ]
+      },
+      "revisionId": "rev_66586718891000d2"
+    }
+  },
+  "status": "alpha-pipeline-ran; design quality NOT professionally assessed; assumptions/unknowns retained",
+  "limits": [
+    "No real user/site/operations/professional data",
+    "No external LLM/real Agent; deterministic pipeline invoked programmatically",
+    "Methods are controlled numeric screens; no geometry/BIM/structural/fire etc judgement",
+    "No final choice or approval; no DecisionRecord auto-approved"
+  ]
+}

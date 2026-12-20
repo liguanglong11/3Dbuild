@@ -1,0 +1,370 @@
+{
+  "schema": "maibuild/commercial-alpha-01/method-library/1",
+  "date": "2026-12-21",
+  "note": "A1 lifecycle actual: 6 methods activated with evidence gates for controlled alpha; 5 further structured specs remain DRAFT (not executable). Not a full statutory method library. All regional/standard scope is TEST_ONLY, not China code claim.",
+  "methods": [
+    {
+      "id": "dm.area_range_feasibility.v1",
+      "name": "已有A1真实可执行：区间可行性算术",
+      "version": "1.0.0",
+      "domain": [
+        "generic"
+      ],
+      "lifecycleState": "ACTIVE",
+      "executionClass": "AUTO_CHECK",
+      "applicability": "controlled AC-01/AR-01 numeric screening with declared inputs",
+      "notApplicable": "real site/regulation/professional approval/business forecast",
+      "inputs": "typed JSON schema in run-alpha / alpha-methods",
+      "preconditions": "intent FROZEN_FOR_RUN; ACTIVE+eligible; evidenceRefs resolved",
+      "constraints": "numeric declaration only; no geometry kernel invoked by these methods",
+      "steps": [
+        "validate inputs",
+        "compute capability",
+        "evidence gate"
+      ],
+      "requiredCapabilities": [
+        "core.validate_inputs@1",
+        "area.range_feasibility@1",
+        "evidence.require_refs@1"
+      ],
+      "outputs": "observedValue/threshold/evaluationStatus/resultStatus/evidenceStatus",
+      "evaluation": "numeric screen only, see validation",
+      "validation": "PASS/FAIL normal; inherited from A1",
+      "failureDegradation": "missing→WAITING_INPUT; invalid→BLOCKED; timeout/error per core; D evidence→assumption; no silent fallback",
+      "evidenceRequirements": "evidenceRefs; D/assumption => ASSUMPTION_BASED; C active => SUFFICIENT",
+      "confidence": "method-level C/D as recorded; no professional confidence claim",
+      "sourceRefs": [
+        "A3-3 research",
+        "A3-4 commercial/AC-01",
+        "Commercial Alpha A1 extension"
+      ],
+      "regionAndStandardScope": "TEST_ONLY synthetic; not a claim about China/any jurisdiction"
+    },
+    {
+      "id": "dm.alpha.circulation_ratio.v1",
+      "name": "circulation share screen",
+      "version": "1.0.0",
+      "domain": [
+        "generic"
+      ],
+      "lifecycleState": "ACTIVE",
+      "executionClass": "AUTO_CHECK",
+      "applicability": "controlled AC-01/AR-01 numeric screening with declared inputs",
+      "notApplicable": "real site/regulation/professional approval/business forecast",
+      "inputs": "typed JSON schema in run-alpha / alpha-methods",
+      "preconditions": "intent FROZEN_FOR_RUN; ACTIVE+eligible; evidenceRefs resolved",
+      "constraints": "numeric declaration only; no geometry kernel invoked by these methods",
+      "steps": [
+        "validate inputs",
+        "compute capability",
+        "evidence gate"
+      ],
+      "requiredCapabilities": [
+        "core.validate_inputs@1",
+        "circulation_ratio@1",
+        "evidence.require_refs@1"
+      ],
+      "outputs": "observedValue/threshold/evaluationStatus/resultStatus/evidenceStatus",
+      "evaluation": "numeric screen only, see validation",
+      "validation": "PASS/FAIL numeric, assumption-based if D evidence",
+      "failureDegradation": "missing→WAITING_INPUT; invalid→BLOCKED; timeout/error per core; D evidence→assumption; no silent fallback",
+      "evidenceRequirements": "evidenceRefs; D/assumption => ASSUMPTION_BASED; C active => SUFFICIENT",
+      "confidence": "method-level C/D as recorded; no professional confidence claim",
+      "sourceRefs": [
+        "A3-3 research",
+        "A3-4 commercial/AC-01",
+        "Commercial Alpha A1 extension"
+      ],
+      "regionAndStandardScope": "TEST_ONLY synthetic; not a claim about China/any jurisdiction"
+    },
+    {
+      "id": "dm.alpha.capacity_target.v1",
+      "name": "cafe seats/studio participants target screen",
+      "version": "1.0.0",
+      "domain": [
+        "commercial"
+      ],
+      "lifecycleState": "ACTIVE",
+      "executionClass": "AUTO_CHECK",
+      "applicability": "controlled AC-01/AR-01 numeric screening with declared inputs",
+      "notApplicable": "real site/regulation/professional approval/business forecast",
+      "inputs": "typed JSON schema in run-alpha / alpha-methods",
+      "preconditions": "intent FROZEN_FOR_RUN; ACTIVE+eligible; evidenceRefs resolved",
+      "constraints": "numeric declaration only; no geometry kernel invoked by these methods",
+      "steps": [
+        "validate inputs",
+        "compute capability",
+        "evidence gate"
+      ],
+      "requiredCapabilities": [
+        "core.validate_inputs@1",
+        "capacity_target@1",
+        "evidence.require_refs@1"
+      ],
+      "outputs": "observedValue/threshold/evaluationStatus/resultStatus/evidenceStatus",
+      "evaluation": "numeric screen only, see validation",
+      "validation": "policy threshold proposed, assumption-based",
+      "failureDegradation": "missing→WAITING_INPUT; invalid→BLOCKED; timeout/error per core; D evidence→assumption; no silent fallback",
+      "evidenceRequirements": "evidenceRefs; D/assumption => ASSUMPTION_BASED; C active => SUFFICIENT",
+      "confidence": "method-level C/D as recorded; no professional confidence claim",
+      "sourceRefs": [
+        "A3-3 research",
+        "A3-4 commercial/AC-01",
+        "Commercial Alpha A1 extension"
+      ],
+      "regionAndStandardScope": "TEST_ONLY synthetic; not a claim about China/any jurisdiction"
+    },
+    {
+      "id": "dm.alpha.cost_coverage.v1",
+      "name": "reference furniture cost coverage; unpriced detection",
+      "version": "1.0.0",
+      "domain": [
+        "commercial"
+      ],
+      "lifecycleState": "ACTIVE",
+      "executionClass": "AUTO_CHECK",
+      "applicability": "controlled AC-01/AR-01 numeric screening with declared inputs",
+      "notApplicable": "real site/regulation/professional approval/business forecast",
+      "inputs": "typed JSON schema in run-alpha / alpha-methods",
+      "preconditions": "intent FROZEN_FOR_RUN; ACTIVE+eligible; evidenceRefs resolved",
+      "constraints": "numeric declaration only; no geometry kernel invoked by these methods",
+      "steps": [
+        "validate inputs",
+        "compute capability",
+        "evidence gate"
+      ],
+      "requiredCapabilities": [
+        "core.validate_inputs@1",
+        "cost_coverage@1",
+        "evidence.require_refs@1"
+      ],
+      "outputs": "observedValue/threshold/evaluationStatus/resultStatus/evidenceStatus",
+      "evaluation": "numeric screen only, see validation",
+      "validation": "PASS only if all declared items priced; not budget",
+      "failureDegradation": "missing→WAITING_INPUT; invalid→BLOCKED; timeout/error per core; D evidence→assumption; no silent fallback",
+      "evidenceRequirements": "evidenceRefs; D/assumption => ASSUMPTION_BASED; C active => SUFFICIENT",
+      "confidence": "method-level C/D as recorded; no professional confidence claim",
+      "sourceRefs": [
+        "A3-3 research",
+        "A3-4 commercial/AC-01",
+        "Commercial Alpha A1 extension"
+      ],
+      "regionAndStandardScope": "TEST_ONLY synthetic; not a claim about China/any jurisdiction"
+    },
+    {
+      "id": "dm.alpha.option_divergence.v1",
+      "name": ">=2 program allocation dimensions differ >=5%",
+      "version": "1.0.0",
+      "domain": [
+        "commercial",
+        "residential"
+      ],
+      "lifecycleState": "ACTIVE",
+      "executionClass": "AUTO_CHECK",
+      "applicability": "controlled AC-01/AR-01 numeric screening with declared inputs",
+      "notApplicable": "real site/regulation/professional approval/business forecast",
+      "inputs": "typed JSON schema in run-alpha / alpha-methods",
+      "preconditions": "intent FROZEN_FOR_RUN; ACTIVE+eligible; evidenceRefs resolved",
+      "constraints": "numeric declaration only; no geometry kernel invoked by these methods",
+      "steps": [
+        "validate inputs",
+        "compute capability",
+        "evidence gate"
+      ],
+      "requiredCapabilities": [
+        "core.validate_inputs@1",
+        "option_divergence@1",
+        "evidence.require_refs@1"
+      ],
+      "outputs": "observedValue/threshold/evaluationStatus/resultStatus/evidenceStatus",
+      "evaluation": "numeric screen only, see validation",
+      "validation": "PASS/FAIL relational screen; not design quality",
+      "failureDegradation": "missing→WAITING_INPUT; invalid→BLOCKED; timeout/error per core; D evidence→assumption; no silent fallback",
+      "evidenceRequirements": "evidenceRefs; D/assumption => ASSUMPTION_BASED; C active => SUFFICIENT",
+      "confidence": "method-level C/D as recorded; no professional confidence claim",
+      "sourceRefs": [
+        "A3-3 research",
+        "A3-4 commercial/AC-01",
+        "Commercial Alpha A1 extension"
+      ],
+      "regionAndStandardScope": "TEST_ONLY synthetic; not a claim about China/any jurisdiction"
+    },
+    {
+      "id": "dm.residential.storage_per_occupant.v1",
+      "name": "storage m2/occupant vs proposed threshold",
+      "version": "1.0.0",
+      "domain": [
+        "residential"
+      ],
+      "lifecycleState": "ACTIVE",
+      "executionClass": "AUTO_CHECK",
+      "applicability": "controlled AC-01/AR-01 numeric screening with declared inputs",
+      "notApplicable": "real site/regulation/professional approval/business forecast",
+      "inputs": "typed JSON schema in run-alpha / alpha-methods",
+      "preconditions": "intent FROZEN_FOR_RUN; ACTIVE+eligible; evidenceRefs resolved",
+      "constraints": "numeric declaration only; no geometry kernel invoked by these methods",
+      "steps": [
+        "validate inputs",
+        "compute capability",
+        "evidence gate"
+      ],
+      "requiredCapabilities": [
+        "core.validate_inputs@1",
+        "storage_per_occupant@1",
+        "evidence.require_refs@1"
+      ],
+      "outputs": "observedValue/threshold/evaluationStatus/resultStatus/evidenceStatus",
+      "evaluation": "numeric screen only, see validation",
+      "validation": "ASSUMPTION_BASED; not a code norm",
+      "failureDegradation": "missing→WAITING_INPUT; invalid→BLOCKED; timeout/error per core; D evidence→assumption; no silent fallback",
+      "evidenceRequirements": "evidenceRefs; D/assumption => ASSUMPTION_BASED; C active => SUFFICIENT",
+      "confidence": "method-level C/D as recorded; no professional confidence claim",
+      "sourceRefs": [
+        "A3-3 research",
+        "A3-4 commercial/AC-01",
+        "Commercial Alpha A1 extension"
+      ],
+      "regionAndStandardScope": "TEST_ONLY synthetic; not a claim about China/any jurisdiction"
+    },
+    {
+      "id": "dm.commercial.positioning_hypothesis.v1",
+      "name": "positioning/customer/offer hypotheses with source/unknown statuses",
+      "version": "0.1-spec",
+      "domain": "commercial",
+      "lifecycleState": "DRAFT",
+      "executionClass": "ADVISORY_ONLY",
+      "applicability": "concept framing/precheck only",
+      "notApplicable": "executable verdict/legal compliance/income prediction",
+      "inputs": "brief/owner hypotheses or measured geometry only when available",
+      "preconditions": "none assumed; missing fields UNKNOWN",
+      "constraints": "not executable until lifecycle tests/validation; no auto pass",
+      "steps": [
+        "specified in A3-4 method library (not implemented)"
+      ],
+      "requiredCapabilities": [],
+      "outputs": "structured advisory notes/unknowns (design)",
+      "evaluation": "professional/user only",
+      "validation": "not validated",
+      "failureDegradation": "must remain DRAFT; no execution",
+      "evidenceRequirements": "source/applicability/unknown tags",
+      "confidence": "not assessed",
+      "sourceRefs": [
+        "A3-3 DM library",
+        "A3-4-FR"
+      ],
+      "regionAndStandardScope": "concept only; regions configurable/later"
+    },
+    {
+      "id": "dm.commercial.customer_journey.v1",
+      "name": "arrival→orient→explore→experience→purchase→leave journey map",
+      "version": "0.1-spec",
+      "domain": "commercial",
+      "lifecycleState": "DRAFT",
+      "executionClass": "ADVISORY_ONLY",
+      "applicability": "concept framing/precheck only",
+      "notApplicable": "executable verdict/legal compliance/income prediction",
+      "inputs": "brief/owner hypotheses or measured geometry only when available",
+      "preconditions": "none assumed; missing fields UNKNOWN",
+      "constraints": "not executable until lifecycle tests/validation; no auto pass",
+      "steps": [
+        "specified in A3-4 method library (not implemented)"
+      ],
+      "requiredCapabilities": [],
+      "outputs": "structured advisory notes/unknowns (design)",
+      "evaluation": "professional/user only",
+      "validation": "not validated",
+      "failureDegradation": "must remain DRAFT; no execution",
+      "evidenceRequirements": "source/applicability/unknown tags",
+      "confidence": "not assessed",
+      "sourceRefs": [
+        "A3-3 DM library",
+        "A3-4-FR"
+      ],
+      "regionAndStandardScope": "concept only; regions configurable/later"
+    },
+    {
+      "id": "dm.commercial.entrance_visibility.v1",
+      "name": "visibility/frontage precheck if measured geometry exists",
+      "version": "0.1-spec",
+      "domain": "commercial",
+      "lifecycleState": "DRAFT",
+      "executionClass": "PROFESSIONAL_CONFIRMATION",
+      "applicability": "concept framing/precheck only",
+      "notApplicable": "executable verdict/legal compliance/income prediction",
+      "inputs": "brief/owner hypotheses or measured geometry only when available",
+      "preconditions": "none assumed; missing fields UNKNOWN",
+      "constraints": "not executable until lifecycle tests/validation; no auto pass",
+      "steps": [
+        "specified in A3-4 method library (not implemented)"
+      ],
+      "requiredCapabilities": [],
+      "outputs": "structured advisory notes/unknowns (design)",
+      "evaluation": "professional/user only",
+      "validation": "not validated",
+      "failureDegradation": "must remain DRAFT; no execution",
+      "evidenceRequirements": "source/applicability/unknown tags",
+      "confidence": "not assessed",
+      "sourceRefs": [
+        "A3-3 DM library",
+        "A3-4-FR"
+      ],
+      "regionAndStandardScope": "concept only; regions configurable/later"
+    },
+    {
+      "id": "dm.residential.lifestyle_requirements.v1",
+      "name": "household/lifestyle/privacy/storage/child/aging hypotheses",
+      "version": "0.1-spec",
+      "domain": "residential",
+      "lifecycleState": "DRAFT",
+      "executionClass": "ADVISORY_ONLY",
+      "applicability": "concept framing/precheck only",
+      "notApplicable": "executable verdict/legal compliance/income prediction",
+      "inputs": "brief/owner hypotheses or measured geometry only when available",
+      "preconditions": "none assumed; missing fields UNKNOWN",
+      "constraints": "not executable until lifecycle tests/validation; no auto pass",
+      "steps": [
+        "specified in A3-4 method library (not implemented)"
+      ],
+      "requiredCapabilities": [],
+      "outputs": "structured advisory notes/unknowns (design)",
+      "evaluation": "professional/user only",
+      "validation": "not validated",
+      "failureDegradation": "must remain DRAFT; no execution",
+      "evidenceRequirements": "source/applicability/unknown tags",
+      "confidence": "not assessed",
+      "sourceRefs": [
+        "A3-3 DM library",
+        "A3-4-FR"
+      ],
+      "regionAndStandardScope": "concept only; regions configurable/later"
+    },
+    {
+      "id": "dm.residential.daylight_ventilation.v1",
+      "name": "daylight/ventilation data-completeness and professional routing",
+      "version": "0.1-spec",
+      "domain": "residential",
+      "lifecycleState": "DRAFT",
+      "executionClass": "PROFESSIONAL_CONFIRMATION",
+      "applicability": "concept framing/precheck only",
+      "notApplicable": "executable verdict/legal compliance/income prediction",
+      "inputs": "brief/owner hypotheses or measured geometry only when available",
+      "preconditions": "none assumed; missing fields UNKNOWN",
+      "constraints": "not executable until lifecycle tests/validation; no auto pass",
+      "steps": [
+        "specified in A3-4 method library (not implemented)"
+      ],
+      "requiredCapabilities": [],
+      "outputs": "structured advisory notes/unknowns (design)",
+      "evaluation": "professional/user only",
+      "validation": "not validated",
+      "failureDegradation": "must remain DRAFT; no execution",
+      "evidenceRequirements": "source/applicability/unknown tags",
+      "confidence": "not assessed",
+      "sourceRefs": [
+        "A3-3 DM library",
+        "A3-4-FR"
+      ],
+      "regionAndStandardScope": "concept only; regions configurable/later"
+    }
+  ]
+}

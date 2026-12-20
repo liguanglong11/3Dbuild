@@ -1,0 +1,87 @@
+{
+  "schema": "maibuild/commercial-alpha-01/g3-solver-compare/1",
+  "date": "2026-12-21",
+  "problem": "single-zone studio block siting in AC-01 synthetic rectangle geometry (half-metre grid): area target 32–50m2, keep inside 18x14, avoid column/shaft and fixed functional block landings; maximize area. This is a restricted subproblem, NOT full multi-zone layout.",
+  "data": {
+    "interiorM": [
+      18,
+      14
+    ],
+    "gridM": 0.5,
+    "obstaclesGrid": [
+      [
+        11,
+        13,
+        10,
+        12
+      ],
+      [
+        32,
+        36,
+        25,
+        28
+      ]
+    ],
+    "fixedReservationsGrid": [
+      [
+        0,
+        11,
+        0,
+        28
+      ],
+      [
+        0,
+        11,
+        6,
+        10
+      ],
+      [
+        24,
+        36,
+        4,
+        12
+      ],
+      [
+        24,
+        36,
+        0,
+        4
+      ],
+      [
+        14,
+        24,
+        0,
+        8
+      ]
+    ],
+    "areaRangeM2": [
+      32,
+      50
+    ]
+  },
+  "enumeration": {
+    "feasibleCandidates": 2964,
+    "bestGridRect": [
+      11,
+      36,
+      12,
+      20
+    ],
+    "bestAreaM2": 50.0,
+    "wallMs": 70.25
+  },
+  "cpsat": {
+    "status": "OPTIMAL",
+    "objective": 200.0,
+    "x": 13,
+    "y": 8,
+    "w": 10,
+    "h": 20,
+    "wall_ms": 16.3
+  },
+  "comparison": {
+    "sameOptimum": true,
+    "tool": "ortools 9.15.6755 CP-SAT installed in /tmp venv for this experiment",
+    "limitation": "enumeration baseline exhaustive only for this single-zone subproblem; CP-SAT not integrated into Design Core/alpha pipeline; full multi-zone geometry/adjacency not modeled."
+  }
+}

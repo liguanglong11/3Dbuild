@@ -1,0 +1,146 @@
+{
+  "schema": "maibuild/commercial-alpha-01/multidim-evaluation/1",
+  "date": "2026-12-21",
+  "scope": "AC-01 synthetic alpha only; evaluation prototype; not independent",
+  "weightsSum": 100,
+  "weightsAreNotAveragesForCompliance": true,
+  "overallVerdict": "NOT_VERIFIED",
+  "overallReason": "required professional, geometry/flow, engineering, fire/accessibility, real operations/price/budget dimensions remain NOT_VERIFIED; automated area/cost screens are assumptions only",
+  "hardGates": [
+    "D04 area_function_allocation",
+    "D06 customer_flow",
+    "D11 engineering_constraints",
+    "D12 fire_accessibility",
+    "D16 evidence_integrity_risk"
+  ],
+  "dimensions": [
+    {
+      "dimensionId": "D01",
+      "name": "commercial_positioning_consistency",
+      "weight": 8,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "Only relative area strategy, not validated positioning; hypotheses not facts"
+    },
+    {
+      "dimensionId": "D02",
+      "name": "target_customer_use_fit",
+      "weight": 7,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No user research; synthetic household/customer assumptions"
+    },
+    {
+      "dimensionId": "D03",
+      "name": "offer_mix_reasonableness",
+      "weight": 5,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "Mixed-use reasoning not independently reviewed"
+    },
+    {
+      "dimensionId": "D04",
+      "name": "area_function_allocation",
+      "weight": 10,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "ASSUMPTION_BASED",
+      "note": "Both A/B sum=249.48 and all six proposed ranges pass; thresholds are synthetic assumptions; no professional review"
+    },
+    {
+      "dimensionId": "D05",
+      "name": "adjacency_relations",
+      "weight": 6,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No adjacency rule evaluation implemented for AC-01"
+    },
+    {
+      "dimensionId": "D06",
+      "name": "customer_flow",
+      "weight": 8,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No route/clearance/flow solver or measured door model for AC-01"
+    },
+    {
+      "dimensionId": "D07",
+      "name": "staff_logistics_flow",
+      "weight": 6,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "BOH/door logic not tested by alpha-run"
+    },
+    {
+      "dimensionId": "D08",
+      "name": "visibility_display",
+      "weight": 7,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No measured sightlines/display frontage"
+    },
+    {
+      "dimensionId": "D09",
+      "name": "ergonomics",
+      "weight": 6,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No human-factors assessment"
+    },
+    {
+      "dimensionId": "D10",
+      "name": "daylight_environment",
+      "weight": 5,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No measured orientation/glazing/climate; not run"
+    },
+    {
+      "dimensionId": "D11",
+      "name": "engineering_constraints",
+      "weight": 6,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No structure/MEP/fire data or engineer review"
+    },
+    {
+      "dimensionId": "D12",
+      "name": "fire_accessibility",
+      "weight": 5,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No code review; no legal claim"
+    },
+    {
+      "dimensionId": "D13",
+      "name": "furniture_equipment_layout",
+      "weight": 6,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "ASSUMPTION_BASED",
+      "note": "Only counts/reference costs assumed; no collision/ergonomic/installation layout verification"
+    },
+    {
+      "dimensionId": "D14",
+      "name": "cost_budget",
+      "weight": 7,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "ASSUMPTION_BASED",
+      "note": "Furniture reference price coverage only; budget unknown; not construction cost"
+    },
+    {
+      "dimensionId": "D15",
+      "name": "operations_efficiency",
+      "weight": 4,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "NOT_VERIFIED",
+      "note": "No staff/operating/footfall data; area share only"
+    },
+    {
+      "dimensionId": "D16",
+      "name": "evidence_integrity_risk",
+      "weight": 4,
+      "weightSource": "PROPOSED BEFORE RUN - commercial-alpha-01 rubric v1",
+      "status": "PASS",
+      "note": "Alpha-run has DesignCore evidence/revision trace with hashes; this is process trace, not proof design quality"
+    }
+  ]
+}

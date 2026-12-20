@@ -1,0 +1,64 @@
+{
+  "schema": "maibuild/commercial-alpha-01/benchmark-v0/1",
+  "date": "2026-12-21",
+  "rubricPreRegistered": true,
+  "tasks": [
+    {
+      "id": "AC-01",
+      "type": "commercial",
+      "status": "PARTIAL_RUN",
+      "autoChecks": "area/circulation/capacity/cost/divergence ran; overall NOT_VERIFIED; geometry Shapely check passed synthetic polygon partition",
+      "professionalBlind": "NOT_RUN",
+      "user": "NOT_RUN",
+      "ops": "NOT_RUN"
+    },
+    {
+      "id": "AR-01",
+      "type": "residential",
+      "status": "LIMITED_RUN",
+      "autoChecks": "3 shared + storage method ran; all assumption-based; no domain fork",
+      "professionalBlind": "NOT_RUN"
+    },
+    {
+      "id": "HIDDEN-VARIANT",
+      "type": "held-out",
+      "status": "NOT_RUN",
+      "note": "no hidden task deployed; no independent evaluator/Agent available"
+    },
+    {
+      "id": "FAILURE-RECOVERY",
+      "type": "A1 test suite",
+      "status": "PASS",
+      "evidence": "tests.tap (includes D failures and idempotency/rollback)"
+    },
+    {
+      "id": "ITERATION-ROLLBACK",
+      "type": "AC-01 A capacity revision",
+      "status": "PASS",
+      "evidence": "alpha-run iteration/rollback; test22"
+    }
+  ],
+  "metrics": [
+    "requirements-understanding",
+    "functional/spatial",
+    "layout feasibility",
+    "constraint validation",
+    "multi-option difference",
+    "flow/experience",
+    "furniture/equipment",
+    "cost",
+    "iteration",
+    "rollback",
+    "commercial generalization",
+    "residential generalization"
+  ],
+  "evaluationLayers": [
+    "machine checks",
+    "professional blind (NOT RUN)",
+    "user (NOT RUN)",
+    "operational (NOT RUN)"
+  ],
+  "antiLeakage": "no benchmark answers passed; but hidden set not executed; no independent review",
+  "overall": "NOT_VERIFIED; cannot claim design ability passed",
+  "selfScore": null
+}

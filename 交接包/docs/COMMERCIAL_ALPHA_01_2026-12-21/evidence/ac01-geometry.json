@@ -1,0 +1,567 @@
+{
+  "schema": "maibuild/commercial-alpha-01/geometry-experiment/1",
+  "tool": {
+    "name": "shapely",
+    "version": "2.0.7"
+  },
+  "fixture": "AC-01 synthetic only, not real project",
+  "boundary": {
+    "interiorRect": [
+      0,
+      0,
+      18,
+      14
+    ],
+    "columnRect": [
+      5.7,
+      5.2,
+      6.3,
+      5.8
+    ],
+    "shaftRect": [
+      16.2,
+      12.8,
+      18,
+      14
+    ],
+    "netUsableM2": 249.48,
+    "assumedExternalWallM": 0.2
+  },
+  "options": {
+    "A": {
+      "name": "Studio-led / 体验课程优先",
+      "zones": {
+        "welcome": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10.8,
+                0.0
+              ],
+              [
+                10.8,
+                5.0
+              ],
+              [
+                6.8,
+                5.0
+              ],
+              [
+                6.8,
+                0.0
+              ],
+              [
+                10.8,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "retail": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5.7,
+                0.0
+              ],
+              [
+                5.7,
+                14.0
+              ],
+              [
+                0.0,
+                14.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.7,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "cafe": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                18.0,
+                4.0
+              ],
+              [
+                18.0,
+                12.0
+              ],
+              [
+                12.0,
+                12.0
+              ],
+              [
+                12.0,
+                4.0
+              ],
+              [
+                18.0,
+                4.0
+              ]
+            ]
+          ]
+        },
+        "studio": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                12.0,
+                8.0
+              ],
+              [
+                5.7,
+                8.0
+              ],
+              [
+                5.7,
+                14.0
+              ],
+              [
+                12.0,
+                14.0
+              ],
+              [
+                16.2,
+                14.0
+              ],
+              [
+                16.2,
+                12.8
+              ],
+              [
+                18.0,
+                12.8
+              ],
+              [
+                18.0,
+                12.0
+              ],
+              [
+                12.0,
+                12.0
+              ],
+              [
+                12.0,
+                8.0
+              ]
+            ]
+          ]
+        },
+        "boh": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                18.0,
+                0.0
+              ],
+              [
+                18.0,
+                4.0
+              ],
+              [
+                12.0,
+                4.0
+              ],
+              [
+                12.0,
+                0.0
+              ],
+              [
+                18.0,
+                0.0
+              ]
+            ]
+          ]
+        }
+      },
+      "circulation": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.8,
+              0.0
+            ],
+            [
+              10.8,
+              5.0
+            ],
+            [
+              6.8,
+              5.0
+            ],
+            [
+              6.8,
+              0.0
+            ],
+            [
+              5.7,
+              0.0
+            ],
+            [
+              5.7,
+              5.2
+            ],
+            [
+              6.3,
+              5.2
+            ],
+            [
+              6.3,
+              5.8
+            ],
+            [
+              5.7,
+              5.8
+            ],
+            [
+              5.7,
+              8.0
+            ],
+            [
+              12.0,
+              8.0
+            ],
+            [
+              12.0,
+              4.0
+            ],
+            [
+              12.0,
+              0.0
+            ],
+            [
+              10.8,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "area": {
+        "netUsableM2": 249.48,
+        "acceptedUnionM2": 219.44,
+        "circulationM2": 30.04,
+        "sumWithCirculationM2": 249.48,
+        "rangeMinSumM2": 198,
+        "rangeMaxSumM2": 300
+      },
+      "stats": {
+        "welcome": {
+          "areaM2": 20.0,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "retail": {
+          "areaM2": 79.8,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "cafe": {
+          "areaM2": 48.0,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "studio": {
+          "areaM2": 47.64,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "boh": {
+          "areaM2": 24.0,
+          "geomType": "Polygon",
+          "valid": true
+        }
+      },
+      "checks": {
+        "allZonesInsideNet": true,
+        "obstacleIntersectionArea": 0.0,
+        "overlaps": [],
+        "circulationConnectedComponents": 1,
+        "circulationIsValid": true,
+        "grossEnvelopeM2": 264.96,
+        "netUsableM2": 249.48,
+        "coversNetExactly": true
+      },
+      "circulationBounds": [
+        5.7,
+        0.0,
+        12.0,
+        8.0
+      ]
+    },
+    "B": {
+      "name": "Retail-led / 社区零售优先",
+      "zones": {
+        "welcome": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                12.0,
+                0.0
+              ],
+              [
+                12.0,
+                4.0
+              ],
+              [
+                6.5,
+                4.0
+              ],
+              [
+                6.5,
+                0.0
+              ],
+              [
+                12.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "retail": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                14.0
+              ],
+              [
+                6.5,
+                14.0
+              ],
+              [
+                6.5,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                6.3,
+                5.8
+              ],
+              [
+                5.7,
+                5.8
+              ],
+              [
+                5.7,
+                5.2
+              ],
+              [
+                6.3,
+                5.2
+              ],
+              [
+                6.3,
+                5.8
+              ]
+            ]
+          ]
+        },
+        "cafe": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                18.0,
+                4.0
+              ],
+              [
+                18.0,
+                12.0
+              ],
+              [
+                12.0,
+                12.0
+              ],
+              [
+                12.0,
+                4.0
+              ],
+              [
+                18.0,
+                4.0
+              ]
+            ]
+          ]
+        },
+        "boh": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                18.0,
+                0.0
+              ],
+              [
+                18.0,
+                4.0
+              ],
+              [
+                12.0,
+                4.0
+              ],
+              [
+                12.0,
+                0.0
+              ],
+              [
+                18.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "studio": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                12.0,
+                8.5
+              ],
+              [
+                6.5,
+                8.5
+              ],
+              [
+                6.5,
+                14.0
+              ],
+              [
+                12.0,
+                14.0
+              ],
+              [
+                16.2,
+                14.0
+              ],
+              [
+                16.2,
+                12.8
+              ],
+              [
+                18.0,
+                12.8
+              ],
+              [
+                18.0,
+                12.0
+              ],
+              [
+                12.0,
+                12.0
+              ],
+              [
+                12.0,
+                8.5
+              ]
+            ]
+          ]
+        }
+      },
+      "circulation": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.5,
+              4.0
+            ],
+            [
+              6.5,
+              8.5
+            ],
+            [
+              12.0,
+              8.5
+            ],
+            [
+              12.0,
+              4.0
+            ],
+            [
+              6.5,
+              4.0
+            ]
+          ]
+        ]
+      },
+      "area": {
+        "netUsableM2": 249.48,
+        "acceptedUnionM2": 224.73,
+        "circulationM2": 24.75,
+        "sumWithCirculationM2": 249.48,
+        "rangeMinSumM2": 198,
+        "rangeMaxSumM2": 300
+      },
+      "stats": {
+        "welcome": {
+          "areaM2": 22.0,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "retail": {
+          "areaM2": 90.64,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "cafe": {
+          "areaM2": 48.0,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "boh": {
+          "areaM2": 24.0,
+          "geomType": "Polygon",
+          "valid": true
+        },
+        "studio": {
+          "areaM2": 40.09,
+          "geomType": "Polygon",
+          "valid": true
+        }
+      },
+      "checks": {
+        "allZonesInsideNet": true,
+        "obstacleIntersectionArea": 0.0,
+        "overlaps": [],
+        "circulationConnectedComponents": 1,
+        "circulationIsValid": true,
+        "grossEnvelopeM2": 264.96,
+        "netUsableM2": 249.48,
+        "coversNetExactly": true
+      },
+      "circulationBounds": [
+        6.5,
+        4.0,
+        12.0,
+        8.5
+      ]
+    }
+  },
+  "conclusion": "Both are valid simple polygon partitions under Shapely; circulation each one connected component; no interior overlaps on these rectangle-derived geometries. Does NOT validate furniture/path/clearance/visibility/professional design."
+}

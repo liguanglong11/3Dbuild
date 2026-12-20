@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 17,
-  "updated_at": "2026-12-20T21:24:19.492878Z",
+  "revision": 18,
+  "updated_at": "2026-12-20T21:43:36.090623Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -108,6 +108,11 @@
       "id": "A0-A1",
       "title": "A0+A1 · Design Core Architecture Freeze & Foundation Implementation（2026-12-21，已授权实现）",
       "detail": "A0冻结9对象、生命周期、F-06完整非法集合、五字段状态、证据/评价/决策/版本与Agent边界；A1实际实现Registry/Runner/Evidence/Evaluation/Decision/Version+rollback，并通过场景A–H与110/110测试。"
+    },
+    {
+      "id": "COMMERCIAL-ALPHA-01",
+      "title": "COMMERCIAL-ALPHA-01 · Commercial Design Intelligence Alpha（2026-12-21）",
+      "detail": "在A0+A1 DesignCore上实现11个结构化方法(6 ACTIVE/5 DRAFT)、AC-01两方案、AR-01有限泛化、Shapely/CP-SAT/IFC实际实验、16维评价、111测试与限制报告。"
     }
   ],
   "milestones": [
@@ -220,6 +225,11 @@
       "id": "AM-A0A1",
       "title": "AM-A0A1 · Design Core A0+A1 基础闭环验收",
       "phase": "A0-A1"
+    },
+    {
+      "id": "AM-CA01",
+      "title": "AM-CA01 · Commercial Design Intelligence Alpha 受控验收",
+      "phase": "COMMERCIAL-ALPHA-01"
     }
   ],
   "tasks": [
@@ -1498,6 +1508,46 @@
         "A0-A1-8"
       ],
       "acceptance": "new round fixed commit; docs/tests/evidence; no AC01/AR01/A4.",
+      "status": "planned"
+    },
+    {
+      "id": "CA-01",
+      "title": "CA 方法库/商业智能",
+      "milestone": "AM-CA01",
+      "depends_on": [],
+      "acceptance": "11 structured methods, 6 active/5 draft; 4 commercial active + residential storage; AC-01/AR-01 runs",
+      "status": "planned"
+    },
+    {
+      "id": "CA-02",
+      "title": "CA AC-01/AR-01 alpha execution",
+      "milestone": "AM-CA01",
+      "depends_on": [],
+      "acceptance": "2 options each; 5 commercial checks, 16-dim eval overall NOT_VERIFIED; AR shared3+residential1; iteration/rollback",
+      "status": "planned"
+    },
+    {
+      "id": "CA-03",
+      "title": "CA G3 actual experiments",
+      "milestone": "AM-CA01",
+      "depends_on": [],
+      "acceptance": "Shapely geometry; CP-SAT vs enum same optimum; IfcOpenShell IFC4 6 spaces roundtrip; /tmp venv",
+      "status": "planned"
+    },
+    {
+      "id": "CA-04",
+      "title": "CA G4/G5/G8/G9 evaluation/agent/benchmark",
+      "milestone": "AM-CA01",
+      "depends_on": [],
+      "acceptance": "programmatic tool client only; real LLM Agent NOT RUN; evaluator overall NOT_VERIFIED; benchmark v0; limitations",
+      "status": "planned"
+    },
+    {
+      "id": "CA-05",
+      "title": "CA delivery/report/tests",
+      "milestone": "AM-CA01",
+      "depends_on": [],
+      "acceptance": "Report/README/evidence/tests111/111; no production/data change; external dependency flagged",
       "status": "planned"
     }
   ]
