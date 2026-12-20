@@ -1,0 +1,248 @@
+{
+  "schema": "mbp.fbench/0.1",
+  "runAt": "2026-12-20T10:11:12.461Z",
+  "host": {
+    "platform": "darwin",
+    "release": "27.0.0",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "cores": 8,
+    "totalMemGiB": 8,
+    "node": "v20.19.5"
+  },
+  "data": {
+    "legacyBytes": 3695082,
+    "legacyGzipBytes": 2213414,
+    "mbpTotalBytes": 3189976,
+    "entitiesJsonlGzipBytes": 51498,
+    "entitiesJsonlBytes": 751830,
+    "relationsJsonlBytes": 116042,
+    "assetBlobBytes": 2314264,
+    "canonicalTextBytes": 867872,
+    "period": "A1 legacy import baseline (no commits)",
+    "l0Bytes": 4669,
+    "manifestBytes": 1466,
+    "importMs": 244.166,
+    "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+    "counts": {
+      "entities": 1583,
+      "relations": 1657,
+      "constraints": 0,
+      "byType": {
+        "building": 9,
+        "config": 5,
+        "level": 17,
+        "material": 22,
+        "opening": 129,
+        "prop": 1337,
+        "site": 1,
+        "space": 51,
+        "template": 12
+      }
+    }
+  },
+  "measurements": {
+    "old_full_json_read": {
+      "ms": 0.937
+    },
+    "old_full_json_parse": {
+      "ms": 10.815
+    },
+    "old_full_index_load": {
+      "ms": 11.752,
+      "note": "仅 readFile+JSON.parse 的旧路径代理；旧实现没有 query/index API"
+    },
+    "l0_warm_load": {
+      "n": 200,
+      "min": 0.083,
+      "median": 0.096,
+      "p95": 0.221,
+      "max": 1.162,
+      "mean": 0.118
+    },
+    "l0_new_process": {
+      "n": 5,
+      "min": 1.11,
+      "median": 1.184,
+      "p95": 1.816,
+      "max": 1.816,
+      "mean": 1.292,
+      "wallMs": {
+        "n": 5,
+        "min": 35.122,
+        "median": 37.82,
+        "p95": 42.571,
+        "max": 42.571,
+        "mean": 38.345
+      },
+      "samples": [
+        {
+          "mode": "l0",
+          "ms": 1.183833,
+          "uptimeMs": 19.83975,
+          "bytes": 2452,
+          "wallMs": 42.571
+        },
+        {
+          "mode": "l0",
+          "ms": 1.1257920000000006,
+          "uptimeMs": 18.768541,
+          "bytes": 2452,
+          "wallMs": 37.82
+        },
+        {
+          "mode": "l0",
+          "ms": 1.816208999999997,
+          "uptimeMs": 18.928875,
+          "bytes": 2452,
+          "wallMs": 35.122
+        },
+        {
+          "mode": "l0",
+          "ms": 1.2256249999999973,
+          "uptimeMs": 23.005042,
+          "bytes": 2452,
+          "wallMs": 40.254
+        },
+        {
+          "mode": "l0",
+          "ms": 1.1097090000000023,
+          "uptimeMs": 18.971542,
+          "bytes": 2452,
+          "wallMs": 35.958
+        }
+      ]
+    },
+    "l0_json_bytes": 2272,
+    "query_index_load_first": {
+      "ms": 26.073
+    },
+    "first_query": {
+      "ms": 0.385,
+      "count": 12
+    },
+    "query_first_queryable_new_process": {
+      "totalMs": {
+        "n": 3,
+        "min": 31.683,
+        "median": 33.881,
+        "p95": 35.41,
+        "max": 35.41,
+        "mean": 33.658
+      },
+      "wallMs": {
+        "n": 3,
+        "min": 67.846,
+        "median": 70.371,
+        "p95": 74.895,
+        "max": 74.895,
+        "mean": 71.037
+      },
+      "samples": [
+        {
+          "mode": "query",
+          "loadMs": 35.065041,
+          "queryMs": 0.34466700000000117,
+          "totalMs": 35.409708,
+          "uptimeMs": 54.628,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 74.895
+        },
+        {
+          "mode": "query",
+          "loadMs": 33.529459,
+          "queryMs": 0.3515000000000015,
+          "totalMs": 33.880959000000004,
+          "uptimeMs": 51.519000000000005,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 70.371
+        },
+        {
+          "mode": "query",
+          "loadMs": 31.3335,
+          "queryMs": 0.34900000000000375,
+          "totalMs": 31.682500000000005,
+          "uptimeMs": 49.610791,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 67.846
+        }
+      ]
+    },
+    "local_query_spaces_b1": {
+      "n": 500,
+      "min": 0.015,
+      "median": 0.019,
+      "p95": 0.038,
+      "max": 0.415,
+      "mean": 0.024
+    },
+    "local_get_by_id": {
+      "n": 2000,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0.007,
+      "mean": 0
+    },
+    "small_change_propose": {
+      "n": 8,
+      "min": 110.274,
+      "median": 111.974,
+      "p95": 126.162,
+      "max": 126.162,
+      "mean": 115.113
+    },
+    "small_change_commit": {
+      "n": 8,
+      "min": 185.121,
+      "median": 190.268,
+      "p95": 204.126,
+      "max": 204.126,
+      "mean": 193.838
+    }
+  },
+  "aiTask": {
+    "description": "B1 空间清单（20 条上限）→ 取第一个 space → 其 prop 前 5 条 + count",
+    "aiFacingPayloadBytes": 3598,
+    "oldFullJsonBytes": 3695082,
+    "ratioOldOverAi": 1027,
+    "engineFileReadBytes": {
+      "manifestAndL0": 6135,
+      "canonicalParts": 867872,
+      "assets": 0
+    },
+    "sampleSpace": "vena.space.B1.0.0",
+    "propTotal": 17,
+    "note": "AI-facing bytes = JSON of three query responses (not rendered images); engine still parses all canonical entity JSONL to build its in-memory index (no asset blob read)."
+  },
+  "incremental": {
+    "changeSetId": "cs_92178d2e07e340edabcf32cd",
+    "revision": "rev_6d0db09dbfeede611709987438e5037774596c84bce46911462169d267f1198c",
+    "filesChangedCount": 6,
+    "filesChanged": [
+      "history/changesets/cs_92178d2e07e340edabcf32cd.json",
+      "history/events.jsonl",
+      "manifest.json",
+      "objects/entities/c7b8cb978c57d9409742eee819ecd5a10a15f5f35c4ac84edbab7bdf376b0fe7.jsonl",
+      "revisions/rev_6d0db09dbfeede611709987438e5037774596c84bce46911462169d267f1198c.json",
+      "runtime/previews/pv_b386300fe50a40da97df96b6.json"
+    ],
+    "filesRemoved": [],
+    "assetsChanged": [],
+    "existingObjectFilesRewritten": [],
+    "assetsUntouched": true,
+    "bytesChangedOrNew": 760591,
+    "note": "exactly the manifest pointer, one new entity part, new revision/changeset/event, preview state changed"
+  },
+  "limitations": [
+    "本机一次运行；cold = 新 Node 进程（OS 文件缓存不一定冷），不是清空内核页缓存。",
+    "旧架构没有 query API，旧基线仅 readFile+JSON.parse 全量 spec（没有渲染/构建）。",
+    "F-Bench 不含 three.js 首帧/渲染；A1 范围不加入 renderer。",
+    "计时受系统负载影响；保留原始样本数组和样本量，p95 基于小样本需谨慎。",
+    "MBP total bytes 含 2 个 asset blob（旧 JSON 把它们 base64 内嵌）；不是只比 canonical 文本。"
+  ],
+  "workDir": "/var/folders/vk/60drg9ys34sgqkzmkpnxl4k80000gn/T/mbp-fbench-oq5KVr"
+}

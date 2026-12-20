@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 7,
+  "revision": 8,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T09:54:32.715Z",
+  "updated_at": "2026-12-20T10:20:45.191948Z",
   "project_id": "3dbuild",
-  "current_phase": "A1",
-  "current_milestone": "AM1",
+  "current_phase": "A2-0",
+  "current_milestone": "AM2-0",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -42,7 +42,13 @@
     "A4-3": "not_started",
     "A5-1": "not_started",
     "A5-2": "not_started",
-    "A5-3": "not_started"
+    "A5-3": "not_started",
+    "A2-0-1": "not_started",
+    "A2-0-2": "not_started",
+    "A2-0-3": "not_started",
+    "A2-0-4": "not_started",
+    "A2-0-5": "not_started",
+    "A2-0-6": "not_started"
   },
   "task_evidence": {
     "R0-1": [
@@ -92,10 +98,11 @@
       "mbp/docs/A1_IMPLEMENTATION_REPORT.md"
     ]
   },
-  "technical_state": "2026-12-20：A0 架构规划（round 02）已完成并 HARNESS_REPORTED；A1 限时试点（round 03，固定 commit ad259af，base 9e8ec95，publication 65611dc，38/38 handoff 文件验证，HARNESS_REPORTED）在独立 worktree a1/kernel-seed 完成：MBP schema/validator（4 JSON Schema 2020-12）、维纳 legacy 只读导入（1583 entities/1657 relations/2 assets；旧 JSON sha 69c7f89b… 未变）、revision hash 规范+确定性、最小 propose→preview→commit→revert（TTL/approval 绑定/最终 CAS/锁/fault 不污染）、L0/Query（读 manifest+l0；QueryIndex 读 4 文件无 assets）、F-Bench 原始数据与 30/30 tests PASS。旧 469 dirty 未动。已知限制：小改 propose median 106ms + commit 185ms；整 entities part ~752KB 重写（非 delta）；703 行重复 legacy id（路径 ID 已规避）、15 条 opening 楼层名‘2层’vs‘二层’未匹配；无真实身份认证、无 WAL/断电恢复；无渲染/几何/MCP。A2 未授权。",
+  "technical_state": "2026-12-20：A0 架构规划（round 02）已完成并 HARNESS_REPORTED；A1 限时试点（round 03，固定 commit ad259af，base 9e8ec95，publication 65611dc，38/38 handoff 文件验证，HARNESS_REPORTED）在独立 worktree a1/kernel-seed 完成：MBP schema/validator（4 JSON Schema 2020-12）、维纳 legacy 只读导入（1583 entities/1657 relations/2 assets；旧 JSON sha 69c7f89b… 未变）、revision hash 规范+确定性、最小 propose→preview→commit→revert（TTL/approval 绑定/最终 CAS/锁/fault 不污染）、L0/Query（读 manifest+l0；QueryIndex 读 4 文件无 assets）、F-Bench 原始数据与 30/30 tests PASS。旧 469 dirty 未动。已知限制：小改 propose median 106ms + commit 185ms；整 entities part ~752KB 重写（非 delta）；703 行重复 legacy id（路径 ID 已规避）、15 条 opening 楼层名‘2层’vs‘二层’未匹配；无真实身份认证、无 WAL/断电恢复；无渲染/几何/MCP。A2 未授权。 2026-12-20 晚 A2-0 preflight（worktree /Users/wang/projects/maibuild-a2-0，branch a2-0/mbp-hardening，base 77157a6）：A1 30/30 重测通过；1583/1657/2、旧 JSON sha 一致；重测 propose 111.974ms/commit 190.268ms/bytes 760,591/QueryIndex 26.073ms/AI 3598B（与旧基线差异为噪声，已记录）；state/findings 无 A1 review 行，按 Human 转述登记 F-05..F-08 open；A2-0 六任务已入 plan，A2-1/A2-2 未启动。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
-    "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。"
+    "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
+    "2026-12-20 A2-0：新增 A2-0 阶段/AM2-0 里程碑与 A2-0-1…A2-0-6 六个任务（依赖/验收见 plan）；A2-1..A2-6 保持 not_started。H-09 = Human 接受 A1 PASS_WITH_FINDINGS 并批准 H-08 仅限 A2-0（confirmed）；移除 H-08 open。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -127,10 +134,9 @@
     "Q-01",
     "Q-02",
     "Q-03",
-    "Q-04",
-    "H-08"
+    "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A1（round 3DBUILD-20261220-03，固定 commit ad259af，publication 65611dc，38/38 files verified，HARNESS_REPORTED）；请 Human 确认 A1 验收并决定 H-08 是否授权 A2（未授权）。A2 若批准，先修状态缓存/分片增量，再 MCP/几何。",
+  "next_action": "执行 A2-0（MBP 内核强化：sharding/cache/recovery/F-05/F-08/真实数据回归/F-Bench）；完成后 Workbench round 04 交付，等待 ChatGPT 审查。A2-1/A2-2 未授权。",
   "last_change": {
     "at": "2026-12-20T09:54:32.715Z",
     "by": "agent",

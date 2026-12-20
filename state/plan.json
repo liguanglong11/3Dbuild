@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 3,
-  "updated_at": "2026-12-20T09:50:46.686359Z",
-  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议。A0 架构规划已完成；A1 限时试点（A1-1…A1-5）按 Human 2026-12-20 授权执行并交付，等待审查；A2 未授权。",
+  "revision": 4,
+  "updated_at": "2026-12-20T10:20:45.191948Z",
+  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1 已交付并 HARNESS_REPORTED；A2-0（仅 MBP 内核强化）2026-12-20 获 Human 批准执行；A2-1/A2-2 未授权。",
   "phases": [
     {
       "id": "R0",
@@ -58,6 +58,11 @@
       "id": "A5",
       "title": "A5 · 平台/互操作/生态（视 A4 结果）",
       "detail": "IFC 交换、多 Agent/协作、插件、WebGPU（后置）。"
+    },
+    {
+      "id": "A2-0",
+      "title": "A2-0 · MBP 内核强化（2026-12-20 Human 批准）",
+      "detail": "仅 MBP 内核强化：增量存储、状态缓存/局部加载、事务一致性与恢复、F-05 跨语言 canonicalization、F-08 validator、维纳真实数据回归、Benchmark。不授权 A2-1/A2-2。"
     }
   ],
   "milestones": [
@@ -120,6 +125,11 @@
       "id": "AM5",
       "title": "AM5 · IFC/生态/协作（后置）",
       "phase": "A5"
+    },
+    {
+      "id": "AM2-0",
+      "title": "AM2-0 · A2-0 内核强化验收（shard/cache/recovery/F-05/F-08）",
+      "phase": "A2-0"
     }
   ],
   "tasks": [
@@ -396,6 +406,64 @@
       "title": "WebGPU 渲染升级（后置）",
       "milestone": "AM5",
       "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A2-0-1",
+      "title": "A2-0-1 · 增量存储架构（sharded MBP + A1 兼容/升级）",
+      "milestone": "AM2-0",
+      "depends_on": [],
+      "acceptance": "方案比较→选定分片；稳定 ID；跨分片 relations；revision 确定性；分片增删/合并；CAS/revert；局部读；全量 verify；A1 只读/升级；不得用丢 provenance 换体积。",
+      "status": "planned"
+    },
+    {
+      "id": "A2-0-2",
+      "title": "A2-0-2 · 状态缓存与局部加载",
+      "milestone": "AM2-0",
+      "depends_on": [
+        "A2-0-1"
+      ],
+      "acceptance": "revision 级缓存；按 hash 复用验证；多进程失效一致性；单实体局部读取；按需索引；完整 verify 可绕过缓存独立核实。",
+      "status": "planned"
+    },
+    {
+      "id": "A2-0-3",
+      "title": "A2-0-3 · 事务一致性与故障恢复（F-06/F-07）",
+      "milestone": "AM2-0",
+      "depends_on": [
+        "A2-0-1"
+      ],
+      "acceptance": "preview 状态机+同锁；并发 approve/cancel/commit；commit/revert 统一结果；WAL/journal；aborted/committed/UNRESOLVED 分类；fault injection、kill -9、磁盘满实测。",
+      "status": "planned"
+    },
+    {
+      "id": "A2-0-4",
+      "title": "A2-0-4 · 跨语言 Canonicalization（F-05）",
+      "milestone": "AM2-0",
+      "depends_on": [],
+      "acceptance": "MBP-Canon 0.1 实施规范（保持 A1 语义）；non-BMP 键/数字/转义/非法值测试；JS+Python 两独立实现交叉一致；旧 A1 revision 不得静默改变。",
+      "status": "planned"
+    },
+    {
+      "id": "A2-0-5",
+      "title": "A2-0-5 · Schema / Validator 可靠性（F-08）",
+      "milestone": "AM2-0",
+      "depends_on": [],
+      "acceptance": "列出支持关键字；未知关键字必须报错；评估成熟实现；正负边界测试；保留语义校验。",
+      "status": "planned"
+    },
+    {
+      "id": "A2-0-6",
+      "title": "A2-0-6 · 维纳真实数据回归",
+      "milestone": "AM2-0",
+      "depends_on": [
+        "A2-0-1",
+        "A2-0-2",
+        "A2-0-3",
+        "A2-0-4",
+        "A2-0-5"
+      ],
+      "acceptance": "1583/1657/2；703 重复 legacy id；15 未匹配 opening；legacy.path/legacyId/sourceHash/pathToIdDigest；旧 A1 revision；分片完整性；编辑/移动/关系/revert。不修歧义。",
+      "status": "planned"
     }
   ]
 }
