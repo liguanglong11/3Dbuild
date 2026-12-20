@@ -1,0 +1,3151 @@
+{
+  "id": "pv_f165cd8e854e408ca99e92e0",
+  "projectId": "vena-a1",
+  "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+  "actor": "agent:deepseek-harness-a3-1s",
+  "intent": "A3-1S B1 1F concept design option A (proposal; program targets provisional)",
+  "ops": [
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.0",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.1",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.10",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.11",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.12",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.13",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.14",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.15",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.16",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.2",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.3",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.4",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.5",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.6",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.7",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.8",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.0.9",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.1.0",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.1.1",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.1.2",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.1.3",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.1.4",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.0",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.1",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.10",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.11",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.12",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.13",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.14",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.15",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.16",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.2",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.3",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.4",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.5",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.6",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.7",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.8",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "vena.prop.B1.0.2.9",
+      "cascade": true
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.meta.A",
+        "type": "design_meta",
+        "name": "A3-1S B1 1F design A",
+        "attrs": {
+          "schema": "a3-1s/1",
+          "scenarioId": "B1-1F-rainforest",
+          "optionId": "A",
+          "title": "A · 亲子体验优先：前场体验与后场轻餐/文创",
+          "floorId": "vena.level.B1.0",
+          "entranceOpeningId": "vena.opening.0067",
+          "sourceProjectId": "vena-a1",
+          "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+          "author": "agent:deepseek-harness-a3-1s",
+          "status": "concept-proposal",
+          "requiredProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail",
+            "welcome",
+            "circulation"
+          ],
+          "accessProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail"
+          ],
+          "assumptions": [
+            {
+              "id": "AS-01",
+              "status": "ASSUMPTION_BASED",
+              "text": "Program area/capacity targets are PROVISIONAL numbers from A3 Assessment AC-07; not confirmed by a business owner."
+            },
+            {
+              "id": "AS-02",
+              "status": "ASSUMPTION_BASED",
+              "text": "Interior room-door positions use the old viewer roomDoorSpec rule (0.9m doors, x=-38.265); the data has no door position."
+            },
+            {
+              "id": "AS-03",
+              "status": "ASSUMPTION_BASED",
+              "text": "Entrance swing direction is not in the data; the 1m clearance rectangle is taken inside the south facade."
+            },
+            {
+              "id": "AS-04",
+              "status": "NOT_VERIFIED",
+              "text": "No structural, MEP, fire/accessibility data; concept only, not for construction or compliance."
+            },
+            {
+              "id": "AS-05",
+              "status": "ASSUMPTION_BASED",
+              "text": "Cost uses asset_registry furniture prices only; no labor, finishes, MEP, demolition, tax or contingency; budget B was not supplied."
+            }
+          ]
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.program.experience.A",
+        "type": "program_requirement",
+        "name": "亲子自然体验",
+        "attrs": {
+          "programKey": "experience",
+          "label": "亲子自然体验",
+          "category": "experience",
+          "areaRequirement": {
+            "min_m2": 34,
+            "target_m2": 45,
+            "max_m2": 60,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "capacityRequirement": {
+            "metric": "workstations",
+            "min": 8,
+            "unit": "seat",
+            "counting": "each 椅子 in an experience zone = 1 workstation",
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "must": [
+            "accessible from main entrance",
+            "8 work stations"
+          ],
+          "mustNot": [
+            "change exterior envelope or structural walls",
+            "claim building-code compliance"
+          ],
+          "source": "A3 Assessment AC-07 (PROPOSED) + A3-1S instruction",
+          "confidence": "low",
+          "assumptionStatus": "ASSUMPTION_BASED"
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.program.lightfood.A",
+        "type": "program_requirement",
+        "name": "轻食",
+        "attrs": {
+          "programKey": "lightfood",
+          "label": "轻食",
+          "category": "lightfood",
+          "areaRequirement": {
+            "min_m2": 25,
+            "target_m2": 31,
+            "max_m2": 40,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "capacityRequirement": {
+            "metric": "seats",
+            "min": 12,
+            "unit": "seat",
+            "counting": "seat-equivalent: 椅子/吧椅/扶手椅/凳子=1; 长椅/沙发=2",
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "must": [
+            "accessible in the circulation design",
+            "12 seats"
+          ],
+          "mustNot": [
+            "change exterior envelope or structural walls",
+            "claim building-code compliance"
+          ],
+          "source": "A3 Assessment AC-07 (PROPOSED) + A3-1S instruction",
+          "confidence": "low",
+          "assumptionStatus": "ASSUMPTION_BASED"
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.program.retail.A",
+        "type": "program_requirement",
+        "name": "文创零售",
+        "attrs": {
+          "programKey": "retail",
+          "label": "文创零售",
+          "category": "retail",
+          "areaRequirement": {
+            "min_m2": 12,
+            "target_m2": 20,
+            "max_m2": 30,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "capacityRequirement": {
+            "metric": "display_frontage_m",
+            "min": 8,
+            "unit": "m",
+            "counting": "sum 宽 of 展示柜 and 书架 in retail zones",
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "must": [
+            "display frontage >= 8m"
+          ],
+          "mustNot": [
+            "change exterior envelope or structural walls",
+            "claim building-code compliance"
+          ],
+          "source": "A3 Assessment AC-07 (PROPOSED) + A3-1S instruction",
+          "confidence": "low",
+          "assumptionStatus": "ASSUMPTION_BASED"
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.program.welcome.A",
+        "type": "program_requirement",
+        "name": "入口接待/导览/等候",
+        "attrs": {
+          "programKey": "welcome",
+          "label": "入口接待/导览/等候",
+          "category": "welcome",
+          "areaRequirement": {
+            "min_m2": 10,
+            "target_m2": 15,
+            "max_m2": 25,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "capacityRequirement": {
+            "metric": "waiting_seats",
+            "min": 4,
+            "unit": "seat",
+            "counting": "same seat weights, welcome zone only",
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "must": [
+            "keep the 1m entrance apron clear",
+            "4 waiting seats"
+          ],
+          "mustNot": [
+            "change exterior envelope or structural walls",
+            "claim building-code compliance"
+          ],
+          "source": "A3 Assessment AC-07 (PROPOSED) + A3-1S instruction",
+          "confidence": "low",
+          "assumptionStatus": "ASSUMPTION_BASED"
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.program.circulation.A",
+        "type": "program_requirement",
+        "name": "通行与集散",
+        "attrs": {
+          "programKey": "circulation",
+          "label": "通行与集散",
+          "category": "circulation",
+          "areaRequirement": {
+            "min_m2": 28,
+            "target_m2": 28.57,
+            "max_m2": 29,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "capacityRequirement": {
+            "metric": null,
+            "min": null,
+            "unit": null,
+            "counting": "not applicable",
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          },
+          "must": [
+            "keep a continuous clear route"
+          ],
+          "mustNot": [
+            "change exterior envelope or structural walls",
+            "claim building-code compliance"
+          ],
+          "source": "A3 Assessment AC-07 (PROPOSED) + A3-1S instruction",
+          "confidence": "low",
+          "assumptionStatus": "ASSUMPTION_BASED"
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.program-coverage.A",
+        "kind": "program_coverage",
+        "expr": {
+          "requiredProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail",
+            "welcome",
+            "circulation"
+          ]
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.zone-within-space.A",
+        "kind": "zone_within_space",
+        "expr": {
+          "tolerance_m": 0.001
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.zone-non-overlap.A",
+        "kind": "zone_non_overlap",
+        "expr": {
+          "allowed_overlap_m2": 0
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.prop-within-space.A",
+        "kind": "prop_within_space",
+        "expr": {
+          "tolerance_m": 0
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.prop-non-overlap.A",
+        "kind": "prop_non_overlap",
+        "expr": {
+          "threshold_m2": 0.02,
+          "allowedAdjacentFrom": "mbp/design/a3-1s-rules.json"
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.entrance-clearance.A",
+        "kind": "entrance_clearance",
+        "expr": {
+          "depth_m": 1,
+          "openingId": "vena.opening.0067",
+          "swingAssumption": "inside south facade"
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "constraint.add",
+      "constraint": {
+        "id": "a3.1s.constraint.circulation-min-width.A",
+        "kind": "circulation_min_width",
+        "expr": {
+          "min_m": 1.2,
+          "from": "entrance",
+          "to": "accessProgramKeys",
+          "interiorDoorAssumption": "viewer.roomDoorSpec"
+        },
+        "attrs": {
+          "source": "A3-1S instruction / accepted A3 Assessment",
+          "severity": "hard",
+          "description": "A3-1S product design gate (not building-code compliance)"
+        },
+        "hard": true
+      }
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.zone.experience.A",
+        "type": "zone",
+        "name": "亲子自然体验 · A",
+        "geometry": {
+          "kind": "rect",
+          "x_m": -46.2,
+          "y_m": 56.72,
+          "width_m": 12.2,
+          "depth_m": 3.7
+        },
+        "attrs": {
+          "zoneKey": "experience",
+          "label": "亲子自然体验",
+          "note": "Design zone geometry in the same site-local metres as its space; area is derived from geometry."
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.0"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "implements",
+      "to": "a3.1s.program.experience.A"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.zone.welcome.A",
+        "type": "zone",
+        "name": "入口接待/导览/等候 · A",
+        "geometry": {
+          "kind": "rect",
+          "x_m": -34,
+          "y_m": 56.72,
+          "width_m": 3.67,
+          "depth_m": 3.7
+        },
+        "attrs": {
+          "zoneKey": "welcome",
+          "label": "入口接待/导览/等候",
+          "note": "Design zone geometry in the same site-local metres as its space; area is derived from geometry."
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.0"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "implements",
+      "to": "a3.1s.program.welcome.A"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.zone.lightfood.A",
+        "type": "zone",
+        "name": "轻食 · A",
+        "geometry": {
+          "kind": "rect",
+          "x_m": -46.2,
+          "y_m": 62.22,
+          "width_m": 8.2,
+          "depth_m": 3.7
+        },
+        "attrs": {
+          "zoneKey": "lightfood",
+          "label": "轻食",
+          "note": "Design zone geometry in the same site-local metres as its space; area is derived from geometry."
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.2"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "implements",
+      "to": "a3.1s.program.lightfood.A"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.zone.retail.A",
+        "type": "zone",
+        "name": "文创零售 · A",
+        "geometry": {
+          "kind": "rect",
+          "x_m": -38,
+          "y_m": 62.22,
+          "width_m": 7.67,
+          "depth_m": 3.7
+        },
+        "attrs": {
+          "zoneKey": "retail",
+          "label": "文创零售",
+          "note": "Design zone geometry in the same site-local metres as its space; area is derived from geometry."
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.2"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "implements",
+      "to": "a3.1s.program.retail.A"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.zone.circulation.A",
+        "type": "zone",
+        "name": "通行与集散 · A",
+        "geometry": {
+          "kind": "rect",
+          "x_m": -46.2,
+          "y_m": 60.42,
+          "width_m": 15.87,
+          "depth_m": 1.8
+        },
+        "attrs": {
+          "zoneKey": "circulation",
+          "label": "通行与集散",
+          "note": "Design zone geometry in the same site-local metres as its space; area is derived from geometry."
+        },
+        "provenance": [
+          {
+            "source": "A3-1S structured design plan",
+            "date": "2026-12-20",
+            "optionId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.circulation.A",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.1"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.circulation.A",
+      "kind": "implements",
+      "to": "a3.1s.program.circulation.A"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.table.01",
+        "type": "prop",
+        "name": "体验桌01",
+        "transform": {
+          "position": [
+            -45,
+            57.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验桌01",
+          "类型": "桌子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.table.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.table.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.table.02",
+        "type": "prop",
+        "name": "体验桌02",
+        "transform": {
+          "position": [
+            -42,
+            57.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验桌02",
+          "类型": "桌子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.table.02"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.table.02"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.01",
+        "type": "prop",
+        "name": "体验椅01",
+        "transform": {
+          "position": [
+            -45.55,
+            58.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅01",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.02",
+        "type": "prop",
+        "name": "体验椅02",
+        "transform": {
+          "position": [
+            -44.45,
+            58.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅02",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.02"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.02"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.03",
+        "type": "prop",
+        "name": "体验椅03",
+        "transform": {
+          "position": [
+            -45.55,
+            57,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅03",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.03"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.03"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.04",
+        "type": "prop",
+        "name": "体验椅04",
+        "transform": {
+          "position": [
+            -44.45,
+            57,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅04",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.04"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.04"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.05",
+        "type": "prop",
+        "name": "体验椅05",
+        "transform": {
+          "position": [
+            -42.55,
+            58.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅05",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.05"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.05"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.06",
+        "type": "prop",
+        "name": "体验椅06",
+        "transform": {
+          "position": [
+            -41.45,
+            58.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅06",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.06"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.06"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.07",
+        "type": "prop",
+        "name": "体验椅07",
+        "transform": {
+          "position": [
+            -42.55,
+            57,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅07",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.07"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.07"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.exp.chair.08",
+        "type": "prop",
+        "name": "体验椅08",
+        "transform": {
+          "position": [
+            -41.45,
+            57,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅08",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.exp.chair.08"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.experience.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.exp.chair.08"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.welcome.desk.01",
+        "type": "prop",
+        "name": "入口接待台",
+        "transform": {
+          "position": [
+            -30.65,
+            59,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        "attrs": {
+          "名称": "入口接待台",
+          "类型": "接待台",
+          "托管": "设计稿",
+          "参数": {
+            "长_m": 1.8,
+            "宽_m": 0.6
+          },
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.welcome.desk.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.welcome.desk.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.welcome.bench.01",
+        "type": "prop",
+        "name": "等候长椅01",
+        "transform": {
+          "position": [
+            -33.65,
+            59.3,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        "attrs": {
+          "名称": "等候长椅01",
+          "类型": "长椅",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.welcome.bench.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.welcome.bench.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.welcome.bench.02",
+        "type": "prop",
+        "name": "等候长椅02",
+        "transform": {
+          "position": [
+            -32.95,
+            59.3,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        "attrs": {
+          "名称": "等候长椅02",
+          "类型": "长椅",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.0",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.welcome.bench.02"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.welcome.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.welcome.bench.02"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.table.01",
+        "type": "prop",
+        "name": "轻食桌1",
+        "transform": {
+          "position": [
+            -45.2,
+            64.45,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食桌1",
+          "类型": "桌子",
+          "托管": "设计稿",
+          "参数": {
+            "长_m": 1.2,
+            "宽_m": 0.7
+          },
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.table.02",
+        "type": "prop",
+        "name": "轻食桌2",
+        "transform": {
+          "position": [
+            -43.4,
+            64.45,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食桌2",
+          "类型": "桌子",
+          "托管": "设计稿",
+          "参数": {
+            "长_m": 1.2,
+            "宽_m": 0.7
+          },
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.02"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.02"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.table.03",
+        "type": "prop",
+        "name": "轻食桌3",
+        "transform": {
+          "position": [
+            -41.6,
+            64.45,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食桌3",
+          "类型": "桌子",
+          "托管": "设计稿",
+          "参数": {
+            "长_m": 1.2,
+            "宽_m": 0.7
+          },
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.03"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.03"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.table.04",
+        "type": "prop",
+        "name": "轻食桌4",
+        "transform": {
+          "position": [
+            -39.8,
+            64.45,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食桌4",
+          "类型": "桌子",
+          "托管": "设计稿",
+          "参数": {
+            "长_m": 1.2,
+            "宽_m": 0.7
+          },
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.table.04"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.table.04"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.01",
+        "type": "prop",
+        "name": "轻食椅01",
+        "transform": {
+          "position": [
+            -45.480000000000004,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅01",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.02",
+        "type": "prop",
+        "name": "轻食椅02",
+        "transform": {
+          "position": [
+            -44.92,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅02",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.02"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.02"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.03",
+        "type": "prop",
+        "name": "轻食椅03",
+        "transform": {
+          "position": [
+            -45.2,
+            65.2,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅03",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.03"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.03"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.04",
+        "type": "prop",
+        "name": "轻食椅04",
+        "transform": {
+          "position": [
+            -43.68,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅04",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.04"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.04"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.05",
+        "type": "prop",
+        "name": "轻食椅05",
+        "transform": {
+          "position": [
+            -43.12,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅05",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.05"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.05"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.06",
+        "type": "prop",
+        "name": "轻食椅06",
+        "transform": {
+          "position": [
+            -43.4,
+            65.2,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅06",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.06"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.06"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.07",
+        "type": "prop",
+        "name": "轻食椅07",
+        "transform": {
+          "position": [
+            -41.88,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅07",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.07"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.07"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.08",
+        "type": "prop",
+        "name": "轻食椅08",
+        "transform": {
+          "position": [
+            -41.32,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅08",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.08"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.08"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.09",
+        "type": "prop",
+        "name": "轻食椅09",
+        "transform": {
+          "position": [
+            -41.6,
+            65.2,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅09",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.09"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.09"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.10",
+        "type": "prop",
+        "name": "轻食椅10",
+        "transform": {
+          "position": [
+            -40.08,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅10",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.10"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.10"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.11",
+        "type": "prop",
+        "name": "轻食椅11",
+        "transform": {
+          "position": [
+            -39.519999999999996,
+            63.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅11",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.11"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.11"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.lf.chair.12",
+        "type": "prop",
+        "name": "轻食椅12",
+        "transform": {
+          "position": [
+            -39.8,
+            65.2,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "轻食椅12",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#A7B78F",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.lf.chair.12"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.lightfood.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.lf.chair.12"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.retail.show.01",
+        "type": "prop",
+        "name": "文创展柜1",
+        "transform": {
+          "position": [
+            -36.8,
+            65.6,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "文创展柜1",
+          "类型": "展示柜",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.01"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.01"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.retail.show.02",
+        "type": "prop",
+        "name": "文创展柜2",
+        "transform": {
+          "position": [
+            -35.1,
+            65.6,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "文创展柜2",
+          "类型": "展示柜",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.02"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.02"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.retail.show.03",
+        "type": "prop",
+        "name": "文创展柜3",
+        "transform": {
+          "position": [
+            -33.4,
+            65.6,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "文创展柜3",
+          "类型": "展示柜",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.03"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.03"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.retail.show.04",
+        "type": "prop",
+        "name": "文创展柜4",
+        "transform": {
+          "position": [
+            -31.7,
+            65.6,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "文创展柜4",
+          "类型": "展示柜",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.04"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.04"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.retail.show.05",
+        "type": "prop",
+        "name": "文创展柜05",
+        "transform": {
+          "position": [
+            -30.65,
+            63.2,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        "attrs": {
+          "名称": "文创展柜05",
+          "类型": "展示柜",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.05"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.05"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a3.1s.prop.A.retail.show.06",
+        "type": "prop",
+        "name": "文创展柜06",
+        "transform": {
+          "position": [
+            -30.65,
+            64.75,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        "attrs": {
+          "名称": "文创展柜06",
+          "类型": "展示柜",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-1S design plan; type/size conventions from legacy prop catalogue"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a3.1s.prop.A.retail.show.06"
+    },
+    {
+      "op": "relation.add",
+      "from": "a3.1s.zone.retail.A",
+      "kind": "zone_contains_prop",
+      "to": "a3.1s.prop.A.retail.show.06"
+    }
+  ],
+  "scope": [
+    "a3.1s.meta.A",
+    "a3.1s.program.circulation.A",
+    "a3.1s.program.experience.A",
+    "a3.1s.program.lightfood.A",
+    "a3.1s.program.retail.A",
+    "a3.1s.program.welcome.A",
+    "a3.1s.prop.A.exp.chair.01",
+    "a3.1s.prop.A.exp.chair.02",
+    "a3.1s.prop.A.exp.chair.03",
+    "a3.1s.prop.A.exp.chair.04",
+    "a3.1s.prop.A.exp.chair.05",
+    "a3.1s.prop.A.exp.chair.06",
+    "a3.1s.prop.A.exp.chair.07",
+    "a3.1s.prop.A.exp.chair.08",
+    "a3.1s.prop.A.exp.table.01",
+    "a3.1s.prop.A.exp.table.02",
+    "a3.1s.prop.A.lf.chair.01",
+    "a3.1s.prop.A.lf.chair.02",
+    "a3.1s.prop.A.lf.chair.03",
+    "a3.1s.prop.A.lf.chair.04",
+    "a3.1s.prop.A.lf.chair.05",
+    "a3.1s.prop.A.lf.chair.06",
+    "a3.1s.prop.A.lf.chair.07",
+    "a3.1s.prop.A.lf.chair.08",
+    "a3.1s.prop.A.lf.chair.09",
+    "a3.1s.prop.A.lf.chair.10",
+    "a3.1s.prop.A.lf.chair.11",
+    "a3.1s.prop.A.lf.chair.12",
+    "a3.1s.prop.A.lf.table.01",
+    "a3.1s.prop.A.lf.table.02",
+    "a3.1s.prop.A.lf.table.03",
+    "a3.1s.prop.A.lf.table.04",
+    "a3.1s.prop.A.retail.show.01",
+    "a3.1s.prop.A.retail.show.02",
+    "a3.1s.prop.A.retail.show.03",
+    "a3.1s.prop.A.retail.show.04",
+    "a3.1s.prop.A.retail.show.05",
+    "a3.1s.prop.A.retail.show.06",
+    "a3.1s.prop.A.welcome.bench.01",
+    "a3.1s.prop.A.welcome.bench.02",
+    "a3.1s.prop.A.welcome.desk.01",
+    "a3.1s.zone.circulation.A",
+    "a3.1s.zone.experience.A",
+    "a3.1s.zone.lightfood.A",
+    "a3.1s.zone.retail.A",
+    "a3.1s.zone.welcome.A",
+    "constraint:a3.1s.constraint.circulation-min-width.A",
+    "constraint:a3.1s.constraint.entrance-clearance.A",
+    "constraint:a3.1s.constraint.program-coverage.A",
+    "constraint:a3.1s.constraint.prop-non-overlap.A",
+    "constraint:a3.1s.constraint.prop-within-space.A",
+    "constraint:a3.1s.constraint.zone-non-overlap.A",
+    "constraint:a3.1s.constraint.zone-within-space.A",
+    "vena.prop.B1.0.0.0",
+    "vena.prop.B1.0.0.1",
+    "vena.prop.B1.0.0.10",
+    "vena.prop.B1.0.0.11",
+    "vena.prop.B1.0.0.12",
+    "vena.prop.B1.0.0.13",
+    "vena.prop.B1.0.0.14",
+    "vena.prop.B1.0.0.15",
+    "vena.prop.B1.0.0.16",
+    "vena.prop.B1.0.0.2",
+    "vena.prop.B1.0.0.3",
+    "vena.prop.B1.0.0.4",
+    "vena.prop.B1.0.0.5",
+    "vena.prop.B1.0.0.6",
+    "vena.prop.B1.0.0.7",
+    "vena.prop.B1.0.0.8",
+    "vena.prop.B1.0.0.9",
+    "vena.prop.B1.0.1.0",
+    "vena.prop.B1.0.1.1",
+    "vena.prop.B1.0.1.2",
+    "vena.prop.B1.0.1.3",
+    "vena.prop.B1.0.1.4",
+    "vena.prop.B1.0.2.0",
+    "vena.prop.B1.0.2.1",
+    "vena.prop.B1.0.2.10",
+    "vena.prop.B1.0.2.11",
+    "vena.prop.B1.0.2.12",
+    "vena.prop.B1.0.2.13",
+    "vena.prop.B1.0.2.14",
+    "vena.prop.B1.0.2.15",
+    "vena.prop.B1.0.2.16",
+    "vena.prop.B1.0.2.2",
+    "vena.prop.B1.0.2.3",
+    "vena.prop.B1.0.2.4",
+    "vena.prop.B1.0.2.5",
+    "vena.prop.B1.0.2.6",
+    "vena.prop.B1.0.2.7",
+    "vena.prop.B1.0.2.8",
+    "vena.prop.B1.0.2.9",
+    "vena.space.B1.0.0",
+    "vena.space.B1.0.1",
+    "vena.space.B1.0.2"
+  ],
+  "previewDigest": "sha256:fd87b0c9cbd7ee1d71f0a38bce7b27c0b78fe58a4d9f7ba88b2b84ade54e4e99",
+  "requiresApproval": true,
+  "approvalReason": "entity.delete",
+  "createdAt": "2026-12-20T11:19:25.751Z",
+  "expiresAt": "2026-12-20T11:34:25.751Z",
+  "state": "consumed",
+  "predictedRevision": "rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2",
+  "diff": {
+    "created": [
+      "a3.1s.meta.A",
+      "a3.1s.program.experience.A",
+      "a3.1s.program.lightfood.A",
+      "a3.1s.program.retail.A",
+      "a3.1s.program.welcome.A",
+      "a3.1s.program.circulation.A",
+      "a3.1s.zone.experience.A",
+      "a3.1s.zone.welcome.A",
+      "a3.1s.zone.lightfood.A",
+      "a3.1s.zone.retail.A",
+      "a3.1s.zone.circulation.A",
+      "a3.1s.prop.A.exp.table.01",
+      "a3.1s.prop.A.exp.table.02",
+      "a3.1s.prop.A.exp.chair.01",
+      "a3.1s.prop.A.exp.chair.02",
+      "a3.1s.prop.A.exp.chair.03",
+      "a3.1s.prop.A.exp.chair.04",
+      "a3.1s.prop.A.exp.chair.05",
+      "a3.1s.prop.A.exp.chair.06",
+      "a3.1s.prop.A.exp.chair.07",
+      "a3.1s.prop.A.exp.chair.08",
+      "a3.1s.prop.A.welcome.desk.01",
+      "a3.1s.prop.A.welcome.bench.01",
+      "a3.1s.prop.A.welcome.bench.02",
+      "a3.1s.prop.A.lf.table.01",
+      "a3.1s.prop.A.lf.table.02",
+      "a3.1s.prop.A.lf.table.03",
+      "a3.1s.prop.A.lf.table.04",
+      "a3.1s.prop.A.lf.chair.01",
+      "a3.1s.prop.A.lf.chair.02",
+      "a3.1s.prop.A.lf.chair.03",
+      "a3.1s.prop.A.lf.chair.04",
+      "a3.1s.prop.A.lf.chair.05",
+      "a3.1s.prop.A.lf.chair.06",
+      "a3.1s.prop.A.lf.chair.07",
+      "a3.1s.prop.A.lf.chair.08",
+      "a3.1s.prop.A.lf.chair.09",
+      "a3.1s.prop.A.lf.chair.10",
+      "a3.1s.prop.A.lf.chair.11",
+      "a3.1s.prop.A.lf.chair.12",
+      "a3.1s.prop.A.retail.show.01",
+      "a3.1s.prop.A.retail.show.02",
+      "a3.1s.prop.A.retail.show.03",
+      "a3.1s.prop.A.retail.show.04",
+      "a3.1s.prop.A.retail.show.05",
+      "a3.1s.prop.A.retail.show.06"
+    ],
+    "updated": [],
+    "deleted": [
+      "vena.prop.B1.0.0.0",
+      "vena.prop.B1.0.0.1",
+      "vena.prop.B1.0.0.10",
+      "vena.prop.B1.0.0.11",
+      "vena.prop.B1.0.0.12",
+      "vena.prop.B1.0.0.13",
+      "vena.prop.B1.0.0.14",
+      "vena.prop.B1.0.0.15",
+      "vena.prop.B1.0.0.16",
+      "vena.prop.B1.0.0.2",
+      "vena.prop.B1.0.0.3",
+      "vena.prop.B1.0.0.4",
+      "vena.prop.B1.0.0.5",
+      "vena.prop.B1.0.0.6",
+      "vena.prop.B1.0.0.7",
+      "vena.prop.B1.0.0.8",
+      "vena.prop.B1.0.0.9",
+      "vena.prop.B1.0.1.0",
+      "vena.prop.B1.0.1.1",
+      "vena.prop.B1.0.1.2",
+      "vena.prop.B1.0.1.3",
+      "vena.prop.B1.0.1.4",
+      "vena.prop.B1.0.2.0",
+      "vena.prop.B1.0.2.1",
+      "vena.prop.B1.0.2.10",
+      "vena.prop.B1.0.2.11",
+      "vena.prop.B1.0.2.12",
+      "vena.prop.B1.0.2.13",
+      "vena.prop.B1.0.2.14",
+      "vena.prop.B1.0.2.15",
+      "vena.prop.B1.0.2.16",
+      "vena.prop.B1.0.2.2",
+      "vena.prop.B1.0.2.3",
+      "vena.prop.B1.0.2.4",
+      "vena.prop.B1.0.2.5",
+      "vena.prop.B1.0.2.6",
+      "vena.prop.B1.0.2.7",
+      "vena.prop.B1.0.2.8",
+      "vena.prop.B1.0.2.9"
+    ],
+    "relationsAdded": [
+      "a3.1s.zone.experience.A located_in vena.space.B1.0.0",
+      "a3.1s.zone.experience.A implements a3.1s.program.experience.A",
+      "a3.1s.zone.welcome.A located_in vena.space.B1.0.0",
+      "a3.1s.zone.welcome.A implements a3.1s.program.welcome.A",
+      "a3.1s.zone.lightfood.A located_in vena.space.B1.0.2",
+      "a3.1s.zone.lightfood.A implements a3.1s.program.lightfood.A",
+      "a3.1s.zone.retail.A located_in vena.space.B1.0.2",
+      "a3.1s.zone.retail.A implements a3.1s.program.retail.A",
+      "a3.1s.zone.circulation.A located_in vena.space.B1.0.1",
+      "a3.1s.zone.circulation.A implements a3.1s.program.circulation.A",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.table.01",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.table.01",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.table.02",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.table.02",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.01",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.01",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.02",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.02",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.03",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.03",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.04",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.04",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.05",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.05",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.06",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.06",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.07",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.07",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.exp.chair.08",
+      "a3.1s.zone.experience.A zone_contains_prop a3.1s.prop.A.exp.chair.08",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.welcome.desk.01",
+      "a3.1s.zone.welcome.A zone_contains_prop a3.1s.prop.A.welcome.desk.01",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.welcome.bench.01",
+      "a3.1s.zone.welcome.A zone_contains_prop a3.1s.prop.A.welcome.bench.01",
+      "vena.space.B1.0.0 contains a3.1s.prop.A.welcome.bench.02",
+      "a3.1s.zone.welcome.A zone_contains_prop a3.1s.prop.A.welcome.bench.02",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.table.01",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.table.01",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.table.02",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.table.02",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.table.03",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.table.03",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.table.04",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.table.04",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.01",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.01",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.02",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.02",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.03",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.03",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.04",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.04",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.05",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.05",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.06",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.06",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.07",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.07",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.08",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.08",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.09",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.09",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.10",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.10",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.11",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.11",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.lf.chair.12",
+      "a3.1s.zone.lightfood.A zone_contains_prop a3.1s.prop.A.lf.chair.12",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.retail.show.01",
+      "a3.1s.zone.retail.A zone_contains_prop a3.1s.prop.A.retail.show.01",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.retail.show.02",
+      "a3.1s.zone.retail.A zone_contains_prop a3.1s.prop.A.retail.show.02",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.retail.show.03",
+      "a3.1s.zone.retail.A zone_contains_prop a3.1s.prop.A.retail.show.03",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.retail.show.04",
+      "a3.1s.zone.retail.A zone_contains_prop a3.1s.prop.A.retail.show.04",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.retail.show.05",
+      "a3.1s.zone.retail.A zone_contains_prop a3.1s.prop.A.retail.show.05",
+      "vena.space.B1.0.2 contains a3.1s.prop.A.retail.show.06",
+      "a3.1s.zone.retail.A zone_contains_prop a3.1s.prop.A.retail.show.06"
+    ],
+    "relationsRemoved": [
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.0",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.1",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.10",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.11",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.12",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.13",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.14",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.15",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.16",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.2",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.3",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.4",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.5",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.6",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.7",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.8",
+      "vena.space.B1.0.0 contains vena.prop.B1.0.0.9",
+      "vena.space.B1.0.1 contains vena.prop.B1.0.1.0",
+      "vena.space.B1.0.1 contains vena.prop.B1.0.1.1",
+      "vena.space.B1.0.1 contains vena.prop.B1.0.1.2",
+      "vena.space.B1.0.1 contains vena.prop.B1.0.1.3",
+      "vena.space.B1.0.1 contains vena.prop.B1.0.1.4",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.0",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.1",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.10",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.11",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.12",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.13",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.14",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.15",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.16",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.2",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.3",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.4",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.5",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.6",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.7",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.8",
+      "vena.space.B1.0.2 contains vena.prop.B1.0.2.9"
+    ],
+    "relationChanges": [
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.0"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.1"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.10"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.11"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.12"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.13"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.14"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.15"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.16"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.2"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.3"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.4"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.5"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.6"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.7"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.8"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.0.9"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.1",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.1.0"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.1",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.1.1"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.1",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.1.2"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.1",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.1.3"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.1",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.1.4"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.0"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.1"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.10"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.11"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.12"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.13"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.14"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.15"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.16"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.2"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.3"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.4"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.5"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.6"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.7"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.8"
+      },
+      {
+        "action": "remove",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "vena.prop.B1.0.2.9"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "located_in",
+        "to": "vena.space.B1.0.0"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "implements",
+        "to": "a3.1s.program.experience.A"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.welcome.A",
+        "kind": "located_in",
+        "to": "vena.space.B1.0.0"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.welcome.A",
+        "kind": "implements",
+        "to": "a3.1s.program.welcome.A"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "located_in",
+        "to": "vena.space.B1.0.2"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "implements",
+        "to": "a3.1s.program.lightfood.A"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "located_in",
+        "to": "vena.space.B1.0.2"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "implements",
+        "to": "a3.1s.program.retail.A"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.circulation.A",
+        "kind": "located_in",
+        "to": "vena.space.B1.0.1"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.circulation.A",
+        "kind": "implements",
+        "to": "a3.1s.program.circulation.A"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.table.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.table.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.table.02"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.table.02"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.02"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.02"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.03"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.03"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.04"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.04"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.05"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.05"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.06"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.06"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.07"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.07"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.exp.chair.08"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.experience.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.exp.chair.08"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.welcome.desk.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.welcome.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.welcome.desk.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.welcome.bench.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.welcome.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.welcome.bench.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.0",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.welcome.bench.02"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.welcome.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.welcome.bench.02"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.table.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.table.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.table.02"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.table.02"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.table.03"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.table.03"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.table.04"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.table.04"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.02"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.02"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.03"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.03"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.04"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.04"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.05"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.05"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.06"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.06"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.07"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.07"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.08"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.08"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.09"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.09"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.10"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.10"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.11"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.11"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.lf.chair.12"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.lightfood.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.lf.chair.12"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.retail.show.01"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.retail.show.01"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.retail.show.02"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.retail.show.02"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.retail.show.03"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.retail.show.03"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.retail.show.04"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.retail.show.04"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.retail.show.05"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.retail.show.05"
+      },
+      {
+        "action": "add",
+        "from": "vena.space.B1.0.2",
+        "kind": "contains",
+        "to": "a3.1s.prop.A.retail.show.06"
+      },
+      {
+        "action": "add",
+        "from": "a3.1s.zone.retail.A",
+        "kind": "zone_contains_prop",
+        "to": "a3.1s.prop.A.retail.show.06"
+      }
+    ],
+    "constraintChanges": [
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.program-coverage.A"
+      },
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.zone-within-space.A"
+      },
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.zone-non-overlap.A"
+      },
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.prop-within-space.A"
+      },
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.prop-non-overlap.A"
+      },
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.entrance-clearance.A"
+      },
+      {
+        "action": "add",
+        "id": "a3.1s.constraint.circulation-min-width.A"
+      }
+    ]
+  },
+  "nextStats": {
+    "entities": 1590,
+    "relations": 1698,
+    "constraints": 7,
+    "byType": {
+      "building": 9,
+      "config": 5,
+      "design_meta": 1,
+      "level": 17,
+      "material": 22,
+      "opening": 129,
+      "program_requirement": 5,
+      "prop": 1333,
+      "site": 1,
+      "space": 51,
+      "template": 12,
+      "zone": 5
+    }
+  },
+  "approvalId": "apr_266bde3bf1d04cb2b60db12c",
+  "approvedAt": "2026-12-20T11:19:25.893Z",
+  "consumedAt": "2026-12-20T11:19:25.911Z",
+  "changeSetId": "cs_8d4736b6a2d448fea1af52c1",
+  "committedRevision": "rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2"
+}

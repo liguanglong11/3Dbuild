@@ -1,4 +1,5 @@
 # MAIBuild · AI-Native 产品架构与下一代技术路线（2026-12-20）
+> **2026-12-20 A3-1S 后续**：B1 1F 概念设计垂直切片已实现；报告 `../A3-1S_2026-12-20/A3_1S_IMPLEMENTATION_REPORT.md`（仅 B1 1F；无 MCP/几何内核）。
 
 > **2026-12-20 A3 Assessment 后续**：首个端到端场景评估与工具/路线结论见 [`../A3_assessment_2026-12-20/README.md`](../A3_assessment_2026-12-20/README.md)。本轮仅评估（CONDITIONAL GO to A3-1S），不改产品代码。
 

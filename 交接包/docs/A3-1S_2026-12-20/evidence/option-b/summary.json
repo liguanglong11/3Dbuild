@@ -1,0 +1,1869 @@
+{
+  "optionId": "B",
+  "title": "B · 复合经营：后场整层体验，前场轻餐+零售+入口",
+  "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+  "revision": "rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d",
+  "changesetId": "cs_e63dd99e6cc943eeb43ff8c4",
+  "previewId": "pv_d6c6eb0deb84400d8f96002e",
+  "approvalId": "apr_07a4f13fe31e45ef85303e54",
+  "previewRequiredApproval": true,
+  "opsCount": 172,
+  "changeCounts": {
+    "created": 46,
+    "updated": 0,
+    "deleted": 39,
+    "relationsAdded": 80,
+    "relationsRemoved": 39,
+    "constraintsAdded": 7
+  },
+  "eval": {
+    "applicable": true,
+    "schema": "a3-1s-validation/1",
+    "scenarioId": "B1-1F-rainforest",
+    "optionId": "B",
+    "revision": "rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d",
+    "checks": [
+      {
+        "id": "area_space_basis",
+        "kind": "space_area_basis",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "空间面积由 geometry.width_m×depth_m 重算，且与 attrs 宽/深一致（未用 __corr）",
+        "details": {
+          "spaces": [
+            {
+              "id": "vena.space.B1.0.0",
+              "width_m": 15.87,
+              "depth_m": 3.7,
+              "area_m2": 58.719
+            },
+            {
+              "id": "vena.space.B1.0.1",
+              "width_m": 15.87,
+              "depth_m": 1.8,
+              "area_m2": 28.566
+            },
+            {
+              "id": "vena.space.B1.0.2",
+              "width_m": 15.87,
+              "depth_m": 3.7,
+              "area_m2": 58.719
+            }
+          ],
+          "__corr_ignored": true
+        }
+      },
+      {
+        "id": "zone_within_space",
+        "kind": "zone_within_space",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "所有 zone 位于所属空间内（容差 0.001m）",
+        "details": {
+          "tolerance_m": 0.001,
+          "failures": []
+        },
+        "constraintId": "a3.1s.constraint.zone-within-space.B"
+      },
+      {
+        "id": "zone_non_overlap",
+        "kind": "zone_non_overlap",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "zone 之间无重叠",
+        "details": {
+          "allowed_overlap_m2": 0,
+          "overlaps": []
+        },
+        "constraintId": "a3.1s.constraint.zone-non-overlap.B"
+      },
+      {
+        "id": "zone_area_balance",
+        "kind": "zone_within_space",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "zone 面积合计不超过空间面积；未分配区域已明确",
+        "details": {
+          "bySpace": [
+            {
+              "spaceId": "vena.space.B1.0.0",
+              "area_m2": 58.719,
+              "zone_area_m2": 58.719,
+              "unassigned_m2": 0,
+              "zoneCount": 3
+            },
+            {
+              "spaceId": "vena.space.B1.0.1",
+              "area_m2": 28.566,
+              "zone_area_m2": 28.566,
+              "unassigned_m2": 0,
+              "zoneCount": 1
+            },
+            {
+              "spaceId": "vena.space.B1.0.2",
+              "area_m2": 58.719,
+              "zone_area_m2": 58.719,
+              "unassigned_m2": 0,
+              "zoneCount": 1
+            }
+          ],
+          "unassigned_total_m2": 0
+        },
+        "constraintId": "a3.1s.constraint.zone-within-space.B"
+      },
+      {
+        "id": "program_coverage",
+        "kind": "program_coverage",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "所有 requiredProgramKeys 都有 >0 m² 的 zone",
+        "details": {
+          "requiredProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail",
+            "welcome",
+            "circulation"
+          ],
+          "areaByProgram": {
+            "circulation": 28.566,
+            "experience": 58.719,
+            "lightfood": 30.34,
+            "retail": 17.76,
+            "welcome": 10.619
+          },
+          "missing": []
+        },
+        "constraintId": "a3.1s.constraint.program-coverage.B"
+      },
+      {
+        "id": "program_area_target.circulation",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "面积落在假设目标内 (circulation: 28.566m²)",
+        "details": {
+          "programKey": "circulation",
+          "actual_m2": 28.566,
+          "areaRequirement": {
+            "min_m2": 28,
+            "target_m2": 28.57,
+            "max_m2": 29,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          }
+        }
+      },
+      {
+        "id": "program_area_target.experience",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "面积落在假设目标内 (experience: 58.719m²)",
+        "details": {
+          "programKey": "experience",
+          "actual_m2": 58.719,
+          "areaRequirement": {
+            "min_m2": 34,
+            "target_m2": 45,
+            "max_m2": 60,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          }
+        }
+      },
+      {
+        "id": "program_area_target.lightfood",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "面积落在假设目标内 (lightfood: 30.34m²)",
+        "details": {
+          "programKey": "lightfood",
+          "actual_m2": 30.34,
+          "areaRequirement": {
+            "min_m2": 25,
+            "target_m2": 31,
+            "max_m2": 40,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          }
+        }
+      },
+      {
+        "id": "program_area_target.retail",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "面积落在假设目标内 (retail: 17.76m²)",
+        "details": {
+          "programKey": "retail",
+          "actual_m2": 17.76,
+          "areaRequirement": {
+            "min_m2": 12,
+            "target_m2": 20,
+            "max_m2": 30,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          }
+        }
+      },
+      {
+        "id": "program_area_target.welcome",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "面积落在假设目标内 (welcome: 10.619m²)",
+        "details": {
+          "programKey": "welcome",
+          "actual_m2": 10.619,
+          "areaRequirement": {
+            "min_m2": 10,
+            "target_m2": 15,
+            "max_m2": 25,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+          }
+        }
+      },
+      {
+        "id": "program_area_targets",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "program area targets 是 A3 assessment/本轮假设，不是用户确认的事实",
+        "details": {
+          "targets": [
+            {
+              "programKey": "circulation",
+              "actual_m2": 28.566,
+              "min_m2": 28,
+              "target_m2": 28.57,
+              "max_m2": 29,
+              "inRange": true
+            },
+            {
+              "programKey": "experience",
+              "actual_m2": 58.719,
+              "min_m2": 34,
+              "target_m2": 45,
+              "max_m2": 60,
+              "inRange": true
+            },
+            {
+              "programKey": "lightfood",
+              "actual_m2": 30.34,
+              "min_m2": 25,
+              "target_m2": 31,
+              "max_m2": 40,
+              "inRange": true
+            },
+            {
+              "programKey": "retail",
+              "actual_m2": 17.76,
+              "min_m2": 12,
+              "target_m2": 20,
+              "max_m2": 30,
+              "inRange": true
+            },
+            {
+              "programKey": "welcome",
+              "actual_m2": 10.619,
+              "min_m2": 10,
+              "target_m2": 15,
+              "max_m2": 25,
+              "inRange": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "prop_within_space",
+        "kind": "prop_within_space",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "所有可定位陈设的 AABB 位于所属空间内",
+        "details": {
+          "failures": [],
+          "missingFootprint": [],
+          "tolerance_m": 0.000001
+        },
+        "constraintId": "a3.1s.constraint.prop-within-space.B"
+      },
+      {
+        "id": "prop_non_overlap",
+        "kind": "prop_non_overlap",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "陈设之间无未授权重叠（允许接触/设计相邻另行列出）",
+        "details": {
+          "threshold_m2": 0.02,
+          "unauthorized": [],
+          "allowedAdjacent": [
+            {
+              "a": "a3.1s.prop.B.exp.chair.03",
+              "b": "a3.1s.prop.B.exp.table.01",
+              "types": [
+                "椅子",
+                "桌子"
+              ],
+              "overlap_m2": 0.0598,
+              "pair": "桌子|椅子"
+            },
+            {
+              "a": "a3.1s.prop.B.exp.chair.04",
+              "b": "a3.1s.prop.B.exp.table.01",
+              "types": [
+                "椅子",
+                "桌子"
+              ],
+              "overlap_m2": 0.0598,
+              "pair": "桌子|椅子"
+            },
+            {
+              "a": "a3.1s.prop.B.exp.chair.07",
+              "b": "a3.1s.prop.B.exp.table.02",
+              "types": [
+                "椅子",
+                "桌子"
+              ],
+              "overlap_m2": 0.0598,
+              "pair": "桌子|椅子"
+            },
+            {
+              "a": "a3.1s.prop.B.exp.chair.08",
+              "b": "a3.1s.prop.B.exp.table.02",
+              "types": [
+                "椅子",
+                "桌子"
+              ],
+              "overlap_m2": 0.0598,
+              "pair": "桌子|椅子"
+            }
+          ]
+        },
+        "constraintId": "a3.1s.constraint.prop-non-overlap.B"
+      },
+      {
+        "id": "entrance_opening_geometry",
+        "kind": "entrance_clearance",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "入口投影由 门窗记录 + facade 定位表 + 水平定位_m 推导；在房间1内",
+        "details": {
+          "center": [
+            -31.777099999999997,
+            56.417
+          ],
+          "width_m": 1.8,
+          "height_m": 2.2,
+          "facadeKey": "B1|南",
+          "facadeSegment": {
+            "s0": 0,
+            "s1": 16.4675,
+            "from": [
+              -46.4971,
+              56.417
+            ],
+            "to": [
+              -30.0296,
+              56.417
+            ]
+          },
+          "t": 0.8938818885683922,
+          "inward": [
+            0,
+            1
+          ],
+          "clearRect": {
+            "x0": -32.677099999999996,
+            "x1": -30.8771,
+            "y0": 56.72,
+            "y1": 57.72
+          },
+          "roomId": "vena.space.B1.0.0",
+          "projectingSource": "viewer FACADES snapshot + open record 水平定位_m; swing not in data"
+        },
+        "constraintId": "a3.1s.constraint.entrance-clearance.B"
+      },
+      {
+        "id": "entrance_clearance_1m",
+        "kind": "entrance_clearance",
+        "status": "ASSUMPTION_BASED",
+        "severity": "hard",
+        "message": "门内 1m 净空在“朝内矩形”假设下无陈设；实际门扇摆向未在数据中",
+        "details": {
+          "clearRect": {
+            "x0": -32.677099999999996,
+            "x1": -30.8771,
+            "y0": 56.72,
+            "y1": 57.72
+          },
+          "obstacles": [],
+          "swingDirection": "not in data; assumed inward (south facade -> north/+y)"
+        },
+        "constraintId": "a3.1s.constraint.entrance-clearance.B"
+      },
+      {
+        "id": "entrance_zone_owner",
+        "kind": "entrance_clearance",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "入口 1m 净空中心属于 welcome zone",
+        "details": {
+          "center": [
+            -31.777099999999997,
+            56.417
+          ],
+          "ownerZones": [
+            {
+              "zoneId": "a3.1s.zone.welcome.B",
+              "programKey": "welcome"
+            }
+          ]
+        },
+        "constraintId": "a3.1s.constraint.entrance-clearance.B"
+      },
+      {
+        "id": "circulation_min_width",
+        "kind": "circulation_min_width",
+        "status": "NOT_VERIFIED",
+        "severity": "hard",
+        "message": "内部门位置是 viewer roomDoorSpec 假设而非数据；仅给出条件模型结果，不能算通过。",
+        "details": {
+          "min_width_m": 1.2,
+          "assumedInteriorDoors": [
+            {
+              "roomId": "vena.space.B1.0.0",
+              "roomName": "房间1",
+              "side": "N",
+              "centerAlong_m": -38.265,
+              "width_m": 0.9,
+              "height_m": 2.05,
+              "source": "viewer.roomDoorSpec heuristic; NOT in room data"
+            },
+            {
+              "roomId": "vena.space.B1.0.2",
+              "roomName": "房间2",
+              "side": "S",
+              "centerAlong_m": -38.265,
+              "width_m": 0.9,
+              "height_m": 2.05,
+              "source": "viewer.roomDoorSpec heuristic; NOT in room data"
+            }
+          ],
+          "programs": {
+            "experience": {
+              "bottleneck_clearance_m": 0.35,
+              "bottleneck_width_m": 0.7,
+              "reachable_at_1_2": false,
+              "reachable_by_any_free_route": true
+            },
+            "lightfood": {
+              "bottleneck_clearance_m": 0.7,
+              "bottleneck_width_m": 1.4,
+              "reachable_at_1_2": true,
+              "reachable_by_any_free_route": true
+            },
+            "retail": {
+              "bottleneck_clearance_m": 0.7,
+              "bottleneck_width_m": 1.4,
+              "reachable_at_1_2": true,
+              "reachable_by_any_free_route": true
+            }
+          },
+          "accessProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail"
+          ],
+          "method": "raster 0.05m; chamfer clearance; widest 4-neighbour path; walls 0.08m with assumed doors",
+          "note": "1.2m is a this-round product design constraint, not building code compliance"
+        },
+        "constraintId": "a3.1s.constraint.circulation-min-width.B"
+      },
+      {
+        "id": "circulation_model.experience",
+        "kind": "circulation_min_width",
+        "status": "NOT_VERIFIED",
+        "severity": "soft",
+        "message": "条件模型（假设门位）: experience 不可达 (≥1.2m 净宽)；瓶颈净宽≈0.7 m",
+        "details": {
+          "programKey": "experience",
+          "bottleneck_clearance_m": 0.35,
+          "bottleneck_width_m": 0.7,
+          "reachable_at_1_2": false,
+          "reachable_by_any_free_route": true
+        },
+        "constraintId": "a3.1s.constraint.circulation-min-width.B"
+      },
+      {
+        "id": "circulation_model.lightfood",
+        "kind": "circulation_min_width",
+        "status": "NOT_VERIFIED",
+        "severity": "soft",
+        "message": "条件模型（假设门位）: lightfood 可达 (≥1.2m 净宽)；瓶颈净宽≈1.4 m",
+        "details": {
+          "programKey": "lightfood",
+          "bottleneck_clearance_m": 0.7,
+          "bottleneck_width_m": 1.4,
+          "reachable_at_1_2": true,
+          "reachable_by_any_free_route": true
+        },
+        "constraintId": "a3.1s.constraint.circulation-min-width.B"
+      },
+      {
+        "id": "circulation_model.retail",
+        "kind": "circulation_min_width",
+        "status": "NOT_VERIFIED",
+        "severity": "soft",
+        "message": "条件模型（假设门位）: retail 可达 (≥1.2m 净宽)；瓶颈净宽≈1.4 m",
+        "details": {
+          "programKey": "retail",
+          "bottleneck_clearance_m": 0.7,
+          "bottleneck_width_m": 1.4,
+          "reachable_at_1_2": true,
+          "reachable_by_any_free_route": true
+        },
+        "constraintId": "a3.1s.constraint.circulation-min-width.B"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "space_area_total",
+        "name": "空间面积合计",
+        "value": 146.004,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ(width_m × depth_m) over floor spaces",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "space_area.vena.space.B1.0.0",
+        "name": "空间面积 房间1",
+        "value": 58.719,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "width_m × depth_m",
+        "inputs": [
+          "vena.space.B1.0.0"
+        ]
+      },
+      {
+        "id": "space_area.vena.space.B1.0.1",
+        "name": "空间面积 走廊",
+        "value": 28.566,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "width_m × depth_m",
+        "inputs": [
+          "vena.space.B1.0.1"
+        ]
+      },
+      {
+        "id": "space_area.vena.space.B1.0.2",
+        "name": "空间面积 房间2",
+        "value": 58.719,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "width_m × depth_m",
+        "inputs": [
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "space_area_dimension_check",
+        "name": "面积与属性一致",
+        "value": "PASS",
+        "unit": "",
+        "status": "PASS",
+        "formula": "geometry vs attrs.宽_m/深_m",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "zone_boundary_fail_count",
+        "name": "zone 越界数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "rect containment (tol 0.001m)",
+        "inputs": [
+          "a3.1s.zone.circulation.B",
+          "a3.1s.zone.experience.B",
+          "a3.1s.zone.lightfood.B",
+          "a3.1s.zone.retail.B",
+          "a3.1s.zone.welcome.B"
+        ]
+      },
+      {
+        "id": "zone_overlap_count",
+        "name": "zone 重叠数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "pairwise rect overlap > 0",
+        "inputs": [
+          "a3.1s.zone.circulation.B",
+          "a3.1s.zone.experience.B",
+          "a3.1s.zone.lightfood.B",
+          "a3.1s.zone.retail.B",
+          "a3.1s.zone.welcome.B"
+        ]
+      },
+      {
+        "id": "zone_area_total",
+        "name": "zone 面积合计",
+        "value": 146.004,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area",
+        "inputs": [
+          "a3.1s.zone.circulation.B",
+          "a3.1s.zone.experience.B",
+          "a3.1s.zone.lightfood.B",
+          "a3.1s.zone.retail.B",
+          "a3.1s.zone.welcome.B"
+        ]
+      },
+      {
+        "id": "space_utilization_pct",
+        "name": "空间利用率",
+        "value": 100,
+        "unit": "%",
+        "status": "PASS",
+        "formula": "(Σ zone area / Σ space area) ×100; zones are non-overlapping if zone_non_overlap PASS",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "program_area.circulation",
+        "name": "功能面积 circulation",
+        "value": 28.566,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a3.1s.zone.circulation.B"
+        ]
+      },
+      {
+        "id": "program_area.experience",
+        "name": "功能面积 experience",
+        "value": 58.719,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a3.1s.zone.experience.B"
+        ]
+      },
+      {
+        "id": "program_area.lightfood",
+        "name": "功能面积 lightfood",
+        "value": 30.34,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a3.1s.zone.lightfood.B"
+        ]
+      },
+      {
+        "id": "program_area.retail",
+        "name": "功能面积 retail",
+        "value": 17.76,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a3.1s.zone.retail.B"
+        ]
+      },
+      {
+        "id": "program_area.welcome",
+        "name": "功能面积 welcome",
+        "value": 10.619,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a3.1s.zone.welcome.B"
+        ]
+      },
+      {
+        "id": "prop_count",
+        "name": "B1 1F 陈设数量",
+        "value": 35,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "props linked by space contains",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "prop_boundary_fail_count",
+        "name": "陈设越界数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "AABB inside containing space",
+        "inputs": [
+          "a3.1s.prop.B.lf.chair.01",
+          "a3.1s.prop.B.lf.chair.02",
+          "a3.1s.prop.B.lf.chair.03",
+          "a3.1s.prop.B.lf.chair.04",
+          "a3.1s.prop.B.lf.chair.05",
+          "a3.1s.prop.B.lf.chair.06",
+          "a3.1s.prop.B.lf.chair.07",
+          "a3.1s.prop.B.lf.chair.08",
+          "a3.1s.prop.B.lf.chair.09",
+          "a3.1s.prop.B.lf.chair.10",
+          "a3.1s.prop.B.lf.chair.11",
+          "a3.1s.prop.B.lf.chair.12",
+          "a3.1s.prop.B.lf.table.01",
+          "a3.1s.prop.B.lf.table.02",
+          "a3.1s.prop.B.lf.table.03",
+          "a3.1s.prop.B.lf.table.04",
+          "a3.1s.prop.B.retail.shelf.01",
+          "a3.1s.prop.B.retail.shelf.02",
+          "a3.1s.prop.B.retail.show.01",
+          "a3.1s.prop.B.retail.show.02",
+          "a3.1s.prop.B.retail.show.03",
+          "a3.1s.prop.B.retail.show.04",
+          "a3.1s.prop.B.welcome.bench.01",
+          "a3.1s.prop.B.welcome.bench.02",
+          "a3.1s.prop.B.welcome.desk.01",
+          "a3.1s.prop.B.exp.chair.01",
+          "a3.1s.prop.B.exp.chair.02",
+          "a3.1s.prop.B.exp.chair.03",
+          "a3.1s.prop.B.exp.chair.04",
+          "a3.1s.prop.B.exp.chair.05",
+          "a3.1s.prop.B.exp.chair.06",
+          "a3.1s.prop.B.exp.chair.07",
+          "a3.1s.prop.B.exp.chair.08",
+          "a3.1s.prop.B.exp.table.01",
+          "a3.1s.prop.B.exp.table.02"
+        ]
+      },
+      {
+        "id": "prop_missing_footprint_count",
+        "name": "缺尺寸陈设数",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "propSizes + transform",
+        "inputs": []
+      },
+      {
+        "id": "prop_overlap_count",
+        "name": "未授权陈设重叠数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "AABB overlap > 0.02 m², excluding allowed adjacency",
+        "inputs": [
+          "a3.1s.prop.B.lf.chair.01",
+          "a3.1s.prop.B.lf.chair.02",
+          "a3.1s.prop.B.lf.chair.03",
+          "a3.1s.prop.B.lf.chair.04",
+          "a3.1s.prop.B.lf.chair.05",
+          "a3.1s.prop.B.lf.chair.06",
+          "a3.1s.prop.B.lf.chair.07",
+          "a3.1s.prop.B.lf.chair.08",
+          "a3.1s.prop.B.lf.chair.09",
+          "a3.1s.prop.B.lf.chair.10",
+          "a3.1s.prop.B.lf.chair.11",
+          "a3.1s.prop.B.lf.chair.12",
+          "a3.1s.prop.B.lf.table.01",
+          "a3.1s.prop.B.lf.table.02",
+          "a3.1s.prop.B.lf.table.03",
+          "a3.1s.prop.B.lf.table.04",
+          "a3.1s.prop.B.retail.shelf.01",
+          "a3.1s.prop.B.retail.shelf.02",
+          "a3.1s.prop.B.retail.show.01",
+          "a3.1s.prop.B.retail.show.02",
+          "a3.1s.prop.B.retail.show.03",
+          "a3.1s.prop.B.retail.show.04",
+          "a3.1s.prop.B.welcome.bench.01",
+          "a3.1s.prop.B.welcome.bench.02",
+          "a3.1s.prop.B.welcome.desk.01",
+          "a3.1s.prop.B.exp.chair.01",
+          "a3.1s.prop.B.exp.chair.02",
+          "a3.1s.prop.B.exp.chair.03",
+          "a3.1s.prop.B.exp.chair.04",
+          "a3.1s.prop.B.exp.chair.05",
+          "a3.1s.prop.B.exp.chair.06",
+          "a3.1s.prop.B.exp.chair.07",
+          "a3.1s.prop.B.exp.chair.08",
+          "a3.1s.prop.B.exp.table.01",
+          "a3.1s.prop.B.exp.table.02"
+        ]
+      },
+      {
+        "id": "prop_allowed_adjacent_overlap_count",
+        "name": "允许的邻接重叠数量",
+        "value": 4,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "allowedAdjacentPairs from legacy rules",
+        "inputs": [
+          "a3.1s.prop.B.lf.chair.01",
+          "a3.1s.prop.B.lf.chair.02",
+          "a3.1s.prop.B.lf.chair.03",
+          "a3.1s.prop.B.lf.chair.04",
+          "a3.1s.prop.B.lf.chair.05",
+          "a3.1s.prop.B.lf.chair.06",
+          "a3.1s.prop.B.lf.chair.07",
+          "a3.1s.prop.B.lf.chair.08",
+          "a3.1s.prop.B.lf.chair.09",
+          "a3.1s.prop.B.lf.chair.10",
+          "a3.1s.prop.B.lf.chair.11",
+          "a3.1s.prop.B.lf.chair.12",
+          "a3.1s.prop.B.lf.table.01",
+          "a3.1s.prop.B.lf.table.02",
+          "a3.1s.prop.B.lf.table.03",
+          "a3.1s.prop.B.lf.table.04",
+          "a3.1s.prop.B.retail.shelf.01",
+          "a3.1s.prop.B.retail.shelf.02",
+          "a3.1s.prop.B.retail.show.01",
+          "a3.1s.prop.B.retail.show.02",
+          "a3.1s.prop.B.retail.show.03",
+          "a3.1s.prop.B.retail.show.04",
+          "a3.1s.prop.B.welcome.bench.01",
+          "a3.1s.prop.B.welcome.bench.02",
+          "a3.1s.prop.B.welcome.desk.01",
+          "a3.1s.prop.B.exp.chair.01",
+          "a3.1s.prop.B.exp.chair.02",
+          "a3.1s.prop.B.exp.chair.03",
+          "a3.1s.prop.B.exp.chair.04",
+          "a3.1s.prop.B.exp.chair.05",
+          "a3.1s.prop.B.exp.chair.06",
+          "a3.1s.prop.B.exp.chair.07",
+          "a3.1s.prop.B.exp.chair.08",
+          "a3.1s.prop.B.exp.table.01",
+          "a3.1s.prop.B.exp.table.02"
+        ]
+      },
+      {
+        "id": "entrance_clearance_status",
+        "name": "入口净空状态",
+        "value": "ASSUMPTION_BASED",
+        "unit": "",
+        "status": "ASSUMPTION_BASED",
+        "formula": "no floor prop intersects door-side 1m rect; swing assumption",
+        "inputs": [
+          "vena.opening.0067"
+        ]
+      },
+      {
+        "id": "circulation_model_conditional_width_m",
+        "name": "条件动线瓶颈净宽 (assumed door)",
+        "value": {
+          "experience": 0.7,
+          "lightfood": 1.4,
+          "retail": 1.4
+        },
+        "unit": "m",
+        "status": "NOT_VERIFIED",
+        "formula": "0.05m raster + chamfer clearance + widest path ×2; doors=viewer roomDoorSpec assumption",
+        "inputs": [
+          "a3.1s.zone.experience.B",
+          "a3.1s.zone.lightfood.B",
+          "a3.1s.zone.retail.B"
+        ]
+      },
+      {
+        "id": "capacity_indicators_provisional",
+        "name": "容量指标（假设计数）",
+        "value": {
+          "experience_workstations": 8,
+          "lightfood_seats": 12,
+          "retail_display_m": 9.2,
+          "welcome_seats": 4
+        },
+        "unit": "mixed",
+        "status": "ASSUMPTION_BASED",
+        "formula": "seat weights {椅子/吧椅/扶手椅/凳子:1, 长椅/沙发:2}; display width 展示柜/书架; targets are A3 Assessment proposals, unconfirmed",
+        "inputs": [
+          "a3.1s.zone.circulation.B",
+          "a3.1s.zone.experience.B",
+          "a3.1s.zone.lightfood.B",
+          "a3.1s.zone.retail.B",
+          "a3.1s.zone.welcome.B"
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 9,
+      "FAIL": 0,
+      "NOT_VERIFIED": 4,
+      "ASSUMPTION_BASED": 7,
+      "total": 20,
+      "verified_pass_rate": 1,
+      "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+    },
+    "blockingFailures": [],
+    "assumptions": [
+      {
+        "id": "AS-01",
+        "status": "ASSUMPTION_BASED",
+        "text": "Program area/capacity targets are PROVISIONAL numbers from A3 Assessment AC-07; not confirmed by a business owner."
+      },
+      {
+        "id": "AS-02",
+        "status": "ASSUMPTION_BASED",
+        "text": "Interior room-door positions use the old viewer roomDoorSpec rule (0.9m doors, x=-38.265); the data has no door position."
+      },
+      {
+        "id": "AS-03",
+        "status": "ASSUMPTION_BASED",
+        "text": "Entrance swing direction is not in the data; the 1m clearance rectangle is taken inside the south facade."
+      },
+      {
+        "id": "AS-04",
+        "status": "NOT_VERIFIED",
+        "text": "No structural, MEP, fire/accessibility data; concept only, not for construction or compliance."
+      },
+      {
+        "id": "AS-05",
+        "status": "ASSUMPTION_BASED",
+        "text": "Cost uses asset_registry furniture prices only; no labor, finishes, MEP, demolition, tax or contingency; budget B was not supplied."
+      }
+    ]
+  },
+  "metrics": {
+    "space_area_total": 146.004,
+    "space_area.vena.space.B1.0.0": 58.719,
+    "space_area.vena.space.B1.0.1": 28.566,
+    "space_area.vena.space.B1.0.2": 58.719,
+    "space_area_dimension_check": "PASS",
+    "zone_boundary_fail_count": 0,
+    "zone_overlap_count": 0,
+    "zone_area_total": 146.004,
+    "space_utilization_pct": 100,
+    "program_area.circulation": 28.566,
+    "program_area.experience": 58.719,
+    "program_area.lightfood": 30.34,
+    "program_area.retail": 17.76,
+    "program_area.welcome": 10.619,
+    "prop_count": 35,
+    "prop_boundary_fail_count": 0,
+    "prop_missing_footprint_count": 0,
+    "prop_overlap_count": 0,
+    "prop_allowed_adjacent_overlap_count": 4,
+    "entrance_clearance_status": "ASSUMPTION_BASED",
+    "circulation_model_conditional_width_m": {
+      "experience": 0.7,
+      "lightfood": 1.4,
+      "retail": 1.4
+    },
+    "capacity_indicators_provisional": {
+      "experience_workstations": 8,
+      "lightfood_seats": 12,
+      "retail_display_m": 9.2,
+      "welcome_seats": 4
+    }
+  },
+  "cost": {
+    "newFurniture": {
+      "low": 28000,
+      "high": 70000,
+      "lines": [
+        {
+          "type": "书架",
+          "count": 2,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 1600,
+          "high": 4000,
+          "priced": true
+        },
+        {
+          "type": "展示柜",
+          "count": 4,
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "low": 10000,
+          "high": 24000,
+          "priced": true
+        },
+        {
+          "type": "接待台",
+          "count": 1,
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "low": 2000,
+          "high": 5000,
+          "priced": true
+        },
+        {
+          "type": "桌子",
+          "count": 6,
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "low": 7200,
+          "high": 18000,
+          "priced": true
+        },
+        {
+          "type": "椅子",
+          "count": 20,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 6000,
+          "high": 16000,
+          "priced": true
+        },
+        {
+          "type": "长椅",
+          "count": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000,
+          "priced": true
+        }
+      ],
+      "unpriced": [],
+      "method": "asset_registry 单价表 [low,high] × count; furniture/soft only",
+      "sourceSha256": "1b14c7cc626ceb65c2d2a13ec87888b62141eedc5fbc485d5b9cc674268edd8c"
+    },
+    "baselineOldFurnitureReference": {
+      "low": 19480,
+      "high": 54900,
+      "lines": [
+        {
+          "type": "书架",
+          "count": 2,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 1600,
+          "high": 4000,
+          "priced": true
+        },
+        {
+          "type": "仙人掌盆栽",
+          "count": 4,
+          "unitLow": 100,
+          "unitHigh": 400,
+          "low": 400,
+          "high": 1600,
+          "priced": true
+        },
+        {
+          "type": "仙鹤铜塑",
+          "count": 2,
+          "unitLow": 800,
+          "unitHigh": 3000,
+          "low": 1600,
+          "high": 6000,
+          "priced": true
+        },
+        {
+          "type": "吧椅",
+          "count": 4,
+          "unitLow": 400,
+          "unitHigh": 900,
+          "low": 1600,
+          "high": 3600,
+          "priced": true
+        },
+        {
+          "type": "地毯",
+          "count": 2,
+          "unitLow": 300,
+          "unitHigh": 900,
+          "low": 600,
+          "high": 1800,
+          "priced": true
+        },
+        {
+          "type": "垃圾桶",
+          "count": 1,
+          "unitLow": 80,
+          "unitHigh": 300,
+          "low": 80,
+          "high": 300,
+          "priced": true
+        },
+        {
+          "type": "壁灯",
+          "count": 1,
+          "unitLow": 200,
+          "unitHigh": 600,
+          "low": 200,
+          "high": 600,
+          "priced": true
+        },
+        {
+          "type": "扶手椅",
+          "count": 2,
+          "unitLow": 600,
+          "unitHigh": 1800,
+          "low": 1200,
+          "high": 3600,
+          "priced": true
+        },
+        {
+          "type": "挂画",
+          "count": 5,
+          "unitLow": 200,
+          "unitHigh": 800,
+          "low": 1000,
+          "high": 4000,
+          "priced": true
+        },
+        {
+          "type": "接待台",
+          "count": 2,
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "low": 4000,
+          "high": 10000,
+          "priced": true
+        },
+        {
+          "type": "沙发",
+          "count": 2,
+          "unitLow": 1800,
+          "unitHigh": 4500,
+          "low": 3600,
+          "high": 9000,
+          "priced": true
+        },
+        {
+          "type": "茶几",
+          "count": 2,
+          "unitLow": 400,
+          "unitHigh": 1200,
+          "low": 800,
+          "high": 2400,
+          "priced": true
+        },
+        {
+          "type": "落地灯",
+          "count": 2,
+          "unitLow": 300,
+          "unitHigh": 900,
+          "low": 600,
+          "high": 1800,
+          "priced": true
+        },
+        {
+          "type": "边几",
+          "count": 2,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 600,
+          "high": 1600,
+          "priced": true
+        },
+        {
+          "type": "长椅",
+          "count": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000,
+          "priced": true
+        },
+        {
+          "type": "陶制茶罐·中式",
+          "count": 2,
+          "unitLow": 100,
+          "unitHigh": 400,
+          "low": 200,
+          "high": 800,
+          "priced": true
+        },
+        {
+          "type": "青瓷赏碗",
+          "count": 2,
+          "unitLow": 100,
+          "unitHigh": 400,
+          "low": 200,
+          "high": 800,
+          "priced": true
+        }
+      ],
+      "unpriced": [],
+      "method": "asset_registry 单价表 [low,high] × count; furniture/soft only",
+      "sourceSha256": "1b14c7cc626ceb65c2d2a13ec87888b62141eedc5fbc485d5b9cc674268edd8c"
+    },
+    "budget": {
+      "amount": null,
+      "status": "NOT_PROVIDED",
+      "canJudgeBudgetCompliance": false
+    },
+    "excluded": [
+      "construction labour",
+      "finishes",
+      "MEP",
+      "demolition",
+      "transport",
+      "tax",
+      "contingency",
+      "equipment not in catalogue"
+    ]
+  },
+  "oldDispositions": {
+    "optionId": "B",
+    "dispositions": [
+      {
+        "propId": "vena.prop.B1.0.0.0",
+        "name": "沙发01",
+        "type": "沙发",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -38.25,
+          57.27,
+          0.45
+        ],
+        "oldRotationDeg": 180,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.1",
+        "name": "茶几01",
+        "type": "茶几",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -38.25,
+          58.37,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.10",
+        "name": "吧椅01",
+        "type": "吧椅",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -45,
+          58.05,
+          0.45
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.11",
+        "name": "吧椅02",
+        "type": "吧椅",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -45,
+          58.95,
+          0.45
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.12",
+        "name": "扶手椅01",
+        "type": "扶手椅",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -39.6,
+          57.15,
+          0.45
+        ],
+        "oldRotationDeg": 180,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.13",
+        "name": "青瓷赏碗01",
+        "type": "青瓷赏碗",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -30.6,
+          57.15,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.14",
+        "name": "仙鹤铜塑01",
+        "type": "仙鹤铜塑",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -45.3,
+          59.87,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.15",
+        "name": "陶制茶罐·中式01",
+        "type": "陶制茶罐·中式",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -45,
+          57.15,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.16",
+        "name": "对称补件挂画",
+        "type": "挂画",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -37.665,
+          56.84,
+          1.85
+        ],
+        "oldRotationDeg": 90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.2",
+        "name": "地毯01",
+        "type": "地毯",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -38.25,
+          57.72,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.3",
+        "name": "长椅01",
+        "type": "长椅",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -36.75,
+          59.87,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.4",
+        "name": "落地灯01",
+        "type": "落地灯",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -44.4,
+          57.17,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.5",
+        "name": "挂画01",
+        "type": "挂画",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -38.865,
+          56.84,
+          1.85
+        ],
+        "oldRotationDeg": 90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.6",
+        "name": "仙人掌盆栽01",
+        "type": "仙人掌盆栽",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -31.05,
+          58.5,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.7",
+        "name": "书架01",
+        "type": "书架",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -30.6,
+          59.4,
+          0.45
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.8",
+        "name": "边几01",
+        "type": "边几",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -37.35,
+          57.6,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.0.9",
+        "name": "吧台01",
+        "type": "接待台",
+        "oldSpaceId": "vena.space.B1.0.0",
+        "oldPosition": [
+          -45.85,
+          58.5,
+          0.45
+        ],
+        "oldRotationDeg": 90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.1.0",
+        "name": "挂画01",
+        "type": "挂画",
+        "oldSpaceId": "vena.space.B1.0.1",
+        "oldPosition": [
+          -38.25,
+          60.53,
+          1.85
+        ],
+        "oldRotationDeg": 90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.1.1",
+        "name": "壁灯01",
+        "type": "壁灯",
+        "oldSpaceId": "vena.space.B1.0.1",
+        "oldPosition": [
+          -38.25,
+          60.75,
+          2.55
+        ],
+        "oldRotationDeg": 90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.1.2",
+        "name": "垃圾桶01",
+        "type": "垃圾桶",
+        "oldSpaceId": "vena.space.B1.0.1",
+        "oldPosition": [
+          -32.85,
+          61.93,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.1.3",
+        "name": "对景仙人掌盆栽1",
+        "type": "仙人掌盆栽",
+        "oldSpaceId": "vena.space.B1.0.1",
+        "oldPosition": [
+          -45.6,
+          61.32,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.1.4",
+        "name": "对景仙人掌盆栽2",
+        "type": "仙人掌盆栽",
+        "oldSpaceId": "vena.space.B1.0.1",
+        "oldPosition": [
+          -30.930000000000007,
+          61.32,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.0",
+        "name": "沙发01",
+        "type": "沙发",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -38.25,
+          65.37,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.1",
+        "name": "茶几01",
+        "type": "茶几",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -38.25,
+          64.27,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.10",
+        "name": "吧椅01",
+        "type": "吧椅",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -45,
+          63.45,
+          0.45
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.11",
+        "name": "吧椅02",
+        "type": "吧椅",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -45,
+          64.35,
+          0.45
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.12",
+        "name": "扶手椅01",
+        "type": "扶手椅",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -36.9,
+          65.25,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.13",
+        "name": "青瓷赏碗01",
+        "type": "青瓷赏碗",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -30.6,
+          62.55,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.14",
+        "name": "仙鹤铜塑01",
+        "type": "仙鹤铜塑",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -45.9,
+          65.7,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.15",
+        "name": "陶制茶罐·中式01",
+        "type": "陶制茶罐·中式",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -45,
+          62.55,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.16",
+        "name": "对称补件挂画",
+        "type": "挂画",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -37.665,
+          65.81,
+          1.85
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.2",
+        "name": "地毯01",
+        "type": "地毯",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -38.25,
+          64.92,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.3",
+        "name": "长椅01",
+        "type": "长椅",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -36.75,
+          62.67,
+          0.45
+        ],
+        "oldRotationDeg": 180,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.4",
+        "name": "落地灯01",
+        "type": "落地灯",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -44.4,
+          62.67,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.5",
+        "name": "挂画01",
+        "type": "挂画",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -38.865,
+          65.81,
+          1.85
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.6",
+        "name": "仙人掌盆栽01",
+        "type": "仙人掌盆栽",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -31.05,
+          63.9,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.7",
+        "name": "书架01",
+        "type": "书架",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -30.6,
+          64.8,
+          0.45
+        ],
+        "oldRotationDeg": -90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.8",
+        "name": "边几01",
+        "type": "边几",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -37.6,
+          65.25,
+          0.45
+        ],
+        "oldRotationDeg": 0,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      },
+      {
+        "propId": "vena.prop.B1.0.2.9",
+        "name": "吧台01",
+        "type": "接待台",
+        "oldSpaceId": "vena.space.B1.0.2",
+        "oldPosition": [
+          -45.85,
+          63.9,
+          0.45
+        ],
+        "oldRotationDeg": 90,
+        "action": "not_participating",
+        "newZoneId": null,
+        "newPosition": null,
+        "reason": "NOT_IN_THIS_CONCEPT: original baseline was a generic engine lounge kit (same kit repeated in both rooms); the selected rainforest concept replaces it with a purpose-built programme. Not silently dropped — this record is in evidence/disposition option B."
+      }
+    ],
+    "counts": {
+      "old": 39,
+      "not_participating": 39,
+      "reused": 0
+    },
+    "oldIdsAbsentAfter": true
+  },
+  "oldIdsAbsentAfter": true,
+  "rollback": {
+    "revertChangesetId": "cs_dacf0faea2814363a2e3946a",
+    "resultRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+    "equalsBaseRevision": true,
+    "entitiesRestored": true,
+    "auditKind": "revert",
+    "reverts": "cs_e63dd99e6cc943eeb43ff8c4"
+  },
+  "changesetIntent": "A3-1S B1 1F concept design option B (proposal; program targets provisional)",
+  "previewIntent": "A3-1S B1 1F concept design option B (proposal; program targets provisional)"
+}

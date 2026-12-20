@@ -1,0 +1,277 @@
+{
+  "schema": "a3-1s-comparison/1",
+  "scenarioId": "B1-1F-rainforest",
+  "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+  "sameBase": true,
+  "sameAlgorithms": true,
+  "sameRulesSnapshotSha256": "67b9450446166e09ca3723e3df74742df3773ada05f4c6bf38bde2e6adc55016",
+  "options": {
+    "A": "A · 亲子体验优先：前场体验与后场轻餐/文创",
+    "B": "B · 复合经营：后场整层体验，前场轻餐+零售+入口"
+  },
+  "revisions": {
+    "A": "rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2",
+    "B": "rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d"
+  },
+  "changesetIds": {
+    "A": "cs_8d4736b6a2d448fea1af52c1",
+    "B": "cs_e63dd99e6cc943eeb43ff8c4"
+  },
+  "metrics": [
+    {
+      "metric": "total_space_area_m2",
+      "A": 146.004,
+      "B": 146.004
+    },
+    {
+      "metric": "total_zone_area_m2",
+      "A": 146.004,
+      "B": 146.004
+    },
+    {
+      "metric": "space_utilization_pct",
+      "A": 100,
+      "B": 100
+    },
+    {
+      "metric": "experience_area_m2",
+      "A": 45.14,
+      "B": 58.719
+    },
+    {
+      "metric": "lightfood_area_m2",
+      "A": 30.34,
+      "B": 30.34
+    },
+    {
+      "metric": "retail_area_m2",
+      "A": 28.379,
+      "B": 17.76
+    },
+    {
+      "metric": "welcome_area_m2",
+      "A": 13.579,
+      "B": 10.619
+    },
+    {
+      "metric": "circulation_area_m2",
+      "A": 28.566,
+      "B": 28.566
+    },
+    {
+      "metric": "prop_count",
+      "A": 35,
+      "B": 35
+    },
+    {
+      "metric": "prop_overlap_count",
+      "A": 0,
+      "B": 0
+    },
+    {
+      "metric": "allowed_adjacent_overlap_count",
+      "A": 4,
+      "B": 4
+    },
+    {
+      "metric": "capacity_indicators",
+      "A": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.4,
+        "welcome_seats": 4
+      },
+      "B": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 9.2,
+        "welcome_seats": 4
+      }
+    },
+    {
+      "metric": "entrance_clearance_status",
+      "A": "ASSUMPTION_BASED",
+      "B": "ASSUMPTION_BASED"
+    }
+  ],
+  "differences": [
+    {
+      "metric": "experience_area_m2",
+      "A": 45.14,
+      "B": 58.719,
+      "delta_B_minus_A": 13.579
+    },
+    {
+      "metric": "retail_area_m2",
+      "A": 28.379,
+      "B": 17.76,
+      "delta_B_minus_A": -10.619
+    },
+    {
+      "metric": "welcome_area_m2",
+      "A": 13.579,
+      "B": 10.619,
+      "delta_B_minus_A": -2.96
+    },
+    {
+      "metric": "capacity_indicators",
+      "A": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.4,
+        "welcome_seats": 4
+      },
+      "B": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 9.2,
+        "welcome_seats": 4
+      }
+    }
+  ],
+  "evalSummary": {
+    "A": {
+      "PASS": 9,
+      "FAIL": 0,
+      "NOT_VERIFIED": 4,
+      "ASSUMPTION_BASED": 7,
+      "total": 20,
+      "verified_pass_rate": 1,
+      "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+    },
+    "B": {
+      "PASS": 9,
+      "FAIL": 0,
+      "NOT_VERIFIED": 4,
+      "ASSUMPTION_BASED": 7,
+      "total": 20,
+      "verified_pass_rate": 1,
+      "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+    }
+  },
+  "cost": {
+    "A": {
+      "low": 31400,
+      "high": 78000,
+      "lines": [
+        {
+          "type": "展示柜",
+          "count": 6,
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "low": 15000,
+          "high": 36000,
+          "priced": true
+        },
+        {
+          "type": "接待台",
+          "count": 1,
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "low": 2000,
+          "high": 5000,
+          "priced": true
+        },
+        {
+          "type": "桌子",
+          "count": 6,
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "low": 7200,
+          "high": 18000,
+          "priced": true
+        },
+        {
+          "type": "椅子",
+          "count": 20,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 6000,
+          "high": 16000,
+          "priced": true
+        },
+        {
+          "type": "长椅",
+          "count": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000,
+          "priced": true
+        }
+      ],
+      "unpriced": [],
+      "method": "asset_registry 单价表 [low,high] × count; furniture/soft only",
+      "sourceSha256": "1b14c7cc626ceb65c2d2a13ec87888b62141eedc5fbc485d5b9cc674268edd8c"
+    },
+    "B": {
+      "low": 28000,
+      "high": 70000,
+      "lines": [
+        {
+          "type": "书架",
+          "count": 2,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 1600,
+          "high": 4000,
+          "priced": true
+        },
+        {
+          "type": "展示柜",
+          "count": 4,
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "low": 10000,
+          "high": 24000,
+          "priced": true
+        },
+        {
+          "type": "接待台",
+          "count": 1,
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "low": 2000,
+          "high": 5000,
+          "priced": true
+        },
+        {
+          "type": "桌子",
+          "count": 6,
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "low": 7200,
+          "high": 18000,
+          "priced": true
+        },
+        {
+          "type": "椅子",
+          "count": 20,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 6000,
+          "high": 16000,
+          "priced": true
+        },
+        {
+          "type": "长椅",
+          "count": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000,
+          "priced": true
+        }
+      ],
+      "unpriced": [],
+      "method": "asset_registry 单价表 [low,high] × count; furniture/soft only",
+      "sourceSha256": "1b14c7cc626ceb65c2d2a13ec87888b62141eedc5fbc485d5b9cc674268edd8c"
+    }
+  },
+  "statement": "Two genuinely different program allocations: A = room1 experience + welcome, room2 lightfood + retail; B = room2 whole experience, room1 lightfood + retail + welcome. Neither is declared the winner; the comparison is input for Human/ChatGPT review.",
+  "limitations": [
+    "program area/capacity targets are assumptions (ASSUMPTION_BASED)",
+    "circulation is NOT_VERIFIED because interior door positions are viewer assumptions; conditional model at 1.2m is recorded",
+    "no construction/MEP/compliance cost"
+  ]
+}

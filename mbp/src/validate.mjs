@@ -7,6 +7,7 @@ import {
   canonicalizeEntityArray, canonicalizeRelationArray, canonicalizeConstraintArray,
   partHash, computeRevision,
 } from './canonical.mjs'
+import { validateDesignProject } from './design.mjs'
 
 const SCHEMA_DIR = new URL('../schema/', import.meta.url)
 
@@ -189,5 +190,8 @@ export function validateProject({ manifest, entities, relations, constraints }, 
     const expectedRev = computeRevision(manifest)
     if (manifest.revision !== expectedRev) push('manifest.revision', `revision mismatch (manifest ${manifest.revision}, expected ${expectedRev})`)
   }
+  // A3-1S design state: structural + deterministic hard checks (no-op when no design_meta).
+  const design = validateDesignProject({ manifest, entities, relations, constraints })
+  if (design.applicable) for (const e of design.errors) push(e.path, e.message)
   return { ok: errors.length === 0, errors, message: errors.length ? formatted(errors) : '' }
 }

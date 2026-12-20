@@ -1,0 +1,929 @@
+{
+  "applicable": true,
+  "schema": "a3-1s-validation/1",
+  "scenarioId": "B1-1F-rainforest",
+  "optionId": "B",
+  "revision": "rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d",
+  "checks": [
+    {
+      "id": "area_space_basis",
+      "kind": "space_area_basis",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "空间面积由 geometry.width_m×depth_m 重算，且与 attrs 宽/深一致（未用 __corr）",
+      "details": {
+        "spaces": [
+          {
+            "id": "vena.space.B1.0.0",
+            "width_m": 15.87,
+            "depth_m": 3.7,
+            "area_m2": 58.719
+          },
+          {
+            "id": "vena.space.B1.0.1",
+            "width_m": 15.87,
+            "depth_m": 1.8,
+            "area_m2": 28.566
+          },
+          {
+            "id": "vena.space.B1.0.2",
+            "width_m": 15.87,
+            "depth_m": 3.7,
+            "area_m2": 58.719
+          }
+        ],
+        "__corr_ignored": true
+      }
+    },
+    {
+      "id": "zone_within_space",
+      "kind": "zone_within_space",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "所有 zone 位于所属空间内（容差 0.001m）",
+      "details": {
+        "tolerance_m": 0.001,
+        "failures": []
+      },
+      "constraintId": "a3.1s.constraint.zone-within-space.B"
+    },
+    {
+      "id": "zone_non_overlap",
+      "kind": "zone_non_overlap",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "zone 之间无重叠",
+      "details": {
+        "allowed_overlap_m2": 0,
+        "overlaps": []
+      },
+      "constraintId": "a3.1s.constraint.zone-non-overlap.B"
+    },
+    {
+      "id": "zone_area_balance",
+      "kind": "zone_within_space",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "zone 面积合计不超过空间面积；未分配区域已明确",
+      "details": {
+        "bySpace": [
+          {
+            "spaceId": "vena.space.B1.0.0",
+            "area_m2": 58.719,
+            "zone_area_m2": 58.719,
+            "unassigned_m2": 0,
+            "zoneCount": 3
+          },
+          {
+            "spaceId": "vena.space.B1.0.1",
+            "area_m2": 28.566,
+            "zone_area_m2": 28.566,
+            "unassigned_m2": 0,
+            "zoneCount": 1
+          },
+          {
+            "spaceId": "vena.space.B1.0.2",
+            "area_m2": 58.719,
+            "zone_area_m2": 58.719,
+            "unassigned_m2": 0,
+            "zoneCount": 1
+          }
+        ],
+        "unassigned_total_m2": 0
+      },
+      "constraintId": "a3.1s.constraint.zone-within-space.B"
+    },
+    {
+      "id": "program_coverage",
+      "kind": "program_coverage",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "所有 requiredProgramKeys 都有 >0 m² 的 zone",
+      "details": {
+        "requiredProgramKeys": [
+          "experience",
+          "lightfood",
+          "retail",
+          "welcome",
+          "circulation"
+        ],
+        "areaByProgram": {
+          "circulation": 28.566,
+          "experience": 58.719,
+          "lightfood": 30.34,
+          "retail": 17.76,
+          "welcome": 10.619
+        },
+        "missing": []
+      },
+      "constraintId": "a3.1s.constraint.program-coverage.B"
+    },
+    {
+      "id": "program_area_target.circulation",
+      "kind": "program_area",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "面积落在假设目标内 (circulation: 28.566m²)",
+      "details": {
+        "programKey": "circulation",
+        "actual_m2": 28.566,
+        "areaRequirement": {
+          "min_m2": 28,
+          "target_m2": 28.57,
+          "max_m2": 29,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+        }
+      }
+    },
+    {
+      "id": "program_area_target.experience",
+      "kind": "program_area",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "面积落在假设目标内 (experience: 58.719m²)",
+      "details": {
+        "programKey": "experience",
+        "actual_m2": 58.719,
+        "areaRequirement": {
+          "min_m2": 34,
+          "target_m2": 45,
+          "max_m2": 60,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+        }
+      }
+    },
+    {
+      "id": "program_area_target.lightfood",
+      "kind": "program_area",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "面积落在假设目标内 (lightfood: 30.34m²)",
+      "details": {
+        "programKey": "lightfood",
+        "actual_m2": 30.34,
+        "areaRequirement": {
+          "min_m2": 25,
+          "target_m2": 31,
+          "max_m2": 40,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+        }
+      }
+    },
+    {
+      "id": "program_area_target.retail",
+      "kind": "program_area",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "面积落在假设目标内 (retail: 17.76m²)",
+      "details": {
+        "programKey": "retail",
+        "actual_m2": 17.76,
+        "areaRequirement": {
+          "min_m2": 12,
+          "target_m2": 20,
+          "max_m2": 30,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+        }
+      }
+    },
+    {
+      "id": "program_area_target.welcome",
+      "kind": "program_area",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "面积落在假设目标内 (welcome: 10.619m²)",
+      "details": {
+        "programKey": "welcome",
+        "actual_m2": 10.619,
+        "areaRequirement": {
+          "min_m2": 10,
+          "target_m2": 15,
+          "max_m2": 25,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3 Assessment AC-07 / A3-1S provisional plan targets"
+        }
+      }
+    },
+    {
+      "id": "program_area_targets",
+      "kind": "program_area",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "program area targets 是 A3 assessment/本轮假设，不是用户确认的事实",
+      "details": {
+        "targets": [
+          {
+            "programKey": "circulation",
+            "actual_m2": 28.566,
+            "min_m2": 28,
+            "target_m2": 28.57,
+            "max_m2": 29,
+            "inRange": true
+          },
+          {
+            "programKey": "experience",
+            "actual_m2": 58.719,
+            "min_m2": 34,
+            "target_m2": 45,
+            "max_m2": 60,
+            "inRange": true
+          },
+          {
+            "programKey": "lightfood",
+            "actual_m2": 30.34,
+            "min_m2": 25,
+            "target_m2": 31,
+            "max_m2": 40,
+            "inRange": true
+          },
+          {
+            "programKey": "retail",
+            "actual_m2": 17.76,
+            "min_m2": 12,
+            "target_m2": 20,
+            "max_m2": 30,
+            "inRange": true
+          },
+          {
+            "programKey": "welcome",
+            "actual_m2": 10.619,
+            "min_m2": 10,
+            "target_m2": 15,
+            "max_m2": 25,
+            "inRange": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop_within_space",
+      "kind": "prop_within_space",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "所有可定位陈设的 AABB 位于所属空间内",
+      "details": {
+        "failures": [],
+        "missingFootprint": [],
+        "tolerance_m": 0.000001
+      },
+      "constraintId": "a3.1s.constraint.prop-within-space.B"
+    },
+    {
+      "id": "prop_non_overlap",
+      "kind": "prop_non_overlap",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "陈设之间无未授权重叠（允许接触/设计相邻另行列出）",
+      "details": {
+        "threshold_m2": 0.02,
+        "unauthorized": [],
+        "allowedAdjacent": [
+          {
+            "a": "a3.1s.prop.B.exp.chair.03",
+            "b": "a3.1s.prop.B.exp.table.01",
+            "types": [
+              "椅子",
+              "桌子"
+            ],
+            "overlap_m2": 0.0598,
+            "pair": "桌子|椅子"
+          },
+          {
+            "a": "a3.1s.prop.B.exp.chair.04",
+            "b": "a3.1s.prop.B.exp.table.01",
+            "types": [
+              "椅子",
+              "桌子"
+            ],
+            "overlap_m2": 0.0598,
+            "pair": "桌子|椅子"
+          },
+          {
+            "a": "a3.1s.prop.B.exp.chair.07",
+            "b": "a3.1s.prop.B.exp.table.02",
+            "types": [
+              "椅子",
+              "桌子"
+            ],
+            "overlap_m2": 0.0598,
+            "pair": "桌子|椅子"
+          },
+          {
+            "a": "a3.1s.prop.B.exp.chair.08",
+            "b": "a3.1s.prop.B.exp.table.02",
+            "types": [
+              "椅子",
+              "桌子"
+            ],
+            "overlap_m2": 0.0598,
+            "pair": "桌子|椅子"
+          }
+        ]
+      },
+      "constraintId": "a3.1s.constraint.prop-non-overlap.B"
+    },
+    {
+      "id": "entrance_opening_geometry",
+      "kind": "entrance_clearance",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "入口投影由 门窗记录 + facade 定位表 + 水平定位_m 推导；在房间1内",
+      "details": {
+        "center": [
+          -31.777099999999997,
+          56.417
+        ],
+        "width_m": 1.8,
+        "height_m": 2.2,
+        "facadeKey": "B1|南",
+        "facadeSegment": {
+          "s0": 0,
+          "s1": 16.4675,
+          "from": [
+            -46.4971,
+            56.417
+          ],
+          "to": [
+            -30.0296,
+            56.417
+          ]
+        },
+        "t": 0.8938818885683922,
+        "inward": [
+          0,
+          1
+        ],
+        "clearRect": {
+          "x0": -32.677099999999996,
+          "x1": -30.8771,
+          "y0": 56.72,
+          "y1": 57.72
+        },
+        "roomId": "vena.space.B1.0.0",
+        "projectingSource": "viewer FACADES snapshot + open record 水平定位_m; swing not in data"
+      },
+      "constraintId": "a3.1s.constraint.entrance-clearance.B"
+    },
+    {
+      "id": "entrance_clearance_1m",
+      "kind": "entrance_clearance",
+      "status": "ASSUMPTION_BASED",
+      "severity": "hard",
+      "message": "门内 1m 净空在“朝内矩形”假设下无陈设；实际门扇摆向未在数据中",
+      "details": {
+        "clearRect": {
+          "x0": -32.677099999999996,
+          "x1": -30.8771,
+          "y0": 56.72,
+          "y1": 57.72
+        },
+        "obstacles": [],
+        "swingDirection": "not in data; assumed inward (south facade -> north/+y)"
+      },
+      "constraintId": "a3.1s.constraint.entrance-clearance.B"
+    },
+    {
+      "id": "entrance_zone_owner",
+      "kind": "entrance_clearance",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "入口 1m 净空中心属于 welcome zone",
+      "details": {
+        "center": [
+          -31.777099999999997,
+          56.417
+        ],
+        "ownerZones": [
+          {
+            "zoneId": "a3.1s.zone.welcome.B",
+            "programKey": "welcome"
+          }
+        ]
+      },
+      "constraintId": "a3.1s.constraint.entrance-clearance.B"
+    },
+    {
+      "id": "circulation_min_width",
+      "kind": "circulation_min_width",
+      "status": "NOT_VERIFIED",
+      "severity": "hard",
+      "message": "内部门位置是 viewer roomDoorSpec 假设而非数据；仅给出条件模型结果，不能算通过。",
+      "details": {
+        "min_width_m": 1.2,
+        "assumedInteriorDoors": [
+          {
+            "roomId": "vena.space.B1.0.0",
+            "roomName": "房间1",
+            "side": "N",
+            "centerAlong_m": -38.265,
+            "width_m": 0.9,
+            "height_m": 2.05,
+            "source": "viewer.roomDoorSpec heuristic; NOT in room data"
+          },
+          {
+            "roomId": "vena.space.B1.0.2",
+            "roomName": "房间2",
+            "side": "S",
+            "centerAlong_m": -38.265,
+            "width_m": 0.9,
+            "height_m": 2.05,
+            "source": "viewer.roomDoorSpec heuristic; NOT in room data"
+          }
+        ],
+        "programs": {
+          "experience": {
+            "bottleneck_clearance_m": 0.35,
+            "bottleneck_width_m": 0.7,
+            "reachable_at_1_2": false,
+            "reachable_by_any_free_route": true
+          },
+          "lightfood": {
+            "bottleneck_clearance_m": 0.7,
+            "bottleneck_width_m": 1.4,
+            "reachable_at_1_2": true,
+            "reachable_by_any_free_route": true
+          },
+          "retail": {
+            "bottleneck_clearance_m": 0.7,
+            "bottleneck_width_m": 1.4,
+            "reachable_at_1_2": true,
+            "reachable_by_any_free_route": true
+          }
+        },
+        "accessProgramKeys": [
+          "experience",
+          "lightfood",
+          "retail"
+        ],
+        "method": "raster 0.05m; chamfer clearance; widest 4-neighbour path; walls 0.08m with assumed doors",
+        "note": "1.2m is a this-round product design constraint, not building code compliance"
+      },
+      "constraintId": "a3.1s.constraint.circulation-min-width.B"
+    },
+    {
+      "id": "circulation_model.experience",
+      "kind": "circulation_min_width",
+      "status": "NOT_VERIFIED",
+      "severity": "soft",
+      "message": "条件模型（假设门位）: experience 不可达 (≥1.2m 净宽)；瓶颈净宽≈0.7 m",
+      "details": {
+        "programKey": "experience",
+        "bottleneck_clearance_m": 0.35,
+        "bottleneck_width_m": 0.7,
+        "reachable_at_1_2": false,
+        "reachable_by_any_free_route": true
+      },
+      "constraintId": "a3.1s.constraint.circulation-min-width.B"
+    },
+    {
+      "id": "circulation_model.lightfood",
+      "kind": "circulation_min_width",
+      "status": "NOT_VERIFIED",
+      "severity": "soft",
+      "message": "条件模型（假设门位）: lightfood 可达 (≥1.2m 净宽)；瓶颈净宽≈1.4 m",
+      "details": {
+        "programKey": "lightfood",
+        "bottleneck_clearance_m": 0.7,
+        "bottleneck_width_m": 1.4,
+        "reachable_at_1_2": true,
+        "reachable_by_any_free_route": true
+      },
+      "constraintId": "a3.1s.constraint.circulation-min-width.B"
+    },
+    {
+      "id": "circulation_model.retail",
+      "kind": "circulation_min_width",
+      "status": "NOT_VERIFIED",
+      "severity": "soft",
+      "message": "条件模型（假设门位）: retail 可达 (≥1.2m 净宽)；瓶颈净宽≈1.4 m",
+      "details": {
+        "programKey": "retail",
+        "bottleneck_clearance_m": 0.7,
+        "bottleneck_width_m": 1.4,
+        "reachable_at_1_2": true,
+        "reachable_by_any_free_route": true
+      },
+      "constraintId": "a3.1s.constraint.circulation-min-width.B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "space_area_total",
+      "name": "空间面积合计",
+      "value": 146.004,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ(width_m × depth_m) over floor spaces",
+      "inputs": [
+        "vena.space.B1.0.0",
+        "vena.space.B1.0.1",
+        "vena.space.B1.0.2"
+      ]
+    },
+    {
+      "id": "space_area.vena.space.B1.0.0",
+      "name": "空间面积 房间1",
+      "value": 58.719,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "width_m × depth_m",
+      "inputs": [
+        "vena.space.B1.0.0"
+      ]
+    },
+    {
+      "id": "space_area.vena.space.B1.0.1",
+      "name": "空间面积 走廊",
+      "value": 28.566,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "width_m × depth_m",
+      "inputs": [
+        "vena.space.B1.0.1"
+      ]
+    },
+    {
+      "id": "space_area.vena.space.B1.0.2",
+      "name": "空间面积 房间2",
+      "value": 58.719,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "width_m × depth_m",
+      "inputs": [
+        "vena.space.B1.0.2"
+      ]
+    },
+    {
+      "id": "space_area_dimension_check",
+      "name": "面积与属性一致",
+      "value": "PASS",
+      "unit": "",
+      "status": "PASS",
+      "formula": "geometry vs attrs.宽_m/深_m",
+      "inputs": [
+        "vena.space.B1.0.0",
+        "vena.space.B1.0.1",
+        "vena.space.B1.0.2"
+      ]
+    },
+    {
+      "id": "zone_boundary_fail_count",
+      "name": "zone 越界数量",
+      "value": 0,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "rect containment (tol 0.001m)",
+      "inputs": [
+        "a3.1s.zone.circulation.B",
+        "a3.1s.zone.experience.B",
+        "a3.1s.zone.lightfood.B",
+        "a3.1s.zone.retail.B",
+        "a3.1s.zone.welcome.B"
+      ]
+    },
+    {
+      "id": "zone_overlap_count",
+      "name": "zone 重叠数量",
+      "value": 0,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "pairwise rect overlap > 0",
+      "inputs": [
+        "a3.1s.zone.circulation.B",
+        "a3.1s.zone.experience.B",
+        "a3.1s.zone.lightfood.B",
+        "a3.1s.zone.retail.B",
+        "a3.1s.zone.welcome.B"
+      ]
+    },
+    {
+      "id": "zone_area_total",
+      "name": "zone 面积合计",
+      "value": 146.004,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ zone rect area",
+      "inputs": [
+        "a3.1s.zone.circulation.B",
+        "a3.1s.zone.experience.B",
+        "a3.1s.zone.lightfood.B",
+        "a3.1s.zone.retail.B",
+        "a3.1s.zone.welcome.B"
+      ]
+    },
+    {
+      "id": "space_utilization_pct",
+      "name": "空间利用率",
+      "value": 100,
+      "unit": "%",
+      "status": "PASS",
+      "formula": "(Σ zone area / Σ space area) ×100; zones are non-overlapping if zone_non_overlap PASS",
+      "inputs": [
+        "vena.space.B1.0.0",
+        "vena.space.B1.0.1",
+        "vena.space.B1.0.2"
+      ]
+    },
+    {
+      "id": "program_area.circulation",
+      "name": "功能面积 circulation",
+      "value": 28.566,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ zone rect area where implements -> programKey",
+      "inputs": [
+        "a3.1s.zone.circulation.B"
+      ]
+    },
+    {
+      "id": "program_area.experience",
+      "name": "功能面积 experience",
+      "value": 58.719,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ zone rect area where implements -> programKey",
+      "inputs": [
+        "a3.1s.zone.experience.B"
+      ]
+    },
+    {
+      "id": "program_area.lightfood",
+      "name": "功能面积 lightfood",
+      "value": 30.34,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ zone rect area where implements -> programKey",
+      "inputs": [
+        "a3.1s.zone.lightfood.B"
+      ]
+    },
+    {
+      "id": "program_area.retail",
+      "name": "功能面积 retail",
+      "value": 17.76,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ zone rect area where implements -> programKey",
+      "inputs": [
+        "a3.1s.zone.retail.B"
+      ]
+    },
+    {
+      "id": "program_area.welcome",
+      "name": "功能面积 welcome",
+      "value": 10.619,
+      "unit": "m²",
+      "status": "PASS",
+      "formula": "Σ zone rect area where implements -> programKey",
+      "inputs": [
+        "a3.1s.zone.welcome.B"
+      ]
+    },
+    {
+      "id": "prop_count",
+      "name": "B1 1F 陈设数量",
+      "value": 35,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "props linked by space contains",
+      "inputs": [
+        "vena.space.B1.0.0",
+        "vena.space.B1.0.1",
+        "vena.space.B1.0.2"
+      ]
+    },
+    {
+      "id": "prop_boundary_fail_count",
+      "name": "陈设越界数量",
+      "value": 0,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "AABB inside containing space",
+      "inputs": [
+        "a3.1s.prop.B.lf.chair.01",
+        "a3.1s.prop.B.lf.chair.02",
+        "a3.1s.prop.B.lf.chair.03",
+        "a3.1s.prop.B.lf.chair.04",
+        "a3.1s.prop.B.lf.chair.05",
+        "a3.1s.prop.B.lf.chair.06",
+        "a3.1s.prop.B.lf.chair.07",
+        "a3.1s.prop.B.lf.chair.08",
+        "a3.1s.prop.B.lf.chair.09",
+        "a3.1s.prop.B.lf.chair.10",
+        "a3.1s.prop.B.lf.chair.11",
+        "a3.1s.prop.B.lf.chair.12",
+        "a3.1s.prop.B.lf.table.01",
+        "a3.1s.prop.B.lf.table.02",
+        "a3.1s.prop.B.lf.table.03",
+        "a3.1s.prop.B.lf.table.04",
+        "a3.1s.prop.B.retail.shelf.01",
+        "a3.1s.prop.B.retail.shelf.02",
+        "a3.1s.prop.B.retail.show.01",
+        "a3.1s.prop.B.retail.show.02",
+        "a3.1s.prop.B.retail.show.03",
+        "a3.1s.prop.B.retail.show.04",
+        "a3.1s.prop.B.welcome.bench.01",
+        "a3.1s.prop.B.welcome.bench.02",
+        "a3.1s.prop.B.welcome.desk.01",
+        "a3.1s.prop.B.exp.chair.01",
+        "a3.1s.prop.B.exp.chair.02",
+        "a3.1s.prop.B.exp.chair.03",
+        "a3.1s.prop.B.exp.chair.04",
+        "a3.1s.prop.B.exp.chair.05",
+        "a3.1s.prop.B.exp.chair.06",
+        "a3.1s.prop.B.exp.chair.07",
+        "a3.1s.prop.B.exp.chair.08",
+        "a3.1s.prop.B.exp.table.01",
+        "a3.1s.prop.B.exp.table.02"
+      ]
+    },
+    {
+      "id": "prop_missing_footprint_count",
+      "name": "缺尺寸陈设数",
+      "value": 0,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "propSizes + transform",
+      "inputs": []
+    },
+    {
+      "id": "prop_overlap_count",
+      "name": "未授权陈设重叠数量",
+      "value": 0,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "AABB overlap > 0.02 m², excluding allowed adjacency",
+      "inputs": [
+        "a3.1s.prop.B.lf.chair.01",
+        "a3.1s.prop.B.lf.chair.02",
+        "a3.1s.prop.B.lf.chair.03",
+        "a3.1s.prop.B.lf.chair.04",
+        "a3.1s.prop.B.lf.chair.05",
+        "a3.1s.prop.B.lf.chair.06",
+        "a3.1s.prop.B.lf.chair.07",
+        "a3.1s.prop.B.lf.chair.08",
+        "a3.1s.prop.B.lf.chair.09",
+        "a3.1s.prop.B.lf.chair.10",
+        "a3.1s.prop.B.lf.chair.11",
+        "a3.1s.prop.B.lf.chair.12",
+        "a3.1s.prop.B.lf.table.01",
+        "a3.1s.prop.B.lf.table.02",
+        "a3.1s.prop.B.lf.table.03",
+        "a3.1s.prop.B.lf.table.04",
+        "a3.1s.prop.B.retail.shelf.01",
+        "a3.1s.prop.B.retail.shelf.02",
+        "a3.1s.prop.B.retail.show.01",
+        "a3.1s.prop.B.retail.show.02",
+        "a3.1s.prop.B.retail.show.03",
+        "a3.1s.prop.B.retail.show.04",
+        "a3.1s.prop.B.welcome.bench.01",
+        "a3.1s.prop.B.welcome.bench.02",
+        "a3.1s.prop.B.welcome.desk.01",
+        "a3.1s.prop.B.exp.chair.01",
+        "a3.1s.prop.B.exp.chair.02",
+        "a3.1s.prop.B.exp.chair.03",
+        "a3.1s.prop.B.exp.chair.04",
+        "a3.1s.prop.B.exp.chair.05",
+        "a3.1s.prop.B.exp.chair.06",
+        "a3.1s.prop.B.exp.chair.07",
+        "a3.1s.prop.B.exp.chair.08",
+        "a3.1s.prop.B.exp.table.01",
+        "a3.1s.prop.B.exp.table.02"
+      ]
+    },
+    {
+      "id": "prop_allowed_adjacent_overlap_count",
+      "name": "允许的邻接重叠数量",
+      "value": 4,
+      "unit": "count",
+      "status": "PASS",
+      "formula": "allowedAdjacentPairs from legacy rules",
+      "inputs": [
+        "a3.1s.prop.B.lf.chair.01",
+        "a3.1s.prop.B.lf.chair.02",
+        "a3.1s.prop.B.lf.chair.03",
+        "a3.1s.prop.B.lf.chair.04",
+        "a3.1s.prop.B.lf.chair.05",
+        "a3.1s.prop.B.lf.chair.06",
+        "a3.1s.prop.B.lf.chair.07",
+        "a3.1s.prop.B.lf.chair.08",
+        "a3.1s.prop.B.lf.chair.09",
+        "a3.1s.prop.B.lf.chair.10",
+        "a3.1s.prop.B.lf.chair.11",
+        "a3.1s.prop.B.lf.chair.12",
+        "a3.1s.prop.B.lf.table.01",
+        "a3.1s.prop.B.lf.table.02",
+        "a3.1s.prop.B.lf.table.03",
+        "a3.1s.prop.B.lf.table.04",
+        "a3.1s.prop.B.retail.shelf.01",
+        "a3.1s.prop.B.retail.shelf.02",
+        "a3.1s.prop.B.retail.show.01",
+        "a3.1s.prop.B.retail.show.02",
+        "a3.1s.prop.B.retail.show.03",
+        "a3.1s.prop.B.retail.show.04",
+        "a3.1s.prop.B.welcome.bench.01",
+        "a3.1s.prop.B.welcome.bench.02",
+        "a3.1s.prop.B.welcome.desk.01",
+        "a3.1s.prop.B.exp.chair.01",
+        "a3.1s.prop.B.exp.chair.02",
+        "a3.1s.prop.B.exp.chair.03",
+        "a3.1s.prop.B.exp.chair.04",
+        "a3.1s.prop.B.exp.chair.05",
+        "a3.1s.prop.B.exp.chair.06",
+        "a3.1s.prop.B.exp.chair.07",
+        "a3.1s.prop.B.exp.chair.08",
+        "a3.1s.prop.B.exp.table.01",
+        "a3.1s.prop.B.exp.table.02"
+      ]
+    },
+    {
+      "id": "entrance_clearance_status",
+      "name": "入口净空状态",
+      "value": "ASSUMPTION_BASED",
+      "unit": "",
+      "status": "ASSUMPTION_BASED",
+      "formula": "no floor prop intersects door-side 1m rect; swing assumption",
+      "inputs": [
+        "vena.opening.0067"
+      ]
+    },
+    {
+      "id": "circulation_model_conditional_width_m",
+      "name": "条件动线瓶颈净宽 (assumed door)",
+      "value": {
+        "experience": 0.7,
+        "lightfood": 1.4,
+        "retail": 1.4
+      },
+      "unit": "m",
+      "status": "NOT_VERIFIED",
+      "formula": "0.05m raster + chamfer clearance + widest path ×2; doors=viewer roomDoorSpec assumption",
+      "inputs": [
+        "a3.1s.zone.experience.B",
+        "a3.1s.zone.lightfood.B",
+        "a3.1s.zone.retail.B"
+      ]
+    },
+    {
+      "id": "capacity_indicators_provisional",
+      "name": "容量指标（假设计数）",
+      "value": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 9.2,
+        "welcome_seats": 4
+      },
+      "unit": "mixed",
+      "status": "ASSUMPTION_BASED",
+      "formula": "seat weights {椅子/吧椅/扶手椅/凳子:1, 长椅/沙发:2}; display width 展示柜/书架; targets are A3 Assessment proposals, unconfirmed",
+      "inputs": [
+        "a3.1s.zone.circulation.B",
+        "a3.1s.zone.experience.B",
+        "a3.1s.zone.lightfood.B",
+        "a3.1s.zone.retail.B",
+        "a3.1s.zone.welcome.B"
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "NOT_VERIFIED": 4,
+    "ASSUMPTION_BASED": 7,
+    "total": 20,
+    "verified_pass_rate": 1,
+    "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+  },
+  "blockingFailures": [],
+  "assumptions": [
+    {
+      "id": "AS-01",
+      "status": "ASSUMPTION_BASED",
+      "text": "Program area/capacity targets are PROVISIONAL numbers from A3 Assessment AC-07; not confirmed by a business owner."
+    },
+    {
+      "id": "AS-02",
+      "status": "ASSUMPTION_BASED",
+      "text": "Interior room-door positions use the old viewer roomDoorSpec rule (0.9m doors, x=-38.265); the data has no door position."
+    },
+    {
+      "id": "AS-03",
+      "status": "ASSUMPTION_BASED",
+      "text": "Entrance swing direction is not in the data; the 1m clearance rectangle is taken inside the south facade."
+    },
+    {
+      "id": "AS-04",
+      "status": "NOT_VERIFIED",
+      "text": "No structural, MEP, fire/accessibility data; concept only, not for construction or compliance."
+    },
+    {
+      "id": "AS-05",
+      "status": "ASSUMPTION_BASED",
+      "text": "Cost uses asset_registry furniture prices only; no labor, finishes, MEP, demolition, tax or contingency; budget B was not supplied."
+    }
+  ]
+}

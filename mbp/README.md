@@ -1,8 +1,9 @@
-# MBP A2-0 · MAIBuild 项目内核（A1 → A2-0 内核强化）
+# MBP A3-1S · MAIBuild 项目内核（A1 → A2-0 → A3-1S B1 1F 概念设计）
 
 这是 A1 + A2-0 的原型实现：MBP Schema/Validator、维纳 legacy 只读导入、最小 Revision/Change Set/Ops、L0/Query、F-Bench；
 A2-0 新增 sharded 存储、revision state cache、单实体局部读、journal/recovery、MBP-Canon 0.1、validator 关键字白名单。
-**不是正式生产能力，不是 A2-1/A2-2 授权**；不修改旧 JSON、viewer、数据基线或 469 dirty 工作区。
+A3-1S 新增最小设计领域语义（ProgramRequirement/Zone/Constraint/派生 Metric）、确定性 2D 检查/动线模型、两套 B1 1F 设计副本与预览（A3-1S 不是 A2-1/A2-2 授权）。
+**不是正式生产能力**；不修改旧 JSON、viewer、数据基线或 469 dirty 工作区。
 
 ## 快速命令（在 worktree 根目录）
 
@@ -15,6 +16,8 @@ node mbp/bench/fbench.mjs
 node mbp/bench/fbench-a2-0.mjs
 node mbp/src/cli.mjs recover /tmp/vena-a1.mbp
 node mbp/src/cli.mjs upgrade-storage /tmp/vena-a1.mbp
+node mbp/examples/a3-1s/build-a3-1s.mjs --evidence 交接包/docs/A3-1S_2026-12-20/evidence
+node mbp/examples/a3-1s/build-previews.mjs --evidence 交接包/docs/A3-1S_2026-12-20/evidence
 ```
 
 ## 目录
@@ -23,13 +26,16 @@ node mbp/src/cli.mjs upgrade-storage /tmp/vena-a1.mbp
 |---|---|
 | `schema/` | JSON Schema Draft 2020-12: manifest / entity / relation / constraint |
 | `src/canonical.mjs` | 确定性 canonical JSON、partHash、revision hash |
-| `src/validate.mjs` | JSON Schema 子集 + 语义验证 |
+| `src/validate.mjs` | JSON Schema 子集 + 语义验证；有 design_meta 时调用 design hard gates |
+| `src/design.mjs` | A3-1S 最小 design domain：view/evaluate/geometry/entrance/circulation |
+| `src/design-ops.mjs` | 结构化 zone/program/prop/constraint MOP builders |
+| `design/a3-1s-rules.json` | A3-1S 规则快照（sizes、阈值、allowed adjacency、B1 facade） |
 | `src/store.mjs` | 内容寻址 shards/manifest HEAD、state cache、局部读、原子写、锁、资产 blob |
 | `src/ops.mjs` | propose → preview → approve → validate → commit → revert；journal/recovery；TTL/CAS |
 | `src/legacy-vena.mjs` | 维纳旧 JSON 只读→MBP（含差异报告） |
 | `src/query.mjs` | L0 index、summary、catalog、按 id/type/建筑-层-空间 scope 查询 |
 | `src/cli.mjs` | import/summary/query/catalog/get/history/verify/recover/upgrade-storage/repartition-storage |
-| `test/` | **59** 个 node:test 测试（A1 30 + A2-0 29）|
+| `test/` | **86** 个 node:test 测试（A1 30 + A2-0 29 + A3-1S 27）|
 | `bench/` | F-Bench + 原始结果（`bench/results/`） |
 | `docs/` | A1: REVISION_HASH_SPEC / TRANSACTION_SAFETY / A1_IMPLEMENTATION_REPORT；A2-0: A2-0_PREFLIGHT / A2-0_IMPLEMENTATION_REPORT / STORAGE_SHARDS / CACHE_AND_LOCAL_LOAD / TRANSACTION_RECOVERY / CANONICALIZATION_SPEC / VALIDATOR_SUPPORT |
 
@@ -40,6 +46,7 @@ node mbp/src/cli.mjs upgrade-storage /tmp/vena-a1.mbp
 - A1 报告：[docs/A1_IMPLEMENTATION_REPORT.md](docs/A1_IMPLEMENTATION_REPORT.md)
 - **A2-0 报告**：[docs/A2-0_IMPLEMENTATION_REPORT.md](docs/A2-0_IMPLEMENTATION_REPORT.md) · [preflight](docs/A2-0_PREFLIGHT.md)
 - A2-0 设计：[shards](docs/STORAGE_SHARDS.md) · [cache/局部读](docs/CACHE_AND_LOCAL_LOAD.md) · [事务恢复](docs/TRANSACTION_RECOVERY.md) · [canonicalization](docs/CANONICALIZATION_SPEC.md) · [validator](docs/VALIDATOR_SUPPORT.md)
+- **A3-1S 报告**：`../交接包/docs/A3-1S_2026-12-20/A3_1S_IMPLEMENTATION_REPORT.md`（`A3_1S_DOMAIN_MODEL`/`OPERATIONS`/`VALIDATION_RULES`/`DESIGN_A/B`/`COST_AND_QUANTITY`/`E2E_TEST_REPORT`/`OPEN_FINDINGS`）
 - 任务映射（F-02）：`../交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md` H3
 
 ## 边界备忘
@@ -49,4 +56,5 @@ node mbp/src/cli.mjs upgrade-storage /tmp/vena-a1.mbp
 - derived（L0、缓存、preview、history）不参与 revision。
 - A2-0 默认新导入为 sharded（16 桶）；A1 single-part manifest 仍可读取，`upgradeStorage` 可升级但 revision 不变。
 - sharded 小改写的是 1 个 content-addressed entity shard（Vena ~41.8KB），不是整个 751,830B part。
-- 未做：A2-1 MCP、A2-2 几何、viewer、生产迁移、469 dirty 治理。
+- 未做：A2-1 MCP、A2-2 几何、viewer 重写、生产迁移、469 dirty 治理。
+- A3-1S：仅 B1 1F；0.9m 内部门 vs 1.2m 约束未解决、动线 NOT_VERIFIED；不是施工/合规。
