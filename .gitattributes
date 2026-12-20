@@ -1,0 +1,5 @@
+
+# A3-1S: generated 6.4MB viewer previews are checked-in artifacts; keep diff text manageable.
+交接包/docs/A3-1S_2026-12-20/evidence/preview/option-a.html -diff
+交接包/docs/A3-1S_2026-12-20/evidence/preview/option-b.html -diff
+handoff/rounds/*/evidence/diff.patch -diff
