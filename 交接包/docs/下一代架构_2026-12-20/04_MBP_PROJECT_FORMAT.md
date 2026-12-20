@@ -1,5 +1,7 @@
 # D · 新项目文件协议 MBP（MAIBuild Project Format）v0.1 草案
 
+> **A1/F-01 修订（2026-12-20）**：关系唯一权威 = `relations.jsonl`；**entity 的 `parent` 字段不再有效**（A1 JSON Schema 以 additionalProperties=false 拒绝）。下方早期示例中出现的 `parent` 字段只作历史草案；实现和后续评审以 A1 的 `mbp/docs/REVISION_HASH_SPEC.md` 与 `mbp/schema/entity.schema.json` 为准。
+
 > **PROPOSED 草案，未实现，未迁移任何旧数据。** 目的：给 ChatGPT 审查、给 A1 实施一个可测试的目标。
 > 核心原则：**语义是权威、资产按哈希保存、几何/渲染/分析是可重建缓存、历史只追加。**
 
@@ -79,7 +81,6 @@ my-project.mbp/
   "ref": "B1.F3.W03",                      // 人可读 code（可变但唯一；用于图纸对照）
   "name": "三层房间1 北墙",
   "status": "existing",                    // existing | proposed | demolished | temporary
-  "parent": "ent_…",                       // 所属空间/层；关系也可以用 relations 表（二选一约定）
   "geometry": { ... },                      // 参数化定义或 mesh 引用（见 D4）
   "materials": [ { "surface": "south", "material": "mat_light" } ],
   "attrs": { "thickness_m": 0.24, "height_m": 3.2, "function": "bedroom" },
@@ -111,7 +112,6 @@ my-project.mbp/
 ```json
 {
   "id": "ent_01JB6QZ9W03", "type": "wall", "ref": "B1.F3.W03", "status": "existing",
-  "parent": "ent_01JB6QZ9F3",
   "geometry": {
     "kind": "parametric", "form": "wall_polyline",
     "line": [[0.0, 7.8], [8.2, 7.8]], "height_m": 3.2, "thickness_m": 0.24,
@@ -147,7 +147,7 @@ my-project.mbp/
 
 - `relations.jsonl`（有向边，一行一条）：`{from, kind, to, attrs?}`；建议 kind：
   `contains`（层级）、`hosts`（墙→窗）、`adjacent`、`connects`（通行/楼梯）、`covers`、`supports`、`serves`、`belongs_to_zone`、`derived_from`、`blocks`。
-- 冗余的父子字段（`parent`）要能由 relations 重建（以 relations 为准或反向；二选一并在 schema 写明）。
+- **关系唯一来源（F-01 决定）**：`relations.jsonl` 是唯一权威；entity 不允许 `parent`（schema 拒绝）。层级/包含/邻接都通过关系表。
 - 约束 `constraints.jsonl`：`{id, scope, kind, expr, hard:true, source}`。
   例：`area(zone) <= requirement.maxArea`、`path_width >= 1.2`、`loadBearing wall cannot be deleted`。
 - **约束有声明式与可执行 two forms**：LLM 可以读`expr`；validator 必须能算；不能用“只有自然语言”的约束。

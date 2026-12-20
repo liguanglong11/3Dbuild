@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: canonicalJson: key ordering, nesting, number handling, failure on non-finite
+ok 1 - canonicalJson: key ordering, nesting, number handling, failure on non-finite
+  ---
+  duration_ms: 1.377167
+  ...
+# Subtest: F-01: revision input range is explicit and excludes self-reference / derived fields
+ok 2 - F-01: revision input range is explicit and excludes self-reference / derived fields
+  ---
+  duration_ms: 1.74225
+  ...
+# Subtest: F-01: same canonical content = same revision (key order and object insertion order irrelevant)
+ok 3 - F-01: same canonical content = same revision (key order and object insertion order irrelevant)
+  ---
+  duration_ms: 0.3395
+  ...
+# Subtest: F-01: changing canonical content changes revision; assets participate
+ok 4 - F-01: changing canonical content changes revision; assets participate
+  ---
+  duration_ms: 0.336042
+  ...
+# Subtest: F-01: verifyRevision detects tamper; no cyclic object graph is hashable
+ok 5 - F-01: verifyRevision detects tamper; no cyclic object graph is hashable
+  ---
+  duration_ms: 0.539958
+  ...
+# Subtest: F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
+ok 6 - F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
+  ---
+  duration_ms: 1.347084
+  ...
+# Subtest: schemas declare JSON Schema 2020-12 and load
+ok 7 - schemas declare JSON Schema 2020-12 and load
+  ---
+  duration_ms: 3.951125
+  ...
+# Subtest: actual imported Vena state satisfies schemas + semantic checks
+ok 8 - actual imported Vena state satisfies schemas + semantic checks
+  ---
+  duration_ms: 586.748167
+  ...
+# Subtest: manifest square: valid passes; missing required / wrong units / bad revision fail
+ok 9 - manifest square: valid passes; missing required / wrong units / bad revision fail
+  ---
+  duration_ms: 80.470667
+  ...
+# Subtest: entity schema: valid and negative tests; parent is forbidden
+ok 10 - entity schema: valid and negative tests; parent is forbidden
+  ---
+  duration_ms: 0.624417
+  ...
+# Subtest: relation schema: valid and negative tests
+ok 11 - relation schema: valid and negative tests
+  ---
+  duration_ms: 0.131917
+  ...
+# Subtest: semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
+ok 12 - semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
+  ---
+  duration_ms: 128.510375
+  ...
+# Subtest: manifest stats are not part of the revision preimage
+ok 13 - manifest stats are not part of the revision preimage
+  ---
+  duration_ms: 117.381292
+  ...
+# Subtest: legacy import is read-only, complete per declared mapping, and deterministic
+ok 14 - legacy import is read-only, complete per declared mapping, and deterministic
+  ---
+  duration_ms: 736.729333
+  ...
+# Subtest: legacy mapping preserves source pointers, legacyId, asset references and L0
+ok 15 - legacy mapping preserves source pointers, legacyId, asset references and L0
+  ---
+  duration_ms: 95.543125
+  ...
+# Subtest: import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
+ok 16 - import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
+  ---
+  duration_ms: 99.878875
+  ...
+# Subtest: happy path: create → update → move → add/remove relation; preview never mutates canonical state
+ok 17 - happy path: create → update → move → add/remove relation; preview never mutates canonical state
+  ---
+  duration_ms: 2556.047
+  ...
+# Subtest: invalid operations are rejected and leave canonical state untouched
+ok 18 - invalid operations are rejected and leave canonical state untouched
+  ---
+  duration_ms: 698.986917
+  ...
+# Subtest: optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
+ok 19 - optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
+  ---
+  duration_ms: 726.0685
+  ...
+# Subtest: preview lifecycle: expiry, cancel, one-time consumption
+ok 20 - preview lifecycle: expiry, cancel, one-time consumption
+  ---
+  duration_ms: 677.052583
+  ...
+# Subtest: F-04 approval is bound to project, actor, baseRevision, preview digest and scope
+ok 21 - F-04 approval is bound to project, actor, baseRevision, preview digest and scope
+  ---
+  duration_ms: 1065.478167
+  ...
+# Subtest: F-04 failed object persistence does not pollute canonical state and the same preview can retry
+ok 22 - F-04 failed object persistence does not pollute canonical state and the same preview can retry
+  ---
+  duration_ms: 776.871292
+  ...
+# Subtest: F-04 revert appends compensation, restores business state, and does not rewrite history
+ok 23 - F-04 revert appends compensation, restores business state, and does not rewrite history
+  ---
+  duration_ms: 614.942
+  ...
+# Subtest: approval record carries the bound fields explicitly
+ok 24 - approval record carries the bound fields explicitly
+  ---
+  duration_ms: 487.252042
+  ...
+# Subtest: local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
+ok 25 - local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
+  ---
+  duration_ms: 421.7595
+  ...
+# Subtest: L0 is tiny and loads from manifest + derived/l0.json only
+ok 26 - L0 is tiny and loads from manifest + derived/l0.json only
+  ---
+  duration_ms: 29.403917
+  ...
+# Subtest: query: summary-like counts, get by id, object catalog, by type
+ok 27 - query: summary-like counts, get by id, object catalog, by type
+  ---
+  duration_ms: 30.082459
+  ...
+# Subtest: query: building / level / space scope filters resolve via relations
+ok 28 - query: building / level / space scope filters resolve via relations
+  ---
+  duration_ms: 33.407916
+  ...
+# Subtest: query: pagination + field projection keeps local responses small
+ok 29 - query: pagination + field projection keeps local responses small
+  ---
+  duration_ms: 36.266125
+  ...
+# Subtest: F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
+ok 30 - F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
+  ---
+  duration_ms: 1373.932084
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7693.830333

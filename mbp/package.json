@@ -1,0 +1,11 @@
+{
+  "name": "maibuild-mbp-a1",
+  "version": "0.1.0-a1",
+  "private": true,
+  "type": "module",
+  "description": "MAIBuild A1 kernel seed: MBP schema/validator, legacy read adapter, revisions/ops, L0/query, F-Bench",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bench/fbench.mjs"
+  }
+}

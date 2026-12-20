@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maibuild.local/schema/mbp-0.1/relation.schema.json",
+  "title": "MBP relation 0.1",
+  "description": "The ONLY authoritative source of object relationships. The optional attrs object is metadata, not a second relation key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["from", "kind", "to"],
+  "properties": {
+    "from": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "to": { "type": "string", "minLength": 1 },
+    "attrs": { "type": "object" }
+  }
+}

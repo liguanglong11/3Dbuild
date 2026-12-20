@@ -7,6 +7,7 @@
 **公开仓库**：<https://github.com/liguanglong11/3Dbuild>（默认分支 `main`）
 **知识恢复包（2026-12-20）**：[`交接包/docs/项目恢复_2026-12-20/README.md`](交接包/docs/项目恢复_2026-12-20/README.md)
 **下一代架构规划（2026-12-20，PROPOSED）**：[`交接包/docs/下一代架构_2026-12-20/README.md`](交接包/docs/下一代架构_2026-12-20/README.md)
+**A1 试点（2026-12-20，implemented prototype）**：[`mbp/docs/A1_IMPLEMENTATION_REPORT.md`](mbp/docs/A1_IMPLEMENTATION_REPORT.md)
 
 ## 先读这些
 

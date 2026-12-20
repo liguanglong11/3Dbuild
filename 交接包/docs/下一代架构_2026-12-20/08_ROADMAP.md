@@ -1,6 +1,8 @@
 # H · 完整技术路线（A0–A5）与旧阶段映射
 
-> 本路线是 **PROPOSED**；A0 是本轮，**没有实施授权**。
+> **2026-12-20 晚更新（A1 正式启动）**：Human 已批准 A1 限时试点（2–4 周），只授权 A1-1…A1-5；A2–A5 仍是 PROPOSED、未授权。
+> 本节 A1 的五个任务定义与 `state/plan.json`、`state/current.json`、A1 交付报告**以同一 ID 同一含义**对齐（F-02）。
+> A0 的原始提案文本保留在上方/提交历史中；旧 P1–P4 任务不删除、不改写历史。
 > 旧 Workbench 计划（R0/P1–P4）**不删除、不改写历史**；本轮只提议新路线并在下面逐条映射。
 > 旧计划仍可查：[`../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md`](../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md)
 > 与 `state/rounds/3DBUILD-20261220-01.json`、提交 `4591580`（state plan r1）。
@@ -10,13 +12,13 @@
 | 旧（Workbench 2026-12-20-01 计划）| 旧任务 | 新方案中的处置 |
 |---|---|---|
 | R0 知识恢复 | R0-1, R0-2 → completed | ✅ 已完成；保留为历史，不重做 |
-| P1 工程基座 | P1-1 CI/tag/clean、P1-2 Mac 数据链、P1-3 文档数字 | → **A1 prerequisite**（对账/基座门）|
-| P1 工程基座 | P1-4 JSON Schema + validator | → **A1-1 MBP schema** 的起点（但应改为 schema-first）|
-| P1 工程基座 | P1-5 TS/esbuild/Vitest | → **A1-3** 的最小工程化 |
-| P2 几何+AI 契约 | P2-1 AI 读写契约（CLI/Patch/validator）| → **A2-1/2/4 MOP + MCP 适配 + 5 任务** |
+| P1 工程基座 | P1-1 CI/tag/clean、P1-2 Mac 数据链、P1-3 文档数字 | **不在 A1 授权范围**（F-03：只有核心验收必需才纳入）；保留 deferred，另行授权 |
+| P1 工程基座 | P1-4 JSON Schema + validator | → **A1-1 · MBP Schema / Validator** |
+| P1 工程基座 | P1-5 TS/esbuild/Vitest | **不在 A1 授权范围**（F-03）；用 Node 自带的 `node:test` + ESM JS，不引入 TS/Vitest |
+| P2 几何+AI 契约 | P2-1 AI 读写契约（CLI/Patch/validator）| → A2 完整 MOP/MCP；A1 仅收窄为 **A1-3 最小事务闭环**，不做完整平台 |
 | P2 几何+AI 契约 | P2-2 Manifold 布尔 + 多边形房间 | → **A2-2/A2-3** 的 spike |
 | P2 几何+AI 契约 | P2-3 Blender headless 支线 | → **A2-3**（后置为 worker）|
-| P2 几何+AI 契约 | P2-4 性能压测（1 万摆件）| → **A1-5 F-Bench**（先测后优化；持续）|
+| P2 几何+AI 契约 | P2-4 性能压测（1 万摆件）| → **A1-5 · F-Bench**（只测当前 Vena；1 万摆件压测留 A2，不写入 A1 验收）|
 | P3 AI 闭环+BIM | P3-1 Planner–Executor–Validator + benchmark | → **A4** |
 | P3 AI 闭环+BIM | P3-2 IFC / BIM 导出 | → **A5-1**（先导出；不做事实源）|
 | P3 AI 闭环+BIM | P3-3 VLM 评审 + 评测集 | → **A4** |
@@ -34,26 +36,29 @@
 - **验收**：文件齐全/哈希可核；Workbench HARNESS_REPORTED；无业务代码改变；Human 能凭 §09 做决策。
 - **不做**：任何代码/迁移/选型替换。
 
-## H3. A1 · 项目内核种子：唯一事实 + 协议 + 基准（建议 2–4 周，限时）
+## H3. A1 · 项目内核种子：五项正式任务（2026-12-20 Human 批准，限时 2–4 周）
 
-**产品价值**：建立“AI 能安全改、且改得对”的地基；同时把文件体积和加载砍下来（先从去掉 base64 开始）。
-**依赖**：A0 审查通过 + 对旧 469 dirty 的处置决定（不清就隔离）。
-**要解决**：MBP v0.1 可读可写、legacy 可读、revision/change set 最小可用、单位/坐标/ID 规范、schema/validator、基准测试。
+**授权范围**：Human 已批准 A1 限时试点。只授权下面 **A1-1…A1-5**（F-02：ID、名称、描述、依赖、验收在 roadmap / plan / current / 交付报告一致）。
+**项目价值**：验证 MBP 项目协议、旧维纳 JSON 只读导入、最小 Revision/Change Set/Ops 事务闭环、L0/Query、F-Bench。
+**执行隔离**：独立 git worktree + 新分支 `a1/kernel-seed`（基于 `9e8ec95`）；旧工作区 469 dirty 不进入、不清理；不修改旧 JSON / viewer / 数据基线。
 
-| 任务 | 内容 | 验收 |
-|---|---|---|
-| A1-1 MBP schema v0.1 | manifest/entity/relation/constraint/evidence + JSON Schema 2020-12 | schema 能验证 3 套 legacy 导出后的 read-model；错误可读 |
-| A1-2 legacy read adapter | 旧 JSON→MBP read-model；把 2 条 base64 抽成 asset blobs（只写新目录）| roundtrip 语义 diff=0；旧文件字节不变；体积/哈希记录 |
-| A1-3 revision+changeset+ops 最小 | `baseRevision`、propose/dry-run/commit、diff、revert；2–3 个原子 op | 5 个样例变更：非法被拒、合法可回滚；并发 base-冲突有 E_STALE |
-| A1-4 L0 + query CLI | `project.manifest`、`query.entities`（fields/limit/cursor）、`entity.get`、`history.diff` | 3 项目可查；默认响应≤预算；无 UI 也能用 |
-| A1-5 F-Bench v0.1 | 6.5 的基准脚本 + S/M 数据；冷/热、查询、修改、保存、内存 | 结果 JSON + 对照；目标表初测；环境/版本记录 |
-| A1-6 工程基座门 | CI 跑 --fast + new tests；tag；清/隔离 469 dirty；修 Mac 数据链；文档数字；报告不再过期 | 新机器 clone→run；没有“玄学”；CI 绿。**先与人确认 dirty 处置** |
-| A1-7 TS/esbuild + Vitest | 新 kernel 用 TS，esbuild 输出；旧 viewer 不重写（先包一层）| 单测覆盖 schema/ops/校验；仍能产出单 HTML 给评审 |
+| A1 ID | 任务名称（唯一命名） | 依赖 | 交付 + 验收 |
+|---|---|---|---|
+| **A1-1** | **MBP Schema / Validator** | A0 已审阅 | 明确 manifest、对象、关系、资产、revision 的职责；canonical 与 derived 分离；ID 稳定；关系唯一来源（relations.jsonl）；JSON Schema 2020-12 + validator 有正向/负向测试；不要求一次覆盖全部建筑字段。 |
+| **A1-2** | **Legacy Read Adapter** | A1-1 | 对真实 `交接包/维纳乐园_园区规格.json` 只读解析→MBP；保留来源字段、原始引用、对象对应关系；生成差异报告；识别无法映射/丢失/歧义（含旧 prop id 重复、base64 资产、派生字段）；旧 JSON 字节不变。 |
+| **A1-3** | **Revision / Change Set / Ops** | A1-1、A1-2 | 最小 `propose → preview → validate → commit → revert`；至少验证创建/改属性/移动/改关系/非法拒绝/并发 stale 拒绝/commit 失败不污染/revert 恢复且保留历史；F-04 的原子性、approval 绑定、preview TTL/取消/一次性、最终 CAS、并发锁、revert 追加补偿必须实现并测试。 |
+| **A1-4** | **L0 / Query** | A1-1、A1-2 | 项目摘要、对象目录、按 ID、按类型、按建筑/空间范围查询；证明局部查询不读取几何资产、无关图片/视频（load 记录中无 assets/）。 |
+| **A1-5** | **F-Bench** | A1-1…A1-4 | 可重复基准，比较旧架构与 MBP 原型：索引加载、首次可查询、局部查询、小型修改提交、数据体积、AI 任务读取量、增量是否触及无关资产、冷/热；记录机器/数据规模/方法/原始结果；初始目标不当已实现成绩。 |
 
-**A1 不做**：不替换 three.js；不做全家桶 UI；不移植全部 1337 摆件到新 schema；不搞 OCCT/IFC；不做 planner。
-**主要风险**：范围膨胀；MBP 过度设计；旧数据有冲突（base64、估算、异常）。**应对**：限时 2–4 周、一个项目（维纳）先跑双读；冲突全部列不出结论就延后。
+**状态定义（F-02）**：
+- `state/plan.json` 的 task.status 只能是 `planned` 或 `deferred`（意图，不是实际进度）。
+- `state/current.json` 的 `task_status` 只能是 `not_started | in_progress | completed | paused`，且非 `not_started` 必须有 `task_evidence` 非空。
+- 完成判定只用 `current.task_status` + 证据，不用 roadmap 的勾。
 
-**进入 A2 条件**：A1 验收全过；1 个端到端样例（读取→提案→提交→回退）可演示；性能目标可测且不差于设定；Human 确认。
+**A1 明确不做（F-03）**：不替换 three.js / 不重写 viewer 或陈设引擎；不接 Manifold/Blender/OCCT；不做 A2+；不迁移/覆盖生产旧 JSON；不动 469 dirty；不改变数据基线；不把 A1 原型称正式生产能力。
+**工程增强边界**：CI / TS / Vitest / Mac 数据链 / 文档数字清理 / dirty 治理 **不在 A1 授权范围**；只有核心验收必需且单独说明才可纳入。本轮使用 Node 内置 `node:test` + ESM JS，无新依赖。
+**主要风险**：范围膨胀；MBP 过度设计；旧数据有歧义；原子性；性能目标不达标。**应对**：限时，只维纳一个数据源；不确定的歧义记录不擅自修正；A1 失败可作为 A2 决策证据。
+**进入 A2 条件**：A1 五项验收全过 + 1 个端到端样例（读取→提案→提交→回退）可演示 + 交付 Workbench HARNESS_REPORTED + Human 另外授权（A1 完成不自动获得 A2 授权）。
 
 ## H4. A2 · Agent-native 几何与操作 MVP（建议 4–8 周）
 
@@ -123,10 +128,10 @@
 | 测试退化（只测旧截图）| 中 | 高 | 新增 schema/ops/invariant 单测；CI |
 | 模型/协议锁定 | 中 | 中 | MCP 只作 adapter；provider 网关；工具 schema 自有 |
 | 数据外泄 | 中 | 高 | 本地/内网 provider；脱敏；权限/审计 |
-| 旧文档/数字继续误导 | 高 | 中 | 本轮/上一轮已标；A1-6 生成“单一来源” |
+| 旧文档/数字继续误导 | 高 | 中 | 本轮/上一轮已标；A1-5 F-Bench 原始结果作为唯一数字来源之一；旧文档清理不属于 A1 |
 | dirty worktree 被误覆盖 | 中 | 高 | A1 前不改；商量归档；本轮不动 |
 
 ## H9. “下一轮最合理的行动”
 
 **建议**：先不要写大代码；向 Human 要 **A1 限时试点授权**（2–4 周、1 个数据源、仅文档/原型代码），并要求
-“不动旧数据、不替换 viewer、只做 read-model+ops+bench”。如果批准，按 A1 的 7 项任务从 `A1-1/A1-5` 先开工。
+“不动旧数据、不替换 viewer、只做 read-model+ops+bench”。A1 在本轮已按 **A1-1…A1-5** 五项执行；A2 不在本轮授权内。

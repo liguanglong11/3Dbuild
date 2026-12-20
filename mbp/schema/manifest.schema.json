@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maibuild.local/schema/mbp-0.1/manifest.schema.json",
+  "title": "MBP manifest 0.1",
+  "description": "Fields in the revision input: format, formatVersion, projectId, projectName (optional), units, crs, parts, assets. Excluded from revision: revision (self reference), meta, stats. Derived data never goes in the manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "projectId", "units", "crs", "parts", "assets", "revision"],
+  "properties": {
+    "format": { "const": "mbp" },
+    "formatVersion": { "const": "0.1" },
+    "projectId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+    "projectName": { "type": "string", "minLength": 1 },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle"],
+      "properties": { "length": { "const": "m" }, "angle": { "const": "deg" } }
+    },
+    "crs": { "type": "string", "minLength": 1 },
+    "parts": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+      "required": ["entities", "relations", "constraints"]
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "bytes"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "revision": { "type": "string", "pattern": "^rev_[0-9a-f]{64}$" },
+    "meta": { "type": "object" },
+    "stats": { "type": "object" }
+  }
+}

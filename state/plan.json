@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 2,
-  "updated_at": "2026-12-20T09:28:28.259440Z",
-  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议；A0 完成架构规划，A1 限时试点待 Human 授权（旧 P1–P4 计划保留为历史，见 08_ROADMAP.md 映射）。",
+  "revision": 3,
+  "updated_at": "2026-12-20T09:50:46.686359Z",
+  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议。A0 架构规划已完成；A1 限时试点（A1-1…A1-5）按 Human 2026-12-20 授权执行并交付，等待审查；A2 未授权。",
   "phases": [
     {
       "id": "R0",
@@ -37,7 +37,7 @@
     {
       "id": "A1",
       "title": "A1 · 项目内核种子：MBP + 版本/变更 + 查询 + 基准（2–4 周限时）",
-      "detail": "只读 legacy 导入、schema/validator、revision/ops、L0/query、F-Bench、工程门。"
+      "detail": "A1-1 MBP Schema / Validator；A1-2 Legacy Read Adapter；A1-3 Revision / Change Set / Ops；A1-4 L0 / Query；A1-5 F-Bench。Human 已批准；限时 2–4 周。"
     },
     {
       "id": "A2",
@@ -98,7 +98,7 @@
     },
     {
       "id": "AM1",
-      "title": "AM1 · MBP schema + 只读 legacy 内核 + bench + 工程门",
+      "title": "AM1 · A1 五项验收（Schema / Legacy / Ops / Query / F-Bench）",
       "phase": "A1"
     },
     {
@@ -267,33 +267,51 @@
     },
     {
       "id": "A1-1",
-      "title": "MBP v0.1 schema + validator + legacy read adapter（去 base64 资产）",
+      "title": "A1-1 · MBP Schema / Validator",
       "milestone": "AM1",
-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+      "acceptance": "manifest/entity/relation/constraint JSON Schema 2020-12 + validator 正负测试；canonical/derived 分离；稳定 id；relations.jsonl 唯一关系权威（禁 entity.parent）；revision 规范化+确定性测试（F-01）。",
+      "depends_on": []
     },
     {
       "id": "A1-2",
-      "title": "revision / change set / ops 最小内核（propose→preview→commit→revert）",
+      "title": "A1-2 · Legacy Read Adapter",
       "milestone": "AM1",
-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+      "acceptance": "只读解析 交接包/维纳乐园_园区规格.json→MBP；保留 legacy.path/sourceSha/legacyId/对应；产差异报告（映射/丢失/歧义）；旧 JSON 字节未变（F-03）。",
+      "depends_on": [
+        "A1-1"
+      ]
     },
     {
       "id": "A1-3",
-      "title": "L0 manifest + query CLI + snapshot diff",
+      "title": "A1-3 · Revision / Change Set / Ops",
       "milestone": "AM1",
-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+      "acceptance": "最小 propose→preview→validate→commit→revert；创建/改属性/移动/改关系/非法拒绝/stale/失败不污染/revert 恢复且历史保留；原子写、approval 绑定、preview TTL/取消/一次性、最终 CAS、并发锁（F-04）。",
+      "depends_on": [
+        "A1-1",
+        "A1-2"
+      ]
     },
     {
       "id": "A1-4",
-      "title": "F-Bench v0.1 + 当前基线测量（冷/热、查询、修改、保存、内存）",
+      "title": "A1-4 · L0 / Query",
       "milestone": "AM1",
-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+      "acceptance": "summary、catalog、by id、by type、building/level/space scope 查询；limit/fields 投影；查询读取记录无 assets/ 或 derived 分析；L0 只读 manifest+l0。",
+      "depends_on": [
+        "A1-1",
+        "A1-2"
+      ]
     },
     {
       "id": "A1-5",
-      "title": "工程基座门：CI/tag/清 469 dirty（与人确认）/Mac 数据链/文档数字/TS+Vitest",
+      "title": "A1-5 · F-Bench",
       "milestone": "AM1",
-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+      "acceptance": "可重复 F-Bench：旧 JSON vs MBP 索引加载、首次可查询、局部查询、小修改提交、体积、AI 读取量、增量资产是否触及、冷热；raw JSON+环境+限制；目标不写成已达成。",
+      "depends_on": [
+        "A1-1",
+        "A1-2",
+        "A1-3",
+        "A1-4"
+      ]
     },
     {
       "id": "A2-1",

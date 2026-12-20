@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maibuild.local/schema/mbp-0.1/entity.schema.json",
+  "title": "MBP entity 0.1",
+  "description": "A semantic object. Relations (including containment/parent) live ONLY in relations.jsonl. A top-level `parent` field is forbidden (additionalProperties=false) to keep one authoritative relation source (F-01).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$" },
+    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
+    "ref": { "type": "string" },
+    "name": { "type": "string" },
+    "attrs": { "type": "object" },
+    "geometry": { "type": "object" },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position"],
+      "properties": {
+        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "rotationDeg": { "type": "number" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "role": { "type": "string" },
+          "mediaType": { "type": "string" }
+        }
+      }
+    },
+    "legacy": { "type": "object" },
+    "provenance": { "type": "array" }
+  }
+}

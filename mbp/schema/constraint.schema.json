@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maibuild.local/schema/mbp-0.1/constraint.schema.json",
+  "title": "MBP constraint 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "minLength": 1 },
+    "expr": {},
+    "attrs": { "type": "object" },
+    "hard": { "type": "boolean" }
+  }
+}

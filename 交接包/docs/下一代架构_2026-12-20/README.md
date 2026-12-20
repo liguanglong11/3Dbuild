@@ -5,6 +5,10 @@
 > 基准：`main @ 4fc0819`（= 上一轮 3DBUILD-20261220-01 的后续文档提交）；旧 Workbench 阶段记录保持可查（git / state）。
 > 目标读者：ChatGPT 独立审查 → Human 战略决策 → 后续 Harness 按 A1 验收点执行。
 
+> **2026-12-20 晚 · A1 试点已执行**（Human 批准，只授权 A1-1…A1-5）：实现和证据见
+> [`../../../mbp/docs/A1_IMPLEMENTATION_REPORT.md`](../../../mbp/docs/A1_IMPLEMENTATION_REPORT.md)。A2 未授权。
+> F-02 的统一 A1 任务定义见 [08_ROADMAP.md](08_ROADMAP.md) H3。
+
 ## 这份包回答什么
 
 | 编号 | 问题 | 文件 |
