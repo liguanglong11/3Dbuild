@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-04",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-20T10:26:40.958Z",
+  "task": {
+    "task_id": "A2-0",
+    "title": "A2-0 限时试点（Human 批准 H-08 仅限 A2-0）：MBP 内核强化 — 增量存储架构、状态缓存与局部加载、事务一致性与故障恢复（F-06/F-07）、跨语言 canonicalization（F-05）、Schema/Validator 可靠性（F-08）、真实维纳数据回归、F-Bench。A2-1/A2-2 未授权。",
+    "text_path": "state/tasks/3DBUILD-20261220-04.md",
+    "text_sha256": "a690e2246bcee486ee113ddbd409ca42f770c8523e5b7c55248780dea30e76fb"
+  },
+  "commit": "4ee5ff9ade69f1746e06a09ca9a3f42265369c5f",
+  "base_commit": "77157a6",
+  "branch": "a2-0/mbp-hardening",
+  "changed_files": [
+    {
+      "path": "mbp/README.md",
+      "status": "modified",
+      "lines": 52,
+      "bytes": 3498,
+      "sha256": "a0899cb1110b3fb63c6b2b572a1e1e23afb0d7274a26a9f6ba71ba32b6807e70"
+    },
+    {
+      "path": "mbp/bench/fbench-a2-0.mjs",
+      "status": "added",
+      "lines": 175,
+      "bytes": 14166,
+      "sha256": "338f642a1485ba7b6cdbc71a06091b657b12b0d76ce30b727d66ba46a912dcb7"
+    },
+    {
+      "path": "mbp/bench/results/a1-baseline-2026-12-20.json",
+      "status": "added",
+      "lines": 248,
+      "bytes": 6678,
+      "sha256": "f68fa4337187256cafc228e885524fec5427e54e450d59f2e572d0e4c1cb70ad"
+    },
+    {
+      "path": "mbp/bench/results/a2-0-tests-2026-12-20.tap",
+      "status": "added",
+      "lines": 305,
+      "bytes": 13163,
+      "sha256": "b910c495d3e5efffaf1f8831435c59c3b5bcfe42e89c5c8c6cb0993e960f5a49"
+    },
+    {
+      "path": "mbp/bench/results/fbench-a2-0-2026-12-20.json",
+      "status": "added",
+      "lines": 475,
+      "bytes": 11993,
+      "sha256": "f7e668facc0ae29696ad777d0ba4320581b10e03ee8409bb34a91e4e81efde24"
+    },
+    {
+      "path": "mbp/bench/results/validator-ajv-eval.txt",
+      "status": "added",
+      "lines": 13,
+      "bytes": 907,
+      "sha256": "6ae077fdee95402ae01f8e987761bda5b5bc7b3db2091db54aca28ba3dbbe3b6"
+    },
+    {
+      "path": "mbp/docs/A2-0_IMPLEMENTATION_REPORT.md",
+      "status": "added",
+      "lines": 146,
+      "bytes": 14727,
+      "sha256": "68ac2f8b2616c481161194ee31ca612f5af861fee6e3d4acb9c021e1186de1c9"
+    },
+    {
+      "path": "mbp/docs/A2-0_PREFLIGHT.md",
+      "status": "added",
+      "lines": 62,
+      "bytes": 6030,
+      "sha256": "249290538b567b921f43a04e02a667ba3c4106e674e3a666235d17e98153654a"
+    },
+    {
+      "path": "mbp/docs/CACHE_AND_LOCAL_LOAD.md",
+      "status": "added",
+      "lines": 86,
+      "bytes": 6503,
+      "sha256": "6aaaf4e2f61cbfacd1f59627d0689073e7b1dad9b4c28bfb0890a3f38e48f0d0"
+    },
+    {
+      "path": "mbp/docs/CANONICALIZATION_SPEC.md",
+      "status": "added",
+      "lines": 114,
+      "bytes": 7294,
+      "sha256": "68b438a06a2f303df3550277bbbca8e8c7f1f5dcf1bd2d0391d2841010075e48"
+    },
+    {
+      "path": "mbp/docs/REVISION_HASH_SPEC.md",
+      "status": "modified",
+      "lines": 138,
+      "bytes": 8339,
+      "sha256": "9539170dc7809602c0b7216419351ff96c3f66bdd8ac9971ae8178f6d6119b36"
+    },
+    {
+      "path": "mbp/docs/STORAGE_SHARDS.md",
+      "status": "added",
+      "lines": 120,
+      "bytes": 9642,
+      "sha256": "0f90b385e70a8c0ad443d225d5db8306c8bc9a18080f133ba5622ea487ef24dc"
+    },
+    {
+      "path": "mbp/docs/TRANSACTION_RECOVERY.md",
+      "status": "added",
+      "lines": 130,
+      "bytes": 10418,
+      "sha256": "a5e36efb71125e406987a1f43913efbd8ba2f5978a3b52f71b98cb134e8d325f"
+    },
+    {
+      "path": "mbp/docs/TRANSACTION_SAFETY.md",
+      "status": "modified",
+      "lines": 89,
+      "bytes": 7498,
+      "sha256": "5ff5d010caa055334240fbf31bf2e58f3311226b0c4ff2f1fb555a3697ab5763"
+    },
+    {
+      "path": "mbp/docs/VALIDATOR_SUPPORT.md",
+      "status": "added",
+      "lines": 71,
+      "bytes": 5159,
+      "sha256": "43e2951fe0ef6612040f12ff61929c447b1cef91fd2e1f3cd4ae2b316a885c3a"
+    },
+    {
+      "path": "mbp/schema/manifest.schema.json",
+      "status": "modified",
+      "lines": 101,
+      "bytes": 2405,
+      "sha256": "58acf4e4ebf52a7506e470e0752818fb8acdc7ce7d0b5f0914feac203471405d"
+    },
+    {
+      "path": "mbp/src/canonical.mjs",
+      "status": "modified",
+      "lines": 180,
+      "bytes": 6994,
+      "sha256": "c1f2c56593a0ce8e82fc58f740ad2a31b2ce6cdfdb9e412fd3f8653730369281"
+    },
+    {
+      "path": "mbp/src/cli.mjs",
+      "status": "modified",
+      "lines": 78,
+      "bytes": 4090,
+      "sha256": "d7335255856d6d2e6bcd8075e64dbc0cea0b293a3a4ed48c9c5cd7f78b7793f6"
+    },
+    {
+      "path": "mbp/src/legacy-vena.mjs",
+      "status": "modified",
+      "lines": 251,
+      "bytes": 14048,
+      "sha256": "da849e7c9ab600bd017c59bc23c8776de32f7d5fc0f8a76ebe2fce7e537796a0"
+    },
+    {
+      "path": "mbp/src/ops.mjs",
+      "status": "modified",
+      "lines": 613,
+      "bytes": 33539,
+      "sha256": "74c1570167e56e5f09df55b83fbe65e5f6453394caf0ce6255743ff5d9f6f996"
+    },
+    {
+      "path": "mbp/src/query.mjs",
+      "status": "modified",
+      "lines": 156,
+      "bytes": 6754,
+      "sha256": "58ea19bada143824057cad7bf9d2ba6fc789264e405383834d2b253dd4dccfc5"
+    },
+    {
+      "path": "mbp/src/store.mjs",
+      "status": "modified",
+      "lines": 538,
+      "bytes": 24949,
+      "sha256": "d749dca72fc3df10a370306066ed96173aebc36150ef9fa0d94bc5c4f901fe93"
+    },
+    {
+      "path": "mbp/src/validate.mjs",
+      "status": "modified",
+      "lines": 193,
+      "bytes": 9504,
+      "sha256": "305657390600e544e8ba742579a66ddd10a2726faba91c0c81c762890b6922c9"
+    },
+    {
+      "path": "mbp/test/03_legacy_adapter.test.mjs",
+      "status": "modified",
+      "lines": 90,
+      "bytes": 4485,
+      "sha256": "e5baf2458fc8816ea25b769693a7b19adfd38289d20cc141403b949f0f03af54"
+    },
+    {
+      "path": "mbp/test/05_query_l0.test.mjs",
+      "status": "modified",
+      "lines": 75,
+      "bytes": 3867,
+      "sha256": "6252cc6c140cadd2e744427b61b56308a057fbe1626ce2ce3dbf833704962510"
+    },
+    {
+      "path": "mbp/test/07_canonicalization.test.mjs",
+      "status": "added",
+      "lines": 67,
+      "bytes": 3572,
+      "sha256": "ebe2ee21f70383b5c5f11ff5a67ac2f89a6f4d3146ec31edfdec883f641e6558"
+    },
+    {
+      "path": "mbp/test/08_validator_keywords.test.mjs",
+      "status": "added",
+      "lines": 55,
+      "bytes": 2942,
+      "sha256": "23463f0f825f0d4602206e940583a696361b7eb96dc05e14546093016c9c1933"
+    },
+    {
+      "path": "mbp/test/09_sharded_storage.test.mjs",
+      "status": "added",
+      "lines": 112,
+      "bytes": 5518,
+      "sha256": "ea979787f5d603dcfd7abbc05757012b9f67d5f0854662463ee289139f119cb1"
+    },
+    {
+      "path": "mbp/test/10_cache_consistency.test.mjs",
+      "status": "added",
+      "lines": 68,
+      "bytes": 3344,
+      "sha256": "46172f627ffa7929ebc78ef8f0ce3ef342f5ac438d2a2ab3dc161eae571e3417"
+    },
+    {
+      "path": "mbp/test/11_transaction_recovery.test.mjs",
+      "status": "added",
+      "lines": 183,
+      "bytes": 12100,
+      "sha256": "c696d27cac4f78a333ae14745c49de4da1096401ef6b4ba532e858aeb52e10d1"
+    },
+    {
+      "path": "mbp/test/12_diskfull_recovery.test.mjs",
+      "status": "added",
+      "lines": 32,
+      "bytes": 2044,
+      "sha256": "ac8a9f0dc3aef180e1e655e281a6593a7fdb798e78d1f6387e5ac8ab0716b23c"
+    },
+    {
+      "path": "mbp/test/13_unresolved.test.mjs",
+      "status": "added",
+      "lines": 49,
+      "bytes": 2831,
+      "sha256": "bc647e295a27ff1edc9b752a7e8538dc48ec7cd9006e1aca96f5c5353dd89229"
+    },
+    {
+      "path": "mbp/test/commit-crash-child.mjs",
+      "status": "added",
+      "lines": 9,
+      "bytes": 540,
+      "sha256": "8e7eef181c616efd4d5a540c45f8546d9e987513f5cdeb5dce61d7150d6069a6"
+    },
+    {
+      "path": "mbp/test/fixtures/canonical-vectors.json",
+      "status": "added",
+      "lines": 73,
+      "bytes": 1005,
+      "sha256": "a63f9972f23e9c1207d76ff840e192852f68d2dfd8b3c531fb4cc9d22ac15a9c"
+    },
+    {
+      "path": "mbp/test/preview-child.mjs",
+      "status": "added",
+      "lines": 13,
+      "bytes": 723,
+      "sha256": "be25faa144f82f56422f3920e5ef184a03d87d95e0e7105db015f7a5f6142069"
+    },
+    {
+      "path": "mbp/tools/mbp_canon.py",
+      "status": "added",
+      "lines": 90,
+      "bytes": 3327,
+      "sha256": "11bd4b5b8798c4ae36e391811c58615182e9f3c4715ed83137c2cde31aa07ed0"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 193,
+      "bytes": 9210,
+      "sha256": "dd0f8791eb174efd346bc438187fa00ec3d547889f59d96511ae0f7ea0c3e18c"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 19,
+      "bytes": 5802,
+      "sha256": "6341bff91789ca3ddc08c6ebc8367a995a0769962b99dfd27a416bbefdf5cfc3"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "modified",
+      "lines": 4,
+      "bytes": 4310,
+      "sha256": "e1e41418488892aac87821ee4b3eaebbb6eceb999cca96ac2feaeef875947a2f"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 469,
+      "bytes": 17701,
+      "sha256": "7bd3a663b5fd2aee47b437ee6651699ec7c7842c0aee8de34d86534755de4edc"
+    }
+  ],
+  "plan_changes": [
+    "2026-12-20 A2-0：新增 A2-0 阶段/AM2-0 与 A2-0-1..6；plan r4、current r8(preflight) → plan r5、current r9(final)。",
+    "A2-0-1..6 all completed 并附 task_evidence。F-05..F-08 finding status open→addressed（evidence_refs），未关闭（await ChatGPT/Human review）。",
+    "decisions: H-09 = Human 接受 A1 + 批准 H-08 仅限 A2-0（confirmed）；H-08 移出 open_decision_ids。"
+  ],
+  "question": "请独立审查 MAIBuild A2-0（仅 MBP 内核强化，固定交付 ad259af 之后 758e97a+4ee5ff9）：1) 是否严格只做 A2-0，未启动 A2-1/A2-2、未动 469 dirty/旧 JSON/viewer？2) 分片存储是否真正让单实体小改只写 1 个 shard（760,591→65,243 B），同时保持 A1 revision 与 A1 single 包兼容？3) 缓存/多进程失效/局部读/全量 verify 的证据是否足以支持“cache 不是权威”？4) F-06/F-07 的状态机+锁+journal+recover 语义是否有漏洞？kill -9/EFBIG/UNRESOLVED 的实测范围与残限是否被诚实披露？5) F-05（code point 排序、跨语言）与 F-08（未知关键字报错）是否解决？6) F-Bench 中 QueryIndex 首次加载回退（+14.5%）与 commit 112ms/写 65KB 的结果应如何解读；是否建议接受 A2-0 / 授权下一阶段？",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261220-04/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261220-04/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261220-04/L3.json"
+  },
+  "report_sha256": {
+    "L1": "5db2c62dd1d20ed443bf58835ebca1e43866232365e1314a4b13e2cf4fed5c29",
+    "L2": "8c2f2e1337adf346aacaa278821de6cec2673af72f8332a4d36b688b8326df5e",
+    "L3": "ca7174c8f39555811a86bcfac334f4d1d2bb4785c78235219244f7f8d9d8502d"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-20261220-04/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "57396731b862ec4506aa4766f37b0835ac6259f0f6d1d259745b57e73576bbf4"
+}
