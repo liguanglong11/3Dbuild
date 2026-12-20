@@ -1,0 +1,29 @@
+{
+  "schema": "a3-3-research-index/1",
+  "round": "3DBUILD-20261221-03",
+  "baseMain": "5fb04fa6b24cd29fa59d1ebbc0d8f8484849ae67",
+  "capabilityCount": 33,
+  "capabilityStatus": {
+    "部分具备": 8,
+    "缺失": 18,
+    "仅实验验证": 7
+  },
+  "capabilityPriority": {
+    "P0": 11,
+    "P1": 12,
+    "P2": 9,
+    "P3": 1
+  },
+  "methods": 10,
+  "sources": 26,
+  "benchmarkTasks": 12,
+  "evalDimensions": 16,
+  "decisions": {
+    "evidence_ready_recommendation": 7,
+    "human_choice": 5,
+    "needs_real_data": 3,
+    "needs_professional_confirmation": 3,
+    "unknown_cannot_judge": 2
+  },
+  "status": "SELF_REVIEW_PASS (research/architecture only); development NOT_AUTHORIZED"
+}

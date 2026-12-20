@@ -1,0 +1,665 @@
+{
+  "schema": "a3-3-capability-matrix/1",
+  "generated_at": "2026-12-21",
+  "method": "Evidence from main + A3-2-T2 branch and A3-1S/T1 docs. Primary statuses use requested vocabulary. \"Also requires\" adds necessary non-status constraints.",
+  "statusValues": [
+    "已具备",
+    "部分具备",
+    "仅实验验证",
+    "缺失",
+    "需要外部工具",
+    "需要真实项目数据",
+    "需要专业人员确认"
+  ],
+  "capabilities": [
+    {
+      "id": "C01",
+      "capability": "需求理解",
+      "status": "部分具备",
+      "evidence": "A3-2 requirements 61项 (HUMAN6/SOURCE2/PROPOSED17/UNKNOWN36); T2从冻结brief手工结构化request；change-request.mjs只识别experience工位+2一个模式",
+      "gap": "无通用需求澄清/冲突消解/优先级访谈；自然语言到结构化仅有1个确定性模式；无要求版本与商业目标链接",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "把需求台账/冲突检查/未确认问题生成接入Agent，输出带状态/来源/owner的DesignRequirement；保留Human确认门",
+      "dependency": "需求访谈数据、领域词典",
+      "risk": "容易把PROPOSED当confirmed；需求漂移",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    },
+    {
+      "id": "C02",
+      "capability": "建筑和空间语义",
+      "status": "部分具备",
+      "evidence": "A3-1S design_meta/program/zone/constraint/metric; MBP spaces/openings; T2 25 checks use space rectangles",
+      "gap": "仅轴对齐矩形、5标准功能、无墙厚/柱/楼板/房间拓扑/空间类型；A3-1S设计schema不是通用建筑本体",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心（外部几何可配合）",
+      "nextAction": "扩展Domain Semantic Model，支持一般多边形、楼层/邻接/洞口/空间类型；不要先造全BIM本体",
+      "dependency": "真实建筑/结构/测绘数据",
+      "risk": "几何语义与设计意图混淆；过度建本体",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    },
+    {
+      "id": "C03",
+      "capability": "商业空间规划",
+      "status": "缺失",
+      "evidence": "A3-3只有research proposal；A3-2商业需求仍UNKNOWN/PROPOSED；T2 B1 brief仅测试假设",
+      "gap": "无定位/业态组合/目标客群/顾客旅程/商业适配模型，不能判断“适合经营什么”",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心（商业知识）+外部运营数据",
+      "nextAction": "建立Commercial Space Intelligence方法包/商业假设记录，与几何指标分开；先做假设性商业fit评估而非预测",
+      "dependency": "真实经营/POS/客流/租约数据",
+      "risk": "伪因果/漂亮效果图当商业价值",
+      "alsoNeeds": [],
+      "statusTags": [
+        "缺失"
+      ]
+    },
+    {
+      "id": "C04",
+      "capability": "设计知识和方法",
+      "status": "缺失",
+      "evidence": "产品内只有代码规则/25 checks；没有DesignMethod/知识分类/适用条件/证据等级/版本",
+      "gap": "无结构化专业知识库，不能把大师思想/行业经验变成可执行方法；没有失效/地区/来源",
+      "impact": "很高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "先建可执行DesignMethod schema+知识证据台账+10个验证方法（本报告C）；知识需可检索、可执行、可评估；不要静态PDF堆",
+      "dependency": "专家参与、标准文本许可",
+      "risk": "知识库死文档/过期/把观点当法规",
+      "alsoNeeds": [],
+      "statusTags": [
+        "缺失"
+      ]
+    },
+    {
+      "id": "C05",
+      "capability": "设计策略生成",
+      "status": "仅实验验证",
+      "evidence": "T2 solver only enumerates program↔space assignments and weighted objective for B1; 3 feasible,2 chosen",
+      "gap": "没有多策略生成（体验/经营/成本/可持续目标冲突）、没有设计论证/取舍解释，只有面积目标最大化",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心（求解器可外部）",
+      "nextAction": "建立DesignIntent→策略组合→方案树；分别输出可比较策略与权衡；让方法/评价可回溯",
+      "dependency": "方法库、领域权重、更多测试任务",
+      "risk": "加权自评/单一目标过拟合",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C06",
+      "capability": "空间布局",
+      "status": "仅实验验证",
+      "evidence": "T2 14 assignments→11 rejected with reasons→3 feasible→A/B; 34 furniture each; 25checks A11/0/2/11/1 B10/0/3/11/1",
+      "gap": "仅B1矩形、同深度x向切分、固定kits/容量最低值；不能任意多边形/多楼层/多房间/朝向；CP-SAT未实际比较",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "协同：MAIBuild约束/评价核心 +外部CP-SAT候选",
+      "nextAction": "先固定方法验证：CP-SAT vs enumeration on same small instances；扩展多房间/形状/旋转；输出infeasible proof/tradeoffs",
+      "dependency": "几何数据、任务基准、安装依赖",
+      "risk": "求解器锁定、性能、无解解释不够",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C07",
+      "capability": "几何建模",
+      "status": "缺失",
+      "evidence": "MBP支持rect/polygon geometry fields但无实体建模/Solid ops；T2/A3-1S不改墙/门；现有Viewer用旧规格mesh",
+      "gap": "不能创建/编辑墙、楼板、开洞、楼梯、曲面、精确构件；没有B-Rep/布尔/网格模型",
+      "impact": "很高",
+      "priority": "P2",
+      "ownership": "外部可替换几何内核 + MAIBuild语义适配",
+      "nextAction": "当真实任务需要墙/开口/构件时，做适配层比较 Manifold/OCCT/Blender；内部保持语义/版本；不要先自研完整内核",
+      "dependency": "真实几何需求、许可/性能验证",
+      "risk": "把外部CAD当truth；GPl/LGPL合规；格式/单位/坐标",
+      "alsoNeeds": [],
+      "statusTags": [
+        "缺失"
+      ]
+    },
+    {
+      "id": "C08",
+      "capability": "参数化建模",
+      "status": "缺失",
+      "evidence": "T2 zones are rectangles; system uses fixed numeric coordinates; no constraint graph/parametric families",
+      "gap": "无参数族、关联约束、变体生成和几何/参数联动；无法用“宽+2m”传播到家具/净宽/成本",
+      "impact": "中高",
+      "priority": "P2",
+      "ownership": "MAIBuild核心（参数模型）+外部几何/求解",
+      "nextAction": "把参数作为一等数据(parameter/intent)，保留约束/依赖/版本；先2D参数化+影响传播，再3D",
+      "dependency": "稳定几何内核/用户需求",
+      "risk": "过度复杂节点图/重蹈Grasshopper式人工界面",
+      "alsoNeeds": [],
+      "statusTags": [
+        "缺失"
+      ]
+    },
+    {
+      "id": "C09",
+      "capability": "结构和工程分析",
+      "status": "缺失",
+      "evidence": "A3-2 site gaps: no wall/slab/column/beam/结构; T2仅几何检查;无MEP",
+      "gap": "不能判断承重/荷载/挠度/结构可行性；没有结构工程师复核",
+      "impact": "极高",
+      "priority": "P2",
+      "ownership": "需要外部工具+专业人员确认",
+      "nextAction": "结构数据先测量/入库；求解仅预检/筛查，必须由注册工程师签字；不把LLM输出当结构证明",
+      "dependency": "结构图/现场实测、专业软件/工程师",
+      "risk": "安全责任/伪合规/错误边界",
+      "alsoNeeds": [
+        "需要外部工具",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要外部工具",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ]
+    },
+    {
+      "id": "C10",
+      "capability": "建筑物理（热湿/采光/声/能耗/通风）",
+      "status": "缺失",
+      "evidence": "无 location/orientation/window/thermal 数据；T1/A3 inventory仅旧规格照片推定；无模拟器融合",
+      "gap": "无法评估热舒适/自然采光/声学/能耗/通风；不能以经验代替模拟",
+      "impact": "高",
+      "priority": "P2",
+      "ownership": "外部专业模拟工具 + MAIBuild证据衔接",
+      "nextAction": "先做输入数据清单和简化预检(需标注非设计证明)；采光/热舒适等用标准/模拟工具，专业确认",
+      "dependency": "ISO/ASHRAE/EN标准,气候数据,模拟器",
+      "risk": "标准版本/地区差异,软件许可/精度",
+      "alsoNeeds": [
+        "需要外部工具",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要外部工具",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ]
+    },
+    {
+      "id": "C11",
+      "capability": "人因与人体工程学",
+      "status": "缺失",
+      "evidence": "T2 capacity counting只用椅子权重等/入口1m；无人口/人体尺度/无障碍模型",
+      "gap": "不能评价儿童/轮椅/老年人/乘员舒适/可达/人体尺度；不能宣称universal design",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心（人体工学规则）+专业人员",
+      "nextAction": "建立按人群/地区/任务的人因profile，可调而非绝对；路线/净宽/操作高度/座椅参数与验证",
+      "dependency": "人因研究/标准/用户研究",
+      "risk": "标准体系各异/假精确/忽略不同身体",
+      "alsoNeeds": [
+        "需要专业人员确认"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要专业人员确认"
+      ]
+    },
+    {
+      "id": "C12",
+      "capability": "客流与空间行为",
+      "status": "缺失",
+      "evidence": "无真实客流量/停留/转化；T2仅栅格路线/间隙门洞",
+      "gap": "不能预测实际客流/拥堵/转化；不能把几何可达当行为预测",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "外部数据/仿真 + MAIBuild方法",
+      "nextAction": "与真实运营数据/客流计数/眼动/追踪试验合作；先假设台账，后用数据验证；区分design analysis vs forecast",
+      "dependency": "现场传感器/观察/隐私合规",
+      "risk": "因果过度推断、样本偏差",
+      "alsoNeeds": [
+        "需要真实项目数据",
+        "需要外部工具"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要真实项目数据",
+        "需要外部工具"
+      ]
+    },
+    {
+      "id": "C13",
+      "capability": "家具和设备布置",
+      "status": "仅实验验证",
+      "evidence": "T2 fixed家具kits：experience4桌8椅,lightfood3桌12座,retail 2展示柜+3书架,welcome2长椅；capacity met",
+      "gap": "设备清单缺失；无自动选型/品牌/型号/参数；固定排版不是优化；无实际安装/检修/服务净距",
+      "impact": "中高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心（约束/评价）+外部资产库",
+      "nextAction": "把 equipment catalog/规格/服务净距/接口纳入；布局器比较；人机工效和场景包可扩展",
+      "dependency": "设备规格、供应商价/数据、真实房间净距",
+      "risk": "设备口径/可采购性/数据来源",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C14",
+      "capability": "材料和构造",
+      "status": "缺失",
+      "evidence": "T2 attr only颜色; no material spec/厚度/拼接/节点/防火等级",
+      "gap": "不能构建可实施构造/材料性能/耐久/维护/碳排；不能做施工图",
+      "impact": "高",
+      "priority": "P2",
+      "ownership": "外部BIM/建材数据 + MAIBuild知识/证据",
+      "nextAction": "当项目有实体构造需求时做材料/构造数据模型；先材料选用与性能预检，不虚构无来源",
+      "dependency": "材料库/厂商EIR/标准",
+      "risk": "greenwash/采购与性能不实",
+      "alsoNeeds": [
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ]
+    },
+    {
+      "id": "C15",
+      "capability": "2D/3D可视化",
+      "status": "仅实验验证",
+      "evidence": "T2 main报告不含3D但branch existing three.js HTML 6.4MB×3+HUD/zone; 2D SVG; revision synced; no browser pixel test",
+      "gap": "没有高保真渲染/实时协同/自动截图/视口/材质/照明；3D由legacy legacy spec转换而非一般场景；viewer不是设计真值",
+      "impact": "中高",
+      "priority": "P1",
+      "ownership": "外部渲染/现有Viewer，MAIBuild语义/证据",
+      "nextAction": "建立通用2D/3D state-adapter + preview contract/version; add auto screenshot/屏幕/无障碍标签；保留视觉不替代验证",
+      "dependency": "通用几何/渲染；无浏览器自动化授权仍缺",
+      "risk": "视觉代替专业验证；渲染不可复现/体积大",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C16",
+      "capability": "BIM / IFC",
+      "status": "缺失",
+      "evidence": "MBP proprietary JSON schema; no IFC import/export; A3-1S has no IFC; 0 walls/structure",
+      "gap": "不能与BIM/行业ISV交换；没有构件级BIM data，IFC映射缺语义",
+      "impact": "中高",
+      "priority": "P3",
+      "ownership": "外部IfcOpenShell/web-ifc适配；IFC只是交换边界",
+      "nextAction": "当有用户/项目要求时做export/import adapter + ID/单位/坐标/provenance mapping；不要用IFC取代MBP truth",
+      "dependency": "IFC4.3/ISO16739、真实BIM数据、许可",
+      "risk": "很早投入重型BIM/几何；数据损失",
+      "alsoNeeds": [
+        "需要外部工具",
+        "需要真实项目数据"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要外部工具",
+        "需要真实项目数据"
+      ]
+    },
+    {
+      "id": "C17",
+      "capability": "数量和成本",
+      "status": "仅实验验证",
+      "evidence": "T2 cost from state counts×asset_registry reference price; 5types, unpriced0; A/B23000–58000,A-v2 23600–59600 CNY; budget UNKNOWN",
+      "gap": "仅家具/软装参考，不含施工人工/材料/机电/税费/运输/设备；价表日期未知、无供应商报价；不能做真实预算",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心（计量/成本规则）+外部价格/造价数据",
+      "nextAction": "建立数量/cost ledger(价格等级/日期/地区/来源/版本)，设备/施工/运营分scope；固定量算公式；不做total无依据",
+      "dependency": "地区造价库/供应商报价/预算",
+      "risk": "把家具估算包装成工程预算；缺价当0",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C18",
+      "capability": "施工与可实施性",
+      "status": "缺失",
+      "evidence": "A3-2：无MEP/结构/现场实测/许可；T2 conceptual only, no construction drawings",
+      "gap": "不能判断施工性/工法/工序/现场条件/审批；不能交付施工图",
+      "impact": "高",
+      "priority": "P2",
+      "ownership": "外部专业/施工/审批",
+      "nextAction": "只在有真实资料/专业顾问时做施工可行性研究；先做constructability risk register，不做施工图",
+      "dependency": "承包商/结构/MEP/审批",
+      "risk": "责任/安全/计划不可靠",
+      "alsoNeeds": [
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ]
+    },
+    {
+      "id": "C19",
+      "capability": "设计评价",
+      "status": "部分具备",
+      "evidence": "T2 25 checks+rubric自评89；A3-2 8能力验收框架；但全是Harness自评且单一B1",
+      "gap": "缺少独立专业评审/多领域benchmark/用户与运营验证；现有评价指标（面积/容量/路线）仅是子集；无inter-rater reliability",
+      "impact": "极高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心（评价/证据）+独立评审",
+      "nextAction": "采用本报告H的分层评价：客观checks→盲评→专业→用户→运营；自评只作开发诊断；固定rubric防改",
+      "dependency": "benchmark任务/专业评审/真实运营数据",
+      "risk": "自评自负/标准迎合/过拟合B1",
+      "alsoNeeds": [
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ],
+      "statusTags": [
+        "部分具备",
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ]
+    },
+    {
+      "id": "C20",
+      "capability": "方案迭代",
+      "status": "仅实验验证",
+      "evidence": "T2 A→A-v2 natural language +2 workstations=7ops, rollback exact; change request parser one pattern",
+      "gap": "仅增加椅子；没有通用自然语言编辑、约束放松、迭代搜索/回溯；没有成本/质量收敛保障",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心（intent/change/decision）",
+      "nextAction": "建立structured change request/conflict explanation/sensitivity;保留versions/diff/undo;不用LLM直接改canonical",
+      "dependency": "多样用户反馈/任务benchmark",
+      "risk": "误改/无法解释/版本混淆",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C21",
+      "capability": "Agent API",
+      "status": "仅实验验证",
+      "evidence": "T2 AgentToolchain 18类方法、22 e2e calls all successful、E_STALE/E_VALIDATION hints; process-internal temp project only",
+      "gap": "未产品化网络/认证/权限；无MCP/外部Agent; API临时命名与schema；approval仅实验evaluator",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "把DesignIntent→validate→commit interface正式化；命名/权限/审计/错误contract；先本地CLI/agent harness，不急着MCP",
+      "dependency": "产品需求、安全/身份/审计",
+      "risk": "过早服务化/抽象错；API不稳定",
+      "alsoNeeds": [],
+      "statusTags": [
+        "仅实验验证"
+      ]
+    },
+    {
+      "id": "C22",
+      "capability": "工具调度",
+      "status": "部分具备",
+      "evidence": "T2 chain manually scripted: solve→compile→propose→validate→cost→preview; 22 calls; no general planner/registry",
+      "gap": "无动态工具发现、能力/成本/权限/版本注册、重试/fallback；Agent还不能自主选工具和预算",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "Capability gateway + typed tool manifest (inputs/outputs/units/cost/latency/status/permission); plan-execute-observe loop with budgets",
+      "dependency": "多工具/多模型/sandbox",
+      "risk": "工具调用爆炸/上下文成本/权限边界",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    },
+    {
+      "id": "C23",
+      "capability": "外部软件集成",
+      "status": "缺失",
+      "evidence": "T2 only existing viewer adapter; no Blender/SketchUp/Rhino/Revit/Archicad API actual integration; A3-2-T1 research only",
+      "gap": "不能从外部CAD/BIM取真实项目数据或调用成熟几何/模拟；无适配器契约/许可处理",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "外部工具 via adapters",
+      "nextAction": "先选1–2个具体场景做adapter spike（如IFC import/export或Blender headless render）；代理API/CLI优先；ComputerUse仅fallback；注册license/版本",
+      "dependency": "授权/安装/许可/本地环境",
+      "risk": "自研重造轮子/供应商锁定/许可风险",
+      "alsoNeeds": [
+        "需要外部工具"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要外部工具"
+      ]
+    },
+    {
+      "id": "C24",
+      "capability": "数据管理",
+      "status": "部分具备",
+      "evidence": "MBP 1583 entities/1657 relations/2 assets; source sha; sharded store; A1–A2-0 tests; T2 run on copies; no full real survey",
+      "gap": "缺少现场数据/多模态数据模型、一般工程资料/语义单位/置信度；数据准入和缺失登记已有部分；MBP主要服务legacy结构",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "统一DataAsset/Provenance模型：fact/assumption/measurement/synthetic，units/CRS/date/confidence; 采用zero/first-class missing; 不把image当measurement",
+      "dependency": "数据来源/测绘/法务",
+      "risk": "来源混淆/无法复算/隐私",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    },
+    {
+      "id": "C25",
+      "capability": "版本、事务和回滚",
+      "status": "部分具备",
+      "evidence": "A1/A2-0: propose/preview/approve/commit/revert/journal/lock/CAS/recovery; T2 uses real MBP transactions; A→A-v2 rollback exact; 5/5 benchmark",
+      "gap": "设计级试验性dirty branch; 无正式main集成/多用户协作；设计变更语义与设计评价/证据未绑定完整",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "保持MBP事务底座；把Decision/Evidence/Evaluation挂到changeset/revision；design history view; 不重写核心",
+      "dependency": "产品整合/协作",
+      "risk": "把暂时实验直接合main；回滚不一致",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    },
+    {
+      "id": "C26",
+      "capability": "证据、来源和可信度管理",
+      "status": "部分具备",
+      "evidence": "F08强制6证据字段（legacy provenance）；A3-2状态4类/缺口4级；T2 validation5状态；MBP provenance",
+      "gap": "没有通用Evidence Graph/来源评级/时效/地区/争议/多源交叉验证；知识/方法/成本/商业预测各自证据等级不统一",
+      "impact": "极高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "建立EvidenceRecord: source,date,version,region,method,evidenceGrade,applicability,conflict,review;使用于knowledge/method/eval/cost; impossible unknown->flag; support recheck expiry",
+      "dependency": "专家curation/法规数据",
+      "risk": "伪权威/过期/不可组合",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    },
+    {
+      "id": "C27",
+      "capability": "现场调查/数据采集",
+      "status": "缺失",
+      "evidence": "A3-2 site gaps 30: 16 MISSING,6 PARTIAL; 12JPG/DWG not repo calibrated; no survey; no actual structure/MEP",
+      "gap": "不能做真实设计/合规/采购；只能问题清单和假设",
+      "impact": "极高",
+      "priority": "P0",
+      "ownership": "外部现场/专业人员 + MAIBuild采集模板",
+      "nextAction": "提供结构化现场采集模板与证据绑定(的照片/激光/测量/日期); 验证/人工确认后进入MBP; keep PROPOSED vs measured",
+      "dependency": "现场访问/传感器/承包商",
+      "risk": "伪造测量/缺失导致误判",
+      "alsoNeeds": [
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ]
+    },
+    {
+      "id": "C28",
+      "capability": "多领域/多场景泛化",
+      "status": "缺失",
+      "evidence": "A3-1S/T2 only B1 1F rainforest concept with fixed矩形/5程序/1 floor",
+      "gap": "没有住宅/餐饮/办公/景观/多楼层/改造等域包；没有可复用的方法/评估矩阵",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "MAIBuild核心 + 域专家",
+      "nextAction": "先为2域做最小DomainPack (方法+语义+验收)，再扩展；不追求全面覆盖",
+      "dependency": "领域专家/真实brief/数据",
+      "risk": "过拟合B1/通用本体膨胀",
+      "alsoNeeds": [],
+      "statusTags": [
+        "缺失"
+      ]
+    },
+    {
+      "id": "C29",
+      "capability": "任务规划/多Agent协作",
+      "status": "缺失",
+      "evidence": "T2 runs sequential e2e script; blind designer is subagent but no product task planner",
+      "gap": "无任务分解/长时规划/监督/预算/并行/失败恢复/agent handoff；prompt/context治理没有系统化",
+      "impact": "中高",
+      "priority": "P2",
+      "ownership": "MAIBuild核心（编排）",
+      "nextAction": "Design Run manifest + planner/executor/verifier loop, budget, checkpoints, rollback; multi-agent only when measurable",
+      "dependency": "模型/任务benchmark",
+      "risk": "agent snowflake/膨胀/不可控",
+      "alsoNeeds": [],
+      "statusTags": [
+        "缺失"
+      ]
+    },
+    {
+      "id": "C30",
+      "capability": "无障碍、通用设计与安全法规",
+      "status": "缺失",
+      "evidence": "A3-2 site gaps; no current building code library; T2 route rule only a test rule. No fire/egress/accessibility input",
+      "gap": "无法做实际合规或通用设计；不能把1.2m测试规则称无障碍标准",
+      "impact": "极高",
+      "priority": "P2",
+      "ownership": "需要专业人员/地区规范 + 外部工具",
+      "nextAction": "先建立地区/项目要求的适用性矩阵；由专业人员确认；做预检/issue list, 不做certification",
+      "dependency": "地区法规/专业人士",
+      "risk": "跨地区误用；假合规",
+      "alsoNeeds": [
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要专业人员确认",
+        "需要真实项目数据"
+      ]
+    },
+    {
+      "id": "C31",
+      "capability": "商业经济与运营数据",
+      "status": "缺失",
+      "evidence": "A3-3 research only; no POS/客流/租金/人力/合同/ROI data; T2 cost furniture only",
+      "gap": "不能预测经营收入/回本/坪效，不能证明设计提升商业结果；只能设计假设/测试",
+      "impact": "高",
+      "priority": "P1",
+      "ownership": "外部运营数据/研究 + MAIBuild分析",
+      "nextAction": "建立Business Hypothesis/Outcome measurement计划；不要用设计自评当收益；规划POE/试点A-B with measured KPIs",
+      "dependency": "店面运营/客流/财务",
+      "risk": "因果推断/数据隐私/不可比",
+      "alsoNeeds": [
+        "需要真实项目数据"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要真实项目数据"
+      ]
+    },
+    {
+      "id": "C32",
+      "capability": "可持续、碳与环境性能",
+      "status": "缺失",
+      "evidence": "无材料/能耗/寿命/碳排数据; T2 no sustainability checks; site climate absent",
+      "gap": "不能评估隐含碳/运行碳/耐久/环境舒适；只能列为目标/数据需求",
+      "impact": "中高",
+      "priority": "P2",
+      "ownership": "外部工具/标准 + MAIBuild证据",
+      "nextAction": "later: material EPD/carbon, energy simulation(LCA) adapters; do not greenwash; define reportable metrics and data maturity",
+      "dependency": "EPD/气候/能耗/标准",
+      "risk": "缺数据/区域差异/供应商数据",
+      "alsoNeeds": [
+        "需要外部工具",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ],
+      "statusTags": [
+        "缺失",
+        "需要外部工具",
+        "需要真实项目数据",
+        "需要专业人员确认"
+      ]
+    },
+    {
+      "id": "C33",
+      "capability": "项目治理/责任与审计",
+      "status": "部分具备",
+      "evidence": "MBP transactions/provenance/approval; T2 approver explicit; no product auth/roles/audit trail for professional sign-off",
+      "gap": "职责/责任人/资质/审查签名/决策问责未进入模型；内部approval实验不等于专业签章",
+      "impact": "高",
+      "priority": "P0",
+      "ownership": "MAIBuild核心",
+      "nextAction": "define who can approve what, professional role, named reviewer, evidence attachments; decision record with rejected alternatives; no auto approval of safety/commercial",
+      "dependency": "法务/专业责任流程",
+      "risk": "责任不清/签名滥用",
+      "alsoNeeds": [],
+      "statusTags": [
+        "部分具备"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "byStatus": {
+      "部分具备": 8,
+      "缺失": 18,
+      "仅实验验证": 7
+    },
+    "byPriority": {
+      "P0": 11,
+      "P1": 12,
+      "P2": 9,
+      "P3": 1
+    },
+    "withAlsoNeeds": 13,
+    "byTag": {
+      "部分具备": 8,
+      "缺失": 18,
+      "仅实验验证": 7,
+      "需要外部工具": 6,
+      "需要真实项目数据": 11,
+      "需要专业人员确认": 9
+    }
+  }
+}

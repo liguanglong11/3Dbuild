@@ -1,0 +1,283 @@
+{
+  "schema": "a3-3-research-sources/1",
+  "generated_at": "2026-12-21",
+  "access_date": "2026-12-21",
+  "grades": {
+    "A": "法规/标准/官方规范文档（context-specific）",
+    "B": "官方技术文档/学术/行业机构（未在本项目实测）",
+    "C": "厂商宣传/专业实践二手",
+    "D": "经验/未验证假设"
+  },
+  "sources": [
+    {
+      "id": "S-01",
+      "title": "buildingSMART — IFC Schema Specifications (IFC 4.3.2.0, ISO 16739-1:2024)",
+      "publisher": "buildingSMART International",
+      "url": "https://technical.buildingsmart.org/standards/ifc/ifc-schema-specifications/",
+      "dateOrVersion": "IFC 4.3.2.0 / ISO 16739-1:2024 (published 2024-04)",
+      "accessed": "2026-12-21",
+      "usedFor": "IFC版本/开放标准定位",
+      "grade": "A",
+      "limits": "未实际安装或导出；仅标准/版本信息"
+    },
+    {
+      "id": "S-02",
+      "title": "Industry Foundation Classes (IFC) — buildingSMART overview",
+      "publisher": "buildingSMART International",
+      "url": "https://www.buildingsmart.org/standards/bsi-standards/industry-foundation-classes/",
+      "accessed": "2026-12-21",
+      "usedFor": "IFC是开放全球标准、ISO 16739",
+      "grade": "A",
+      "limits": "厂商/标准组织自我描述；未做数据交换实验"
+    },
+    {
+      "id": "S-03",
+      "title": "ISO 7730:2025 Ergonomics of the thermal environment — PMV/PPD",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/standard/85803.html",
+      "dateOrVersion": "2025",
+      "accessed": "2026-12-21",
+      "usedFor": "热舒适PMV/PPD适用边界",
+      "grade": "A",
+      "limits": "只读摘要；未应用具体计算/未覆盖全部标准"
+    },
+    {
+      "id": "S-04",
+      "title": "ANSI/ASHRAE Standard 55-2023 / addendum a",
+      "publisher": "ASHRAE",
+      "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/55_2023_a_20260831.pdf",
+      "dateOrVersion": "2023 / addendum approved 2026-08-31",
+      "accessed": "2026-12-21",
+      "usedFor": "热环境舒适标准示例/地区/版本",
+      "grade": "A",
+      "limits": "标准非免费全文核实；不据此给出设计合规结论"
+    },
+    {
+      "id": "S-05",
+      "title": "NFPA 101 Life Safety Code",
+      "publisher": "NFPA",
+      "url": "https://www.nfpa.org/product/nfpa-101-code/p0101code",
+      "dateOrVersion": "网页展示2027版（检索时）",
+      "accessed": "2026-12-21",
+      "usedFor": "生命安全/疏散必须由专业人员按适用版本",
+      "grade": "A",
+      "limits": "不能直接引用为全球通用；版本随地区/时间变化"
+    },
+    {
+      "id": "S-06",
+      "title": "GSO ISO 21542:2024 — Accessibility and usability of the built environment",
+      "publisher": "GSO/ISO",
+      "url": "https://www.gso.org.sa/store/standards/GSO:926664/?lang=en",
+      "dateOrVersion": "2024-10-14",
+      "accessed": "2026-12-21",
+      "usedFor": "无障碍标准的地区/版本差异",
+      "grade": "B",
+      "limits": "检索结果非ISO官网正文；未采纳具体条款"
+    },
+    {
+      "id": "S-07",
+      "title": "EN 17037:2025 Daylight in buildings (project record)",
+      "publisher": "ISS Serbia / CEN",
+      "url": "https://iss.rs/en/project/show/iss:proj:111293",
+      "dateOrVersion": "2025 draft",
+      "accessed": "2026-12-21",
+      "usedFor": "采光标准的指标/地区版本",
+      "grade": "B",
+      "limits": "标准草案状态；未验证具体阈值"
+    },
+    {
+      "id": "S-08",
+      "title": "A Pattern Language (Alexander et al., 1977) — archive text",
+      "publisher": "Oxford University Press / archive.org copy",
+      "url": "https://archive.org/stream/EbookArchitecture02.AlexanderChristopherUnLenguajeDePatronesOCR/",
+      "dateOrVersion": "1977/1980 Spanish edition",
+      "accessed": "2026-12-21",
+      "usedFor": "pattern-language方法/适用条件，不是合规",
+      "grade": "B",
+      "limits": "版权书扫描；本报告只提炼概念，不复制文本"
+    },
+    {
+      "id": "S-09",
+      "title": "Space Syntax Laboratory, UCL",
+      "publisher": "UCL Bartlett",
+      "url": "https://www.ucl.ac.uk/bartlett/architecture/research/space-syntax",
+      "accessed": "2026-12-21",
+      "usedFor": "空间句法/可见性/动线分析研究来源",
+      "grade": "B",
+      "limits": "未运行depthmap/实际分析；不能由几何推定行为"
+    },
+    {
+      "id": "S-10",
+      "title": "The Center for Health Design — Evidence-Based Design / EDAC",
+      "publisher": "The Center for Health Design",
+      "url": "https://www.healthdesign.org/",
+      "accessed": "2026-12-21",
+      "usedFor": "evidence-based design/后评估框架与专业认证",
+      "grade": "B",
+      "limits": "以医疗为主；不能机械迁移到商业空间；未认证"
+    },
+    {
+      "id": "S-11",
+      "title": "Google OR-Tools — CP-SAT solver documentation",
+      "publisher": "Google",
+      "url": "https://developers.google.cn/optimization/cp/cp_solver?hl=en",
+      "accessed": "2026-12-21",
+      "usedFor": "约束/组合求解候选（连续/离散）；需实测才可选型",
+      "grade": "B",
+      "limits": "未安装/未benchmark；文档为官方但非独立评估"
+    },
+    {
+      "id": "S-12",
+      "title": "Blender Python API — bpy.types.Object",
+      "publisher": "Blender Foundation",
+      "url": "https://docs.blender.org/api/current/bpy.types.Object.html",
+      "accessed": "2026-12-21",
+      "usedFor": "Blender脚本化/AI可调用性",
+      "grade": "B",
+      "limits": "未安装/未运行bpy；文档不等于benchmark"
+    },
+    {
+      "id": "S-13",
+      "title": "Blender as a Python module",
+      "publisher": "Blender Foundation",
+      "url": "https://docs.blender.org/api/current/info_advanced_blender_as_bpy.html",
+      "accessed": "2026-12-21",
+      "usedFor": "headless/worker集成候选",
+      "grade": "B",
+      "limits": "A3-2-T1旧检索曾403；本轮仅搜索摘要；未实测"
+    },
+    {
+      "id": "S-14",
+      "title": "Blender license",
+      "publisher": "Blender Foundation",
+      "url": "https://www.blender.org/about/license/",
+      "accessed": "2026-12-21",
+      "usedFor": "GPL-3.0-or-later许可风险，集成前需法务",
+      "grade": "B",
+      "limits": "非法律意见；动态/静态/分发边界需专业审查"
+    },
+    {
+      "id": "S-15",
+      "title": "SketchUp Ruby API",
+      "publisher": "SketchUp/Trimble",
+      "url": "https://ruby.sketchup.com/",
+      "accessed": "2026-12-21",
+      "usedFor": "SketchUp扩展/建模自动化候选",
+      "grade": "B",
+      "limits": "未测试；需桌面/授权；生态版本差异"
+    },
+    {
+      "id": "S-16",
+      "title": "Rhino/Grasshopper developer documentation",
+      "publisher": "Robert McNeel & Associates",
+      "url": "https://developer.rhino3d.com/",
+      "accessed": "2026-12-21",
+      "usedFor": "RhinoCommon/Grasshopper/Rhino.Compute参数化候选",
+      "grade": "B",
+      "limits": "未安装；Grasshopper视觉图对Agent不一定直接；需适配"
+    },
+    {
+      "id": "S-17",
+      "title": "IfcOpenShell documentation",
+      "publisher": "IfcOpenShell",
+      "url": "https://docs.ifcopenshell.org/autoapi/ifcopenshell/index.html",
+      "accessed": "2026-12-21",
+      "usedFor": "IFC读写/对象语义/适配候选",
+      "grade": "B",
+      "limits": "未安装/未验证geometry与版本；LGPL需法务"
+    },
+    {
+      "id": "S-18",
+      "title": "Manifold JS API documentation",
+      "publisher": "Manifold CAD",
+      "url": "https://manifoldcad.org/docs/jsapi/interfaces/manifold.ManifoldToplevel.html",
+      "accessed": "2026-12-21",
+      "usedFor": "mesh布尔/实体几何候选",
+      "grade": "B",
+      "limits": "未安装；不做B-Rep/建筑语义保证"
+    },
+    {
+      "id": "S-19",
+      "title": "three.js documentation",
+      "publisher": "three.js",
+      "url": "https://threejs.org/docs/",
+      "accessed": "2026-12-21",
+      "usedFor": "现有Viewer/可视化技术基础",
+      "grade": "B",
+      "limits": "渲染不是工程正确性证据"
+    },
+    {
+      "id": "S-20",
+      "title": "Autodesk Forma — generative design, AI & site planning (Site Automation)",
+      "publisher": "Autodesk",
+      "url": "https://blogs.autodesk.com/forma/2025/04/24/how-to-use-generative-design-ai-and-3d-modeling-for-improved-site-planning/",
+      "dateOrVersion": "2025-04-24",
+      "accessed": "2026-12-21",
+      "usedFor": "竞品AI生成site plan/多方案实例—厂商宣传",
+      "grade": "C",
+      "limits": "厂商blog；未独立benchmark；功能/价格/地区未核实"
+    },
+    {
+      "id": "S-21",
+      "title": "TestFit pricing / AI-powered real estate feasibility",
+      "publisher": "TestFit",
+      "url": "https://www.testfit.io/pricing",
+      "accessed": "2026-12-21",
+      "usedFor": "竞品：site feasibility/automated layouts—厂商定价与声明",
+      "grade": "C",
+      "limits": "官网营销；可用性/地区/数据层需核实"
+    },
+    {
+      "id": "S-22",
+      "title": "Finch3D documentation — Generate Floor Plan / Units",
+      "publisher": "Finch3D",
+      "url": "https://docs.finch3d.com/docs/projects-and-variants/unit-editor/enterprise-generate-unit-plan",
+      "accessed": "2026-12-21",
+      "usedFor": "竞品：AI生成平面图与人工编辑",
+      "grade": "C",
+      "limits": "厂商文档；企业功能/价格/输出质量未验证"
+    },
+    {
+      "id": "S-23",
+      "title": "Snaptrude 3.56.0 product release / Snaptrude AI",
+      "publisher": "Snaptrude",
+      "url": "https://www.snaptrude.com/product-releases/3-56-0",
+      "accessed": "2026-12-21",
+      "usedFor": "竞品：chat→program→massing→BIM/图纸的agent叙事—厂商声明",
+      "grade": "C",
+      "limits": "宣传性，未独立评测，不代表真实自动化程度"
+    },
+    {
+      "id": "S-24",
+      "title": "A3-3 T2 research input: A3-2-T2 final report and evidence",
+      "publisher": "MAIBuild local repository",
+      "url": "file:///Users/wang/projects/3D建模/交接包/docs/A3-2-T2_2026-12-21/A3_2_T2_FINAL_REPORT.md",
+      "dateOrVersion": "2026-12-21 / round 3DBUILD-20261221-02",
+      "accessed": "2026-12-21",
+      "usedFor": "当前正式main与T2实验能力的实证基线",
+      "grade": "local verification",
+      "limits": "T2是隔离分支实验/自评，不是独立验收；11-file branch/6.7MB 3D only branch"
+    },
+    {
+      "id": "S-25",
+      "title": "A3-2 requirement & site data assessment",
+      "publisher": "MAIBuild local repository",
+      "url": "file:///Users/wang/projects/3D建模/交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
+      "dateOrVersion": "2026-12-20 / round10",
+      "accessed": "2026-12-21",
+      "usedFor": "需求AMOUNT/未知/现场缺口事实",
+      "grade": "local verification",
+      "limits": "全部业务数值为PROPOSED/UNKNOWN；无现场测量"
+    },
+    {
+      "id": "S-26",
+      "title": "A3-3 audit sources, post-occupancy evaluation & design methods (selected bibliography)",
+      "publisher": "MAIBuild research synthesis",
+      "url": "交接包/docs/A3-3_2026-12-21/10_RESEARCH_METHOD_LIMITS_AND_SOURCES.md",
+      "accessed": "2026-12-21",
+      "usedFor": "证据质量/局限/检索日期与未验证清单",
+      "grade": "D–B",
+      "limits": "部分结论为专业实践/研究综合，非系统综述；需进一步验证"
+    }
+  ]
+}

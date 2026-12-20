@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 13,
-  "updated_at": "2026-12-20T17:55:48.002439Z",
+  "revision": 14,
+  "updated_at": "2026-12-20T19:39:51.567538Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -88,6 +88,11 @@
       "id": "A3-2-T2",
       "title": "A3-2-T2 · 核心 Agent 工具链一体化升级与端到端能力验证（2026-12-21，隔离实验）",
       "detail": "G1统一API、G2通用编译器、G3自动布局求解、G4 25-check验证、G5 2D/3D真实预览、G6成本治理、G7增量/版本/性能；同T1输入端到端；自评89/100；隔离分支a3-2-t2-exp，不合main/不生产。"
+    },
+    {
+      "id": "A3-3",
+      "title": "A3-3 · Design Intelligence & AI-Native Capability Research（2026-12-21，研究 only）",
+      "detail": "设计知识体系、可执行方法、商业空间智能、竞品/工具、T2能力差距、目标架构（Design Core+Runtime+Tool Mesh）、评测基准、分阶段路线、Human决策登记；不改生产代码/数据/主线。"
     }
   ],
   "milestones": [
@@ -180,6 +185,11 @@
       "id": "AM3-2T2",
       "title": "AM3-2T2 · A3-2-T2 Agent工具链一体化实验验收",
       "phase": "A3-2-T2"
+    },
+    {
+      "id": "AM3-3",
+      "title": "AM3-3 · A3-3 设计智能与AI-Native能力研究验收（研究 only）",
+      "phase": "A3-3"
     }
   ],
   "tasks": [
@@ -1038,6 +1048,114 @@
         "A3-2-T2-10"
       ],
       "acceptance": "15项交付报告、API契约、goal-status、score89、main只docs/evidence；实验branch baa33a12；新round；waiting ChatGPT/Human。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-0",
+      "title": "A3-3-0 · 现状取证/研究计划",
+      "milestone": "AM3-3",
+      "depends_on": [],
+      "acceptance": "读取Workbench/plan/current、T1/T2报告、状态；固定研究范围及证据标准；不依赖旧ChatGPT总结。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-1",
+      "title": "A3-3-1 · B 设计知识体系与分类",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-0"
+      ],
+      "acceptance": "8类知识、8专业领域、设计理论大师可迁移方法、来源/等级/地区/有效期。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-2",
+      "title": "A3-3-2 · C 可执行设计方法",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-1"
+      ],
+      "acceptance": "DesignMethod schema、10个结构化方法、验证/可信度/失败模式；大师不是固定模板。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-3",
+      "title": "A3-3-3 · D 商业空间智能",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-0"
+      ],
+      "acceptance": "定位/业态/顾客旅程/三线/展示转化/运营经济；可计算vs需数据；假设性B1例子。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-4",
+      "title": "A3-3-4 · E 竞品与AI-native最短路径",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-0"
+      ],
+      "acceptance": "Blender/SketchUp/Rhino/Grasshopper/Revit/ArchiCAD/IfcOpenShell/OCCT/Manifold/OR-Tools/AI tools；API/许可/工作流/AI-native评价。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-5",
+      "title": "A3-3-5 · F 能力矩阵与G目标架构",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-0",
+        "A3-3-1",
+        "A3-3-3",
+        "A3-3-4"
+      ],
+      "acceptance": "33项矩阵；Design Core/Runtime/Tool Mesh；7核心对象/11层归属/失败与可替换/复杂度控制/反共识风险。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-6",
+      "title": "A3-3-6 · H 长期评测与基准",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-1"
+      ],
+      "acceptance": "12类任务×16维度×4层；独立评审/运营/盲测防泄漏/过拟合；自评不作为唯一证明。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-7",
+      "title": "A3-3-7 · I 路线与J 决策登记",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-5",
+        "A3-3-6"
+      ],
+      "acceptance": "分阶段/依赖/ROI/风险；20决策分五类与建议；不擅自授权开发。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-8",
+      "title": "A3-3-8 · A–J 报告包与自审/证据索引",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-1",
+        "A3-3-2",
+        "A3-3-3",
+        "A3-3-4",
+        "A3-3-5",
+        "A3-3-6",
+        "A3-3-7"
+      ],
+      "acceptance": "完整research package + machine JSON + source ledger/limits；SELF_REVIEW_PASS; 无生产代码/主line变更。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-3-9",
+      "title": "A3-3-9 · 新assessment round发布",
+      "milestone": "AM3-3",
+      "depends_on": [
+        "A3-3-8"
+      ],
+      "acceptance": "main仅报告/证据/状态；plan14/current26；H-15；round03；不设review/accepted。",
       "status": "planned"
     }
   ]

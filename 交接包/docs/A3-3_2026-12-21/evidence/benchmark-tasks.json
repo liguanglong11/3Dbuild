@@ -1,0 +1,396 @@
+{
+  "schema": "a3-3-benchmark-task-catalog/1",
+  "generated_at": "2026-12-21",
+  "status": "PROPOSED design–not executed in A3-3",
+  "tasks": [
+    {
+      "id": "BT-01",
+      "name": "住宅-两居改造",
+      "domain": "residential",
+      "scale": "约70–100m²,1层",
+      "dataLevel": "基本户型+结构约束（假设或真实调研）",
+      "focus": "需求/面积/日采光/噪音；居住者行为与目标",
+      "evaluation": "真实脱敏；人工专业审图",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-02",
+      "name": "小型零售旗舰店",
+      "domain": "retail",
+      "scale": "150–300m²,1层",
+      "dataLevel": "可用立面/入口/陈列/层高；商圈假设",
+      "focus": "journey/可见性/收银/库房/立面展示；不可预测真实销售",
+      "evaluation": "真实或仿真运营数据；专业+用户",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-03",
+      "name": "咖啡馆/轻食店",
+      "domain": "food_service",
+      "scale": "80–150m²,1层",
+      "dataLevel": "厨房/排烟/给排水/座位/后场数据",
+      "focus": "menu/service/翻台/排队/设备/消防预检",
+      "evaluation": "运营+专业；真实客流",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-04",
+      "name": "复合商业（体验+零售+轻餐，B1当前）",
+      "domain": "mixed_commercial",
+      "scale": "B1 1F 146m²",
+      "dataLevel": "入口/大小房间/0.9m门属性/UNKNOWN",
+      "focus": "多目标策略/动线/容量/成本；门位未知",
+      "evaluation": "T1样例+新设计；专业审核",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-05",
+      "name": "小型办公室",
+      "domain": "office",
+      "scale": "200–400m²,1层",
+      "dataLevel": "工位/会议/访客/声学/采光数据",
+      "focus": "flexible workstation/会议/隐私/声环境",
+      "evaluation": "用户+专业",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-06",
+      "name": "社区图书馆/公共文化",
+      "domain": "public",
+      "scale": "300–800m²,1层",
+      "dataLevel": "公共可达/消防/无障碍/藏书/活动",
+      "focus": "通用可达/疏散/运营时间/社区参与",
+      "evaluation": "公共机构+专业/用户",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-07",
+      "name": "口袋公园/景观节点",
+      "domain": "landscape",
+      "scale": "室外200–1000m²",
+      "dataLevel": "地形/乔木/视线/排水/微气候",
+      "focus": "季节/安全/维护/生态;需长期观测",
+      "evaluation": "景观专业+真实环境",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-08",
+      "name": "既有建筑适应性改造",
+      "domain": "adaptive_reuse",
+      "scale": "可多尺度，受既有结构",
+      "dataLevel": "现状测绘/结构/法规/材料/历史",
+      "focus": "先读真实数据再设计；专业确认",
+      "evaluation": "现场/专业数据",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-09",
+      "name": "不规则/斜墙/柱网空间",
+      "domain": "irregular_commercial",
+      "scale": "100–300m²,不规则多边形",
+      "dataLevel": "带柱/斜墙/异形边界",
+      "focus": "真2D/3D几何与可达；核心承重",
+      "evaluation": "专业审图；施工可行性",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-10",
+      "name": "两层/多楼层空间",
+      "domain": "multi_floor",
+      "scale": "2–3层，带楼梯",
+      "dataLevel": "楼板/楼层/竖向流线/结构/运营",
+      "focus": "垂直流线/消防/楼板开洞",
+      "evaluation": "专业+真实数据",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-11",
+      "name": "强结构+机电约束空间",
+      "domain": "constrained_commercial",
+      "scale": "100–300m²",
+      "dataLevel": "结构柱梁/设备井/消防/机电容量",
+      "focus": "设计必须与结构/设备协调；不能只画家具",
+      "evaluation": "专业外审",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    },
+    {
+      "id": "BT-12",
+      "name": "真实客户真实预算咨询案",
+      "domain": "live_project",
+      "scale": "由Human选定",
+      "dataLevel": "真实需求/现场/预算/法规/利益相关者",
+      "focus": "完整交付+变更+预算+运营假设",
+      "evaluation": "真实专业与用户；现场数据",
+      "status": "PROPOSED_BENCHMARK_TASK_NOT_RUN",
+      "requiredInputs": [
+        "brief with confirmed/proposed/unknown fields",
+        "measured geometry when applicable",
+        "rule/standard region and edition",
+        "deliverable list"
+      ],
+      "mustNot": [
+        "leak old answers",
+        "use hidden plan",
+        "treat proposed as confirmed",
+        "use LLM self-score as only evidence"
+      ]
+    }
+  ],
+  "evaluationDimensions": [
+    {
+      "id": "D01",
+      "dimension": "需求理解与歧义处理",
+      "evidenceType": "auto_objective + blind professional"
+    },
+    {
+      "id": "D02",
+      "dimension": "功能合理性与邻接",
+      "evidenceType": "auto + professional + user"
+    },
+    {
+      "id": "D03",
+      "dimension": "面积容量平衡",
+      "evidenceType": "auto_objective"
+    },
+    {
+      "id": "D04",
+      "dimension": "空间设计质量/尺度/秩序",
+      "evidenceType": "professional blind + user"
+    },
+    {
+      "id": "D05",
+      "dimension": "创意与方案实质差异",
+      "evidenceType": "professional blind + pairwise"
+    },
+    {
+      "id": "D06",
+      "dimension": "商业目标适配",
+      "evidenceType": "professional + operational data"
+    },
+    {
+      "id": "D07",
+      "dimension": "人因/可达/无障碍体验",
+      "evidenceType": "auto + professional + user"
+    },
+    {
+      "id": "D08",
+      "dimension": "工程可行性",
+      "evidenceType": "professional; external tools"
+    },
+    {
+      "id": "D09",
+      "dimension": "规范符合性",
+      "evidenceType": "licensed professional/authority only"
+    },
+    {
+      "id": "D10",
+      "dimension": "几何正确性与一致性",
+      "evidenceType": "auto_objective + independent recompute"
+    },
+    {
+      "id": "D11",
+      "dimension": "可视化质量/问题展示",
+      "evidenceType": "user + structured artifact check"
+    },
+    {
+      "id": "D12",
+      "dimension": "成本与经济性",
+      "evidenceType": "auto + professional/benchmark data"
+    },
+    {
+      "id": "D13",
+      "dimension": "可实施性/施工维护",
+      "evidenceType": "professional + contractor"
+    },
+    {
+      "id": "D14",
+      "dimension": "修改迭代成功率",
+      "evidenceType": "auto with scripted change requests"
+    },
+    {
+      "id": "D15",
+      "dimension": "Agent操作效率/调用/context/latency",
+      "evidenceType": "instrumented benchmark"
+    },
+    {
+      "id": "D16",
+      "dimension": "可追溯性/证据/可信度",
+      "evidenceType": "auto artifact + independent audit"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "B0",
+      "name": "sanity/micro",
+      "size": "single small task per method",
+      "evaluator": "automated rule/unit"
+    },
+    {
+      "id": "B1",
+      "name": "vertical slice",
+      "size": "one concept domain; e.g. B1 1F",
+      "evaluator": "auto+blind specialist; no operational claim"
+    },
+    {
+      "id": "B2",
+      "name": "cross-domain generalization",
+      "size": "≥4 domains incl irregular/multifloor",
+      "evaluator": "pre-registered rubric; independent professional panel"
+    },
+    {
+      "id": "B3",
+      "name": "real project/outcome",
+      "size": "real client, site, budget, measured operations",
+      "evaluator": "professional + user + POE/operational data"
+    }
+  ],
+  "antiLeakage": [
+    "clean context; no prior design outputs",
+    "sealed brief/hidden tasks",
+    "frozen rubric before generation",
+    "randomize option labels",
+    "multiple independent evaluators; report disagreement",
+    "hidden negative tests/inconsistent data",
+    "no training on test answers",
+    "do not expose withheld golden answers to designer-agent; only evaluator"
+  ],
+  "promotionGate": [
+    "all hard safety/geometry checks have explicit status",
+    "no critical fabricated field/data/cost",
+    "dimension gates set before task",
+    "independent review agreement recorded",
+    "operational claims only from measured data"
+  ]
+}

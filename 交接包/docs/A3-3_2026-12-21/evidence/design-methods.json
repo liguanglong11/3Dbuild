@@ -1,0 +1,447 @@
+{
+  "schema": "a3-3-design-methods/1",
+  "generated_at": "2026-12-21",
+  "note": "Executable research methods, not product implementation. Each method has conditions/failure modes. Source details in research-sources.json.",
+  "methods": [
+    {
+      "id": "DM-01",
+      "name": "Program area & capacity feasibility screen",
+      "domain": "architecture / interior",
+      "source": "A3-2 area/capacity register; A3-1S/T2 test brief; this report",
+      "applicability": "早期功能面积与人数边界检查；任一可分解为area[min,max]的平面",
+      "notApplicable": "面积/容量法规或可量化的经营指标不能当正式合规；没有可靠边界数据时只能标假设",
+      "inputs": [
+        "space area from width×depth or survey",
+        "program area min/target/max with status",
+        "capacity metric, counting rule, source/version"
+      ],
+      "preconditions": [
+        "units and boundary consistent",
+        "statuses separate confirmed/proposed"
+      ],
+      "steps": [
+        "normalise requirements with source/status",
+        "sum min/max per space; flag infeasible if sum min>area or sum max<area",
+        "allocate slack in transparent policy; keep history",
+        "recompute area independently from geometry",
+        "emit PASS/FAIL/ASSUMPTION_BASED/NOT_VERIFIED per target; do not hide soft fail"
+      ],
+      "outputs": [
+        "area allocation table",
+        "capacity headroom",
+        "unsat/conflict reasons",
+        "candidate programme"
+      ],
+      "metrics": [
+        "area m²",
+        "capacity counts",
+        "slack m²"
+      ],
+      "validation": "deterministic arithmetic + independent checker; compare input/output sums within tolerance",
+      "failureModes": [
+        "stale program",
+        "double-counting seats",
+        "area derived from wrong field",
+        "capacity threshold assumed as confirmed"
+      ],
+      "confidence": "high for arithmetic; low/medium for assumed targets",
+      "version": "a3-3/1.0",
+      "jurisdiction": "not a code"
+    },
+    {
+      "id": "DM-02",
+      "name": "Primary circulation & door-clearance check",
+      "domain": "architecture / interior",
+      "source": "A3-1S round08 F-02; A3-2-T2 validator 25 checks",
+      "applicability": "有入口、门洞位置/净宽、空间边界和主要访问路线时",
+      "notApplicable": "门位/门扇/净宽未知不能当PASS；法规疏散需专业规范，不等于此概念规则",
+      "inputs": [
+        "entry point and entrance clear rectangle",
+        "door openings widths, positions, swing status",
+        "space boundary/obstacles",
+        "access program keys",
+        "min clearance rule (source/status)"
+      ],
+      "preconditions": [
+        "door location is evidence not guess",
+        "obstacle geometry current"
+      ],
+      "steps": [
+        "build path network/raster / graph",
+        "check route to each access program, separating passage and door widths",
+        "report reachable/unreachable and bottleneck; label source status",
+        "flag narrow/unknown doors NOT_VERIFIED not PASS"
+      ],
+      "outputs": [
+        "per-route status",
+        "bottleneck width",
+        "door-dependent warnings"
+      ],
+      "metrics": [
+        "min passage width m",
+        "door clear width m",
+        "reachable boolean",
+        "obstacle count"
+      ],
+      "validation": "re-run from same state/rules; compare width chain and statuses; observe door assumptions",
+      "failureModes": [
+        "0.9m door reported PASS",
+        "guessing door positions",
+        "counting aisle width through tables"
+      ],
+      "confidence": "medium for geometry; low until measured",
+      "version": "a3-3/1.0",
+      "jurisdiction": "test rule not building code"
+    },
+    {
+      "id": "DM-03",
+      "name": "Customer journey & service blueprint",
+      "domain": "commercial space",
+      "source": "service design practice / EBD / this report; needs operational validation",
+      "applicability": "零售、餐饮、体验复合业态的假设梳理",
+      "notApplicable": "没有真实客流/交易数据时不能预测conversion/sales",
+      "inputs": [
+        "business positioning",
+        "target customers/hypotheses",
+        "offer & journey stages",
+        "front/back-stage activities",
+        "hours/staff/queue policies"
+      ],
+      "preconditions": [
+        "mark hypothesis vs known"
+      ],
+      "steps": [
+        "map stages arrive→orient→explore→engage→transact→exit",
+        "mark touchpoints/visible displays/wait points",
+        "map staff/product/service flows and cross-points",
+        "propose measurable hypotheses and data needed",
+        "validate with observation/POS/queue data (POE)"
+      ],
+      "outputs": [
+        "journey map",
+        "service blueprint",
+        "hypotheses + evidence gaps"
+      ],
+      "metrics": [
+        "dwell time",
+        "conversion",
+        "queue time",
+        "touchpoint visibility",
+        "staff steps"
+      ],
+      "validation": "observational study, POS/footfall, inter-rater review; no causal claims from layout alone",
+      "failureModes": [
+        "beautiful story = proof",
+        "generic personas",
+        "ignores accessibility/culture"
+      ],
+      "confidence": "heuristic/proposed until data",
+      "version": "a3-3/1.0",
+      "jurisdiction": "varies"
+    },
+    {
+      "id": "DM-04",
+      "name": "Daylight & thermal comfort pre-screening",
+      "domain": "environment",
+      "source": "EN 17037; ISO 7730:2025; ASHRAE 55-2023 (sources ledger)",
+      "applicability": "早期识别必须采光/热舒适模拟或专业验证的问题",
+      "notApplicable": "无位置/朝向/窗/围护/气候数据不能给compliance结论",
+      "inputs": [
+        "site latitude/orientation",
+        "window geometry/glass/overhang",
+        "occupancy and activity",
+        "climate/design conditions",
+        "target standard & region"
+      ],
+      "preconditions": [
+        "verified geometry & climate",
+        "standard version chosen"
+      ],
+      "steps": [
+        "check data completeness; mark unknowns",
+        "screen window area/orientation/daylight metrics only provisional",
+        "if needed run validated simulation by specialist; record inputs/version",
+        "return NOT_VERIFIED/PROFESSIONAL_REVIEW if beyond scope"
+      ],
+      "outputs": [
+        "screening flags",
+        "required simulations",
+        "data gaps"
+      ],
+      "metrics": [
+        "daylight factor/autonomy where simulated",
+        "PMV/PPD where modeled",
+        "glare risk"
+      ],
+      "validation": "qualified simulation tool and reviewer; do not use LLM arithmetic as final result",
+      "failureModes": [
+        "standard misapplied region",
+        "false precision"
+      ],
+      "confidence": "no design proof; only scoped guidance",
+      "version": "a3-3/1.0",
+      "jurisdiction": "EU/US/other standards differ"
+    },
+    {
+      "id": "DM-05",
+      "name": "Accessibility & universal-design screening",
+      "domain": "human factors",
+      "source": "ISO 21542:2024; ADA/regional guidance; Universal Design principles",
+      "applicability": "识别 needs for step-free path, door width, reach/operation, sanitary facilities; concept design",
+      "notApplicable": "未测现场/未选地区规范时不得认证；不同标准不能混用",
+      "inputs": [
+        "jurisdiction standard",
+        "user groups incl. children/older adults/wheelchair/stroller",
+        "routes/door widths/operation forces",
+        "facility dimensions"
+      ],
+      "preconditions": [
+        "confirmed onsite dimensions",
+        "expert knows local code"
+      ],
+      "steps": [
+        "pick applicable standard and version + declared limits",
+        "check key metrics and reach/clearances",
+        "note what needs measurement or audit",
+        "return PASS/FAIL/NOT_VERIFIED for pre-check only; never certify"
+      ],
+      "outputs": [
+        "accessibility issue list",
+        "missing measurements",
+        "specialist review request"
+      ],
+      "metrics": [
+        "clear width",
+        "turning space",
+        "reach/operation",
+        "trip hazards"
+      ],
+      "validation": "access consultant audit, accessibility organization/user test",
+      "failureModes": [
+        "treat one standard as universal",
+        "ignore neurodiversity/hearing"
+      ],
+      "confidence": "medium procedural; site-specific unknown",
+      "version": "a3-3/1.0",
+      "jurisdiction": "region-specific"
+    },
+    {
+      "id": "DM-06",
+      "name": "Occupant load / egress pre-check",
+      "domain": "fire/life safety",
+      "source": "NFPA 101/IFC/local codes are external; reviewer must validate",
+      "applicability": "early red-flag of egress exits/travel distances when code data exist",
+      "notApplicable": "不具备法规/当地规范/实际层高出口/occupancy permit 时不得给 legal egress conclusion",
+      "inputs": [
+        "occupancy/use classification",
+        "area per person",
+        "exits/doors/stair widths",
+        "travel distances",
+        "fire rating/MEP constraints",
+        "local authority requirements"
+      ],
+      "preconditions": [
+        "licensed professional selection of code edition",
+        "measured geometry"
+      ],
+      "steps": [
+        "classify use/occupancy with professional",
+        "compute candidate occupant load and required exits",
+        "screen egress metrics only",
+        "hand to licensed architect/engineer for calculation and approval"
+      ],
+      "outputs": [
+        "egress screening memo",
+        "professional questions",
+        "not-for-construction warning"
+      ],
+      "metrics": [
+        "occupant load",
+        "egress width",
+        "travel distance"
+      ],
+      "validation": "licensed professional code review / authority; not by agent alone",
+      "failureModes": [
+        "wrong occupancy",
+        "using US code in other jurisdiction",
+        "treat as official"
+      ],
+      "confidence": "expert-only conclusion",
+      "version": "a3-3/1.0",
+      "jurisdiction": "strictly local/edition-specific"
+    },
+    {
+      "id": "DM-07",
+      "name": "Option comparison with constraint hierarchy",
+      "domain": "design evaluation",
+      "source": "multi-criteria decision analysis practice; A3-2-T1 8-dimension rubric",
+      "applicability": "有≥2个候选与固定、可审计的评价标准时",
+      "notApplicable": "不能把不同标准/未确认权重混总；无数据维度不能强行0分或100分",
+      "inputs": [
+        "frozen objectives & weights/min thresholds",
+        "candidate metrics with source/status",
+        "hard constraints",
+        "stakeholder weights/uncertainties"
+      ],
+      "preconditions": [
+        "rubric fixed before reviewing options",
+        "weights recognised as subjective/owner-set"
+      ],
+      "steps": [
+        "apply hard constraints (eliminate/flag)",
+        "report objective metrics separately from assumptions",
+        "compute Pareto/dominance and sensitivity",
+        "narrate tradeoffs, rejected alternatives, residual risk",
+        "do not decide business winner without authorized owner"
+      ],
+      "outputs": [
+        "comparison table",
+        "Pareto/sensitivity",
+        "decision record"
+      ],
+      "metrics": [
+        "each objective value/uncertainty",
+        "dominance",
+        "sensitivity ranks"
+      ],
+      "validation": "independent reviewer recomputes; inter-rater check; pre-registered rubric",
+      "failureModes": [
+        "weights changed after seeing answer",
+        "one scalar hides unknowns",
+        "correlated criteria double-count"
+      ],
+      "confidence": "scenario-specific",
+      "version": "a3-3/1.0",
+      "jurisdiction": "n/a"
+    },
+    {
+      "id": "DM-08",
+      "name": "Pattern-based design review (Alexander Pattern Language)",
+      "domain": "design theory / review",
+      "source": "Alexander et al. A Pattern Language (1977); this report",
+      "applicability": "设计讨论/评审的启发式视角；识别关系、scale、空间氛围的张力",
+      "notApplicable": "不是规范，不是可量化证明，不是强制的模板；不适用于照搬风格",
+      "inputs": [
+        "project context/intent",
+        "pattern candidate with problem/context/solution/tensions",
+        "site evidence",
+        "stakeholders"
+      ],
+      "preconditions": [
+        "patterns cited with source and contexts",
+        "reviewer distinguishes preference from necessity"
+      ],
+      "steps": [
+        "select patterns by context (not appearance)",
+        "translate pattern to testable design questions",
+        "inspect evidence and alternative tradeoffs",
+        "record conflicts/unsupported claims; mark as heuristic"
+      ],
+      "outputs": [
+        "design review questions",
+        "design rationale suggestions",
+        "conflict list"
+      ],
+      "metrics": [
+        "qualitative: human review, not compliance"
+      ],
+      "validation": "independent design critic/user feedback; track decisions",
+      "failureModes": [
+        "pattern names replacing thought",
+        "universalizing context-specific pattern",
+        "aesthetic mimicry"
+      ],
+      "confidence": "low-medium (heuristic)",
+      "version": "a3-3/1.0",
+      "jurisdiction": "none"
+    },
+    {
+      "id": "DM-09",
+      "name": "Post-occupancy evaluation (POE) hypothesis test",
+      "domain": "operations / evaluation",
+      "source": "post-occupancy evaluation practice; CIBSE TM40/59 and EBD literatures (sources)",
+      "applicability": "设计建成/运营后，验证是否达到目标；探索空间改动效果",
+      "notApplicable": "仅靠设计模型或自评不构成POE；不能用无对照因果结论",
+      "inputs": [
+        "baseline metrics pre-move",
+        "operational indicators (footfall, dwell, sales, complaints, energy)",
+        "time periods",
+        "confounders",
+        "participant consent"
+      ],
+      "preconditions": [
+        "data rights/ethics",
+        "define success before intervention"
+      ],
+      "steps": [
+        "state hypotheses and metrics",
+        "collect before/after (and comparison) under same seasonicity",
+        "inspect data quality and confounds",
+        "analyse descriptive/interrupted time series; effect sizes/CIs",
+        "record decision + follow-up"
+      ],
+      "outputs": [
+        "POE report",
+        "validated/invalidated hypotheses",
+        "operational recommendations"
+      ],
+      "metrics": [
+        "objective ops + user survey + energy"
+      ],
+      "validation": "statistical/qualitative, expert review; no post-hoc metric switching",
+      "failureModes": [
+        "small sample",
+        "regression to mean",
+        "commercial outcome not proven"
+      ],
+      "confidence": "data-dependent; not predictive upfront",
+      "version": "a3-3/1.0",
+      "jurisdiction": "privacy/ethics local"
+    },
+    {
+      "id": "DM-10",
+      "name": "Quantity & cost traceability register",
+      "domain": "cost/quantity",
+      "source": "A3-2-T1/T2 costing; asset_registry reference price table",
+      "applicability": "有可计数量与有来源的价格/费率；比较/预算预警",
+      "notApplicable": "无施工/设备/人工费率不得称工程预算；无日期/地区价格不得作有效采购依据",
+      "inputs": [
+        "state/revision or quantity takeoff",
+        "unit rates with source/date/region/grade",
+        "scope/exclusions",
+        "tax/transport/installation assumptions",
+        "budget B with status"
+      ],
+      "preconditions": [
+        "quantities linked to revision",
+        "price class labelled fixed/reference/estimate/unknown"
+      ],
+      "steps": [
+        "extract counts/dimensions from evaluated state",
+        "apply unit rate only when grade known",
+        "list unpriced separately; compute subtotal range",
+        "return budget compliance UNKNOWN if budget missing",
+        "trace item→formula→source→reviewer"
+      ],
+      "outputs": [
+        "quantity ledger",
+        "cost by item/scope",
+        "unpriced/exclusions",
+        "status"
+      ],
+      "metrics": [
+        "quantity by type/area",
+        "range and coverage"
+      ],
+      "validation": "recompute counts, hash price source, spot-check unit/quantity",
+      "failureModes": [
+        "furniture price = construction budget",
+        "silently omit unpriced",
+        "stale date/region"
+      ],
+      "confidence": "high arithmetic; low/medium price",
+      "version": "a3-3/1.0",
+      "jurisdiction": "price table source-specific"
+    }
+  ]
+}
