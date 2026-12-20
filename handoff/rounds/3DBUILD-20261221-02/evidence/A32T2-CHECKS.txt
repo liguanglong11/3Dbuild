@@ -1,0 +1,1 @@
+20 existing checks +5 explicit capacity checks; five statuses; A 11/0/2/11/1, B10/0/3/11/1, A-v2=11/0/2/11/1; all area targets in range; not verified route(s) due 0.9m/interior doors; separate provisional out-of-range counter; no hidden soft failure.

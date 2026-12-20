@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261221-02",
+  "project_id": "3dbuild",
+  "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+  "base_commit": "d01d4996d44e5d0e76d8b90502db07ae5eb2c6fd",
+  "generated_at": "2026-12-20T17:56:12.613Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff d01d4996d44e5d0e76d8b90502db07ae5eb2c6fd..821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/diff.patch",
+      "bytes": 465792,
+      "lines": 11531,
+      "sha256": "fbdf2274d07d8c1932ad961ce401adb805a7e807e02d8803dba1b71fd25cb352"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/git-log.txt",
+      "bytes": 126,
+      "lines": 1,
+      "sha256": "9c19be4402663fbd8e80b4609791ce8479dbe635489ada704346e8840c7c5b25"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 24314,
+      "lines": 493,
+      "sha256": "8d947e446f7251b173aaa1cc3d3a528b7febfc47e841b591923981ae8eb3008e"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 9048,
+      "lines": 24,
+      "sha256": "3aeaaed7f7a16b42e4779cf5015cf7becf7a9cdcec8952323c6829ca4d8293ae"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 39375,
+      "lines": 1044,
+      "sha256": "25d14a43ef81b46130ed13916f3085ae03fc2d143e16ef30e8d2f3511e703573"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/A3_2_T2_FINAL_REPORT.md",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/A3_2_T2_FINAL_REPORT.md",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 28077,
+      "lines": 268,
+      "sha256": "8362510ded1b048e2d9b302c8406c8cc4106d676a24d952fe075f759dfdc1f2d"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/AGENT_API_CONTRACT.md",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/AGENT_API_CONTRACT.md",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 5218,
+      "lines": 86,
+      "sha256": "0e9b30e299e40bb3c0d4236651f3a760af444aa7a59d477411b98640b354c985"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/DELIVERY_SCOPE.md",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/DELIVERY_SCOPE.md",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 1419,
+      "lines": 10,
+      "sha256": "36d604e390ff5e9b8c810aecd42ffe67fc0836cfb9d2ae5d555640ab6288d575"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/README.md",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/README.md",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 2174,
+      "lines": 27,
+      "sha256": "8f032ae51cb15247f9605786afce5d55ce6805efc4298334c7f3c610614eb176"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/api-calls.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/api-calls.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 3672,
+      "lines": 168,
+      "sha256": "89727d516dcea7f797299f8d014d32722a7999ae48c0c39774f34bb2dfeb64f2"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/api-usage-evidence.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/api-usage-evidence.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 7244,
+      "lines": 315,
+      "sha256": "3c50ca75d42aaa5fb5efff333ac064ec8f8756d5caa9eb578f5a6f802bac0714"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/bench/compiler-inmemory.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/bench/compiler-inmemory.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 519,
+      "lines": 26,
+      "sha256": "a28365daa95d7e37cbe60f7e27be4af12320b7882e3ab9bba795091e44c5fc47"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/bench/t2-benchmark.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/bench/t2-benchmark.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 4974,
+      "lines": 152,
+      "sha256": "4c13de2f98b170733db96f2aeb3a83567d47cab5f47c3711028ffcbb88e205b7"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/change-request-parsed.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/change-request-parsed.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 377,
+      "lines": 10,
+      "sha256": "b1a2e7e89d50368978c4d49a25efd916203f2c71890cdb453e355f9fef35a28c"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/change-request-result.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/change-request-result.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 821,
+      "lines": 42,
+      "sha256": "7ab0cd8f6417f85284467e5ec04c09c97a9db15566d534d75abb3eb822a612f5"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/changeset-A-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/changeset-A-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 9478,
+      "lines": 307,
+      "sha256": "8995c394a4d60f3ec3f0dbc582fe6fe4d1a066fb6fb7067b9d87ad4d5f3c69ed"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/cost-A-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/cost-A-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 4626,
+      "lines": 139,
+      "sha256": "b60b27f8dbd01bdefc06cea6186b56886065681955de6b51d9bdd51acdc3e083"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/cost-A-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/cost-A-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 4626,
+      "lines": 139,
+      "sha256": "e8123753b5498381f9cd17b841ca3f5114d72689f4093aca24389ca392692bac"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/cost-B.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/cost-B.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 4626,
+      "lines": 139,
+      "sha256": "63344aa1295450e517f2e7ea8659f93d46ff9c5255e5a7a54ec730a4e385affd"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/e2e-summary.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/e2e-summary.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 9145,
+      "lines": 306,
+      "sha256": "1fb3e63d444611eaf0624f9e1c7c4e726cd34d35c18fdcaa316b8bfce302df19"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/goals-status.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/goals-status.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 4316,
+      "lines": 130,
+      "sha256": "185dace544bdc03c45f2df07002c6d18c696d089fbb3cbf4f551c9752b5b2027"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-A-after-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-A-after-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 2496,
+      "lines": 56,
+      "sha256": "2596f2bd8189822e06cfe3b51a97bad6b0285e1da0ada090d409ed9f9cc6b062"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-A-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-A-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 1347,
+      "lines": 36,
+      "sha256": "7179217a5fed8c1e55519f46e95652743d91fbc62933c7326b7c6e2f35b06850"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-B.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-B.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 1345,
+      "lines": 36,
+      "sha256": "55ed1852353af590adad3c46ba6a22a2b3f6fdd0db31cdf99e1bbf96e7984709"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-rollback-copy.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/history-rollback-copy.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 3371,
+      "lines": 76,
+      "sha256": "dc9c50bfa3c0ef346e50afec47766a9a459962bfdb088281d133ba38acda4133"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/intent-A-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/intent-A-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 12256,
+      "lines": 570,
+      "sha256": "da36c38d339ede53a6edd7dd63614d6d37f927348615ab3de1cb5c8880c3df77"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/intent-A-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/intent-A-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 12866,
+      "lines": 592,
+      "sha256": "e03700aed6661e8fe2dc1afa99306babce44c6d758d8edd0995a940da8621cef"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/main_files_sha256.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/main_files_sha256.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 8801,
+      "lines": 227,
+      "sha256": "48e4eb67967bbc3c9ae8186ffd4dd227f50ee9b7f0331e5b314c12522c51ffc8"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview-A-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview-A-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 620,
+      "lines": 20,
+      "sha256": "82ab57aaaec76af5f2d0652f927bf46a47099457207ce5b3d30ce1b92d24f83a"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview-A-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview-A-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 608,
+      "lines": 20,
+      "sha256": "222d36192e8d5710f74d69b0cafd48ffaead77fa13e6a31f5d94e332211f7c36"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview-B-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview-B-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 620,
+      "lines": 20,
+      "sha256": "4498f9a89da2d4217629c5f34d0f08b9d2eeb342b225708c7a612adbae6c3aef"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/3D_BRANCH_MANIFEST.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/3D_BRANCH_MANIFEST.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 1076,
+      "lines": 26,
+      "sha256": "d296120d70b6ecb81e7474a391ee34a724bfc456b5d7e654d8cd8b18cb63503b"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan2d-A-v2.html",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan2d-A-v2.html",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 18817,
+      "lines": 1,
+      "sha256": "cddbc18fae2dc3411177c3dfaa01988ec735ad6fc331401a10649887811eae83"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan2d-A.html",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan2d-A.html",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 18267,
+      "lines": 1,
+      "sha256": "1084b0410ba289cf8e0eb6e4722b8dcaad00a76b692f7f1dbc1e3b1505c93878"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan2d-B.html",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/preview/plan2d-B.html",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 18463,
+      "lines": 1,
+      "sha256": "b961526ba0971fe4240f5bc36807c0cff700d83a058440eb0ced1528560bcc9f"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/rollback-result.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/rollback-result.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 262,
+      "lines": 9,
+      "sha256": "0f840d490df3ec8f2e8a89efc206026dcddcd0d1776319d5cd4b9cee8bbce986"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/rubric-inherited-fixed.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/rubric-inherited-fixed.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 1368,
+      "lines": 61,
+      "sha256": "c5d9b6962a7036b6f54861aa1357db40b628073f3174fb673aef98704d8787eb"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/solver-result.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/solver-result.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 26165,
+      "lines": 1177,
+      "sha256": "a567d0e19713b98171aee975ac3c1a8b75ea9afccf0b9120c49930474dc1398b"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/spaces-A.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/spaces-A.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 653,
+      "lines": 38,
+      "sha256": "f95eee596245bfd61a4fe5059fe0ec608783414928e07d1898356cb27d20a454"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/t2-scorecard.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/t2-scorecard.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 2540,
+      "lines": 105,
+      "sha256": "c2b2f046d359d69c52f7721e44a2867d3e10ca859fb2ea1ece4e7ad4e6ceb76b"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/tests.tap",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/tests.tap",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 25554,
+      "lines": 560,
+      "sha256": "b1f59d9b084358fb3055f59ed41df060ed4e1f56e3543c8d87ed87c2c1eff3a9"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-A-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-A-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 33271,
+      "lines": 969,
+      "sha256": "8b6872a176ba689e93e141c368b610ec97fd68ed998d478c141a79a2d952dbf8"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-A-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-A-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 33275,
+      "lines": 969,
+      "sha256": "bef523d05ecd3dea804c495f73b5bd0a0b6e3e8bf64f1ff59c95a425106eb38e"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-B.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-B.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 35831,
+      "lines": 1015,
+      "sha256": "7eaeb147ce0f2542e0ecb61e0fd7a3d183bcd9df0d70ca190c1c7910c7264faf"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-preview-A-initial.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-preview-A-initial.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 33271,
+      "lines": 969,
+      "sha256": "a70b080c2fde2347a54a64ea10019a09e04b78d477ad8b4b8f3d0e3e4c7187ae"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-preview-A-v2.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/evidence/validation-preview-A-v2.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 33275,
+      "lines": 969,
+      "sha256": "a68362f10d947256307449fcdcab1bd89c98f86f164c969731deb8faade2f3b7"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "交接包/docs/A3-2-T2_2026-12-21/inputs/design-request.json",
+      "path": "交接包/docs/A3-2-T2_2026-12-21/inputs/design-request.json",
+      "commit": "821a53a7f50bf8144bc1bf91e9b64d30bf3ca273",
+      "bytes": 5558,
+      "lines": 171,
+      "sha256": "1128fec5184477b660d82d106d800721feb53cbd261c8851cc8bc3bb520ce479"
+    },
+    {
+      "id": "EV-048",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/checks.txt",
+      "bytes": 773,
+      "lines": 1,
+      "sha256": "a958cebd783a3f7e44023dfc1c3df3d9ca2d40f883e0f38bdef99802903e4312"
+    },
+    {
+      "id": "A32T2-G1API",
+      "kind": "note",
+      "title": "A3-2-T2 Agent API",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/A32T2-G1API.txt",
+      "bytes": 281,
+      "lines": 1,
+      "sha256": "0d73b3faf682cb08092c93a4a535295f589ec1adf22da489b22fa0e3fd169b4f",
+      "note": ""
+    },
+    {
+      "id": "A32T2-SOLVER",
+      "kind": "note",
+      "title": "A3-2-T2 auto layout",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/A32T2-SOLVER.txt",
+      "bytes": 244,
+      "lines": 1,
+      "sha256": "b903b8e6800775e3d2403d31329c079eab140d04b9fdbc471c0f510708208397",
+      "note": ""
+    },
+    {
+      "id": "A32T2-CHECKS",
+      "kind": "note",
+      "title": "A3-2-T2 25 checks",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/A32T2-CHECKS.txt",
+      "bytes": 250,
+      "lines": 1,
+      "sha256": "8ac7367b180972a7dedfcc1486866b8fb626bc631c1769ff6e9ff8f25cefe621",
+      "note": ""
+    },
+    {
+      "id": "A32T2-G7",
+      "kind": "note",
+      "title": "A3-2-T2 incremental/version/perf",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/A32T2-G7.txt",
+      "bytes": 381,
+      "lines": 1,
+      "sha256": "17e7a40bb8be12f349a399765f6040519624706e04c691cc547f4875a4422bc1",
+      "note": ""
+    },
+    {
+      "id": "A32T2-BOUNDARY",
+      "kind": "note",
+      "title": "A3-2-T2 boundary",
+      "file": "handoff/rounds/3DBUILD-20261221-02/evidence/A32T2-BOUNDARY.txt",
+      "bytes": 287,
+      "lines": 1,
+      "sha256": "d5541017cf0463d6c69bac2b7cfe56c434ad41fdfd723b1a5266867b081838bf",
+      "note": ""
+    }
+  ]
+}

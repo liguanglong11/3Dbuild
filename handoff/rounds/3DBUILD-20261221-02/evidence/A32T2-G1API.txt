@@ -1,0 +1,1 @@
+AgentToolchain covers project/spaces/query/design/solver/intent/compile/propose/validate/approve/commit/history/getPreview/getChangeset/rollback/cost/explain; 22 e2e API calls 0 failed; explicit approval for entity.delete/bulk>100; CAS/stale + invalid no state change; branch only.

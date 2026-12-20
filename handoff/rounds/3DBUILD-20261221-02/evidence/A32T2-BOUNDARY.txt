@@ -1,0 +1,1 @@
+Main only report/evidence; experimental code only branch a3-2-t2-exp @ baa33a12; 3D HTML 6.4MB×3 and state JSON excluded from main (branch). No main merge/deploy, no Vena JSON/469dirty/structure/A-B modification. Self-score89.0 on unchanged T1 rubric, pending independent ChatGPT/Human.
