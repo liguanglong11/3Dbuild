@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 1,
-  "updated_at": "2026-12-20T08:57:33.685Z",
-  "objective": "把维纳乐园陈设工具链做成「JSON 即真相、离线可看可改、规则驱动可验证、AI 可读写」的园区/建筑 3D 规格与设计工具；2026-12-20 完成知识恢复审计后，先补工程基座，再验证几何内核与 AI 读写契约。",
+  "revision": 2,
+  "updated_at": "2026-12-20T09:28:28.259440Z",
+  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议；A0 完成架构规划，A1 限时试点待 Human 授权（旧 P1–P4 计划保留为历史，见 08_ROADMAP.md 映射）。",
   "phases": [
     {
       "id": "R0",
@@ -28,6 +28,36 @@
       "id": "P4",
       "title": "P4 · 长期形态（待用户确认）",
       "detail": "多用户/云端/WebGPU/最终产品形态；本轮全部为 PROPOSED。"
+    },
+    {
+      "id": "A0",
+      "title": "A0 · 2026-12-20 AI-Native 架构决策与蓝图",
+      "detail": "只读研究/设计/规划；产物=下一代架构 10 文档 + Workbench round；无实施授权。"
+    },
+    {
+      "id": "A1",
+      "title": "A1 · 项目内核种子：MBP + 版本/变更 + 查询 + 基准（2–4 周限时）",
+      "detail": "只读 legacy 导入、schema/validator、revision/ops、L0/query、F-Bench、工程门。"
+    },
+    {
+      "id": "A2",
+      "title": "A2 · Agent-native 几何与操作 MVP（4–8 周）",
+      "detail": "MOP/MCP、Manifold 布尔、多边形房间、Blender worker、事务权限、5 任务基准。"
+    },
+    {
+      "id": "A3",
+      "title": "A3 · 专业设计闭环（6–12 周）",
+      "detail": "业态 program、动线、陈设 v2、工程量/造价、方案比较。"
+    },
+    {
+      "id": "A4",
+      "title": "A4 · 多模态 + 自动设计闭环（8–16 周）",
+      "detail": "CAD/照片/视频→assertions→实体；Planner–Executor–Validator；评测集。"
+    },
+    {
+      "id": "A5",
+      "title": "A5 · 平台/互操作/生态（视 A4 结果）",
+      "detail": "IFC 交换、多 Agent/协作、插件、WebGPU（后置）。"
     }
   ],
   "milestones": [
@@ -60,6 +90,36 @@
       "id": "M5",
       "title": "M5 · 最终产品形态（待确认）",
       "phase": "P4"
+    },
+    {
+      "id": "AM0",
+      "title": "AM0 · 2026-12-20 下一代架构蓝图 + Workbench 交付",
+      "phase": "A0"
+    },
+    {
+      "id": "AM1",
+      "title": "AM1 · MBP schema + 只读 legacy 内核 + bench + 工程门",
+      "phase": "A1"
+    },
+    {
+      "id": "AM2",
+      "title": "AM2 · MOP/MCP + Manifold/多边形/Blender spike + 事务",
+      "phase": "A2"
+    },
+    {
+      "id": "AM3",
+      "title": "AM3 · 商业设计专业闭环样例（动线/陈设/量价/比较）",
+      "phase": "A3"
+    },
+    {
+      "id": "AM4",
+      "title": "AM4 · 多模态→结构化→自动设计 + benchmark",
+      "phase": "A4"
+    },
+    {
+      "id": "AM5",
+      "title": "AM5 · IFC/生态/协作（后置）",
+      "phase": "A5"
     }
   ],
   "tasks": [
@@ -79,85 +139,245 @@
       "id": "P1-1",
       "title": "CI + tag + 清理 469 项脏工作区",
       "milestone": "M1",
-      "acceptance": "CI 跑 --fast；git status 干净；tag 与 audit snapshot 一致"
+      "acceptance": "CI 跑 --fast；git status 干净；tag 与 audit snapshot 一致",
+      "status": "deferred",
+      "superseded_by": "A1",
+      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P1-2",
       "title": "修 Mac 数据链（numpy/ezdxf/trimesh + dwg2dxf + 去 /root 绝对路径）",
       "milestone": "M1",
-      "acceptance": "新项目/砚坪乐 任一生成脚本可在本机复跑"
+      "acceptance": "新项目/砚坪乐 任一生成脚本可在本机复跑",
+      "status": "deferred",
+      "superseded_by": "A1",
+      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P1-3",
       "title": "文档数字对齐与 92 条低体检处置",
       "milestone": "M1",
-      "acceptance": "v56/v56-mac、205→206 commits、42 生成器、92 低 的口径写清"
+      "acceptance": "v56/v56-mac、205→206 commits、42 生成器、92 低 的口径写清",
+      "status": "deferred",
+      "superseded_by": "A1",
+      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P1-4",
       "title": "规格 JSON Schema + version + validator",
       "milestone": "M2",
-      "acceptance": "schema 文件 + validator 通过现有 spec；字段级校验"
+      "acceptance": "schema 文件 + validator 通过现有 spec；字段级校验",
+      "status": "deferred",
+      "superseded_by": "A1",
+      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P1-5",
       "title": "TS/esbuild + Vitest 单测（几何/规则/判定）",
       "milestone": "M2",
-      "acceptance": "build 仍产出 single HTML；单测覆盖 core helpers"
+      "acceptance": "build 仍产出 single HTML；单测覆盖 core helpers",
+      "status": "deferred",
+      "superseded_by": "A1",
+      "note": "旧计划（2026-12-20-01）历史：被 A1 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P2-1",
       "title": "AI 读写契约（CLI / JSON Patch / dry-run / validator）",
       "milestone": "M2",
-      "acceptance": "5 个固定编辑任务通过 validator + 人工确认"
+      "acceptance": "5 个固定编辑任务通过 validator + 人工确认",
+      "status": "deferred",
+      "superseded_by": "A2",
+      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P2-2",
       "title": "Manifold 布尔 + 多边形房间原型",
       "milestone": "M3",
-      "acceptance": "墙开洞 demo 与截图对照；非矩形房间可陈设"
+      "acceptance": "墙开洞 demo 与截图对照；非矩形房间可陈设",
+      "status": "deferred",
+      "superseded_by": "A2",
+      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P2-3",
       "title": "Blender headless 真实建筑支线（B01 样本）",
       "milestone": "M3",
-      "acceptance": "图纸→glTF；尺寸与人工对照≤5cm；可复现"
+      "acceptance": "图纸→glTF；尺寸与人工对照≤5cm；可复现",
+      "status": "deferred",
+      "superseded_by": "A2",
+      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P2-4",
       "title": "性能压测（1 万摆件）",
       "milestone": "M3",
-      "acceptance": "首帧≤5s、交互≥30fps（记录机器）"
+      "acceptance": "首帧≤5s、交互≥30fps（记录机器）",
+      "status": "deferred",
+      "superseded_by": "A2",
+      "note": "旧计划（2026-12-20-01）历史：被 A2 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P3-1",
       "title": "Planner–Executor–Validator AI 闭环 + 10 任务 benchmark",
       "milestone": "M4",
-      "acceptance": "≥7/10 无需人工修复；全部可回滚"
+      "acceptance": "≥7/10 无需人工修复；全部可回滚",
+      "status": "deferred",
+      "superseded_by": "A3/A4",
+      "note": "旧计划（2026-12-20-01）历史：被 A3/A4 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P3-2",
       "title": "IFC / BIM 导出验证",
       "milestone": "M4",
-      "acceptance": "常见 viewer 可打开并能核对尺寸/字段"
+      "acceptance": "常见 viewer 可打开并能核对尺寸/字段",
+      "status": "deferred",
+      "superseded_by": "A3/A4",
+      "note": "旧计划（2026-12-20-01）历史：被 A3/A4 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P3-3",
       "title": "VLM 评审 + 评测集",
       "milestone": "M4",
-      "acceptance": "评审结果不能单独作为真值；写清局限"
+      "acceptance": "评审结果不能单独作为真值；写清局限",
+      "status": "deferred",
+      "superseded_by": "A3/A4",
+      "note": "旧计划（2026-12-20-01）历史：被 A3/A4 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P4-1",
       "title": "多用户/云端协作（待确认）",
       "milestone": "M5",
-      "status": "deferred"
+      "status": "deferred",
+      "superseded_by": "A5",
+      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
     },
     {
       "id": "P4-2",
       "title": "WebGPU 渲染升级（待确认）",
       "milestone": "M5",
-      "status": "deferred"
+      "status": "deferred",
+      "superseded_by": "A5",
+      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+    },
+    {
+      "id": "A0-1",
+      "title": "完成 AI-Native 产品架构与下一代技术路线规划（本轮）",
+      "milestone": "AM0",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A1-1",
+      "title": "MBP v0.1 schema + validator + legacy read adapter（去 base64 资产）",
+      "milestone": "AM1",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A1-2",
+      "title": "revision / change set / ops 最小内核（propose→preview→commit→revert）",
+      "milestone": "AM1",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A1-3",
+      "title": "L0 manifest + query CLI + snapshot diff",
+      "milestone": "AM1",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A1-4",
+      "title": "F-Bench v0.1 + 当前基线测量（冷/热、查询、修改、保存、内存）",
+      "milestone": "AM1",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A1-5",
+      "title": "工程基座门：CI/tag/清 469 dirty（与人确认）/Mac 数据链/文档数字/TS+Vitest",
+      "milestone": "AM1",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A2-1",
+      "title": "MCP 工具注册/CLI/统一 JSON Schema + provider 无关调用",
+      "milestone": "AM2",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A2-2",
+      "title": "Manifold 布尔（墙开洞）+ 多边形房间/面积邻接",
+      "milestone": "AM2",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A2-3",
+      "title": "Blender headless worker spike（B01 样本；≤5cm）",
+      "milestone": "AM2",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A2-4",
+      "title": "事务/权限/审批/审计 + 5 任务静态编辑 benchmark",
+      "milestone": "AM2",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A3-1",
+      "title": "商业业态 program（zone/mix/面积配比/约束）",
+      "milestone": "AM3",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A3-2",
+      "title": "动线/可达性/路径宽度分析（图模型；可选仿真）",
+      "milestone": "AM3",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A3-3",
+      "title": "陈设 v2（旧 4 风格/13 卡/6 模板/48 尺寸 → MBP domain）",
+      "milestone": "AM3",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A3-4",
+      "title": "工程量/造价/方案比较（口径/区间/假设显式）",
+      "milestone": "AM3",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A4-1",
+      "title": "CAD/GLB/图纸 → assertions → 实体候选（来源/置信度）",
+      "milestone": "AM4",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A4-2",
+      "title": "照片/视频 → VLM → assertions → 人工确认",
+      "milestone": "AM4",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A4-3",
+      "title": "Planner–Executor–Validator 闭环 + 20 任务评测集",
+      "milestone": "AM4",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A5-1",
+      "title": "IFC/glTF 交换（导出优先；IfcOpenShell）",
+      "milestone": "AM5",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A5-2",
+      "title": "多用户/多 Agent 协作、权限、插件生态",
+      "milestone": "AM5",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
+    },
+    {
+      "id": "A5-3",
+      "title": "WebGPU 渲染升级（后置）",
+      "milestone": "AM5",
+      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
     }
   ]
 }
