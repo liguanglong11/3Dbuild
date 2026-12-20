@@ -1,0 +1,1 @@
+39 items: REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16. All have ID/orig position/rule footprint/original role/disposition; design not-used never equals NOT_REUSABLE. A/B unchanged (0 reuse). Reuse candidate = 2 benches (both plans use benches); conditional benefit 1200–3000 per plan, not applied. Physical status unknown.

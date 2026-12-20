@@ -1,0 +1,1 @@
+1.2m applies to entrance->each main program primary route incl door. A: exp PASS (no door), lf/retail NOT_VERIFIED (2×0.9 door, passage diag 3.6); B: exp NOT_VERIFIED (2×0.9, passage diag1.4), lf/retail PASS (no door). overall NOT_VERIFIED. door/passage separate; unknown door pos cannot pass; 0.9 not bypassed.

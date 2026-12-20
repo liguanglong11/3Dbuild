@@ -1,0 +1,1 @@
+A3 AC-07 only capacity minima. Area ranges 34–60 etc were A3-1S-authored (not AC-07). All program humanConfirmedfalse/PROPOSED_ASSUMPTION; area targets always ASSUMPTION_BASED incl outside_proposed_range; no formal PASS. 16-item confirmation checklist.

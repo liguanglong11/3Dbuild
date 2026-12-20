@@ -1,0 +1,1 @@
+A/B ops both 172: entity.delete39 entity.create46 constraint.add7 relation.add80. byOpSum172; unique ledgerIds172; relation.remove input ops0; changed.relationsRemoved39 is cascade effect of delete. 46+39+7+80=172; adding 39 effects gives211 (misinterpretation, not ops).
