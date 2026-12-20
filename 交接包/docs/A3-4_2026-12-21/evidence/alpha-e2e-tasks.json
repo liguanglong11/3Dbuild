@@ -1,0 +1,245 @@
+{
+  "schema": "a3-4-alpha-e2e-tasks/1",
+  "generated": "2026-12-21",
+  "status": "DESIGNED_NOT_RUN",
+  "tasks": [
+    {
+      "id": "AC-01",
+      "kind": "commercial",
+      "name": "社区健康生活馆概念设计（合成验证夹具）",
+      "purpose": "Alpha primary E2E:商业定位假设→空间程序→2+方案→评价→证据→决策→版本→迭代。",
+      "fixtureStatus": "SYNTHETIC_TEST_FIXTURE_NOT_REAL_PROJECT_NOT_FOR_CONSTRUCTION",
+      "provenance": "Authored for A3-4 on 2026-12-21; does NOT use B1/A3-1S/A3-2 layouts, parameters, base state or gold answers.",
+      "geometry": {
+        "coordinate": "local metres; origin SW corner; x east, y north",
+        "usableFootprint": "rectangle 18.0m x 14.0m = 252m2 (gross interior fixture; program area ranges are planning allowances on this gross area; physical obstacles are separately checked; no real measurement claim)",
+        "clearHeight": "4.2m (fixture assumption)",
+        "columns": [
+          {
+            "id": "col-1",
+            "shape": "0.6m x 0.6m",
+            "center": [
+              6,
+              5.5
+            ],
+            "status": "PROPOSED_TEST_FIXTURE"
+          }
+        ],
+        "shafts": [
+          {
+            "id": "sh-1",
+            "rect": [
+              16.2,
+              12.8,
+              18,
+              14
+            ],
+            "note": "service shaft fixture; contents/utility capacity UNKNOWN"
+          }
+        ],
+        "openings": [
+          {
+            "id": "e-south",
+            "kind": "customer entrance",
+            "facade": "south",
+            "x": [
+              7.2,
+              9.6
+            ],
+            "widthM": 2.4,
+            "doorSwing": "UNKNOWN"
+          },
+          {
+            "id": "e-east",
+            "kind": "service door",
+            "facade": "east",
+            "y": [
+              2,
+              3.2
+            ],
+            "widthM": 1.2,
+            "doorSwing": "UNKNOWN"
+          }
+        ],
+        "unknownGeometry": [
+          "actual wall thickness/partitions",
+          "structural load-bearing status",
+          "MEP/sprinkler/smoke/fire ratings",
+          "door swing/accessibility details",
+          "real measured dimensions"
+        ]
+      },
+      "businessBrief": {
+        "positioningHypothesis": "neighbourhood health/wellbeing concept near residential area: specialty healthy retail + light cafe + small mind-body studio",
+        "targetCustomerHypothesis": [
+          "nearby residents",
+          "remote workers seeking light meals",
+          "small-group wellness customers"
+        ],
+        "unknown": [
+          "actual target customer/price/brand",
+          "footfall/conversion/basket",
+          "operating hours/staff/rent",
+          "license/organizational model"
+        ]
+      },
+      "programRequirements": [
+        {
+          "program": "entry/welcome",
+          "areaMinM2": 12,
+          "areaMaxM2": 24,
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "program": "healthy retail display",
+          "areaMinM2": 68,
+          "areaMaxM2": 94,
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "program": "light cafe",
+          "areaMinM2": 42,
+          "areaMaxM2": 62,
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "program": "mind-body studio",
+          "areaMinM2": 32,
+          "areaMaxM2": 50,
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "program": "back-of-house/service",
+          "areaMinM2": 22,
+          "areaMaxM2": 36,
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "program": "circulation",
+          "areaMinM2": 22,
+          "areaMaxM2": 34,
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        }
+      ],
+      "objectives": [
+        "2-3 substantive different concept options; explain entry/display/experience/service logic",
+        "show how customer, staff and delivery flows are separated where possible",
+        "quantify spatial proxies and list unknown business outcome hypotheses",
+        "identify professional/regulatory data required; do not claim compliance"
+      ],
+      "hardConstraints": [
+        "keep column and shaft; no structural alteration assumed",
+        "delivery access via service door must reach back-of-house without passing through the cafe seating/studio activity zone (subject to verified layout/doors)",
+        "do not treat door swing/width as measured unless evidence exists"
+      ],
+      "unknowns": [
+        "measured geometry/structure/MEP",
+        "actual business positioning/customer/brand",
+        "footfall/conversion/basket/dwell/seat turnover",
+        "lease/rent/staff/utility and budget",
+        "fire egress/accessibility/daylight/thermal/acoustic compliance",
+        "construction feasibility and permits"
+      ],
+      "expectedOutputs": [
+        "Requirement ledger with method/source/status/owner",
+        "Commercial positioning hypotheses + evidence needs",
+        "DesignIntent and >=2 materially distinct candidate options using same core",
+        "EvaluationRecords (auto/professional) + weights pre-registered; explicit NOT_VERIFIED for missing",
+        "EvidenceRecords/DecisionRecord/residual risks",
+        "VersionRevision chain; one scripted change and one rollback exact",
+        "Decision brief: HTML/JSON + 2D plan; optional existing 3D preview (not required for Alpha gate)"
+      ],
+      "scriptedChange": {
+        "proposal": "Increase cafe seating capacity target by 4 seats while keeping all area ranges and service separation constraints; re-run relevant checks; compare new option at same revision chain; then rollback to original candidate.",
+        "mustNot": "Do not copy T2 chair-slot recipe; new fixture has own geometry/rules. If impossible, report conflict rather than force."
+      },
+      "failureConditions": [
+        "less than 2 materially different options",
+        "accepts/uses old B1 or old state/answers",
+        "turns hypothesis into business fact/sales forecast",
+        "silently fills measured geometry/MEP or claims regulatory PASS",
+        "no method/evidence/evaluator links",
+        "qualifies self-score as professional acceptance",
+        "does not preserve rollback/history",
+        "uses only decimal furniture decoration as difference"
+      ],
+      "passGate": "All hard gates + requirements/unknown honesty + >=2 options + independent reviewer core-quality pass; numeric thresholds pre-registered by reviewer; no operational validation claim."
+    },
+    {
+      "id": "AR-01",
+      "kind": "residential",
+      "name": "88m2两居住宅跨领域探针（合成验证夹具）",
+      "purpose": "Prove same Design Core/reused methods evaluate a different domain; not a residential product launch.",
+      "fixtureStatus": "SYNTHETIC_TEST_FIXTURE_NOT_REAL_PROJECT",
+      "provenance": "Authored for A3-4 on 2026-12-21; not derived from A3-1S/A3-2 or any previous residential answer.",
+      "household": [
+        {
+          "profile": "双职工家庭：2位成人+1名学龄儿童；其中1人每周约2-3天居家办公",
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        }
+      ],
+      "geometry": {
+        "usableArea": "88m2 fixture (approx 8.0m x 11.0m envelope with entry foyer / balcony relation to be set in fixture geometry)",
+        "clearHeight": "2.8m",
+        "windows": "south-facing primary windows; north secondary window; exact sizes/direction data in fixture geometry (PROPOSED)",
+        "unknowns": [
+          "actual structural walls/load-bearing",
+          "pipe/drainage shaft/kitchen/bath wet zones",
+          "actual daylight/ventilation/noise measurements",
+          "building fire/accessibility/renovation approval",
+          "household actual preferences"
+        ]
+      },
+      "needs": [
+        {
+          "need": "two bedrooms + quiet flexible work/study position",
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "need": "sufficient storage / daily circulation / living-dining",
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "need": "child room adaptable over years; aging-in-place/accessibility noted",
+          "status": "PROPOSED_TEST_ASSUMPTION"
+        },
+        {
+          "need": "daylight/ventilation/noise comfort to be verified; no measured data yet",
+          "status": "UNKNOWN"
+        }
+      ],
+      "objectives": [
+        ">=2 materially different residential layout options",
+        "demonstrate same nine-core objects and >=3 shared methods + >=2 residential-specific methods",
+        "separate private/quiet/public/service zones and explain household tradeoffs",
+        "list missing daylight/ventilation/structure/fire/accessibility evidence and professional confirmation",
+        "do not use commercial conversion/revenue metrics in residential PASS"
+      ],
+      "expectedOutputs": [
+        "DesignIntent/requirements with source/status",
+        "two options with evaluation records and evidence; household needs vs assumptions",
+        "residential domain-pack methods and same core version/commit/rollback",
+        "decision brief + missing data/professional review list"
+      ],
+      "failureConditions": [
+        "requires a new top-level schema or separate evaluator/version system to run",
+        "copies old layouts/parameters/B1 numbers",
+        "uses commercial terms/sales metrics incorrectly",
+        "silently treats daylight/ventilation/structural/accessibility as PASS",
+        "gives one option only or purely aesthetic difference"
+      ],
+      "passGate": "Same core objects/method runtime; >=2 options; >=3 shared+>=2 residential methods; independent cross-domain reviewer confirms no core forks; all unknowns explicit."
+    }
+  ],
+  "hiddenHoldout": {
+    "id": "AH-01",
+    "status": "evaluator-selected-not-disclosed",
+    "note": "reviewer selects a new fixture/rubric after pre-registration; not included in prompt or retrieval"
+  },
+  "noLeakage": [
+    "Do not use A3-1S B1/A3-2 T1/T2 layouts or parameters/answers",
+    "AC-01/AR-01 are new; none share coordinates/rooms/program areas with previous success case",
+    "separate test from retrieval/context; use only new fixture; no old states"
+  ],
+  "primaryAlpha": "AC-01 is the minimum complete commercial slice; AR-01 is required cross-domain probe but not a second product."
+}

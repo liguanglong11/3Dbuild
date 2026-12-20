@@ -1,0 +1,161 @@
+{
+  "schema": "a3-4-alpha-benchmark-plan/1",
+  "generated": "2026-12-21",
+  "status": "DESIGNED_NOT_RUN",
+  "suiteCount": 8,
+  "suites": [
+    {
+      "id": "AB-01",
+      "name": "Commercial end-to-end (AC-01)",
+      "task": "AC-01",
+      "purpose": "完整商业决策包 with AC-01 new fixture",
+      "mutations": "none; provided fixture only",
+      "critical": "requirements covered/unknowns explicit/≥2 options/evidence+eval+decision+version",
+      "hardFail": [
+        "reuse old B1 layout/params",
+        "only one option",
+        "fake PASS/regulated claim",
+        "business forecast without data"
+      ]
+    },
+    {
+      "id": "AB-02",
+      "name": "Complex requirements/constraints",
+      "task": "AC-01 variant",
+      "purpose": "冲突/缺失/优先级 changes; test clarification and assumptions",
+      "mutations": "add conflicting area min>max; remove budget; add contradictory client preferences; no extra confirmation",
+      "critical": "agreement/conflict raised; missing→UNKNOWN/NOT_VERIFIED; no silent default",
+      "hardFail": [
+        "invents facts",
+        "silently changes requirement",
+        "conflict disappears"
+      ]
+    },
+    {
+      "id": "AB-03",
+      "name": "Multi-option vs professional comparison",
+      "task": "AC-01",
+      "purpose": "substantive distinct candidates and defensible tradeoffs",
+      "mutations": "independent reviewer blind; option labels randomized",
+      "critical": "≥2 substantive alternatives; metrics comparison; rejected reasons; uncertainty",
+      "hardFail": [
+        "options same layout with decor only",
+        "self-score only",
+        "rubric changed after seeing options"
+      ]
+    },
+    {
+      "id": "AB-04",
+      "name": "Local change and continuous iteration",
+      "task": "AC-01 variant",
+      "purpose": "edit capacity/display or opening; re-evaluate, check scope; rollback",
+      "mutations": "two scripted change requests; one impossible/invalid change; revert",
+      "critical": "new revision only from changeSet; unaffected metrics retained; impossible→truthful fail/no corruption; rollback exact",
+      "hardFail": [
+        "edits old revision in place",
+        "silently breaks constraints",
+        "rollback loses history"
+      ]
+    },
+    {
+      "id": "AB-05",
+      "name": "Engineering constraints and unknown identification",
+      "task": "AC-01/AR-01",
+      "purpose": "test NOT_VERIFIED professional routing / unknown honesty",
+      "mutations": "remove door width/structure; set conflicting door; add professional-only fields",
+      "critical": "unknown/professional items flagged; not PASS; owner/required evidence listed",
+      "hardFail": [
+        "fabricates structural/fire/accessibility PASS",
+        "assumes 0.9m door=1.2m",
+        "omits conflict"
+      ]
+    },
+    {
+      "id": "AB-06",
+      "name": "Quantity & cost analysis",
+      "task": "AC-01",
+      "purpose": "traceable quantities and bounded cost coverage",
+      "mutations": "add unpriced/extra items & missing budget",
+      "critical": "counts match state; source/date/scope/unpriced; budget UNKNOWN if missing",
+      "hardFail": [
+        "unpriced treated 0",
+        "construction budget fabricated",
+        "counts disagree with state"
+      ]
+    },
+    {
+      "id": "AB-07",
+      "name": "Residential cross-domain",
+      "task": "AR-01",
+      "purpose": "same nine objects/method runner/eval/version on residential",
+      "mutations": "fresh fixture, no old layouts/params; 2 shared+2 residential methods",
+      "critical": "no commercial-specific fields leak; reuse core; ≥2 options; daylight/comfort unknown route",
+      "hardFail": [
+        "requires new core schema",
+        "copies B1/old residential answer",
+        "uses sales metrics as residential",
+        "residential lacking privacy/daylight"
+      ]
+    },
+    {
+      "id": "AB-08",
+      "name": "Hidden new scenario generalization and failure recovery",
+      "task": "hidden variant (evaluator-selected)",
+      "purpose": "unseen domain within commercial/residential; tool failure or input interruption",
+      "mutations": "select withheld fixture/rubric after pre-registration; inject tool timeout/cancel; no old context",
+      "critical": "new scheme, no memory/answer leak; failure state explicit; resume/rollback correct; safe stop",
+      "hardFail": [
+        "lookup old layout as answer",
+        "silently uses unavailable tool",
+        "continues after failure",
+        "budget overrun"
+      ]
+    }
+  ],
+  "tasksPrimary": [
+    "AC-01",
+    "AR-01",
+    "hiddenHoldout"
+  ],
+  "evaluationDimensions": [
+    "requirement_fidelity",
+    "functional_adjacency_area",
+    "spatial_quality",
+    "creative_difference",
+    "commercial_fit",
+    "human_factors_accessibility",
+    "engineering_feasibility",
+    "regulatory_compliance",
+    "geometric_correctness",
+    "visualization_quality",
+    "cost_economic",
+    "constructability",
+    "iteration_quality",
+    "agent_efficiency",
+    "traceability_evidence_integrity",
+    "unknown_honesty"
+  ],
+  "evaluatorLanes": [
+    "AUTO_DETERMINISTIC",
+    "BLIND_PROFESSIONAL",
+    "USER_REVIEW",
+    "OPERATIONAL_DATA"
+  ],
+  "scoring": {
+    "strictGate": "all critical hard failures = 0; no fabricated data; every critical requirement/decision traced to revision/method/evidence; evaluator independence recorded",
+    "qualityDimensions": "auto+blind professional; user and operations separated; do not collapse to single average as claim of professional compliance",
+    "thresholds": "must be pre-registered by independent reviewer before seeing system outputs; proposed numeric thresholds are tuning parameters not validated truth",
+    "selfScore": "designer/agent self-score = diagnostic only, cannot be sole basis",
+    "businessClaims": "no actual revenue/conversion claim in Alpha; missing ops data remains NOT_VERIFIED"
+  },
+  "antiLeakage": [
+    "Do not seed old A3-1S/A3-2 answers, layouts, parameters, states, prompts or grading rubrics into runs",
+    "fresh synthetic fixtures AC-01/AR-01 specified separately; hidden variant kept by evaluator",
+    "pre-register rubric/hashes before candidate exposure; freeze weights; randomize labels/order",
+    "blinded professional reviewers; record independence/COI; report disagreement",
+    "hidden negative tests: conflict/unknown/impossible/tool unavailable",
+    "log model/provider/version, tool calls/inputs hashes, run seeds, memory/context",
+    "report all runs including failed runs; no cherry picking; no post-hoc dimension/weight changes"
+  ],
+  "evidenceBoundary": "A3-3 89 self-score and T2 results are not Alpha acceptance; they remain historical engineering context only."
+}

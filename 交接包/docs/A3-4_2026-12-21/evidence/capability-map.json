@@ -1,0 +1,155 @@
+{
+  "schema": "a3-4-capability-map/1",
+  "generated": "2026-12-21",
+  "product": "AI-native design decision & evidence platform, commercial-first",
+  "fixedDirections": [
+    "Commercial space is first professional domain",
+    "Residential is second domain for cross-domain generalization validation",
+    "Initial market: mainland China; rules/regions/versions configurable, not hardcoded",
+    "No code development/merge/main/authorization in A3-4"
+  ],
+  "alphaScope": "Decision-ready concept design slice: one new commercial fixture AC-01 + one residential fixture AR-01; no 3D kernel/BIM/IFC/photoreal; design core/evidence/eval/version is the gate.",
+  "capabilities": [
+    {
+      "id": "C01",
+      "capability": "多模态输入与需求理解",
+      "goal": "把自然语言/业务资料/CAD/图片转化为带来源/确认状态的需求清单，指出冲突和缺口。",
+      "inputs": "brief, docs, image/scan references, CAD/geo where present, prior notes",
+      "outputs": "Requirement ledger; DesignIntent draft; open questions; conflict list",
+      "dependencies": "C04,C05,C12",
+      "alphaScope": "PARTIAL_ALPHA: text/structured input + image as evidence only; no automatic survey measurement",
+      "acceptance": "Given requirements complete, each carries status/source/owner; missing is UNKNOWN not default; no claim to derive measured data from photo."
+    },
+    {
+      "id": "C02",
+      "capability": "商业目标与空间策略",
+      "goal": "把定位/目标客群/业态/经营假设转为可检验的策略问题和空间原则。",
+      "inputs": "business owner input, positioning hypothesis, target customer, offer/mix, journey hypotheses",
+      "outputs": "CommercialIntent; strategy hypotheses; experience/flow requirements",
+      "dependencies": "C01,C03,C04; real ops data where needed",
+      "alphaScope": "ADVISORY_ALPHA: hypotheses and questions only; no revenue prediction",
+      "acceptance": "Every business claim labelled evidence/assumption; no causal/income claim without data."
+    },
+    {
+      "id": "C03",
+      "capability": "空间规划与功能关系",
+      "goal": "定义program、面积区间、容量/邻接/公私/服务关系和可调整变量。",
+      "inputs": "area/usage constraints, capacity rules, adjacency/preferences, entrance/structure",
+      "outputs": "typed SpaceProgram/Relations; objective/constraint set",
+      "dependencies": "C01,C02,C05,C07",
+      "alphaScope": "IN_ALPHA",
+      "acceptance": "No contradiction between sum ranges and total; each metric testable and traceable."
+    },
+    {
+      "id": "C04",
+      "capability": "设计知识和方法选择",
+      "goal": "选择带适用条件/地区/版本的DesignKnowledge和DesignMethod，并记录选择理由。",
+      "inputs": "domain pack, evidence refs, project context, regions/jurisdictions",
+      "outputs": "selected methods, rejected methods/reasons, knowledge citations",
+      "dependencies": "C01,C03; knowledge registry",
+      "alphaScope": "IN_ALPHA (minimal domain packs)",
+      "acceptance": "Every invoked method exists, is applicable, is implementationState active; no specOnly auto execution."
+    },
+    {
+      "id": "C05",
+      "capability": "方案生成与空间建模",
+      "goal": "在已给空间中生成≥2个实质不同、边界合法的概念方案。",
+      "inputs": "intent/constraints, measured geometry, catalog, prompt / change requests",
+      "outputs": "CandidateOptions with layout/geometry/attributes + metrics + explanation",
+      "dependencies": "C03,C04,C06,C07; solver policy",
+      "alphaScope": "PARTIAL_ALPHA: 2D rectangle/single-floor + columns/shaft obstacles, no arbitrary polygon; 2+ options",
+      "acceptance": "At least 2 distinct options; constraints checked; invalid/no feasible truthful; not copy old B1 layout."
+    },
+    {
+      "id": "C06",
+      "capability": "几何与模型表示",
+      "goal": "提供可计算/可渲染的几何事实与语义标志，不把viewer当数据真值。",
+      "inputs": "zone polygons/rects, walls/openings/obstacles, furniture footprints, units",
+      "outputs": "revisioned spatial model: rooms/zones/props/openings + geometry hashes",
+      "dependencies": "C05; geometry adapter (2D native for Alpha)",
+      "alphaScope": "PARTIAL_ALPHA: 2D ops; optional existing viewer 3D; no 3D solid/B-Rep/BIM",
+      "acceptance": "Area/overlap/clearance recompute from geometry; unit/coordinate/version explicit; geometry issues not hidden."
+    },
+    {
+      "id": "C07",
+      "capability": "工程及专业约束检查",
+      "goal": "对可计算指标自动检查；对专业/未知项明确标NOT_VERIFIED或转专业确认。",
+      "inputs": "spatial model, requirements, jurisdiction/standard refs, measured door/structure data where available",
+      "outputs": "check results with status/metric/evidence/method; conflict list; required reviews",
+      "dependencies": "C03,C04,C06; external tools/professionals",
+      "alphaScope": "PARTIAL_ALPHA: area/capacity/overlap/clearance prechecks; no fire/structure/comfort compliance",
+      "acceptance": "No formal PASS without scope/authority; unknown data becomes NOT_VERIFIED; specialist-dependent results routed."
+    },
+    {
+      "id": "C08",
+      "capability": "方案评估、比较与迭代",
+      "goal": "用固定标准比较多个方案，解释取舍，处理反馈/局部修改并保留变更依据。",
+      "inputs": "candidates, frozen rubric, evidence/status, user/professional feedback, change request",
+      "outputs": "DesignEvaluation plan, EvaluationRecords, comparison/DecisionRecord, new revision",
+      "dependencies": "C04,C05,C07,C10",
+      "alphaScope": "IN_ALPHA",
+      "acceptance": "Hard gates, tradeoffs, rejected alternatives/unknowns visible; change→re-eval; no post-hoc rubric."
+    },
+    {
+      "id": "C09",
+      "capability": "数量、成本与运营分析",
+      "goal": "从state计数量/参考成本，区分可算指标和需真实POS/流量/财务数据；不伪工程预算/营收。",
+      "inputs": "prop/space types & counts, price sources/dates/regions/grades, optional ops data",
+      "outputs": "quantity ledger, cost range/coverage/exclusions, hypotheses + data needs",
+      "dependencies": "C03,C06; price data external; operations data external",
+      "alphaScope": "PARTIAL_ALPHA: furniture/soft reference cost; ops = hypothesis only",
+      "acceptance": "Every quantity traces to revision/formula/source; unpriced/yellow flags; no budget compliance when budget unknown."
+    },
+    {
+      "id": "C10",
+      "capability": "版本、证据与决策管理",
+      "goal": "用不可变记录保存证据、评价、决策和版本链；支持回滚和审计。",
+      "inputs": "all evaluations/claims, actor/reviewer, changeSet, prior revision",
+      "outputs": "EvidenceRecords, EvaluationRecords, DecisionRecords, VersionRevision graph",
+      "dependencies": "C04,C07,C08; existing MBP",
+      "alphaScope": "IN_ALPHA",
+      "acceptance": "Every material claim/review/decision links to revision+source; old records unchanged; rollback exact."
+    },
+    {
+      "id": "C11",
+      "capability": "多格式交付与外部工具协作",
+      "goal": "输出可审阅设计包与机器数据；外部工具通过可替换adapter接入。",
+      "inputs": "revised model, evidence chain, decision record, preview/report templates",
+      "outputs": "decision brief (HTML/JSON/2D; optional viewer3D), export artifacts; Capability manifests",
+      "dependencies": "C08,C10; tools adapters",
+      "alphaScope": "PARTIAL_ALPHA: HTML/JSON/2D + optional existing viewer; no IFC/Blender integration",
+      "acceptance": "Deliverables recomputable from recorded state/records; tool version/limits visible; no render=proof."
+    },
+    {
+      "id": "C12",
+      "capability": "Agent Runtime、工具编排与治理",
+      "goal": "规划执行/工具调用/预算/权限/恢复；不允许自查代验证或越权改canonical。",
+      "inputs": "DesignIntent, registry, budgets, roles, audit log",
+      "outputs": "execution plan/run log, tool call envelope, approvals, failure recovery",
+      "dependencies": "C04,C07,C08,C10; gateway; external tools",
+      "alphaScope": "PARTIAL_ALPHA: single-agent runtime contract; no multi-agent swarm; no production auth",
+      "acceptance": "All calls traceable; tool outputs validated; approval gate for risky writes; failure leaves prior revision intact."
+    }
+  ],
+  "summary": {
+    "count": 12,
+    "fullInAlpha": [
+      "C03",
+      "C04",
+      "C08",
+      "C10"
+    ],
+    "partialAlpha": [
+      "C01",
+      "C05",
+      "C06",
+      "C07",
+      "C09",
+      "C11",
+      "C12"
+    ],
+    "advisoryOnly": [
+      "C02"
+    ]
+  }
+}

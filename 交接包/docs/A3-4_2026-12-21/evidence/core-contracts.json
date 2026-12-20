@@ -1,0 +1,529 @@
+{
+  "schema": "a3-4-core-contracts/1",
+  "generated": "2026-12-21",
+  "canonicalEnums": {
+    "evidenceGrade": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "requirementStatus": [
+      "CONFIRMED",
+      "SOURCE_VERIFIED",
+      "PROPOSED_TEST_ASSUMPTION",
+      "UNKNOWN",
+      "CONFLICT"
+    ],
+    "evaluationStatus": [
+      "PASS",
+      "FAIL",
+      "NOT_VERIFIED",
+      "ASSUMPTION_BASED",
+      "NOT_APPLICABLE"
+    ],
+    "executionStatus": [
+      "PLANNED",
+      "RUNNING",
+      "WAITING_INPUT",
+      "WAITING_REVIEW",
+      "PARTIAL",
+      "SUCCEEDED",
+      "FAILED",
+      "BLOCKED",
+      "CANCELLED"
+    ],
+    "executionClass": [
+      "AUTO_CHECK",
+      "AUTO_WITH_GATE",
+      "PROFESSIONAL_CONFIRMATION",
+      "ADVISORY_ONLY",
+      "HUMAN_APPROVAL_REQUIRED"
+    ],
+    "implementationState": [
+      "SPEC_ONLY",
+      "PROTOTYPE",
+      "TESTED",
+      "VALIDATED"
+    ],
+    "evaluatorType": [
+      "AUTO_DETERMINISTIC",
+      "PROFESSIONAL_REVIEW",
+      "USER_REVIEW",
+      "OPERATIONAL_DATA",
+      "BLIND_PROFESSIONAL"
+    ],
+    "methodLifecycle": [
+      "DRAFT",
+      "REVIEWED",
+      "IMPLEMENTED",
+      "VALIDATED",
+      "ACTIVE",
+      "DEPRECATED"
+    ],
+    "recordStatus": [
+      "DRAFT",
+      "PROPOSED",
+      "REVIEWED",
+      "APPROVED",
+      "SUPERSEDED",
+      "REJECTED",
+      "WITHDRAWN"
+    ]
+  },
+  "objects": [
+    {
+      "name": "DesignKnowledge",
+      "idPrefix": "dk_",
+      "role": "versioned knowledge assertion/pattern/rule with applicability and source",
+      "required": [
+        "id",
+        "version",
+        "domain",
+        "knowledgeClass",
+        "statement",
+        "applicability",
+        "nonApplicability",
+        "sourceRefs",
+        "evidenceGrade",
+        "jurisdiction",
+        "reviewStatus",
+        "reviewerRefs",
+        "createdAt",
+        "supersedes?"
+      ],
+      "knowledgeClass": [
+        "K1_LAW",
+        "K2_SCIENCE",
+        "K3_STANDARD",
+        "K4_HEURISTIC",
+        "K5_THEORY",
+        "K6_SOFTWARE_TECH",
+        "K7_VERIFIED_CASE",
+        "K8_ASSUMPTION"
+      ],
+      "invariants": [
+        "sourceRefs nonempty for active",
+        "K5 theory cannot be used as mandatory PASS",
+        "K8 never promoted to fact without review",
+        "jurisdiction required for K1/K3",
+        "supersedes forms DAG with no cycles"
+      ],
+      "lifecycle": [
+        "DRAFT",
+        "REVIEWED",
+        "ACTIVE",
+        "DEPRECATED"
+      ]
+    },
+    {
+      "name": "DesignMethod",
+      "idPrefix": "dm_",
+      "role": "executable professional method contract (not free-text recipe)",
+      "required": [
+        "id",
+        "name",
+        "version",
+        "domain",
+        "purpose",
+        "sourceRefs",
+        "applicability",
+        "nonApplicability",
+        "inputSchema",
+        "preconditions",
+        "steps",
+        "toolCapabilities",
+        "outputSchema",
+        "qualityRequirements",
+        "validationRuleRefs",
+        "failurePolicies",
+        "degradationPolicy",
+        "confidencePolicy",
+        "evidenceRequirements",
+        "reviewRequirement",
+        "executionClass",
+        "implementationState",
+        "active",
+        "reviewerRefs"
+      ],
+      "invariants": [
+        "invocable only if active and implementationState in TESTED|VALIDATED and all required steps bound",
+        "specOnly cannot be invoked automatically",
+        "every step has executor/capability binding; natural-language-only steps are invalid",
+        "tools are referenced by capability id and version, not hardcoded vendor",
+        "failing input gives NOT_VERIFIED/FAIL not PASS"
+      ],
+      "lifecycle": [
+        "DRAFT",
+        "REVIEWED",
+        "IMPLEMENTED",
+        "VALIDATED",
+        "ACTIVE",
+        "DEPRECATED"
+      ]
+    },
+    {
+      "name": "DesignIntent",
+      "idPrefix": "di_",
+      "role": "mutable-versioned authority for a design question; frozen copy referenced by execution",
+      "required": [
+        "id",
+        "version",
+        "projectId",
+        "baseRevisionRef",
+        "title",
+        "goal",
+        "requirements",
+        "objectives",
+        "constraints",
+        "variables",
+        "acceptanceCriteria",
+        "evidencePolicy",
+        "deliverables",
+        "allowedToolCapabilities",
+        "budgetLimits",
+        "status",
+        "createdBy",
+        "createdAt"
+      ],
+      "requirementItem": {
+        "fields": [
+          "id",
+          "text",
+          "metric?",
+          "threshold?",
+          "unit?",
+          "status",
+          "sourceRefs",
+          "owner",
+          "priority",
+          "rationale?"
+        ],
+        "invariant": "status uses requirementStatus; no UNKNOWN value silently defaulted"
+      },
+      "invariants": [
+        "revision pinned; any change creates new version, never edit in place",
+        "design question may not contain a ready layout answer from historical tests",
+        "no open conflict can be promoted to CONFIRMED without named owner",
+        "all threshold units explicit"
+      ],
+      "lifecycle": [
+        "DRAFT",
+        "REVIEWED",
+        "FROZEN_FOR_RUN",
+        "SUPERSEDED"
+      ]
+    },
+    {
+      "name": "DesignExecution",
+      "idPrefix": "dx_",
+      "role": "a bounded run of selected methods producing candidate(s) and observations for an intent version",
+      "required": [
+        "id",
+        "version",
+        "intentRef",
+        "plan",
+        "selectedMethodRefs",
+        "rejectedMethodReasons",
+        "runStatus",
+        "steps",
+        "toolCallRefs",
+        "outputCandidateRefs",
+        "budgetUsed",
+        "modelRefs",
+        "startedAt",
+        "finishedAt?",
+        "errorRefs?"
+      ],
+      "invariants": [
+        "execution never writes ProjectState directly",
+        "every step result links to tool call/evidence/record",
+        "runStatus uses executionStatus",
+        "input revision/intent hash pinned",
+        "budget exceeded stops with explicit state",
+        "same inputs+version+seed produce same reproducible output or documented nondeterminism"
+      ],
+      "lifecycle": [
+        "PLANNED",
+        "RUNNING",
+        "WAITING_INPUT",
+        "WAITING_REVIEW",
+        "SUCCEEDED",
+        "PARTIAL",
+        "FAILED",
+        "BLOCKED",
+        "CANCELLED"
+      ]
+    },
+    {
+      "name": "DesignEvaluation",
+      "idPrefix": "de_",
+      "role": "evaluation plan/config frozen before seeing scores",
+      "required": [
+        "id",
+        "version",
+        "scope",
+        "candidateRefs",
+        "rubricVersion",
+        "dimensions",
+        "hardGates",
+        "evaluatorPlan",
+        "preRegisteredAt",
+        "status",
+        "createdBy"
+      ],
+      "dimensionItem": {
+        "fields": [
+          "dimensionId",
+          "name",
+          "metric",
+          "methodRef",
+          "unit",
+          "threshold",
+          "hardGate",
+          "evidenceRequirement",
+          "evaluatorTypes",
+          "weight?"
+        ],
+        "invariant": "weights documented and pre-registered; no post-hoc edit"
+      },
+      "invariants": [
+        "rubric frozen after first candidate is seen",
+        "different evaluator types kept separate",
+        "not a numeric result itself; produces EvaluationRecords",
+        "professional/ops claims need plan before run"
+      ],
+      "lifecycle": [
+        "DRAFT",
+        "PRE_REGISTERED",
+        "ACTIVE",
+        "CLOSED",
+        "SUPERSEDED"
+      ]
+    },
+    {
+      "name": "EvaluationRecord",
+      "idPrefix": "er_",
+      "role": "immutable result of one evaluation dimension for one candidate",
+      "required": [
+        "id",
+        "evaluationRef",
+        "candidateRef",
+        "revisionRef",
+        "dimensionId",
+        "methodRef",
+        "status",
+        "observedValue",
+        "unit",
+        "threshold",
+        "evidenceRefs",
+        "evaluator",
+        "inputsHash",
+        "evaluatedAt",
+        "limitations"
+      ],
+      "evaluator": {
+        "fields": [
+          "type",
+          "id",
+          "independent",
+          "qualification?",
+          "conflictOfInterest?"
+        ]
+      },
+      "invariants": [
+        "status must use evaluationStatus exactly",
+        "PASS/FAIL only when required evidence/inputs meet method preconditions",
+        "NOT_VERIFIED is valid and not failure",
+        "evaluatorType required; self evaluation flagged non-independent",
+        "no record without methodRef and evidence/inputs hash",
+        "result includes threshold/units, no bare score"
+      ],
+      "lifecycle": [
+        "ISSUED",
+        "SUPERSEDED_BY_NEW_RECORD"
+      ]
+    },
+    {
+      "name": "EvidenceRecord",
+      "idPrefix": "ev_",
+      "role": "claim-scoped provenance with grade/applicability/validity",
+      "required": [
+        "id",
+        "claim",
+        "source",
+        "evidenceGrade",
+        "domain",
+        "jurisdiction",
+        "applicability",
+        "recordedAt",
+        "recordedBy",
+        "confidence",
+        "reviewStatus",
+        "validUntil?"
+      ],
+      "source": {
+        "fields": [
+          "type",
+          "title",
+          "publisher",
+          "urlOrRef",
+          "versionOrDate",
+          "accessedAt",
+          "locator?"
+        ]
+      },
+      "invariants": [
+        "every active evidence has source and grade",
+        "grade A standard is context/region version-bound",
+        "unknown/absence recorded as unknown not invented",
+        "hash optional for files; immutable versioned",
+        "conflict must be explicit and not silently averaged"
+      ],
+      "lifecycle": [
+        "PROPOSED",
+        "REVIEWED",
+        "ACTIVE",
+        "DEPRECATED"
+      ]
+    },
+    {
+      "name": "DecisionRecord",
+      "idPrefix": "dec_",
+      "role": "accountable design choice with rationale/alternatives/residual risk",
+      "required": [
+        "id",
+        "version",
+        "intentRef",
+        "decisionType",
+        "candidateRefs",
+        "chosenCandidateRef?",
+        "rationale",
+        "criteriaRefs",
+        "rejectedReasons",
+        "residualRisks",
+        "unknownRefs",
+        "owner",
+        "approverRefs",
+        "conditions",
+        "resultRevisionRef?",
+        "createdAt",
+        "supersedes?"
+      ],
+      "invariants": [
+        "decisionType in provisional|approved|deferred|rejected|withdrawn",
+        "provisional cannot authorize purchase/construction",
+        "professional/safety/commerce gates require named approver/role",
+        "rejected alternatives and reasons preserved",
+        "decision references evidence+evaluation and revision if committed",
+        "decision immutable; changes create superseding record"
+      ],
+      "lifecycle": [
+        "PROPOSED",
+        "REVIEWED",
+        "APPROVED",
+        "DEFERRED",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    },
+    {
+      "name": "VersionRevision",
+      "idPrefix": "rev_",
+      "role": "immutable committed design-state revision plus artifact references and audit chain",
+      "required": [
+        "id",
+        "parentRevisionRef?",
+        "stateHash",
+        "changeSetRef",
+        "createdAt",
+        "createdBy",
+        "status",
+        "linkedRecords",
+        "commitMessage",
+        "approvalRefs?",
+        "revertOf?"
+      ],
+      "invariants": [
+        "revision IDs content-bound; parent chain acyclic; rollback creates compensating revision, never rewrites history",
+        "only commit/write path may create; tools/agents no direct write",
+        "all candidate/evaluation/decision artefacts reference exact revision",
+        "stateHash computed from canonical state",
+        "reverted/superseded states keep old revision readable"
+      ],
+      "lifecycle": [
+        "DRAFT",
+        "COMMITTED",
+        "REVERTED",
+        "SUPERSEDED"
+      ]
+    }
+  ],
+  "relationships": [
+    [
+      "DesignMethod",
+      "uses",
+      "DesignKnowledge"
+    ],
+    [
+      "DesignIntent",
+      "selects",
+      "DesignMethod"
+    ],
+    [
+      "DesignExecution",
+      "instantiates",
+      "DesignIntent"
+    ],
+    [
+      "DesignExecution",
+      "calls",
+      "ToolCapability"
+    ],
+    [
+      "DesignEvaluation",
+      "evaluates",
+      "Candidate/Revision"
+    ],
+    [
+      "EvaluationRecord",
+      "belongs to",
+      "DesignEvaluation"
+    ],
+    [
+      "EvaluationRecord",
+      "cites",
+      "EvidenceRecord"
+    ],
+    [
+      "DecisionRecord",
+      "selects/rejects",
+      "Candidate"
+    ],
+    [
+      "DecisionRecord",
+      "cites",
+      "EvaluationRecord,EvidenceRecord"
+    ],
+    [
+      "VersionRevision",
+      "contains snapshot of",
+      "State + linked records"
+    ],
+    [
+      "EvidenceRecord",
+      "can be source for",
+      "DesignKnowledge,EvaluationRecord,DecisionRecord"
+    ]
+  ],
+  "bindingRules": [
+    "All references are by explicit id+version; no implicit current pointer",
+    "Immutable after issue; change=supersede",
+    "Requirement statuses use requirementStatus enum",
+    "Evaluation gate uses evaluationStatus enum",
+    "Unknown data never assigned a numeric default",
+    "Missing evidence never produces PASS",
+    "T2 old states/outputs not a golden answer"
+  ],
+  "note": "Contracts are design artifacts for A3-4, not implemented code or product schema."
+}

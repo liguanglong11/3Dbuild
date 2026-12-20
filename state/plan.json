@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 14,
-  "updated_at": "2026-12-20T19:39:51.567538Z",
+  "revision": 15,
+  "updated_at": "2026-12-20T20:23:28.690631Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -93,6 +93,11 @@
       "id": "A3-3",
       "title": "A3-3 · Design Intelligence & AI-Native Capability Research（2026-12-21，研究 only）",
       "detail": "设计知识体系、可执行方法、商业空间智能、竞品/工具、T2能力差距、目标架构（Design Core+Runtime+Tool Mesh）、评测基准、分阶段路线、Human决策登记；不改生产代码/数据/主线。"
+    },
+    {
+      "id": "A3-4",
+      "title": "A3-4 · Product Definition & Design Core Alpha Architecture（2026-12-21，文档/契约 only）",
+      "detail": "产品定义与能力地图、商业/住宅能力模型、Design Core Alpha架构/9对象/执行协议、工具F-01实证计划、Benchmark、AC-01/AR-01验证、Alpha路线资源、决策登记与自审；不开发、不改main代码。"
     }
   ],
   "milestones": [
@@ -190,6 +195,11 @@
       "id": "AM3-3",
       "title": "AM3-3 · A3-3 设计智能与AI-Native能力研究验收（研究 only）",
       "phase": "A3-3"
+    },
+    {
+      "id": "AM3-4",
+      "title": "AM3-4 · A3-4 产品定义与Design Core Alpha蓝图验收（设计 only）",
+      "phase": "A3-4"
     }
   ],
   "tasks": [
@@ -1156,6 +1166,146 @@
         "A3-3-8"
       ],
       "acceptance": "main仅报告/证据/状态；plan14/current26；H-15；round03；不设review/accepted。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-0",
+      "title": "A3-4-0 · 输入取证/边界基线",
+      "milestone": "AM3-4",
+      "depends_on": [],
+      "acceptance": "A3-3 A–J、T2证据、main；不夸大T2；G1–G8/F-01..05/授权范围",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-1",
+      "title": "A3-4-1 · G1 产品定义与能力地图",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-0"
+      ],
+      "acceptance": "12能力域含goal/input/output/deps/alphaScope/acceptance；商业第一域、住宅泛化、中国配置。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-2",
+      "title": "A3-4-2 · G4 商业空间能力模型",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-1"
+      ],
+      "acceptance": "CM1–CM8；几何可算 vs 需真实运营；顾客旅程/三线/展示/经济/反馈；不简化为装修。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-3",
+      "title": "A3-4-3 · 住宅泛化验证模型",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-1"
+      ],
+      "acceptance": "共享9对象；≥3共享方法+≥2住宅方法；AR-01新合成fixture；非第二产品。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-4",
+      "title": "A3-4-4 · G2 Design Core Alpha架构",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-1"
+      ],
+      "acceptance": "Design Core+Runtime+Tool Mesh；9对象、生命周期、边界/接口、多域多模型多工具、失败/复杂度。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-5",
+      "title": "A3-4-5 · 核心数据契约",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-4"
+      ],
+      "acceptance": "core-contracts.json 9对象+枚举/关系/不变量；G3 method schema/example；与G6/G7一致。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-6",
+      "title": "A3-4-6 · G5 工具策略/F-01计划",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-0"
+      ],
+      "acceptance": "env probe无外部工具；12候选/6实验；CP-SAT等全部NOT RUN，不能文档当实测。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-7",
+      "title": "A3-4-7 · G6 评估与Benchmark",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-1"
+      ],
+      "acceptance": "8 Alpha suites/16维/4 evaluator；防泄漏/盲评/冻结rubric；AC-01/AR-01/hidden。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-8",
+      "title": "A3-4-8 · G7 端到端验证任务",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-2",
+        "A3-4-3",
+        "A3-4-7"
+      ],
+      "acceptance": "AC-01完整商业决策包+AR-01住宅探针；输入/期望/专业/未知/失败/迭代；旧B1答案禁入。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-9",
+      "title": "A3-4-9 · G8 Alpha路线/资源/风险",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-4",
+        "A3-4-5",
+        "A3-4-6"
+      ],
+      "acceptance": "A0–A3+P1 conditional；44–83人周/18–26周/外部费用¥5–25万；阶段gate/风险/暂缓。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-10",
+      "title": "A3-4-10 · 关键产品决策登记",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-1",
+        "A3-4-9"
+      ],
+      "acceptance": "22项：10 evidence-ready/5 human/2 real data/3 professional/2 unknown；推荐+影响；不擅自批准。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-11",
+      "title": "A3-4-11 · Findings/一致性自审",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-2",
+        "A3-4-4",
+        "A3-4-5",
+        "A3-4-6",
+        "A3-4-7",
+        "A3-4-8",
+        "A3-4-9",
+        "A3-4-10"
+      ],
+      "acceptance": "F-01..05回应；19/19结构一致；SELF_REVIEW_PASS(design only)；限制。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-12",
+      "title": "A3-4-12 · Workbench新assessment交付",
+      "milestone": "AM3-4",
+      "depends_on": [
+        "A3-4-11"
+      ],
+      "acceptance": "main只docs/contracts/state；plan15/current28；H-16；round04；无开发/主line代码。",
       "status": "planned"
     }
   ]

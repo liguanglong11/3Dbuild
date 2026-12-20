@@ -1,0 +1,329 @@
+{
+  "id": "dm.program_area_capacity.v1",
+  "name": "Program area & capacity feasibility screen",
+  "version": "1.0.0",
+  "domain": [
+    "commercial",
+    "residential",
+    "generic"
+  ],
+  "purpose": "Check whether supplied area/capacity ranges are jointly feasible in the currently measured spaces and produce transparent allocation candidates for downstream design.",
+  "sourceRefs": [
+    "A3-3 DM-01",
+    "A3-4 G3 executable contract",
+    "A3-2-T2 area/capacity evidence (prototype only)"
+  ],
+  "evidenceGrade": "B",
+  "applicability": [
+    "early concept stage; area ranges and capacity rules are explicit",
+    "units normalized and space boundaries present"
+  ],
+  "nonApplicability": [
+    "no total area or unresolved boundary geometry",
+    "statutory occupancy/egress or actual business performance must be certified/predicted"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "projectId",
+      "baseRevisionRef",
+      "spaceBoundaries",
+      "requirements"
+    ],
+    "properties": {
+      "projectId": {
+        "type": "string"
+      },
+      "baseRevisionRef": {
+        "type": "string"
+      },
+      "spaceBoundaries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "spaceId",
+            "geometry",
+            "areaM2",
+            "geometryEvidenceRef"
+          ]
+        }
+      },
+      "requirements": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "programId",
+            "unit",
+            "areaMinM2",
+            "areaMaxM2",
+            "status",
+            "sourceRefs"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "programId": {
+              "type": "string"
+            },
+            "unit": {
+              "const": "m2"
+            },
+            "areaMinM2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "areaMaxM2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "capacityMetric": {
+              "enum": [
+                "count",
+                "display_frontage_m",
+                "none"
+              ]
+            },
+            "capacityMin": {
+              "type": "number"
+            },
+            "status": {
+              "enum": [
+                "CONFIRMED",
+                "SOURCE_VERIFIED",
+                "PROPOSED_TEST_ASSUMPTION",
+                "UNKNOWN",
+                "CONFLICT"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "preconditions": [
+    {
+      "id": "P1",
+      "check": "references pin a committed revision"
+    },
+    {
+      "id": "P2",
+      "check": "all geometry units normalized to metres; total area computed from boundaries not copied from brief"
+    },
+    {
+      "id": "P3",
+      "check": "at least one requirement with status CONFIRMED or PROPOSED; UNKNOWN items cannot be silently inferred"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "op": "VALIDATE_INPUTS",
+      "executor": "core.schema_validate",
+      "outputKey": "validated_inputs",
+      "onFailure": "FAIL_INVALID_INPUT"
+    },
+    {
+      "id": "S2",
+      "op": "CALL_TOOL",
+      "executor": "tool.geometry.measure_area",
+      "toolCapability": "geometry.measure_area@1",
+      "inputRefs": [
+        "spaceBoundaries"
+      ],
+      "outputKey": "measured_areas",
+      "onFailure": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "S3",
+      "op": "COMPUTE",
+      "executor": "core.arithmetic",
+      "inputRefs": [
+        "requirements",
+        "measured_areas"
+      ],
+      "outputKey": "range_summary",
+      "onFailure": "FAIL_INVALID_INPUT"
+    },
+    {
+      "id": "S4",
+      "op": "GENERATE",
+      "executor": "solver.allocation_enumeration_or_cp_sat",
+      "inputRefs": [
+        "validated_inputs",
+        "range_summary"
+      ],
+      "outputKey": "allocations",
+      "onFailure": "NO_FEASIBLE"
+    },
+    {
+      "id": "S5",
+      "op": "CHECK",
+      "executor": "validator.area_capacity",
+      "inputRefs": [
+        "allocations",
+        "requirements",
+        "measured_areas"
+      ],
+      "outputKey": "evaluation_inputs",
+      "onFailure": "FAIL_INVALID_INPUT"
+    },
+    {
+      "id": "S6",
+      "op": "REQUIRE_REVIEW",
+      "executor": "human_or_agent_review",
+      "inputRefs": [
+        "evaluation_inputs"
+      ],
+      "outputKey": "review_request",
+      "onFailure": "WAITING_REVIEW"
+    }
+  ],
+  "toolCapabilities": [
+    {
+      "capabilityId": "geometry.measure_area",
+      "version": "1",
+      "required": true
+    },
+    {
+      "capabilityId": "solver.allocation",
+      "version": "1",
+      "required": true
+    },
+    {
+      "capabilityId": "validator.area_capacity",
+      "version": "1",
+      "required": true
+    }
+  ],
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "feasibility",
+      "spaceAreaM2",
+      "requirementRows",
+      "allocations",
+      "conflictReasons",
+      "statusSummary"
+    ],
+    "properties": {
+      "feasibility": {
+        "enum": [
+          "FEASIBLE",
+          "INFEASIBLE",
+          "PARTIAL",
+          "UNKNOWN"
+        ]
+      },
+      "spaceAreaM2": {
+        "type": "number"
+      },
+      "requirementRows": {
+        "type": "array"
+      },
+      "allocations": {
+        "type": "array"
+      },
+      "conflictReasons": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "statusSummary": {
+        "type": "object"
+      }
+    }
+  },
+  "qualityRequirements": [
+    {
+      "id": "Q1",
+      "requirement": "every allocation references requirement/space/evidence and sums to measured total within tolerance"
+    },
+    {
+      "id": "Q2",
+      "requirement": "no unallocated area is hidden; report residual"
+    },
+    {
+      "id": "Q3",
+      "requirement": "all assumption-based targets stay ASSUMPTION_BASED"
+    }
+  ],
+  "validationRules": [
+    {
+      "id": "V1",
+      "type": "sum_balance",
+      "expression": "sum(space area) == total measured area within 0.01 m2",
+      "onFailure": "FAIL"
+    },
+    {
+      "id": "V2",
+      "type": "bounds",
+      "expression": "allocateMinM2 <= target <= allocateMaxM2",
+      "onFailure": "FAIL"
+    },
+    {
+      "id": "V3",
+      "type": "coverage",
+      "expression": "each requirement has status + evidenceRefs",
+      "onFailure": "NOT_VERIFIED"
+    }
+  ],
+  "failurePolicies": [
+    {
+      "code": "E_INPUT_INCOMPLETE",
+      "condition": "required input absent/invalid",
+      "action": "stop; list missing inputs; no default fill",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "code": "E_NO_FEASIBLE",
+      "condition": "sum min > area or sum max < area or no allocation",
+      "action": "return conflicts/reasons",
+      "status": "FAIL"
+    },
+    {
+      "code": "E_TOOL_UNAVAILABLE",
+      "condition": "required geometry capability unavailable",
+      "action": "block; do not replace with estimate unless capability passes equivalence test",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "degradationPolicy": {
+    "allowed": false,
+    "mode": "fail-closed",
+    "note": "cannot assume default total area; manual draft may be advisory only with explicit NOT_VERIFIED"
+  },
+  "confidencePolicy": {
+    "arithmetic": "high if units/tolerance valid",
+    "requirementConfidence": "inherits weakest input status",
+    "rule": "any UNKNOWN/PROPOSED requirement cannot yield PASS as if confirmed",
+    "aggregation": "min status; not an average"
+  },
+  "evidenceRequirements": [
+    "each input requirement carries sourceRefs/status",
+    "geometry area evidence record must be attached",
+    "tool capability version and input hash recorded"
+  ],
+  "reviewRequirement": {
+    "class": "AUTO_CHECK",
+    "humanApprovalRequiredForCommit": false,
+    "professionalConfirmationRequired": false,
+    "note": "capacity/area screen only; occupancy/fire/healthcode not certified"
+  },
+  "executionClass": "AUTO_CHECK",
+  "implementationState": "SPEC_ONLY",
+  "active": false,
+  "lifecycleState": "DRAFT",
+  "reviewerRefs": [],
+  "notes": "A3-4 design artifact, not product implementation. T2 is prototype evidence only; must pass Alpha contract tests and independent review before active."
+}

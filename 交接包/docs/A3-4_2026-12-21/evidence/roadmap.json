@@ -1,0 +1,170 @@
+{
+  "schema": "a3-4-roadmap-and-resources/1",
+  "generated": "2026-12-21",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "scope": "A0–A3 Alpha; P1 conditional; no product development authorized by A3-4.",
+  "effortAssumptions": [
+    "persons-weeks are planning ranges; small team; excludes long procurement/real client delays",
+    "1 FTE = 1 person full week; full-loaded labor cost org-specific",
+    "assume Alpha 16–24 calendar weeks after A0; if review/legal/recruit delays then later",
+    "not a quote/commitment"
+  ],
+  "totals": {
+    "calendar": "约18–26周（Alpha A0–A3，含review缓冲）",
+    "personWeeks": "44–83人周",
+    "directExternalCostCNY": "约 ¥50,000–250,000（专业review、数据/许可/模型额度；视范围，不含内部人力；低置信度）",
+    "illustrativeFullyLoadedLaborCNY": "若按 ¥6,000–15,000/人周，内部人力约 ¥264,000–1,245,000；实际用组织费率替换，不可当报价"
+  },
+  "phases": [
+    {
+      "id": "A0",
+      "name": "Decision & contract freeze",
+      "calendar": "2–3周",
+      "effort": "1–1.5 FTE（约3–5人周）",
+      "target": "冻结Alpha scope/预算/区域/审核人；确认J的Human/legal决策；细化契约负例",
+      "deliverables": [
+        "appointed product owner & professional reviewer",
+        "approved scope/risk/legal/data policy",
+        "frozen AC-01/AR-01 fixtures & rubric hashes"
+      ],
+      "dependencies": [
+        "Human decisions"
+      ],
+      "acceptance": [
+        "scope signed; reviewer/fixture availability; exclusions explicit"
+      ],
+      "risks": [
+        "决策悬置→不启动"
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "Design Core Alpha foundation",
+      "calendar": "6–8周",
+      "effort": "2.5–3.5 FTE（约15–28人周）",
+      "target": "实现设计对象/契约/方法注册&runner/证据&评估/版本最小闭环；仅internal 2D/算术；无图形内核",
+      "deliverables": [
+        "core-contract & schema tests",
+        "method runner + capability gateway + policy gates",
+        "evidence/eval/decision/version records with revision",
+        "one internal geometry/area/capacity method validated"
+      ],
+      "dependencies": [
+        "A0",
+        "E-S1/E-G1 plan; no external needed for base"
+      ],
+      "acceptance": [
+        "contract tests/neg cases; immutable+rollback; no auto PASS on missing; independent code review"
+      ],
+      "risks": [
+        "schema过度/知识库漂移/tool接口膨胀"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Commercial vertical slice AC-01",
+      "calendar": "6–8周",
+      "effort": "3–4 FTE（约18–32人周）",
+      "target": "AC-01完整决策包；≥2实质不同方案；自动check + 评价/证据/decision/变更rollback；visual/report",
+      "deliverables": [
+        "AC-01 decision package (HTML/JSON/2D; optional3D)",
+        "auto checks & cost/quantity coverage",
+        "blind professional review package",
+        "iteration script + rollback",
+        "2-3 Alpha methods tested/validated"
+      ],
+      "dependencies": [
+        "A1",
+        "AC-01 fixture+rules；独立reviewer；E-S1 if solver dependency"
+      ],
+      "acceptance": [
+        "AB-01..06 gate; hard failures0; professional signoff only scope; no unverified PASS"
+      ],
+      "risks": [
+        "方案仅有decor差异；商业假设滑成预测；专业盲评无档期"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Residential generalization & hidden/failure suite",
+      "calendar": "4–6周",
+      "effort": "2–3 FTE（约8–18人周）",
+      "target": "AR-01同core通过并完成AB-07/08；跨领域与失败恢复证明",
+      "deliverables": [
+        "AR-01 decision package same core",
+        "domain pack residential + >=2 residential methods",
+        "hidden fixture benchmark and failure/recovery logs",
+        "Alpha final report/independent review"
+      ],
+      "dependencies": [
+        "A2",
+        "independent reviewers for residential",
+        "hidden fixture holder"
+      ],
+      "acceptance": [
+        "same-core reuse + >=3 shared methods + no domain schema fork; failure states truthful; Alpha gate signed"
+      ],
+      "risks": [
+        "临时加字段/另写schema假装复用；隐藏题泄漏"
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Post-Alpha: adapter validations & product hardening",
+      "calendar": "conditional, 6–12周",
+      "effort": "待E-S1/E-G1/E-IFC结果",
+      "target": "只把经对照实验/真实需求证明的external tool或solver接入；持久化UI/role/audit; real pilot candidate",
+      "deliverables": [
+        "CP-SAT/2D/IFC adapter decision report",
+        "performance/robustness hardening",
+        "user evaluation kit"
+      ],
+      "dependencies": [
+        "Alpha accepted",
+        "additional budget/legal review"
+      ],
+      "acceptance": [
+        "measured ROI & risk accepted; no vendor lock; do not start before Alpha or before real need"
+      ],
+      "risks": [
+        "过早内核/BIM/渲染泥潭；商业effect证明不足"
+      ]
+    }
+  ],
+  "deferred": [
+    "完整自研B-Rep/CFD/FEM",
+    "完整BIM/IFC平台/Revit/ArchiCAD adoption",
+    "高保真渲染引擎",
+    "全领域知识库/大本体",
+    "自动规范审查/专业签章",
+    "真实经营预测/自动ROI",
+    "多Agent swarm/多租户SaaS/mobile"
+  ],
+  "risks": [
+    {
+      "risk": "Alpha scope creeps to platform",
+      "mitigation": "only AC-01/AR-01 gate; defer list; no new module without task value"
+    },
+    {
+      "risk": "self-evaluation/golden leaks",
+      "mitigation": "blind/frozen rubric/external review/new fixtures; no old answers"
+    },
+    {
+      "risk": "knowledge/method inactive or pure text",
+      "mitigation": "must be executable runtime with tests; SPEC_ONLY cannot run"
+    },
+    {
+      "risk": "no data/professional reviewers",
+      "mitigation": "Phase0 secure commitments; downgrade scope truthfully; not fake data"
+    },
+    {
+      "risk": "solver/geometry/tool integration surprises",
+      "mitigation": "E-S1/E-G1 early spikes; baseline/no dependency fallback; legal check"
+    },
+    {
+      "risk": "professional liability/standards version",
+      "mitigation": "config region; professional signoff; no compliance claims; legal review"
+    }
+  ],
+  "nextStageRecommendation": "Do not start full development now. After Human acceptance, first approved candidate step is Alpha A0 + A1 contract validation (small), using AC-01/AR-01; then stage gates. No A4/A2-1/A2-2/viewer authorization."
+}

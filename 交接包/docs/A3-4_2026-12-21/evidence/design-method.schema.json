@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maibuild.local/schema/a3-4/design-method.schema.json",
+  "title": "MAIBuild A3-4 DesignMethod executable contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "version",
+    "domain",
+    "purpose",
+    "sourceRefs",
+    "evidenceGrade",
+    "applicability",
+    "nonApplicability",
+    "inputSchema",
+    "preconditions",
+    "steps",
+    "toolCapabilities",
+    "outputSchema",
+    "qualityRequirements",
+    "validationRules",
+    "failurePolicies",
+    "degradationPolicy",
+    "confidencePolicy",
+    "evidenceRequirements",
+    "reviewRequirement",
+    "executionClass",
+    "implementationState",
+    "active",
+    "lifecycleState",
+    "reviewerRefs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^dm\\.[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidenceGrade": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "applicability": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "nonApplicability": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "inputSchema": {
+      "type": "object"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "op",
+          "executor",
+          "outputKey",
+          "onFailure"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "VALIDATE_INPUTS",
+              "COMPUTE",
+              "CALL_TOOL",
+              "GENERATE",
+              "CHECK",
+              "REQUIRE_REVIEW"
+            ]
+          },
+          "executor": {
+            "type": "string"
+          },
+          "toolCapability": {
+            "type": "string"
+          },
+          "inputRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputKey": {
+            "type": "string"
+          },
+          "onFailure": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "toolCapabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "capabilityId",
+          "version",
+          "required"
+        ],
+        "properties": {
+          "capabilityId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "qualityRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "validationRules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "failurePolicies": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "degradationPolicy": {
+      "type": "object"
+    },
+    "confidencePolicy": {
+      "type": "object"
+    },
+    "evidenceRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewRequirement": {
+      "type": "object"
+    },
+    "executionClass": {
+      "enum": [
+        "AUTO_CHECK",
+        "AUTO_WITH_GATE",
+        "PROFESSIONAL_CONFIRMATION",
+        "ADVISORY_ONLY",
+        "HUMAN_APPROVAL_REQUIRED"
+      ]
+    },
+    "implementationState": {
+      "enum": [
+        "SPEC_ONLY",
+        "PROTOTYPE",
+        "TESTED",
+        "VALIDATED"
+      ]
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "lifecycleState": {
+      "enum": [
+        "DRAFT",
+        "REVIEWED",
+        "IMPLEMENTED",
+        "VALIDATED",
+        "ACTIVE",
+        "DEPRECATED"
+      ]
+    },
+    "reviewerRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

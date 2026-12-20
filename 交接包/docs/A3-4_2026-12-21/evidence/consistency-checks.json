@@ -1,0 +1,192 @@
+{
+  "schema": "a3-4-consistency-checks/1",
+  "generated": "2026-12-21",
+  "checks": [
+    {
+      "id": "D-01",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "D-02",
+      "pass": true,
+      "detail": {
+        "objects": [
+          "DesignKnowledge",
+          "DesignMethod",
+          "DesignIntent",
+          "DesignExecution",
+          "DesignEvaluation",
+          "EvaluationRecord",
+          "EvidenceRecord",
+          "DecisionRecord",
+          "VersionRevision"
+        ]
+      }
+    },
+    {
+      "id": "D-03 04_DESIGN_CORE_ARCHITECTURE.md",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "D-03 06_CORE_DATA_CONTRACTS.md",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "D-04",
+      "pass": true,
+      "detail": {
+        "count": 12,
+        "statuses": {
+          "count": 12,
+          "fullInAlpha": [
+            "C03",
+            "C04",
+            "C08",
+            "C10"
+          ],
+          "partialAlpha": [
+            "C01",
+            "C05",
+            "C06",
+            "C07",
+            "C09",
+            "C11",
+            "C12"
+          ],
+          "advisoryOnly": [
+            "C02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D-05",
+      "pass": true,
+      "detail": "Alpha scope enum-like consistent"
+    },
+    {
+      "id": "D-06",
+      "pass": true,
+      "detail": {
+        "suites": 8,
+        "dims": 16
+      }
+    },
+    {
+      "id": "D-07",
+      "pass": true,
+      "detail": {
+        "tasks": [
+          "AC-01",
+          "AR-01"
+        ]
+      }
+    },
+    {
+      "id": "D-08",
+      "pass": true,
+      "detail": {
+        "areaRange": [
+          198,
+          300
+        ],
+        "fixtureGross": 252
+      }
+    },
+    {
+      "id": "D-09",
+      "pass": true,
+      "detail": {
+        "count": 10,
+        "activeFalse": true
+      }
+    },
+    {
+      "id": "D-10",
+      "pass": true,
+      "detail": {
+        "example": "dm.program_area_capacity.v1"
+      }
+    },
+    {
+      "id": "D-11",
+      "pass": true,
+      "detail": {
+        "missingExampleKeys": []
+      }
+    },
+    {
+      "id": "D-12",
+      "pass": true,
+      "detail": {
+        "phaseIds": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "P1"
+        ]
+      }
+    },
+    {
+      "id": "D-13",
+      "pass": true,
+      "detail": {
+        "count": 22,
+        "summary": {
+          "evidence_ready_recommendation": 10,
+          "human_choice": 5,
+          "needs_real_data": 2,
+          "needs_professional_confirmation": 3,
+          "unknown_cannot_judge": 2
+        }
+      }
+    },
+    {
+      "id": "D-14",
+      "pass": true,
+      "detail": "all findings mentioned"
+    },
+    {
+      "id": "D-15",
+      "pass": true,
+      "detail": {
+        "probe": "external modules absent; only playwright path exists"
+      }
+    },
+    {
+      "id": "D-16 00_EXECUTIVE_SUMMARY.md",
+      "pass": true,
+      "detail": "old-answer boundary explicit"
+    },
+    {
+      "id": "D-16 10_ALPHA_E2E_VALIDATION_TASKS.md",
+      "pass": true,
+      "detail": "old-answer boundary explicit"
+    },
+    {
+      "id": "D-16 08_EVALUATION_AND_BENCHMARK.md",
+      "pass": true,
+      "detail": "old-answer boundary explicit"
+    }
+  ],
+  "summary": {
+    "total": 19,
+    "pass": 19,
+    "fail": 0
+  },
+  "limitations": [
+    "checks validate design artifacts, not implementation/runtime",
+    "No external tool/benchmark run; tool tests NOT RUN",
+    "Alpha not run/not implemented"
+  ]
+}

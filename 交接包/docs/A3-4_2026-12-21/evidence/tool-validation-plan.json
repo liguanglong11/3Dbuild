@@ -1,0 +1,289 @@
+{
+  "schema": "a3-4-tool-validation-plan/1",
+  "generated": "2026-12-21",
+  "environment": {
+    "schema": "a3-4-environment-probe/1",
+    "date": "2026-12-21",
+    "host": "macOS local shell",
+    "note": "quick capability presenc probe, NOT a comparative performance test; no package installed",
+    "checks": {
+      "blender": null,
+      "rhino": null,
+      "revit": null,
+      "archicad": null,
+      "python3": "/usr/bin/python3",
+      "node": "/Users/wang/.local/node/bin/node",
+      "npx": "/Users/wang/.local/node/bin/npx"
+    },
+    "python": {
+      "version": "Python 3.9.6",
+      "modules": {
+        "ortools": false,
+        "shapely": false,
+        "ifcopenshell": false,
+        "trimesh": false,
+        "ezdxf": false,
+        "numpy": false,
+        "scipy": false,
+        "networkx": false,
+        "matplotlib": false
+      }
+    },
+    "node": {
+      "version": "v20.19.5",
+      "modules": {
+        "manifold-3d": false,
+        "three": false,
+        "playwright": "/Users/wang/projects/3D建模/node_modules/playwright/index.js"
+      }
+    }
+  },
+  "evidenceStateSummary": "Only A3-2-T2 internal prototype evidence + environment probe; no external tool executed; all comparisons NOT RUN",
+  "candidates": [
+    {
+      "id": "T01",
+      "capability": "2D geometry measure/overlap/clearance",
+      "candidate": "internal deterministic 2D (A3-1S/T2 prototype concepts)",
+      "role": "Alpha core baseline; low dependency",
+      "evidenceStatus": "T2 prototype (branch only; 25checks); NOT Alpha-validated",
+      "decision": "Alpha default if requirements within rectangle/simple obstacles; not arbitrary polygon.",
+      "test": "contract tests on AC-01/AR-01 area/overlap/door route; independent recompute; known negative fixtures",
+      "licenseNote": "own code"
+    },
+    {
+      "id": "T02",
+      "capability": "2D polygon geometry",
+      "candidate": "Shapely (Python)",
+      "role": "candidate for arbitrary polygons",
+      "evidenceStatus": "NOT INSTALLED (environment probe); docs only",
+      "decision": "not Alpha dependency; evaluate if AC-01 needs polygon; import may create runtime dependency",
+      "test": "E-G1: equality with internal geometry on area/touches/contains; precision/perf; Python packaging/license; no production install",
+      "licenseNote": "BSD-3 (verify current version/README before use)"
+    },
+    {
+      "id": "T03",
+      "capability": "allocation/constraint solve",
+      "candidate": "OR-Tools CP-SAT",
+      "role": "candidate for program-area/adjacency/capacity solver; not core truth",
+      "evidenceStatus": "NOT INSTALLED (probe); docs only; no independent benchmark",
+      "decision": "do not assert better than enumeration; run E-S1 controlled comparison before design dependency",
+      "test": "E-S1: identical instances including infeasible; metrics feasibility rate, objective optimal/proof, wall time p50/p95, memory, determinism, explanation, code effort; report all sample seeds",
+      "licenseNote": "Apache-2.0 (verify version)"
+    },
+    {
+      "id": "T04",
+      "capability": "allocation/constraint solve baseline",
+      "candidate": "own deterministic enumeration/branch-and-bound",
+      "role": "zero-dep baseline for small spaces; not general",
+      "evidenceStatus": "T2 prototype 14 assignments, 3 feasible; branch only; no hard cases",
+      "decision": "used as baseline in E-S1, not presumed winner",
+      "test": "same as T03; stress 10^n; failure on >small spaces must be explicit",
+      "licenseNote": "own code"
+    },
+    {
+      "id": "T05",
+      "capability": "IFC import/export",
+      "candidate": "IfcOpenShell / web-ifc",
+      "role": "future exchange only; not internal truth",
+      "evidenceStatus": "NOT INSTALLED; docs/previous research only",
+      "decision": "defer beyond Alpha; require real sample and round-trip tests",
+      "test": "E-IFC: import/export unit/ID/geometry roundtrip; coordinate systems; file fidelity; license scan; time/size on 1–2 real sample IFC (if permitted)",
+      "licenseNote": "IfcOpenShell LGPL-3.0 (verify; legal)"
+    },
+    {
+      "id": "T06",
+      "capability": "3D solid/B-Rep/boolean",
+      "candidate": "Manifold (mesh), OCCT (B-Rep), Blender",
+      "role": "future geometry; not Alpha requirement",
+      "evidenceStatus": "NOT INSTALLED (probe), no runtime test",
+      "decision": "defer; no self-built kernel; choose only after real geometry demand+licensing/benchmark",
+      "test": "E-G2: holes/booleans/manifold closed/volume/area/time; OCCT exact topology; Blender bpy app/harness overhead; packaging/license",
+      "licenseNote": "Manifold Apache-2.0; OCCT LGPL2.1+exception; Blender GPL3+ (verify)"
+    },
+    {
+      "id": "T07",
+      "capability": "high-fidelity render/3D worker",
+      "candidate": "existing three.js viewer or Blender headless",
+      "role": "presentation, optional; never proof",
+      "evidenceStatus": "T2 existing viewer HTML 6.4MB×3 generated; no browser pixel test; Blender not installed",
+      "decision": "Alpha: existing viewer optional; no renderer construction; Blender as future optional worker if measured benefit",
+      "test": "E-R1: same scene screenshot/hash/determinism, start latency, memory, pixel difference for known change, license/data isolation; compare existing viewer",
+      "licenseNote": "three.js MIT; Blender GPL3+; asset licenses"
+    },
+    {
+      "id": "T08",
+      "capability": "parametric/exact CAD",
+      "candidate": "Rhino+Grasshopper / Rhino.Compute",
+      "role": "future expert parametric tool; not core",
+      "evidenceStatus": "NOT INSTALLED (no rhino cmd); docs only",
+      "decision": "defer; no GUI coupling to Agent",
+      "test": "E-CAD: headless/precision/parameter API and export roundtrip if actual client provides Rhino files; no direct integration assumed",
+      "licenseNote": "commercial; plugin terms"
+    },
+    {
+      "id": "T09",
+      "capability": "BIM authoring/documentation",
+      "candidate": "Revit/ArchiCAD",
+      "role": "future partner/client exchange, not Alpha dependency",
+      "evidenceStatus": "NOT INSTALLED",
+      "decision": "do not adopt before real BIM client/scope/data; external API evaluation later",
+      "test": "E-BIM: roundtrip sample, API performance, license/authorization; not now",
+      "licenseNote": "commercial"
+    },
+    {
+      "id": "T10",
+      "capability": "existing CAD input",
+      "candidate": "DWG/DXF via ezdxf/LibreDWG/ODA",
+      "role": "alpha could accept base geometry export (DXF) only after validation",
+      "evidenceStatus": "NOT INSTALLED (probe); legacy DWG files untrusted/unaudited",
+      "decision": "no automatic import as measured truth; research later",
+      "test": "E-DWG: read known file, units/scale/closedness; compare to source; license",
+      "licenseNote": "ezdxf MIT; LibreDWG GPL; ODA commercial"
+    },
+    {
+      "id": "T11",
+      "capability": "multimodal perception",
+      "candidate": "LLM/VLM provider APIs",
+      "role": "extract/organize/ask, not measured truth; provider-neutral",
+      "evidenceStatus": "not tested in A3-4; no API usage",
+      "decision": "use only with provenance and validation; images references not legal measurements",
+      "test": "E-M: prompt/extraction agreement against human labeled sample; error/cost/latency/leakage; requires data/legal approval",
+      "licenseNote": "provider terms/data residency"
+    },
+    {
+      "id": "T12",
+      "capability": "desktop software automation",
+      "candidate": "Computer Use / screen",
+      "role": "last resort for legacy desktop; never default",
+      "evidenceStatus": "not tested; not selected",
+      "decision": "not in Alpha path; any use logged/human supervised",
+      "test": "E-CU: only after API missing; measure success rate/steps/time/failure recovery; compare against API",
+      "licenseNote": "software UI/contract limits"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E-S1",
+      "title": "CP-SAT vs enumeration for allocation",
+      "question": "Can CP-SAT solve the Alpha layout class reliably and explainably enough to justify dependency vs internal baseline?",
+      "status": "NOT RUN",
+      "inputs": "synthetic normalized program-area/capacity instances: AC-01/AR-01-derived requirements (not solved layouts) + stress cases",
+      "arms": [
+        "T02? no",
+        "internal enumeration/branch-bound",
+        "CP-SAT"
+      ],
+      "metrics": [
+        "feasibility truth",
+        "objective value/gap/proof",
+        "wall time median/p90",
+        "peak memory",
+        "determinism/replay",
+        "explanation/conflict quality",
+        "implementation/packaging cost"
+      ],
+      "controls": "same instances, same validation; seed and timeout; hold out reviewer set",
+      "stop": [
+        "if unavailable, stop and record limitation",
+        "if no quality gain or setup/dependency cost dominates, baseline"
+      ],
+      "current": "environment probe: no ortools -> not executed"
+    },
+    {
+      "id": "E-G1",
+      "title": "2D geometry accuracy/scale",
+      "question": "Is internal 2D enough for AC-01/AR-01 or necessary polygon lib?",
+      "status": "NOT RUN",
+      "inputs": "rectangles, irregular polygons, holes? (if scope), overlaps, door widths; AC-01/AR-01 geometries",
+      "arms": [
+        "internal",
+        "Shapely if allowed"
+      ],
+      "metrics": [
+        "area/containment/touch correctness",
+        "performance",
+        "packaging dependency",
+        "tests reproducibility"
+      ],
+      "stop": [
+        "if task <25 vertices & no holes, internal may suffice; if complex geometry, choose tested library"
+      ]
+    },
+    {
+      "id": "E-IFC",
+      "title": "IFC round-trip with actual sample",
+      "question": "Later IFC exchange viability",
+      "status": "NOT RUN",
+      "conditions": "Only if real sample+license+need",
+      "inputs": "1-2 authorized IFC examples (not now)",
+      "metrics": [
+        "object IDs/properties/units/geometry/file sizes/time"
+      ],
+      "notes": "IFC is exchange boundary, not alpha"
+    },
+    {
+      "id": "E-R1",
+      "title": "render/worker comparison",
+      "question": "Does external Blender add value over existing viewer?",
+      "status": "NOT RUN (existing viewer content only)",
+      "inputs": "same state revision, fixed camera, low sample size",
+      "arms": [
+        "existing three.js",
+        "Blender headless if installed/permitted"
+      ],
+      "metrics": [
+        "success/error",
+        "pixel/visual comparison",
+        "start/wall time",
+        "memory",
+        "license/packaging"
+      ],
+      "stop": [
+        "no high-fidelity requirement -> keep viewer; no need to purchase/integrate"
+      ]
+    },
+    {
+      "id": "E-CU",
+      "title": "Computer Use fallback comparison",
+      "question": "When API unavailable, what is real reliability/cost of GUI agent?",
+      "status": "NOT RUN",
+      "inputs": "only a licensed legacy software task; prior consent",
+      "metrics": [
+        "task success",
+        "number actions/time",
+        "human corrections",
+        "context/token",
+        "repeatability",
+        "audit"
+      ],
+      "stop": [
+        "if API exists, do not test/use CU as default"
+      ]
+    },
+    {
+      "id": "E-M",
+      "title": "model/vendor abstraction",
+      "question": "Can provider swap without changing Core semantics/evaluation?",
+      "status": "NOT RUN; design-level multi-provider port",
+      "inputs": "synthetic intake documents with human-labeled facts; no sensitive data",
+      "metrics": [
+        "extraction accuracy/hallucinations",
+        "schema validity",
+        "cost/latency",
+        "truncation/unknown detection",
+        "consistency between providers"
+      ],
+      "stop": [
+        "no provider data policy -> no real data use"
+      ]
+    }
+  ],
+  "decisionRules": [
+    "No conclusion that a tool is superior without same-instance/same-validator benchmark",
+    "Do not install external dependency for Alpha solely from docs; start with low-dependency baseline",
+    "Failed/unavailable experiments remain explicit limitations; no fake results",
+    "License/legal review before bundling/distributing external tools",
+    "Tool selection can be revisited with evidence; no vendor lock-in"
+  ],
+  "F01Response": "This is the empirical validation plan and current evidence boundary; no external tool claims considered validated."
+}

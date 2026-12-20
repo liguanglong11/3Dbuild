@@ -1,0 +1,58 @@
+{
+  "schema": "a3-4-research-index/1",
+  "round": "3DBUILD-20261221-04",
+  "baseMain": "ed90debdf7b2e13478e65c33986a06738bde028b",
+  "documents": 16,
+  "capabilityCount": 12,
+  "capabilityAlphaSummary": {
+    "count": 12,
+    "fullInAlpha": [
+      "C03",
+      "C04",
+      "C08",
+      "C10"
+    ],
+    "partialAlpha": [
+      "C01",
+      "C05",
+      "C06",
+      "C07",
+      "C09",
+      "C11",
+      "C12"
+    ],
+    "advisoryOnly": [
+      "C02"
+    ]
+  },
+  "coreObjectCount": 9,
+  "designMethodsSeed": 10,
+  "benchmarkSuites": 8,
+  "evaluationDimensions": 16,
+  "alphaTasks": [
+    "AC-01",
+    "AR-01"
+  ],
+  "toolCandidates": 12,
+  "experiments": 6,
+  "roadmapPhases": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "P1"
+  ],
+  "decisionSummary": {
+    "evidence_ready_recommendation": 10,
+    "human_choice": 5,
+    "needs_real_data": 2,
+    "needs_professional_confirmation": 3,
+    "unknown_cannot_judge": 2
+  },
+  "consistency": {
+    "total": 19,
+    "pass": 19,
+    "fail": 0
+  },
+  "status": "SELF_REVIEW_PASS (research/architecture only); development NOT_AUTHORIZED; tests NOT RUN for Alpha"
+}

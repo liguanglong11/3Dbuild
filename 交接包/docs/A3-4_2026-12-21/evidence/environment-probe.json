@@ -1,0 +1,37 @@
+{
+  "schema": "a3-4-environment-probe/1",
+  "date": "2026-12-21",
+  "host": "macOS local shell",
+  "note": "quick capability presenc probe, NOT a comparative performance test; no package installed",
+  "checks": {
+    "blender": null,
+    "rhino": null,
+    "revit": null,
+    "archicad": null,
+    "python3": "/usr/bin/python3",
+    "node": "/Users/wang/.local/node/bin/node",
+    "npx": "/Users/wang/.local/node/bin/npx"
+  },
+  "python": {
+    "version": "Python 3.9.6",
+    "modules": {
+      "ortools": false,
+      "shapely": false,
+      "ifcopenshell": false,
+      "trimesh": false,
+      "ezdxf": false,
+      "numpy": false,
+      "scipy": false,
+      "networkx": false,
+      "matplotlib": false
+    }
+  },
+  "node": {
+    "version": "v20.19.5",
+    "modules": {
+      "manifold-3d": false,
+      "three": false,
+      "playwright": "/Users/wang/projects/3D建模/node_modules/playwright/index.js"
+    }
+  }
+}

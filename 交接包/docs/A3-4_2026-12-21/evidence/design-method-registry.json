@@ -1,0 +1,112 @@
+{
+  "schema": "a3-4-design-method-seed-registry/1",
+  "note": "All SPEC_ONLY. T2 prototype code not counted as implemented Alpha method. active=false until validated.",
+  "methods": [
+    {
+      "id": "dm.program_area_capacity.v1",
+      "executionClass": "AUTO_CHECK",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial",
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.circulation_clearance.v1",
+      "executionClass": "PROFESSIONAL_CONFIRMATION",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial",
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.option_comparison.v1",
+      "executionClass": "AUTO_WITH_GATE",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial",
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.quantity_cost_coverage.v1",
+      "executionClass": "AUTO_CHECK",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial",
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.commercial_positioning_hypothesis.v1",
+      "executionClass": "ADVISORY_ONLY",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.customer_journey_service_blueprint.v1",
+      "executionClass": "ADVISORY_ONLY",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.residential_lifestyle_requirements.v1",
+      "executionClass": "ADVISORY_ONLY",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.storage_sufficiency.v1",
+      "executionClass": "AUTO_CHECK",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.daylight_ventilation_prescreen.v1",
+      "executionClass": "PROFESSIONAL_CONFIRMATION",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial",
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    },
+    {
+      "id": "dm.poe_hypothesis_test.v1",
+      "executionClass": "HUMAN_APPROVAL_REQUIRED",
+      "implementationState": "SPEC_ONLY",
+      "domains": [
+        "commercial",
+        "residential"
+      ],
+      "active": false,
+      "note": "contract draft; no Alpha runtime implementation yet"
+    }
+  ]
+}
