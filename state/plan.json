@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 6,
-  "updated_at": "2026-12-20T10:55:37.844024Z",
-  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0 已被 Human 接受；2026-12-20 Human 授权 A3 Assessment（仅评估）。A2-1/A2-2/A3 实施均未授权。评估建议 CONDITIONAL GO 至有界 A3-1S，等 Human 决策。",
+  "revision": 7,
+  "updated_at": "2026-12-20T11:11:53.913126Z",
+  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
       "id": "R0",
@@ -68,6 +68,11 @@
       "id": "A3-AS",
       "title": "A3 Assessment · 首个端到端建筑设计场景评估（2026-12-20，assessment only）",
       "detail": "只读评估 + 文档：B1 1F 场景定义、AI 能力依赖图、外部工具与许可评估、下一阶段路线与决策建议。不修改产品代码，不启动 A2-1/A2-2/A3 实施。"
+    },
+    {
+      "id": "A3-1S",
+      "title": "A3-1S · B1 栋一层 146.01 m² 概念设计垂直切片（2026-12-20 Human 授权）",
+      "detail": "只 B1 1F：最小领域语义 ProgramRequirement/Zone/Constraint/Metric；确定性面积/边界/重叠/入口/动线检查；结构化领域操作；两套不同概念方案；MBP 事务/回滚；复用现有 three.js viewer；E2E + AC。不改旧 JSON/469 dirty；不启动 A2-1/A2-2。"
     }
   ],
   "milestones": [
@@ -140,6 +145,11 @@
       "id": "AM3-AS",
       "title": "AM3-AS · A3 Assessment 验收（场景/能力/工具/路线/报告）",
       "phase": "A3-AS"
+    },
+    {
+      "id": "AM3-1S",
+      "title": "AM3-1S · A3-1S 验收（B1 1F 垂直切片）",
+      "phase": "A3-1S"
     }
   ],
   "tasks": [
@@ -526,6 +536,79 @@
         "A3-AS-4"
       ],
       "acceptance": "A3_ASSESSMENT_REPORT + A3_EVIDENCE + docs index；plan/current/findings/round 05；publication 与 SHA-256 验证；HARNESS_REPORTED（不得设置 review/accepted）。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-0",
+      "title": "A3-1S-0 · Gate 0 Preflight",
+      "milestone": "AM3-1S",
+      "depends_on": [],
+      "acceptance": "恢复状态；B1 1F 几何/面积/门/39 陈设/单位；A3-F 遗留；GO/CONDITIONAL/NO-GO；不改旧 JSON/469 dirty。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-1",
+      "title": "A3-1S-1 · Gate 1 领域语义",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-0"
+      ],
+      "acceptance": "ProgramRequirement / Zone / Constraint / Metric 结构化；来源、可信度、假设状态；不假定未确认的需求；可校验。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-2",
+      "title": "A3-1S-2 · Gate 2 确定性检查与域操作",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-1"
+      ],
+      "acceptance": "面积/边界/重叠/入口 1m/入口→主要功能区净宽≥1.2m；PASS/FAIL/NOT_VERIFIED/ASSUMPTION_BASED；zone/prop 创建/移动/旋转/删除/恢复 + MOP 门禁。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-3",
+      "title": "A3-1S-3 · Gate 3 两套概念方案 + 对比",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-2"
+      ],
+      "acceptance": "方案 A 体验优先 / B 复合经营；同 base；每套功能分配/39 陈设逐件处置/新增来源/检查/比较；不回写生产。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-4",
+      "title": "A3-1S-4 · Gate 5 现有 Viewer 预览",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-3"
+      ],
+      "acceptance": "复用 three.js viewer 显示 B1 1F 空间、zone、陈设、A/B、约束结果、差异；不重写 viewer。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-5",
+      "title": "A3-1S-5 · Gate 5 E2E 测试 + AC-01..12",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-3",
+        "A3-1S-4"
+      ],
+      "acceptance": "E2E、事务（stale/expired/failure/revert）、负面/边界、原 59 tests 回归；AC-01..12 状态表；不把未测/未实施标 PASS。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-6",
+      "title": "A3-1S-6 · Gate 6 报告 + Workbench 交付",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-1",
+        "A3-1S-2",
+        "A3-1S-3",
+        "A3-1S-4",
+        "A3-1S-5"
+      ],
+      "acceptance": "九份 A3_1S 文档；报告/成本/量/证据；plan/current/findings/round 06；publication/SHA256；HARNESS_REPORTED。",
       "status": "planned"
     }
   ]
