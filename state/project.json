@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "updated_at": "2026-12-20T08:57:33.685Z",
+  "created_at": "2026-12-20T08:57:33.685Z",
+  "id": "3dbuild",
+  "name": "维纳乐园陈设工具链（MAIBuild）",
+  "repo": "liguanglong11/3Dbuild",
+  "default_branch": "main",
+  "description": "数据驱动的园区/建筑 3D 规格与陈设工具：单文件离线 MAIBuild.html + furnish 引擎 + 规则 + 回归。仓库含交接包（主产品/维纳乐园）、新项目（马丁）、砚坪乐三个子项目。"
+}

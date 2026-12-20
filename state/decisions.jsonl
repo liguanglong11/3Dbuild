@@ -1,0 +1,9 @@
+{"id":"D-01","title":"JSON 是唯一事实","decision":"渲染器/引擎的一切编辑幂等写回规格 JSON；JSON 是唯一真相。","status":"confirmed","source":"2026-11-27 用户 Kimi 原话；交接包/AGENTS.md 铁律 2","recorded_at":"2026-11-27"}
+{"id":"D-02","title":"单文件离线优先","decision":"MAIBuild.html 单文件、零联网、零 AI；AI 只在创建期离线造件。","status":"confirmed","source":"2026-11-26 用户原话；AGENTS.md 铁律 1","recorded_at":"2026-11-26"}
+{"id":"D-03","title":"三子项目独立","decision":"交接包/新项目/砚坪乐 内容互相独立、共用 schema 与渲染器。","status":"confirmed","source":"新项目/砚坪乐 PROJECT.md 顶部","recorded_at":"2026-12-04"}
+{"id":"D-04","title":"基线按机器分套","decision":"baseline/(Linux)、baseline-mac-arm64(当前 Mac)、baseline-mac(v24 旧档)；REG_BASELINE 选择。","status":"confirmed","source":"regression/README.md；提交 ffd5a82","recorded_at":"2026-12-17"}
+{"id":"D-05","title":"R3F 暂不引入","decision":"设触发线：面板多标签/撤销升级/drei/多人协作时再议。","status":"confirmed","source":"2026-11-27 用户 Kimi 原话","recorded_at":"2026-11-27"}
+{"id":"Q-01","title":"下一阶段主线选择","decision":"待用户/ChatGPT 确认：工程化 vs 几何内核 vs AI vs 视觉 vs 素材。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-08","recorded_at":"2026-12-20"}
+{"id":"Q-02","title":"是否接入运行时 AI 入口","decision":"是否允许联网 AI 入口，以及如何与离线铁律共存（可插拔/降级）。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-07","recorded_at":"2026-12-20"}
+{"id":"Q-03","title":"是否投入 BIM/IFC 精度","decision":"BIM 化导出目前是 CSV；是否上 IFC/OCCT 需确认。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-09","recorded_at":"2026-12-20"}
+{"id":"Q-04","title":"三子项目是否合成一个产品","decision":"是否统一入口/发布/索引；目前三线独立。","status":"pending","source":"docs/项目恢复_2026-12-20/04_DECISION_LOG.md Q-10","recorded_at":"2026-12-20"}

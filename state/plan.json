@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "updated_at": "2026-12-20T08:57:33.685Z",
+  "objective": "把维纳乐园陈设工具链做成「JSON 即真相、离线可看可改、规则驱动可验证、AI 可读写」的园区/建筑 3D 规格与设计工具；2026-12-20 完成知识恢复审计后，先补工程基座，再验证几何内核与 AI 读写契约。",
+  "phases": [
+    {
+      "id": "R0",
+      "title": "R0 · 2026-12-20 项目知识恢复与交接基线",
+      "detail": "只读审计、7 份交接文档、GitHub 公开仓库 + Workbench 接入；不改业务代码。"
+    },
+    {
+      "id": "P1",
+      "title": "P1 · 工程基座：可复现/可信任",
+      "detail": "CI、tag、清理 469 项脏工作区、修 Mac 数据链、文档数字、JSON Schema、TS + 单测。"
+    },
+    {
+      "id": "P2",
+      "title": "P2 · 几何内核 + AI 读写契约",
+      "detail": "Manifold 布尔/多边形房间验证；Blender headless 支线；结构化 CLI/patch/validator。"
+    },
+    {
+      "id": "P3",
+      "title": "P3 · AI 闭环设计与 BIM 交付",
+      "detail": "Planner–Executor–Validator + benchmark；IFC/glTF 导出。"
+    },
+    {
+      "id": "P4",
+      "title": "P4 · 长期形态（待用户确认）",
+      "detail": "多用户/云端/WebGPU/最终产品形态；本轮全部为 PROPOSED。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "M0 · 知识恢复包 + GitHub/Workbench 交接完成",
+      "phase": "R0"
+    },
+    {
+      "id": "M1",
+      "title": "M1 · GitHub/CI/干净树/文档数字/Mac 数据链",
+      "phase": "P1"
+    },
+    {
+      "id": "M2",
+      "title": "M2 · Schema/TS/单测 + AI 读写契约",
+      "phase": "P1"
+    },
+    {
+      "id": "M3",
+      "title": "M3 · 布尔内核/多边形房间/Blender 支线验证",
+      "phase": "P2"
+    },
+    {
+      "id": "M4",
+      "title": "M4 · AI 闭环 + benchmark + IFC 导出",
+      "phase": "P3"
+    },
+    {
+      "id": "M5",
+      "title": "M5 · 最终产品形态（待确认）",
+      "phase": "P4"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R0-1",
+      "title": "完成 2026-12-20 项目知识恢复包（00–06 + 证据/历史原话）",
+      "milestone": "M0",
+      "acceptance": "docs/项目恢复_2026-12-20 入库；提交 0c5fddb；链接/数字/证据等级复核"
+    },
+    {
+      "id": "R0-2",
+      "title": "建立 GitHub 公开仓库与 Project Workbench 交接链接",
+      "milestone": "M0",
+      "acceptance": "liguanglong11/3Dbuild main 与本地一致；state/ + handoff/current.md 发布；GitHub URLs 可达"
+    },
+    {
+      "id": "P1-1",
+      "title": "CI + tag + 清理 469 项脏工作区",
+      "milestone": "M1",
+      "acceptance": "CI 跑 --fast；git status 干净；tag 与 audit snapshot 一致"
+    },
+    {
+      "id": "P1-2",
+      "title": "修 Mac 数据链（numpy/ezdxf/trimesh + dwg2dxf + 去 /root 绝对路径）",
+      "milestone": "M1",
+      "acceptance": "新项目/砚坪乐 任一生成脚本可在本机复跑"
+    },
+    {
+      "id": "P1-3",
+      "title": "文档数字对齐与 92 条低体检处置",
+      "milestone": "M1",
+      "acceptance": "v56/v56-mac、205→206 commits、42 生成器、92 低 的口径写清"
+    },
+    {
+      "id": "P1-4",
+      "title": "规格 JSON Schema + version + validator",
+      "milestone": "M2",
+      "acceptance": "schema 文件 + validator 通过现有 spec；字段级校验"
+    },
+    {
+      "id": "P1-5",
+      "title": "TS/esbuild + Vitest 单测（几何/规则/判定）",
+      "milestone": "M2",
+      "acceptance": "build 仍产出 single HTML；单测覆盖 core helpers"
+    },
+    {
+      "id": "P2-1",
+      "title": "AI 读写契约（CLI / JSON Patch / dry-run / validator）",
+      "milestone": "M2",
+      "acceptance": "5 个固定编辑任务通过 validator + 人工确认"
+    },
+    {
+      "id": "P2-2",
+      "title": "Manifold 布尔 + 多边形房间原型",
+      "milestone": "M3",
+      "acceptance": "墙开洞 demo 与截图对照；非矩形房间可陈设"
+    },
+    {
+      "id": "P2-3",
+      "title": "Blender headless 真实建筑支线（B01 样本）",
+      "milestone": "M3",
+      "acceptance": "图纸→glTF；尺寸与人工对照≤5cm；可复现"
+    },
+    {
+      "id": "P2-4",
+      "title": "性能压测（1 万摆件）",
+      "milestone": "M3",
+      "acceptance": "首帧≤5s、交互≥30fps（记录机器）"
+    },
+    {
+      "id": "P3-1",
+      "title": "Planner–Executor–Validator AI 闭环 + 10 任务 benchmark",
+      "milestone": "M4",
+      "acceptance": "≥7/10 无需人工修复；全部可回滚"
+    },
+    {
+      "id": "P3-2",
+      "title": "IFC / BIM 导出验证",
+      "milestone": "M4",
+      "acceptance": "常见 viewer 可打开并能核对尺寸/字段"
+    },
+    {
+      "id": "P3-3",
+      "title": "VLM 评审 + 评测集",
+      "milestone": "M4",
+      "acceptance": "评审结果不能单独作为真值；写清局限"
+    },
+    {
+      "id": "P4-1",
+      "title": "多用户/云端协作（待确认）",
+      "milestone": "M5",
+      "status": "deferred"
+    },
+    {
+      "id": "P4-2",
+      "title": "WebGPU 渲染升级（待确认）",
+      "milestone": "M5",
+      "status": "deferred"
+    }
+  ]
+}
