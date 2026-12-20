@@ -1,0 +1,3746 @@
+diff --git a/README.md b/README.md
+index c2c5389..f3d4da4 100644
+--- a/README.md
++++ b/README.md
+@@ -7,6 +7,7 @@
+ **公开仓库**：<https://github.com/liguanglong11/3Dbuild>（默认分支 `main`）
+ **知识恢复包（2026-12-20）**：[`交接包/docs/项目恢复_2026-12-20/README.md`](交接包/docs/项目恢复_2026-12-20/README.md)
+ **下一代架构规划（2026-12-20，PROPOSED）**：[`交接包/docs/下一代架构_2026-12-20/README.md`](交接包/docs/下一代架构_2026-12-20/README.md)
++**A1 试点（2026-12-20，implemented prototype）**：[`mbp/docs/A1_IMPLEMENTATION_REPORT.md`](mbp/docs/A1_IMPLEMENTATION_REPORT.md)
+ 
+ ## 先读这些
+ 
+diff --git a/mbp/README.md b/mbp/README.md
+new file mode 100644
+index 0000000..3850c59
+--- /dev/null
++++ b/mbp/README.md
+@@ -0,0 +1,44 @@
++# MBP A1 · MAIBuild 项目内核种子（A1 限时试点）
++
++这是 A1 的原型实现：MBP Schema/Validator、维纳 legacy 只读导入、最小 Revision/Change Set/Ops、L0/Query、F-Bench。
++**不是正式生产能力，不是 A2 授权**；不修改旧 JSON、viewer、数据基线或 469 dirty 工作区。
++
++## 快速命令（在 worktree 根目录）
++
++```bash
++node --test mbp/test/*.test.mjs
++node mbp/src/cli.mjs import-legacy "交接包/维纳乐园_园区规格.json" /tmp/vena-a1.mbp --report /tmp/vena-a1-report.json
++node mbp/src/cli.mjs summary /tmp/vena-a1.mbp
++node mbp/src/cli.mjs query /tmp/vena-a1.mbp --type space --building B1 --limit 2 --fields id,name,ref
++node mbp/bench/fbench.mjs
++```
++
++## 目录
++
++| 路径 | 内容 |
++|---|---|
++| `schema/` | JSON Schema Draft 2020-12: manifest / entity / relation / constraint |
++| `src/canonical.mjs` | 确定性 canonical JSON、partHash、revision hash |
++| `src/validate.mjs` | JSON Schema 子集 + 语义验证 |
++| `src/store.mjs` | 内容寻址 parts、manifest HEAD、history、原子写、锁、资产 blob |
++| `src/ops.mjs` | propose → preview → validate → commit → revert；approval/TTL/CAS |
++| `src/legacy-vena.mjs` | 维纳旧 JSON 只读→MBP（含差异报告） |
++| `src/query.mjs` | L0 index、summary、catalog、按 id/type/建筑-层-空间 scope 查询 |
++| `src/cli.mjs` | import/summary/query/catalog/get/history/verify |
++| `test/` | 30 个 node:test 测试 |
++| `bench/` | F-Bench + 原始结果（`bench/results/`） |
++| `docs/` | `REVISION_HASH_SPEC.md`（F-01）、`TRANSACTION_SAFETY.md`（F-04）、`A1_IMPLEMENTATION_REPORT.md` |
++
++## 规范入口
++
++- Revision 定义（F-01）：[docs/REVISION_HASH_SPEC.md](docs/REVISION_HASH_SPEC.md)
++- 事务安全（F-04）：[docs/TRANSACTION_SAFETY.md](docs/TRANSACTION_SAFETY.md)
++- A1 报告（范围/证据/限制/A2 建议）：[docs/A1_IMPLEMENTATION_REPORT.md](docs/A1_IMPLEMENTATION_REPORT.md)
++- 任务映射（F-02）：`../交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md` H3
++
++## 边界备忘
++
++- `entity.parent` 被 schema 拒绝；`relations.jsonl` 是唯一关系来源。
++- `manifest.revision` 是 canonical 内容的 hash（内容身份），不是 commit id；changeSetId 才是事件 ID。
++- derived（L0、缓存、preview、history）不参与 revision。
++- A1 的 canonical `entities` part 是整个数组；小改会新写 ~752KB 的 part（这是已知限制，A2 前要 shard）。
+diff --git a/mbp/bench/fbench.mjs b/mbp/bench/fbench.mjs
+new file mode 100644
+index 0000000..29fb11b
+--- /dev/null
++++ b/mbp/bench/fbench.mjs
+@@ -0,0 +1,186 @@
++// F-Bench v0.1 — A1 pilot. Measures old JSON path vs MBP prototype; writes raw JSON.
++// Run: node mbp/bench/fbench.mjs [--out path]
++import { readFileSync, statSync, mkdtempSync, cpSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
++import { tmpdir, cpus, totalmem, platform, release, arch } from 'node:os'
++import { join, relative, dirname, resolve } from 'node:path'
++import { fileURLToPath } from 'node:url'
++import { execFileSync } from 'node:child_process'
++import { performance } from 'node:perf_hooks'
++import { gzipSync } from 'node:zlib'
++import { createHash } from 'node:crypto'
++import { importLegacyVena } from '../src/legacy-vena.mjs'
++import { loadQueryIndex, loadL0, summaryFromL0 } from '../src/query.mjs'
++import { loadState, readManifest } from '../src/store.mjs'
++import { propose, commit } from '../src/ops.mjs'
++
++const HERE = dirname(fileURLToPath(import.meta.url))
++const ROOT = resolve(HERE, '..', '..')
++const LEGACY = join(ROOT, '交接包', '维纳乐园_园区规格.json')
++const PROBE = join(HERE, 'probe.mjs')
++const args = process.argv.slice(2)
++let OUT = null
++for (let i = 0; i < args.length; i++) if (args[i] === '--out') OUT = resolve(args[++i])
++if (!OUT) OUT = join(HERE, 'results', 'fbench-' + new Date().toISOString().slice(0, 10) + '.json')
++
++const hr = () => Number(process.hrtime.bigint()) / 1e6
++function summarise(samples) {
++  const s = [...samples].sort((a, b) => a - b)
++  const mean = s.reduce((a, b) => a + b, 0) / s.length
++  const q = (p) => s[Math.min(s.length - 1, Math.max(0, Math.ceil(p * s.length) - 1))]
++  return { n: s.length, min: +s[0].toFixed(3), median: +q(0.5).toFixed(3), p95: +q(0.95).toFixed(3), max: +s[s.length - 1].toFixed(3), mean: +mean.toFixed(3) }
++}
++function loop(fn, { warmup = 5, n = 100 } = {}) {
++  for (let i = 0; i < warmup; i++) fn()
++  const samples = []
++  for (let i = 0; i < n; i++) { const t = hr(); fn(); samples.push(hr() - t) }
++  return samples
++}
++function dirSize(dir) {
++  let total = 0
++  for (const name of readdirSync(dir, { withFileTypes: true })) {
++    const p = join(dir, name.name)
++    if (name.isDirectory()) total += dirSize(p); else total += statSync(p).size
++  }
++  return total
++}
++function filesMap(dir) {
++  const out = new Map()
++  ;(function walk(d) {
++    for (const ent of readdirSync(d, { withFileTypes: true })) {
++      const p = join(d, ent.name)
++      if (ent.isDirectory()) walk(p)
++      else out.set(relative(dir, p).split('\\').join('/'), { size: statSync(p).size, mtimeMs: statSync(p).mtimeMs, sha: createHash('sha256').update(readFileSync(p)).digest('hex') })
++    }
++  })(dir)
++  return out
++}
++function probe(mode) {
++  const t = performance.now()
++  const out = execFileSync(process.execPath, [PROBE, mode, baseDir], { encoding: 'utf8' })
++  const wallMs = performance.now() - t
++  return { ...JSON.parse(out.trim().split('\n').pop()), wallMs: +wallMs.toFixed(3) }
++}
++
++const benchmark = { schema: 'mbp.fbench/0.1', runAt: new Date().toISOString(), host: {
++  platform: platform(), release: release(), arch: arch(), cpu: cpus()[0]?.model, cores: cpus().length,
++  totalMemGiB: +(totalmem() / 2 ** 30).toFixed(2), node: process.version,
++}, data: {}, measurements: {}, aiTask: {}, incremental: {}, limitations: [] }
++
++const work = mkdtempSync(join(tmpdir(), 'mbp-fbench-'))
++const baseDir = join(work, 'vena-a1.mbp')
++
++// --- data volume ---
++const oldBuf = readFileSync(LEGACY)
++const importStart = hr()
++const imported = importLegacyVena({ specPath: LEGACY, outDir: baseDir })
++const importMs = hr() - importStart
++benchmark.data.legacyBytes = oldBuf.length
++benchmark.data.legacyGzipBytes = gzipSync(oldBuf, { level: 9 }).length
++benchmark.data.mbpTotalBytes = dirSize(baseDir)
++benchmark.data.entitiesJsonlGzipBytes = gzipSync(readFileSync(join(baseDir, 'objects', 'entities', imported.store.manifest.parts.entities.slice(7) + '.jsonl')), { level: 9 }).length
++benchmark.data.entitiesJsonlBytes = statSync(join(baseDir, 'objects', 'entities', imported.store.manifest.parts.entities.slice(7) + '.jsonl')).size
++benchmark.data.relationsJsonlBytes = statSync(join(baseDir, 'objects', 'relations', imported.store.manifest.parts.relations.slice(7) + '.jsonl')).size
++benchmark.data.assetBlobBytes = imported.store.manifest.assets.reduce((s, a) => s + a.bytes, 0)
++benchmark.data.canonicalTextBytes = benchmark.data.entitiesJsonlBytes + benchmark.data.relationsJsonlBytes + statSync(join(baseDir, 'objects', 'constraints', imported.store.manifest.parts.constraints.slice(7) + '.jsonl')).size
++benchmark.data.period = 'A1 legacy import baseline (no commits)'
++benchmark.data.l0Bytes = statSync(join(baseDir, 'derived', 'l0.json')).size
++benchmark.data.manifestBytes = statSync(join(baseDir, 'manifest.json')).size
++benchmark.data.importMs = +importMs.toFixed(3)
++benchmark.data.revision = imported.store.manifest.revision
++benchmark.data.counts = imported.store.manifest.stats
++
++// --- old path baseline: read + parse whole legacy JSON ---
++let oldFirstReadMs = null, oldParseMs = null
++{
++  const a = hr(); const b = readFileSync(LEGACY); oldFirstReadMs = hr() - a
++  const c = hr(); JSON.parse(b); oldParseMs = hr() - c
++}
++benchmark.measurements.old_full_json_read = { ms: +oldFirstReadMs.toFixed(3) }
++benchmark.measurements.old_full_json_parse = { ms: +oldParseMs.toFixed(3) }
++benchmark.measurements.old_full_index_load = { ms: +(oldFirstReadMs + oldParseMs).toFixed(3), note: '仅 readFile+JSON.parse 的旧路径代理；旧实现没有 query/index API' }
++
++// --- L0 (manifest + derived/l0.json) warm & new-process ---
++const l0samples = loop(() => loadL0(baseDir), { n: 200 })
++benchmark.measurements.l0_warm_load = summarise(l0samples)
++const l0probes = [probe('l0'), probe('l0'), probe('l0'), probe('l0'), probe('l0')]
++benchmark.measurements.l0_new_process = { ...summarise(l0probes.map((x) => x.ms)), wallMs: summarise(l0probes.map((x) => x.wallMs)), samples: l0probes }
++const l0 = loadL0(baseDir).l0
++benchmark.measurements.l0_json_bytes = JSON.stringify(l0).length
++
++// --- QueryIndex load and first query ---
++const qStart = hr(); const index = loadQueryIndex(baseDir); const qLoadMs = hr() - qStart
++const firstQStart = hr(); const firstQ = index.query({ type: 'space', building: 'B1', limit: 20 }); const firstQMs = hr() - firstQStart
++benchmark.measurements.query_index_load_first = { ms: +qLoadMs.toFixed(3) }
++benchmark.measurements.first_query = { ms: +firstQMs.toFixed(3), count: firstQ.total }
++const qprobes = [probe('query'), probe('query'), probe('query')]
++benchmark.measurements.query_first_queryable_new_process = { totalMs: summarise(qprobes.map((x) => x.totalMs)), wallMs: summarise(qprobes.map((x) => x.wallMs)), samples: qprobes }
++
++// --- local query latency (index resident) ---
++const qSamples = loop(() => index.query({ type: 'space', building: 'B1', limit: 20 }), { n: 500 })
++benchmark.measurements.local_query_spaces_b1 = summarise(qSamples)
++const idSamples = loop(() => index.get('vena.space.B1.0.0'), { n: 2000 })
++benchmark.measurements.local_get_by_id = summarise(idSamples)
++
++// --- small change: propose + commit timings (same base copy) ---
++const mutDir = join(work, 'mutate.mbp'); cpSync(baseDir, mutDir, { recursive: true })
++let state = loadState(mutDir)
++const proposeMs = [], commitMs = []
++for (let i = 0; i < 8; i++) {
++  const rev = state.manifest.revision
++  const t1 = hr(); const p = propose(mutDir, { baseRevision: rev, actor: 'agent:fbench', ops: [{ op: 'entity.update', id: 'vena.space.B1.0.0', set: { 'attrs.__bench_i': i } }] }); proposeMs.push(hr() - t1)
++  const t2 = hr(); const c = commit(mutDir, { previewId: p.id, baseRevision: rev, actor: 'agent:fbench' }); commitMs.push(hr() - t2)
++  state = loadState(mutDir)
++}
++benchmark.measurements.small_change_propose = summarise(proposeMs)
++benchmark.measurements.small_change_commit = summarise(commitMs)
++
++// --- one more change to measure files touched ---
++const before = filesMap(mutDir)
++const beforeRev = state.manifest.revision
++const pLast = propose(mutDir, { baseRevision: beforeRev, actor: 'agent:fbench', ops: [{ op: 'entity.update', id: 'vena.space.B1.0.0', set: { 'attrs.__bench_i': 99 } }] })
++const cLast = commit(mutDir, { previewId: pLast.id, baseRevision: beforeRev, actor: 'agent:fbench' })
++const after = filesMap(mutDir)
++const changed = [...after.keys()].filter((k) => !before.has(k) || before.get(k).sha !== after.get(k).sha)
++const removed = [...before.keys()].filter((k) => !after.has(k))
++const assetChanged = changed.filter((k) => k.startsWith('assets/'))
++const oldObjectsChanged = changed.filter((k) => k.startsWith('objects/') && before.has(k))
++benchmark.incremental = {
++  changeSetId: cLast.changesetId, revision: cLast.revision,
++  filesChangedCount: changed.length, filesChanged: changed.sort(), filesRemoved: removed,
++  assetsChanged: assetChanged, existingObjectFilesRewritten: oldObjectsChanged,
++  assetsUntouched: assetChanged.length === 0 && oldObjectsChanged.length === 0,
++  bytesChangedOrNew: changed.reduce((s, k) => s + after.get(k).size, 0),
++  note: 'exactly the manifest pointer, one new entity part, new revision/changeset/event, preview state changed',
++}
++
++// --- AI task read amount ---
++{
++  const summary = summaryFromL0(l0)
++  const q1 = index.query({ type: 'space', building: 'B1', limit: 20, fields: ['id', 'ref', 'name'] })
++  const first = q1.items[0]
++  const q2 = index.query({ type: 'prop', space: first.id, limit: 5, fields: ['id', 'name', 'type'] })
++  const payloads = [summary, q1, q2]
++  const aiPayloadBytes = payloads.reduce((s, x) => s + Buffer.byteLength(JSON.stringify(x)), 0)
++  const filesRead = ['manifest.json', 'derived/l0.json'].reduce((s, p) => s + statSync(join(baseDir, p)).size, 0)
++  const partBytes = ['entities', 'relations', 'constraints'].reduce((s, k) => s + statSync(join(baseDir, 'objects', k, index.manifest.parts[k].slice(7) + '.jsonl')).size, 0)
++  benchmark.aiTask = {
++    description: 'B1 空间清单（20 条上限）→ 取第一个 space → 其 prop 前 5 条 + count',
++    aiFacingPayloadBytes: aiPayloadBytes, oldFullJsonBytes: oldBuf.length, ratioOldOverAi: +(oldBuf.length / aiPayloadBytes).toFixed(1),
++    engineFileReadBytes: { manifestAndL0: filesRead, canonicalParts: partBytes, assets: 0 },
++    sampleSpace: first.id, propTotal: q2.total,
++    note: 'AI-facing bytes = JSON of three query responses (not rendered images); engine still parses all canonical entity JSONL to build its in-memory index (no asset blob read).',
++  }
++}
++
++benchmark.limitations = [
++  '本机一次运行；cold = 新 Node 进程（OS 文件缓存不一定冷），不是清空内核页缓存。',
++  '旧架构没有 query API，旧基线仅 readFile+JSON.parse 全量 spec（没有渲染/构建）。',
++  'F-Bench 不含 three.js 首帧/渲染；A1 范围不加入 renderer。',
++  '计时受系统负载影响；保留原始样本数组和样本量，p95 基于小样本需谨慎。',
++  'MBP total bytes 含 2 个 asset blob（旧 JSON 把它们 base64 内嵌）；不是只比 canonical 文本。',
++]
++benchmark.workDir = work
++
++mkdirSync(dirname(OUT), { recursive: true })
++writeFileSync(OUT, JSON.stringify(benchmark, null, 2) + '\n')
++console.log(JSON.stringify({ out: OUT, data: benchmark.data, measurements: benchmark.measurements, incremental: benchmark.incremental, aiTask: benchmark.aiTask }, null, 2))
+diff --git a/mbp/bench/probe.mjs b/mbp/bench/probe.mjs
+new file mode 100644
+index 0000000..14ac4f1
+--- /dev/null
++++ b/mbp/bench/probe.mjs
+@@ -0,0 +1,15 @@
++// New-process probe for F-Bench cold/warm checks. Prints one JSON line.
++import { performance } from 'node:perf_hooks'
++import { loadL0 } from '../src/query.mjs'
++import { loadQueryIndex } from '../src/query.mjs'
++const mode = process.argv[2], dir = process.argv[3]
++if (mode === 'l0') {
++  const t0 = performance.now(); const { l0 } = loadL0(dir); const ms = performance.now() - t0
++  console.log(JSON.stringify({ mode, ms, uptimeMs: process.uptime() * 1000, bytes: Buffer.byteLength(JSON.stringify(l0)) }))
++} else if (mode === 'query') {
++  const a = performance.now(); const idx = loadQueryIndex(dir); const loadMs = performance.now() - a
++  const b = performance.now(); const r = idx.query({ type: 'space', building: 'B1', limit: 20 }); const queryMs = performance.now() - b
++  console.log(JSON.stringify({ mode, loadMs, queryMs, totalMs: loadMs + queryMs, uptimeMs: process.uptime() * 1000, count: r.total, bytes: Buffer.byteLength(JSON.stringify(r)) }))
++} else {
++  console.error('usage: probe.mjs l0|query <mbp-dir>'); process.exit(2)
++}
+diff --git a/mbp/bench/results/a1-tests-2026-12-20.tap b/mbp/bench/results/a1-tests-2026-12-20.tap
+new file mode 100644
+index 0000000..d0f23d3
+--- /dev/null
++++ b/mbp/bench/results/a1-tests-2026-12-20.tap
+@@ -0,0 +1,160 @@
++TAP version 13
++# Subtest: canonicalJson: key ordering, nesting, number handling, failure on non-finite
++ok 1 - canonicalJson: key ordering, nesting, number handling, failure on non-finite
++  ---
++  duration_ms: 1.377167
++  ...
++# Subtest: F-01: revision input range is explicit and excludes self-reference / derived fields
++ok 2 - F-01: revision input range is explicit and excludes self-reference / derived fields
++  ---
++  duration_ms: 1.74225
++  ...
++# Subtest: F-01: same canonical content = same revision (key order and object insertion order irrelevant)
++ok 3 - F-01: same canonical content = same revision (key order and object insertion order irrelevant)
++  ---
++  duration_ms: 0.3395
++  ...
++# Subtest: F-01: changing canonical content changes revision; assets participate
++ok 4 - F-01: changing canonical content changes revision; assets participate
++  ---
++  duration_ms: 0.336042
++  ...
++# Subtest: F-01: verifyRevision detects tamper; no cyclic object graph is hashable
++ok 5 - F-01: verifyRevision detects tamper; no cyclic object graph is hashable
++  ---
++  duration_ms: 0.539958
++  ...
++# Subtest: F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
++ok 6 - F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
++  ---
++  duration_ms: 1.347084
++  ...
++# Subtest: schemas declare JSON Schema 2020-12 and load
++ok 7 - schemas declare JSON Schema 2020-12 and load
++  ---
++  duration_ms: 3.951125
++  ...
++# Subtest: actual imported Vena state satisfies schemas + semantic checks
++ok 8 - actual imported Vena state satisfies schemas + semantic checks
++  ---
++  duration_ms: 586.748167
++  ...
++# Subtest: manifest square: valid passes; missing required / wrong units / bad revision fail
++ok 9 - manifest square: valid passes; missing required / wrong units / bad revision fail
++  ---
++  duration_ms: 80.470667
++  ...
++# Subtest: entity schema: valid and negative tests; parent is forbidden
++ok 10 - entity schema: valid and negative tests; parent is forbidden
++  ---
++  duration_ms: 0.624417
++  ...
++# Subtest: relation schema: valid and negative tests
++ok 11 - relation schema: valid and negative tests
++  ---
++  duration_ms: 0.131917
++  ...
++# Subtest: semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
++ok 12 - semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
++  ---
++  duration_ms: 128.510375
++  ...
++# Subtest: manifest stats are not part of the revision preimage
++ok 13 - manifest stats are not part of the revision preimage
++  ---
++  duration_ms: 117.381292
++  ...
++# Subtest: legacy import is read-only, complete per declared mapping, and deterministic
++ok 14 - legacy import is read-only, complete per declared mapping, and deterministic
++  ---
++  duration_ms: 736.729333
++  ...
++# Subtest: legacy mapping preserves source pointers, legacyId, asset references and L0
++ok 15 - legacy mapping preserves source pointers, legacyId, asset references and L0
++  ---
++  duration_ms: 95.543125
++  ...
++# Subtest: import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
++ok 16 - import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
++  ---
++  duration_ms: 99.878875
++  ...
++# Subtest: happy path: create → update → move → add/remove relation; preview never mutates canonical state
++ok 17 - happy path: create → update → move → add/remove relation; preview never mutates canonical state
++  ---
++  duration_ms: 2556.047
++  ...
++# Subtest: invalid operations are rejected and leave canonical state untouched
++ok 18 - invalid operations are rejected and leave canonical state untouched
++  ---
++  duration_ms: 698.986917
++  ...
++# Subtest: optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
++ok 19 - optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
++  ---
++  duration_ms: 726.0685
++  ...
++# Subtest: preview lifecycle: expiry, cancel, one-time consumption
++ok 20 - preview lifecycle: expiry, cancel, one-time consumption
++  ---
++  duration_ms: 677.052583
++  ...
++# Subtest: F-04 approval is bound to project, actor, baseRevision, preview digest and scope
++ok 21 - F-04 approval is bound to project, actor, baseRevision, preview digest and scope
++  ---
++  duration_ms: 1065.478167
++  ...
++# Subtest: F-04 failed object persistence does not pollute canonical state and the same preview can retry
++ok 22 - F-04 failed object persistence does not pollute canonical state and the same preview can retry
++  ---
++  duration_ms: 776.871292
++  ...
++# Subtest: F-04 revert appends compensation, restores business state, and does not rewrite history
++ok 23 - F-04 revert appends compensation, restores business state, and does not rewrite history
++  ---
++  duration_ms: 614.942
++  ...
++# Subtest: approval record carries the bound fields explicitly
++ok 24 - approval record carries the bound fields explicitly
++  ---
++  duration_ms: 487.252042
++  ...
++# Subtest: local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
++ok 25 - local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
++  ---
++  duration_ms: 421.7595
++  ...
++# Subtest: L0 is tiny and loads from manifest + derived/l0.json only
++ok 26 - L0 is tiny and loads from manifest + derived/l0.json only
++  ---
++  duration_ms: 29.403917
++  ...
++# Subtest: query: summary-like counts, get by id, object catalog, by type
++ok 27 - query: summary-like counts, get by id, object catalog, by type
++  ---
++  duration_ms: 30.082459
++  ...
++# Subtest: query: building / level / space scope filters resolve via relations
++ok 28 - query: building / level / space scope filters resolve via relations
++  ---
++  duration_ms: 33.407916
++  ...
++# Subtest: query: pagination + field projection keeps local responses small
++ok 29 - query: pagination + field projection keeps local responses small
++  ---
++  duration_ms: 36.266125
++  ...
++# Subtest: F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
++ok 30 - F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
++  ---
++  duration_ms: 1373.932084
++  ...
++1..30
++# tests 30
++# suites 0
++# pass 30
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 7693.830333
+diff --git a/mbp/bench/results/fbench-2026-12-20.json b/mbp/bench/results/fbench-2026-12-20.json
+new file mode 100644
+index 0000000..0ac2211
+--- /dev/null
++++ b/mbp/bench/results/fbench-2026-12-20.json
+@@ -0,0 +1,248 @@
++{
++  "schema": "mbp.fbench/0.1",
++  "runAt": "2026-12-20T09:49:40.189Z",
++  "host": {
++    "platform": "darwin",
++    "release": "27.0.0",
++    "arch": "arm64",
++    "cpu": "Apple M1",
++    "cores": 8,
++    "totalMemGiB": 8,
++    "node": "v20.19.5"
++  },
++  "data": {
++    "legacyBytes": 3695082,
++    "legacyGzipBytes": 2213414,
++    "mbpTotalBytes": 3189972,
++    "entitiesJsonlGzipBytes": 51498,
++    "entitiesJsonlBytes": 751830,
++    "relationsJsonlBytes": 116042,
++    "assetBlobBytes": 2314264,
++    "canonicalTextBytes": 867872,
++    "period": "A1 legacy import baseline (no commits)",
++    "l0Bytes": 4669,
++    "manifestBytes": 1464,
++    "importMs": 211.739,
++    "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
++    "counts": {
++      "entities": 1583,
++      "relations": 1657,
++      "constraints": 0,
++      "byType": {
++        "building": 9,
++        "config": 5,
++        "level": 17,
++        "material": 22,
++        "opening": 129,
++        "prop": 1337,
++        "site": 1,
++        "space": 51,
++        "template": 12
++      }
++    }
++  },
++  "measurements": {
++    "old_full_json_read": {
++      "ms": 0.653
++    },
++    "old_full_json_parse": {
++      "ms": 8.613
++    },
++    "old_full_index_load": {
++      "ms": 9.266,
++      "note": "仅 readFile+JSON.parse 的旧路径代理；旧实现没有 query/index API"
++    },
++    "l0_warm_load": {
++      "n": 200,
++      "min": 0.079,
++      "median": 0.091,
++      "p95": 0.152,
++      "max": 0.481,
++      "mean": 0.1
++    },
++    "l0_new_process": {
++      "n": 5,
++      "min": 1.051,
++      "median": 1.088,
++      "p95": 1.265,
++      "max": 1.265,
++      "mean": 1.116,
++      "wallMs": {
++        "n": 5,
++        "min": 33.454,
++        "median": 33.861,
++        "p95": 37.223,
++        "max": 37.223,
++        "mean": 34.549
++      },
++      "samples": [
++        {
++          "mode": "l0",
++          "ms": 1.0511669999999995,
++          "uptimeMs": 18.265667,
++          "bytes": 2452,
++          "wallMs": 37.223
++        },
++        {
++          "mode": "l0",
++          "ms": 1.0882919999999991,
++          "uptimeMs": 17.856625,
++          "bytes": 2452,
++          "wallMs": 33.861
++        },
++        {
++          "mode": "l0",
++          "ms": 1.2648329999999994,
++          "uptimeMs": 18.558,
++          "bytes": 2452,
++          "wallMs": 34.546
++        },
++        {
++          "mode": "l0",
++          "ms": 1.082374999999999,
++          "uptimeMs": 17.942792,
++          "bytes": 2452,
++          "wallMs": 33.454
++        },
++        {
++          "mode": "l0",
++          "ms": 1.0935830000000024,
++          "uptimeMs": 17.842416999999998,
++          "bytes": 2452,
++          "wallMs": 33.659
++        }
++      ]
++    },
++    "l0_json_bytes": 2272,
++    "query_index_load_first": {
++      "ms": 20.885
++    },
++    "first_query": {
++      "ms": 0.368,
++      "count": 12
++    },
++    "query_first_queryable_new_process": {
++      "totalMs": {
++        "n": 3,
++        "min": 29.737,
++        "median": 29.767,
++        "p95": 31.015,
++        "max": 31.015,
++        "mean": 30.173
++      },
++      "wallMs": {
++        "n": 3,
++        "min": 62.637,
++        "median": 63.147,
++        "p95": 65.36,
++        "max": 65.36,
++        "mean": 63.715
++      },
++      "samples": [
++        {
++          "mode": "query",
++          "loadMs": 30.698957999999998,
++          "queryMs": 0.3164999999999978,
++          "totalMs": 31.015457999999995,
++          "uptimeMs": 47.759166,
++          "count": 12,
++          "bytes": 10008,
++          "wallMs": 65.36
++        },
++        {
++          "mode": "query",
++          "loadMs": 29.452540999999997,
++          "queryMs": 0.31416700000000475,
++          "totalMs": 29.766708,
++          "uptimeMs": 46.110166,
++          "count": 12,
++          "bytes": 10008,
++          "wallMs": 62.637
++        },
++        {
++          "mode": "query",
++          "loadMs": 29.402749999999997,
++          "queryMs": 0.3342089999999942,
++          "totalMs": 29.73695899999999,
++          "uptimeMs": 46.647417,
++          "count": 12,
++          "bytes": 10008,
++          "wallMs": 63.147
++        }
++      ]
++    },
++    "local_query_spaces_b1": {
++      "n": 500,
++      "min": 0.015,
++      "median": 0.02,
++      "p95": 0.035,
++      "max": 0.464,
++      "mean": 0.023
++    },
++    "local_get_by_id": {
++      "n": 2000,
++      "min": 0,
++      "median": 0,
++      "p95": 0,
++      "max": 0.004,
++      "mean": 0
++    },
++    "small_change_propose": {
++      "n": 8,
++      "min": 104.85,
++      "median": 106.195,
++      "p95": 135.187,
++      "max": 135.187,
++      "mean": 110.944
++    },
++    "small_change_commit": {
++      "n": 8,
++      "min": 179.135,
++      "median": 184.747,
++      "p95": 204.639,
++      "max": 204.639,
++      "mean": 188.698
++    }
++  },
++  "aiTask": {
++    "description": "B1 空间清单（20 条上限）→ 取第一个 space → 其 prop 前 5 条 + count",
++    "aiFacingPayloadBytes": 3598,
++    "oldFullJsonBytes": 3695082,
++    "ratioOldOverAi": 1027,
++    "engineFileReadBytes": {
++      "manifestAndL0": 6133,
++      "canonicalParts": 867872,
++      "assets": 0
++    },
++    "sampleSpace": "vena.space.B1.0.0",
++    "propTotal": 17,
++    "note": "AI-facing bytes = JSON of three query responses (not rendered images); engine still parses all canonical entity JSONL to build its in-memory index (no asset blob read)."
++  },
++  "incremental": {
++    "changeSetId": "cs_607e39237d9e4ff498614e8d",
++    "revision": "rev_6d0db09dbfeede611709987438e5037774596c84bce46911462169d267f1198c",
++    "filesChangedCount": 6,
++    "filesChanged": [
++      "history/changesets/cs_607e39237d9e4ff498614e8d.json",
++      "history/events.jsonl",
++      "manifest.json",
++      "objects/entities/c7b8cb978c57d9409742eee819ecd5a10a15f5f35c4ac84edbab7bdf376b0fe7.jsonl",
++      "revisions/rev_6d0db09dbfeede611709987438e5037774596c84bce46911462169d267f1198c.json",
++      "runtime/previews/pv_5b83c16f8777427588983aa6.json"
++    ],
++    "filesRemoved": [],
++    "assetsChanged": [],
++    "existingObjectFilesRewritten": [],
++    "assetsUntouched": true,
++    "bytesChangedOrNew": 760587,
++    "note": "exactly the manifest pointer, one new entity part, new revision/changeset/event, preview state changed"
++  },
++  "limitations": [
++    "本机一次运行；cold = 新 Node 进程（OS 文件缓存不一定冷），不是清空内核页缓存。",
++    "旧架构没有 query API，旧基线仅 readFile+JSON.parse 全量 spec（没有渲染/构建）。",
++    "F-Bench 不含 three.js 首帧/渲染；A1 范围不加入 renderer。",
++    "计时受系统负载影响；保留原始样本数组和样本量，p95 基于小样本需谨慎。",
++    "MBP total bytes 含 2 个 asset blob（旧 JSON 把它们 base64 内嵌）；不是只比 canonical 文本。"
++  ],
++  "workDir": "/var/folders/vk/60drg9ys34sgqkzmkpnxl4k80000gn/T/mbp-fbench-FHI1cz"
++}
+diff --git a/mbp/docs/A1_IMPLEMENTATION_REPORT.md b/mbp/docs/A1_IMPLEMENTATION_REPORT.md
+new file mode 100644
+index 0000000..5d7267e
+--- /dev/null
++++ b/mbp/docs/A1_IMPLEMENTATION_REPORT.md
+@@ -0,0 +1,209 @@
++# A1 试点报告 · MBP 内核种子（2026-12-20）
++
++> 状态：**Implemented / tested / awaiting independent review**。这是 A1 限时试点，不是生产能力，不是 A2 授权。
++> 独立 worktree：`/Users/wang/projects/maibuild-a1`，branch `a1/kernel-seed`，base `9e8ec95`（main）。
++> 原工作区 `/Users/wang/projects/3D建模` 的 469 项 dirty **未触碰**。旧 `交接包/维纳乐园_园区规格.json` 字节未改。
++
++## 1. 本轮实际范围（A1-1…A1-5，Human 2026-12-20 批准）
++
++| ID | 任务 | 状态 | 产物 |
++|---|---|---|---|
++| A1-1 | **MBP Schema / Validator** | 完成（原型） | `mbp/schema/*.schema.json`（4 个 JSON Schema 2020-12 文件）；`mbp/src/validate.mjs`；正/负向测试 |
++| A1-2 | **Legacy Read Adapter** | 完成（维纳，只读） | `mbp/src/legacy-vena.mjs`；`mbp/src/cli.mjs import-legacy`；差异报告（生成于运行目录） |
++| A1-3 | **Revision / Change Set / Ops** | 完成（最小闭环） | `mbp/src/canonical.mjs`、`mbp/src/store.mjs`、`mbp/src/ops.mjs`；F-01/F-04 实现与测试 |
++| A1-4 | **L0 / Query** | 完成 | `mbp/src/query.mjs`；L0 `derived/l0.json`；`summary/query/catalog/get` CLI |
++| A1-5 | **F-Bench** | 完成（首轮数据） | `mbp/bench/fbench.mjs`、`probe.mjs`；`mbp/bench/results/fbench-2026-12-20.json`；`a1-tests-2026-12-20.tap` |
++
++**不在范围（未做）**：替换/改 three.js viewer、渲染/陈设引擎重写、Manifold/Blender/OCCT、A2–A5、生产旧 JSON 迁移/覆盖、改数据基线、清/提交 469 dirty、CI/TS/Vitest/Mac 数据链（F-03：非核心验收必需，未纳入）。**没有修改旧业务代码。**
++
++## 2. 如何复现（在 worktree 根目录）
++
++```bash
++# 测试（Node 20 内建 node:test；无第三方依赖）
++cd /Users/wang/projects/maibuild-a1 && node --test mbp/test/*.test.mjs
++# → 1..30; tests 30; pass 30; fail 0   （2026-12-20，约 7.5s）
++
++# 只读导入维纳 → 新目录（不会写旧 JSON）
++node mbp/src/cli.mjs import-legacy "交接包/维纳乐园_园区规格.json" /tmp/vena-a1.mbp --report /tmp/vena-a1-report.json
++node mbp/src/cli.mjs summary /tmp/vena-a1.mbp
++node mbp/src/cli.mjs query /tmp/vena-a1.mbp --type space --building B1 --limit 2 --fields id,name,ref
++node mbp/src/cli.mjs get /tmp/vena-a1.mbp vena.building.B1
++node mbp/src/cli.mjs verify /tmp/vena-a1.mbp
++
++# F-Bench（重新生成同格式结果；数值受机器/负载影响）
++node mbp/bench/fbench.mjs --out mbp/bench/results/fbench-2026-12-20.json
++```
++
++**原始测试日志**：`mbp/bench/results/a1-tests-2026-12-20.tap`（sha256 `b351c7d4…`，6,285 B）
++**F-Bench 原始 JSON**：`mbp/bench/results/fbench-2026-12-20.json`（sha256 `f6f03e38…`）
++
++## 3. 实现摘要
++
++### 3.1 MBP（`mbp/`）
++
++- `schema/`：`manifest.schema.json`、`entity.schema.json`、`relation.schema.json`、`constraint.schema.json`（JSON Schema Draft 2020-12）。`validate.mjs` 实现所用关键字的校验器，并做语义校验。
++- `canonical.mjs`：确定性 canonical JSON、part hash、revision hash（详细规范 `REVISION_HASH_SPEC.md`）。
++- `store.mjs`：内容寻址的 canonical parts（`objects/<kind>/<sha256>.jsonl`）、manifest HEAD、revisions 快照、history/events/changesets、preview/approval runtime、原子文件写（tmp + fsync + rename）、锁。
++- `ops.mjs`：`propose → preview → validate → commit → revert`；F-04 的最小安全条件；6 种 op：`entity.create|update|move|delete`、`relation.add|remove`（+ `constraint.add|remove` 支持但未重点测试）。
++- `legacy-vena.mjs`：只读映射旧维纳 JSON→实体/关系/assets/差异报告。
++- `query.mjs`：L0、`QueryIndex`（by id / type / building-level-space scope / field projection / limit-offset）。
++- `cli.mjs`：import/summary/query/catalog/get/history/verify（**查询/导入 CLI**；写事务目前是库 API + 测试，不是最终用户 CLI/MCP）。
++- 无第三方 runtime 依赖；Node 20 内置 `node:test`。
++
++### 3.2 数据/对象 schema 的 A1 约束
++
++- 实体 = `{id,type, ref?,name?,attrs?,geometry?,transform?,assets?,legacy?,provenance?}`；`id` 稳定、不可复用；**entity 禁止顶层 `parent`**（`additionalProperties:false`，测试已断言）。
++- 关系唯一权威 = `relations.jsonl`：`{from,kind,to}`；唯一性、端点存在、重复关系校验。
++- 资产 = `assets`（sha256，bytes）；manifest 的 `assets` 列表 + 内容寻址 blob；entity 引用必须存在。
++- `manifest.parts` = 三个 canonical part 的 part hash；revision 的输入范围见 F-01 规范。
++- 统计 `stats`、`meta`、`derived/l0.json`、preview、history **不进入 revision**。
++
++### 3.3 L0 / Query 的关键证明
++
++- `loadQueryIndex` 只读 4 个文件：`manifest.json` + 三个 `objects/...jsonl`；`reads` 数组里 **没有** `assets/`、`derived/`：
++  ```
++  manifest.json
++  objects/entities/c590e22b…jsonl
++  objects/relations/54739254…jsonl
++  objects/constraints/4f53cda1…jsonl
++  ```
++- `loadL0` 只读 `manifest.json` + `derived/l0.json`（2,272 B JSON; manifest 1,464 B）。
++- `query` 支持：project summary（`summary`）、对象目录（`catalog`，投影 id/type/name/ref）、`get(id)`、type、`building`/`level`/`space` scope（通过 relations 祖先推导）、fields、limit/offset。
++- 局部查询不读几何/资产 blob（代码路径上不 include assets；测试跟踪 reads）。
++- **未做**：独立持久化 per-entity 索引。A1 的 QueryIndex 仍会解析全部 canonical 实体 JSONL（867,872 B）来建内存索引——这是下一阶段优化点，不是资产读取。
++
++## 4. F-01…F-04 逐项
++
++| 项 | 结果 | 证据 |
++|---|---|---|
++| **F-01 revision 定义** | ✅ 实现 + 规范；输入精确为 `format,formatVersion,projectId,projectName?,units,crs,parts,assets`；`revision/meta/stats/derived/history` 排除；`revision = rev_ + sha256("mbp-revision-input/0.1\n" + canonicalJson(input))`；同内容同 revision（import 两次一致） | `mbp/docs/REVISION_HASH_SPEC.md`；`mbp/test/01_canonical_revision.test.mjs`（6 tests）；test 02；import 两次 → `rev_5bf43b0d…` |
++| **F-01 关系唯一来源** | ✅ 选 `relations.jsonl`；entity `parent` 字段 schema 拒绝；legacy 层级用 `contains` 生成 | `entity.schema.json`；test 02 `additionalProperty 'parent'` 负例；legacy 1657 relations |
++| **F-02 任务 ID 统一** | ✅ A1-1 `MBP Schema / Validator`；A1-2 `Legacy Read Adapter`；A1-3 `Revision / Change Set / Ops`；A1-4 `L0 / Query`；A1-5 `F-Bench`。08_ROADMAP.md / plan / current / 本报告一致，含依赖与验收 | 08_ROADMAP.md H3；`state/plan.json`；`state/current.json`；本报告 §1 |
++| **F-03 范围收窄** | ✅ 只做五项；CI/TS/Vitest/Mac 数据链/469 dirty 治理未纳入；未新依赖 | `08_ROADMAP.md` H3；本报告 §1；`mbp/package.json` 只有 `node --test`/bench |
++| **F-04 原子性** | ✅ manifest 原子 rename；写新内容寻址对象先于 HEAD；fault injection 不污染；锁 + 最终 CAS；双进程 race 恰好一胜一 `E_STALE` | `mbp/docs/TRANSACTION_SAFETY.md` §2；tests 04/06 |
++| **F-04 approval 绑定** | ✅ `{projectId,actor,baseRevision,previewDigest,scope,previewId,approver,expiresAt}`；逐字段验证；删实体的 op 触发 | tests 04 approval |
++| **F-04 preview 生命周期** | ✅ TTL 15min，过期/取消/消费后均拒绝；一次 commit 后 state=consumed | tests 04 |
++| **F-04 revert** | ✅ 只允许 HEAD changeset；写新 revert changeset + 新 event，恢复旧内容（同 revision hash），旧 changeset 字节不变 | tests 04 revert |
++
++## 5. Legacy 导入：完整度与差异（真实维纳数据）
++
++`交接包/维纳乐园_园区规格.json`: **3,695,082 B**, sha256 `69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566`（导入前后同）。
++输出（新目录，**不是**旧文件）：
++
++| 实体类型 | 数量 | 来源 |
++|---|---:|---|
++| building | 9 | 园区.建筑 |
++| level | 17 | 楼层 |
++| space | 51 | 房间 |
++| prop | 1337 | 房间摆件 987 + 园区摆件 350 |
++| opening | 129 | 门窗.记录 |
++| material | 22 | 材质表 |
++| template | 12 | 摆件模板库 |
++| config | 5 | 文件/规则/来源/门窗统计/园区其他字段 |
++| site | 1 | 园区.场地 |
++| **合计** | **1583** | relations 1657 · constraints 0 · assets 2 |
++
++**Import report 的 issue（未悄悄修复）**：
++- `AMBIGUOUS_LEGACY_ID`：旧摆件 `id` 唯一 634 个 / 1337 行，**703 行重复（237 组）**。
++  例：`eng-房间1-沙发-1` 在 A 一层与 A 二层等重复。A1 用**路径派生 ID**（如 `vena.prop.B1.2.0.0`）作为 canonical id；
++  `legacy.legacyId` 只作标签，明确不能当主键。
++- `DERIVED_FIELDS_SKIPPED`：房间 `__layerCy` / `__corr` 各 42 个（旧渲染器可重算缓存），不进 canonical；原文件仍保留。
++- `EMBEDDED_BASE64_EXTERNALIZED`：2 条 → `assets/blobs/<sha256>`；`fde088…` 2,168,324 B、`a16c04…` 145,940 B；entity.assets 引用。
++- `UNMATCHED_OPENING`：15 条无楼层关系的记录（例如 B 楼 `楼层:"2层"` 而它的楼层名是 `"二层"`）；**未擅自映射**，记录原样保留，等 Human/A2 定规则。
++- `unmapped: []`、`losses: []`（按已声明的映射范围；`__layerCy/__corr` 与 base64 不计丢失，前者是 derived，后者已外置）。
++- 每个 entity 有 `legacy.path`、sourceSha256；`legacyId` 保留；`pathToIdDigest` 复核对象对应关系。
++- 旧 JSON 未写（导入前后 sha256 相同）；没有迁移/覆盖生产数据。
++
++**结构变化不是逐字复制**：`摆件.位置/旋转` → `transform`；`数据.base64` 移除并改 `assets`；嵌套数组 → 独立 entity + `contains` relation；`__layerCy/__corr` 不入 canonical。都写进了 report。
++
++## 6. 数据体积（A1 实测，单机）
++
++| 项 | 字节 |
++|---|---:|
++| 旧 JSON | 3,695,082 |
++| MBP 新目录合计（import 后基线） | **3,189,972**（-13.7%） |
++| 其中 asset blob（2 条） | 2,314,264 |
++| canonical text: entities + relations + constraints | **867,872** |
++| entities JSONL | 751,830 |
++| relations JSONL | 116,042 |
++| manifest / L0 | 1,464 / 4,669（pretty） |
++| 旧 JSON gzip(9) | 2,213,414 |
++| entities JSONL gzip(9) | 51,498（仅供参考；不是全目录压缩） |
++
++说明：MBP canonical text 比“剥离 base64 后的 543,008 B”多，是因为保留了 `legacy.path/sourceSha/legacyId`、增加 relations、固定 ID、每 entity 的 envelope。
++**总字节下降有限（13.7%）**——因为旧文件已经内嵌了 2 个合法二进制资产，A1 把 base64 变成真实 blob 后并不会凭空减少。真正的收益是**对象化/可局部查、可版本、可外置**，不是“文件砍到 1/7”。
++
++## 7. F-Bench 首轮结果（2026-12-20，Apple M1 8GB，macOS 27.0.0，Node 20.19.5）
++
++来源 `mbp/bench/results/fbench-2026-12-20.json`；原始 samples 都在 JSON 里。
++“new process” = 新 Node 进程（**不是**清空 OS page cache 的严格冷启动）。旧路径没有 query API，`old_full_json_*` 仅 read+JSON.parse 全量 spec 作为代理，不含渲染/构建。
++
++| 指标 | 实测（median；p95 括号） |
++|---|---:|
++| 旧 JSON read / JSON.parse / 合计 | 0.65 / 8.61 / 9.27 ms |
++| L0 load warm（manifest+l0）200 次 | **0.091 ms**（p95 0.152）|
++| L0 load 新进程（5 次，进程内） | 1.09 ms；进程 wall ≈33.9 ms |
++| QueryIndex load（第一次） | 20.9 ms |
++| 首次 query（加载 index 后） | 0.37 ms |
++| 新进程“加载 index+首次 query”（3 次） | **29.77 ms**；wall ≈63.1 ms |
++| local query（B1 spaces，500 次） | **0.020 ms**（p95 0.035）|
++| get by id（2000 次） | <0.001 ms（timer 精度 0）|
++| **small change propose**（8 次） | **106.2 ms**（p95 135.2）|
++| **small change commit**（8 次） | **184.7 ms**（p95 204.6）|
++| AI 任务面向模型读取量（summary+2 queries） | **3,598 B**，相对旧全量 3.69MB 约 1/1027 |
++| 该任务引擎读取 canonical parts | 867,872 B；assets **0** |
++| 一次小修改新写/改文件 | 6 个文件，**760,587 B**；assets 改动 0；既有对象文件改写 0 |
++| 该任务结果 | B1 有 12 spaces；样本 space 有 17 props |
++
++**对比 A0 的初始目标（当时只是 PROPOSED）**：
++- L0 load、局部 query、首 queryable **在目标内**；
++- small-change `propose` 106ms **略超** A0 的 ≤100ms 初始预算；propose+commit ≈291ms；
++- 文档/数据体积：总字节仍未达到任何“1/7”式目标（那只是剥离 base64 后文本的观察），A1 未把目标写成达标；
++- 未测渲染首屏（本范围无 viewer）；未测 10k/100k 规模；未测 OS page-cache cold。
++
++**最重要的负面发现**：A1 的 canonical part 是整数组内容寻址；一次小改会写一个新的 **entities JSONL 751KB**（760,587 B changed/new），不是 delta。它**没有碰 assets 和既有对象文件**，但“增量保存 bytes”并不小。这是 A2 前必须改的第一项。
++
++## 8. 测试清单（30 tests，全部通过）
++
++| 文件 | 覆盖 |
++|---|---|
++| `01_canonical_revision.test.mjs` (6) | F-01 hash 输入范围/同内容同 rev/防篡改/cycle/顺序 |
++| `02_schema_validation.test.mjs` (7) | schema 正负例；parent 拒绝；重复 id/悬空关系/asset 引用/hash tamper |
++| `03_legacy_adapter.test.mjs` (3) | 1583 实体/1657 关系/2 资产；legacyId/重复；base64 外置；路径映射；同源两次 import 同 rev；L0；未匹配 opening |
++| `04_ops_transactions.test.mjs` (8) | 创建/更新/移动/关系；非法拒绝；stale；TTL/取消/消费；approval 绑定；fault；revert；approval 字段 |
++| `05_query_l0.test.mjs` (5) | 读路径无 asset/derived；L0 仅两文件；type/scope/id/目录；分页/投影 |
++| `06_concurrency.test.mjs` (1) | 两子进程从同 base 提交：恰好 1 成功 + 1 `E_STALE`，磁盘只有一个胜者 |
++
++完整 TAP 输出在 `mbp/bench/results/a1-tests-2026-12-20.tap`（`# pass 30`, `# fail 0`, exit 0）。
++
++## 9. 已知限制 / 风险 / 遗留（必须看）
++
++1. **性能**：`propose`/`commit` 每次 `loadState` 全量读+校验 1583 entities，约 300ms 级；A0 初始目标 ≤100ms 未达。优化方向：内存/多进程状态缓存、按 revision 验签跳过重复 validate、per-building shard。
++2. **增量粒度不够**：整数组 part 内容寻址；每次小改写 ~752KB 新 entity part。资产未动、旧 part 未改，但 bytes 不低。A2 建议先拆 shard（按 building/level 或 per-entity pack）。
++3. **Legacy 歧义未解决**：703 行重复 legacy prop id（路径 ID 规避，不改旧源）；15 个 `2层` vs `二层` opening 没建立 located_on；`__layerCy/__corr` 被丢弃为 derived（有报告）。
++4. **Schema 是最小集**：只有 9 个核心 type（+可扩展任意小写 type）；约束数组空（没有领域约束 engine）；不支持 wall/opening 等专门字段语义（仅 attrs/geometry）。
++5. **操作集有限**：无 bulk、无 JSON Patch、无资产添加 op、无 preview→commit 的 CLI/MCP；只通过库 API 测试。无 approval 的加密身份（记录级 binding，不是认证）。审批 TTL/身份需 A2。
++6. **原子性边界**：manifest 原子 switch + fsync；但 `history/events.jsonl` 与 preview consumed 是 post-commit best-effort；无 WAL/断电自动恢复。测试只注入“manifest 之前”的故障，**未做 kill -9 / disk full 实测**。
++7. **并发**：单机目录锁可挡；超过 8s 会 E_LOCKED；无分布式锁/多用户冲突处理。
++8. **无渲染/无几何**：不碰 three.js；F-Bench 不包含首帧/构建；Manifold/Blender/OCCT 全部未实测，只是 A0 研究。
++9. **L0 不是完整索引**：只含 summary+buildings outline；按空间查询需加载 867KB canonical parts。A1 没做持久化倒排查询索引/向量索引。
++10. **旧工作区**：469 dirty 仍在那里；A1 的 worktree 进程不会自动化清理。
++11. **旧格式/输出**：`2026-12-20` 既有文档的旧数字/旧 A1 名称可能在个别上下文仍在（本轮已改 08/A1 section；读取时以当前 H3 为准）。
++
++## 10. 对 A2 的证据化建议（**不是 A2 授权**）
++
++**建议：方向可行，但先修 A1 的性能/增量短板，再谈 Manifold/MCP。**
++- 证据支持 A1 断言：MBP 能保存/提取 1583 实体真实数据且旧文件未改；hash deterministic；事务 fail-safe/stale/race 行为通过；query 不读 assets；AI 任务读取从 3.69MB 到 3.6KB 的可能。
++- 证据不支持立即扩大：一次小改 300ms、每次重写 ~760KB、旧数据有 703 重复 id 与 15 未匹配 opening；这些是实质问题。
++- 若获 A2 授权，建议顺序：
++  1. 状态缓存 / per-shard canonical parts（把 small-change 的 100-200ms 与 760KB 降下来）；
++  2. 只读/写 CLI 与工具登记（MCP 适配）最小端到端，先 2 个只读 + 2 个写 op；
++  3. 再评估 Manifold / 多边形 room / Blender spike（独立时间盒）。
++- 若 Human 不授权 A2：A1 结果仍可保留作为原型与证据；不得称正式产品。
++
++## 11. 交付与 Workbench
++
++- Worktree branch / base：`a1/kernel-seed` @ `9e8ec95`；A1 交付固定 commit 见 Workbench round `3DBUILD-20261220-03` 的 commit。
++- 本轮文档/state 另见 `state/rounds/3DBUILD-20261220-03.json`、`handoff/current.md`。
++- 证据 entry 将包括：本报告、REVISION_HASH_SPEC、TRANSACTION_SAFETY、fbench JSON、TAP 日志、源码 diff。
++- 状态：**HARNESS_REPORTED**（等 ChatGPT 独立审查与 Human 确认；本轮不是 HUMAN_ACCEPTED）。
+diff --git a/mbp/docs/REVISION_HASH_SPEC.md b/mbp/docs/REVISION_HASH_SPEC.md
+new file mode 100644
+index 0000000..1508776
+--- /dev/null
++++ b/mbp/docs/REVISION_HASH_SPEC.md
+@@ -0,0 +1,135 @@
++# MBP A1 · Revision Hash Specification（F-01 修复 / 规范性）
++
++Status: **implemented in A1 prototype** (`mbp/src/canonical.mjs`) — tests: `mbp/test/01_canonical_revision.test.mjs`。
++本文件是 A0 评审 F-01 的答复；与 `mbp/schema/*.schema.json`、`mbp/src/validate.mjs` 互相校验。
++
++## 1. 结论（先读）
++
++1. **revision 是 canonical 内容的纯函数**，不是提交事件 ID、不含时间、不含 parent、不含 actor。
++   相同 canonical 内容 → **相同 revision**；任何 canonical 输入变化 → 不同 revision。
++2. **self-reference 不存在**：`manifest.revision`、`meta`、`stats` 都不进入 preimage；
++   revision 是在其他字段算完后附加的派生标识。`revision` 字段不参与自身的计算。
++3. **关系唯一权威 = `relations.jsonl`**。entity 不允许 `parent` 字段（JSON Schema `additionalProperties:false` 会拒绝）；
++   building/level/space/prop 的层级全部是 `contains` 关系。不再有“两处可独立修改的父子关系”。
++4. **derived**（`derived/l0.json`、查询缓存、未来 mesh 缓存、preview 文件、history 等）**不影响 revision**。
++
++## 2. Canonical JSON（JCS-style，最小子集）
++
++`canonicalJson(value)` 在 `mbp/src/canonical.mjs`：
++
++- object keys 按 Unicode code point 升序；无空白；无尾随换行；UTF-8 编码时作为 preimage。
++- array 顺序保留。**集合型数组由调用者先规范化**：
++  - entities 按 `id` 升序；
++  - relations 按 `(from, kind, to)` 升序；
++  - constraints 按 `id` 升序；
++  - assets 按 `sha256` 升序。
++- 字符串用 ECMAScript JSON 字符串转义（同 JSON.stringify）；数字用 ECMAScript 最短 round-trip 表示；
++  `-0` 归一为 `0`；NaN/Infinity 抛错。
++- **循环 JS 对象图** `assertNoCycles` 检测并抛 `TypeError`（JSON 本身没有引用循环）。
++- 这是 RFC 8785/JCS 的可用子集：对我们的 ASCII key 与有限数字，结果确定且可复现。
++
++`partHash` = `"sha256:" + hex(sha256(utf8(canonicalJson(sortedRecordsArray))))`。
++注意：partHash 是**跨文件格式的语义 hash**——JSONL 的空白/排版不影响；同内容重排 key 也不影响。
++（A1 writer 将 JSONL 写成 canonical 行：`serializeJsonl` = 每条 canonicalJson + `\n`。）
++
++## 3. Hash inputs（完整列表；其余全部排除）
++
++`revisionInput(manifest)` **精确返回**以下对象（只有这些字段被 hash）：
++
++```
++{
++  format, formatVersion, projectId,
++  projectName?,                 // optional; if present included
++  units, crs,
++  parts: { <name>: "sha256:<64hex>", ... },   // sorted, includes all canonical parts
++  assets: [ {sha256, bytes}, ... ]            // sorted by sha256
++}
++```
++
++在 A1 `manifest.parts` 中固定有：`entities`, `relations`, `constraints`。
++未来新增 canonical part 时会进入 `parts`（输入范围是动态列出的全部 parts；未知 part 名不允许——schema additionalProperties 只接受 `sha256:` 字符串，但不限定名字）。
++`assets` 是已列出的原始字节资产（A1 来自 2 条 base64，见 §5）。
++
++**明确排除（不影响 revision）**：`revision`（自引用）、`meta`（createdAt/generator/lastChangeSetId/updatedAt/legacySource…）、
++`stats`（派生计数）、任何 `derived/*`（L0、索引、缓存、分析、缩略图）、`history/*`（changeset、events、preview、approval）、
++文件路径/文件系统 mtime、渲染/查询输出。
++
++说明：
++- meta 中的 `lastChangeSetId` / `lastChangeAt` 每次提交变化，但 revision 不变（在 revision 之后只改变 meta）。
++- `projectName` 属于产品可见名称，A1 把它包含进内容 hash；改名会生成新 revision（这是刻意选择）。
++- units、crs 变化会改变 revision（语义变化）。
++
++## 4. 公式
++
++```
++preimage = "mbp-revision-input/0.1\n" + canonicalJson(revisionInput(manifest))
++revision = "rev_" + hex(sha256(utf8(preimage)))
++```
++
++`computeRevision(manifest)` 先 `assertNoCycles(manifest)`；`revisionInput` 只从 manifest 中按白名单取字段；
++`verifyRevision` = `manifest.revision === computeRevision(manifest)`。
++
++### 4.1 manifest / canonical parts / assets 的关系
++
++```
++partHash(entities) -> sha256:<hex>  ─┐
++partHash(relations) -> sha256:<hex>  ├─ manifest.parts  ─┐
++partHash(constraints) -> sha256:<hex>┘                   ├─ revisionInput → SHA-256 → manifest.revision
++asset blobs (raw bytes) → [sha256, bytes] → manifest.assets ┘
++```
++
++- `manifest.parts` 是 part 内容 hash 的索引；`manifest.assets` 是 asset 内容 hash+bytes 的索引。
++- parts 文件按 hash 定位：`objects/<kind>/<hex>.jsonl`（内容寻址，写入后不可变）。
++- assets 按内容寻址：`assets/blobs/<sha256>`；内容裸字节的 sha256 必须与条目匹配。
++- **没有“manifest 文件本身的 hash”作为 revision**：写入格式（pretty JSON 的缩进）不应决定内容身份；revision 覆盖语义。
++  若需要文件完整性，可另外记录文件 sha256（A1 未把该值放入 revision）。
++- 一次 commit 会：写新 part 对象 → 写新 revision manifest snapshot → 写 change set → 原子替换 `manifest.json`（HEAD）。
++
++### 4.2 同内容 / 不同表示
++
++- 相同的 entities 集合、不同对象 key 顺序 → 同 partHash → 同 revision。
++- 记录在数组中的顺序：调用 `canonicalizeEntityArray` / `canonicalizeRelationArray` 后 hash；因此同集合不同顺序 → 同 revision。
++- 不同的 `stats`/`meta`/时间戳/`revision` 值 → 同 revision（不进入）。
++- 不同的 entity 字段（哪怕仅一个 attr）、不同 asset 字节/大小、不同 units → 不同 revision。
++
++### 4.3 与 history 的关系
++
++- `revision` = 内容地址（状态快照 ID），不是 commit ID。
++- change set id 才是每次事件的唯一 ID。`history/events.jsonl` 记录 `{changeSetId, revision, parentRevision, ...}`。
++- 因此 **revert 到之前状态会重新得到相同 revision**（内容相同是应有之义），同时追加新的 changeset id（kind=`revert`）。
++- `parentRevision` 记录在 history，**不在 revision preimage 中**；这样“同内容=同 revision”与“可追溯历史”两不误。
++- 没有 parent 参与 hash → 不会形成自引用/循环依赖。
++
++## 5. A1 实测输入规模（F-01 的证据）
++
++维纳 legacy import 的内容：
++- entities 1583（9 building / 17 level / 51 space / 1337 prop / 129 opening / 22 material / 12 template / 5 config / 1 site）
++- relations 1657；constraints 0；assets 2（sha256 fde088…2168324B、a16c…145940B）
++- revision `rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2`
++  （changed only if canonical contents change; test import twice → same revision）
++
++相关 hash（A1 import manifest）：
++- entities `sha256:c590e22b…`
++- relations `sha256:54739254…`
++- constraints `sha256:4f53cda1…`（空数组的 hash）
++- asset bytes/objects 见 `mbp/bench/results/fbench-2026-12-20.json` 的 data 段。
++
++## 6. 确定性测试证据
++
++`mbp/test/01_canonical_revision.test.mjs`（6 tests）覆盖：
++- `canonicalJson` key 排序/嵌套/-0/非有限数；
++- `revisionInput` 的准确 key 集；排除 revision/meta/stats；
++- 同内容（key 顺序不同/object 插入顺序不同）→ 同 revision；
++- 改 projectName / asset / parts → 不同；
++- verifyRevision 的 tamper 检出；
++- cycle 检测；array order 影响 partHash（提示调用者必须 canonicalize 集合）。
++`mbp/test/02_schema_validation.test.mjs` 还验证：
++- entity `parent` 字段被 schema 拒绝；
++- manifest stats 不参与 revision；
++- tamper 会报 part-hash/revision mismatch。
++
++## 7. 未解决 / A2 前需再谈
++
++- 若未来要“同一个 revision 的 manifest 文件字节一致”，可额外记录 `manifest_sha256`（不是本规范必须）。
++- 分片/增量 part 的 canonical 目录结构待 A2 评估（A1 的 part 是整数组 hash，适合正确性验证，但不是最小增量写）。
++- 签名/内容真实性需要密钥与审计，A1 不做。
+diff --git a/mbp/docs/TRANSACTION_SAFETY.md b/mbp/docs/TRANSACTION_SAFETY.md
+new file mode 100644
+index 0000000..b838880
+--- /dev/null
++++ b/mbp/docs/TRANSACTION_SAFETY.md
+@@ -0,0 +1,87 @@
++# MBP A1 · 最小事务安全（F-04 答复 / 实现说明）
++
++Status: **implemented in A1 prototype** (`mbp/src/ops.mjs`, `mbp/src/store.mjs`)；tests：`04_ops_transactions.test.mjs`、`06_concurrency.test.mjs`。
++范围只是 A1 最小闭环，**不是** A2 完整 MOP/MCP 平台。没有真实身份认证（approval 是记录级绑定，不是密码学签名）。
++
++## 1. 状态机
++
++```
++OPEN state(rev0)
++  propose(ops, baseRevision=rev0) -> preview{id,digest,scope,expiresAt,requiresApproval}
++        │
++        ├─ cancel -> cancelled (commit 永久失败)
++        ├─ after expiresAt -> expired (commit 失败)
++        ├─ approve(previewId, approver) -> approval{ id, ... }
++        ▼
++  commit(previewId, actor, baseRevision, approvalId?)
++        ├─ acquire <store>/.lock
++        ├─ reload preview; check TTL/state; recheck actor & baseRevision CAS
++        ├─ verify approval binding (if required)
++        ├─ re-apply ops on current state in memory; validate
++        ├─ write new content-addressed parts / revision snapshot / changeset
++        ├─ atomic manifest.json rename (HEAD)   ← commit point
++        ├─ append event; mark preview consumed
++        └─ release lock
++        ▼
++  CONSUMED preview ONE-TIME
++        │
++  revert(latest changeset) -> append compensation changeset + HEAD -> older content revision (same content hash allowed)
++```
++
++## 2. F-04 每条要求 → 实现 → 证据
++
++| F-04 要求 | 实现 | 测试 |
++|---|---|---|
++| **commit 文件写入原子性** | 所有对象文件先写（内容寻址；从不覆盖旧对象），manifest 用 `<file>.tmp-*` → `fsync` → `rename` → fsync dir 原子切换；`commit.lock` 目录锁序列化写者（`open(...,'wx')`，`EEXIST` 时 10ms 轮询，8s 超时 `E_LOCKED`）| `06_concurrency` 两进程同 base：恰好一个成功，另一个 `E_STALE`；`04_ops` happy path |
++| **失败不污染 canonical** | 验证/几何/任何异常均发生在 manifest rename **之前**；新 part 文件是 orphan（内容寻址、不会被读取），HEAD 仍指旧 revision。tests 注入“对象写完→manifest 之前”的失败。 | `04_ops` fault test: manifest 字节不变，revision 不变，changeset 不增，实体未出现；同一 preview 重试成功 |
++| **approval 绑定** | approval 字段：`projectId`, `actor`, `baseRevision`, `previewDigest`, `scope` (+ `previewId`, attacker 等)；`commit` 逐字段比较，任一不符 `E_APPROVAL_MISMATCH`；`entity.delete` / ops>100 触发 approval（`requiresApproval`）。 | `04_ops` approval test：无 approval → `E_APPROVAL_REQUIRED`；不同 actor → `E_ACTOR_MISMATCH`；拿 pD 的 approval 去 commit pOther → `E_APPROVAL_MISMATCH`；正确 approval 可提交 |
++| **preview 有效期** | preview `createdAt` + `expiresAt` (默认 15 min)；`commit` 时按 `now` 检查；过期标记 `state='expired'` → `E_PREVIEW_EXPIRED`。approval 默认 30 min，过期 `E_APPROVAL_EXPIRED`。 | `04_ops` expiry test |
++| **preview 取消** | `cancelPreview` → `state='cancelled'`; `commit` → `E_PREVIEW_CANCELLED` | `04_ops` lifecycle |
++| **一次性消费** | 成功后 `state='consumed'` + `changeSetId`; 再次 commit → `E_PREVIEW_CONSUMED`，不重复写 | `04_ops` consumed test |
++| **最终持久化阶段重新检查 revision CAS** | 在锁内 **重新** loadState 并检查 `state.manifest.revision === baseRevision`（不是只读 initially）→ 之后才应用 ops 与写；若不等于 → `E_STALE` | `04_ops` CAS preview loser；`06_concurrency` 双进程 |
++| **并发写入冲突处理** | 锁 + 最终 CAS；stale 回 `E_STALE`；无并发覆盖最后写者赢 | `06_concurrency`：两进程从同 base 构造不同 preview，结果 1 success + 1 `E_STALE`；磁盘恰好一个胜者 |
++| **revert 追加补偿、不篡改历史** | `revert(changeSetId)` 只允许 HEAD changeset；读其 `baseRevision` 的 snapshot；写新的 `changeset kind='revert'`、新的 `history/events` 行；`manifest.json` 指向旧内容 revision；旧 changeset 文件字节不变。revision 是内容 hash，因此恢复后 revision 与旧内容相同。 | `04_ops` revert test：业务状态恢复、原 changeset 文件字节原样、history 同时有原 commit 与 revert、二次 revert → `E_NOT_HEAD` |
++| extra: **CAS after preview** | `propose` 先比较 baseRevision；`commit` 还要 `baseRevision === p.baseRevision` 且与当前 state 一致 | `04_ops` stale base / stale preview |
++
++## 3. Preview digest 与 scope
++
++```
++scope = sorted( unique(
++   ids in entity.create/update/move/delete
++   + from/to in relation.add/remove
++   + constraint.add id
++))
++previewDigest = "sha256:" + sha256(canonicalJson({projectId, baseRevision, actor, intent, ops, scope}))
++```
++
++- preview 记录保存在 `runtime/previews/<id>.json`，不参与 revision，不是 canonical truth。
++- commit 会按存储内容重算 digest 并与 `previewDigest` 比较（防改 record）。
++- approval 绑定的是这个 digest 与 scope（数组逐项 canon 比较）。
++- 所有 A1 ops 是闭合枚举：`entity.create|update|move|delete`, `relation.add|remove`, `constraint.add|remove`。不支持的 op → `E_BAD_OP`。
++- 校验全部是纯函数 `validateProject`（schema + 引用完整性 + 唯一 ID + asset 引用 + hash）。失败抛 `E_VALIDATION` / `E_SCHEMA`。
++
++## 4. 失败语义细节
++
++- 失败抛 `MbpError(code, message, details)`；稳定 code：
++  `E_STALE`, `E_APPROVAL_REQUIRED`, `E_APPROVAL_MISMATCH`, `E_APPROVAL_EXPIRED`, `E_PREVIEW_EXPIRED`, `E_PREVIEW_CANCELLED`, `E_PREVIEW_CONSUMED`, `E_PREVIEW_NOT_FOUND`, `E_NOT_FOUND`, `E_ALREADY_EXISTS`, `E_HAS_RELATIONS`, `E_REF`, `E_SCHEMA`, `E_VALIDATION`, `E_ACTOR_MISMATCH`, `E_LOCKED`, `E_INJECTED_FAULT`（仅测试）。
++- **spec 明确不保证**：OS 崩溃/断电后的强一致恢复（未做 write-ahead journal recovery）；身份认证（approval 只是 record binding）；网络并发/多用户。A2 才做。
++- 已知的边界：manifest rename 成功后，写 `history/events.jsonl` 与标记 preview consumed 是后续 bookkeeping；若进程在两者之间崩溃，canonical 已提交但 events 可能缺行（changeset 文件已在此之前写好，仍是可重建的审计来源）。A1 报告把它列为限制，不把它当已完成“crash-consistent journal”。
++  （为避免“已提交却向调用方报错”，A1 的 commit 在 manifest 切换后不再进行可能抛出的关键校验；这是一条最小实现取舍。）
++- **不把 A1 说成生产级**：A1 是限时可行性试点。
++
++## 5. “revert 后能恢复业务状态”
++
++测试用例：在 base R0 创建 `test.to.revert` → commit R1 → revert(`cs1`) → HEAD = R0 内容，
++实体消失，`history/events` 追加 revert 记录，原 cs1 文件和一串历史未被修改。
++**revision = 内容 hash** 的后果：revert 后 HEAD revision 回到 R0 的值；**事件唯一性由 changeSetId 承担**。
++这不是“重写历史”；历史只新增。
++
++## 6. 尚未授权 / 留到 A2
++
++- idempotency key、重试去重、完整审计索引；
++- 真实 principal 鉴权、capability token、hosted 多用户；
++- MCP 工具注册、权限策略服务器；
++- write-ahead journal/崩溃自动恢复；
++- 完整 MOP 错误码分类与高层任务工具。
++
++见 `mbp/docs/A1_IMPLEMENTATION_REPORT.md` 的未实现范围。
+diff --git a/mbp/package.json b/mbp/package.json
+new file mode 100644
+index 0000000..d308f1d
+--- /dev/null
++++ b/mbp/package.json
+@@ -0,0 +1,11 @@
++{
++  "name": "maibuild-mbp-a1",
++  "version": "0.1.0-a1",
++  "private": true,
++  "type": "module",
++  "description": "MAIBuild A1 kernel seed: MBP schema/validator, legacy read adapter, revisions/ops, L0/query, F-Bench",
++  "scripts": {
++    "test": "node --test test/*.test.mjs",
++    "bench": "node bench/fbench.mjs"
++  }
++}
+diff --git a/mbp/schema/constraint.schema.json b/mbp/schema/constraint.schema.json
+new file mode 100644
+index 0000000..fab74d2
+--- /dev/null
++++ b/mbp/schema/constraint.schema.json
+@@ -0,0 +1,15 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "https://maibuild.local/schema/mbp-0.1/constraint.schema.json",
++  "title": "MBP constraint 0.1",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["id", "kind"],
++  "properties": {
++    "id": { "type": "string", "minLength": 1 },
++    "kind": { "type": "string", "minLength": 1 },
++    "expr": {},
++    "attrs": { "type": "object" },
++    "hard": { "type": "boolean" }
++  }
++}
+diff --git a/mbp/schema/entity.schema.json b/mbp/schema/entity.schema.json
+new file mode 100644
+index 0000000..039ca2c
+--- /dev/null
++++ b/mbp/schema/entity.schema.json
+@@ -0,0 +1,41 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "https://maibuild.local/schema/mbp-0.1/entity.schema.json",
++  "title": "MBP entity 0.1",
++  "description": "A semantic object. Relations (including containment/parent) live ONLY in relations.jsonl. A top-level `parent` field is forbidden (additionalProperties=false) to keep one authoritative relation source (F-01).",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["id", "type"],
++  "properties": {
++    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$" },
++    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
++    "ref": { "type": "string" },
++    "name": { "type": "string" },
++    "attrs": { "type": "object" },
++    "geometry": { "type": "object" },
++    "transform": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["position"],
++      "properties": {
++        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
++        "rotationDeg": { "type": "number" }
++      }
++    },
++    "assets": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["sha256"],
++        "properties": {
++          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
++          "role": { "type": "string" },
++          "mediaType": { "type": "string" }
++        }
++      }
++    },
++    "legacy": { "type": "object" },
++    "provenance": { "type": "array" }
++  }
++}
+diff --git a/mbp/schema/manifest.schema.json b/mbp/schema/manifest.schema.json
+new file mode 100644
+index 0000000..bc18b85
+--- /dev/null
++++ b/mbp/schema/manifest.schema.json
+@@ -0,0 +1,42 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "https://maibuild.local/schema/mbp-0.1/manifest.schema.json",
++  "title": "MBP manifest 0.1",
++  "description": "Fields in the revision input: format, formatVersion, projectId, projectName (optional), units, crs, parts, assets. Excluded from revision: revision (self reference), meta, stats. Derived data never goes in the manifest.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["format", "formatVersion", "projectId", "units", "crs", "parts", "assets", "revision"],
++  "properties": {
++    "format": { "const": "mbp" },
++    "formatVersion": { "const": "0.1" },
++    "projectId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
++    "projectName": { "type": "string", "minLength": 1 },
++    "units": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["length", "angle"],
++      "properties": { "length": { "const": "m" }, "angle": { "const": "deg" } }
++    },
++    "crs": { "type": "string", "minLength": 1 },
++    "parts": {
++      "type": "object",
++      "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
++      "required": ["entities", "relations", "constraints"]
++    },
++    "assets": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["sha256", "bytes"],
++        "properties": {
++          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
++          "bytes": { "type": "integer", "minimum": 0 }
++        }
++      }
++    },
++    "revision": { "type": "string", "pattern": "^rev_[0-9a-f]{64}$" },
++    "meta": { "type": "object" },
++    "stats": { "type": "object" }
++  }
++}
+diff --git a/mbp/schema/relation.schema.json b/mbp/schema/relation.schema.json
+new file mode 100644
+index 0000000..28abd0a
+--- /dev/null
++++ b/mbp/schema/relation.schema.json
+@@ -0,0 +1,15 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "https://maibuild.local/schema/mbp-0.1/relation.schema.json",
++  "title": "MBP relation 0.1",
++  "description": "The ONLY authoritative source of object relationships. The optional attrs object is metadata, not a second relation key.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["from", "kind", "to"],
++  "properties": {
++    "from": { "type": "string", "minLength": 1 },
++    "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
++    "to": { "type": "string", "minLength": 1 },
++    "attrs": { "type": "object" }
++  }
++}
+diff --git a/mbp/src/canonical.mjs b/mbp/src/canonical.mjs
+new file mode 100644
+index 0000000..e8a93a1
+--- /dev/null
++++ b/mbp/src/canonical.mjs
+@@ -0,0 +1,147 @@
++// MAIBuild Project Format (MBP) A1 — canonical serialization and revision hash.
++// Normative definition: see mbp/docs/REVISION_HASH_SPEC.md (F-01).
++import { createHash } from 'node:crypto'
++
++export const MBP_FORMAT_VERSION = '0.1'
++export const REVISION_INPUT_DOMAIN = 'mbp-revision-input/0.1'
++
++/** UTF-8 byte hash, returned with the sha256: prefix used in part hashes. */
++export function sha256HexBytes(data) {
++  return createHash('sha256').update(data).digest('hex')
++}
++export function sha256HexText(text) {
++  return sha256HexBytes(Buffer.from(text, 'utf8'))
++}
++export function partHash(value) {
++  return 'sha256:' + sha256HexText(canonicalJson(value))
++}
++export function revisionFromHex(hex) {
++  return 'rev_' + hex
++}
++
++/**
++ * Deterministic JSON serialization for the subset used by MBP.
++ *
++ * - Object keys are sorted by Unicode code point (RFC 8785 uses UTF-16 code units;
++ *   for our ASCII keys both orders are identical; compareCodePoints is used here).
++ * - Arrays keep their order. Callers canonicalize *sets* (entities by id,
++ *   relations by (from,kind,to), assets by sha256) before hashing.
++ * - No whitespace; no trailing newline; UTF-8 when encoded.
++ * - Finite numbers use ECMAScript's shortest round-trip JSON representation;
++ *   -0 is normalized to 0, non-finite numbers are rejected.
++ */
++export function canonicalJson(value) {
++  if (value === null) return 'null'
++  const t = typeof value
++  if (t === 'string') return JSON.stringify(value)
++  if (t === 'boolean') return value ? 'true' : 'false'
++  if (t === 'number') {
++    if (!Number.isFinite(value)) throw new TypeError('canonicalJson: non-finite number')
++    return JSON.stringify(Object.is(value, -0) ? 0 : value)
++  }
++  if (Array.isArray(value)) return '[' + value.map(canonicalJson).join(',') + ']'
++  if (t === 'object') {
++    const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort(compareCodePoints)
++    return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalJson(value[k])).join(',') + '}'
++  }
++  throw new TypeError('canonicalJson: unsupported value type ' + t)
++}
++
++function compareCodePoints(a, b) {
++  const aa = Array.from(a), bb = Array.from(b)
++  for (let i = 0; i < Math.min(aa.length, bb.length); i++) {
++    const ca = aa[i].codePointAt(0), cb = bb[i].codePointAt(0)
++    if (ca !== cb) return ca - cb
++  }
++  return aa.length - bb.length
++}
++
++/** Recursively reject cyclic JS object graphs (JSON has no references anyway). */
++export function assertNoCycles(value) {
++  const seen = new Set()
++  ;(function walk(v) {
++    if (v === null || typeof v !== 'object') return
++    if (seen.has(v)) throw new TypeError('canonicalJson: cyclic object reference')
++    seen.add(v)
++    for (const x of Object.values(v)) walk(x)
++    seen.delete(v)
++  })(value)
++}
++
++/** Guarantee prefix and lowercase hex. */
++export function hexOfHash(value) {
++  if (typeof value !== 'string') throw new TypeError('hash must be string')
++  return value.startsWith('sha256:') ? value.slice(7) : value
++}
++
++/**
++ * Canonicalize the *set-like* arrays that make up canonical state.
++ * Returns new arrays; never mutates input.
++ */
++export function canonicalizeEntityArray(entities) {
++  return [...entities].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
++}
++export function canonicalizeRelationArray(relations) {
++  return [...relations].sort((a, b) => {
++    for (const k of ['from', 'kind', 'to']) {
++      if (a[k] < b[k]) return -1
++      if (a[k] > b[k]) return 1
++    }
++    return 0
++  })
++}
++export function canonicalizeConstraintArray(constraints) {
++  return [...constraints].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
++}
++
++/**
++ * Normalize all hash-relevant manifest fields. Derived/volatile fields are NOT
++ * in this object: revision, meta, stats, history, updatedAt, derived/*, etc.
++ *
++ * Exhaustive hash input (F-01):
++ *   format, formatVersion, projectId, projectName, units, crs, parts, assets
++ * `parts` is a name→"sha256:<hex>" map of canonical part hashes.
++ * `assets` is [{sha256,bytes}] sorted by sha256.
++ */
++export function revisionInput(manifest) {
++  if (!manifest || typeof manifest !== 'object') throw new TypeError('manifest required')
++  for (const f of ['format', 'formatVersion', 'projectId', 'units', 'crs', 'parts']) {
++    if (manifest[f] === undefined) throw new Error('revision input missing field: ' + f)
++  }
++  const parts = {}
++  for (const k of Object.keys(manifest.parts).sort()) {
++    const v = manifest.parts[k]
++    if (typeof v !== 'string' || !/^sha256:[0-9a-f]{64}$/.test(v)) {
++      throw new Error(`revision input: bad part hash for ${k}`)
++    }
++    parts[k] = v
++  }
++  const assets = (manifest.assets || []).map((a) => {
++    if (!a || typeof a.sha256 !== 'string' || !Number.isInteger(a.bytes) || a.bytes < 0) {
++      throw new Error('revision input: bad asset entry')
++    }
++    if (!/^[0-9a-f]{64}$/.test(a.sha256)) throw new Error('revision input: bad asset sha256')
++    return { sha256: a.sha256, bytes: a.bytes }
++  }).sort((a, b) => (a.sha256 < b.sha256 ? -1 : a.sha256 > b.sha256 ? 1 : 0))
++  const out = {
++    format: manifest.format,
++    formatVersion: manifest.formatVersion,
++    projectId: manifest.projectId,
++    units: manifest.units,
++    crs: manifest.crs,
++    parts,
++    assets,
++  }
++  if (manifest.projectName !== undefined) out.projectName = manifest.projectName
++  return out
++}
++
++/** The full revision string includes a domain separator before the canonical input. */
++export function computeRevision(manifest) {
++  assertNoCycles(manifest)
++  const preimage = REVISION_INPUT_DOMAIN + '\n' + canonicalJson(revisionInput(manifest))
++  return revisionFromHex(sha256HexText(preimage))
++}
++export function verifyRevision(manifest) {
++  return typeof manifest?.revision === 'string' && manifest.revision === computeRevision(manifest)
++}
+diff --git a/mbp/src/cli.mjs b/mbp/src/cli.mjs
+new file mode 100644
+index 0000000..6fc7a93
+--- /dev/null
++++ b/mbp/src/cli.mjs
+@@ -0,0 +1,65 @@
++#!/usr/bin/env node
++// Small A1 CLI. It calls the same library functions tests use; no daemon, no MCP yet.
++import { readFileSync } from 'node:fs'
++import { join, resolve } from 'node:path'
++import { importLegacyVena } from './legacy-vena.mjs'
++import { loadQueryIndex, loadL0, summaryFromL0 } from './query.mjs'
++import { loadState, readEvents, readManifest } from './store.mjs'
++
++const argv = process.argv.slice(2)
++const cmd = argv.shift()
++
++function parseArgs(list) {
++  const pos = []; const flags = {}
++  for (let i = 0; i < list.length; i++) {
++    if (list[i].startsWith('--')) {
++      const k = list[i].slice(2); const v = (i + 1 < list.length && !list[i + 1].startsWith('--')) ? list[++i] : true
++      flags[k] = v
++    } else pos.push(list[i])
++  }
++  return { pos, flags }
++}
++const { pos, flags } = parseArgs(argv)
++const out = (o) => process.stdout.write(JSON.stringify(o, null, 2) + '\n')
++const opt = (k, d = undefined) => flags[k] === undefined ? d : flags[k]
++
++function need(v, msg) { if (!v) { console.error(msg); process.exit(2) } }
++
++switch (cmd) {
++  case 'import-legacy': {
++    need(pos[0] && pos[1], 'usage: import-legacy <old-spec.json> <new.mbp-dir> [--report <path>] [--project-id <id>]')
++    const r = importLegacyVena({ specPath: resolve(pos[0]), outDir: resolve(pos[1]), reportPath: opt('report') ? resolve(opt('report')) : null, projectId: opt('project-id', 'vena-a1') })
++    out({ ok: true, revision: r.store.manifest.revision, entities: r.store.manifest.stats.entities, relations: r.store.manifest.stats.relations, assets: r.store.manifest.assets.length })
++    break
++  }
++  case 'summary': {
++    need(pos[0], 'usage: summary <mbp-dir>')
++    const { l0 } = loadL0(resolve(pos[0])); out(summaryFromL0(l0)); break
++  }
++  case 'query': {
++    need(pos[0], 'usage: query <mbp-dir> [--type T] [--building B1] [--level L] [--space S] [--limit N] [--offset N] [--fields id,name]')
++    const idx = loadQueryIndex(resolve(pos[0]))
++    const fields = opt('fields') ? String(opt('fields')).split(',').map((s) => s.trim()) : null
++    out(idx.query({ type: opt('type'), building: opt('building'), level: opt('level'), space: opt('space'), limit: opt('limit', 20), offset: opt('offset', 0), fields }))
++    break
++  }
++  case 'catalog': {
++    need(pos[0], 'usage: catalog <mbp-dir> [--type building] [--building B1]')
++    const idx = loadQueryIndex(resolve(pos[0])); out(idx.catalog({ type: opt('type'), building: opt('building'), limit: opt('limit', 50), offset: opt('offset', 0) })); break
++  }
++  case 'get': {
++    need(pos[0] && pos[1], 'usage: get <mbp-dir> <entity-id>')
++    const idx = loadQueryIndex(resolve(pos[0])); const e = idx.get(pos[1]); if (!e) { console.error('not found'); process.exit(1) } out(e); break
++  }
++  case 'history': {
++    need(pos[0], 'usage: history <mbp-dir>')
++    out({ revision: readManifest(resolve(pos[0])).revision, events: readEvents(resolve(pos[0])) }); break
++  }
++  case 'verify': {
++    need(pos[0], 'usage: verify <mbp-dir>')
++    const s = loadState(resolve(pos[0])); out({ ok: true, revision: s.manifest.revision, entities: s.entities.length, relations: s.relations.length }); break
++  }
++  default:
++    console.error('MBP A1 CLI commands: import-legacy | summary | query | catalog | get | history | verify')
++    process.exit(cmd === '--help' || cmd === 'help' ? 0 : 2)
++}
+diff --git a/mbp/src/legacy-vena.mjs b/mbp/src/legacy-vena.mjs
+new file mode 100644
+index 0000000..0a493e8
+--- /dev/null
++++ b/mbp/src/legacy-vena.mjs
+@@ -0,0 +1,251 @@
++// Read-only adapter: legacy 维纳乐园_园区规格.json -> MBP canonical entities.
++// The legacy file is never written. Every source field is either kept in attrs or
++// explicitly accounted for in the import report (derived caches / embedded base64).
++import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
++import { dirname } from 'node:path'
++import { createHash } from 'node:crypto'
++import {
++  canonicalJson, canonicalizeEntityArray, canonicalizeRelationArray, sha256HexBytes,
++} from './canonical.mjs'
++import { canonicalizeConstraintArray } from './canonical.mjs'
++import { createProjectDir } from './store.mjs'
++import { loadQueryIndex, writeL0 } from './query.mjs'
++
++function sha(buf) { return createHash('sha256').update(buf).digest('hex') }
++const isNum = (x) => typeof x === 'number' && Number.isFinite(x)
++const clone = (x) => structuredClone(x)
++
++function except(obj, keys) {
++  const o = { ...obj }
++  for (const k of keys) delete o[k]
++  return o
++}
++
++/**
++ * Pure conversion (no file system writes). Returns { entities, relations, constraints, assets, report }.
++ * `sourcePath` is used only in provenance paths.
++ */
++export function convertLegacyVena(raw, { sourcePath = '交接包/维纳乐园_园区规格.json', sourceSha256 = null, sourceBytes = null } = {}) {
++  const entities = []
++  const relations = []
++  const constraints = []
++  const assets = new Map() // sha256 -> {sha256, bytes, samples: []}
++  const legacyIdCounts = new Map()
++  const unmatchedOpenings = []
++  const derivedSkipped = { room__layerCy: 0, room__corr: 0 }
++  const embeddedExtracted = []
++  const syntheticIds = 0
++  const usedIds = new Set()
++  const idMap = new Map() // legacy path -> entity id
++
++  function addEntity(e, legacyPath) {
++    if (usedIds.has(e.id)) throw new Error('duplicate generated entity id: ' + e.id)
++    usedIds.add(e.id)
++    const out = { ...e }
++    out.legacy = { path: legacyPath, sourceSha256 }
++    entities.push(out)
++    idMap.set(legacyPath, e.id)
++    return e.id
++  }
++  function addRel(from, kind, to) { relations.push({ from, kind, to }) }
++
++  const model = raw['园区'] || {}
++  const blds = model['建筑'] || {}
++  const buildingIds = Object.keys(blds)
++
++  // Site + top-level metadata all have a canonical home (attrs may contain arrays / nested data).
++  addEntity({ id: 'vena.site', type: 'site', name: typeof model['名称'] === 'string' ? model['名称'] : '维纳乐园', attrs: clone(model['场地'] || {}) }, '/园区/场地')
++  addEntity({ id: 'vena.meta.file', type: 'config', name: '文件说明与坐标系', attrs: { 文件说明: raw['文件说明'], 坐标系: raw['坐标系'] } }, '/文件说明')
++  addEntity({ id: 'vena.meta.global', type: 'config', name: '全局建模规则', attrs: clone(raw['全局建模规则'] || {}) }, '/全局建模规则')
++  addEntity({ id: 'vena.meta.provenance', type: 'config', name: '数据来源与置信度', attrs: clone(raw['数据来源与置信度'] || {}) }, '/数据来源与置信度')
++  const dw = raw['门窗'] || {}
++  addEntity({ id: 'vena.meta.doorwindow', type: 'config', name: '门窗统计与规则', attrs: except(dw, ['记录']) }, '/门窗')
++  addEntity({ id: 'vena.meta.venue', type: 'config', name: '园区其他字段', attrs: except(model, ['建筑', '场地', '摆件']) }, '/园区(non-child fields)')
++
++  // Buildings → levels → rooms.
++  for (const [bid, b] of Object.entries(blds)) {
++    const bId = addEntity({
++      id: `vena.building.${bid}`, type: 'building', ref: bid, name: `建筑 ${bid}`,
++      attrs: except(b, ['楼层']),
++      ...(Array.isArray(b['轮廓多边形_m']) ? { geometry: { kind: 'polygon', points_m: clone(b['轮廓多边形_m']) } } : {}),
++    }, `/园区/建筑/${bid}`)
++    addRel('vena.site', 'contains', bId)
++
++    const floorByName = new Map()
++    for (const [fi, f] of (b['楼层'] || []).entries()) {
++      const fId = addEntity({
++        id: `vena.level.${bid}.${fi}`, type: 'level', ref: `${bid}.L${fi + 1}`, name: f['名称'] || `${bid} L${fi + 1}`,
++        attrs: except(f, ['房间']),
++      }, `/园区/建筑/${bid}/楼层/${fi}`)
++      floorByName.set(f['名称'], fId)
++      addRel(bId, 'contains', fId)
++      for (const [ri, r] of (f['房间'] || []).entries()) {
++        for (const k of ['__layerCy', '__corr']) if (k in r) derivedSkipped['room' + k] = (derivedSkipped['room' + k] || 0) + 1
++        const geom = {}
++        for (const [gk, sk] of [['x_m', '定位_x_m'], ['y_m', '定位_y_m'], ['width_m', '宽_m'], ['depth_m', '深_m']]) {
++          if (isNum(r[sk])) geom[gk] = r[sk]
++        }
++        const sId = addEntity({
++          id: `vena.space.${bid}.${fi}.${ri}`, type: 'space', ref: `${bid}.L${fi + 1}.R${String(ri + 1).padStart(2, '0')}`,
++          name: r['名称'] || `房间 ${ri + 1}`,
++          attrs: except(r, ['摆件', '__layerCy', '__corr']),
++          ...(Object.keys(geom).length === 4 ? { geometry: { kind: 'rect', ...geom } } : {}),
++        }, `/园区/建筑/${bid}/楼层/${fi}/房间/${ri}`)
++        addRel(fId, 'contains', sId)
++
++        for (const [pi, p] of (r['摆件'] || []).entries()) {
++          const path = `/园区/建筑/${bid}/楼层/${fi}/房间/${ri}/摆件/${pi}`
++          const prop = addProp(p, `vena.prop.${bid}.${fi}.${ri}.${pi}`, path)
++          addRel(sId, 'contains', prop)
++        }
++      }
++    }
++    // openings: building contains; plus located_on level if the floor name matches.
++    const openStart = entities.length
++    // (openings added after all buildings below, because they are a flat list)
++    void openStart
++    void floorByName
++  }
++
++  // Park props.
++  for (const [i, p] of (model['摆件'] || []).entries()) {
++    const id = addProp(p, `vena.prop.park.${i}`, `/园区/摆件/${i}`)
++    addRel('vena.site', 'contains', id)
++  }
++
++  // Openings: flat list; use building ref from record.
++  for (const [i, rec] of (dw['记录'] || []).entries()) {
++    const bid = rec['建筑']
++    const bId = blds[bid] ? `vena.building.${bid}` : null
++    const id = addEntity({
++      id: `vena.opening.${String(i + 1).padStart(4, '0')}`, type: 'opening',
++      name: `${bid} ${rec['楼层'] || ''} ${rec['立面'] || ''} ${rec['构件'] || ''}`.trim(),
++      attrs: clone(rec),
++    }, `/门窗/记录/${i}`)
++    if (bId) addRel(bId, 'contains', id)
++    else unmatchedOpenings.push({ index: i, 建筑: bid })
++    if (bId) {
++      const b = blds[bid]
++      const levelIndex = (b['楼层'] || []).findIndex((f) => f['名称'] === rec['楼层'])
++      if (levelIndex >= 0) relations.push({ from: id, kind: 'located_on', to: `vena.level.${bid}.${levelIndex}` })
++      else unmatchedOpenings.push({ index: i, building: bid, floor: rec['楼层'] })
++    }
++  }
++
++  // Materials and templates become canonical entities (id keeps legacy key where ASCII-safe).
++  for (const [i, [key, mat]] of Object.entries(raw['材质表'] || {}).entries()) {
++    addEntity({ id: `vena.material.${i}`, type: 'material', name: mat?.['名称'], attrs: { key, ...clone(mat || {}) } }, `/材质表/${key}`)
++  }
++  for (const [i, [key, tpl]] of Object.entries(raw['摆件模板库'] || {}).entries()) {
++    addEntity({ id: `vena.template.${i}`, type: 'template', name: key, attrs: { key, ...clone(tpl || {}) } }, `/摆件模板库/${key}`)
++  }
++
++  function addProp(p, id, path) {
++    // Duplicate legacy ids are allowed in the source (observed); path-derived id is canonical.
++    if (p.id != null) legacyIdCounts.set(p.id, (legacyIdCounts.get(p.id) || 0) + 1)
++    const attrs = except(p, ['位置', '旋转'])
++    const assetRefs = []
++    if (p['数据'] && typeof p['数据'] === 'object' && typeof p['数据'].base64 === 'string') {
++      const data = { ...p['数据'] }; const b64 = data.base64; delete data.base64
++      attrs['数据'] = data
++      const buf = Buffer.from(b64, 'base64')
++      const sha256 = sha(buf)
++      if (!assets.has(sha256)) assets.set(sha256, { sha256, bytes: buf.length, buf, samples: [] })
++      const a = assets.get(sha256)
++      a.samples.push(path)
++      assetRefs.push({ sha256, role: 'glb', mediaType: 'model/gltf-binary' })
++      embeddedExtracted.push({ path, sha256, bytes: buf.length })
++    } else if (p['数据'] !== undefined) attrs['数据'] = clone(p['数据'])
++    const e = { id, type: 'prop', name: p['名称'] || '', attrs, ...(assetRefs.length ? { assets: assetRefs } : {}) }
++    if (Array.isArray(p['位置']) && p['位置'].length === 3 && p['位置'].every(isNum)) {
++      e.transform = { position: clone(p['位置']) }
++      if (isNum(p['旋转'])) e.transform.rotationDeg = p['旋转']
++    }
++    // Keep the legacy id explicitly even when it is duplicated (as a non-identity label).
++    if (p.id != null) e.legacy = { legacyId: p.id }
++    // addEntity overwrites e.legacy with path/source; merge after it.
++    const normalized = { ...e }
++    addEntity(normalized, path)
++    const stored = entities[entities.length - 1]
++    stored.legacy = { path, sourceSha256, ...(p.id != null ? { legacyId: p.id } : {}) }
++    return id
++  }
++
++  // Count duplicate legacy prop ids. (This is an ambiguity in the source, not fixed by inventing identity.)
++  const duplicateGroups = [...legacyIdCounts.values()].filter((n) => n > 1).length
++  const duplicateRows = [...legacyIdCounts.values()].reduce((s, n) => s + Math.max(0, n - 1), 0)
++  const uniqueLegacyIds = legacyIdCounts.size
++  const totalNamedProps = [...legacyIdCounts.values()].reduce((s, n) => s + n, 0)
++
++  // Sanity: every source building etc is reachable in the graph by construction.
++  const sortedEntities = canonicalizeEntityArray(entities)
++  const sortedRelations = canonicalizeRelationArray(relations)
++  const sortedConstraints = canonicalizeConstraintArray(constraints)
++
++  const assetList = [...assets.values()].map(({ sha256, bytes }) => ({ sha256, bytes })).sort((a, b) => a.sha256 < b.sha256 ? -1 : 1)
++  const assetBlobs = [...assets.values()].map(({ buf }) => buf)
++  const mappingDigest = sha(Buffer.from(canonicalJson([...idMap.entries()].sort(([a], [b]) => a < b ? -1 : 1)), 'utf8'))
++
++  const byType = {}
++  for (const e of sortedEntities) byType[e.type] = (byType[e.type] || 0) + 1
++
++  const report = {
++    schema: 'mbp.legacy-report/0.1',
++    source: { path: sourcePath, sha256: sourceSha256, bytes: sourceBytes },
++    summary: {
++      entities: sortedEntities.length, relations: sortedRelations.length, constraints: sortedConstraints.length,
++      assets: assetList.length, byType, legacyIdUnique: uniqueLegacyIds, legacyIdRows: totalNamedProps,
++      duplicateLegacyIdGroups: duplicateGroups, duplicateLegacyIdRows: duplicateRows,
++      derivedFieldsSkipped: derivedSkipped, embeddedBase64Extracted: embeddedExtracted.length,
++      unmatchedOpenings: unmatchedOpenings.length, syntheticIds,
++    },
++    mapping: {
++      narrative: 'Every legacy field is retained in entity attrs except: (a) 51 rooms’ __layerCy and __corr derived caches; (b) prop 位置/旋转 became normalized transform; (c) prop 数据.base64 was moved to content-addressed asset blobs; (d) nested child arrays became separate entities + contains relations.',
++      pathToIdDigest: 'sha256:' + mappingDigest,
++      samples: [
++        { legacyPath: '/园区/建筑/B1', entityId: 'vena.building.B1', type: 'building' },
++        { legacyPath: '/园区/建筑/B1/楼层/0/房间/0', entityId: 'vena.space.B1.0.0', type: 'space' },
++        { legacyPath: '/园区/建筑/B1/楼层/2/房间/0/摆件/0', entityId: 'vena.prop.B1.2.0.0', type: 'prop' },
++      ],
++    },
++    issues: [
++      { kind: 'AMBIGUOUS_LEGACY_ID', severity: 'warning', count: duplicateRows, groups: duplicateGroups,
++        detail: '旧摆件 id 不是唯一：唯一 id 634 / 1337 行，703 行重复。MBP 使用稳定路径派生 ID；legacy.legacyId 保留原值，仅作标签，不能当主键。' },
++      { kind: 'DERIVED_FIELDS_SKIPPED', severity: 'info', fields: derivedSkipped,
++        detail: '房间的 __layerCy / __corr 是旧渲染器派生的缓存（可由源字段重新计算），不进入 canonical；原文件仍在。' },
++      { kind: 'EMBEDDED_BASE64_EXTERNALIZED', severity: 'info', count: embeddedExtracted.length, items: embeddedExtracted,
++        detail: '数据.base64 从 canonical JSON 移至 assets/blobs/<sha256>，entity.assets 引用；同一内容只存一份。' },
++      { kind: 'SYNTHETIC_IDS', severity: 'info', detail: '楼层/房间/摆件/门窗没有天然 GUID，使用 legacy 路径派生的确定 ID，legacy.path 可反查。' },
++      ...(unmatchedOpenings.length ? [{ kind: 'UNMATCHED_OPENING', severity: 'warning', count: unmatchedOpenings.length, sample: unmatchedOpenings.slice(0, 5) }] : []),
++    ],
++    unmapped: [],
++    losses: [],
++  }
++
++  return { entities: sortedEntities, relations: sortedRelations, constraints: sortedConstraints, assets: assetList, assetBlobs, report, idMap }
++}
++
++export function readLegacyVena(path) {
++  const buf = readFileSync(path)
++  return { raw: JSON.parse(buf.toString('utf8')), sourceSha256: sha(buf), sourceBytes: buf.length }
++}
++
++/** Read-only import: create a new MBP directory (must not exist) from the legacy JSON. */
++export function importLegacyVena({ specPath, outDir, projectId = 'vena-a1', projectName = '维纳乐园 (legacy read-only import)', sourcePath = specPath, reportPath = null }) {
++  const { raw, sourceSha256, sourceBytes } = readLegacyVena(specPath)
++  const c = convertLegacyVena(raw, { sourcePath, sourceSha256, sourceBytes })
++  const store = createProjectDir({
++    dir: outDir, projectId, projectName, entities: c.entities, relations: c.relations, constraints: c.constraints,
++    assets: c.assets, assetBlobs: c.assetBlobs,
++    actor: 'system:legacy-import',
++    meta: { legacySource: { path: sourcePath, sha256: sourceSha256, bytes: sourceBytes } },
++  })
++  c.report.targetRevision = store.manifest.revision
++  c.report.projectId = projectId
++  writeL0(outDir, loadQueryIndex(outDir))
++  if (reportPath) {
++    mkdirSync(dirname(reportPath), { recursive: true })
++    writeFileSync(reportPath, JSON.stringify(c.report, null, 2) + '\n')
++  }
++  return { store, report: c.report }
++}
+diff --git a/mbp/src/ops.mjs b/mbp/src/ops.mjs
+new file mode 100644
+index 0000000..bae9e98
+--- /dev/null
++++ b/mbp/src/ops.mjs
+@@ -0,0 +1,371 @@
++// MBP A1 minimal operation loop: propose → preview → validate → commit → revert.
++// The transaction lock (commit.lock) serializes commits; the preview is an
++// isolated in-memory overlay which only touches canonical files on commit.
++import { randomUUID } from 'node:crypto'
++import { readFileSync, existsSync, unlinkSync, openSync, closeSync, writeSync, statSync } from 'node:fs'
++import { join } from 'node:path'
++import {
++  canonicalJson, canonicalizeEntityArray, canonicalizeRelationArray,
++  canonicalizeConstraintArray, computeRevision, sha256HexText,
++} from './canonical.mjs'
++import {
++  MbpError, atomicWriteFile, loadState, loadStateAtRevision,
++  manifestPath, revisionPath, changesetPath, previewPath, approvalPath, readEvents, appendEvent,
++  statePartHashes, stateStats, writeParts, ensureDir,
++} from './store.mjs'
++import { validateProject, validateEntity, validateRelation } from './validate.mjs'
++
++export const DEFAULT_PREVIEW_TTL_MS = 15 * 60 * 1000
++export const DEFAULT_APPROVAL_TTL_MS = 30 * 60 * 1000
++
++function newId(prefix) { return prefix + randomUUID().replace(/-/g, '').slice(0, 24) }
++function iso(d) { return (d instanceof Date ? d : new Date(d)).toISOString() }
++function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x) }
++
++function assertSafePath(path) {
++  if (typeof path !== 'string' || !path) throw new MbpError('E_BAD_PATH', 'patch path must be a non-empty string')
++  for (const seg of path.split('.')) {
++    if (!seg || seg === '__proto__' || seg === 'prototype' || seg === 'constructor')
++      throw new MbpError('E_BAD_PATH', 'unsafe patch path: ' + path)
++  }
++}
++function setPath(obj, path, value) {
++  assertSafePath(path)
++  const seg = path.split('.')
++  let cur = obj
++  for (let i = 0; i < seg.length - 1; i++) {
++    if (!isObj(cur[seg[i]])) throw new MbpError('E_BAD_PATH', `path segment is not object: ${seg.slice(0, i + 1).join('.')}`)
++    cur = cur[seg[i]]
++  }
++  cur[seg[seg.length - 1]] = structuredClone(value)
++}
++function unsetPath(obj, path) {
++  assertSafePath(path)
++  const seg = path.split('.')
++  let cur = obj
++  for (let i = 0; i < seg.length - 1; i++) {
++    if (!isObj(cur[seg[i]])) throw new MbpError('E_BAD_PATH', `path segment is not object: ${seg.join('.')}`)
++    cur = cur[seg[i]]
++  }
++  delete cur[seg[seg.length - 1]]
++}
++
++/**
++ * Apply a minimal semantic operation list to an isolated copy of the state.
++ * Never mutates the input. Returns canonicalized arrays and a small diff.
++ */
++export function applyOps(state, ops) {
++  if (!Array.isArray(ops) || ops.length === 0) throw new MbpError('E_BAD_OPS', 'ops must be a non-empty array')
++  if (ops.length > 500) throw new MbpError('E_TOO_MANY_OPS', 'A1 limit: at most 500 operations per changeset')
++  const entities = structuredClone(state.entities)
++  const relations = structuredClone(state.relations)
++  const constraints = structuredClone(state.constraints)
++  const byId = new Map(entities.map((e) => [e.id, e]))
++  const diff = { created: [], updated: [], deleted: [], relationsAdded: [], relationsRemoved: [] }
++  const find = (id) => {
++    const e = byId.get(id)
++    if (!e) throw new MbpError('E_NOT_FOUND', 'entity not found: ' + id)
++    return e
++  }
++  for (const op of ops) {
++    if (!isObj(op) || typeof op.op !== 'string') throw new MbpError('E_BAD_OP', 'each operation needs a string `op`')
++    switch (op.op) {
++      case 'entity.create': {
++        if (!isObj(op.entity)) throw new MbpError('E_SCHEMA', 'entity.create requires entity object')
++        const e = structuredClone(op.entity)
++        if (!e.id) throw new MbpError('E_SCHEMA', 'entity.create requires entity.id')
++        if (byId.has(e.id)) throw new MbpError('E_ALREADY_EXISTS', 'entity already exists: ' + e.id)
++        const errs = validateEntity(e)
++        if (errs.length) throw new MbpError('E_SCHEMA', 'new entity invalid: ' + errs.slice(0, 3).map((x) => x.path + ' ' + x.message).join('; '), { errors: errs })
++        entities.push(e); byId.set(e.id, e); diff.created.push(e.id); break
++      }
++      case 'entity.update': {
++        const e = find(op.id)
++        for (const [p, v] of Object.entries(op.set || {})) setPath(e, p, v)
++        for (const p of op.unset || []) unsetPath(e, p)
++        const errs = validateEntity(e)
++        if (errs.length) throw new MbpError('E_SCHEMA', `entity.update invalid for ${op.id}: ` + errs.slice(0, 3).map((x) => x.path + ' ' + x.message).join('; '), { errors: errs })
++        diff.updated.push(op.id); break
++      }
++      case 'entity.move': {
++        const e = find(op.id)
++        if (!Array.isArray(op.position) || op.position.length !== 3 || !op.position.every(Number.isFinite))
++          throw new MbpError('E_SCHEMA', 'entity.move requires position [x,y,z] finite numbers')
++        e.transform = { ...(e.transform || {}), position: [...op.position] }
++        if (op.rotationDeg !== undefined) {
++          if (!Number.isFinite(op.rotationDeg)) throw new MbpError('E_SCHEMA', 'rotationDeg must be finite')
++          e.transform.rotationDeg = op.rotationDeg
++        }
++        diff.updated.push(op.id); break
++      }
++      case 'entity.delete': {
++        const e = find(op.id)
++        const refs = relations.filter((r) => r.from === e.id || r.to === e.id)
++        if (refs.length && op.cascade !== true) throw new MbpError('E_HAS_RELATIONS', `entity ${op.id} still has ${refs.length} relation(s); remove them or set cascade:true`)
++        if (op.cascade === true) {
++          for (const r of refs) {
++            const idx = relations.indexOf(r); relations.splice(idx, 1)
++            diff.relationsRemoved.push(`${r.from} ${r.kind} ${r.to}`)
++          }
++        }
++        entities.splice(entities.indexOf(e), 1); byId.delete(e.id); diff.deleted.push(e.id); break
++      }
++      case 'relation.add': {
++        const r = { from: op.from, kind: op.kind, to: op.to }
++        if (op.attrs !== undefined) r.attrs = structuredClone(op.attrs)
++        const errs = validateRelation(r); if (errs.length) throw new MbpError('E_SCHEMA', 'relation invalid: ' + errs.map((x) => x.message).join('; '), { errors: errs })
++        if (!byId.has(r.from) || !byId.has(r.to)) throw new MbpError('E_REF', 'relation endpoints must exist')
++        if (relations.some((x) => x.from === r.from && x.kind === r.kind && x.to === r.to)) throw new MbpError('E_RELATION_EXISTS', 'relation already exists')
++        relations.push(r); diff.relationsAdded.push(`${r.from} ${r.kind} ${r.to}`); break
++      }
++      case 'relation.remove': {
++        const i = relations.findIndex((x) => x.from === op.from && x.kind === op.kind && x.to === op.to)
++        if (i < 0) throw new MbpError('E_NOT_FOUND', 'relation not found')
++        const [r] = relations.splice(i, 1); diff.relationsRemoved.push(`${r.from} ${r.kind} ${r.to}`); break
++      }
++      case 'constraint.add': {
++        const c = structuredClone(op.constraint)
++        if (!isObj(c) || !c.id) throw new MbpError('E_SCHEMA', 'constraint.add requires constraint with id')
++        if (constraints.some((x) => x.id === c.id)) throw new MbpError('E_ALREADY_EXISTS', 'constraint exists: ' + c.id)
++        constraints.push(c); break
++      }
++      case 'constraint.remove': {
++        const i = constraints.findIndex((x) => x.id === op.id)
++        if (i < 0) throw new MbpError('E_NOT_FOUND', 'constraint not found: ' + op.id)
++        constraints.splice(i, 1); break
++      }
++      default:
++        throw new MbpError('E_BAD_OP', 'unsupported operation: ' + op.op)
++    }
++  }
++  return {
++    state: {
++      manifest: state.manifest,
++      entities: canonicalizeEntityArray(entities),
++      relations: canonicalizeRelationArray(relations),
++      constraints: canonicalizeConstraintArray(constraints),
++    },
++    diff,
++  }
++}
++
++export function stateToParts(state) {
++  return { entities: state.entities, relations: state.relations, constraints: state.constraints }
++}
++
++export function candidateManifest(baseManifest, stateParts) {
++  const m = { ...baseManifest, parts: statePartHashes(stateParts) }
++  delete m.revision
++  m.stats = stateStats(stateParts)
++  m.revision = computeRevision(m)
++  return m
++}
++
++function scopeOfOps(ops) {
++  const ids = new Set()
++  for (const o of ops) {
++    if (['entity.create', 'entity.update', 'entity.move', 'entity.delete'].includes(o.op)) {
++      if (o.op === 'entity.create') ids.add(o.entity?.id)
++      else ids.add(o.id)
++    } else if (['relation.add', 'relation.remove'].includes(o.op)) {
++      ids.add(o.from); ids.add(o.to)
++    } else if (o.op === 'constraint.add' && o.constraint?.id) ids.add('constraint:' + o.constraint.id)
++  }
++  return [...ids].filter(Boolean).sort()
++}
++
++export function previewDigestOf({ projectId, baseRevision, actor, intent, ops, scope }) {
++  return 'sha256:' + sha256HexText(canonicalJson({ projectId, baseRevision, actor, intent, ops, scope }))
++}
++
++export function writePreviewRecord(dir, p) {
++  atomicWriteFile(previewPath(dir, p.id), JSON.stringify(p, null, 2) + '\n')
++}
++export function readPreviewRecord(dir, id) {
++  const f = previewPath(dir, id)
++  if (!existsSync(f)) throw new MbpError('E_PREVIEW_NOT_FOUND', 'preview not found: ' + id)
++  return JSON.parse(readFileSync(f, 'utf8'))
++}
++export function readChangesetRecord(dir, id) {
++  const f = changesetPath(dir, id)
++  if (!existsSync(f)) throw new MbpError('E_CHANGESET_NOT_FOUND', 'changeset not found: ' + id)
++  return JSON.parse(readFileSync(f, 'utf8'))
++}
++
++function acquireLock(dir, timeoutMs = 8000) {
++  ensureDir(dir)
++  const file = join(dir, '.lock')
++  const deadline = Date.now() + timeoutMs
++  for (;;) {
++    try {
++      const fd = openSync(file, 'wx')
++      try { writeSync(fd, `${process.pid} ${new Date().toISOString()}\n`) } finally { closeSync(fd) }
++      return () => { try { unlinkSync(file) } catch {} }
++    } catch (e) {
++      if (e.code !== 'EEXIST') throw e
++      if (Date.now() > deadline) throw new MbpError('E_LOCKED', 'commit lock busy: another writer is committing')
++      // short synchronous sleep (10 ms) without a dependency
++      const sab = new Int32Array(new SharedArrayBuffer(4))
++      Atomics.wait(sab, 0, 0, 10)
++    }
++  }
++}
++export function withLock(dir, fn) {
++  const release = acquireLock(dir)
++  try { return fn() } finally { release() }
++}
++
++/**
++ * Propose: validate in overlay, persist only a preview (under runtime/previews).
++ * No canonical file is written.
++ */
++export function propose(dir, { baseRevision, ops, actor, intent = '', now = new Date(), ttlMs = DEFAULT_PREVIEW_TTL_MS }) {
++  if (!baseRevision) throw new MbpError('E_BAD_REQUEST', 'baseRevision is required')
++  if (!actor) throw new MbpError('E_BAD_REQUEST', 'actor is required')
++  const state = loadState(dir)
++  if (state.manifest.revision !== baseRevision) {
++    throw new MbpError('E_STALE', `baseRevision is stale: expected ${state.manifest.revision}, got ${baseRevision}`)
++  }
++  const { state: next, diff } = applyOps(state, ops)
++  const manifest = candidateManifest(state.manifest, stateToParts(next))
++  const v = validateProject({ manifest, ...stateToParts(next) })
++  if (!v.ok) throw new MbpError('E_VALIDATION', 'preview validation failed: ' + v.message, v)
++  const scope = scopeOfOps(ops)
++  const preview = {
++    id: newId('pv_'), projectId: state.manifest.projectId, baseRevision, actor, intent,
++    ops: structuredClone(ops), scope, previewDigest: previewDigestOf({ projectId: state.manifest.projectId, baseRevision, actor, intent, ops, scope }),
++    requiresApproval: ops.some((o) => o.op === 'entity.delete') || ops.length > 100,
++    approvalReason: ops.some((o) => o.op === 'entity.delete') ? 'entity.delete' : (ops.length > 100 ? 'bulk>100' : null),
++    createdAt: iso(now), expiresAt: iso(new Date(new Date(now).getTime() + ttlMs)),
++    state: 'open', predictedRevision: manifest.revision, diff,
++    nextStats: stateStats(stateToParts(next)),
++  }
++  writePreviewRecord(dir, preview)
++  return preview
++}
++
++export function cancelPreview(dir, { previewId, now = new Date() }) {
++  const p = readPreviewRecord(dir, previewId)
++  if (p.state !== 'open') throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}, cannot cancel`)
++  p.state = 'cancelled'; p.cancelledAt = iso(now)
++  writePreviewRecord(dir, p)
++  return p
++}
++
++/** Approve a preview: approval is bound to previewDigest + all identity fields. */
++export function approve(dir, { previewId, approver, now = new Date(), ttlMs = DEFAULT_APPROVAL_TTL_MS }) {
++  const p = readPreviewRecord(dir, previewId)
++  if (p.state !== 'open') throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}`)
++  if (new Date(now) > new Date(p.expiresAt)) throw new MbpError('E_PREVIEW_EXPIRED', 'preview expired')
++  if (!approver) throw new MbpError('E_BAD_REQUEST', 'approver identity is required')
++  const a = {
++    id: newId('apr_'), previewId, projectId: p.projectId, actor: p.actor, baseRevision: p.baseRevision,
++    previewDigest: p.previewDigest, scope: p.scope, approver,
++    approvedAt: iso(now), expiresAt: iso(new Date(new Date(now).getTime() + ttlMs)),
++  }
++  atomicWriteFile(approvalPath(dir, a.id), JSON.stringify(a, null, 2) + '\n')
++  return a
++}
++
++function verifyApproval(dir, p, approvalId, now) {
++  if (!approvalId) throw new MbpError('E_APPROVAL_REQUIRED', 'this preview requires an approvalId')
++  const f = approvalPath(dir, approvalId)
++  if (!existsSync(f)) throw new MbpError('E_APPROVAL_REQUIRED', 'approval not found: ' + approvalId)
++  const a = JSON.parse(readFileSync(f, 'utf8'))
++  if (a.previewId !== p.id) throw new MbpError('E_APPROVAL_MISMATCH', 'approval binding mismatch: previewId')
++  const fields = ['projectId', 'actor', 'baseRevision', 'previewDigest']
++  for (const k of fields) {
++    if (a[k] !== p[k]) throw new MbpError('E_APPROVAL_MISMATCH', `approval binding mismatch: ${k}`)
++  }
++  if (canonicalJson(a.scope) !== canonicalJson(p.scope)) throw new MbpError('E_APPROVAL_MISMATCH', 'approval scope mismatch')
++  if (new Date(now) > new Date(a.expiresAt)) throw new MbpError('E_APPROVAL_EXPIRED', 'approval expired')
++  return a
++}
++
++/**
++ * Commit a preview. Synchronous; uses a directory lock; atomic HEAD via manifest rename.
++ * `faultAfterObjectWrites` is a test-only fault injection to prove canonical state
++ * is untouched when persistence fails before the manifest switch.
++ */
++export function commit(dir, { previewId, baseRevision, actor, approvalId = null, now = new Date() }, options = {}) {
++  return withLock(dir, () => {
++    const p = readPreviewRecord(dir, previewId)
++    if (p.state === 'consumed') throw new MbpError('E_PREVIEW_CONSUMED', 'preview already consumed')
++    if (p.state === 'cancelled') throw new MbpError('E_PREVIEW_CANCELLED', 'preview was cancelled')
++    if (p.state === 'expired') throw new MbpError('E_PREVIEW_EXPIRED', 'preview is marked expired')
++    if (new Date(now) > new Date(p.expiresAt)) {
++      p.state = 'expired'; writePreviewRecord(dir, p)
++      throw new MbpError('E_PREVIEW_EXPIRED', 'preview expired')
++    }
++    if (p.actor !== actor) throw new MbpError('E_ACTOR_MISMATCH', `preview actor is ${p.actor}`)
++    if (baseRevision !== p.baseRevision) throw new MbpError('E_STALE', 'commit baseRevision does not match preview baseRevision')
++    const digest = previewDigestOf(p)
++    if (digest !== p.previewDigest) throw new MbpError('E_PREVIEW_DIGEST', 'preview digest mismatch (record was modified)')
++    const state = loadState(dir)
++    if (state.manifest.revision !== baseRevision) throw new MbpError('E_STALE', 'baseRevision is stale at commit time')
++    if (state.manifest.projectId !== p.projectId) throw new MbpError('E_PROJECT_MISMATCH', 'preview projectId does not match store')
++    let approval = null
++    if (p.requiresApproval) approval = verifyApproval(dir, p, approvalId, now)
++
++    const { state: next, diff } = applyOps(state, p.ops)
++    const manifest = candidateManifest(state.manifest, stateToParts(next))
++    if (manifest.revision !== p.predictedRevision) throw new MbpError('E_PREVIEW_STALE', 'predicted revision differs; re-propose')
++    const v = validateProject({ manifest, ...stateToParts(next) })
++    if (!v.ok) throw new MbpError('E_VALIDATION', 'commit validation failed: ' + v.message, v)
++
++    const changesetId = newId('cs_')
++    const at = iso(now)
++    manifest.meta = { ...manifest.meta, lastChangeSetId: changesetId, lastChangeAt: at, updatedAt: at }
++    // New immutable objects first. If anything fails here the manifest still points at old state.
++    writeParts(dir, stateToParts(next))
++    if (options.faultAfterObjectWrites) throw new MbpError('E_INJECTED_FAULT', 'injected fault after canonical object writes')
++    atomicWriteFile(revisionPath(dir, manifest.revision), JSON.stringify(manifest, null, 2) + '\n')
++    const changeset = {
++      id: changesetId, projectId: manifest.projectId, kind: 'change', status: 'committed',
++      intent: p.intent, actor, createdAt: at, baseRevision, revision: manifest.revision,
++      template: p.ops, ops: p.ops, changed: diff, scope: p.scope, previewId, previewDigest: p.previewDigest,
++      approvalId: approval?.id || null, approver: approval?.approver || null,
++      sourceRevision: state.manifest.revision,
++    }
++    atomicWriteFile(changesetPath(dir, changesetId), JSON.stringify(changeset, null, 2) + '\n')
++    // ---- atomic HEAD switch ----
++    atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
++    // Post-commit bookkeeping must not turn a committed HEAD into a thrown error.
++    // (The changeset file was written before the manifest switch and is the durable audit source.)
++    try { appendEvent(dir, { seq: readEvents(dir).length, at, kind: 'commit', actor, changeSetId: changesetId, revision: manifest.revision, parentRevision: baseRevision, intent: p.intent }) } catch { /* best effort; changeset remains */ }
++    p.state = 'consumed'; p.consumedAt = at; p.changeSetId = changesetId; p.committedRevision = manifest.revision
++    try { writePreviewRecord(dir, p) } catch { /* retry after a successful HEAD switch becomes E_STALE, never a duplicate commit */ }
++    return { ok: true, revision: manifest.revision, changesetId, previewId, changed: diff, requiresApproval: p.requiresApproval, approvalId: approval?.id || null, scope: p.scope }
++  })
++}
++
++/** A1 revert: only the current HEAD change can be reverted; append a compensation changeset. */
++export function revert(dir, { changeSetId, actor, now = new Date(), intent = '' }) {
++  return withLock(dir, () => {
++    const cs = readChangesetRecord(dir, changeSetId)
++    if (cs.kind === 'revert') throw new MbpError('E_NOT_REVERTIBLE', 'A1 cannot revert a revert changeset')
++    if (cs.projectId !== readManifestProject(dir)) throw new MbpError('E_PROJECT_MISMATCH', 'changeset belongs to another project')
++    const state = loadState(dir)
++    if (state.manifest.meta?.lastChangeSetId !== changeSetId) throw new MbpError('E_NOT_HEAD', 'A1 revert supports only the current HEAD change set')
++    if (state.manifest.revision !== cs.revision) throw new MbpError('E_CORRUPT', 'HEAD revision differs from changeset recorded revision')
++    const target = loadStateAtRevision(dir, cs.baseRevision)
++    const manifest = { ...target.manifest }
++    const at = iso(now)
++    const rid = newId('cs_')
++    manifest.meta = { ...(manifest.meta || {}), lastChangeSetId: rid, lastChangeAt: at, updatedAt: at }
++    // Compensation changeset points at restored content; previous files & changesets are untouched.
++    const rec = {
++      id: rid, projectId: manifest.projectId, kind: 'revert', status: 'committed',
++      intent: intent || `revert ${changeSetId}`, actor, createdAt: at, baseRevision: state.manifest.revision,
++      revision: target.manifest.revision, ops: [], reverts: changeSetId, restoredFrom: cs.baseRevision,
++    }
++    atomicWriteFile(changesetPath(dir, rid), JSON.stringify(rec, null, 2) + '\n')
++    atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
++    appendEvent(dir, { seq: readEvents(dir).length, at, kind: 'revert', actor, changeSetId: rid, reverts: changeSetId, revision: manifest.revision, parentRevision: state.manifest.revision, intent: rec.intent })
++    return { ok: true, revision: manifest.revision, changesetId: rid, reverts: changeSetId }
++  })
++}
++
++function readManifestProject(dir) {
++  return JSON.parse(readFileSync(manifestPath(dir), 'utf8')).projectId
++}
+diff --git a/mbp/src/query.mjs b/mbp/src/query.mjs
+new file mode 100644
+index 0000000..095fac1
+--- /dev/null
++++ b/mbp/src/query.mjs
+@@ -0,0 +1,169 @@
++// MBP A1 L0 + local query. Loading for query reads manifest + entities/relations
++// + constraints ONLY. It never reads assets/blobs or derived analytics/images.
++import { readFileSync, existsSync } from 'node:fs'
++import { relative } from 'node:path'
++import { canonicalizeEntityArray, canonicalizeRelationArray, partHash } from './canonical.mjs'
++import { readManifest, partPath, parseJsonl, l0Path, atomicWriteFile } from './store.mjs'
++
++function getAt(obj, path) {
++  let cur = obj
++  for (const k of path.split('.')) { if (cur == null) return undefined; cur = cur[k] }
++  return cur
++}
++function setAt(out, path, val) {
++  const seg = path.split('.'); let cur = out
++  for (let i = 0; i < seg.length - 1; i++) cur = (cur[seg[i]] ??= {})
++  cur[seg[seg.length - 1]] = val
++}
++function project(entity, fields) {
++  if (!fields || !fields.length) return entity
++  const out = {}
++  for (const f of fields) {
++    if (f.includes('.')) { const v = getAt(entity, f); if (v !== undefined) setAt(out, f, v) }
++    else if (entity[f] !== undefined) out[f] = entity[f]
++  }
++  return out
++}
++
++export class QueryIndex {
++  constructor(manifest, entities, relations, constraints, reads = []) {
++    this.manifest = manifest
++    this.entities = entities
++    this.relations = relations
++    this.constraints = constraints
++    this.reads = reads
++    this.byId = new Map(entities.map((e) => [e.id, e]))
++    this.byType = new Map()
++    for (const e of entities) {
++      if (!this.byType.has(e.type)) this.byType.set(e.type, [])
++      this.byType.get(e.type).push(e.id)
++    }
++    this.containsChildren = new Map()
++    this.containsParent = new Map()
++    for (const r of relations) {
++      if (r.kind !== 'contains') continue
++      if (!this.containsChildren.has(r.from)) this.containsChildren.set(r.from, [])
++      this.containsChildren.get(r.from).push(r.to)
++      if (!this.containsParent.has(r.to)) this.containsParent.set(r.to, r.from)
++    }
++    this._ancestors = new Map()
++  }
++  ancestorsOf(id) {
++    if (this._ancestors.has(id)) return this._ancestors.get(id)
++    const out = []; let cur = id
++    for (let n = 0; n < 24; n++) {
++      cur = this.containsParent.get(cur)
++      if (!cur) break
++      out.push(cur)
++    }
++    this._ancestors.set(id, out)
++    return out
++  }
++  _scopeMatches(e, f) {
++    const anc = this.ancestorsOf(e.id).map((id) => this.byId.get(id)).filter(Boolean)
++    if (f.type && e.type !== f.type) return false
++    const matches = (type, value) => {
++      if (value === undefined || value === null) return true
++      const candidates = [e, ...anc].filter((x) => x.type === type)
++      return candidates.some((x) => x.id === value || x.ref === value || x.name === value)
++    }
++    if (f.building !== undefined && !matches('building', f.building)) return false
++    if (f.level !== undefined && !matches('level', f.level)) return false
++    if (f.space !== undefined && !matches('space', f.space)) return false
++    return true
++  }
++  query(filter = {}) {
++    const { type, building, level, space, limit = 20, offset = 0, fields = null } = filter
++    const lim = Math.max(1, Math.min(500, Number(limit) || 20))
++    const off = Math.max(0, Number(offset) || 0)
++    let ids = type ? (this.byType.get(type) || []) : this.entities.map((e) => e.id)
++    const f = { type, building, level, space }
++    const filtered = []
++    for (const id of ids) {
++      const e = this.byId.get(id)
++      if (!e) continue
++      if ((building !== undefined || level !== undefined || space !== undefined) && !this._scopeMatches(e, f)) continue
++      filtered.push(e)
++    }
++    const page = filtered.slice(off, off + lim).map((e) => project(e, fields))
++    const next = off + page.length
++    return { items: page, total: filtered.length, limit: lim, offset: off, nextCursor: next < filtered.length ? String(next) : null }
++  }
++  get(id) { return this.byId.get(id) || null }
++  catalog({ type, building, limit = 50, offset = 0 } = {}) {
++    return this.query({ type, building, limit, offset, fields: ['id', 'type', 'name', 'ref'] })
++  }
++}
++
++/** Read manifest + 3 canonical parts. Records exact file reads for audit. */
++export function loadQueryIndex(dir) {
++  const reads = []
++  const manifest = readManifest(dir)
++  reads.push('manifest.json')
++  const loadPart = (kind) => {
++    const p = partPath(dir, kind, manifest.parts[kind])
++    reads.push(relative(dir, p).split('\\').join('/'))
++    return parseJsonl(readFileSync(p, 'utf8'))
++  }
++  const raw = { entities: loadPart('entities'), relations: loadPart('relations'), constraints: loadPart('constraints') }
++  const entities = canonicalizeEntityArray(raw.entities)
++  const relations = canonicalizeRelationArray(raw.relations)
++  const constraints = raw.constraints
++  if (partHash(entities) !== manifest.parts.entities) throw new Error('entities part hash mismatch')
++  if (partHash(relations) !== manifest.parts.relations) throw new Error('relations part hash mismatch')
++  if (partHash(constraints) !== manifest.parts.constraints) throw new Error('constraints part hash mismatch')
++  return new QueryIndex(manifest, entities, relations, constraints, reads)
++}
++
++export function buildL0(index) {
++  const buildings = (index.byType.get('building') || []).map((id) => index.byId.get(id))
++  const levels = (index.byType.get('level') || []).map((id) => index.byId.get(id))
++  const spaces = (index.byType.get('space') || []).map((id) => index.byId.get(id))
++  const props = (index.byType.get('prop') || []).map((id) => index.byId.get(id))
++  const byBuilding = new Map()
++  for (const b of buildings) byBuilding.set(b.id, { id: b.id, ref: b.ref, name: b.name, levels: [], spaceCount: 0, propCount: 0 })
++  for (const l of levels) {
++    const bid = index.ancestorsOf(l.id).find((id) => index.byId.get(id)?.type === 'building')
++    const target = bid && byBuilding.get(bid)
++    if (target) target.levels.push({ id: l.id, ref: l.ref, name: l.name, index: l.attrs?.['名称'] ?? null })
++  }
++  for (const s of spaces) {
++    const bid = index.ancestorsOf(s.id).find((id) => index.byId.get(id)?.type === 'building')
++    if (bid && byBuilding.has(bid)) byBuilding.get(bid).spaceCount++
++  }
++  for (const p of props) {
++    const bid = index.ancestorsOf(p.id).find((id) => index.byId.get(id)?.type === 'building')
++    if (bid && byBuilding.has(bid)) byBuilding.get(bid).propCount++
++  }
++  return {
++    schema: 'mbp.l0/0.1', projectId: index.manifest.projectId, projectName: index.manifest.projectName,
++    revision: index.manifest.revision, stats: index.manifest.stats,
++    outline: { buildings: buildings.map((b) => byBuilding.get(b.id)) },
++  }
++}
++
++export function writeL0(dir, index = loadQueryIndex(dir)) {
++  const l0 = buildL0(index)
++  atomicWriteFile(l0Path(dir), JSON.stringify(l0, null, 2) + '\n')
++  return l0
++}
++
++/** L0-only load: reads manifest.json + derived/l0.json, never any entity/asset part. */
++export function loadL0(dir) {
++  const reads = ['manifest.json']
++  const manifest = readManifest(dir)
++  const f = l0Path(dir)
++  if (!existsSync(f)) throw new Error('derived/l0.json missing; run writeL0')
++  reads.push('derived/l0.json')
++  const l0 = JSON.parse(readFileSync(f, 'utf8'))
++  if (l0.revision !== manifest.revision) throw new Error('L0 revision stale; rebuild required')
++  return { l0, reads }
++}
++
++export function summaryFromL0(l0) {
++  return {
++    projectId: l0.projectId, projectName: l0.projectName, revision: l0.revision,
++    stats: l0.stats,
++    outline: l0.outline,
++  }
++}
+diff --git a/mbp/src/store.mjs b/mbp/src/store.mjs
+new file mode 100644
+index 0000000..fef7d8a
+--- /dev/null
++++ b/mbp/src/store.mjs
+@@ -0,0 +1,285 @@
++// Low-level MBP A1 store: canonical parts are content addressed; manifest.json
++// is the single atomic head pointer. A manifest's `revision` is the content hash
++// defined in canonical.mjs — it is NOT a commit id.
++import {
++  readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, openSync, closeSync,
++  fsyncSync, readdirSync, statSync, rmSync,
++} from 'node:fs'
++import { dirname, join } from 'node:path'
++import { randomBytes, createHash } from 'node:crypto'
++import {
++  canonicalJson, canonicalizeEntityArray, canonicalizeRelationArray,
++  canonicalizeConstraintArray, partHash, computeRevision,
++} from './canonical.mjs'
++import { validateManifest, validateProject, validateSchema, SCHEMAS } from './validate.mjs'
++
++export class MbpError extends Error {
++  constructor(code, message, details = null) {
++    super(message)
++    this.name = 'MbpError'
++    this.code = code
++    this.details = details
++  }
++}
++
++export const KINDS = ['entities', 'relations', 'constraints']
++const PART_TO_KIND = { entities: 'entities', relations: 'relations', constraints: 'constraints' }
++
++export function emptyState(manifest) {
++  return { manifest, entities: [], relations: [], constraints: [] }
++}
++
++export function ensureDir(dir) {
++  mkdirSync(dir, { recursive: true })
++}
++export function fsyncDirectory(dir) {
++  try {
++    const fd = openSync(dir, 'r'); fsyncSync(fd); closeSync(fd)
++  } catch { /* directory fsync is best effort on some platforms */ }
++}
++
++/** Write to <file>.tmp-xxx, fsync, then atomic rename in same directory. */
++export function atomicWriteFile(file, data) {
++  ensureDir(dirname(file))
++  const tmp = `${file}.tmp-${process.pid}-${randomBytes(4).toString('hex')}`
++  const fd = openSync(tmp, 'w')
++  try {
++    writeFileSync(fd, data)
++    fsyncSync(fd)
++  } finally {
++    closeSync(fd)
++  }
++  renameSync(tmp, file)
++  fsyncDirectory(dirname(file))
++}
++
++export function partPath(dir, kind, hash) {
++  const hex = hash.replace(/^sha256:/, '')
++  if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error('bad part hash')
++  return join(dir, 'objects', kind, hex + '.jsonl')
++}
++export function assetPath(dir, sha256) {
++  if (!/^[0-9a-f]{64}$/.test(sha256)) throw new Error('bad asset sha256')
++  return join(dir, 'assets', 'blobs', sha256)
++}
++export function revisionPath(dir, revision) {
++  return join(dir, 'revisions', `${revision}.json`)
++}
++export function manifestPath(dir) { return join(dir, 'manifest.json') }
++export function changesetPath(dir, id) { return join(dir, 'history', 'changesets', `${id}.json`) }
++export function previewPath(dir, id) { return join(dir, 'runtime', 'previews', `${id}.json`) }
++export function approvalPath(dir, id) { return join(dir, 'runtime', 'approvals', `${id}.json`) }
++export function l0Path(dir) { return join(dir, 'derived', 'l0.json') }
++export function eventsPath(dir) { return join(dir, 'history', 'events.jsonl') }
++
++export function parseJsonl(text) {
++  if (!text.trim()) return []
++  const out = []
++  for (const [i, line] of text.split('\n').entries()) {
++    if (!line.trim()) continue
++    try { out.push(JSON.parse(line)) } catch (e) {
++      throw new MbpError('E_CORRUPT', `invalid JSONL at line ${i + 1}: ${e.message}`)
++    }
++  }
++  return out
++}
++
++/** Canonical JSONL: sorted records, canonical key order, LF, final newline or empty. */
++export function serializeJsonl(records) {
++  return records.length ? records.map((r) => canonicalJson(r)).join('\n') + '\n' : ''
++}
++
++export function canonicalStateParts({ entities, relations, constraints }) {
++  return {
++    entities: canonicalizeEntityArray(entities),
++    relations: canonicalizeRelationArray(relations),
++    constraints: canonicalizeConstraintArray(constraints),
++  }
++}
++
++export function statePartHashes(parts) {
++  return {
++    entities: partHash(parts.entities),
++    relations: partHash(parts.relations),
++    constraints: partHash(parts.constraints),
++  }
++}
++
++export function stateStats(parts) {
++  const byType = {}
++  for (const e of parts.entities) byType[e.type] = (byType[e.type] || 0) + 1
++  const byTypeSorted = Object.fromEntries(Object.keys(byType).sort().map((k) => [k, byType[k]]))
++  return {
++    entities: parts.entities.length,
++    relations: parts.relations.length,
++    constraints: parts.constraints.length,
++    byType: byTypeSorted,
++  }
++}
++
++/** Build a manifest (and revision) for a canonical state from a base manifest shell. */
++export function manifestForParts(shell, parts) {
++  const m = { ...shell, parts: statePartHashes(parts) }
++  delete m.revision
++  m.revision = computeRevision(m)
++  return m
++}
++
++export function readManifest(dir, { verify = true } = {}) {
++  let m
++  try { m = JSON.parse(readFileSync(manifestPath(dir), 'utf8')) } catch (e) {
++    throw new MbpError('E_MANIFEST', `cannot read manifest.json: ${e.message}`)
++  }
++  const errors = validateManifest(m)
++  if (errors.length) throw new MbpError('E_SCHEMA', `manifest schema invalid: ${errors.slice(0, 3).map((x) => x.path + ' ' + x.message).join('; ')}`, { errors })
++  if (verify && m.revision !== computeRevision(m)) {
++    throw new MbpError('E_REVISION', `manifest revision mismatch (file ${m.revision}, recompute ${computeRevision(m)})`)
++  }
++  return m
++}
++
++function readPart(dir, kind, hash) {
++  let text
++  try { text = readFileSync(partPath(dir, kind, hash), 'utf8') } catch (e) {
++    throw new MbpError('E_PART', `cannot read ${kind} part ${hash}: ${e.message}`)
++  }
++  return parseJsonl(text)
++}
++
++/** Load and fully validate the current canonical state (never reads asset blobs). */
++export function loadState(dir, { verify = true } = {}) {
++  const manifest = readManifest(dir, { verify })
++  const parts = {}
++  for (const kind of KINDS) parts[kind] = readPart(dir, kind, manifest.parts[kind])
++  const p = canonicalStateParts(parts)
++  if (verify) {
++    for (const kind of KINDS) {
++      const got = statePartHashes(p)[kind]
++      if (got !== manifest.parts[kind]) throw new MbpError('E_PART_HASH', `${kind} part hash mismatch`)
++    }
++  }
++  const v = validateProject({ manifest, ...p }, { verifyHashes: verify })
++  if (!v.ok) throw new MbpError('E_VALIDATION', `canonical state invalid: ${v.message}`, v)
++  return { dir, manifest, ...p }
++}
++
++/** Load canonical state at a specific content revision (for revert/compare). */
++export function loadStateAtRevision(dir, revision) {
++  let manifest
++  try { manifest = JSON.parse(readFileSync(revisionPath(dir, revision), 'utf8')) } catch (e) {
++    throw new MbpError('E_NO_SUCH_REVISION', `no saved manifest for revision ${revision}`)
++  }
++  if (manifest.revision !== revision) throw new MbpError('E_REVISION', 'revision record mismatch')
++  if (manifest.revision !== computeRevision(manifest)) throw new MbpError('E_REVISION', 'revision hash mismatch')
++  const parts = {}
++  for (const kind of KINDS) parts[kind] = readPart(dir, kind, manifest.parts[kind])
++  const p = canonicalStateParts(parts)
++  const v = validateProject({ manifest, ...p }, { verifyHashes: true })
++  if (!v.ok) throw new MbpError('E_VALIDATION', `revision state invalid: ${v.message}`, v)
++  return { dir, manifest, ...p }
++}
++
++/** Write the content-addressed canonical parts; existing wrong bytes are a hard error. */
++export function writeParts(dir, parts) {
++  for (const kind of KINDS) {
++    const data = parts[kind]
++    const hash = partHash(data)
++    const file = partPath(dir, kind, hash)
++    if (existsSync(file)) {
++      const existing = parseJsonl(readFileSync(file, 'utf8'))
++      if (partHash(existing) !== hash) throw new MbpError('E_CORRUPT', `existing part does not match its hash: ${file}`)
++    } else {
++      atomicWriteFile(file, serializeJsonl(data))
++    }
++  }
++  return statePartHashes(parts)
++}
++
++export function writeAssetBlob(dir, sha256, bytes) {
++  const file = assetPath(dir, sha256)
++  if (existsSync(file)) {
++    if (readFileSync(file).length !== bytes.length) throw new MbpError('E_CORRUPT', 'asset blob size mismatch for ' + sha256)
++    return
++  }
++  atomicWriteFile(file, bytes)
++}
++
++export function appendEvent(dir, event) {
++  const file = eventsPath(dir)
++  ensureDir(dirname(file))
++  appendJsonLine(file, event)
++}
++export function appendJsonLine(file, obj) {
++  const fd = openSync(file, 'a'); try { writeFileSync(fd, canonicalJson(obj) + '\n'); fsyncSync(fd) } finally { closeSync(fd) }
++}
++export function readEvents(dir) {
++  try { return parseJsonl(readFileSync(eventsPath(dir), 'utf8')) } catch (e) {
++    if (e.code === 'ENOENT') return []
++    throw e
++  }
++}
++
++/**
++ * Initialize a brand-new store. Never overwrites an existing manifest.
++ * assetBlobs: optional array of Buffers (their sha256 must match assets[i].sha256).
++ */
++export function createProjectDir({
++  dir, projectId, projectName, units = { length: 'm', angle: 'deg' }, crs = 'site-local',
++  entities, relations = [], constraints = [], assets = [], assetBlobs = [],
++  meta = {}, actor = 'system:maibuild-a1', now = new Date(),
++}) {
++  if (existsSync(manifestPath(dir))) throw new MbpError('E_EXISTS', 'project already exists at ' + dir)
++  ensureDir(dir)
++  ensureDir(join(dir, 'history', 'changesets'))
++  ensureDir(join(dir, 'runtime', 'previews'))
++  ensureDir(join(dir, 'runtime', 'approvals'))
++  const parts = canonicalStateParts({ entities, relations, constraints })
++  for (const a of assets) {
++    if (!assets.every((x) => /^[0-9a-f]{64}$/.test(x.sha256) && Number.isInteger(x.bytes))) throw new MbpError('E_BAD_ASSET', 'bad asset entry')
++  }
++  for (const buf of assetBlobs) {
++    if (!Buffer.isBuffer(buf)) throw new MbpError('E_BAD_ASSET', 'asset blob must be Buffer')
++    const sha = bufferSha256(buf)
++    if (!assets.some((a) => a.sha256 === sha && a.bytes === buf.length)) throw new MbpError('E_BAD_ASSET', 'asset blob is not listed with matching sha256/bytes: ' + sha)
++    writeAssetBlob(dir, sha, buf)
++  }
++  for (const a of assets) {
++    if (!assetBlobs.some((b) => bufferSha256(b) === a.sha256 && b.length === a.bytes)) throw new MbpError('E_BAD_ASSET', 'asset listed but blob not provided: ' + a.sha256)
++  }
++  const shell = {
++    format: 'mbp', formatVersion: '0.1', projectId, projectName,
++    units, crs,
++    assets: [...assets].sort((a, b) => (a.sha256 < b.sha256 ? -1 : 1)),
++  }
++  writeParts(dir, parts)
++  const manifest = {
++    ...shell,
++    ...{ parts: statePartHashes(parts) },
++    meta: { ...meta, generator: meta.generator || 'maibuild-mbp-a1/0.1', createdAt: now.toISOString() },
++    stats: stateStats(parts),
++  }
++  manifest.revision = computeRevision(manifest)
++  atomicWriteFile(revisionPath(dir, manifest.revision), JSON.stringify(manifest, null, 2) + '\n')
++  atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
++  const events = readEvents(dir)
++  appendEvent(dir, { seq: events.length, at: now.toISOString(), kind: 'initial', actor, changeSetId: null, revision: manifest.revision, parentRevision: null, intent: 'initial import' })
++  return { dir, manifest, ...parts }
++}
++
++export function bufferSha256(buf) {
++  return createHash('sha256').update(buf).digest('hex')
++}
++
++export function listStoreFiles(dir) {
++  const out = []
++  ;(function walk(d) {
++    for (const name of readdirSync(d)) {
++      if (name === '.lock' || name === 'runtime') continue
++      const f = join(d, name)
++      const st = statSync(f)
++      if (st.isDirectory()) walk(f)
++      else out.push(f.slice(dir.length + 1).split('\\').join('/'))
++    }
++  })(dir)
++  return out.sort()
++}
+diff --git a/mbp/src/validate.mjs b/mbp/src/validate.mjs
+new file mode 100644
+index 0000000..a2c8569
+--- /dev/null
++++ b/mbp/src/validate.mjs
+@@ -0,0 +1,157 @@
++// MBP A1 validator. Implements the JSON Schema 2020-12 keyword subset we use
++// (type, required, properties, additionalProperties, items, enum, const, pattern,
++// min*/max*, minimum/maximum) and then semantic project consistency checks.
++import { readFileSync } from 'node:fs'
++import { fileURLToPath } from 'node:url'
++import {
++  canonicalizeEntityArray, canonicalizeRelationArray, canonicalizeConstraintArray,
++  partHash, computeRevision,
++} from './canonical.mjs'
++
++const SCHEMA_DIR = new URL('../schema/', import.meta.url)
++
++export function loadSchema(name) {
++  return JSON.parse(readFileSync(new URL(name, SCHEMA_DIR), 'utf8'))
++}
++export const SCHEMAS = {
++  manifest: loadSchema('manifest.schema.json'),
++  entity: loadSchema('entity.schema.json'),
++  relation: loadSchema('relation.schema.json'),
++  constraint: loadSchema('constraint.schema.json'),
++}
++
++function jsonType(v) {
++  if (v === null) return 'null'
++  if (Array.isArray(v)) return 'array'
++  if (Number.isInteger(v)) return 'integer'
++  return typeof v
++}
++function matchesType(expected, v) {
++  const t = jsonType(v)
++  if (expected === 'number') return t === 'number' || t === 'integer'
++  return t === expected
++}
++
++/** Validate a value against the subset of JSON Schema used by MBP schemas. */
++export function validateSchema(schema, value, path = '$') {
++  const errors = []
++  if (schema.const !== undefined && JSON.stringify(value) !== JSON.stringify(schema.const)) {
++    errors.push({ path, message: `expected const ${JSON.stringify(schema.const)}` })
++  }
++  if (schema.enum && !schema.enum.some((x) => JSON.stringify(x) === JSON.stringify(value))) {
++    errors.push({ path, message: `expected one of ${schema.enum.join(', ')}` })
++  }
++  if (schema.type) {
++    const expected = Array.isArray(schema.type) ? schema.type : [schema.type]
++    if (!expected.some((t) => matchesType(t, value))) {
++      errors.push({ path, message: `expected type ${expected.join('|')}, got ${jsonType(value)}` })
++      return errors
++    }
++  }
++  if (typeof value === 'string') {
++    if (schema.minLength !== undefined && value.length < schema.minLength) errors.push({ path, message: `string shorter than ${schema.minLength}` })
++    if (schema.maxLength !== undefined && value.length > schema.maxLength) errors.push({ path, message: `string longer than ${schema.maxLength}` })
++    if (schema.pattern !== undefined && !new RegExp(schema.pattern).test(value)) errors.push({ path, message: `does not match pattern ${schema.pattern}` })
++  }
++  if (typeof value === 'number') {
++    if (schema.minimum !== undefined && value < schema.minimum) errors.push({ path, message: `below minimum ${schema.minimum}` })
++    if (schema.maximum !== undefined && value > schema.maximum) errors.push({ path, message: `above maximum ${schema.maximum}` })
++  }
++  if (Array.isArray(value)) {
++    if (schema.minItems !== undefined && value.length < schema.minItems) errors.push({ path, message: `fewer than ${schema.minItems} items` })
++    if (schema.maxItems !== undefined && value.length > schema.maxItems) errors.push({ path, message: `more than ${schema.maxItems} items` })
++    if (schema.items) value.forEach((v, i) => errors.push(...validateSchema(schema.items, v, `${path}[${i}]`)))
++  }
++  if (value && typeof value === 'object' && !Array.isArray(value)) {
++    for (const req of schema.required || []) {
++      if (!(req in value)) errors.push({ path, message: `missing required property '${req}'` })
++    }
++    for (const [k, v] of Object.entries(value)) {
++      if (schema.properties && k in schema.properties) {
++        errors.push(...validateSchema(schema.properties[k], v, `${path}.${k}`))
++      } else if (schema.additionalProperties === false) {
++        errors.push({ path: `${path}.${k}`, message: `additional property not allowed: '${k}'` })
++      } else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') {
++        errors.push(...validateSchema(schema.additionalProperties, v, `${path}.${k}`))
++      }
++    }
++  }
++  return errors
++}
++
++export function validateManifest(manifest) {
++  return validateSchema(SCHEMAS.manifest, manifest)
++}
++export function validateEntity(entity) {
++  return validateSchema(SCHEMAS.entity, entity)
++}
++export function validateRelation(rel) {
++  return validateSchema(SCHEMAS.relation, rel)
++}
++export function validateConstraint(c) {
++  return validateSchema(SCHEMAS.constraint, c)
++}
++
++function formatted(errors, limit = 8) {
++  return errors.slice(0, limit).map((e) => `${e.path}: ${e.message}`).join('; ')
++}
++
++/**
++ * Full semantic validation of an MBP canonical state.
++ * If options.verifyHashes is true (default), hashes must agree with manifest.
++ */
++export function validateProject({ manifest, entities, relations, constraints }, options = {}) {
++  const errors = []
++  const push = (path, message) => errors.push({ path, message })
++  for (const e of validateManifest(manifest)) push(e.path, e.message)
++  if (!Array.isArray(entities) || !Array.isArray(relations) || !Array.isArray(constraints)) {
++    push('$', 'entities, relations, constraints must all be arrays')
++    return { ok: false, errors }
++  }
++  for (const [i, e] of entities.entries()) for (const x of validateEntity(e)) push(`entities[${i}]${x.path.slice(1)}`, x.message)
++  for (const [i, r] of relations.entries()) for (const x of validateRelation(r)) push(`relations[${i}]${x.path.slice(1)}`, x.message)
++  for (const [i, c] of constraints.entries()) for (const x of validateConstraint(c)) push(`constraints[${i}]${x.path.slice(1)}`, x.message)
++
++  const ids = new Set()
++  for (const e of entities) {
++    if (ids.has(e.id)) push('entities', `duplicate entity id: ${e.id}`)
++    ids.add(e.id)
++  }
++  const seenRel = new Set()
++  for (const r of relations) {
++    const key = `${r.from}\u0000${r.kind}\u0000${r.to}`
++    if (seenRel.has(key)) push('relations', `duplicate relation: ${r.from} ${r.kind} ${r.to}`)
++    seenRel.add(key)
++    if (!ids.has(r.from)) push('relations', `relation from unknown entity: ${r.from}`)
++    if (!ids.has(r.to)) push('relations', `relation to unknown entity: ${r.to}`)
++  }
++  const assetMap = new Map((manifest.assets || []).map((a) => [a.sha256, a.bytes]))
++  for (const e of entities) {
++    for (const a of e.assets || []) {
++      if (!assetMap.has(a.sha256)) push('entities', `entity ${e.id} references asset not in manifest.assets: ${a.sha256}`)
++    }
++  }
++  const seenAssets = new Set()
++  for (const a of manifest.assets || []) {
++    if (seenAssets.has(a.sha256)) push('assets', `duplicate asset entry: ${a.sha256}`)
++    seenAssets.add(a.sha256)
++  }
++
++  if (options.verifyHashes !== false) {
++    const parts = manifest.parts || {}
++    const actual = {
++      entities: partHash(canonicalizeEntityArray(entities)),
++      relations: partHash(canonicalizeRelationArray(relations)),
++      constraints: partHash(canonicalizeConstraintArray(constraints)),
++    }
++    for (const [k, v] of Object.entries(parts)) {
++      if (actual[k] !== undefined && actual[k] !== v) push('manifest.parts.' + k, `part hash mismatch (manifest ${v}, actual ${actual[k]})`)
++    }
++    for (const k of Object.keys(actual)) {
++      if (parts[k] === undefined) push('manifest.parts', `missing part hash for ${k}`)
++    }
++    const expectedRev = computeRevision(manifest)
++    if (manifest.revision !== expectedRev) push('manifest.revision', `revision mismatch (manifest ${manifest.revision}, expected ${expectedRev})`)
++  }
++  return { ok: errors.length === 0, errors, message: errors.length ? formatted(errors) : '' }
++}
+diff --git a/mbp/test/01_canonical_revision.test.mjs b/mbp/test/01_canonical_revision.test.mjs
+new file mode 100644
+index 0000000..1b09d11
+--- /dev/null
++++ b/mbp/test/01_canonical_revision.test.mjs
+@@ -0,0 +1,70 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {
++  canonicalJson, assertNoCycles, partHash, computeRevision, revisionInput, verifyRevision,
++} from '../src/canonical.mjs'
++
++function baseManifest() {
++  const entities = [{ id: 'ent.a', type: 'config' }, { id: 'ent.b', type: 'config' }]
++  const relations = [{ from: 'ent.b', kind: 'contains', to: 'ent.a' }]
++  const parts = { entities: partHash(entities), relations: partHash(relations), constraints: partHash([]) }
++  const m = {
++    format: 'mbp', formatVersion: '0.1', projectId: 'rev-test', projectName: 'Revision Test',
++    units: { length: 'm', angle: 'deg' }, crs: 'site-local', parts, assets: [],
++  }
++  m.revision = computeRevision(m)
++  return m
++}
++
++test('canonicalJson: key ordering, nesting, number handling, failure on non-finite', () => {
++  assert.equal(canonicalJson({ b: 1, a: [2, { d: 4, c: 3 }] }), '{"a":[2,{"c":3,"d":4}],"b":1}')
++  assert.equal(canonicalJson({ z: '中', a: -0 }), '{"a":0,"z":"中"}')
++  assert.throws(() => canonicalJson(NaN), /non-finite/)
++  assert.throws(() => canonicalJson(Infinity), /non-finite/)
++})
++
++test('F-01: revision input range is explicit and excludes self-reference / derived fields', () => {
++  const m = baseManifest()
++  assert.deepEqual(Object.keys(revisionInput(m)).sort(), ['assets', 'crs', 'format', 'formatVersion', 'parts', 'projectId', 'projectName', 'units'])
++  assert.equal('revision' in revisionInput(m), false)
++  const a = computeRevision({ ...m, revision: 'rev_' + '0'.repeat(64) })
++  const b = computeRevision({ ...m, stats: { entities: 999, derived: 'should-not-count' }, meta: { updatedAt: 'day2' } })
++  assert.equal(a, m.revision)
++  assert.equal(b, m.revision)
++})
++
++test('F-01: same canonical content = same revision (key order and object insertion order irrelevant)', () => {
++  const m = baseManifest()
++  const reordered = {
++    units: { angle: 'deg', length: 'm' }, crs: 'site-local',
++    parts: Object.fromEntries(Object.entries(m.parts).reverse()),
++    assets: [], projectName: m.projectName, projectId: m.projectId, formatVersion: '0.1', format: 'mbp',
++  }
++  assert.equal(computeRevision(reordered), m.revision)
++  assert.equal(partHash([{ id: 'x', attrs: { b: 1, a: 2 } }]), partHash([{ attrs: { a: 2, b: 1 }, id: 'x' }]))
++})
++
++test('F-01: changing canonical content changes revision; assets participate', () => {
++  const m = baseManifest()
++  const changed = { ...m, projectName: 'Different name' }
++  assert.notEqual(computeRevision(changed), m.revision)
++  const withAsset = { ...m, assets: [{ sha256: 'a'.repeat(64), bytes: 1 }] }
++  assert.notEqual(computeRevision(withAsset), m.revision)
++  const otherParts = { ...m, parts: { ...m.parts, relations: partHash([]) } }
++  assert.notEqual(computeRevision(otherParts), m.revision)
++})
++
++test('F-01: verifyRevision detects tamper; no cyclic object graph is hashable', () => {
++  const m = baseManifest()
++  assert.equal(verifyRevision(m), true)
++  assert.equal(verifyRevision({ ...m, revision: 'rev_' + 'f'.repeat(64) }), false)
++  const cyc = {}; cyc.self = cyc
++  assert.throws(() => assertNoCycles(cyc), /cyclic/)
++  assert.throws(() => computeRevision(cyc), /cyclic|missing field/i)
++})
++
++test('F-01: part hashes change when a set is reordered (sets are canonicalized by caller)', () => {
++  const a = [{ id: 'b' }, { id: 'a' }]
++  const b = [{ id: 'a' }, { id: 'b' }]
++  assert.notEqual(partHash(a), partHash(b))
++})
+diff --git a/mbp/test/02_schema_validation.test.mjs b/mbp/test/02_schema_validation.test.mjs
+new file mode 100644
+index 0000000..4db61bf
+--- /dev/null
++++ b/mbp/test/02_schema_validation.test.mjs
+@@ -0,0 +1,72 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { readFileSync } from 'node:fs'
++import { join } from 'node:path'
++import {
++  loadSchema, validateSchema, validateManifest, validateEntity, validateRelation, validateProject, SCHEMAS,
++} from '../src/validate.mjs'
++import { loadState } from '../src/store.mjs'
++import { venaBase } from './helpers.mjs'
++
++test('schemas declare JSON Schema 2020-12 and load', () => {
++  for (const s of ['manifest', 'entity', 'relation', 'constraint']) {
++    const sch = loadSchema(s + '.schema.json')
++    assert.equal(sch.$schema, 'https://json-schema.org/draft/2020-12/schema')
++    assert.ok(sch.$id.includes('mbp-0.1'))
++  }
++  assert.ok(SCHEMAS.manifest)
++})
++
++test('actual imported Vena state satisfies schemas + semantic checks', () => {
++  const state = loadState(venaBase())
++  assert.equal(validateProject(state).ok, true)
++  assert.equal(validateManifest(state.manifest).length, 0)
++})
++
++test('manifest square: valid passes; missing required / wrong units / bad revision fail', () => {
++  const state = loadState(venaBase())
++  const m = state.manifest
++  assert.equal(validateManifest(m).length, 0)
++  const noRev = { ...m }; delete noRev.revision
++  assert.ok(validateManifest(noRev).some((e) => e.message.includes("missing required property 'revision'")))
++  assert.ok(validateManifest({ ...m, units: { length: 'cm', angle: 'deg' } }).some((e) => e.message.includes('expected const "m"')))
++  assert.ok(validateManifest({ ...m, revision: 'nope' }).some((e) => e.message.includes('pattern')))
++})
++
++test('entity schema: valid and negative tests; parent is forbidden', () => {
++  assert.deepEqual(validateEntity({ id: 'ent.test.1', type: 'config', attrs: { a: 1 } }), [])
++  assert.deepEqual(validateEntity({ id: 'ent.test.1', type: 'prop', transform: { position: [0, 0, 0], rotationDeg: 30 } }), [])
++  assert.ok(validateEntity({ type: 'config' }).some((e) => e.message.includes("missing required property 'id'")))
++  assert.ok(validateEntity({ id: 'x y', type: 'config' }).some((e) => e.message.includes('pattern')))
++  assert.ok(validateEntity({ id: 'ent.x', type: 'space', parent: 'ent.y' }).some((e) => e.message.includes("additional property not allowed: 'parent'")))
++  assert.ok(validateEntity({ id: 'ent.x', type: 'space', transform: { position: [0, 0] } }).some((e) => e.message.includes('fewer than 3 items')))
++  assert.ok(validateEntity({ id: 'ent.x', type: 'space', assets: [{ sha256: 'xyz' }] }).some((e) => e.message.includes('pattern')))
++})
++
++test('relation schema: valid and negative tests', () => {
++  assert.deepEqual(validateRelation({ from: 'a', kind: 'contains', to: 'b' }), [])
++  assert.ok(validateRelation({ from: 'a', kind: 'contains' }).some((e) => e.message.includes("missing required property 'to'")))
++  assert.ok(validateRelation({ from: 'a', kind: 'Contains', to: 'b' }).some((e) => e.message.includes('pattern')))
++  assert.ok(validateRelation({ from: 'a', kind: 'contains', to: 'b', parent: 'x' }).some((e) => e.message.includes('additional property')))
++})
++
++test('semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught', () => {
++  const state = loadState(venaBase())
++  const dup = { ...state, entities: [...state.entities, structuredClone(state.entities[0])] }
++  assert.ok(validateProject(dup, { verifyHashes: false }).errors.some((e) => e.message.includes('duplicate entity id')))
++  const dang = { ...state, relations: [...state.relations, { from: state.entities[0].id, kind: 'contains', to: 'no.such.id' }] }
++  assert.ok(validateProject(dang, { verifyHashes: false }).errors.some((e) => e.message.includes('relation to unknown entity')))
++  const badAsset = { ...state, entities: [{ ...state.entities[0], assets: [{ sha256: 'f'.repeat(64) }] }, ...state.entities.slice(1)] }
++  assert.ok(validateProject(badAsset, { verifyHashes: false }).errors.some((e) => e.message.includes('references asset not in manifest.assets')))
++  const tampered = { ...state, entities: state.entities.map((e, i) => i === 0 ? { ...e, name: (e.name || '') + ' tampered' } : e) }
++  const v = validateProject(tampered, { verifyHashes: true })
++  assert.equal(v.ok, false)
++  assert.ok(v.errors.some((e) => e.message.includes('part hash mismatch') || e.message.includes('revision mismatch')))
++})
++
++test('manifest stats are not part of the revision preimage', () => {
++  const state = loadState(venaBase())
++  const m = { ...state.manifest, stats: { ...state.manifest.stats, entities: 42 } }
++  assert.equal(validateManifest(m).length, 0)
++  assert.equal(validateProject({ ...state, manifest: m }).ok, true)
++})
+diff --git a/mbp/test/03_legacy_adapter.test.mjs b/mbp/test/03_legacy_adapter.test.mjs
+new file mode 100644
+index 0000000..916b2e7
+--- /dev/null
++++ b/mbp/test/03_legacy_adapter.test.mjs
+@@ -0,0 +1,87 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { readFileSync, statSync } from 'node:fs'
++import { join } from 'node:path'
++import { createHash } from 'node:crypto'
++import { venaBase, LEGACY, tempDir } from './helpers.mjs'
++import { importLegacyVena } from '../src/legacy-vena.mjs'
++import { loadState, readManifest, partPath } from '../src/store.mjs'
++import { loadL0 } from '../src/query.mjs'
++
++test('legacy import is read-only, complete per declared mapping, and deterministic', () => {
++  const before = readFileSync(LEGACY); const beforeSha = createHash('sha256').update(before).digest('hex')
++  const base = venaBase()
++  const after = readFileSync(LEGACY)
++  assert.equal(createHash('sha256').update(after).digest('hex'), beforeSha)
++  assert.equal(after.length, before.length)
++
++  const s = loadState(base)
++  assert.equal(s.entities.length, 1583)
++  assert.equal(s.relations.length, 1657)
++  assert.equal(s.manifest.assets.length, 2)
++  assert.deepEqual(s.manifest.stats.byType, {
++    building: 9, config: 5, level: 17, material: 22, opening: 129,
++    prop: 1337, site: 1, space: 51, template: 12,
++  })
++  assert.equal(s.manifest.meta.legacySource.sha256, beforeSha)
++  assert.equal(s.manifest.meta.legacySource.bytes, 3695082)
++
++  const report = JSON.parse(readFileSync(join(base, '..', 'maibuild-a1-report.json'), 'utf8'))
++  assert.equal(report.summary.entities, 1583)
++  assert.equal(report.summary.duplicateLegacyIdRows, 703)
++  assert.equal(report.summary.duplicateLegacyIdGroups, 237)
++  assert.equal(report.summary.legacyIdUnique, 634)
++  assert.equal(report.summary.legacyIdRows, 1337)
++  assert.equal(report.summary.derivedFieldsSkipped.room__layerCy, 42)
++  assert.equal(report.summary.derivedFieldsSkipped.room__corr, 42)
++  assert.equal(report.summary.embeddedBase64Extracted, 2)
++  assert.equal(report.summary.unmatchedOpenings, 15)
++  assert.ok(report.issues.some((i) => i.kind === 'AMBIGUOUS_LEGACY_ID' && i.count === 703))
++  assert.equal(report.unmapped.length, 0)
++  assert.equal(report.losses.length, 0)
++
++  // Two independent imports of the same source must have the same content revision.
++  const d2 = tempDir('vena2')
++  const r2 = importLegacyVena({ specPath: LEGACY, outDir: d2, sourcePath: LEGACY })
++  assert.equal(r2.store.manifest.revision, s.manifest.revision)
++  assert.equal(r2.report.mapping.pathToIdDigest, report.mapping.pathToIdDigest)
++  assert.equal(statSync(LEGACY).size, 3695082)
++})
++
++test('legacy mapping preserves source pointers, legacyId, asset references and L0', () => {
++  const base = venaBase(); const s = loadState(base)
++  const prop = s.entities.find((e) => e.id === 'vena.prop.B1.2.0.0')
++  assert.ok(prop)
++  assert.equal(prop.name, '青瓷梅瓶')
++  assert.equal(prop.legacy.legacyId, 'p1-nhzs')
++  assert.equal(prop.legacy.path, '/园区/建筑/B1/楼层/2/房间/0/摆件/0')
++  assert.equal(prop.assets.length, 1)
++  assert.equal(prop.assets[0].sha256, 'fde088bf1989c31fcb0433328e22c520c3308a740e0aeb07206e45a6201298bd')
++  assert.deepEqual(prop.transform.position.length, 3)
++
++  const b1 = s.entities.find((e) => e.id === 'vena.building.B1')
++  assert.equal(b1.ref, 'B1')
++  assert.equal(b1.geometry.kind, 'polygon')
++
++  const text = readFileSync(partPath(base, 'entities', s.manifest.parts.entities), 'utf8')
++  assert.equal(text.includes('"base64":'), false)
++  assert.ok(text.includes('"legacyId":"p1-nhzs"'))
++
++  const l0 = loadL0(base)
++  assert.equal(l0.l0.revision, s.manifest.revision)
++  assert.equal(l0.l0.outline.buildings.length, 9)
++  assert.equal(l0.l0.outline.buildings.find((x) => x.ref === 'B1').levels.length, 4)
++})
++
++test('import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it', () => {
++  const base = venaBase(); const s = loadState(base)
++  const rec = JSON.parse(readFileSync(join(base, '..', 'maibuild-a1-report.json'), 'utf8'))
++  const issue = rec.issues.find((i) => i.kind === 'UNMATCHED_OPENING')
++  assert.ok(issue)
++  assert.equal(issue.count, 15)
++  assert.ok(issue.sample.some((x) => x.floor === '2层'))
++  // No relation was invented; raw record still says 2层.
++  const op = s.entities.find((e) => e.id === 'vena.opening.0034')
++  assert.equal(op.attrs['楼层'], '2层')
++  assert.equal(s.relations.filter((r) => r.kind === 'located_on' && r.from === op.id).length, 0)
++})
+diff --git a/mbp/test/04_ops_transactions.test.mjs b/mbp/test/04_ops_transactions.test.mjs
+new file mode 100644
+index 0000000..b5994fc
+--- /dev/null
++++ b/mbp/test/04_ops_transactions.test.mjs
+@@ -0,0 +1,177 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { readFileSync, readdirSync } from 'node:fs'
++import { join } from 'node:path'
++import { copyBase } from './helpers.mjs'
++import { loadState, readManifest, changesetPath, previewPath } from '../src/store.mjs'
++import {
++  propose, commit, approve, cancelPreview, revert, readChangesetRecord, readPreviewRecord,
++} from '../src/ops.mjs'
++
++const errCode = (code) => (e) => { assert.equal(e.code, code, `expected ${code}, got ${e.code}: ${e.message}`); return true }
++
++test('happy path: create → update → move → add/remove relation; preview never mutates canonical state', () => {
++  const dir = copyBase('ops-happy')
++  const rev0 = loadState(dir).manifest.revision
++
++  const pCreate = propose(dir, { baseRevision: rev0, actor: 'agent:test', intent: 'create note', ops: [
++    { op: 'entity.create', entity: { id: 'test.site.note', type: 'config', name: 'A1 note', attrs: { value: 'a' } } },
++  ] })
++  assert.equal(pCreate.requiresApproval, false)
++  assert.equal(readManifest(dir).revision, rev0, 'propose must not change HEAD')
++  const c1 = commit(dir, { previewId: pCreate.id, baseRevision: rev0, actor: 'agent:test' })
++  assert.equal(c1.revision, pCreate.predictedRevision)
++  assert.ok(loadState(dir).entities.some((e) => e.id === 'test.site.note'))
++
++  const pUpdate = propose(dir, { baseRevision: c1.revision, actor: 'agent:test', ops: [
++    { op: 'entity.update', id: 'test.site.note', set: { 'attrs.value': 'b', name: 'Note updated' } },
++  ] })
++  const c2 = commit(dir, { previewId: pUpdate.id, baseRevision: c1.revision, actor: 'agent:test' })
++  let st = loadState(dir)
++  assert.equal(st.entities.find((e) => e.id === 'test.site.note').attrs.value, 'b')
++  assert.equal(st.entities.find((e) => e.id === 'test.site.note').name, 'Note updated')
++
++  const pid = 'vena.prop.B1.2.0.0'
++  const oldPos = [...st.entities.find((e) => e.id === pid).transform.position]
++  const pMove = propose(dir, { baseRevision: c2.revision, actor: 'agent:test', ops: [
++    { op: 'entity.move', id: pid, position: [9, 8, 7], rotationDeg: 45 },
++  ] })
++  const c3 = commit(dir, { previewId: pMove.id, baseRevision: c2.revision, actor: 'agent:test' })
++  st = loadState(dir)
++  assert.deepEqual(st.entities.find((e) => e.id === pid).transform.position, [9, 8, 7])
++  assert.equal(st.entities.find((e) => e.id === pid).transform.rotationDeg, 45)
++  assert.notDeepEqual(oldPos, [9, 8, 7])
++
++  const rel = { from: 'vena.space.B1.2.0', kind: 'references', to: 'test.site.note' }
++  const pRel = propose(dir, { baseRevision: c3.revision, actor: 'agent:test', ops: [{ op: 'relation.add', ...rel }] })
++  const c4 = commit(dir, { previewId: pRel.id, baseRevision: c3.revision, actor: 'agent:test' })
++  assert.ok(loadState(dir).relations.some((r) => r.from === rel.from && r.kind === rel.kind && r.to === rel.to))
++  const pRelRemove = propose(dir, { baseRevision: c4.revision, actor: 'agent:test', ops: [{ op: 'relation.remove', ...rel }] })
++  commit(dir, { previewId: pRelRemove.id, baseRevision: c4.revision, actor: 'agent:test' })
++  assert.equal(loadState(dir).relations.some((r) => r.from === rel.from && r.kind === rel.kind && r.to === rel.to), false)
++})
++
++test('invalid operations are rejected and leave canonical state untouched', () => {
++  const dir = copyBase('ops-invalid')
++  const rev = loadState(dir).manifest.revision
++  const base = { baseRevision: rev, actor: 'agent:test' }
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'entity.update', id: 'no.such.entity', set: { name: 'x' } }] }), errCode('E_NOT_FOUND'))
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'entity.create', entity: { id: 'vena.site', type: 'config' } }] }), errCode('E_ALREADY_EXISTS'))
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'relation.add', from: 'vena.site', kind: 'contains', to: 'no.such.entity' }] }), errCode('E_REF'))
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'entity.delete', id: 'vena.site' }] }), errCode('E_HAS_RELATIONS'))
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'entity.update', id: 'vena.site', set: { parent: 'something' } }] }), errCode('E_SCHEMA'))
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'entity.create', entity: { id: 'test.nope', type: 'config', parent: 'x' } }] }), errCode('E_SCHEMA'))
++  assert.throws(() => propose(dir, { ...base, ops: [{ op: 'nope' }] }), errCode('E_BAD_OP'))
++  assert.throws(() => propose(dir, { ...base, ops: [] }), errCode('E_BAD_OPS'))
++  assert.equal(loadState(dir).manifest.revision, rev)
++})
++
++test('optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays', () => {
++  const dir = copyBase('ops-cas')
++  const rev0 = loadState(dir).manifest.revision
++  const pA = propose(dir, { baseRevision: rev0, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.a', type: 'config' } }] })
++  const pB = propose(dir, { baseRevision: rev0, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.b', type: 'config' } }] })
++  const cA = commit(dir, { previewId: pA.id, baseRevision: rev0, actor: 'agent:test' })
++  assert.throws(() => commit(dir, { previewId: pB.id, baseRevision: rev0, actor: 'agent:test' }), errCode('E_STALE'))
++  assert.equal(readManifest(dir).revision, cA.revision)
++  const st = loadState(dir)
++  assert.ok(st.entities.some((e) => e.id === 'test.a'))
++  assert.equal(st.entities.some((e) => e.id === 'test.b'), false)
++  assert.throws(() => propose(dir, { baseRevision: rev0, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.c', type: 'config' } }] }), errCode('E_STALE'))
++})
++
++test('preview lifecycle: expiry, cancel, one-time consumption', () => {
++  const dir = copyBase('ops-life')
++  const rev = loadState(dir).manifest.revision
++  const ops = [{ op: 'entity.create', entity: { id: 'test.life', type: 'config' } }]
++
++  const pExp = propose(dir, { baseRevision: rev, actor: 'agent:test', ops, now: new Date('2026-12-20T00:00:00Z'), ttlMs: 1000 })
++  assert.throws(() => commit(dir, { previewId: pExp.id, baseRevision: rev, actor: 'agent:test', now: new Date('2026-12-20T00:00:02Z') }), errCode('E_PREVIEW_EXPIRED'))
++  assert.equal(readPreviewRecord(dir, pExp.id).state, 'expired')
++  assert.equal(loadState(dir).manifest.revision, rev)
++
++  const pCan = propose(dir, { baseRevision: rev, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.cancel', type: 'config' } }] })
++  cancelPreview(dir, { previewId: pCan.id })
++  assert.throws(() => commit(dir, { previewId: pCan.id, baseRevision: rev, actor: 'agent:test' }), errCode('E_PREVIEW_CANCELLED'))
++
++  const pOne = propose(dir, { baseRevision: rev, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.once', type: 'config' } }] })
++  const ok = commit(dir, { previewId: pOne.id, baseRevision: rev, actor: 'agent:test' })
++  assert.throws(() => commit(dir, { previewId: pOne.id, baseRevision: rev, actor: 'agent:test' }), errCode('E_PREVIEW_CONSUMED'))
++  assert.equal(readPreviewRecord(dir, pOne.id).committedRevision, ok.revision)
++})
++
++test('F-04 approval is bound to project, actor, baseRevision, preview digest and scope', () => {
++  const dir = copyBase('ops-approval')
++  let st = loadState(dir); const rev0 = st.manifest.revision
++  const pC = propose(dir, { baseRevision: rev0, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.delete.me', type: 'config' } }] })
++  const cC = commit(dir, { previewId: pC.id, baseRevision: rev0, actor: 'agent:test' })
++
++  const pD = propose(dir, { baseRevision: cC.revision, actor: 'agent:test', ops: [{ op: 'entity.delete', id: 'test.delete.me' }] })
++  assert.equal(pD.requiresApproval, true)
++  assert.throws(() => commit(dir, { previewId: pD.id, baseRevision: cC.revision, actor: 'agent:test' }), errCode('E_APPROVAL_REQUIRED'))
++  // wrong actor cannot consume even with a valid approval later
++  const ap = approve(dir, { previewId: pD.id, approver: 'human:reviewer' })
++  assert.throws(() => commit(dir, { previewId: pD.id, baseRevision: cC.revision, actor: 'agent:other', approvalId: ap.id }), errCode('E_ACTOR_MISMATCH'))
++  assert.equal(loadState(dir).entities.some((e) => e.id === 'test.delete.me'), true, 'failed commit must not delete')
++
++  // An approval for one preview cannot authorize another preview.
++  const pOther = propose(dir, { baseRevision: cC.revision, actor: 'agent:test', ops: [
++    { op: 'entity.create', entity: { id: 'test.d3', type: 'config' } }, { op: 'entity.delete', id: 'test.d3' },
++  ] })
++  assert.equal(pOther.requiresApproval, true)
++  assert.throws(() => commit(dir, { previewId: pOther.id, baseRevision: cC.revision, actor: 'agent:test', approvalId: ap.id }), errCode('E_APPROVAL_MISMATCH'))
++
++  const ok = commit(dir, { previewId: pD.id, baseRevision: cC.revision, actor: 'agent:test', approvalId: ap.id })
++  st = loadState(dir)
++  assert.equal(st.entities.some((e) => e.id === 'test.delete.me'), false)
++  assert.equal(ok.revision, pD.predictedRevision)
++})
++
++test('F-04 failed object persistence does not pollute canonical state and the same preview can retry', () => {
++  const dir = copyBase('ops-fault')
++  const rev = loadState(dir).manifest.revision
++  const before = readFileSync(join(dir, 'manifest.json'), 'utf8')
++  const csBefore = readdirSync(join(dir, 'history', 'changesets')).length
++  const p = propose(dir, { baseRevision: rev, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.fault', type: 'config' } }] })
++  assert.throws(() => commit(dir, { previewId: p.id, baseRevision: rev, actor: 'agent:test' }, { faultAfterObjectWrites: true }), errCode('E_INJECTED_FAULT'))
++  assert.equal(readFileSync(join(dir, 'manifest.json'), 'utf8'), before)
++  assert.equal(loadState(dir).manifest.revision, rev)
++  assert.equal(readdirSync(join(dir, 'history', 'changesets')).length, csBefore)
++  assert.equal(loadState(dir).entities.some((e) => e.id === 'test.fault'), false)
++  const ok = commit(dir, { previewId: p.id, baseRevision: rev, actor: 'agent:test' })
++  assert.equal(loadState(dir).manifest.revision, ok.revision)
++  assert.equal(loadState(dir).entities.some((e) => e.id === 'test.fault'), true)
++})
++
++test('F-04 revert appends compensation, restores business state, and does not rewrite history', () => {
++  const dir = copyBase('ops-revert')
++  const rev0 = loadState(dir).manifest.revision
++  const p = propose(dir, { baseRevision: rev0, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'test.to.revert', type: 'config', attrs: { n: 1 } } }] })
++  const c = commit(dir, { previewId: p.id, baseRevision: rev0, actor: 'agent:test' })
++  const csFile = changesetPath(dir, c.changesetId)
++  const beforeCs = readFileSync(csFile, 'utf8')
++  const r = revert(dir, { changeSetId: c.changesetId, actor: 'agent:test' })
++  assert.equal(r.revision, rev0)
++  const st = loadState(dir)
++  assert.equal(st.entities.some((e) => e.id === 'test.to.revert'), false)
++  assert.equal(readFileSync(csFile, 'utf8'), beforeCs, 'original changeset must not be rewritten')
++  const rev = readChangesetRecord(dir, r.changesetId)
++  assert.equal(rev.kind, 'revert'); assert.equal(rev.reverts, c.changesetId)
++  const events = readFileSync(join(dir, 'history', 'events.jsonl'), 'utf8').trim().split('\n').map(JSON.parse)
++  assert.ok(events.some((e) => e.kind === 'commit' && e.changeSetId === c.changesetId))
++  assert.ok(events.some((e) => e.kind === 'revert' && e.changeSetId === r.changesetId))
++  assert.throws(() => revert(dir, { changeSetId: c.changesetId, actor: 'agent:test' }), errCode('E_NOT_HEAD'))
++})
++
++test('approval record carries the bound fields explicitly', () => {
++  const dir = copyBase('ops-approval-record')
++  const rev = loadState(dir).manifest.revision
++  const p = propose(dir, { baseRevision: rev, actor: 'agent:test', ops: [{ op: 'entity.create', entity: { id: 'x.del', type: 'config' } }] })
++  const c = commit(dir, { previewId: p.id, baseRevision: rev, actor: 'agent:test' })
++  const p2 = propose(dir, { baseRevision: c.revision, actor: 'agent:test', ops: [{ op: 'entity.delete', id: 'x.del' }] })
++  const a = approve(dir, { previewId: p2.id, approver: 'human:reviewer' })
++  assert.equal(a.projectId, 'vena-a1'); assert.equal(a.actor, 'agent:test')
++  assert.equal(a.baseRevision, c.revision); assert.equal(a.previewDigest, p2.previewDigest)
++  assert.deepEqual(a.scope, ['x.del'])
++  assert.ok(a.id.startsWith('apr_'))
++})
+diff --git a/mbp/test/05_query_l0.test.mjs b/mbp/test/05_query_l0.test.mjs
+new file mode 100644
+index 0000000..3dce728
+--- /dev/null
++++ b/mbp/test/05_query_l0.test.mjs
+@@ -0,0 +1,73 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { venaBase } from './helpers.mjs'
++import { loadQueryIndex, loadL0, summaryFromL0, buildL0 } from '../src/query.mjs'
++
++test('local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis', () => {
++  const index = loadQueryIndex(venaBase())
++  assert.equal(index.reads.length, 4)
++  assert.equal(index.reads[0], 'manifest.json')
++  assert.ok(index.reads.every((r) => !r.startsWith('assets/') && !r.includes('blobs')))
++  assert.ok(index.reads.every((r) => r.startsWith('objects/') || r === 'manifest.json'))
++  assert.ok(!index.reads.some((r) => r.includes('derived/')))
++})
++
++test('L0 is tiny and loads from manifest + derived/l0.json only', () => {
++  const { l0, reads } = loadL0(venaBase())
++  assert.deepEqual(reads, ['manifest.json', 'derived/l0.json'])
++  assert.equal(l0.stats.entities, 1583)
++  assert.equal(l0.stats.byType.space, 51)
++  assert.equal(l0.outline.buildings.length, 9)
++  assert.equal(l0.outline.buildings.find((b) => b.ref === 'B1').levels.length, 4)
++  assert.ok(Buffer.byteLength(JSON.stringify(l0)) < 5000)
++  const s = summaryFromL0(l0)
++  assert.equal(s.revision, l0.revision)
++  const again = buildL0(loadQueryIndex(venaBase()))
++  assert.deepEqual(again, l0)
++})
++
++test('query: summary-like counts, get by id, object catalog, by type', () => {
++  const index = loadQueryIndex(venaBase())
++  assert.equal(index.query({ type: 'space' }).total, 51)
++  assert.equal(index.query({ type: 'prop' }).total, 1337)
++  assert.equal(index.get('vena.building.B1').ref, 'B1')
++  assert.equal(index.get('nope'), null)
++  const cat = index.catalog({ type: 'building', limit: 100 })
++  assert.equal(cat.total, 9)
++  assert.equal(cat.items.length, 9)
++  assert.deepEqual(Object.keys(cat.items[0]).sort(), ['id', 'name', 'ref', 'type'])
++})
++
++test('query: building / level / space scope filters resolve via relations', () => {
++  const index = loadQueryIndex(venaBase())
++  const b1 = index.query({ type: 'space', building: 'B1', limit: 100 })
++  assert.equal(b1.total, 12)
++  assert.ok(b1.items.every((e) => index.ancestorsOf(e.id).some((id) => index.byId.get(id)?.ref === 'B1')))
++  assert.equal(index.query({ type: 'space', building: 'vena.building.B1', limit: 100 }).total, 12)
++
++  const level = index.query({ type: 'level', building: 'B1', limit: 100 }).items[0]
++  const byLevel = index.query({ type: 'space', level: level.id, limit: 100 })
++  const brute = index.entities.filter((e) => e.type === 'space' && index.ancestorsOf(e.id).includes(level.id)).length
++  assert.equal(byLevel.total, brute)
++  assert.ok(brute > 0)
++
++  const space = index.get('vena.space.B1.0.0')
++  const bySpace = index.query({ type: 'prop', space: space.id, limit: 500 })
++  const bruteProps = index.entities.filter((e) => e.type === 'prop' && index.ancestorsOf(e.id).includes(space.id)).length
++  assert.equal(bySpace.total, bruteProps)
++  assert.ok(bruteProps > 0)
++})
++
++test('query: pagination + field projection keeps local responses small', () => {
++  const index = loadQueryIndex(venaBase())
++  const p1 = index.query({ type: 'prop', limit: 5 })
++  assert.equal(p1.items.length, 5)
++  assert.equal(p1.total, 1337)
++  assert.equal(p1.nextCursor, '5')
++  const p2 = index.query({ type: 'prop', limit: 5, offset: 5 })
++  assert.notDeepEqual(p1.items.map((e) => e.id), p2.items.map((e) => e.id))
++  const proj = index.query({ type: 'building', limit: 1, fields: ['id', 'ref', 'attrs.层数'] })
++  assert.deepEqual(Object.keys(proj.items[0]).sort(), ['attrs', 'id', 'ref'])
++  assert.ok(proj.items[0].attrs['层数'] !== undefined)
++  assert.ok(Buffer.byteLength(JSON.stringify(proj)) < 500)
++})
+diff --git a/mbp/test/06_concurrency.test.mjs b/mbp/test/06_concurrency.test.mjs
+new file mode 100644
+index 0000000..6cd52f8
+--- /dev/null
++++ b/mbp/test/06_concurrency.test.mjs
+@@ -0,0 +1,40 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { spawn } from 'node:child_process'
++import { fileURLToPath } from 'node:url'
++import { dirname, join } from 'node:path'
++import { copyBase } from './helpers.mjs'
++import { loadState } from '../src/store.mjs'
++import { propose } from '../src/ops.mjs'
++
++const HERE = dirname(fileURLToPath(import.meta.url))
++const CHILD = join(HERE, 'commit-child.mjs')
++function runChild(args) {
++  return new Promise((resolve, reject) => {
++    const p = spawn(process.execPath, [CHILD, ...args], { stdio: ['ignore', 'pipe', 'pipe'] })
++    let out = '', err = ''
++    p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (err += d))
++    p.on('error', reject)
++    p.on('close', (code) => resolve({ code, out, err }))
++  })
++}
++
++test('F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE', async () => {
++  const dir = copyBase('ops-race')
++  const rev0 = loadState(dir).manifest.revision
++  const pA = propose(dir, { baseRevision: rev0, actor: 'agent:race', ops: [{ op: 'entity.create', entity: { id: 'test.race.a', type: 'config' } }] })
++  const pB = propose(dir, { baseRevision: rev0, actor: 'agent:race', ops: [{ op: 'entity.create', entity: { id: 'test.race.b', type: 'config' } }] })
++  const results = await Promise.all([
++    runChild([dir, pA.id, rev0, 'agent:race']),
++    runChild([dir, pB.id, rev0, 'agent:race']),
++  ])
++  const js = results.map((r) => { assert.equal(r.code, 0, r.err); return JSON.parse(r.out.trim().split('\n').pop()) })
++  assert.equal(js.filter((x) => x.ok).length, 1, JSON.stringify(js))
++  assert.equal(js.filter((x) => !x.ok && x.code === 'E_STALE').length, 1, JSON.stringify(js))
++  const st = loadState(dir)
++  const hasA = st.entities.some((e) => e.id === 'test.race.a')
++  const hasB = st.entities.some((e) => e.id === 'test.race.b')
++  assert.notEqual(hasA, hasB, 'exactly one winner should be present')
++  const winner = js.find((x) => x.ok)
++  assert.equal(st.manifest.revision, winner.revision)
++})
+diff --git a/mbp/test/commit-child.mjs b/mbp/test/commit-child.mjs
+new file mode 100644
+index 0000000..0da17f6
+--- /dev/null
++++ b/mbp/test/commit-child.mjs
+@@ -0,0 +1,9 @@
++// test helper: one process attempts to commit a pre-built preview.
++import { commit } from '../src/ops.mjs'
++const [dir, previewId, baseRevision, actor] = process.argv.slice(2)
++try {
++  const r = commit(dir, { previewId, baseRevision, actor })
++  process.stdout.write(JSON.stringify({ ok: true, revision: r.revision, changesetId: r.changesetId }) + '\n')
++} catch (e) {
++  process.stdout.write(JSON.stringify({ ok: false, code: e.code, message: e.message }) + '\n')
++}
+diff --git a/mbp/test/helpers.mjs b/mbp/test/helpers.mjs
+new file mode 100644
+index 0000000..43e300b
+--- /dev/null
++++ b/mbp/test/helpers.mjs
+@@ -0,0 +1,24 @@
++import { mkdtempSync, cpSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join, dirname } from 'node:path'
++import { fileURLToPath } from 'node:url'
++import { importLegacyVena } from '../src/legacy-vena.mjs'
++
++export const MBP_DIR = dirname(fileURLToPath(import.meta.url))
++export const REPO = join(MBP_DIR, '..', '..')
++export const LEGACY = join(REPO, '交接包', '维纳乐园_园区规格.json')
++
++let base = null
++export function venaBase() {
++  if (!base) {
++    base = mkdtempSync(join(tmpdir(), 'mbp-a1-base-'))
++    importLegacyVena({ specPath: LEGACY, outDir: base, reportPath: join(base, '..', 'maibuild-a1-report.json') })
++  }
++  return base
++}
++export function copyBase(label = 'test') {
++  const dst = mkdtempSync(join(tmpdir(), 'mbp-a1-' + label + '-'))
++  cpSync(venaBase(), dst, { recursive: true })
++  return dst
++}
++export function tempDir(label = 'test') { return mkdtempSync(join(tmpdir(), 'mbp-a1-' + label + '-')) }
+diff --git a/state/current.json b/state/current.json
+index e0a87bb..b8f1fc7 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 5,
++  "revision": 6,
+   "as_of": "2026-12-20",
+-  "updated_at": "2026-12-20T09:30:41.270Z",
++  "updated_at": "2026-12-20T09:50:46.686359Z",
+   "project_id": "3dbuild",
+   "current_phase": "A1",
+   "current_milestone": "AM1",
+@@ -24,11 +24,11 @@
+     "P4-1": "not_started",
+     "P4-2": "not_started",
+     "A0-1": "completed",
+-    "A1-1": "not_started",
+-    "A1-2": "not_started",
+-    "A1-3": "not_started",
+-    "A1-4": "not_started",
+-    "A1-5": "not_started",
++    "A1-1": "completed",
++    "A1-2": "completed",
++    "A1-3": "completed",
++    "A1-4": "completed",
++    "A1-5": "completed",
+     "A2-1": "not_started",
+     "A2-2": "not_started",
+     "A2-3": "not_started",
+@@ -60,11 +60,42 @@
+       "交接包/docs/下一代架构_2026-12-20/README.md",
+       "交接包/docs/下一代架构_2026-12-20/01_STRATEGY.md",
+       "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md"
++    ],
++    "A1-1": [
++      "mbp/schema/manifest.schema.json",
++      "mbp/src/validate.mjs",
++      "mbp/docs/REVISION_HASH_SPEC.md",
++      "mbp/test/01_canonical_revision.test.mjs",
++      "mbp/test/02_schema_validation.test.mjs"
++    ],
++    "A1-2": [
++      "mbp/src/legacy-vena.mjs",
++      "mbp/test/03_legacy_adapter.test.mjs",
++      "mbp/bench/results/fbench-2026-12-20.json"
++    ],
++    "A1-3": [
++      "mbp/src/ops.mjs",
++      "mbp/src/canonical.mjs",
++      "mbp/docs/TRANSACTION_SAFETY.md",
++      "mbp/test/04_ops_transactions.test.mjs",
++      "mbp/test/06_concurrency.test.mjs"
++    ],
++    "A1-4": [
++      "mbp/src/query.mjs",
++      "mbp/src/cli.mjs",
++      "mbp/test/05_query_l0.test.mjs"
++    ],
++    "A1-5": [
++      "mbp/bench/fbench.mjs",
++      "mbp/bench/results/fbench-2026-12-20.json",
++      "mbp/bench/results/a1-tests-2026-12-20.tap",
++      "mbp/docs/A1_IMPLEMENTATION_REPORT.md"
+     ]
+   },
+-  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。 2026-12-20 下午：AI-Native 架构规划（A0）完成 10 份文档（docs/下一代架构_2026-12-20/）：核心结论=MBP 模块项目包 + MOP 事务型 Agent API + Manifold/Blender 外置内核 + 任务分层上下文；实测 base64 占 spec 83.5%（3,085,688B）、剥后 543KB/gzip 125KB；路线 A0→A5，旧 P1–P4 保留并映射。待 Human 决定 H-01..H-06（产品定位/架构押注/A1 授权/AI 数据边界/精度目标/旧数据保护）。A0 published：round 3DBUILD-20261220-02（assessment，固定 commit d1ba593，base 4fc0819），publication 40845a2（handoff 分支），25/25 handoff 文件 SHA-256 回读验证，HARNESS_REPORTED。",
++  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。 2026-12-20 下午：AI-Native 架构规划（A0）完成 10 份文档（docs/下一代架构_2026-12-20/）：核心结论=MBP 模块项目包 + MOP 事务型 Agent API + Manifold/Blender 外置内核 + 任务分层上下文；实测 base64 占 spec 83.5%（3,085,688B）、剥后 543KB/gzip 125KB；路线 A0→A5，旧 P1–P4 保留并映射。待 Human 决定 H-01..H-06（产品定位/架构押注/A1 授权/AI 数据边界/精度目标/旧数据保护）。A0 published：round 3DBUILD-20261220-02（assessment，固定 commit d1ba593，base 4fc0819），publication 40845a2（handoff 分支），25/25 handoff 文件 SHA-256 回读验证，HARNESS_REPORTED。 2026-12-20 晚 A1（worktree /Users/wang/projects/maibuild-a1，branch a1/kernel-seed，base 9e8ec95）：实现 MBP schema/validator（4 schema + 语义验证）；维纳 legacy 只读导入 1583 entities/1657 relations/2 assets（旧 JSON sha 69c7f89b… 未变）；revision hash 规范+确定性；最小 ops propose→preview→commit→revert（TTL/approval 绑定/最终 CAS/目录锁/fault 不污染）；L0 只读 manifest+l0，QueryIndex 读 4 文件无 assets；F-Bench 原始 JSON + 30/30 tests PASS。已知限制：小改 propose ~106ms + commit ~185ms，整数组 entity part 重写 ~752KB（增量不够）；旧摆件 id 703 行重复、15 条 opening 楼层名 2层 vs 二层未匹配，未擅自修。",
+   "plan_changes": [
+-    "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。"
++    "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
++    "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。"
+   ],
+   "risks": [
+     "无 CI / 无 tag（P1-1）",
+@@ -79,22 +110,27 @@
+     "Manifold/Blender 能力/许可未验证",
+     "LLM 改错/幻觉需要 validator 门禁",
+     "GPL/LGPL 合规需确认",
+-    "模型/协议锁定风险（MCP 只作 adapter）"
++    "模型/协议锁定风险（MCP 只作 adapter）",
++    "A1 性能：每次 propose/commit 全量 loadState+validate（~300ms/小改）",
++    "A1 增量：整数组 part 重写 ~752KB/小改（assets 未动）",
++    "legacy 旧 prop id 重复 703 行；15 opening 楼层名 ‘2层’ vs ‘二层’ 未匹配",
++    "A1 无身份认证/无 WAL 崩溃恢复；approval 是记录级绑定",
++    "A1 schema/ops 为最小集，constraints 为空，未接几何内核/查看器"
+   ],
+   "blockers": [],
+   "open_decision_ids": [
+     "H-01",
+     "H-02",
+-    "H-03",
+     "H-04",
+     "H-05",
+     "H-06",
+     "Q-01",
+     "Q-02",
+     "Q-03",
+-    "Q-04"
++    "Q-04",
++    "H-08"
+   ],
+-  "next_action": "等待 ChatGPT 独立审查 3DBUILD-20261220-02（A0 架构规划，handoff/current.md）；请 Human 对 H-01..H-06 做战略决定（尤其 H-03 是否批准 A1 限时 2–4 周试点）。在获得授权前不启动 A1/任何实施。",
++  "next_action": "等待 ChatGPT 独立审查 A1（round 3DBUILD-20261220-03）；请 Human 确认 A1 验收并按需决定 H-08 是否授权 A2（本轮未授权 A2）。若 A2 授权：先修状态缓存/分片增量，再 MCP/几何。",
+   "last_change": {
+     "at": "2026-12-20T09:30:41.270Z",
+     "by": "agent",
+diff --git a/state/decisions.jsonl b/state/decisions.jsonl
+index 903a4ad..3bb1822 100644
+--- a/state/decisions.jsonl
++++ b/state/decisions.jsonl
+@@ -14,3 +14,5 @@
+ {"id": "H-04", "title": "AI 接入与数据边界：允许多 Provider 联网吗？", "decision": "选项：A 模型无关网关 + 项目级策略（推荐）/ B 只本地 / C 保持离线。详见 09 H-04", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
+ {"id": "H-05", "title": "12 个月精度目标：设计可信级 vs 施工级 BIM？", "decision": "选项：A 设计可信级（推荐）/ B 施工级 BIM / C 只视觉。详见 09 H-05", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
+ {"id": "H-06", "title": "旧数据与 469 项 dirty 处置？", "decision": "选项：A 只读保护+归档（推荐）/ B 丢弃 / C 直接迁移。详见 09 H-06", "status": "pending", "source": "docs/下一代架构_2026-12-20/09_HUMAN_DECISIONS.md / 2026-12-20 用户任务书", "recorded_at": "2026-12-20"}
++{"id": "H-07", "title": "Human 批准 A1 限时试点（A1-1…A1-5）", "decision": "批准依据：Human 明确批准 ChatGPT 独立审查后收窄的 A1 试点范围；只授权 A1，2–4 周，不授权 A2+。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A1 正式启动指令」", "recorded_at": "2026-12-20"}
++{"id": "H-08", "title": "是否在 ChatGPT 审查 A1 后授权 A2？", "decision": "待定：A1 已完成并 HARNESS_REPORTED，等待独立审查；A2 需 Human 另行授权。建议先修性能/分片增量，再考虑 MCP/几何。", "status": "pending", "source": "A1 报告 §10 / 08_ROADMAP H3 进入条件", "recorded_at": "2026-12-20"}
+diff --git a/state/plan.json b/state/plan.json
+index f9c4d19..17059f0 100644
+--- a/state/plan.json
++++ b/state/plan.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 2,
+-  "updated_at": "2026-12-20T09:28:28.259440Z",
+-  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议；A0 完成架构规划，A1 限时试点待 Human 授权（旧 P1–P4 计划保留为历史，见 08_ROADMAP.md 映射）。",
++  "revision": 3,
++  "updated_at": "2026-12-20T09:50:46.686359Z",
++  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台：MBP 为唯一事实、MOP 为 Agent 操作协议。A0 架构规划已完成；A1 限时试点（A1-1…A1-5）按 Human 2026-12-20 授权执行并交付，等待审查；A2 未授权。",
+   "phases": [
+     {
+       "id": "R0",
+@@ -37,7 +37,7 @@
+     {
+       "id": "A1",
+       "title": "A1 · 项目内核种子：MBP + 版本/变更 + 查询 + 基准（2–4 周限时）",
+-      "detail": "只读 legacy 导入、schema/validator、revision/ops、L0/query、F-Bench、工程门。"
++      "detail": "A1-1 MBP Schema / Validator；A1-2 Legacy Read Adapter；A1-3 Revision / Change Set / Ops；A1-4 L0 / Query；A1-5 F-Bench。Human 已批准；限时 2–4 周。"
+     },
+     {
+       "id": "A2",
+@@ -98,7 +98,7 @@
+     },
+     {
+       "id": "AM1",
+-      "title": "AM1 · MBP schema + 只读 legacy 内核 + bench + 工程门",
++      "title": "AM1 · A1 五项验收（Schema / Legacy / Ops / Query / F-Bench）",
+       "phase": "A1"
+     },
+     {
+@@ -267,33 +267,51 @@
+     },
+     {
+       "id": "A1-1",
+-      "title": "MBP v0.1 schema + validator + legacy read adapter（去 base64 资产）",
++      "title": "A1-1 · MBP Schema / Validator",
+       "milestone": "AM1",
+-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++      "acceptance": "manifest/entity/relation/constraint JSON Schema 2020-12 + validator 正负测试；canonical/derived 分离；稳定 id；relations.jsonl 唯一关系权威（禁 entity.parent）；revision 规范化+确定性测试（F-01）。",
++      "depends_on": []
+     },
+     {
+       "id": "A1-2",
+-      "title": "revision / change set / ops 最小内核（propose→preview→commit→revert）",
++      "title": "A1-2 · Legacy Read Adapter",
+       "milestone": "AM1",
+-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++      "acceptance": "只读解析 交接包/维纳乐园_园区规格.json→MBP；保留 legacy.path/sourceSha/legacyId/对应；产差异报告（映射/丢失/歧义）；旧 JSON 字节未变（F-03）。",
++      "depends_on": [
++        "A1-1"
++      ]
+     },
+     {
+       "id": "A1-3",
+-      "title": "L0 manifest + query CLI + snapshot diff",
++      "title": "A1-3 · Revision / Change Set / Ops",
+       "milestone": "AM1",
+-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++      "acceptance": "最小 propose→preview→validate→commit→revert；创建/改属性/移动/改关系/非法拒绝/stale/失败不污染/revert 恢复且历史保留；原子写、approval 绑定、preview TTL/取消/一次性、最终 CAS、并发锁（F-04）。",
++      "depends_on": [
++        "A1-1",
++        "A1-2"
++      ]
+     },
+     {
+       "id": "A1-4",
+-      "title": "F-Bench v0.1 + 当前基线测量（冷/热、查询、修改、保存、内存）",
++      "title": "A1-4 · L0 / Query",
+       "milestone": "AM1",
+-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++      "acceptance": "summary、catalog、by id、by type、building/level/space scope 查询；limit/fields 投影；查询读取记录无 assets/ 或 derived 分析；L0 只读 manifest+l0。",
++      "depends_on": [
++        "A1-1",
++        "A1-2"
++      ]
+     },
+     {
+       "id": "A1-5",
+-      "title": "工程基座门：CI/tag/清 469 dirty（与人确认）/Mac 数据链/文档数字/TS+Vitest",
++      "title": "A1-5 · F-Bench",
+       "milestone": "AM1",
+-      "acceptance": "见 docs/下一代架构_2026-12-20/08_ROADMAP.md"
++      "acceptance": "可重复 F-Bench：旧 JSON vs MBP 索引加载、首次可查询、局部查询、小修改提交、体积、AI 读取量、增量资产是否触及、冷热；raw JSON+环境+限制；目标不写成已达成。",
++      "depends_on": [
++        "A1-1",
++        "A1-2",
++        "A1-3",
++        "A1-4"
++      ]
+     },
+     {
+       "id": "A2-1",
+diff --git a/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md b/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md
+index 385fbc7..cd6a5a6 100644
+--- a/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md
++++ b/交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md
+@@ -1,5 +1,7 @@
+ # D · 新项目文件协议 MBP（MAIBuild Project Format）v0.1 草案
+ 
++> **A1/F-01 修订（2026-12-20）**：关系唯一权威 = `relations.jsonl`；**entity 的 `parent` 字段不再有效**（A1 JSON Schema 以 additionalProperties=false 拒绝）。下方早期示例中出现的 `parent` 字段只作历史草案；实现和后续评审以 A1 的 `mbp/docs/REVISION_HASH_SPEC.md` 与 `mbp/schema/entity.schema.json` 为准。
++
+ > **PROPOSED 草案，未实现，未迁移任何旧数据。** 目的：给 ChatGPT 审查、给 A1 实施一个可测试的目标。
+ > 核心原则：**语义是权威、资产按哈希保存、几何/渲染/分析是可重建缓存、历史只追加。**
+ 
+@@ -79,7 +81,6 @@ my-project.mbp/
+   "ref": "B1.F3.W03",                      // 人可读 code（可变但唯一；用于图纸对照）
+   "name": "三层房间1 北墙",
+   "status": "existing",                    // existing | proposed | demolished | temporary
+-  "parent": "ent_…",                       // 所属空间/层；关系也可以用 relations 表（二选一约定）
+   "geometry": { ... },                      // 参数化定义或 mesh 引用（见 D4）
+   "materials": [ { "surface": "south", "material": "mat_light" } ],
+   "attrs": { "thickness_m": 0.24, "height_m": 3.2, "function": "bedroom" },
+@@ -111,7 +112,6 @@ my-project.mbp/
+ ```json
+ {
+   "id": "ent_01JB6QZ9W03", "type": "wall", "ref": "B1.F3.W03", "status": "existing",
+-  "parent": "ent_01JB6QZ9F3",
+   "geometry": {
+     "kind": "parametric", "form": "wall_polyline",
+     "line": [[0.0, 7.8], [8.2, 7.8]], "height_m": 3.2, "thickness_m": 0.24,
+@@ -147,7 +147,7 @@ my-project.mbp/
+ 
+ - `relations.jsonl`（有向边，一行一条）：`{from, kind, to, attrs?}`；建议 kind：
+   `contains`（层级）、`hosts`（墙→窗）、`adjacent`、`connects`（通行/楼梯）、`covers`、`supports`、`serves`、`belongs_to_zone`、`derived_from`、`blocks`。
+-- 冗余的父子字段（`parent`）要能由 relations 重建（以 relations 为准或反向；二选一并在 schema 写明）。
++- **关系唯一来源（F-01 决定）**：`relations.jsonl` 是唯一权威；entity 不允许 `parent`（schema 拒绝）。层级/包含/邻接都通过关系表。
+ - 约束 `constraints.jsonl`：`{id, scope, kind, expr, hard:true, source}`。
+   例：`area(zone) <= requirement.maxArea`、`path_width >= 1.2`、`loadBearing wall cannot be deleted`。
+ - **约束有声明式与可执行 two forms**：LLM 可以读`expr`；validator 必须能算；不能用“只有自然语言”的约束。
+diff --git a/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md b/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md
+index 3f0cbb1..215776e 100644
+--- a/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md
++++ b/交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md
+@@ -1,6 +1,8 @@
+ # H · 完整技术路线（A0–A5）与旧阶段映射
+ 
+-> 本路线是 **PROPOSED**；A0 是本轮，**没有实施授权**。
++> **2026-12-20 晚更新（A1 正式启动）**：Human 已批准 A1 限时试点（2–4 周），只授权 A1-1…A1-5；A2–A5 仍是 PROPOSED、未授权。
++> 本节 A1 的五个任务定义与 `state/plan.json`、`state/current.json`、A1 交付报告**以同一 ID 同一含义**对齐（F-02）。
++> A0 的原始提案文本保留在上方/提交历史中；旧 P1–P4 任务不删除、不改写历史。
+ > 旧 Workbench 计划（R0/P1–P4）**不删除、不改写历史**；本轮只提议新路线并在下面逐条映射。
+ > 旧计划仍可查：[`../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md`](../项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md)
+ > 与 `state/rounds/3DBUILD-20261220-01.json`、提交 `4591580`（state plan r1）。
+@@ -10,13 +12,13 @@
+ | 旧（Workbench 2026-12-20-01 计划）| 旧任务 | 新方案中的处置 |
+ |---|---|---|
+ | R0 知识恢复 | R0-1, R0-2 → completed | ✅ 已完成；保留为历史，不重做 |
+-| P1 工程基座 | P1-1 CI/tag/clean、P1-2 Mac 数据链、P1-3 文档数字 | → **A1 prerequisite**（对账/基座门）|
+-| P1 工程基座 | P1-4 JSON Schema + validator | → **A1-1 MBP schema** 的起点（但应改为 schema-first）|
+-| P1 工程基座 | P1-5 TS/esbuild/Vitest | → **A1-3** 的最小工程化 |
+-| P2 几何+AI 契约 | P2-1 AI 读写契约（CLI/Patch/validator）| → **A2-1/2/4 MOP + MCP 适配 + 5 任务** |
++| P1 工程基座 | P1-1 CI/tag/clean、P1-2 Mac 数据链、P1-3 文档数字 | **不在 A1 授权范围**（F-03：只有核心验收必需才纳入）；保留 deferred，另行授权 |
++| P1 工程基座 | P1-4 JSON Schema + validator | → **A1-1 · MBP Schema / Validator** |
++| P1 工程基座 | P1-5 TS/esbuild/Vitest | **不在 A1 授权范围**（F-03）；用 Node 自带的 `node:test` + ESM JS，不引入 TS/Vitest |
++| P2 几何+AI 契约 | P2-1 AI 读写契约（CLI/Patch/validator）| → A2 完整 MOP/MCP；A1 仅收窄为 **A1-3 最小事务闭环**，不做完整平台 |
+ | P2 几何+AI 契约 | P2-2 Manifold 布尔 + 多边形房间 | → **A2-2/A2-3** 的 spike |
+ | P2 几何+AI 契约 | P2-3 Blender headless 支线 | → **A2-3**（后置为 worker）|
+-| P2 几何+AI 契约 | P2-4 性能压测（1 万摆件）| → **A1-5 F-Bench**（先测后优化；持续）|
++| P2 几何+AI 契约 | P2-4 性能压测（1 万摆件）| → **A1-5 · F-Bench**（只测当前 Vena；1 万摆件压测留 A2，不写入 A1 验收）|
+ | P3 AI 闭环+BIM | P3-1 Planner–Executor–Validator + benchmark | → **A4** |
+ | P3 AI 闭环+BIM | P3-2 IFC / BIM 导出 | → **A5-1**（先导出；不做事实源）|
+ | P3 AI 闭环+BIM | P3-3 VLM 评审 + 评测集 | → **A4** |
+@@ -34,26 +36,29 @@
+ - **验收**：文件齐全/哈希可核；Workbench HARNESS_REPORTED；无业务代码改变；Human 能凭 §09 做决策。
+ - **不做**：任何代码/迁移/选型替换。
+ 
+-## H3. A1 · 项目内核种子：唯一事实 + 协议 + 基准（建议 2–4 周，限时）
++## H3. A1 · 项目内核种子：五项正式任务（2026-12-20 Human 批准，限时 2–4 周）
+ 
+-**产品价值**：建立“AI 能安全改、且改得对”的地基；同时把文件体积和加载砍下来（先从去掉 base64 开始）。
+-**依赖**：A0 审查通过 + 对旧 469 dirty 的处置决定（不清就隔离）。
+-**要解决**：MBP v0.1 可读可写、legacy 可读、revision/change set 最小可用、单位/坐标/ID 规范、schema/validator、基准测试。
++**授权范围**：Human 已批准 A1 限时试点。只授权下面 **A1-1…A1-5**（F-02：ID、名称、描述、依赖、验收在 roadmap / plan / current / 交付报告一致）。
++**项目价值**：验证 MBP 项目协议、旧维纳 JSON 只读导入、最小 Revision/Change Set/Ops 事务闭环、L0/Query、F-Bench。
++**执行隔离**：独立 git worktree + 新分支 `a1/kernel-seed`（基于 `9e8ec95`）；旧工作区 469 dirty 不进入、不清理；不修改旧 JSON / viewer / 数据基线。
+ 
+-| 任务 | 内容 | 验收 |
+-|---|---|---|
+-| A1-1 MBP schema v0.1 | manifest/entity/relation/constraint/evidence + JSON Schema 2020-12 | schema 能验证 3 套 legacy 导出后的 read-model；错误可读 |
+-| A1-2 legacy read adapter | 旧 JSON→MBP read-model；把 2 条 base64 抽成 asset blobs（只写新目录）| roundtrip 语义 diff=0；旧文件字节不变；体积/哈希记录 |
+-| A1-3 revision+changeset+ops 最小 | `baseRevision`、propose/dry-run/commit、diff、revert；2–3 个原子 op | 5 个样例变更：非法被拒、合法可回滚；并发 base-冲突有 E_STALE |
+-| A1-4 L0 + query CLI | `project.manifest`、`query.entities`（fields/limit/cursor）、`entity.get`、`history.diff` | 3 项目可查；默认响应≤预算；无 UI 也能用 |
+-| A1-5 F-Bench v0.1 | 6.5 的基准脚本 + S/M 数据；冷/热、查询、修改、保存、内存 | 结果 JSON + 对照；目标表初测；环境/版本记录 |
+-| A1-6 工程基座门 | CI 跑 --fast + new tests；tag；清/隔离 469 dirty；修 Mac 数据链；文档数字；报告不再过期 | 新机器 clone→run；没有“玄学”；CI 绿。**先与人确认 dirty 处置** |
+-| A1-7 TS/esbuild + Vitest | 新 kernel 用 TS，esbuild 输出；旧 viewer 不重写（先包一层）| 单测覆盖 schema/ops/校验；仍能产出单 HTML 给评审 |
+-
+-**A1 不做**：不替换 three.js；不做全家桶 UI；不移植全部 1337 摆件到新 schema；不搞 OCCT/IFC；不做 planner。
+-**主要风险**：范围膨胀；MBP 过度设计；旧数据有冲突（base64、估算、异常）。**应对**：限时 2–4 周、一个项目（维纳）先跑双读；冲突全部列不出结论就延后。
+-
+-**进入 A2 条件**：A1 验收全过；1 个端到端样例（读取→提案→提交→回退）可演示；性能目标可测且不差于设定；Human 确认。
++| A1 ID | 任务名称（唯一命名） | 依赖 | 交付 + 验收 |
++|---|---|---|---|
++| **A1-1** | **MBP Schema / Validator** | A0 已审阅 | 明确 manifest、对象、关系、资产、revision 的职责；canonical 与 derived 分离；ID 稳定；关系唯一来源（relations.jsonl）；JSON Schema 2020-12 + validator 有正向/负向测试；不要求一次覆盖全部建筑字段。 |
++| **A1-2** | **Legacy Read Adapter** | A1-1 | 对真实 `交接包/维纳乐园_园区规格.json` 只读解析→MBP；保留来源字段、原始引用、对象对应关系；生成差异报告；识别无法映射/丢失/歧义（含旧 prop id 重复、base64 资产、派生字段）；旧 JSON 字节不变。 |
++| **A1-3** | **Revision / Change Set / Ops** | A1-1、A1-2 | 最小 `propose → preview → validate → commit → revert`；至少验证创建/改属性/移动/改关系/非法拒绝/并发 stale 拒绝/commit 失败不污染/revert 恢复且保留历史；F-04 的原子性、approval 绑定、preview TTL/取消/一次性、最终 CAS、并发锁、revert 追加补偿必须实现并测试。 |
++| **A1-4** | **L0 / Query** | A1-1、A1-2 | 项目摘要、对象目录、按 ID、按类型、按建筑/空间范围查询；证明局部查询不读取几何资产、无关图片/视频（load 记录中无 assets/）。 |
++| **A1-5** | **F-Bench** | A1-1…A1-4 | 可重复基准，比较旧架构与 MBP 原型：索引加载、首次可查询、局部查询、小型修改提交、数据体积、AI 任务读取量、增量是否触及无关资产、冷/热；记录机器/数据规模/方法/原始结果；初始目标不当已实现成绩。 |
++
++**状态定义（F-02）**：
++- `state/plan.json` 的 task.status 只能是 `planned` 或 `deferred`（意图，不是实际进度）。
++- `state/current.json` 的 `task_status` 只能是 `not_started | in_progress | completed | paused`，且非 `not_started` 必须有 `task_evidence` 非空。
++- 完成判定只用 `current.task_status` + 证据，不用 roadmap 的勾。
++
++**A1 明确不做（F-03）**：不替换 three.js / 不重写 viewer 或陈设引擎；不接 Manifold/Blender/OCCT；不做 A2+；不迁移/覆盖生产旧 JSON；不动 469 dirty；不改变数据基线；不把 A1 原型称正式生产能力。
++**工程增强边界**：CI / TS / Vitest / Mac 数据链 / 文档数字清理 / dirty 治理 **不在 A1 授权范围**；只有核心验收必需且单独说明才可纳入。本轮使用 Node 内置 `node:test` + ESM JS，无新依赖。
++**主要风险**：范围膨胀；MBP 过度设计；旧数据有歧义；原子性；性能目标不达标。**应对**：限时，只维纳一个数据源；不确定的歧义记录不擅自修正；A1 失败可作为 A2 决策证据。
++**进入 A2 条件**：A1 五项验收全过 + 1 个端到端样例（读取→提案→提交→回退）可演示 + 交付 Workbench HARNESS_REPORTED + Human 另外授权（A1 完成不自动获得 A2 授权）。
+ 
+ ## H4. A2 · Agent-native 几何与操作 MVP（建议 4–8 周）
+ 
+@@ -123,10 +128,10 @@
+ | 测试退化（只测旧截图）| 中 | 高 | 新增 schema/ops/invariant 单测；CI |
+ | 模型/协议锁定 | 中 | 中 | MCP 只作 adapter；provider 网关；工具 schema 自有 |
+ | 数据外泄 | 中 | 高 | 本地/内网 provider；脱敏；权限/审计 |
+-| 旧文档/数字继续误导 | 高 | 中 | 本轮/上一轮已标；A1-6 生成“单一来源” |
++| 旧文档/数字继续误导 | 高 | 中 | 本轮/上一轮已标；A1-5 F-Bench 原始结果作为唯一数字来源之一；旧文档清理不属于 A1 |
+ | dirty worktree 被误覆盖 | 中 | 高 | A1 前不改；商量归档；本轮不动 |
+ 
+ ## H9. “下一轮最合理的行动”
+ 
+ **建议**：先不要写大代码；向 Human 要 **A1 限时试点授权**（2–4 周、1 个数据源、仅文档/原型代码），并要求
+-“不动旧数据、不替换 viewer、只做 read-model+ops+bench”。如果批准，按 A1 的 7 项任务从 `A1-1/A1-5` 先开工。
++“不动旧数据、不替换 viewer、只做 read-model+ops+bench”。A1 在本轮已按 **A1-1…A1-5** 五项执行；A2 不在本轮授权内。
+diff --git a/交接包/docs/下一代架构_2026-12-20/README.md b/交接包/docs/下一代架构_2026-12-20/README.md
+index e3882b7..34937fe 100644
+--- a/交接包/docs/下一代架构_2026-12-20/README.md
++++ b/交接包/docs/下一代架构_2026-12-20/README.md
+@@ -5,6 +5,10 @@
+ > 基准：`main @ 4fc0819`（= 上一轮 3DBUILD-20261220-01 的后续文档提交）；旧 Workbench 阶段记录保持可查（git / state）。
+ > 目标读者：ChatGPT 独立审查 → Human 战略决策 → 后续 Harness 按 A1 验收点执行。
+ 
++> **2026-12-20 晚 · A1 试点已执行**（Human 批准，只授权 A1-1…A1-5）：实现和证据见
++> [`../../../mbp/docs/A1_IMPLEMENTATION_REPORT.md`](../../../mbp/docs/A1_IMPLEMENTATION_REPORT.md)。A2 未授权。
++> F-02 的统一 A1 任务定义见 [08_ROADMAP.md](08_ROADMAP.md) H3。
++
+ ## 这份包回答什么
+ 
+ | 编号 | 问题 | 文件 |

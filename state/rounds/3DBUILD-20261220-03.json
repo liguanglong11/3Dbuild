@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-03",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-20T09:51:48.439Z",
+  "task": {
+    "task_id": "A1",
+    "title": "A1 限时试点（Human 2026-12-20 批准，仅 A1-1…A1-5）：MBP Schema/Validator、维纳 legacy 只读导入、Revision/Change Set/Ops 最小事务、L0/Query、F-Bench；修复 A0 审查 F-01…F-04。独立 worktree；旧数据不动；A2 未授权。",
+    "text_path": "state/tasks/3DBUILD-20261220-03.md",
+    "text_sha256": "1cac8fcceadcd83c367b726448fc08c0d1756e89498c48363422eca68960f025"
+  },
+  "commit": "ad259af784a12f9bad1a724090c224b1a2a5a4d3",
+  "base_commit": "9e8ec95",
+  "branch": "a1/kernel-seed",
+  "changed_files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "lines": 61,
+      "bytes": 4305,
+      "sha256": "54ecbeec40b81fddfc66a92ef9a12be5cbac160f3df20e8c68ff5c029522eba5"
+    },
+    {
+      "path": "mbp/README.md",
+      "status": "added",
+      "lines": 44,
+      "bytes": 2437,
+      "sha256": "88db8b7fcf901fd7f228a3237bb95caa47a4661e6bb5e64419d535232240574e"
+    },
+    {
+      "path": "mbp/bench/fbench.mjs",
+      "status": "added",
+      "lines": 186,
+      "bytes": 11197,
+      "sha256": "ad0d8659a8fbc401566032199f199de1a77ec83d8ced26ffae3b60f6223db3aa"
+    },
+    {
+      "path": "mbp/bench/probe.mjs",
+      "status": "added",
+      "lines": 15,
+      "bytes": 1034,
+      "sha256": "952ad418fbecf7466151bfa5d5b96285a3fc108c75205fde46c01cc06c04f5f4"
+    },
+    {
+      "path": "mbp/bench/results/a1-tests-2026-12-20.tap",
+      "status": "added",
+      "lines": 160,
+      "bytes": 6279,
+      "sha256": "da694896d6050f5dd25aaf20cbd95d08e701bf30755d5403ef4c775d2aaa48ce"
+    },
+    {
+      "path": "mbp/bench/results/fbench-2026-12-20.json",
+      "status": "added",
+      "lines": 248,
+      "bytes": 6712,
+      "sha256": "f6f03e38c7cae75c8bc41d140bcfaed80e124f5efb228c71b598181e77fa8be6"
+    },
+    {
+      "path": "mbp/docs/A1_IMPLEMENTATION_REPORT.md",
+      "status": "added",
+      "lines": 209,
+      "bytes": 17499,
+      "sha256": "7ca263376bfcf27f8a90fc56d5d9c5fdadaa62e17e01e1cf23dc1fcb2b9e1eb1"
+    },
+    {
+      "path": "mbp/docs/REVISION_HASH_SPEC.md",
+      "status": "added",
+      "lines": 135,
+      "bytes": 8061,
+      "sha256": "b4be1e3835505e8c5cca9149342629d4eee9c85a3b5b490b73bf72ff30936651"
+    },
+    {
+      "path": "mbp/docs/TRANSACTION_SAFETY.md",
+      "status": "added",
+      "lines": 87,
+      "bytes": 7352,
+      "sha256": "e3bfb1b0dd09a27544ec6da65e9a089903d33c64602d7803d19eb5b0b434cafe"
+    },
+    {
+      "path": "mbp/package.json",
+      "status": "added",
+      "lines": 11,
+      "bytes": 317,
+      "sha256": "c896fcda6616a6394c1f957414f1c5d18219061e2777337c617677a61ccec238"
+    },
+    {
+      "path": "mbp/schema/constraint.schema.json",
+      "status": "added",
+      "lines": 15,
+      "bytes": 459,
+      "sha256": "02c0ee968b820e666f23d01637ec084c22920ca74dd2a4c839edeb2ee9a9eefe"
+    },
+    {
+      "path": "mbp/schema/entity.schema.json",
+      "status": "added",
+      "lines": 41,
+      "bytes": 1517,
+      "sha256": "754c110362b397a14082f6da73721f7467a6704bc93184ff235152e425335eb3"
+    },
+    {
+      "path": "mbp/schema/manifest.schema.json",
+      "status": "added",
+      "lines": 42,
+      "bytes": 1718,
+      "sha256": "065436d9ee9f6ac384ed62a34870336bd2c1a6deb8dc11220a070509dc6ef084"
+    },
+    {
+      "path": "mbp/schema/relation.schema.json",
+      "status": "added",
+      "lines": 15,
+      "bytes": 624,
+      "sha256": "06d02f45feaf5efc183ac4f9b179351b3f1a863697edf283ef6c8df0ad6ebbe6"
+    },
+    {
+      "path": "mbp/src/canonical.mjs",
+      "status": "added",
+      "lines": 147,
+      "bytes": 5745,
+      "sha256": "8cde9f18e4aefe99b1cda9cc883b4e44f0177c51f1a24a96d6023031bf84ecd3"
+    },
+    {
+      "path": "mbp/src/cli.mjs",
+      "status": "added",
+      "lines": 65,
+      "bytes": 3299,
+      "sha256": "aa3aff0270b81363ecf221ed7a62f32b04f33256e838fd20ef3e09e38178e4e5"
+    },
+    {
+      "path": "mbp/src/legacy-vena.mjs",
+      "status": "added",
+      "lines": 251,
+      "bytes": 13968,
+      "sha256": "b89c98b0e29440d55004edd1b698ecce209258f3b1f0e34e0bfcf83c3c462745"
+    },
+    {
+      "path": "mbp/src/ops.mjs",
+      "status": "added",
+      "lines": 371,
+      "bytes": 20123,
+      "sha256": "b895077e3f81e47cff4f0a93d7c35a417fe9ec5037cf3d2f9e782c098b23f79e"
+    },
+    {
+      "path": "mbp/src/query.mjs",
+      "status": "added",
+      "lines": 169,
+      "bytes": 7364,
+      "sha256": "73a6a32ef47264a8f80e201f06b5400539964360859d9947f7479b8bb36213a3"
+    },
+    {
+      "path": "mbp/src/store.mjs",
+      "status": "added",
+      "lines": 285,
+      "bytes": 11222,
+      "sha256": "42372fa461b2664bb8315cd3a3259657a055ff583a96c56e1b76aa04084d0376"
+    },
+    {
+      "path": "mbp/src/validate.mjs",
+      "status": "added",
+      "lines": 157,
+      "bytes": 7431,
+      "sha256": "7adb1183270ca1eb6f6d5906183032e3a098fbfac45f36a7f0b2d1c754169513"
+    },
+    {
+      "path": "mbp/test/01_canonical_revision.test.mjs",
+      "status": "added",
+      "lines": 70,
+      "bytes": 3394,
+      "sha256": "7ee3d06c8263f31f16327947e3d6475c401c2ce34cae3df7b8c4f5d88c967b46"
+    },
+    {
+      "path": "mbp/test/02_schema_validation.test.mjs",
+      "status": "added",
+      "lines": 72,
+      "bytes": 4583,
+      "sha256": "25adc3ff408d0876a7851b1f3aa410899b368dad3ffb8232c00f2a99aea90061"
+    },
+    {
+      "path": "mbp/test/03_legacy_adapter.test.mjs",
+      "status": "added",
+      "lines": 87,
+      "bytes": 4283,
+      "sha256": "804ce3b9a67d30fdf3bfd12de90e654a0d21812ce1c7467fba777a8a3d291466"
+    },
+    {
+      "path": "mbp/test/04_ops_transactions.test.mjs",
+      "status": "added",
+      "lines": 177,
+      "bytes": 12333,
+      "sha256": "2be6ae42faeaf66db3a2b92607255fa24b2659405ed20b32d3d14c618e122d30"
+    },
+    {
+      "path": "mbp/test/05_query_l0.test.mjs",
+      "status": "added",
+      "lines": 73,
+      "bytes": 3645,
+      "sha256": "7a488cad256c01262a50fec459cc14d8549d7254a6efaa4f43ca204919de546e"
+    },
+    {
+      "path": "mbp/test/06_concurrency.test.mjs",
+      "status": "added",
+      "lines": 40,
+      "bytes": 2019,
+      "sha256": "94b310846dc5599261c4955011c25b785ec5d786c7e55242d13e67dca29050d5"
+    },
+    {
+      "path": "mbp/test/commit-child.mjs",
+      "status": "added",
+      "lines": 9,
+      "bytes": 463,
+      "sha256": "16af6135d6b18c9a1b243fbdafa972181ef9976e1a3c61de088153ceed91f5bf"
+    },
+    {
+      "path": "mbp/test/helpers.mjs",
+      "status": "added",
+      "lines": 24,
+      "bytes": 936,
+      "sha256": "03d743b0cdddf055c6b5c41dc829458850d6906f42d675dbd6c9768f1575a248"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 143,
+      "bytes": 7142,
+      "sha256": "7b8a8f21a3c14c44f2f88634d1fb605730fe60f81be7c95f01aac5f7d50c317d"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 18,
+      "bytes": 5312,
+      "sha256": "ad14146d056592e8a2e33f909430b61a335d8af66f2adfb4d19214e28cf6fcf1"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 401,
+      "bytes": 14922,
+      "sha256": "5d3107b6b6e6435dff2243ae7ad19ba0abafc6bdd4fc975b95b8cfef7316c866"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/04_MBP_PROJECT_FORMAT.md",
+      "status": "modified",
+      "lines": 246,
+      "bytes": 17569,
+      "sha256": "603df8dc530f9355826aecd230abe3cceb0f952b1ba970a48b50a781ff504158"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md",
+      "status": "modified",
+      "lines": 137,
+      "bytes": 12774,
+      "sha256": "ceb6d8e34eb61a6addb0c45efcc3d4d42455bd727a2714519a396ed89d3b25cf"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "status": "modified",
+      "lines": 65,
+      "bytes": 6689,
+      "sha256": "93a14a91be2cdb41c706dca3800882a45343048ffdca46a53048dd0a234e5e31"
+    }
+  ],
+  "plan_changes": [
+    "F-02: 原 A1-1…A1-7 草案改名/收窄为正式的 A1-1 MBP Schema / Validator、A1-2 Legacy Read Adapter、A1-3 Revision / Change Set / Ops、A1-4 L0 / Query、A1-5 F-Bench；依赖/验收/状态定义统一；旧 A1-5 工程基座门不在 A1 授权范围，已移除。",
+    "plan r3；current r6：A1-1…A1-5 completed，附具体 task_evidence；AM1 更新；technical_state/risks/next_action 更新。",
+    "decisions：H-07 = Human 批准 A1（confirmed）；H-08 = 是否授权 A2（pending）；Q-01..Q-04 仍 pending。"
+  ],
+  "question": "请独立审查 MAIBuild A1（限时试点，代码+docs+state，fixed commit）：1) 是否真正只做了授权范围（A1-1…A1-5），未碰旧数据/基线/viewer？2) F-01 revision 定义与确定性、F-01 关系唯一来源是否足够；F-04 原子性/CAS/approval/preview 生命周期/并发/revert 证据是否真实且无漏洞？3) 维纳 legacy 导入的计数、703 个重复 id、15 个‘2层’ opening 歧义、base64 外置是否被正确处理/披露？4) F-Bench 原始数据与限制是否被诚实解读；小改 300ms/760KB 的负面结果是否足以阻止或如何限制 A2 授权？5) 是否建议 A2、若要 A2 先修什么？",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261220-03/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261220-03/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261220-03/L3.json"
+  },
+  "report_sha256": {
+    "L1": "81abad78658d9c2cae7c17617319b84d59767117c1c248e5e735ecdd22804478",
+    "L2": "bd7c59b1b7e76fae62d4cae3a10ff38dee36537b1292f1843cd42d5880f1b53b",
+    "L3": "7de64c5fcee10b0da6cf3eb7ed7d7d4f81e9471bb2a7e82791d23f80c08d7301"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-20261220-03/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "c4b1c8db076907e70153c07739b4631a01856adfa1dae9ba34c8ca118ee297be"
+}

@@ -1,0 +1,1 @@
+revisionInput keys exactly format,formatVersion,projectId,projectName?,units,crs,parts,assets; preimage 'mbp-revision-input/0.1\n'+canonicalJson; excludes revision/meta/stats/derived/history. Same content 2 imports = same rev_5bf43b0d...; tamper detected. relations.jsonl only source; entity.parent rejected by schema.
