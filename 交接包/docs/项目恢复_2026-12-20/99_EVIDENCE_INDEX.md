@@ -1,6 +1,10 @@
 # 99 · EVIDENCE INDEX（证据索引 / 复核命令 / 数值）
 
 > 2026-12-20 审计，冻结 `master @ ffd5a82184fd078b310936d8dc42deb972c1de6f`。
+
+>
+> **2026-12-20 晚追加**：GitHub 远端 <https://github.com/liguanglong11/3Dbuild> 已建立；Project Workbench 已接入。
+> 文中「未配置 remote / 未接 Workbench」是审计当时（`ffd5a82`）的事实，现已补建。
 > 本文件是 00–06 中结论的出处。命令都在 `/Users/wang/projects/3D建模` 或 `交接包/` 下执行。
 > 本文件里的临时路径（`/private/tmp/...`）不入库；如需复核请重跑命令。
 

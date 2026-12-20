@@ -1,6 +1,10 @@
 # 04 · DECISION LOG（历史决策 / 待确认 / 否决 / 暂缓 / 风险 / 未解决）
 
 > 审计冻结：`master @ ffd5a82`（2026-12-20）。
+
+>
+> **2026-12-20 晚追加**：GitHub 远端 <https://github.com/liguanglong11/3Dbuild> 已建立；Project Workbench 已接入。
+> 文中「未配置 remote / 未接 Workbench」是审计当时（`ffd5a82`）的事实，现已补建。
 > 原则：**用户说过的 ≠ Agent 建议的**。本表只在有历史原话/确认记录时标 HISTORICALLY_CONFIRMED；
 > 其它一律标 HARNESS_REPORTED / PROPOSED / UNKNOWN。证据见 `90_HISTORICAL_USER_QUOTES.md`、`99_EVIDENCE_INDEX.md`。
 > 用户原话出处：2026-11-25/26 的旧 Kimi 会话 `wire.jsonl`（用户 prompt，已摘录到 `90`，标 `K#n`）。

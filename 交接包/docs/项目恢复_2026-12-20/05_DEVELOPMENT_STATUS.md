@@ -2,6 +2,10 @@
 
 > 审计冻结：`master @ ffd5a82`（2026-12-20）· 证据等级见 [README.md](README.md)。
 
+>
+> **2026-12-20 晚追加**：GitHub 远端 <https://github.com/liguanglong11/3Dbuild> 已建立；Project Workbench 已接入。
+> 文中「未配置 remote / 未接 Workbench」是审计当时（`ffd5a82`）的事实，现已补建。
+
 ## 1. 一句话现状
 
 **一个已大量落地、可实际运行的内部原型：**

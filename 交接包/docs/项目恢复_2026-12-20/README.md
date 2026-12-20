@@ -5,6 +5,9 @@
 > 审计日期：2026-12-20（Asia/Shanghai）· 只读审计 + 文档整理；本轮**没有**改业务代码、没有开发新功能。
 > 注：`ffd5a82` 是**审计所依据的代码快照**；本包作为追加的 docs commit 入库，不改变业务/数据/基线
 >（可 `git diff ffd5a82..HEAD --stat` 核对只动了 docs 与两份文档顶部的指引）。
+>
+> **2026-12-20 晚追加**：公开仓库已建立 → **<https://github.com/liguanglong11/3Dbuild>**（main）。
+> 仓库根 README：<https://github.com/liguanglong11/3Dbuild/blob/main/README.md> 。
 
 ## 读哪一份
 

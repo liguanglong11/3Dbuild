@@ -1,6 +1,10 @@
 # 02 · CURRENT TECHNICAL STATE（真实代码架构 / 技术栈 / 实现与测试状态）
 
 > 审计冻结：`master @ ffd5a82`（2026-12-20）
+
+>
+> **2026-12-20 晚追加**：GitHub 远端 <https://github.com/liguanglong11/3Dbuild> 已建立；Project Workbench 已接入。
+> 文中「未配置 remote / 未接 Workbench」是审计当时（`ffd5a82`）的事实，现已补建。
 > 审计方式：读代码 + git + 本轮实跑（`--fast`、schedule、audit、node --check、JSON 解析）+ 2026-12-17 全量终验记录。
 > 证据等级：见 [README.md](README.md)。**代码存在 ≠ 测试通过 ≠ 实际可用**——本文件分三列判断。
 

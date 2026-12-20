@@ -1,6 +1,10 @@
 # 03 · TECHNICAL ROADMAP（未来技术路线 / 选型评估 / 阶段规划）
 
 > 审计冻结：`master @ ffd5a82`（2026-12-20）。
+
+>
+> **2026-12-20 晚追加**：GitHub 远端 <https://github.com/liguanglong11/3Dbuild> 已建立；Project Workbench 已接入。
+> 文中「未配置 remote / 未接 Workbench」是审计当时（`ffd5a82`）的事实，现已补建。
 > **本文件除“当前基线”外全部是 PROPOSED**——本轮只做评估，**没有**任何技术栈被批准替换；
 > 任何建议生效前都需要用户/ChatGPT 单独确认。证据等级见 [README.md](README.md)。
 

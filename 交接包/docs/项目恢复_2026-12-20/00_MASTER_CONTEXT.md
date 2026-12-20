@@ -23,8 +23,8 @@
 | 分支 | `master`（另有停滞分支 `s1-env-postfx @ e9b6d33`，4 个 commit，停在 S1/S2 中间态） | `git branch -vv` |
 | HEAD | `ffd5a82184fd078b310936d8dc42deb972c1de6f`（2026-12-17 22:57 +0800，`feat(regression): 新增 macOS arm64 基线集 mac-arm64…`） | `git log -1` |
 | 提交数 | 205（master 全历史，2026-12-01 → 2026-12-17） | `git rev-list --count HEAD` |
-| GitHub remote | **未配置**（`git remote -v` 为空；`.git/config` 无 `[remote]`；12-14 的源码归档里也没有） | 实查；见 `99_EVIDENCE_INDEX.md` E-03 |
-| GitHub 仓库地址 | **UNKNOWN**——没有可核实地址。按本机 Workbench 里记录的账号 `liguanglong11` 查公开仓库（2026-12-20）只有 5 个（ai-dev-workflow-lab / aipm-artifacts / MAICut / MAIslandStudio / weixin-clothapp），**没有这个项目** | GitHub API 实查；私有仓无法排除 |
+| GitHub remote | **审计当时未配置**；2026-12-20 晚已补 `origin` → `https://github.com/liguanglong11/3Dbuild.git`（public；默认分支 main）。本地 `master` 已推送并 track `origin/main` | 审计实查 + 本轮追加 |
+| GitHub 仓库地址 | **https://github.com/liguanglong11/3Dbuild**（用户 2026-12-20 新建的公开仓） | 用户消息 + GitHub API |
 | 工作区 | **不干净**：`git status --porcelain` 469 行 = 11 个已修改 tracked + 458 个 untracked。均为早于本轮/并行会话留下，本轮未纳入变更（本轮只新增文档） | `git status`，详见 `05` §3 |
 | Project Workbench | **未接入**。`~/.dsh/project-workbench/registry.json` 的 5 个项目是 project-workbench / aipm / maisland-studio / maicut / ai-dos，无 3D 建模；`workbench_status` 报 “No Project Workbench project matches this workspace” | 实查 |
 | 仓库内正式名称 | 「维纳乐园陈设工具链」（交接README 标题）/「维纳乐园 · 离线三维陈设工具」（交付说明）/ 产品文件 `MAIBuild.html` | 文档 |

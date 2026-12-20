@@ -1,6 +1,10 @@
 # 01 · PRODUCT SPEC（产品需求 / 功能体系 / 用户流程 / 产品规划）
 
 > 审计冻结：`master @ ffd5a82`（2026-12-20）。证据等级见 [README.md](README.md)。
+
+>
+> **2026-12-20 晚追加**：GitHub 远端 <https://github.com/liguanglong11/3Dbuild> 已建立；Project Workbench 已接入。
+> 文中「未配置 remote / 未接 Workbench」是审计当时（`ffd5a82`）的事实，现已补建。
 > 本文件**只写有依据的东西**；“尚未决定”的放在 §9，不当成需求。
 
 ## 1. 产品身份

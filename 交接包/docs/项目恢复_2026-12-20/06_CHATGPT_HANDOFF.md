@@ -7,12 +7,13 @@
 ## 1. 项目名称及仓库
 
 - **名称**：维纳乐园陈设工具链 / 产品文件 **MAIBuild**（“维纳乐园 · 离线三维陈设工具”）。
-- **仓库**：本地 git 仓库 `/Users/wang/projects/3D建模`，分支 **master**，HEAD **ffd5a82**，205 个 commit。
-  - ⚠ **没有配置任何 GitHub remote，也没有可核实的 GitHub URL**（`.git/config` 无 [remote]；
-    GitHub 账号 `liguanglong11` 的公开仓里没有这个项目）。所以**现在给不出 GitHub 链接**。
-  - ⚠ **没有接 Project Workbench**（registry 无此项目；`workbench_status` 无匹配）→ 没有 L1/L2/L3 链接。
-  - 替代入口（本机）：`/Users/wang/projects/3D建模/交接包/docs/项目恢复_2026-12-20/`（本包）。
-  - 工作区 **脏**：11 个 tracked 修改 + 458 个 untracked（均为 12-17 mac 适配之前留下的，本轮未审/未提交）。
+- **仓库**：本地 git 仓库 `/Users/wang/projects/3D建模`；审计快照 `ffd5a82`（当时 master，205 commits）。
+  **GitHub 公开仓库：<https://github.com/liguanglong11/3Dbuild>**（默认分支 `main`，2026-12-20 建立并推送全历史）。
+  - **Project Workbench 已接入**：`handoff/current.md` →
+    <https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md>。
+  - 恢复包 GitHub 入口：
+    <https://github.com/liguanglong11/3Dbuild/blob/main/交接包/docs/项目恢复_2026-12-20/README.md>。
+  - 工作区 **脏**：11 个 tracked 修改 + 458 个 untracked（审计时既有，未随本次 push 提交）。
 
 ## 2. 软件最终产品目标
 
