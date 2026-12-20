@@ -1,0 +1,1 @@
+furnish_engine.mjs ~1297 sets __corr=corrRect for every room in a floor; B1 1F all __corr.面积=28.566 (corridor). Use width*depth; schedule.mjs uses width*depth. A2 import skips __corr.

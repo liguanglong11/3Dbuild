@@ -1,0 +1,1722 @@
+diff --git a/state/current.json b/state/current.json
+index f47639a..b2ff912 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,11 +1,11 @@
+ {
+   "schema_version": 1,
+-  "revision": 10,
++  "revision": 11,
+   "as_of": "2026-12-20",
+-  "updated_at": "2026-12-20T10:29:27.402Z",
++  "updated_at": "2026-12-20T10:55:37.844024Z",
+   "project_id": "3dbuild",
+-  "current_phase": "A2-0",
+-  "current_milestone": "AM2-0",
++  "current_phase": "A3-AS",
++  "current_milestone": "AM3-AS",
+   "task_status": {
+     "R0-1": "completed",
+     "R0-2": "completed",
+@@ -48,7 +48,12 @@
+     "A2-0-3": "completed",
+     "A2-0-4": "completed",
+     "A2-0-5": "completed",
+-    "A2-0-6": "completed"
++    "A2-0-6": "completed",
++    "A3-AS-1": "completed",
++    "A3-AS-2": "completed",
++    "A3-AS-3": "completed",
++    "A3-AS-4": "completed",
++    "A3-AS-5": "completed"
+   },
+   "task_evidence": {
+     "R0-1": [
+@@ -133,14 +138,34 @@
+       "mbp/test/03_legacy_adapter.test.mjs",
+       "mbp/test/09_sharded_storage.test.mjs",
+       "mbp/bench/results/fbench-a2-0-2026-12-20.json"
++    ],
++    "A3-AS-1": [
++      "交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md",
++      "交接包/docs/A3_assessment_2026-12-20/evidence/b1_baseline_facts.json",
++      "交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json"
++    ],
++    "A3-AS-2": [
++      "交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md"
++    ],
++    "A3-AS-3": [
++      "交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md"
++    ],
++    "A3-AS-4": [
++      "交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md"
++    ],
++    "A3-AS-5": [
++      "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md",
++      "交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md",
++      "交接包/docs/A3_assessment_2026-12-20/README.md"
+     ]
+   },
+-  "technical_state": "2026-12-20 晚 A2-0 已发布：round 3DBUILD-20261220-04（delivery，固定 commit 4ee5ff9，base 77157a6），publication 7e7e47e（handoff 分支，51/51 files verified），HARNESS_REPORTED。59/59 tests PASS；sharded 16-bucket；小改写 65,243B（A1 760,591）；propose 61.665ms（A1 111.974）；commit 112.134ms（A1 190.268）；QueryIndex load 29.853ms（A1 26.073，未改善）；旧 A1 revision 不变；F-05..F-08 addressed。A2-1/A2-2 仍未启动。Remaining: QueryIndex 回退、commit 全量 validate/hash、无 shard GC、同 revision 外改 cache blind spot、UNRESOLVED 无自动解决、无 power-loss/multi-host。",
++  "technical_state": "2026-12-20 晚 A2-0 已发布：round 3DBUILD-20261220-04（delivery，固定 commit 4ee5ff9，base 77157a6），publication 7e7e47e（handoff 分支，51/51 files verified），HARNESS_REPORTED。59/59 tests PASS；sharded 16-bucket；小改写 65,243B（A1 760,591）；propose 61.665ms（A1 111.974）；commit 112.134ms（A1 190.268）；QueryIndex load 29.853ms（A1 26.073，未改善）；旧 A1 revision 不变；F-05..F-08 addressed。A2-1/A2-2 仍未启动。Remaining: QueryIndex 回退、commit 全量 validate/hash、无 shard GC、同 revision 外改 cache blind spot、UNRESOLVED 无自动解决、无 power-loss/multi-host。 2026-12-20 A3 Assessment（仅评估，未改产品代码）：B1 1F 146.01m²（2×58.72+28.57，宽×深；__corr.面积是走廊别用）；39 件引擎陈设；1 个南门 1.8×2.2m；现 audit 5低；无 wall/slab/colum/beam；无结构字段；旧文件声明不作施工依据。关键缺口：zone/program/constraint/metrics/动线校验未实现，48/51 空间无 功能。工具只读官方资料未跑。建议 CONDITIONAL GO → 仅 A3-1S B1 1F 垂直切片；A2-1/A2-2/A3 实施未授权。A2-0 59/59 重跑通过，旧 JSON sha 未变。",
+   "plan_changes": [
+     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
+     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
+     "2026-12-20 A2-0：新增 A2-0 阶段/AM2-0 里程碑与 A2-0-1…A2-0-6 六个任务（依赖/验收见 plan）；A2-1..A2-6 保持 not_started。H-09 = Human 接受 A1 PASS_WITH_FINDINGS 并批准 H-08 仅限 A2-0（confirmed）；移除 H-08 open。",
+-    "2026-12-20 晚 A2-0：6 个任务 completed（evidence 见 task_evidence）；F-05..F-08 状态 open→addressed；current_phase A2-0 / AM2-0。"
++    "2026-12-20 晚 A2-0：6 个任务 completed（evidence 见 task_evidence）；F-05..F-08 状态 open→addressed；current_phase A2-0 / AM2-0。",
++    "2026-12-20 A3 Assessment：新增阶段 A3-AS / 里程碑 AM3-AS 与 A3-AS-1..5（5 任务 completed）；未启动任何 A2-1/A2-2 或 A3 实施。"
+   ],
+   "risks": [
+     "无 CI / 无 tag（P1-1）",
+@@ -165,7 +190,13 @@
+     "A2-0 未解决：commit 仍全量 validate/hash（112ms 中值）；无增量验证/无 shard GC",
+     "A2-0 未解决：同 revision 下外部直接篡改 shard 时同进程 cache 可能暂时掩盖，verify 可检出",
+     "A2-0 未解决：SIGKILL/EFBIG 已测，但无断电/整盘满/多 host；UNRESOLVED 无自动解决命令",
+-    "A2-0 未解决：无真实身份认证；A2-1/A2-2 未授权未做"
++    "A2-0 未解决：无真实身份认证；A2-1/A2-2 未授权未做",
++    "A3 发现：__corr.面积 是所有空间共享的走廊矩形，不是房间面积（B1 1F 全部 28.566；正确 58.72/28.57/58.72）；必须用宽×深。",
++    "A3 发现：Vena MBP 无 wall/slab/column/beam、无结构字段（旧文件“不作为施工或下料依据”）；不能做结构/合规/施工。",
++    "A3 发现：当前无 zone/program/capacity/constraint 求值；48/51 空间无 功能；3 个必选功能/动线/净宽/比较/重算未实现。",
++    "A3 发现：只有家具/软装价格（B1 1F 19,480–54,900），无装修人工/辅材/机电/拆除单价；预算 B 未提供。",
++    "A3 发现：照片/旧 DWG 不在 repo/MBP 且未标定；源视频未找到；只能当参考，不能测量。",
++    "A3 发现：A0 的 Manifold/Blender/OCCT/Ifc 仍是候选，未在本轮实测；当前不应启动 MCP/几何。"
+   ],
+   "blockers": [],
+   "open_decision_ids": [
+@@ -179,15 +210,14 @@
+     "Q-03",
+     "Q-04"
+   ],
+-  "next_action": "等待 ChatGPT 独立审查 A2-0（round 3DBUILD-20261220-04，固定 commit 4ee5ff9，publication 7e7e47e，51/51 files verified，HARNESS_REPORTED）；请 Human 决定是否接受 A2-0 及另行授权 A2-1/A2-2。未授权 A2-1/A2-2，不启动。",
++  "next_action": "等待 ChatGPT 独立审查 A3 Assessment（round 3DBUILD-20261220-05）；请 Human 决定是否接受 A3 评估结论与是否另行授权有界的 A3-1S（B1 1F vertical slice）。A2-1/A2-2/A3 实施未授权，不启动。",
+   "last_change": {
+-    "at": "2026-12-20T10:29:27.402Z",
++    "at": "2026-12-20T10:55:37.844024Z",
+     "by": "agent",
+-    "source": "workbench_handoff_publish publication 7e7e47e（51/51 文件回读验证）；2026-12-20 A2-0",
++    "source": "2026-12-20 A3 Assessment（assessment only；文档/状态更新）",
+     "evidence_refs": [
+-      "handoff/current.md",
+-      "state/rounds/3DBUILD-20261220-04.json",
+-      "mbp/docs/A2-0_IMPLEMENTATION_REPORT.md"
++      "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md",
++      "state/plan.json"
+     ]
+   }
+ }
+diff --git a/state/decisions.jsonl b/state/decisions.jsonl
+index 7cd2104..bb31660 100644
+--- a/state/decisions.jsonl
++++ b/state/decisions.jsonl
+@@ -17,3 +17,4 @@
+ {"id": "H-07", "title": "Human 批准 A1 限时试点（A1-1…A1-5）", "decision": "批准依据：Human 明确批准 ChatGPT 独立审查后收窄的 A1 试点范围；只授权 A1，2–4 周，不授权 A2+。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A1 正式启动指令」", "recorded_at": "2026-12-20"}
+ {"id": "H-08", "title": "是否在 ChatGPT 审查 A1 后授权 A2？", "decision": "待定：A1 已完成并 HARNESS_REPORTED，等待独立审查；A2 需 Human 另行授权。建议先修性能/分片增量，再考虑 MCP/几何。", "status": "pending", "source": "A1 报告 §10 / 08_ROADMAP H3 进入条件", "recorded_at": "2026-12-20"}
+ {"id": "H-09", "title": "Human 接受 A1（PASS_WITH_FINDINGS）并批准 H-08 仅限 A2-0", "decision": "仅启动 A2-0：MBP 内核强化（增量存储、缓存/局部加载、事务恢复、F-05 canonicalization、F-08 validator、真实维纳回归、Benchmark）。不授权 A2-1/MCP、A2-2 几何、viewer、生产迁移、469 dirty 治理。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A2-0 正式启动指令｜H-08 已批准」", "recorded_at": "2026-12-20"}
++{"id": "H-10", "title": "Human 接受 A2-0 基线并授权 A3 Assessment（仅评估）", "decision": "Human 在 2026-12-20 A3 指令中确认接受 A0/A1/A2-0 基线；仅授权 A3 Assessment（assessment only）：不改产品代码，不启动 A2-1 Agent API/MCP，不启动 A2-2 几何，不启动 viewer/furnish/工程模块开发，不改旧 JSON/469 dirty。", "status": "confirmed", "source": "用户 2026-12-20「MAIBuild A3 — 首个端到端建筑设计场景评估指令」", "recorded_at": "2026-12-20"}
+diff --git a/state/findings.jsonl b/state/findings.jsonl
+index cfe2cff..0829b9a 100644
+--- a/state/findings.jsonl
++++ b/state/findings.jsonl
+@@ -1,4 +1,10 @@
+-{"schema_version":1,"id":"F-05","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"A1 使用 Unicode code point 排序的 canonicalization 需要跨语言规范：non-BMP 键、数字、转义、非法值、两种独立实现验证；旧 A1 revision 不得静默改变。","status":"addressed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:26:14.545Z","closure_evidence":["mbp/docs/CANONICALIZATION_SPEC.md","mbp/test/07_canonicalization.test.mjs"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:14.545Z","by":"agent-or-human","note":"A2-0-4：MBP-Canon 0.1 规范 + JS/Python 独立实现交叉验证 + non-BMP/数字/转义/非法值 tests；旧 A1 revision 保持。","evidence_refs":["mbp/docs/CANONICALIZATION_SPEC.md","mbp/test/07_canonicalization.test.mjs"]}]}
+-{"schema_version":1,"id":"F-06","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"preview 生命周期操作（approve/cancel）与 commit 锁的一致性不足：需要明确 preview 状态机、合法转换、同一 preview 的并发审批/取消/提交测试。","status":"addressed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:26:16.762Z","closure_evidence":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:16.762Z","by":"agent-or-human","note":"preview 状态机（open/approved/consumed/cancelled/expired）+ approve/cancel/commit 同锁 + 并发 approve/cancel-vs-commit/commit 测试。","evidence_refs":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs"]}]}
+-{"schema_version":1,"id":"F-07","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"revert 在 HEAD 切换之后写 event 失败，可能导致操作实际成功但调用方收到异常：需要统一 commit/revert 的结果语义与故障恢复。","status":"addressed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:26:16.770Z","closure_evidence":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/test/12_diskfull_recovery.test.mjs","mbp/test/13_unresolved.test.mjs"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:16.770Z","by":"agent-or-human","note":"journal + finalize；HEAD 切换后 commit/revert 不抛异常，返回 committed+warnings；recoverPending 幂等；kill -9/EFBIG/event-fault/UNRESOLVED 实测。","evidence_refs":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/test/12_diskfull_recovery.test.mjs","mbp/test/13_unresolved.test.mjs"]}]}
+-{"schema_version":1,"id":"F-08","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"A1 validator 是受限 JSON Schema 关键字子集实现：需要列明支持关键字，未支持关键字必须报错而非静默忽略，并评估成熟实现。","status":"addressed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:26:16.777Z","closure_evidence":["mbp/docs/VALIDATOR_SUPPORT.md","mbp/test/08_validator_keywords.test.mjs"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:16.777Z","by":"agent-or-human","note":"支持关键字清单；未知关键字硬报错；16 对正负用例；Ajv 评估未引入依赖；语义校验保留。","evidence_refs":["mbp/docs/VALIDATOR_SUPPORT.md","mbp/test/08_validator_keywords.test.mjs"]}]}
++{"schema_version":1,"id":"F-05","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"A1 使用 Unicode code point 排序的 canonicalization 需要跨语言规范：non-BMP 键、数字、转义、非法值、两种独立实现验证；旧 A1 revision 不得静默改变。","status":"closed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:55:41.678Z","closure_evidence":["mbp/docs/CANONICALIZATION_SPEC.md","mbp/test/07_canonicalization.test.mjs","mbp/docs/CANONICALIZATION_SPEC.md","mbp/test/07_canonicalization.test.mjs","mbp/bench/results/a2-0-tests-2026-12-20.tap"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:14.545Z","by":"agent-or-human","note":"A2-0-4：MBP-Canon 0.1 规范 + JS/Python 独立实现交叉验证 + non-BMP/数字/转义/非法值 tests；旧 A1 revision 保持。","evidence_refs":["mbp/docs/CANONICALIZATION_SPEC.md","mbp/test/07_canonicalization.test.mjs"]},{"status":"closed","at":"2026-12-20T10:55:41.678Z","by":"agent-or-human","note":"A2-0-4 addressed；Human 在 2026-12-20 A3 指令中确认接受 A2-0 基线；A2-0 59 tests pass。关闭。","evidence_refs":["mbp/docs/CANONICALIZATION_SPEC.md","mbp/test/07_canonicalization.test.mjs","mbp/bench/results/a2-0-tests-2026-12-20.tap"]}]}
++{"schema_version":1,"id":"F-06","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"preview 生命周期操作（approve/cancel）与 commit 锁的一致性不足：需要明确 preview 状态机、合法转换、同一 preview 的并发审批/取消/提交测试。","status":"closed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:55:41.687Z","closure_evidence":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/bench/results/a2-0-tests-2026-12-20.tap"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:16.762Z","by":"agent-or-human","note":"preview 状态机（open/approved/consumed/cancelled/expired）+ approve/cancel/commit 同锁 + 并发 approve/cancel-vs-commit/commit 测试。","evidence_refs":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs"]},{"status":"closed","at":"2026-12-20T10:55:41.687Z","by":"agent-or-human","note":"A2-0-3 addressed；Human 在 2026-12-20 A3 指令中确认接受 A2-0 基线；A2-0 59 tests pass。关闭。","evidence_refs":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/bench/results/a2-0-tests-2026-12-20.tap"]}]}
++{"schema_version":1,"id":"F-07","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"revert 在 HEAD 切换之后写 event 失败，可能导致操作实际成功但调用方收到异常：需要统一 commit/revert 的结果语义与故障恢复。","status":"closed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:55:41.695Z","closure_evidence":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/test/12_diskfull_recovery.test.mjs","mbp/test/13_unresolved.test.mjs","mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/test/12_diskfull_recovery.test.mjs","mbp/test/13_unresolved.test.mjs"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:16.770Z","by":"agent-or-human","note":"journal + finalize；HEAD 切换后 commit/revert 不抛异常，返回 committed+warnings；recoverPending 幂等；kill -9/EFBIG/event-fault/UNRESOLVED 实测。","evidence_refs":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/test/12_diskfull_recovery.test.mjs","mbp/test/13_unresolved.test.mjs"]},{"status":"closed","at":"2026-12-20T10:55:41.695Z","by":"agent-or-human","note":"A2-0-3 addressed（journal/recover/结果语义/故障注入）；Human 确认接受 A2-0 基线。关闭。","evidence_refs":["mbp/docs/TRANSACTION_RECOVERY.md","mbp/test/11_transaction_recovery.test.mjs","mbp/test/12_diskfull_recovery.test.mjs","mbp/test/13_unresolved.test.mjs"]}]}
++{"schema_version":1,"id":"F-08","round":"3DBUILD-20261220-03","reviewed_commit":"ad259af784a12f9bad1a724090c224b1a2a5a4d3","review_id":"human-transcribed-2026-12-20","severity":"unclassified","summary":"A1 validator 是受限 JSON Schema 关键字子集实现：需要列明支持关键字，未支持关键字必须报错而非静默忽略，并评估成熟实现。","status":"closed","created_at":"2026-12-20T10:20:45.191948Z","updated_at":"2026-12-20T10:55:41.703Z","closure_evidence":["mbp/docs/VALIDATOR_SUPPORT.md","mbp/test/08_validator_keywords.test.mjs","mbp/docs/VALIDATOR_SUPPORT.md","mbp/test/08_validator_keywords.test.mjs","mbp/bench/results/a2-0-tests-2026-12-20.tap"],"history":[{"status":"open","at":"2026-12-20T10:20:45.191948Z","by":"Human-provided A1 review summary (no raw review text in state)"},{"status":"addressed","at":"2026-12-20T10:26:16.777Z","by":"agent-or-human","note":"支持关键字清单；未知关键字硬报错；16 对正负用例；Ajv 评估未引入依赖；语义校验保留。","evidence_refs":["mbp/docs/VALIDATOR_SUPPORT.md","mbp/test/08_validator_keywords.test.mjs"]},{"status":"closed","at":"2026-12-20T10:55:41.703Z","by":"agent-or-human","note":"A2-0-5 addressed；Human 在 2026-12-20 A3 指令中确认接受 A2-0 基线；59 tests pass。关闭。","evidence_refs":["mbp/docs/VALIDATOR_SUPPORT.md","mbp/test/08_validator_keywords.test.mjs","mbp/bench/results/a2-0-tests-2026-12-20.tap"]}]}
++{"schema_version":1,"id":"A3-F-01","round":"3DBUILD-20261220-05","reviewed_commit":"6ead8b8d9cf4c1200240d7204628171809d24ffb","review_id":"a3-assessment-evidence-2026-12-20","severity":"unclassified","summary":"A3 assessment：__corr.面积 是走廊矩形而非房间面积（B1 1F 全部 28.566，正确应为 58.72/28.57/58.72）；任何量算/验收必须用 width×depth。","status":"open","created_at":"2026-12-20T10:55:37.844024Z","updated_at":"2026-12-20T10:55:37.844024Z","closure_evidence":["交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md","交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md"],"history":[{"status":"open","at":"2026-12-20T10:55:37.844024Z","by":"A3 assessment evidence (self-identified open issue; not ChatGPT review)"}]}
++{"schema_version":1,"id":"A3-F-02","round":"3DBUILD-20261220-05","reviewed_commit":"6ead8b8d9cf4c1200240d7204628171809d24ffb","review_id":"a3-assessment-evidence-2026-12-20","severity":"unclassified","summary":"A3 assessment：Vena 无 wall/slab/column/beam 与 结构 字段；旧说明“不作为施工或下料依据”；不能做结构/合规/施工图判断。","status":"open","created_at":"2026-12-20T10:55:37.844024Z","updated_at":"2026-12-20T10:55:37.844024Z","closure_evidence":["交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md","交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md"],"history":[{"status":"open","at":"2026-12-20T10:55:37.844024Z","by":"A3 assessment evidence (self-identified open issue; not ChatGPT review)"}]}
++{"schema_version":1,"id":"A3-F-03","round":"3DBUILD-20261220-05","reviewed_commit":"6ead8b8d9cf4c1200240d7204628171809d24ffb","review_id":"a3-assessment-evidence-2026-12-20","severity":"unclassified","summary":"A3 assessment：MBP 无 zone/program/capacity/constraint 求值；48/51 空间无 功能；B1 1F 场景所需 3 功能/动线/净宽/比较/重算尚未实现。","status":"open","created_at":"2026-12-20T10:55:37.844024Z","updated_at":"2026-12-20T10:55:37.844024Z","closure_evidence":["交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md","交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md"],"history":[{"status":"open","at":"2026-12-20T10:55:37.844024Z","by":"A3 assessment evidence (self-identified open issue; not ChatGPT review)"}]}
++{"schema_version":1,"id":"A3-F-04","round":"3DBUILD-20261220-05","reviewed_commit":"6ead8b8d9cf4c1200240d7204628171809d24ffb","review_id":"a3-assessment-evidence-2026-12-20","severity":"unclassified","summary":"A3 assessment：仅有家具/软装价格（B1 1F 19,480–54,900）；无装修人工/辅材/机电/拆除单价，预算 B 未提供；不能报装修总价或验收预算。","status":"open","created_at":"2026-12-20T10:55:37.844024Z","updated_at":"2026-12-20T10:55:37.844024Z","closure_evidence":["交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md","交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json"],"history":[{"status":"open","at":"2026-12-20T10:55:37.844024Z","by":"A3 assessment evidence (self-identified open issue; not ChatGPT review)"}]}
++{"schema_version":1,"id":"A3-F-05","round":"3DBUILD-20261220-05","reviewed_commit":"6ead8b8d9cf4c1200240d7204628171809d24ffb","review_id":"a3-assessment-evidence-2026-12-20","severity":"unclassified","summary":"A3 assessment：照片/旧 DWG 不在 repo/MBP 且未标定；源视频未找到；只能作参考，不能做测量/验收真值。","status":"open","created_at":"2026-12-20T10:55:37.844024Z","updated_at":"2026-12-20T10:55:37.844024Z","closure_evidence":["交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md","交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md"],"history":[{"status":"open","at":"2026-12-20T10:55:37.844024Z","by":"A3 assessment evidence (self-identified open issue; not ChatGPT review)"}]}
++{"schema_version":1,"id":"A3-F-06","round":"3DBUILD-20261220-05","reviewed_commit":"6ead8b8d9cf4c1200240d7204628171809d24ffb","review_id":"a3-assessment-evidence-2026-12-20","severity":"unclassified","summary":"A3 assessment：A0 的 Manifold/Blender/OCCT/IfcOpenShell 仍只是候选，未实测；当前无场景需要几何内核；MCP/几何不应先启动。","status":"open","created_at":"2026-12-20T10:55:37.844024Z","updated_at":"2026-12-20T10:55:37.844024Z","closure_evidence":["交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md","交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md"],"history":[{"status":"open","at":"2026-12-20T10:55:37.844024Z","by":"A3 assessment evidence (self-identified open issue; not ChatGPT review)"}]}
+diff --git a/state/plan.json b/state/plan.json
+index 90f3802..9d4e596 100644
+--- a/state/plan.json
++++ b/state/plan.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 5,
+-  "updated_at": "2026-12-20T10:26:22.075458Z",
+-  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1 已交付；A2-0（仅 MBP 内核强化）完成并 HARNESS_REPORTED 待审；A2-1/A2-2 未授权。",
++  "revision": 6,
++  "updated_at": "2026-12-20T10:55:37.844024Z",
++  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0 已被 Human 接受；2026-12-20 Human 授权 A3 Assessment（仅评估）。A2-1/A2-2/A3 实施均未授权。评估建议 CONDITIONAL GO 至有界 A3-1S，等 Human 决策。",
+   "phases": [
+     {
+       "id": "R0",
+@@ -63,6 +63,11 @@
+       "id": "A2-0",
+       "title": "A2-0 · MBP 内核强化（2026-12-20 Human 批准）",
+       "detail": "仅 MBP 内核强化：增量存储、状态缓存/局部加载、事务一致性与恢复、F-05 跨语言 canonicalization、F-08 validator、维纳真实数据回归、Benchmark。不授权 A2-1/A2-2。"
++    },
++    {
++      "id": "A3-AS",
++      "title": "A3 Assessment · 首个端到端建筑设计场景评估（2026-12-20，assessment only）",
++      "detail": "只读评估 + 文档：B1 1F 场景定义、AI 能力依赖图、外部工具与许可评估、下一阶段路线与决策建议。不修改产品代码，不启动 A2-1/A2-2/A3 实施。"
+     }
+   ],
+   "milestones": [
+@@ -130,6 +135,11 @@
+       "id": "AM2-0",
+       "title": "AM2-0 · A2-0 内核强化验收（shard/cache/recovery/F-05/F-08）",
+       "phase": "A2-0"
++    },
++    {
++      "id": "AM3-AS",
++      "title": "AM3-AS · A3 Assessment 验收（场景/能力/工具/路线/报告）",
++      "phase": "A3-AS"
+     }
+   ],
+   "tasks": [
+@@ -464,6 +474,59 @@
+       ],
+       "acceptance": "1583/1657/2；703 重复 legacy id；15 未匹配 opening；legacy.path/legacyId/sourceHash/pathToIdDigest；旧 A1 revision；分片完整性；编辑/移动/关系/revert。不修歧义。",
+       "status": "planned"
++    },
++    {
++      "id": "A3-AS-1",
++      "title": "A3-AS-1 · 首个端到端场景定义 + 验收标准",
++      "milestone": "AM3-AS",
++      "depends_on": [],
++      "acceptance": "B1 一层 146.01 m² 雨林主题亲子体验+轻食+文创零售概念设计；用户输入/初始状态/工作/工具/交付/人工节点/AC/失败边界；不虚构现有条件。交付 A3_SCENARIO.md。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-AS-2",
++      "title": "A3-AS-2 · AI/能力依赖图",
++      "milestone": "AM3-AS",
++      "depends_on": [
++        "A3-AS-1"
++      ],
++      "acceptance": "MBP/感知/领域操作/几何/设计/工程能力逐项现状→缺口；必要/可组合/暂不需要；AI 直接操控的最小契约。交付 A3_CAPABILITY_MAP.md。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-AS-3",
++      "title": "A3-AS-3 · 外部工具比较与许可评估",
++      "milestone": "AM3-AS",
++      "depends_on": [
++        "A3-AS-1"
++      ],
++      "acceptance": "几何/BIM/渲染/查看/图纸分开；官方来源+日期；自研 vs 外部；Blender/Manifold/OCCT/IfcOpenShell/three.js 等；许可风险；未验证明确。交付 A3_TOOL_EVALUATION.md。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-AS-4",
++      "title": "A3-AS-4 · 下一轮路线/依赖/优先级/暂缓/前置条件",
++      "milestone": "AM3-AS",
++      "depends_on": [
++        "A3-AS-1",
++        "A3-AS-2",
++        "A3-AS-3"
++      ],
++      "acceptance": "CONDITIONAL GO；A3-1S 垂直切片范围；P0/P1/P2；AC/exit gate；Human 决策。交付 A3_ROADMAP.md。",
++      "status": "planned"
++    },
++    {
++      "id": "A3-AS-5",
++      "title": "A3-AS-5 · 综合评估报告 + Workbench 交付",
++      "milestone": "AM3-AS",
++      "depends_on": [
++        "A3-AS-1",
++        "A3-AS-2",
++        "A3-AS-3",
++        "A3-AS-4"
++      ],
++      "acceptance": "A3_ASSESSMENT_REPORT + A3_EVIDENCE + docs index；plan/current/findings/round 05；publication 与 SHA-256 验证；HARNESS_REPORTED（不得设置 review/accepted）。",
++      "status": "planned"
+     }
+   ]
+ }
+diff --git a/交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md b/交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md
+new file mode 100644
+index 0000000..4fa66d2
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md
+@@ -0,0 +1,159 @@
++# A3_ASSESSMENT_REPORT — MAIBuild 首个端到端建筑设计场景评估
++
++> Round `3DBUILD-20261220-05` · 类型 **assessment** · 2026-12-20
++> 授权：AUTHORIZED — ASSESSMENT ONLY。**没有改 MAIBuild 产品代码，没有启动 A2-1 MCP、A2-2 几何、viewer、furnish、工程模块。**
++> 前置：`A3_SCENARIO.md` / `A3_CAPABILITY_MAP.md` / `A3_TOOL_EVALUATION.md` / `A3_ROADMAP.md`；证据：`evidence/`、`A3_EVIDENCE.md`。
++> 最终状态：**HARNESS_REPORTED**。未设置 CHATGPT_REVIEWED / HUMAN_ACCEPTED。
++
++## 0. 一句话结论
++
++**CONDITIONAL GO —— 只建议进入一个有界的 A3-1S「B1 一层 146 m² 雨林主题亲子体验 + 轻食 + 文创零售」概念设计垂直切片**；
++不建议现在开全 A3、MCP 或几何内核。最先要补的不是 3D 内核，而是 **zone/program/constraint/metrics 的领域语义、确定性测量/动线检查、可回滚的陈设变更和可信数量/成本口径**。
++条件见 `A3_ROADMAP.md §2` 与本文 §9。
++
++## 1. 状态恢复（实际核验，不依赖指令摘要）
++
++| 项 | 实查值 |
++|---|---|
++| GitHub main / handoff | `6ead8b8…` / `7e7e47e…`（2026-12-20 API） |
++| 本地 HEAD / branch | `6ead8b8` / `master`；469 dirty 未动 |
++| A2-0 固定交付 | `4ee5ff9ade69f1746e06a09ca9a3f42265369c5f`（base `77157a6`），publication `7e7e47e…`，round `3DBUILD-20261220-04`，51/51 files verified |
++| Workbench snapshot（本轮开始时） | current r10、plan r5；current_phase 仍是 **A2-0**，next action = 等 ChatGPT 独立审查 A2-0 |
++| A2-0 验收 | 用户本轮指令说 Human 已接受；**state/reviews 中没有新的 A2-0 ChatGPT review 文本**。本轮把 Human 确认作为决策来源记录，不算我设置 review/accepted 状态 |
++| A1 / A0 | A1 round 03 已接受；F-05..F-08 在 A2-0 addressed，本轮按 Human 确认 **closed**（closure evidence 写入）；A0 为规划基线；本轮新增 A3-F-01..06 **open** |
++| A2-0 测试 | 在 worktree 重跑 **59 tests / 59 pass / 0 fail**（与 A2 发布一致） |
++| 旧维纳 JSON | sha256 `69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566`，本轮未写 |
++| 旧 A1 revision | `rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2`（A2-0 仍一致） |
++| A2-0 限制 | **仍存在**：全量 validate/hash、QueryIndex 首载 29.85ms vs 26.07ms、无 shard GC、同 revision 外改 cache 盲区、无断电/多 host 实测等；本轮没有“修掉”它们 |
++
++**隔离**：本轮在 `/Users/wang/projects/maibuild-a3-assessment`（branch `a3-assessment`，base `6ead8b8`）写文档；原工作区 469 dirty、旧 JSON、生产数据未动。产品代码零 diff。
++
++## 2. 方法、证据与边界
++
++实查（本轮，2026-12-20）：
++- 读 Workbench L1/L2/L3/plan/current/findings；读 GitHub API 的 main/handoff/commit 状态。
++- 读 `交接包/维纳乐园_园区规格.json`（原规格）→ 计算面积/数量/空间/门窗；用旧 `tools/schedule.mjs`、`tools/audit.mjs` 只读跑一次到 `/tmp`（不改原文件）。
++- 用当前 A2-0 CLI 重新导入到 `/tmp/vena-a3.mbp`，读 manifest/60 秒内查询 B1 一层，确认 MBP 表示与数字；`59/59` 重跑。
++- 检查本机旧 v10 handoff 的 12 张 JPG、1 个 DWG、旧 `视频核对结论.md`；确认源 113.7s 视频文件本机搜索未找到。
++- 工具评估来自官方主页/文档/GitHub API（2026-12-20），未安装、未跑任何第三方工具。
++
++**未做/不足**：没有对实际园区踏勘；没有验证旧照片/旧 DWG 的坐标、日期和内容；没有真实改造规范/预算；没有跑 Blender/Manifold/OCCT/IfcOpenShell；没有实现 zone/动线等任何功能。**所有“需要实现”的验收在 §8 中明确未验证，不冒充通过。**
++
++## 3. 八个必须回答的问题（结论）
++
++### Q1. 首个真实建筑设计任务究竟是什么？
++
++**B1 栋一层（146.01 m²）雨林主题亲子自然体验 + 轻食 + 文创零售概念设计**：在固定 MBP revision 上，从一份 brief 产出两套可比较、可回滚的布局方案、面积/容量/动线检查、家具软装数量与估价、预览和未决清单。**不拆改墙体、不新开窗、不做施工图/合规/精确造价。**
++（完整 brief、输入/初始状态、交付、审核节点、失败边界：`A3_SCENARIO.md`。）
++
++### Q2. 最小可行端到端能力是什么？
++
++一条 9 步链：`read/query → brief 结构化 → zone/program 分配 → 批量陈设 MOP → 确定性几何/动线校验 → 两方案比较 → 数量/成本口径 → 预览 → 审批/提交/回滚`。
++最小**具体**成果：**B1 1F、3 个必选功能、2 个方案、3 个空间、39 件既有陈设**；交付人可核对、机器可复算。任何一环靠“截图看起来不错”都不算通过。
++
++### Q3. AI 如何直接操控专业工具？
++
++AI 不模拟鼠标/不点 UI。它拿到有版本的项目上下文和查询结果，输出**结构化操作意图**（zone 分配、陈设移动、约束），由确定性工具计算/验证，经 MBP `propose → preview → validate → commit/revert` 产生可审计的 revision、changeSet、previewDigest、warnings；Human 在 brief、方案选择、终审三个节点介入。
++**关键**：LLM 只做理解和候选；所有面积、容量、净宽、数量、价格都由工具重算。MCP/HTTP API 目前不做——先证明操作词表和领域校验器；否则只是空壳协议。
++
++### Q4. MAIBuild 哪些能力必须自己掌握？
++
++**必须自研**：MBP 唯一语义来源、项目/关系/单位/版本/来源；设计领域模型 `ProgramRequirement / zone / constraint / metric`；可回滚的变更/审批/比较；空间/面积/边界/重叠/净宽/可达性检查；数量和口径；方案与审计记录；来源和不确定性表达。
++不重复造：**几何内核（B-Rep/布尔）、渲染器、LLM/图像模型、IFC 标准实现、CAD 格式解析**。
++
++### Q5. 哪些能力应该调用外部工具？
++
++- **已有 viewer（three.js）** 做交互查看/固定机位预览——保留、不重写、不做业务状态中心。
++- 未来出现真实几何需求才比较 **Manifold**（mesh 布尔，快、小、Apache-2.0）与 **OCCT**（精确 B-Rep，LGPL），当前 **都不选**。
++- 未来要 IFC/图纸：**IfcOpenShell**（LGPL-3.0）或 Bonsai（Blender）做外部适配；IFC 不能变内部 truth；本轮不用。
++- Blender：仅候选离线渲染/复杂几何 worker；GPL-3.0 合规需专业审查，不当底层产品逻辑。
++- CAD：旧 v10 的 DWG 未注册、未验证；未来用 ezdxf（DXF, MIT）或 LibreDWG/ODA，但先解决坐标/单位/ID/provenance；首场景不用。
++- VLM/LLM/图片：只做理解/候选；不能做测量真值。
++
++### Q6. 当前技术路线中哪些选择需要推翻或调整？
++
++**保留**：MBP 为唯一事实；MOP 变更/审批/回滚；three.js 只做 view；不把外部数据格式/Blender 当底层；A2-0 已接受语义不变。
++**要调整的排序**：
++1. **A2-1 MCP 不能先上**。领域操作（zone/program/约束/校验）还没有语义，先做 A3-1S vertical slice；API/MCP 后置。
++2. **A2-2 几何内核不是下一件事**。B1 1F 概念设计不改墙/洞；不要因候选清单就启动 Manifold/OCCT/Blender spike。
++3. **不要直接用旧 `furnish`/`schedule` 的规则当“验收真值”**：旧规则可复用，但要适配 MBP 字段/版本；`__corr` 说明旧数据有坑。旧 schedule 等结果要重新从新 revision 算。
++4. **不能把“专业设计闭环”理解为“生成效果图”**：没有合规、工程、价格分层就不叫专业闭环。
++5. **A0 的“Manifold 首选”有条件**：仅当有真实几何需求/授权时成立，不是全局既定事实。
++6. **不能把 6–12 周 A3 全范围当已批准**：CONDITIONAL GO 只到 A3-1S。
++
++### Q7. 下一轮最值得投入的工作是什么？
++
++**A3-1S：B1 1F 场景的垂直切片**（建议 1–2 周 timebox，实际由 Human 定）。如果 Human 只批准一件：**做 `ProgramRequirement/zone/constraint/metrics` 语义 + 可解释的几何/动线检查 + 2 方案/回滚，先不要做 MCP 或几何内核。**
++优先级：P0 领域语义+检查+批量陈设；P1 适配旧 furnish_rules 的 B1 所需部分/固定 preview；P2（暂缓）MCP、几何、IFC、观众重写、施工图。
++详见 `A3_ROADMAP.md §3–5`。
++
++### Q8. 下一轮的实施边界、风险和验收条件是什么？
++
++- **边界**：仅 B1 1F 概念设计；不动结构/外墙/窗；不做施工图/合规/精确造价；不涉 A2-1/A2-2；只在隔离副本；不触碰 469 dirty/旧 JSON/生产。
++- **风险**：`__corr` 面积误用（高危）、照片推定数据当施工真值、无结构/机电/法规资料、成本只有家具库、旧规则/旧 JSON 与 MBP 漂移、假设变事实、动线检查被误称法规合规、范围蔓延、GPL/LGPL。
++- **验收**：AC-01..12；只有 AC-01 本轮已实查，AC-10 由 A2-0 已有测试间接支持；其余待 A3-1S 做后逐条 pass/fail/unknown。Exit gate 见 `A3_ROADMAP §7`。不满足时停止/不扩大。
++- 条件前置（8条）见 `A3_ROADMAP §2`。
++
++## 4. 关键发现（证据化）
++
++| # | 发现 | 证据/影响 |
++|---|---|---|
++| K-01 | B1 1F：2×58.72 m² 房间 + 28.57 m² 走廊 = **146.01 m²**；39 件全是引擎陈设；南立面 1 个 1.8×2.2m 玻璃双扇门 | `evidence/b1_baseline_facts.json`，`05-造价汇总.csv`，原规格 |
++| K-02 | **`__corr.面积` 是走廊矩形，不是各房间面积**；B1 1F 所有空间都写 28.566 | `furnish_engine.mjs:1297`；旧 schedule 用 width×depth；如果 AI 直接读 `__corr` 会错 2 倍 |
++| K-03 | 当前 MBP domain 没有 `zone/program/capacity`；`constraint` 空、无领域求值器；Vena 48/51 空间无 `功能` | `state`/MBP import 实查；`A3_CAPABILITY_MAP` |
++| K-04 | Vena MBP `wall/slab/column/beam` 实体数 0；原规格没有 `结构` 字段 | 禁止把拆墙/承重/新开窗方案交给本数据评估 |
++| K-05 | 现陈设价 19,480–54,900 元只是 `asset_registry` 对旧摆件的 low-high；**无装修人工/辅材/机电/拆除单价** | `evidence/b1_audit_cost.json`；不能报施工/装修总价 |
++| K-06 | B1 1F 旧 audit 5 条低（2 条走道只剩 0.02m、2 条邻接重叠、1 条窗墙比 9%）；全园 92 条低、0 高/中 | `/tmp` 本轮 audit；是启发式，不是法规合规 |
++| K-07 | 旧 v10 目录有 12 JPG、1 个 36KB DWG；**不在 Git repo/未入 MBP**；113.7s 视频源文件本机未找到；旧说明也把照片当“推理参考”而不是测量真值 | `旧 v10 先读我`、`视频核对结论.md`；现 MBP `assets` 只有 2 个裸 blob，无 name/mediaType |
++| K-08 | 旧规格明确 `照片推定第九版…不作为施工或下料依据`；源数据是 CAD 总平面+用户确认+照片推定 | `文件说明`；所以严格区分概念设计 vs 施工/合规 |
++| K-09 | A2-0 59 tests pass/59；性能与 A2 已发布一致；A2 的已知限制仍未解决 | `evidence/a3_baseline_tests.tap`, A2 reports |
++| K-10 | 旧 A0 的 Manifold/Blender 等只是候选，不是已测结论；本轮只有官方文档验证，无实测 | `A3_TOOL_EVALUATION`；不得写成“测试通过” |
++
++## 5. 主要风险 / 未解决问题
++
++> Workbench `state/findings.jsonl`：F-05..F-08 已按 Human 确认关闭；**新增 A3-F-01..06 共 6 条 open**（数据/语义/成本/媒体/候选工具）。原文见该 ledger。
++
++1. **数据精度风险**：照片推定 + 未实测；不能做施工图、结构、合规、预算承诺。
++2. **语义误用风险**：`__corr.面积` 陷阱；`功能` 多数缺失；`门洞`只是 room 字段，无清楚的几何/关系。
++3. **能力缺口**：zone/program/约束/动线/容量/比较/重算无现成实现；只做 assessment 不补代码。
++4. **成本可信度**：只有家具/软装价，无施工工程量清单/人工/辅材/设备/税费；B 未知。
++5. **多模态输入未验证**：照片/DWG/视频未纳入仓库、未标定、无 ID/坐标绑定；不能用于测量或验收。
++6. **视觉替代正确性**：任何 viewer 预览/图片/风格评价都不能证明几何/工程正确。
++7. **范围/授权风险**：A3 只允许 assessment；推荐的条件必须获批才能开发。
++8. **既有 A2 风险继续存在**：QueryIndex 首载回退、全量校验、无 GC、cache 外改盲区、无极端断电/多 host。
++9. **许可证风险**：Blender GPL；OCCT/IfcOpenShell LGPL；本轮不引入；未来需法务/许可评审。
++10. **实际商业/运营目标未确认**：品牌、预算、营业人数、目标容量都是假设；必须由 Human 确认。
++
++## 6. 本轮 vs 上一轮（没有做的事）
++
++- 没有修改文件除了 docs/state；没有产品代码 diff；`git diff 6ead8b8 -- mbp` 为空（发布前检查）。
++- 没有执行 A2-1 Agent API/MCP；没有 A2-2 geometry；没有 viewer 重写；没有依赖安装。
++- 没有修改维纳 JSON、未清理 469 dirty、未迁生产数据。
++- 没有把任何未实现验收写成通过。
++
++## 7. 这份评估的边界（自我限制）
++
++- 场景选择是建议，不是 Human 已批准的设计任务；没有经过业主访谈。
++- 旧数据/照片的可用性只做了文件名/文档级核实，未做图像内容或测量认证。
++- 工具评估只读官方/仓库资料，未安装、未性能实测；许可证摘要不构成法律意见。
++- `A3_SCENARIO.md` 中的容量阈值/风格/brief 全是 PROPOSED；B 预算数未给。
++- AC-02、03–09、11–12 需在获授权的 A3-1S 中实施和测量；本轮未通过它们。
++
++## 8. 明确建议（给 ChatGPT/Human）
++
++**建议：CONDITIONAL GO。**
++
++- 建议 Human 考虑批准 **A3-1S（只 B1 1F 垂直切片）**，并接受 `A3_ROADMAP §2` 的 8 项前置条件。
++- **不**建议启动：A2-1 MCP/Agent API、A2-2 Manifold/OCCT/Blender/IfcOpenShell、viewer 重写、生产迁移、469 dirty 治理、全阶段 A3 扩张。
++- 若 Human 不接受前置条件/场景/brief → 不要进入实现，停在 Assessment；**NO-GO for implementation**（不等于否定评估本身）。
++- 决策清单：`A3_ROADMAP §8`。
++
++## 9. 文档/证据索引
++
++- 场景：`A3_SCENARIO.md`
++- 能力图：`A3_CAPABILITY_MAP.md`
++- 工具评估：`A3_TOOL_EVALUATION.md`
++- 路线：`A3_ROADMAP.md`
++- 证据：`A3_EVIDENCE.md`、`evidence/b1_baseline_facts.json`、`evidence/b1_audit_cost.json`、`evidence/a3_baseline_tests.tap`
++- A2-0 报告：`mbp/docs/A2-0_IMPLEMENTATION_REPORT.md`
++- 原始旧规格：`交接包/维纳乐园_园区规格.json`（只读；sha `69c7…7566`）
+diff --git a/交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md b/交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md
+new file mode 100644
+index 0000000..4f9b286
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md
+@@ -0,0 +1,142 @@
++# A3_CAPABILITY_MAP — 从 B1 1F 场景反推能力依赖
++
++> 日期：2026-12-20 · Assessment only。场景见 `A3_SCENARIO.md`。本文件不设计完整 API，也不实施 MCP。
++> 事实基线：A2-0 fixed `4ee5ff9…`、round 04（Human 已接受，待独立 review 记录）；MBP 当前 59 tests pass；
++> Vena MBP：9 building、17 level、51 space、129 opening、1337 prop、1657 relations、2 assets；`constraint` 实体 0 个。
++
++## 1. 一句话结论
++
++**A3 首場景最缺的不是“更快的存储”，也不是“几何内核”，而是把“设计意图”变成可检验的领域操作：zone / program / capacity / 动线 / 数量与成本口径。**
++
++AI 可直接操控的前提是：每个专业工具都提供**语义化、确定性、可验证、可回滚**的操作和返回凭证；不是让 AI 学鼠标点 UI，也不是先把所有工具接到 MCP。
++
++## 2. 依赖图（A3 场景视角）
++
++```mermaid
++flowchart TD
++  U[用户 brief<br/>用途/预算/风格/边界] --> P[规划: ProgramRequirement<br/>功能/面积/容量/约束]
++  M[MBP canonical state<br/>rev + entities + relations] --> R[读取/查询<br/>building·level·space·opening·prop]
++  S[legacy rules / price registry<br/>furnish_rules / asset_registry] --> D[设计规则适配]
++  U --> R
++  R --> P
++  P --> Z[Zone / Program 分配<br/>area quota·service adjacency]
++  R --> Z
++  D --> Z
++  Z --> L[摆放/移物/改属性<br/>批量 MOP 预览]
++  L --> V[确定性验证<br/>边界·重叠·门洞净空·动线净宽·容量]
++  V --> C[方案比较 A/B<br/>面积·容量·动线·件数·成本·未决]
++  C --> H{Human 选择}
++  H --> K[preview → approve → commit]
++  K --> O[预览图/CSV/报告/回滚]
++  R --> Q[quantity<br/>面积·件数·门窗]
++  Q --> O
++  V -. 失败 .-> X[列出未满足/需授权的改进]
++  GEO[几何内核/布尔] -. 本场景不涉及 .-> L
++  IFC[IFC/施工图] -. 本场景不交付 .-> O
++```
++
++## 3. 现状 → 缺口（逐项）
++
++图例：`必需`=B1 1F 首場景必须；`可组合`=可由现有原语组合；`暂不需要`=本轮不做。
++“现 A2-0”仅指已有代码/测试已证明的能力，不把 A0 愿景算进去。
++
++| # | 能力 | 场景 | 现 A2-0 实况 | 缺口 | 应该由谁提供 |
++|---|---|---|---|---|---|
++| 1 | 项目/版本读取 | 必需 | `loadState`、manifest revision、files；cache/verify | **字段级理解层**（来源/置信度/单位）未统一 | **MAIBuild** |
++| 2 | 语义查询 | 必需 | QueryIndex 按 type/building/level/space；`get` 局部读；L0 summary | 查询粒度较粗（容量/面积汇总、任意约束查询没有） | **MAIBuild** |
++| 3 | 空间/面积量算 | 必需 | 旧 `schedule` 有 `宽×深`；MBP 空间 `attrs` 有尺寸；A3 已核 146.01m² | 需 MBP 原生 `measure`（统一口径、单位、容差），并防 `__corr` 误用 | **MAIBuild**（原生小工具） |
++| 4 | 几何边界/重叠 | 必需 | 旧 audit 有简单 AABB；MBP 有 rect/polygon geometry | 需可解释的 geometry checker（包含门洞净空）；不是法规合规几何 | **MAIBuild**（A3 范围） |
++| 5 | **zone / program 语义** | 必需 | **没有**：当前只有 `space`/`opening`/`prop`；`constraints` 为 0 | **最大缺口**：设计分区、功能、面积配额、容量、目标/约束 | **MAIBuild 原生领域模型** |
++| 6 | 设计约束/目标 | 必需 | 通用 `constraint.add` 存在但没有领域语义/求值器 | 需约束类型：面积、相邻、容量、净宽、禁放；校验器 | **MAIBuild**：能表达；计算可外部 |
++| 7 | 批量陈设/移动 | 必需 | `applyOps` 有 entity.create/update/move/delete、relation add/remove；op 数组在 1 个 preview 内；可回滚 | 缺“摆放”语义（吸附、避让、风格、固定区），需建立在通用 ops 上 | 规则/布局可外部库；**提交/权限/回滚必须 MBP** |
++| 8 | 动线/可达性 | 必需 | 旧 audit 有“动线受阻”等 12 条启发式；全局净宽 1.2m、门禁放 1.0m | 无图/栅格可达性检查、无“从入口到全部分区”的证明；旧 audit 不能当合规 | **MAIBuild** 原生路径/净宽检查（先用简单栅格/图）；可选外部算法 |
++| 9 | 方案比较 | 必需 | 可有两份 revision/预览；无结构化指标比较 | 需“方案 = 差异 + 指标表”，同口径；不是两套截图 | **MAIBuild** 记录/比较；展示可外部 |
++| 10 | 预览 | 必需 | 现有 viewer 可载入/查看/截图（不作为正式 API） | 无自动化渲染/截图协议；首切片可用人工/固定脚本 | 现有 three.js viewer 先用；不改写 |
++| 11 | 面积/数量清单 | 必需 | 旧 schedule 有 51 间 7706.61m²、类别/件数；MBP 可算 | 需对**新 revision** 从 MBP 重算，有 source ID；旧脚本当前读旧 JSON | **MAIBuild** 原生；算量规则可共享 |
++| 12 | 家具/软装成本 | 必需（有限） | `asset_registry.单价表`：现陈设 19,480–54,900（B1 1F）；只有材质价 | **无装修工程量/人工/辅材/机电单价**；不能报“装修总价” | 初期 MAIBuild 输出“家具软装估算”；装修成本需外部专业库/人工 |
++| 13 | 价格库/税率/损耗 | 必需（可后置） | 旧规则有单价，来源/日期/地区不明 | 需版本化价格表、税率、损耗、有效期；不得静默当市场价 | 后续外部数据；可先记录 source |
++| 14 | 规格正式/文字说明 | 必需 | 已有 design/评审文档能力 | 需与 revision 绑定的 `DesignBrief`/report 输出；可先用 markdown | MAIBuild 导出；LLM 写解释 |
++| 15 | 回滚/审计 | 必需 | A2-0 preview 状态机、tx journal、recovery、approval、changeset | 无“按方案比较后选择并 commit”的当前 UX/API；但底层可用 | **MAIBuild** |
++| 16 | 可重现/seed | 必需 | 规则引擎旧版已 seed/幂等（旧代码）；MBP ops deterministic | 无独立带 seed 的“布局 run”记录（旧 furnish 规则尚未迁到 MBP） | 设计工具 run manifest；MBP 记录 |
++| 17 | 材质/风格/资产库 | 必需（简版） | 旧 `furnish_rules` 4 风格/13 卡/48 尺寸；MBP 有 material 22、template 12；VIEW 可渲 | 旧规则没有与 MBP 领域/版本关联；两套数据需适配，不应改唯一事实 | 规则先适配；后续并入领域 |
++| 18 | 图片/视频/REF 理解 | 参考 | 旧目录有 12 JPG/1 DWG/视频记录，未纳入 repo/MBP；无坐标/ID 绑定 | 无多模态管线；没有图→测量的可信校准 | 外部 VLM 可读；**不得当测量真值**；先做“可引用参考层” |
++| 19 | DWG/DXF → 空间 | 不入首批 | 当前 MBP 无 CAD 解析；旧 Vena 只留了一个 36KB DWG，未注册 | 需格式/版本/坐标/单位/ID 映射；要用外部解析器 | 外部（LibreDWG/ODA/ezdxf 等）并产出 provenance |
++| 20 | GLB/OBJ/FBX 资产 | 可后置 | manifest 有 2 个 asset blob（145,940B + 2,168,324B），但无 name/media type 字段 | 资产语义/单位/坐标系/lod、归属与可渲染映射缺失 | 外部渲染/几何；MBP 管引用 |
++| 21 | 几何实体建模/布尔 | **暂不需要** | A2-0 无 wall/slab/column/beam 实体（Vena byType=0）；无布尔 | 若需要新墙/开洞才立项；需先授权/调查 | Manifold/OCCT/Blender 候选，**本轮不定案** |
++| 22 | BIM / IFC | **暂不需要** | MBP 不是 IFC；无 IfcOpenShell 集成 | 首场景不交付 IFC；等有外部验收者再评估 | IfcOpenShell/Bonsai（外部） |
++| 23 | 施工图/合规审图 | **禁止** | 无规范库、无资质、无实测 | 必须专业机构；本场景不承诺 | 外部专业 |
++| 24 | MCP/Agent API | **暂不需要** | 未实施（A2-1 未授权） | 先验证操作语义，再暴露；否则只是把空壳协议化 | 延后 |
++| 25 | 网络/多用户/权限 | **暂不需要** | 无身份认证；本地单机 | A3 首场景 local 单用户；留到平台阶段 | 延后 |
++
++## 4. “AI 直接操控专业工具”的最小模型
++
++不是让 AI 操作鼠标；是让 AI 提交**可检验的操作意图**。本场景需要的互操作契约（概念级，不是最终 API）：
++
++```
++输入 Context：project revision、relevant query、单位(m)、来源/置信度、用户 brief、规则版本
++LLM 产出 Plan：功能需求 => zone 分配 => 陈设操作 => 需要运行的检查
++确定性工具执行：measure → validate → 生成 diff/preview → 给出指标与失败原因
++Human：选方案 / 批准高风险 / 接受最终
++提交：previewId + baseRevision → commit → revision + changesetId（可 revert）
++凭证：previewDigest、校验结果、warnings、失败项、数据来源、该次操作 IDs
++```
++
++三条必须坚持的原则：
++1. **LLM 不能直接写 canonical state**：必须经 MBP 的 propose→preview→validate→commit/revert（A2-0 已有）。
++2. **数字由工具算**（面积、容量、净宽、价格、数量）；LLM 只负责选择/解释/生成方案候选。LLM 给出的数字必须可重算。
++3. **未测的就说未测**：未知尺寸/来源/法规/预算必须用 `UNKNOWN` 或 `ASSUMED`，不能补默认值后当事实。
++
++现有数据模型没有 `zone`；所以下一步若做 A3-1，首先要把 `zone/program/constraint/metrics` 作为**设计态数据**加进 MBP，而不是把设计意图塞进 prompt 或临时 JSON。
++
++## 5. 需要的操作：按优先级分级
++
++### P0 — 首个垂直切片必需（按依赖顺序）
++
++1. `project.read/query`（已有） + `measure.space`（宽×深、走廊、合计；显示单位/容差/来源）。
++2. `design.brief.interpret`（LLM）→ `ProgramRequirement` + 显式假设。
++3. `zone.create / zone.assign / zone.set_program`：把空间划/配给功能；面积配额；禁止重叠。
++4. `furniture.place/move/remove`（批量）和 `constraint.add`（容量/净宽/禁放）。
++5. `check.run`：面积配额、边界、重叠、门洞前 1m、入口→分区净宽≥1.2m；输出每条证据。
++6. `option.compare`：同指标两方案；`diff` + 指标表。
++7. `preview/render` 固定相机、输出 PNG；不需要重写 viewer。
++8. `preview→approve→commit` / `revert`（已有）。
++9. `report.export`：数字、来源、失败项、未验证项；成本仅家具/软装。
++10. 人工审核节点记录。
++
++### P1 — 可组合操作（不要先做成单独巨大服务）
++
++- 批量/规则陈设（重用 furnish_rules 旧规则），固定 seed；
++- 批量移动/删除；尺寸/面积汇总；容量统计；
++- 按 zone 引用/视图、搜索；差异检查；
++- 报告模板；固定相机截图。
++- “同空间重排”仍用 P0 ops 组成，不需要新内核。
++
++### P2 — 暂不需要 / 要等真实需求
++
++- 通用墙体/门窗/楼板建模、布尔、非矩形房间；
++- Blender 头显/渲染农场、OCCT B-Rep、IfcOpenShell IFC 导出、DWG 批量导入；
++- 人流仿真、结构/能耗/照明/消防法规；
++- 多用户、云端、MCP、外部 Agent 接入；
++- 全自动采购/下单/施工下料。
++
++## 6. 每一步的依赖与可验证性
++
++| 步骤 | 依赖 | 验证（不靠“看起来对”） |
++|---|---|---|
++| 读/量 | manifest+空间几何 | 重算 revision；146.01 m²；字段来源 |
++| 需求→program | user brief + LLM | 每条需求有结构化 ID；假设显式 |
++| zone 分配 | program/space | zone 面积≤空间面积；合计≤146.01；无重叠 |
++| 陈设 | zone/规则/资产 | 边界、重叠、门前1.0m、通道≥1.2m；无遗漏 |
++| 动线 | zone/空间门/几何 | 图连通；最小净宽≥1.2m；给出路径坐标 |
++| 数量 | final revision | 与实体计数差=0；每项有 ID |
++| 成本 | 价格表版本 | 只有能定价的项算；未定价列清单；不编装修总价 |
++| 比较 | 两方案同指标 | 同一算法；差异及权衡可读 |
++| 提交/回滚 | A2-0 MOP | preview digest/approval；revert后 hash=base；事件不重复 |
++| 报告 | 以上 | 可溯源、可重跑、未验证段写全 |
++
++## 7. 现有 A2-0 中**不能动**的边界
++
++- MBP 是唯一语义事实，外部工具（three.js、Blender、Manifold、Ifc）不能直接变唯一来源。
++- revision/part hash、logical parts、preview 状态机、journal、approval：已经接受的设计；不改其语义。
++- A2-0 剩余限制（全量验证、QueryIndex first load 回退、shard GC、断电/多 Host 未测）**仍存在**，本轮不把它们算解决。
++- A3 评估不是代码授权：不创建 zone 实体、不改 schema、不写产品代码。
+diff --git a/交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md b/交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md
+new file mode 100644
+index 0000000..f299463
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md
+@@ -0,0 +1,109 @@
++# A3_EVIDENCE — 证据、命令、来源（2026-12-20）
++
++> 所有数据来自只读检查/隔离副本；未修改旧维纳 JSON，未改产品代码。附件的路径相对于本目录。
++
++## 1. 基线与状态（实查输出摘要）
++
++```text
++main (GitHub API)     6ead8b8d9cf4c1200240d7204628171809d24ffb
++handoff (API)         7e7e47e18d3988bd7c09dd1e1fcbf0145f371bcb
++A2-0 delivery         4ee5ff9ade69f1746e06a09ca9a3f42265369c5f (base 77157a6)
++local HEAD / branch   6ead8b8d… / master
++original dirty         469
++old Vena JSON sha     69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566
++A1/A2 rev             rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2
++A3 worktree           /Users/wang/projects/maibuild-a3-assessment, branch a3-assessment, base 6ead8b8
++```
++
++- `node --test mbp/test/*.test.mjs` → **59 tests / 59 pass / 0 fail**（本轮，TAP：`evidence/a3_baseline_tests.tap`）
++- `state/findings.jsonl` 的 4 条 F-05…F-08 在 A2-0 已 addressed；本轮按 Human 确认 **closed**（closure evidence 写入）。本轮新增 A3-F-01..06 open。`state/reviews` 无新的 A2-0 ChatGPT 原文；A2-0 接受由本轮 Human 指令记录，未伪造成 review 文本。
++- A2-0 限制仍存在（详见 `mbp/docs/A2-0_IMPLEMENTATION_REPORT.md`）：QueryIndex first load 29.85ms vs A1 26.07ms、全量 validate/hash、无 shard GC、同 revision 外改 cache 盲区、无极端断电/多 host 实测。
++
++## 2. 场景事实（B1 1F）
++
++从 `交接包/维纳乐园_园区规格.json` 实查（见 `evidence/b1_baseline_facts.json`）：
++
++| 项 | 值 |
++|---|---:|
++| B1 层数 / 平面 | 4 层 / 16.4675 × 9.7978 m |
++| 1F 房间1 (`vena.space.B1.0.0`) | 15.87 × 3.70 m = **58.72 m²** |
++| 1F 走廊 (`vena.space.B1.0.1`) | 15.87 × 1.80 m = **28.57 m²** |
++| 1F 房间2 (`vena.space.B1.0.2`) | 15.87 × 3.70 m = **58.72 m²** |
++| 1F 总 | **146.01 m²**（28.57 + 2×58.72） |
++| 1F 现有摆件 | **39**（17 + 5 + 17；全部 `托管: 引擎`、`eng-` 前缀） |
++| 1F 门窗记录 | 1 个南立面「玻璃双扇门」，1.8×2.2 m，洞口底相对道路标高 0.45 m，水平定位 14.72 m，依据“用户确认”，置信度“高” |
++| 1F 独立窗 | 无（`门窗.记录` 仅上述门） |
++| 房间记录门洞字段 | 每个房间 `门洞` 0.9×2.05 m；**是属性，不是位置/实体关系** |
++| B1 1F 旧 audit | 5 条低：2 条动线受阻（仅剩 0.02m）、2 条沙发×边几邻接、1 条窗墙比 9% |
++| B1 1F 现陈设估价 | 19,480–54,900 元（low-high；仅 `asset_registry`，不含装修工程） |
++
++- 全园旧 schedule：`9 栋 · 51 间 · 7706.61 m² · 摆件 1337 件（室内 987 + 园区 350） · 33 类`；造价 96.9–256.1 万元（**仅旧摆件单价合计**）。
++- 全园 audit：`51 间 / 987 件 → 92 条（高0/中0/低92）`；规则含 动线受阻 10、窗墙比 3、相邻(设计) 79。
++- MBP 类型统计：building 9、level 17、space 51、opening 129、prop 1337、material 22、template 12、config 5、site 1；**wall/slab/column/beam = 0**；constraint records=0。
++- 全园 51 个空间里只有 3 个填了 `功能`（B 二层房间1、B1 三层房间1、D 一层房间1 都是“卧室”），**B1 1F 3 个空间都没有**。
++
++### 2.1 `__corr` 陷阱（实查）
++
++`furnish_engine.mjs` 约 1297 行：
++
++```js
++const corr = (fl['房间'] || []).find(r => r['类型'] === '走廊')
++const corrRect = corr ? rectOf(corr) : null
++;(fl['房间'] || []).forEach(r => { r.__layerCy = layerCy; r.__corr = corrRect })
++```
++
++所以 B1 1F 三个空间 `__corr.面积` 都是 28.566（走廊矩形面积），不是各自房间面积。
++旧 `tools/schedule.mjs` 使用 `w * d`；A2-0 MBP `attrs` 保留宽度/深度并跳过 `__corr` 派生字段。**验收必须用 width×depth，且提醒不要读 `__corr.面积`。**
++
++### 2.2 数据可信度与缺失（实查）
++
++- 旧文件 `文件说明.用途`：`供 AI 或建模程序完整复刻园区 3D 粗模型；不作为施工或下料依据`；版本“照片推定第九版…”。
++- 旧 v10 handoff 说“现场视频=实拍真值，旧压缩包照片仅作推理参考”；其中 `视频核对结论.md` 引用 `2611251231398083.mp4`（113.7s），**本机搜索未找到源视频文件**。
++- 旧 v10: 12 张 JPG（楼栋/场地照片、卫星图、轴测图、GCJ02截图）；根目录还有 `维纳乐园(1).dwg`（36,108B，AutoCAD 2018/19/20）— **不在 Git 仓库，未登记进 MBP，未做坐标/单位/内容验证**。
++- 旧 v10 明确“楼栋长宽高仍为旧数据推估值…待现场采集收紧”；四角 GPS 散布 3–5m。→ 不用于施工/合规/测量真值。
++- MBP manifest `assets` 只有 2 个 blob 元数据（145,940B、2,168,324B；sha），未见 name/mediaType 字段。
++
++## 3. 复现命令（本轮实际执行；不要在生产数据上操作）
++
++```bash
++cd /Users/wang/projects/maibuild-a3-assessment
++# 读取当前的 A2 基线（只读检查）
++git status --short
++node --test mbp/test/*.test.mjs                          # 59/59 pass
++# 把旧规格导入到可丢弃 MBP，不写旧 JSON
++node mbp/src/cli.mjs import-legacy 交接包/维纳乐园_园区规格.json /tmp/vena-a3.mbp --report /tmp/vena-a3-report.json
++node mbp/src/cli.mjs query /tmp/vena-a3.mbp --type space --building B1 --level vena.level.B1.0 --limit 20 --fields id,ref,name,attrs
++# 旧工具的只读输出 — 本轮输出到 /tmp，不写仓库
++node 交接包/tools/schedule.mjs 交接包/维纳乐园_园区规格.json --out /tmp/a3_schedule
++node 交接包/tools/audit.mjs 交接包/维纳乐园_园区规格.json --out /tmp/a3_audit
++# 面积/审计小计来自上面的 CSV；已保存到 evidence/b1_*.json
++```
++
++`a3_baseline_tests.tap` 是 `node --test` 的原输出（59 pass / 0 fail）。
++`b1_baseline_facts.json` 由旧规格的 B1 1F 直接抽取（含 width/depth 面积、props 类型、门窗、文件声明）。
++`b1_audit_cost.json` 是从旧 audit/schedule CSV 过滤 B1 1F 的摘录（非修改产物）。
++
++## 4. 工具评估来源（访问日期 2026-12-20）
++
++| 来源 | URL | 本轮读到的事实 |
++|---|---|---|
++| IfcOpenShell 官网 | https://ifcopenshell.org/ | 0.9.1；IFC2X3/4/4X3；Python/C++/TS；几何/2D drawings/高等级 API |
++| IfcOpenShell docs | https://docs.ifcopenshell.org/ifcopenshell.html | Python/C++/TS API、几何、验证等文档索引 |
++| Bonsai docs | https://docs.bonsaibim.org/ | Bonsai Studio：Blender 上的 native IFC authoring；IfcOpenShell project |
++| Manifold README | https://raw.githubusercontent.com/elalish/manifold/master/README.md | manifold triangle mesh 布尔库、支持 vertex property；非 B-Rep、非建筑语义 |
++| Blender Python module | https://docs.blender.org/api/current/info_advanced_blender_as_bpy.html | 官方页支持作为 Python module；等价 background mode (`--background`/`-b`)；页面本轮 403，来自搜索摘要 |
++| Blender license | https://www.blender.org/about/license/ | GPL v3+（官方页；本轮 403；搜索摘要/许可常识） |
++| OCCT | https://github.com/Open-Cascade-SAS/OCCT ; OCCT overview excerpt | LGPL-2.1 + OCCT exception；B-Rep/NURBS/CAD 内核 |
++| three.js | https://threejs.org/docs/ | 渲染库；MIT（GitHub API） |
++| web-ifc | https://github.com/ThatOpen/engine_web-ifc | IFC web 生态；MPL-2.0（GitHub API） |
++| ezdxf | https://github.com/mozman/ezdxf | DXF Python；MIT（GitHub API） |
++| GitHub REST API | `https://api.github.com/repos/<owner>/<repo>` | 2026-12-20: stars, pushed_at, license, archived；见 `A3_TOOL_EVALUATION §4` |
++
++**未验证**：本轮没有安装/运行任何工具，没有量性能/内存/准确性，没有打开 DWG，没有读取照片内容做测量；Blender 官方页面抓取 403，只用搜索摘要/许可页（已标注）。许可证摘要不等于法律意见。
++
++## 5. 本轮没有做的事（可核对）
++
++- `git diff 6ead8b8 -- mbp` 无 diff（如果发布前检查结果为空）；不含 A2-1/A2-2 实施。
++- 没有改变旧 JSON（sha 仍 69c7…），没有写生产数据，没有清理 469 dirty。
++- 没有新依赖、没有 npm install、没有启动 viewer/Blender/Manifold/OCCT。
++- 没有新增成体系的产品代码；只有 A3 文档/证据与 Workbench state 更新。
+diff --git a/交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md b/交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md
+new file mode 100644
+index 0000000..e823fb4
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md
+@@ -0,0 +1,147 @@
++# A3_ROADMAP — 下一阶段建议、依赖、优先级与暂缓事项
++
++> 日期：2026-12-20 · **Assessment only / 建议不是授权**。
++> **建议：CONDITIONAL GO。** 可以进入“有界的 A3-1 垂直切片”，但必须带 §2 的前置条件；不是 GO 全阶段，不是启动 A2-1/A2-2。
++> 依据：`A3_SCENARIO.md`、`A3_CAPABILITY_MAP.md`、`A3_TOOL_EVALUATION.md`。
++
++## 1. 判断
++
++**CONDITIONAL GO（有前置条件）**
++
++- **GO 的理由**：B1 一层是边界清晰的真实数据；A2-0 已提供可信数据快照、MOP/预览/审批/回滚；现有 furnish_rules/价格/audit 可直接作起点；“理解→方案→陈设→验证→出量→比较→预览→提交”完整任务能暴露真正的缺口，不需要先建大平台。
++- **NO-GO（现在直接开全阶段/A2-1/A2-2）的理由**：AI 目前无法直接表达 zone/program/容量/动线约束；验证器也没有几何可行性检查；无真实装修造价依据。MCP 或几何内核不能解决这些。没有 B1 1F 的端到端证据前，6–12 周“专业设计闭环”不宜被批准为宽范围。
++- **不是 NO-GO 的理由**：首个场景不需要新的 CAD 解析/精确 B-Rep；所需的是有限的领域模型、检查和可复用的 MBP 基础，可在一个垂直切片内验证。
++
++## 2. CONDITIONAL GO 的前置条件（提交 Human 决策）
++
++1. **只授权一个垂直切片**：`A3-1S`（建议名）B1 一层 146 m² 的概念设计，不扩到 A 栋/全园；**不启动** MCP/Agent API、墙洞几何、IFC、viewer 重写等。
++2. **先冻结输入与 brief**：Human 确认 B1 1F 目标、3 个必选功能、风格/营业设定、容量阈值、预算变量 B（可为空）。所有未确认的参数必须记为 `ASSUMED/UNKNOWN`，不能事后冒充已知。
++3. **数据口径先立信**：面积用 `宽×深`；**禁止** `__corr.面积`（它是走廊矩形）；在任何测量/评审输出中显示 source、单位、容差、`依据与置信度`；无法验证的值保留未知。
++4. **只能做概念设计**：不动结构/外墙/新窗/夹层；不交施工图、不承诺消防/无障碍/节能合规；不做装修总价/施工下料。需要这些时停下、申请专业资源。
++5. **领域操作先于 API**：先以内部函数/脚本（记录输入输出、可重复）完成 `zone/program/constraint/metrics` 与 `validate`，跑通一条 end-to-end；不先建 MCP/公开 API。
++6. **先做确定性验证再展示**：面积/边界/重叠/门洞前 1m/入口到分区净宽≥1.2m（至少）；失败要呈现，不得只报成功。允许用已有 audit 作起点，但不能把启发式当合规。
++7. **数据只写隔离副本**：在 `/tmp`/独立 worktree 的 MBP 副本上 propose/commit/revert；旧 JSON、生产数据、469 dirty 原样；不得改变 A2-0 的 revision/hash/事务语义。
++8. **设退出门**：若 A3-1S 无法在不改代码或不做不诚实推断的情况下满足 AC-03/05/06，就停下来重新评估，不把“外观看起来好”当通过。
++
++> 以上条件满足前，建议状态是“等 Human 决定”，不是自动开工。
++
++## 3. 下一轮最值得投入的工作（建议范围：A3-1S）
++
++### 一句话目标
++
++在 B1 一层固定 revision 上，给 AI 一个 brief，让它交付 **2 个有差异、可解释、通过确定性检查、可回滚的布局方案**，
++并产出可追溯的面积/数量/家具软装估算、预览和未验证清单。
++
++### 3.1 建议的最小工作包（只包括让这条场景跑通的部分）
++
++| 顺序 | 工作 | 产出 / 验收 | 边界 |
++|---|---|---|---|
++| 1 | **Design domain v0** | 可在 MBP 中表达 `ProgramRequirement`（功能/面积目标/容量/风格/假设）、`zone` 分配（空间/面积）、`constraint`（净宽/禁放/容量）、`metrics` | 只做 B1 1F 用到的字段；不是整个平台模型 |
++| 2 | **measure/check 必需器** | 从 MBP 重算面积；边界/重叠/门洞前 1m/入口到两功能区的连通+净宽≥1.2m；结果逐条可解释 | 2D AABB/矩形/栅格即可；不做 B-Rep/通用碰撞 |
++| 3 | **方案 vertical slice** | A/B 两份 changeset；至少 3 个功能各≥1 zone；2 个方案通过几何/动线检查；有对比表 | 不靠图像生成来证明约束；LLM 仅给候选/说明 |
++| 4 | **陈设 MOP** | 在 preview 内批量 move/remove/add；利用现有规则/资产；结果可回滚 | 不引入 Blender/Manifold；不重写 viewer |
++| 5 | **quantity & cost scope** | 从最终 revision 重算面积/件数；用现有价格库给“家具/软装” low-high；列未定价项 | **不做装修总造价**；不编人工/辅材/机电单价 |
++| 6 | **预览/报告** | 固定机位截图（现有 viewer）；设计报告 + comparison.csv + validation_report + open questions | 预览只作视觉；不替代正确性证据 |
++| 7 | **复核** | 只有 AC-01 已实测；其余 AC 做出来后逐条记 pass/fail；未验证写未验证 | 先 proof，再推广 |
++
++**时间盒**：建议先按 1–2 周可丢的 spike 估；若超出，不自动扩展。实际工期 Human/团队决定。
++
++### 3.2 明确不做（至少本切片内）
++
++- 不改 MBP 核心：revision、canonical、分片存储、WAL/journal、审批、回滚。
++- 不做 A2-1 MCP/公开 Agent API、接口服务器、身份认证/多租户。
++- 不做 A2-2 Manifold/OCCT/Blender 验证；不做真实布尔、新墙、开洞、非矩形房间。
++- 不做 IFC/施工图/合规审查/能耗/机电/结构/疏散仿真。
++- 不重写 three.js viewer/陈设引擎；只调用现有 viewer 出图。
++- 不迁移生产旧 JSON，不碰 469 dirty，不改旧数据歧义（703/15）。
++- 不把原始照片/视频/旧 DWG 突然当正式输入；先登记来源和标定，没做完只能参考。
++- 不做“全自动设计万物”的泛化；先一条 vertical slice。
++
++## 4. 依赖关系与阶段（建议）
++
++```
++已接受基线: A2-0 (round 04, 4ee5ff9)
++        │
++        ├── [现在] A3 Assessment (round 05, 本文档, no code)
++        │
++        └── CONDITIONAL GO → A3-1S: B1-1F vertical slice
++                ├── depends: Human confirms brief/data/conditions
++                ├── deliver: design domain v0 + measure/check + 2 options + qty/cost scope + preview
++                └── exit gate: AC-01..12 with honest pass/fail/unknown
++                          ├── pass → decide whether to broaden A3 (other buildings / more automation)
++                          ├── needs new geometry → proposal for a bounded A2-2 spike (not automatic)
++                          └── fail → stop, adjust; don't jump to MCP/geometric kernel
++A2-1 MCP/Agent API: 后置。依赖: stable operation vocabulary + domain validators + prompt/plan trace；不是 A3-1S 的默认依赖。
++A2-2 geometry:       后置。依赖: a real task needing geometry changes（B1-1S 不需要）。
++A3-2 动线/仿真:      并入 A3-1S 的基础检查；复杂人流仿真另立以后。
++A3-3 陈设 v2:        部分复用旧规则；全量迁移不做，先把 B1-1F 所需规则打通。
++A3-4 工程量/造价:    本期只做面积/件数/家具软装价；真实装修造价另立、需专业输入。
++A5 IFC/协作:         在真正有外部交付/协作需求时再评。
++```
++
++## 5. 优先级（按“解锁这条场景”的顺序）
++
++### P0（必须，未做就不算端到端）
++
++1. **`ProgramRequirement` + `zone` + `constraint` + `metric` 语义 v0**（可表达不只是 UI）
++2. **measure/check**：面积、边界、重叠、门洞前 1m、入口→分区连通/≥1.2m 净宽
++3. **可回滚的批量陈设 MOP**（现有 ops 上封装；用 preview/approval/journal）
++4. **两方案及同口径 comparison**
++5. **数量重算 + 价格来源 + 未定价清单**
++6. **Report/Preview 与人工审核记录**
++
++### P1（紧接 P0，可做最小）
++
++- 把旧 `furnish_rules` 中与 B1-1F 有关的风格/尺寸/规则迁到可调用的输入（不整体重写）；
++- 固定 seed、可重现 run 记录；
++- 单一 query/measure API 的清晰实现（内部先有函数，不急着 HTTP）。
++- 固定相机 preview/缩略图 + 设计说明模板。
++
++### P2（暂缓；没有真实需求不动）
++
++- MCP/Agent API、外部 Agent 接入、多用户；
++- Manifold/OCCT/Blender/IfcOpenShell/CAD 解析；
++- 通用几何、复杂曲面、非矩形、新墙/新洞口；
++- 人流仿真、结构/能耗/照明/声学/法规；
++- 10k/100k 压测、云缓存、分布式；
++- 全园/多建筑全自动设计、图像生成直接转施工。
++
++## 6. 风险登记（A3 新增；不覆盖 A2 已披露风险）
++
++| 风险 | 后果 | 缓解/Stop |
++|---|---|---|
++| **面积误用 `__corr`** | 把 28.57 当房间面积；设计/成本全错 | 校验宽度×深度；`__corr` 归为派生字段，不算量 |
++| **照片推定/旧数据精度** | 把概念方案当可施工 | 数据说明写明“不作为施工或下料依据”；不承诺合规/施工 |
++| **没有结构/墙/窗数据** | 改墙改窗会导致不安全方案 | 本切片不做结构/外窗；要改先停、要有实测文件 |
++| **功能/预算全是假设** | 交付不是用户要的 | Human 在开工前确认；假设显式；不把假设当事实 |
++| **旧规则与 MBP 脱节** | 两套规则/口径漂移 | 先做适配层；规则输入有版本和来源；旧 JSON 只读 |
++| **动线检查是假合规** | 1.2m 不是消防法规；可能误导 | 叫“内部设计校核”不是“合规”；无规范数据就不签合规 |
++| **成本/工程量假精确** | 估算被当报价 | 家具估价范围 + 未定价清单；不报装修总价；来源版本化 |
++| **AI 数量幻觉** | 面积/数量/价格不可信 | 数字一律由工具重算 + IDs；LLM 只能解释 |
++| **VLM/照片被当测量** | 误差不可控 | 需标定/来源/日期；没有就 UNKNOWN；只作参考 |
++| **范围蔓延** | 切片失控，变成全平台 | 固定场景/文件/验收；越界需重新授权 |
++| **GPL/LGPL 许可** | 分发义务/法务风险 | 不引入 Blender/OCCT/IfcOpenShell；未来引入前做法务确认 |
++| **A2-0 未解决限制** | 性能/GC/极端故障 | 在 A3 文档与验收中保留；不把它们说成已解决；先不扩大规模 |
++
++## 7. 下一轮验收断言（Exit Gate；建议写进 A3-1S 任务）
++
++**Pass 必要条件**（全部满足才算 A3-1S 通过；建议由 ChatGPT/Human 审查）：
++1. 输入/revision 固定；`rev_5bf…`、146.01 m²、3 空间/39 摆件可复算；旧 JSON/hash 未变。
++2. 至少 2 份布局，每份 3 个必选功能都有 zone；面积合计 ≤146.01；无重叠；所有数字有来源/ID。
++3. 通过边界/重叠/门洞前 1m/入口→两区连通和 ≥1.2m 净宽检查；给出检查记录与失败项。
++4. 有 `preview → approve → commit` 的可回滚 change set；revert 回到 base；不出现重复事件。
++5. 家具/软装成本是 low-high 区间并标未定价；没有编造装修总价/预算通过语句。
++6. 提供预览、对比表、设计说明、假设/未知/未验证清单；不把预览/视觉当证明。
++7. 未越界：无 A2-1/A2-2、无产品代码无关修改、无生产/469 dirty 改动。
++8. 可重复运行：命令/版本/输入 hash 可复现；两次跑 output hash 一致。
++
++**未达条件时**：报告未达，不自动加大范围；若需新授权（如结构改造/几何内核），提交评估与申请。
++
++## 8. 必须留给 Human 的决定
++
++- 是否接受 A3 的 **CONDITIONAL GO** 以及上面的 8 条前置条件。
++- 是否批准 `A3-1S` 这个有限 vertical slice；如果不批准，建议停在 Assessment 状态，不自动进入开发。
++- B1 1F 的用途/风格/目标容量/预算 B 是否认可；若不认可，换场景/重新 brief。
++- 是否允许将来把参考照片、旧 DWG 纳入“验证过的输入”；需要谁做来源/标定/坐标确认。
++- 是否最终要 IFC/图纸/施工图/合规——这些会改变技术路线和采购/法务。
++- **A2-1 MCP、A2-2 几何仍未获得授权；本路线不在建议中请求立即启动。**
+diff --git a/交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md b/交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md
+new file mode 100644
+index 0000000..a66a616
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md
+@@ -0,0 +1,172 @@
++# A3_SCENARIO — 首个端到端建筑设计/空间改造任务
++
++> 日期：2026-12-20 · 类型：**Assessment only**（无产品代码改动，无开发授权）
++> 证据：`evidence/b1_baseline_facts.json`、`evidence/b1_audit_cost.json`、`A3_EVIDENCE.md`。
++> **重要：下述“设计任务/brief”是 A3 Assessment 为评估而提出的试验性任务（PROPOSED），不是维纳乐园已经批准的改建项目。**
++
++## 1. 选择结论
++
++**任务：维纳乐园 B1 栋一层 146.01 m²「雨林主题亲子体验 + 轻食 + 文创零售」概念设计，给两套可比较、可回滚的方案。**
++
++- 选 **B1 一层**，不是 A 栋大空间、不是全园改造：面积受控（3 个空间）、有唯一明确的南立面玻璃双扇门、当前陈设是 39 件引擎摆件、没有值得保留的手工件；适合检验“理解→方案→陈设→验证→出量→预览→审批→回滚”的完整闭环。
++- 选“雨林主题 + 体验 + 轻餐 + 零售”，对应用户给的长期目标（用途、商业定位、风格、动线、陈设、量价、方案比较）中的**典型组合**。
++- 这是**概念方案设计（concept design）**，不是施工图、不是消防审图、不是工程计算/施工下料。该限制与原始数据文件自己的声明一致（`不作为施工或下料依据`）。
++- 不是声称 B1 现状就是雨林主题；雨林主题是本次拟议任务的目标。
++
++### 候选空间比较（为什么选 B1 1F）
++
++| 候选 | 面积 / 结构 | 入口 / 数据 | 适配度 |
++|---|---|---|---|
++| A 栋一层 | 1,984 m²；2 个 922.8 m² 房间 + 138.3 m² 走廊 | 大空间，仅照片推定 | 太大，第一刀难验证；留给未来大空间任务 |
++| B1 一层（**选中**） | 146.01 m²；2 × 58.72 + 28.57 m² | **1 个 1.8×2.2 m 玻璃双扇门**（南立面，一层）；4 层但只改本层 | 边界小、可量化、可回滚 |
++| C 栋一层 | 508.6 m² | 大空间 | 规模中等，但当前功能无资料 |
++| B 栋 2–4 层 | 每层 442.8 m² | 每层有窗 | 规模较大 |
++| C1 / E1 / E2 | 23.3 / 14.9 / 14.9 m² | 连接体/小房间 | 太窄，不能支撑复合场景 |
++
++## 2. 任务 brief（用户输入；所有阈值待 Human 确认）
++
++```text
++项目：维纳乐园 B1 栋一层。
++用途：面向亲子家庭与园区游客的“雨林主题自然体验 + 轻食 + 文创零售”复合空间。
++定位：园区首个自然教育主题的配套商业首店；停留 30–60 分钟。
++必须包含：A) 亲子自然教育/手作体验区；B) 轻食咖啡 + 文创零售；C) 入口接待/导览/等候。
++风格：温润雨林、浅色木、绿植与自然材料；不要高饱和游乐场。
++边界：只做 B1 一层室内概念方案；不拆改承重/外墙，不新开窗，不新增夹层；只动家具、
++      软装、可移动展陈和导视；不动二层及以上；不改园区其他 8 栋。
++交付：两套可选布局（A/B），每套有设计说明、空间分配、家具陈设、动线检查、
++      面积/数量/家具软装价格估算、3D 预览、改动清单和回滚点。
++预算：B 由用户给定（本轮未提供具体数字，不以任何编造数字代替）。
++```
++
++**输出要求的解释**：B 是输入的待确认参数；本轮不虚构“20 万”等预算。没有 B，就不能把“是否超预算”作为通过结论，只能给出估算金额和“待确认”。
++
++### 2.1 必须由用户可能补充的输入
++
++| 输入 | 当前可得性（实查） | 用途 / 影响 |
++|---|---|---|
++| MBP 项目包 | 可由 `维纳乐园_园区规格.json` 重新导入；A2-0 revision `rev_5bf43b0d…` | 面积、空间、门窗、摆件、来源 |
++| 原规格 JSON | 在仓库；sha256 `69c7f89b…7566` | 唯一语义来源；不修改 |
++| 家具规则 | `furnish_rules.json`；全局 `通行净宽_m=1.2`、`门洞前禁放半径_m=1.0`、`密度上限_pct=15`、`留白率下限_pct=25` | 现状布局的规则依据；对商业任务只是一条起始约束，不等于法规 |
++| 价格表 | `asset_registry`（现陈设低/高 19,480–54,900 元估算） | **只覆盖现有摆件品类，只作家具/软装量级**；不含装修人工、辅材、机电、拆除/清运 |
++| 真实照片 / 视频 | 旧 v10 目录有 12 张 JPG（含场地/楼栋照片、卫星图、轴测图）与 1 个 36KB DWG；**不在 Git 仓库/未登记进 MBP**。113.7s 源视频只在旧 `视频核对结论.md` 中被引用，本机未找到源文件。 | 只能作为**待核验的参考资料**；未绑定坐标/ID/单位/日期，不能当测量或验收真值 |
++| 实测尺寸、结构图、机电图、消防资料 | 未找到 | **不能做**结构、消防、节能、机电、施工图合规判断 |
++| 预算 B、品牌视觉资产、运营人数 | 未提供 | 需要用户确认后才能做商业与预算验收 |
++
++**不能虚构**：我们没有“B1 现状经营的是咖啡店”或“B1 曾获得某用途审批”的记录。所有功能用途与风格都是上文拟议 brief 的输入。
++
++## 3. 项目初始状态（全部为数据实查）
++
++来自 `交接包/维纳乐园_园区规格.json`（旧规格，照片推定第九版）与 A2-0 MBP 导入：
++
++| 项 | 值 | 来源/备注 |
++|---|---:|---|
++| B1 建筑 | 4 层，平面 16.4675 × 9.7978 m；层高 2.65 / 2.80 / 2.65 / 3.10 m | 旧规格 building / floor |
++| B1 一层 空间 | 房间1 58.72 m²；走廊 28.57 m²；房间2 58.72 m² | **宽×深**：15.87×3.70、15.87×1.80、15.87×3.70 |
++| 一层面积合计 | **146.01 m²** | `tools/schedule.mjs`（`05-造价汇总` 同值）；四舍五入口径 |
++| 一层门 | 南立面的玻璃双扇门 1.8×2.2 m，洞口底相对道路标高 0.45 m，水平定位 14.72 m；依据“用户确认”、置信度“高” | `门窗.记录`；**一层没有独立窗记录**（只有此门） |
++| 现有家具/陈设 | **39 件**（房间1 17 + 走廊 5 + 房间2 17），全部 `托管: 引擎` / `eng-` 前缀 | 可整体作为占位/可被方案替换；不能当用户手工资产 |
++| 现状类型 | 沙发、茶几、地毯、长椅、落地灯、挂画、盆栽、书架、边几、接待台、吧椅、扶手椅、青瓷赏碗、仙鹤铜塑、陶制茶罐等 | `evidence/b1_baseline_facts.json` |
++| 既有机检 | B1 一层 **5 条低**（无高/中）：2 条门→对面墙动线只剩 0.02m；2 条沙发×边几邻接重叠；1 条窗墙比 9% | `tools/audit.mjs` 原输出，见 evidence；**不是法规合规** |
++| 现陈设估价 | 19,480–54,900 元（仅陈设/摆件，`asset_registry.单价表`） | 不等于装修工程预算 |
++| 住宅/功能标记 | B1 一层 3 个空间均无 `功能`；全园 51 间只有 3 间有 `功能`（B2 房间1、B1 3F 房间1、D 1F 房间1 为“卧室”） | 不能把“房间1”当现状功能 |
++| 结构构件 | MBP 里 Vena 的 wall/slab/column/beam 实体数 = 0；旧规格没有 `结构` 字段 | 所以**不能**做拆除/承重/新开洞判断 |
++| 几何/来源 | 旧文件说明：**照片推定**、`不作为施工或下料依据` | 不可把合规/施工安全当已满足 |
++| MBP 全量基线 | 1583 entities / 1657 relations / 2 assets；A2-0 16 bucket；内容 revision 不变 | A2-0 实测，见 A2 报告 |
++
++### 3.1 一个必须纠正的数据坑：`__corr.面积` 不是房间面积
++
++`furnish_engine.mjs:1297` 把**走廊矩形**写到本层每个房间的 `__corr` 上（方便门朝向判断）；
++因此 B1 1F 三个空间的 `__corr.面积` 都是 28.566，不是 58.72 / 28.57 / 58.72。
++旧 `schedule.mjs` 与 MBP `attrs` 的正确面积口径是 `宽_m × 深_m`；A1 import 已把 `__corr` 当派生字段跳过。
++**验收必须用 width×depth 并校验，禁止读取 `__corr` 当面积。** 这是本轮 A3 评估发现的数据语义风险。
++
++## 4. AI 必须完成的工作（从 brief 到成果）
++
++1. **读项目**：读 manifest（revision），取 B1 一层 3 个空间、尺寸、门、现有 39 件陈设、关系与来源；
++   不依赖自然语言摘要，不重新猜面积。
++2. **理解 brief 并结构化**：列出 `ProgramRequirement`：体验 / 轻食+零售 / 入口接待三个必选功能，
++   停留时长/风格/边界（如用户提供）；每个假设显式标注 `ASSUMED`。
++3. **建立现状与问题清单**：确认面积 146.01 m²、门的位置/宽度、走廊与两房连通；引用现存 5 条低问题；
++   明确数据不足项（无结构、无窗、无设施、无真实造价）。
++4. **生成 ≥2 套概念布局**（至少 3 个 zone；不新增房间/不碰围护结构）：
++   - 例 A：房间1 亲子体验，房间2 轻餐+零售，走廊接待/导览；
++   - 例 B：房间1 轻餐+文创，房间2 自然体验，走廊入口/展示（用于证明分配可比较，不是最终推荐）。
++5. **把布局转成可执行变更**：给空间分配 zone/program、赋面积指标、移动/删除/增加陈设。
++   所有操作都应是可预览、可验证、可提交的 propose；不得直接改生产 JSON。
++6. **计算和验证**：面积合计、功能覆盖、容量（座位/工位/展陈面）、边界、重叠、
++   门洞禁放半径、入口到两功能区的连通/净宽（≥1.2m 的现有规则起点）；对不满足项明确失败/降级。
++7. **比较方案**：以同一组指标/约束比较 A/B（面积、容量、动线、家具数量、估算金额、缺口）；
++   说明为什么选择 A 或 B，不能只比外观图。
++8. **产出**：
++   - `design_brief.md`（规范化 brief + 未知项）
++   - `options/A · design.md + changeset`
++   - `options/B · design.md + changeset`
++   - `comparison.csv`（同一指标）
++   - `quantity_cost.csv`（面积/件数/价格来源）
++   - `validation_report.md`（包括失败和未验证）
++   - `preview.png` 或可复现预览（用现有 viewer；仅用于视觉查看）
++   - 最终一个 MBP revision + changeset + 可 revert 的 baseRevision
++   - 给 Human 的审批/选择记录
++9. **待人工决定**：brief 中的用途/预算/风格；选 A/B；高风险（如需结构改动）立即停下。
++
++## 5. 专业工具参与的环节（职责不混）
++
++| 职责 | 本场景需要什么 | 候选 | 本轮判断 |
++|---|---|---|---|
++| 语义项目/操作 | 读 MBP、空间/摆件/关系；zone 与陈设变更；propose/preview/commit/revert | A2-0 MBP + 现有 Ops | **已有基础，须补 zone/program 语义与检查** |
++| 空间量算 | 宽×深、合计、面积覆盖、边界/重叠 | JS 几何（MBP）| 原生；小规模 AABB/多边形已足够 |
++| 动线/可达 | 门→两房；净宽 ≥1.2m、门前 1.0m 禁放 | 自研栅格/图 + 现有 audit | **原生存必要**；旧 audit 只是启发式 |
++| 家具/陈设规则 | 规则化摆放、风格约束、清单 | 现有 furnish_rules + MBP | 先沿用/迁入；不是新造模型 |
++| 几何建模/布尔 | 本场景**不涉及**新墙/开洞；不需要 | Manifold / OCCT / Blender | **本轮不需要，不选型定案** |
++| 3D 预览/渲染 | 看方案、截图、比较 | 现有 three.js viewer；可选 Blender 出图 | 用现 viewer 验证；不改 viewer |
++| BIM/IFC/图纸 | 本场景不是施工交付 | IfcOpenShell/Bonsai | 暂不需要；未来若要 IFC 再验证 |
++| CAD/DWG 源 | 旧目录 DWG 存在但未纳入；本场景先用规格 | LibreDWG/ezdxf/ODA | 不在第一批；需先验证源和坐标 |
++| 图像/照片理解 | 参考照片可选；目前没有绑定坐标/标签 | VLM（provider 可选） | 只能在**非权威参考**层用；不做测量 |
++
++## 6. 最终交付物（本任务的成功定义）
++
++交付的是**可检查的概念设计包**，不是“漂亮效果图”：
++
++- 固定 baseRevision 和最终 revision；变更清单/预览/提交记录/回滚验证。
++- 两套布局及对比：面积、功能配比、容量、动线净宽、可达性、陈设数量、家具软装估价、未解决项。
++- 现状与方案数据：所有数字可追溯到 MBP 字段；所有假设标注；所有未测量事项明说。
++- 预览图仅作为可视交付，不承担工程正确性证明。
++- 有明确 **人工审核节点**：brief 确认（前）；方案选择（中）；最终接受（后）。
++- 明确 **不做/不能做**：施工图、结构改造、消防/无障碍合规、MEP、精确造价、施工下料。
++
++## 7. 可量化验收标准（AC；本轮为建议，阈值须 Human 确认）
++
++| 编号 | 验收项 | 测量方法 | 门槛（PROPOSED） | 当前能否证明 |
++|---|---|---|---|---|
++| AC-01 | 基线一致 | 读 manifest 后重算 revision/面积；sha 与旧 JSON | revision 不变；3 空间面积 58.72+28.57+58.72=146.01 m²（±0.01，基于已发布 CSV）；源 JSON sha 不变 | **可**：数据实查 |
++| AC-02 | brief 完整 | 逐条对照 brief→结构化 ProgramRequirement→假设清单 | 3 个必选功能全部有映射；所有假设/缺口明示，无静默假设 | **可**：文档审查 |
++| AC-03 | 分区完整、不重叠 | zone 几何/面积 + 边界 | 3 个必选功能≥1 个 zone；zone 总面积 ≤146.01 m²；无重叠 zone；未分配=剩余空间显式计入 | 需先有 zone/规划数据模型；**当前未实现** |
++| AC-04 | 多方案可比 | 两套独立方案 + 同一指标表 | ≥2 套；至少在功能分配/动线/陈设中的两项不同；每套都通过 AC-05~07 | 需执行；**本轮只定义** |
++| AC-05 | 空间合规（几何自检） | 边界/AABB/重叠/门洞禁放 | 0 个越界；0 个（除声明邻接）重叠；门前 1.0m 无家具；不能穿过 fixed walls | 需新 checker；现有 audit 不足以证明 |
++| AC-06 | 动线与净宽 | 从南入口到体验区、轻餐/零售区的可行路径/栅格 | 路径连通；关键净宽≥1.2m；体验区/零售区可达 | 需新 checker；existing rules 只给 1.2m 数字；**不加法规合规声明** |
++| AC-07 | 功能容量 | 计数/面积 | 体验工位≥8；轻餐座位≥12；文创展示面≥8m；入口等候≥4 人（假设值，待确认） | 需设计+测量；**当前未实现** |
++| AC-08 | 数量可追溯 | 对最终 revision 计数面积/对象 | 每个数量=数据库重算值；误差 0；有 source ID | 可做，需出量脚本 |
++| AC-09 | 成本口径 | 仅用 `asset_registry` 单价的家具/软装估价 | 给 low-high 区间、覆盖件数/未定价清单；**不报装修总价**；B 未给时“待确认” | 可做“家具估价”；**不能验证真实装修造价** |
++| AC-10 | 可回滚/一致 | propose→preview→commit→revert；重放 | 1 个 preview/commit；revert 回 baseRevision 逐字节内容 hash；无重复事件（A2-0 已有）| **可**：A2-0 已有测试 |
++| AC-11 | 可复现 | 同输入、同 seed、同版本 | 生成同样的 changeset/清单/指标（hash 一致）；环境/命令记录 | 需脚本化；目前没有 pipeline |
++| AC-12 | 人工审核 | brief 确认、方案选择、最终接受记录 | 三个节点都有记录；未获批准不能当已接受 | **人工**；本轮只有 A3 审查 |
++
++**必须诚实报告的失败/未验证**：AC-03/04/05/06/07/08/09/11 在本轮**不做实现**，因此不是“已通过”；它们只是接下来要设计的验收。只有 AC-01 是实查通过；AC-10 由 A2-0 的既有测试间接证明。
++
++## 8. 失败边界与不可自动化（本场景必须停止）
++
++1. 若用户要求**拆墙/新增窗/扩面积/加层/承重改造** → 缺实测、结构、审图；停止并要求专业测绘/工程师。
++2. 若要求**消防、疏散、无障碍、节能合规** → 无规范版本/属地要求/专业审图；不能声称满足。
++3. 若要求**施工图/下料/精确造价** → 当前 spec 明确“不作为施工或下料依据”，且无施工单价；停止。
++4. 若要求把**照片/视频当测量真值** → 没有标定与来源；只能作为参考，不能做数值验收。
++5. 若要求**改变园区其他楼栋/生产 JSON** → 超出本场景边界，停止并申请授权。
++6. 若方案需要**不存在的家具或新几何**（例如真正可用的咖啡机、洗手池、排烟）→ 先确认资产和机电条件；不能从视觉上假装有。
++7. 若约束冲突（容量 vs 预算 vs 净宽）→ 明确报告“不满足”，允许降级选项/人工选择，不能编造隐藏假设。
++8. 若没有用户确认的功能/预算/营业设定 → AI 可提议但必须标为 ASSUMED，不能当事实提交验收。
++
++## 9. 场景结论
++
++- 这是一个**可验证的概念设计任务**，不是工程定案。它的价值是压出“真实任务需要的最小端到端能力”，
++  并让不现实的承诺显形：目前 MBP 连 zone/program、动线 checker、面积/容量验证都没有；
++  旧 `furnish` 规则与 audit 提供起点，但不足以证明设计可用。
++- 建议的下一步不是“做完整平台”，而是拿 B1 1F 这一条垂直切片做一次可回滚的 A3-1 试点（见 `A3_ROADMAP.md`）。
+diff --git a/交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md b/交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md
+new file mode 100644
+index 0000000..8c90299
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md
+@@ -0,0 +1,161 @@
++# A3_TOOL_EVALUATION — 自研 vs 外部工具、技术选择与许可证风险
++
++> 日期：2026-12-20 · Assessment only。**本轮没有安装任何依赖、没有跑几何/渲染 benchmark**。
++> “已验证”= 本轮直接读到官方页面/仓库 API；“未验证”= 只读文档、合理推断或 A0 旧记录，需实际 spike。
++> 官方页面/元数据检索日期均为 **2026-12-20**，原文链接见 §8。
++
++## 1. 先分清 5 种职责（不能混）
++
++| 职责 | 例子 | 不是什么 | 本场景需要 |
++|---|---|---|---|
++| 几何建模内核 | Manifold、OCCT、Blender mesh/Geometry Nodes | 不是“BIM 语义”本身 | **暂时不需要**：不动墙/洞/形体 |
++| 建筑语义 & BIM | IFC schema、IfcOpenShell、Bonsai、MBP 的 entity/relation | 不是“几何精度”本身 | 内部语义由 MBP 掌握；IFC 接口暂不需要 |
++| 视觉渲染 | Blender Cycles/Eevee、three.js 渲染 | 不负责正确性/面积/合规 | 预览足够；现有 viewer 先行 |
++| 交互查看 | 现有 three.js viewer、Bonsai Viewer、IfcViewer | 不等于编辑/审批/版本 | 现有 viewer |
++| 图纸/工程交付 | IfcOpenShell 2D drawings、专业 CAD、人工 | 不是“有模型就有施工图” | **本轮不交付** |
++
++**一句话**：对于 B1 1F 概念设计，**没有一项几何内核是 P0**；“设计语义 + 校验 + 量算”才是。外部工具要等真实需求出现才引入，不能拿过去 A0 的候选清单当已选型。
++
++## 2. 候选工具逐项评估
++
++评分：●=强 / ◐=中 / ○=弱或不适配 / —=不适用 / `?`=未验证（未实跑）。
++评价维度：精度、语义、自动化/可调用、离线、格式、性能、许可、替代性。
++
++### 2.1 几何内核
++
++| | Manifold | OCCT | Blender (mesh/Geometry Nodes) |
++|---|---|---|---|
++| 定位 | manifold 三角网格布尔/变换；确定性强 mesh 内核 | 工业 B-Rep/NURBS 精确 CAD 内核 | 通用 3D 内容创作/建模/渲染，不是 CAD 数据库 |
++| 精度 | 三角网格；布尔保证 manifold；不是 NURBS/B-Rep | B-Rep 精确，支持 NURBS、布尔、STEP 等 | mesh/曲面；精度取决于算法与建模质量 |
++| 建筑语义 | ○（无墙/空间/属性语义）| ○（要自己建语义层）| ○（对象名/collection 不是 MBP 语义）|
++| API/自动化 | ● JS/WASM、Python、C++；`Manifold` API 直接 | ◐ C++ 原生，Python bindings 生态；学习成本高 | ● Python API + `--background`/`-b`；candidate headless；状态化 bpy 场景 |
++| AI 调用便利 | ● 输入/输出 mesh 明确，功能窄 | ◐ 参数多、上下文/方法重 | ◐ 强但面很大，容易把 UI/文档状态当状态机 |
++| 离线 | ● 本地库/WASM（部署需验证）| ● 本地 C++/Python | ● 本地安装；`bpy` 可作 Python module，等价 background 使用 |
++| 格式 | mesh 进出（STL/OBJ/glTF 等周边）| STEP/IGES/BRep 等，需转换 | .blend、glTF、OBJ、FBX、STL 等 |
++| 性能/资源 | 估计轻；**未在本轮测** | 重；**未在本轮测** | 进程大、启动慢；**未在本轮测** |
++| 许可 | Apache-2.0（仓库 API 2026-12-20）| LGPL-2.1 + OCCT exception | GPL-3.0-or-later（官方 license 页/检索）；GPL 合规需具体分析 |
++| 可替换性 | 中：mesh 运算结果可换库但要重测 | 中低：BRep 数据/API 绑定深 | 中：输出 glb/png 可换；bpy 脚本是 Blender 绑定 |
++| **何时用** | 以后做真实布尔/实体网格（墙开洞、构件交叠）| 以后要精确 B-Rep/STEP，或施工/制造级几何 | 离线复杂几何/高质量渲染 worker、设计师批量处理 |
++| **现在结论** | **暂不引入**；等几何需求→A2-2 授权再 spike | **暂不引入**；不是首个内核 | **暂不引入**；预览用现有 viewer；不要把 Blender 当产品底层 |
++
++**方案比较（若以后要布尔）**
++- **A：Manifold 先做 mesh 布尔**（快速、JS/WASM、小 API，适合 AI 自动批量）；不足是网格、不提供建筑语义、精度/拓扑要自测。
++- **B：OCCT B-Rep**（精确、STEP/IFC 生态）；不足是学习/资源/部署成本大，不宜先做。
++- **建议（条件性）**：只有当 A3 场景出现“必须改变墙/洞/形体”时才启动 A2-2，比较 A/B 并实测；**当前不选边**。
++
++### 2.2 BIM / IFC / 图纸
++
++| | IfcOpenShell | Bonsai (Blender) | web-ifc / That Open Engine | 自研 MBP |
++|---|---|---|---|---|
++| 定位 | 开源 IFC 工具链/几何引擎（C++/Python/TS），读写 IFC、几何、2D 图纸、校验等 | 基于 IfcOpenShell 的 Blender 原生 IFC 创作平台（旧 BlenderBIM）| 浏览器 IFC 解析/查看生态 | MAIBuild 自己的项目语义/操作/版本 |
++| 语义 | IFC2x3/4/4x3，BIM 行业标准 | IFC authoring | 通常是 IFC 读取/查看较多 | 为 AI/项目/场景定制的 MBP |
++| 自动化 | ● Python/TS/C++ 高 layer API；文档有示例 | ◐ Blender UI+Python | ◐ JS | ● 现有 MBP API |
++| 适用点 | 未来 IFC 导入/导出、交付/交换、图纸（**后置**）| 需要人用 Blender 做 IFC 设计时 | 仅网页 IFC 查看时 | **唯一内部事实源** |
++| 许可（官方/仓库 API）| LGPL-3.0（GitHub API）| IfcOpenShell 项目；Bonsai 具体 license 未独立核实 | MPL-2.0（GitHub API）| 本项目自研 |
++| **现在结论** | 仅登记为未来交换层候选；**不做 IFC 集成**，不把 IFC 当内部 truth | 不引入；不把 Blender 打开当交付 | 暂不需要 | 保持为 truth；IFC/外部格式只是适配 |
++
++**比较结论**：IfcOpenShell 与 Bonsai 是“BIM 交付/交换”的不同位置（库 vs 平台），不是 MBP 的替代。当前 A3 场景不需要 IFC；若未来需要，优先做**I/O 适配器**而非把 IFC/Blender 文档变成内部状态。
++
++### 2.3 视觉渲染 / 交互查看
++
++| | 现有 three.js viewer | Blender headless/Eevee/Cycles | 备注 |
++|---|---|---|---|
++| 角色 | 现有 0.5 万–7k 行 viewer（A0 记录）；离线单 HTML；有相机/回归截图 | 高质量离线图/复杂材质/可视化 | 不能把“能渲染”当“几何/语义正确” |
++| 自动化 | 现在**没有正式 API**；CUA/脚本截图是外围 | `--background -b` + Python | 两者都只出图，不是事实 |
++| 许可 | MIT（仓库 API）| GPL-3.0-or-later | 现 viewer 不重写（A2 约束） |
++| **现在结论** | **预览首选**；不改 viewer；固定机位截图足够 B1 1F | **暂不引入**；等有质量需求且不成为产品运行依赖 | A0 的“three.js 保留为 view 层”仍合理 |
++
++即使 `three.js r186` 等版本引用是 A0 旧记录，本轮未固定版本；只确认许可证 MIT（2026-12-20 API）。
++
++### 2.4 CAD / DWG / DXF 资料
++
++| | ezdxf | LibreDWG / ODA | 现在 |
++|---|---|---|---|
++| 范围 | Python DXF 读写；MIT（GitHub API）| LibreDWG：DWG 兼容读写（GPL 风险）；ODA 商业 SDK | 旧 v10 有 36KB DWG；**未在 repo/MBP 注册**；源含义未知 |
++| 用途 | DXF 进/出、简单图元提取 | DWG 转换/专业兼容 | 本轮不做；不应把图纸解析结果当测量真值 |
++| 现在结论 | 是未来 DXF 适配候选；需要坐标/单位/ID/provenance 合同 | 商业/许可成本 + 正确性需测；不先选 | **首个场景不用 CAD**：规格数据已够演示；缺的横纵向输入另记风险 |
++
++**重要**：旧 v10 的 12 张 JPG 和 1 个 DWG **不在当前 Git 仓库/Workbench**；本轮只确认它们在本地旧目录存在，未用它们做测量或训练。使用前必须登记来源、日期、坐标/分辨率/测量标定。
++
++## 3. 自研/外部的边界结论
++
++| 能力 | 建议 | 理由 |
++|---|---|---|
++| 项目语义、变更/审批/回滚、来源与信任、方案比较 | **MAIBuild 自研** | 这是产品差异、也是唯一事实边界的守门员；A2-0 已有基础 |
++| 设计领域模型：zone/program/constraint/metrics | **MAIBuild 自研** | A3 最大缺口；外部工具没有别的能替你表达这些语义 |
++| 面积/边界/重叠/净宽/动线 | **MAIBuild 自研简单算法**；必要时外部 | 2D 简单几何不需要几何内核；检查必须有可解释证据 |
++| 规则驱动陈设 / style | 复用旧 `furnish_rules` 并适配；后续再统一到 MBP | 旧 4 风格/13 卡/48 尺寸有很多细节，不应从零写 |
++| 精确几何/布尔/复杂曲面 | 外部（以后选） | 不重复造 B-Rep/网格内核 |
++| IFC/图纸/施工格式 | 外部适配器（以后做） | 不是内部 truth；现在没有交付需求 |
++| 渲染/视觉 | 现有 viewer → 后续 Blender 离线 worker | 快/可替换；不承担正确性 |
++| LLM/视觉理解 | 外部模型（provider 无绑定）| 仅做语言/图像理解/候选生成；数值/验证必须回工具 |
++| MCP/Agent 协议 | 后置，待操作语义稳定 | 否则只是把空壳包装成协议 |
++
++## 4. 许可证 / 版权 / 维护风险（本轮核实）
++
++| 工具 | 许可证（2026-12-20 核实）| 风险 / 注意事项 |
++|---|---|---|
++| Manifold | Apache-2.0（GitHub API）| 低；保留 NOTICE/license；需测确定性与精度 |
++| OCCT | LGPL-2.1 + OCCT exception（官方 overview/license；GitHub API 标 LGPL-2.1）| LGPL 动态/静态链接与修改需合规审查；保留 copyright/CB 文件；不要轻率静态链接/打包 |
++| IfcOpenShell | LGPL-3.0（GitHub API）| 同样做链接/分发审查；别让 IFC 变内部 truth |
++| three.js | MIT | 低；保留许可 |
++| web-ifc | MPL-2.0 | 文件级 copyleft；保留 license；需评估维护 |
++| Blender | GPL-3.0-or-later（官方 license/检索；GitHub 未自动识别）| **最高注意**：若捆绑/链接 bpy 或内置到产品，会有 GPL 分发义务；外置 CLI worker 也需法律确认；“离线 worker”不等于自动无义务。不能把 Blender 当必须运行的产品逻辑 |
++| Bonsai | IfcOpenShell 项目（官方 docs 确认）；具体 GPL 兼容条款未核实 | 若要采用需单独核查 |
++| ezdxf | MIT（GitHub API）| 低；DXF 不等于 DWG |
++| LibreDWG / ODA | 搜索仅确认存在；**许可以官方源为准，未采用** | LibreDWG 常见 GPL；ODA 商业授权；未做本轮选择 |
++
++**维护/活跃度（GitHub API，2026-12-20）**：这些仓库均未 archived 且当日/前一日仍有 push（blender/blender 24026★；manifold 2517★；OCCT 3318★；IfcOpenShell 3090★；three.js 121749★；web-ifc 1127★；ezdxf 1594★）。star/推送**不等于**供应商承诺或某版本质量；只表示活跃，不替代实测。
++
++**商业/数据兼容**：
++- 许可证与数据所有权的风险，主要是**再分发代码/链接方式**，不是“把 IFC/GLB 读进系统”就当然可用；具体要法务。
++- 外部工具格式（IFC/GLB/DWG）**不直接成为 MAIBuild 唯一事实源**；必须经过适配器映射到 MBP 的 ID/单位/坐标/来源。
++- 不能把生成图像的相似度/模型权重版权/训练数据许可当已清；本项目暂不引入生成模型。
++- 对供应商 API/云模型的稳定性：provider 多源、可换，是 A0 已经接受的方向；本轮未选 provider。
++
++## 5. 本轮已经验证与未验证的边界
++
++**已验证（2026-12-20）**
++- 官方页面/仓库：IfcOpenShell 0.9.1 支持 IFC4X3、Python/TS/C++、2D drawings、geometry；Bonsai 是 Blender 上的 IFC authoring；Manifold 明确是 manifold mesh 布尔库（非 B-Rep，无建筑语义）；Blender 支持 `bpy` 作为 Python module，等价 background；three.js/MIT、IfcOpenShell/LGPL-3.0、Manifold/Apache-2.0、web-ifc/MPL-2.0、ezdxf/MIT、OCCT/LGPL-2.1+exception 的仓库/许可证信息；GitHub API 显示活跃、非 archived。
++- 本地文件事实：旧 v10 12 张 JPG、1 个 36KB DWG 存在（不在 repo）；113.7s 源视频文件本机搜索未找到；旧 `规格 JSON` 与 `furnish_rules` / audit / schedule 的名称和运行存在；B1 1F 数据核到 146.01 m² 等（见 A3_SCENARIO）。
++
++**未验证（必须标记，不准写成“测试通过”）**
++- 未安装/未运行 Manifold、OCCT、IfcOpenShell、Blender、web-ifc、ezdxf；
++- 未测它们的性能、内存、准确性、文件往返、坐标/单位、macOS arm64 打包、许可具体义务；
++- 未验证 Blender `bpy` module 在目标机器/版本的可用性和 headless 行为（官方文档页被 403，本轮仅用搜索摘要/许可页）；
++- 未访问真实现场/照片做测量；未检查 DWG 内容与坐标系；
++- 未做 IFC/STEP/GLB 的导出验收；
++- 未做任何云模型/VLM 的数据合规评估。
++
++## 6. 技术选择建议（相对 A0 原路线要改什么）
++
++1. **不启动 Manifold/OCCT/Blender spike**：对 B1 1F 场景没必要；A0 里的“Manifold 首选”只对“几何布尔任务”成立，目前没有授权/没有场景证据。先做设计语义/校验 vertical slice。
++2. **three.js 仍只做 view 层**：现有 viewer 只用于预览；绝不能成为状态/业务中心。无需重写。
++3. **A2-1 MCP 延后**：操作词表/领域模型还未定义；先把 zone/program/capacity/validation 原型做窄，再考虑 MCP。
++4. **IfcOpenShell/OCCT 仍后置**：只有当真实用户要求 IFC/STEP/图纸/精确 B-Rep 交付时才做 A5 适配；IFC 不成为 truth。
++5. **Blender 只能作为外置离线 worker**：若用，先合法评估 GPL；不得进核心运行/持久化。
++6. **CG 资产/照片/视觉**：作为“参考层”，不能作为测量/正确性依据；后续要带来源与标定。
++
++## 7. 需要 Human 决策的许可/采购问题（如未来）
++
++- 若采用 Blender GPL / OCCT LGPL / IfcOpenShell LGPL 的组合，需要谁做开源合规审查、许可公告、是否允许静态链接/分发？
++- DWG 路径：买商业 ODA 还是用 GPL 的 LibreDWG/仅 DXF ezdxf？取决于是否永久兼容客户 DWG 文件。
++- 是否允许引入云 VLM/LLM（数据是否可以出公司），以及账单/限额；证据照片/图纸是否涉密。
++
++## 8. 来源（访问日期：2026-12-20）
++
++- IfcOpenShell 官方主页：https://ifcopenshell.org/ （0.9.1；多语言/格式/2D drawing；schema IFC2X3/4/4X3）
++- IfcOpenShell docs：https://docs.ifcopenshell.org/ifcopenshell.html
++- Bonsai docs：https://docs.bonsaibim.org/ （Blender 上的 Native IFC authoring；IfcOpenShell 项目）
++- Manifold README：https://raw.githubusercontent.com/elalish/manifold/master/README.md （mesh booleans，不是 B-Rep/建筑语义）
++- Manifold repo/API：https://github.com/elalish/manifold ；https://manifoldcad.org/docs/jsapi/
++- Blender Python module：https://docs.blender.org/api/current/info_advanced_blender_as_bpy.html （官方页面；本轮 HTTP 403，用搜索摘要）
++- Blender license：https://www.blender.org/about/license/ （官方页面；本轮 HTTP 403，用搜索摘要）
++- OCCT overview/license：https://github.com/Open-Cascade-SAS/OCCT （GitHub API license LGPL-2.1）；官方 license 文本在 `https://sources.debian.org/src/opencascade/7.8.1%2bdfsg1-3/OCCT_LGPL_EXCEPTION.txt`
++- three.js docs：https://threejs.org/docs/ ；license MIT（GitHub API）
++- web-ifc：https://github.com/ThatOpen/engine_web-ifc （MPL-2.0）
++- ezdxf：https://github.com/mozman/ezdxf （MIT）
++- GitHub repo metadata（stars/pushed/license）通过 GitHub REST API 读取：blender/blender、elalish/manifold、Open-Cascade-SAS/OCCT、IfcOpenShell/IfcOpenShell、mrdoob/three.js、ThatOpen/engine_web-ifc、mozman/ezdxf（2026-12-20）。
++- A0 旧路线：`交接包/docs/下一代架构_2026-12-20/07_TECH_SELECTION.md`（历史建议，不是本轮已实测结论）。
++
++> 注：网页为外部资料，引用只作为资料；这些工具在本轮均**未在本机实际安装/运行**。软件许可最终判断请法务/项目负责人确认。
+diff --git a/交接包/docs/A3_assessment_2026-12-20/README.md b/交接包/docs/A3_assessment_2026-12-20/README.md
+new file mode 100644
+index 0000000..fe332cb
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/README.md
+@@ -0,0 +1,31 @@
++# A3 Assessment · 首个端到端建筑设计场景评估（2026-12-20）
++
++> Round `3DBUILD-20261220-05` · **Assessment only** · 状态：HARNESS_REPORTED
++> 结论：**CONDITIONAL GO** —— 只建议有界的 A3-1S B1 1F 垂直切片，不建议现在启动 MCP/几何内核。
++> 本轮没有修改 MAIBuild 产品代码、维纳 JSON 或 469 dirty。
++
++## 先读
++
++1. **[A3_ASSESSMENT_REPORT.md](A3_ASSESSMENT_REPORT.md)** — 结论、八个问题、风险、建议。
++2. [A3_SCENARIO.md](A3_SCENARIO.md) — B1 一层 146.01 m² 雨林主题概念设计 + 验收标准 + 失败边界。
++3. [A3_CAPABILITY_MAP.md](A3_CAPABILITY_MAP.md) — AI / MBP / 操作 / 建模 / 设计 / 工程依赖图与缺口。
++4. [A3_TOOL_EVALUATION.md](A3_TOOL_EVALUATION.md) — 自研 vs 外部；Blender/Manifold/OCCT/IfcOpenShell/three.js 等；许可。
++5. [A3_ROADMAP.md](A3_ROADMAP.md) — 下一轮建议、P0/P1/P2、前置条件与 exit gate。
++6. [A3_EVIDENCE.md](A3_EVIDENCE.md) — 实查命令、来源链接和证据索引。
++
++## 事实速览
++
++- 已接受基线：A2-0 `4ee5ff9…`，publication `7e7e47e…`；main 起点 `6ead8b8…`。
++- B1 1F：房间1 **58.72 m²** + 走廊 **28.57 m²** + 房间2 **58.72 m²** = **146.01 m²**；
++  39 件引擎陈设；南立面 1 个 1.8×2.2m 玻璃双扇门。
++- **`__corr.面积` 是走廊矩形，不是房间面积**；验收只能用 `宽_m×深_m`。
++- Vena 无 wall/slab/column/beam 实体；`结构` 字段不存在；旧文件明确 `不作为施工或下料依据`。
++- 本轮实际只读跑：59/59 A2 tests pass；旧 schedule/audit（B1 1F 5 条低）→ `/tmp` 输出。
++- 官方网页/仓库阅读时间：2026-12-20；**第三方工具未安装、未实测**。
++
++## 证据文件
++
++- [evidence/b1_baseline_facts.json](evidence/b1_baseline_facts.json) — B1 1F 宽/深/面积/摆件/门窗/数据 caveat。
++- [evidence/b1_audit_cost.json](evidence/b1_audit_cost.json) — B1 1F 的 5 条旧 audit low 与旧陈设估算。
++- [evidence/a3_baseline_tests.tap](evidence/a3_baseline_tests.tap) — A2 59-test 原生 TAP。
++- A2-0 报告：`mbp/docs/A2-0_IMPLEMENTATION_REPORT.md`；A1/A2 规范仍在 `mbp/docs/`。
+diff --git a/交接包/docs/A3_assessment_2026-12-20/evidence/a3_baseline_tests.tap b/交接包/docs/A3_assessment_2026-12-20/evidence/a3_baseline_tests.tap
+new file mode 100644
+index 0000000..3057954
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/evidence/a3_baseline_tests.tap
+@@ -0,0 +1,305 @@
++TAP version 13
++# Subtest: canonicalJson: key ordering, nesting, number handling, failure on non-finite
++ok 1 - canonicalJson: key ordering, nesting, number handling, failure on non-finite
++  ---
++  duration_ms: 1.765958
++  ...
++# Subtest: F-01: revision input range is explicit and excludes self-reference / derived fields
++ok 2 - F-01: revision input range is explicit and excludes self-reference / derived fields
++  ---
++  duration_ms: 1.952958
++  ...
++# Subtest: F-01: same canonical content = same revision (key order and object insertion order irrelevant)
++ok 3 - F-01: same canonical content = same revision (key order and object insertion order irrelevant)
++  ---
++  duration_ms: 0.363167
++  ...
++# Subtest: F-01: changing canonical content changes revision; assets participate
++ok 4 - F-01: changing canonical content changes revision; assets participate
++  ---
++  duration_ms: 0.356541
++  ...
++# Subtest: F-01: verifyRevision detects tamper; no cyclic object graph is hashable
++ok 5 - F-01: verifyRevision detects tamper; no cyclic object graph is hashable
++  ---
++  duration_ms: 0.606167
++  ...
++# Subtest: F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
++ok 6 - F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
++  ---
++  duration_ms: 0.87025
++  ...
++# Subtest: schemas declare JSON Schema 2020-12 and load
++ok 7 - schemas declare JSON Schema 2020-12 and load
++  ---
++  duration_ms: 4.074875
++  ...
++# Subtest: actual imported Vena state satisfies schemas + semantic checks
++ok 8 - actual imported Vena state satisfies schemas + semantic checks
++  ---
++  duration_ms: 1736.61625
++  ...
++# Subtest: manifest square: valid passes; missing required / wrong units / bad revision fail
++ok 9 - manifest square: valid passes; missing required / wrong units / bad revision fail
++  ---
++  duration_ms: 3.780292
++  ...
++# Subtest: entity schema: valid and negative tests; parent is forbidden
++ok 10 - entity schema: valid and negative tests; parent is forbidden
++  ---
++  duration_ms: 0.585
++  ...
++# Subtest: relation schema: valid and negative tests
++ok 11 - relation schema: valid and negative tests
++  ---
++  duration_ms: 0.208916
++  ...
++# Subtest: semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
++ok 12 - semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
++  ---
++  duration_ms: 88.5545
++  ...
++# Subtest: manifest stats are not part of the revision preimage
++ok 13 - manifest stats are not part of the revision preimage
++  ---
++  duration_ms: 43.455834
++  ...
++# Subtest: legacy import is read-only, complete per declared mapping, and deterministic
++ok 14 - legacy import is read-only, complete per declared mapping, and deterministic
++  ---
++  duration_ms: 3018.908542
++  ...
++# Subtest: legacy mapping preserves source pointers, legacyId, asset references and L0
++ok 15 - legacy mapping preserves source pointers, legacyId, asset references and L0
++  ---
++  duration_ms: 4.660542
++  ...
++# Subtest: import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
++ok 16 - import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
++  ---
++  duration_ms: 0.506209
++  ...
++# Subtest: happy path: create → update → move → add/remove relation; preview never mutates canonical state
++ok 17 - happy path: create → update → move → add/remove relation; preview never mutates canonical state
++  ---
++  duration_ms: 3610.546
++  ...
++# Subtest: invalid operations are rejected and leave canonical state untouched
++ok 18 - invalid operations are rejected and leave canonical state untouched
++  ---
++  duration_ms: 237.627792
++  ...
++# Subtest: optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
++ok 19 - optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
++  ---
++  duration_ms: 710.987916
++  ...
++# Subtest: preview lifecycle: expiry, cancel, one-time consumption
++ok 20 - preview lifecycle: expiry, cancel, one-time consumption
++  ---
++  duration_ms: 686.023167
++  ...
++# Subtest: F-04 approval is bound to project, actor, baseRevision, preview digest and scope
++ok 21 - F-04 approval is bound to project, actor, baseRevision, preview digest and scope
++  ---
++  duration_ms: 611.919458
++  ...
++# Subtest: F-04 failed object persistence does not pollute canonical state and the same preview can retry
++ok 22 - F-04 failed object persistence does not pollute canonical state and the same preview can retry
++  ---
++  duration_ms: 335.215583
++  ...
++# Subtest: F-04 revert appends compensation, restores business state, and does not rewrite history
++ok 23 - F-04 revert appends compensation, restores business state, and does not rewrite history
++  ---
++  duration_ms: 474.3735
++  ...
++# Subtest: approval record carries the bound fields explicitly
++ok 24 - approval record carries the bound fields explicitly
++  ---
++  duration_ms: 345.621125
++  ...
++# Subtest: local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
++ok 25 - local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
++  ---
++  duration_ms: 1624.592708
++  ...
++# Subtest: L0 is tiny and loads from manifest + derived/l0.json only
++ok 26 - L0 is tiny and loads from manifest + derived/l0.json only
++  ---
++  duration_ms: 75.359583
++  ...
++# Subtest: query: summary-like counts, get by id, object catalog, by type
++ok 27 - query: summary-like counts, get by id, object catalog, by type
++  ---
++  duration_ms: 46.338958
++  ...
++# Subtest: query: building / level / space scope filters resolve via relations
++ok 28 - query: building / level / space scope filters resolve via relations
++  ---
++  duration_ms: 57.278375
++  ...
++# Subtest: query: pagination + field projection keeps local responses small
++ok 29 - query: pagination + field projection keeps local responses small
++  ---
++  duration_ms: 59.044625
++  ...
++# Subtest: F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
++ok 30 - F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
++  ---
++  duration_ms: 2700.119334
++  ...
++# Subtest: F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
++ok 31 - F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
++  ---
++  duration_ms: 3.228291
++  ...
++# Subtest: F-05 numeric boundaries and string escaping are deterministic
++ok 32 - F-05 numeric boundaries and string escaping are deterministic
++  ---
++  duration_ms: 2.013417
++  ...
++# Subtest: F-05 illegal values are rejected, never silently serialized
++ok 33 - F-05 illegal values are rejected, never silently serialized
++  ---
++  duration_ms: 0.607875
++  ...
++# Subtest: F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
++ok 34 - F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
++  ---
++  duration_ms: 132.15925
++  ...
++# Subtest: F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
++ok 35 - F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
++  ---
++  duration_ms: 58.704792
++  ...
++# Subtest: F-08 shipped MBP schemas use only keywords the validator executes
++ok 36 - F-08 shipped MBP schemas use only keywords the validator executes
++  ---
++  duration_ms: 1.409125
++  ...
++# Subtest: F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
++ok 37 - F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
++  ---
++  duration_ms: 0.700791
++  ...
++# Subtest: F-08 every declared keyword has an effect (positive / negative cases)
++ok 38 - F-08 every declared keyword has an effect (positive / negative cases)
++  ---
++  duration_ms: 0.572
++  ...
++# Subtest: F-08 valid schemas still validate the real 1583-entity Vena state
++ok 39 - F-08 valid schemas still validate the real 1583-entity Vena state
++  ---
++  duration_ms: 1844.974958
++  ...
++# Subtest: A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
++ok 40 - A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
++  ---
++  duration_ms: 1678.769833
++  ...
++# Subtest: A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
++ok 41 - A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
++  ---
++  duration_ms: 1656.262542
++  ...
++# Subtest: split/merge buckets is maintenance-only and preserves revision + content
++ok 42 - split/merge buckets is maintenance-only and preserves revision + content
++  ---
++  duration_ms: 1753.512125
++  ...
++# Subtest: local entity read reads exactly one shard (not all entities) and returns the same entity
++ok 43 - local entity read reads exactly one shard (not all entities) and returns the same entity
++  ---
++  duration_ms: 4.406875
++  ...
++# Subtest: a tampered shard is caught by full load (not silently trusted)
++ok 44 - a tampered shard is caught by full load (not silently trusted)
++  ---
++  duration_ms: 12.421958
++  ...
++# Subtest: manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
++ok 45 - manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
++  ---
++  duration_ms: 1.104708
++  ...
++# Subtest: revision-level state cache: miss -> hit, and clear makes disk authoritative again
++ok 46 - revision-level state cache: miss -> hit, and clear makes disk authoritative again
++  ---
++  duration_ms: 1902.974583
++  ...
++# Subtest: multi-process: a child commit changes the manifest; the parent never reuses the old cached state
++ok 47 - multi-process: a child commit changes the manifest; the parent never reuses the old cached state
++  ---
++  duration_ms: 803.860667
++  ...
++# Subtest: cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
++ok 48 - cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
++  ---
++  duration_ms: 229.30825
++  ...
++# Subtest: cache state carries revision identity; a stale revision lookup cannot return another revision
++ok 49 - cache state carries revision identity; a stale revision lookup cannot return another revision
++  ---
++  duration_ms: 167.522459
++  ...
++# Subtest: preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
++ok 50 - preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
++  ---
++  duration_ms: 2840.7465
++  ...
++# Subtest: preview state machine: approved preview can be cancelled; expired cannot be approved
++ok 51 - preview state machine: approved preview can be cancelled; expired cannot be approved
++  ---
++  duration_ms: 875.602833
++  ...
++# Subtest: F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
++ok 52 - F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
++  ---
++  duration_ms: 411.866834
++  ...
++# Subtest: F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
++ok 53 - F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
++  ---
++  duration_ms: 1121.2985
++  ...
++# Subtest: F-06 concurrent commit of one preview: exactly one success, no duplicate commit
++ok 54 - F-06 concurrent commit of one preview: exactly one success, no duplicate commit
++  ---
++  duration_ms: 457.293542
++  ...
++# Subtest: F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
++ok 55 - F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
++  ---
++  duration_ms: 644.788375
++  ...
++# Subtest: SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
++ok 56 - SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
++  ---
++  duration_ms: 461.253083
++  ...
++# Subtest: SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
++ok 57 - SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
++  ---
++  duration_ms: 444.2215
++  ...
++# Subtest: disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
++ok 58 - disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
++  ---
++  duration_ms: 2438.020584
++  ...
++# Subtest: UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
++ok 59 - UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
++  ---
++  duration_ms: 2004.129208
++  ...
++1..59
++# tests 59
++# suites 0
++# pass 59
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 9297.617417
+diff --git a/交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json b/交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json
+new file mode 100644
+index 0000000..e97782e
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json
+@@ -0,0 +1,76 @@
++{
++  "audit_b1_1f": [
++    {
++      "严重度": "低",
++      "建筑": "B1",
++      "楼层": "一层",
++      "房间": "房间1",
++      "类型": "茶几",
++      "名称": "茶几01",
++      "规则": "动线受阻",
++      "详情": "门(N)→对面墙通行带宽 1.20m，茶几01 占用后仅剩 0.02m",
++      "建议": "移到门轴线两侧，或把通道净宽留到 ≥0.9m"
++    },
++    {
++      "严重度": "低",
++      "建筑": "B1",
++      "楼层": "一层",
++      "房间": "房间1",
++      "类型": "窗墙比",
++      "名称": "S 立面",
++      "规则": "窗墙比",
++      "详情": "9%（洞口 4.0m² / 立面 42.1m²）",
++      "建议": "采光偏弱，可考虑加窗或浅色化"
++    },
++    {
++      "严重度": "低",
++      "建筑": "B1",
++      "楼层": "一层",
++      "房间": "房间1",
++      "类型": "沙发×边几",
++      "名称": "沙发01 / 边几01",
++      "规则": "相邻(设计)",
++      "详情": "重叠 0.08 m²",
++      "建议": "设计邻接件，确认无穿插即可"
++    },
++    {
++      "严重度": "低",
++      "建筑": "B1",
++      "楼层": "一层",
++      "房间": "房间2",
++      "类型": "茶几",
++      "名称": "茶几01",
++      "规则": "动线受阻",
++      "详情": "门(S)→对面墙通行带宽 1.20m，茶几01 占用后仅剩 0.02m",
++      "建议": "移到门轴线两侧，或把通道净宽留到 ≥0.9m"
++    },
++    {
++      "严重度": "低",
++      "建筑": "B1",
++      "楼层": "一层",
++      "房间": "房间2",
++      "类型": "沙发×边几",
++      "名称": "沙发01 / 边几01",
++      "规则": "相邻(设计)",
++      "详情": "重叠 0.25 m²",
++      "建议": "设计邻接件，确认无穿插即可"
++    }
++  ],
++  "audit_b1_1f_count": 5,
++  "all_audit_count": 92,
++  "schedule_b1_1f": [
++    {
++      "建筑": "B1",
++      "楼层": "一层",
++      "房间数": "3",
++      "面积_m2": "146.01",
++      "件数": "39",
++      "金额低": "19480",
++      "金额高": "54900"
++    }
++  ],
++  "notes": [
++    "schema of audit CSV copied as produced by tools/audit.mjs; no modification",
++    "cost is furnishing estimate from asset_registry.单价表, not renovation budget"
++  ]
++}
+diff --git a/交接包/docs/A3_assessment_2026-12-20/evidence/b1_baseline_facts.json b/交接包/docs/A3_assessment_2026-12-20/evidence/b1_baseline_facts.json
+new file mode 100644
+index 0000000..3f8bb3b
+--- /dev/null
++++ b/交接包/docs/A3_assessment_2026-12-20/evidence/b1_baseline_facts.json
+@@ -0,0 +1,113 @@
++{
++  "building": "B1",
++  "floor": "一层",
++  "floor_height_m": 2.65,
++  "building_floor_count": 4,
++  "building_plan_m": [
++    16.4675,
++    9.7978
++  ],
++  "building_footprint_area_m2": 161.35,
++  "rooms": [
++    {
++      "name": "房间1",
++      "type": "房间",
++      "x": -46.2,
++      "y": 56.72,
++      "width": 15.87,
++      "depth": 3.7,
++      "area_width_depth": 58.72,
++      "area_if_using_old_corr": 28.566,
++      "props": 17,
++      "prop_types": {
++        "沙发": 1,
++        "茶几": 1,
++        "地毯": 1,
++        "长椅": 1,
++        "落地灯": 1,
++        "挂画": 2,
++        "仙人掌盆栽": 1,
++        "书架": 1,
++        "边几": 1,
++        "接待台": 1,
++        "吧椅": 2,
++        "扶手椅": 1,
++        "青瓷赏碗": 1,
++        "仙鹤铜塑": 1,
++        "陶制茶罐·中式": 1
++      }
++    },
++    {
++      "name": "走廊",
++      "type": "走廊",
++      "x": -46.2,
++      "y": 60.42,
++      "width": 15.87,
++      "depth": 1.8,
++      "area_width_depth": 28.57,
++      "area_if_using_old_corr": 28.566,
++      "props": 5,
++      "prop_types": {
++        "挂画": 1,
++        "壁灯": 1,
++        "垃圾桶": 1,
++        "仙人掌盆栽": 2
++      }
++    },
++    {
++      "name": "房间2",
++      "type": "房间",
++      "x": -46.2,
++      "y": 62.22,
++      "width": 15.87,
++      "depth": 3.7,
++      "area_width_depth": 58.72,
++      "area_if_using_old_corr": 28.566,
++      "props": 17,
++      "prop_types": {
++        "沙发": 1,
++        "茶几": 1,
++        "地毯": 1,
++        "长椅": 1,
++        "落地灯": 1,
++        "挂画": 2,
++        "仙人掌盆栽": 1,
++        "书架": 1,
++        "边几": 1,
++        "接待台": 1,
++        "吧椅": 2,
++        "扶手椅": 1,
++        "青瓷赏碗": 1,
++        "仙鹤铜塑": 1,
++        "陶制茶罐·中式": 1
++      }
++    }
++  ],
++  "total_area_width_depth": 146.01,
++  "openings": [
++    {
++      "建筑": "B1",
++      "立面": "南",
++      "楼层": "一层",
++      "构件": "玻璃双扇门",
++      "洞口宽_m": 1.8,
++      "洞口高_m": 2.2,
++      "水平定位_m": 14.72,
++      "定位规则": "洞口中心到本立面起点的距离",
++      "洞口底相对道路标高_m": 0.45,
++      "依据": "用户确认门窗位于 B1 超出 B 的东侧部分中线；由 CAD 相邻关系计算",
++      "置信度": "高"
++    }
++  ],
++  "source_file": {
++    "名称": "维纳乐园（纳维乐园）园区建筑参数规格",
++    "版本": "照片推定第九版·C1连接与地坪校正版",
++    "用途": "供 AI 或建模程序完整复刻园区 3D 粗模型；不作为施工或下料依据",
++    "生成方式": "由 CAD 总平面提取坐标 ＋ 用户确认尺寸 ＋ 照片推定参数合并而成，与现有 GLB 粗模型同源"
++  },
++  "generated_at": "2026-12-20",
++  "caveats": [
++    "文件说明 says: 不作为施工或下料依据",
++    "__corr 是走廊矩形（供规则判断门朝向）而不是房间面积；禁止用它当房间面积"
++  ]
++}
+diff --git a/交接包/docs/下一代架构_2026-12-20/README.md b/交接包/docs/下一代架构_2026-12-20/README.md
+index 34937fe..1309afd 100644
+--- a/交接包/docs/下一代架构_2026-12-20/README.md
++++ b/交接包/docs/下一代架构_2026-12-20/README.md
+@@ -1,5 +1,7 @@
+ # MAIBuild · AI-Native 产品架构与下一代技术路线（2026-12-20）
+ 
++> **2026-12-20 A3 Assessment 后续**：首个端到端场景评估与工具/路线结论见 [`../A3_assessment_2026-12-20/README.md`](../A3_assessment_2026-12-20/README.md)。本轮仅评估（CONDITIONAL GO to A3-1S），不改产品代码。
++
+ > **本轮性质：Planning / Assessment / Architecture Research。**
+ > **无实施授权**：本目录全部是评估、设计与规划，不是已经实现的功能；本轮未改业务代码、数据、基线。
+ > 基准：`main @ 4fc0819`（= 上一轮 3DBUILD-20261220-01 的后续文档提交）；旧 Workbench 阶段记录保持可查（git / state）。

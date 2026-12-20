@@ -1,0 +1,1 @@
+CONDITIONAL GO to bounded A3-1S (B1 1F vertical slice) only; do not start A2-1 MCP or A2-2 geometry. P0: zone/program/constraint/metrics + measure/check + reversible placement + 2 options comparison; 8 preconditions/AC-01..12.
