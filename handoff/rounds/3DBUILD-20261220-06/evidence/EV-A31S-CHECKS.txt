@@ -1,0 +1,1 @@
+20 checks/solution: 9 PASS,0 FAIL,4 NOT_VERIFIED,7 ASSUMPTION_BASED. AC 7 PASS/5 NOT_VERIFIED/0 FAIL. circulation NOT_VERIFIED due 0.9m interior door<1.2 and viewer-derived position; conditional widths A exp3.6/lightfood.9/retail.9; B exp.7/lightfood1.4/retail1.4. arrival door swing unknown (clearance ASSUMPTION_BASED).
