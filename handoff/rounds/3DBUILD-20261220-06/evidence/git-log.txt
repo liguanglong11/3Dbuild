@@ -1,0 +1,2 @@
+ddde1ce feat(a3-1s): B1 1F concept slice — design domain, deterministic checks, 2 alternatives, viewer HUD, 86 tests
+a700929 docs(a3-1s): Gate 0 preflight — B1 1F geometry/entrance/39 props, GO with limits

@@ -1,0 +1,1 @@
+B1 1F width×depth=58.719+28.566+58.719=146.004m²; 39 old props each not_participating; 35 new. cost A 31,400–78,000/B 28,000–70,000 from asset_registry only; old39 19,480–54,900 reference; budget B NOT_PROVIDED. source sha unchanged; 469 dirty unchanged.

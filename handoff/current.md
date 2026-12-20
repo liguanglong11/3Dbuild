@@ -1,18 +1,18 @@
 # Project Workbench — current handoff
 
-Latest round: **3DBUILD-20261220-05** → [handoff page](rounds/3DBUILD-20261220-05/handoff.md)
+Latest round: **3DBUILD-20261220-06** → [handoff page](rounds/3DBUILD-20261220-06/handoff.md)
 
-- Commit: `a42a0b1d951660cba84e1a2ce5d936856e011ef6`
-- Base: `6ead8b8d9cf4c1200240d7204628171809d24ffb`
-- Generated: 2026-12-20T10:56:16.885Z
+- Commit: `ddde1cef549de11319283d27c1dcb8460d5095e6`
+- Base: `6b73f8577012ae82c5fc7c43230dc3467871cb7e`
+- Generated: 2026-12-20T11:39:00.209Z
 - Stable entry: https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md
 
 ## Message for ChatGPT
 
 ```text
-请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261220-05）：
+请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-20261220-06）：
 https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md
 
-本轮固定 commit：a42a0b1d951660cba84e1a2ce5d936856e011ef6
+本轮固定 commit：ddde1cef549de11319283d27c1dcb8460d5095e6
 ```
 

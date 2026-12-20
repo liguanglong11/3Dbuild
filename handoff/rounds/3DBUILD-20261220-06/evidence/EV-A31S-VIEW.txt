@@ -1,0 +1,1 @@
+Reused viewer build with HUD + zone translucent boxes + 2D mini-map + compare page; Safari manual smoke screenshots show HUD/table; no automated pixel/DOM regression, no new dependency; viewer.js unchanged.

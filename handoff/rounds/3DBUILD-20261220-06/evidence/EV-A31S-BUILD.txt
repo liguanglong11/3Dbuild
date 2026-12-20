@@ -1,0 +1,1 @@
+base rev_5bf43…; A rev_5e0453ec1e18de0a728ee4dde955fe936be56fdb00a78923d674af86968666f2; B rev_177a20dfd71b7bd573126f6edaed29a2437018c69ea0fcad96bffa03bcd9ce6d; each 172 ops=46 created/39 deleted/7 constraints/80 rel+39 rel-; requiresApproval true→approved by agent actor→commit→revert exact base. invalid/stale/expired cases HEAD unchanged.
