@@ -1,0 +1,1 @@
+11: concurrent approve=1 win; cancel vs commit consistent; commit same preview=1 win+E_PREVIEW_CONSUMED; faultFinalizeEvent → commit/revert ok committed warnings; SIGKILL after switch → recoverPending commit_recovered; before → aborted & retry; 12: RLIMIT_FSIZE EFBIG → HEAD unchanged, tx aborted, retry; 13: HEAD other → UNRESOLVED + E_TX_UNRESOLVED on write.

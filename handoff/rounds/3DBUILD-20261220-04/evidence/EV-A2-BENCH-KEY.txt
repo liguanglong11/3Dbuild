@@ -1,0 +1,1 @@
+propose 111.974→61.665ms; commit 190.268→112.134ms; small-change bytes 760,591→65,243; entity shard 41,772B (A1 751,830B whole part); loc read 49,437B; full verify 69.435ms; QueryIndex 26.073→29.853ms (regress); newproc first 33.881→41.198ms; AI payload 3598 same; 1/32 shard entries for building edit; concurrency 1+E_STALE; recovery 27.475ms.

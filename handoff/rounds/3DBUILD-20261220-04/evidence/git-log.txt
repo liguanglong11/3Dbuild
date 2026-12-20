@@ -1,0 +1,2 @@
+4ee5ff9 feat(mbp): A2-0 内核强化 — 分片增量存储、state cache、journal 恢复、MBP-Canon 0.1、validator 白名单
+758e97a docs(a2-0): preflight — A1 baseline recheck, isolated worktree, A2-0 task scope/deps
