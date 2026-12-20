@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 3,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T08:57:42.899Z",
+  "updated_at": "2026-12-20T09:01:27.533Z",
   "project_id": "3dbuild",
   "current_phase": "P1",
   "current_milestone": "M1",
@@ -37,7 +37,7 @@
       "https://github.com/liguanglong11/3Dbuild"
     ]
   },
-  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。",
+  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。",
   "plan_changes": [],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -55,14 +55,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等用户/ChatGPT 确认下一阶段主线（建议 P1 工程基座：清脏区 + CI + Mac 数据链 + 文档数字）；确认前不启动开发。",
+  "next_action": "等待 ChatGPT 独立审查 3DBUILD-20261220-01（HARNESS_REPORTED，handoff/current.md）；之后用户确认下一阶段主线（建议 P1 工程基座）。",
   "last_change": {
-    "at": "2026-12-20T08:57:42.899Z",
+    "at": "2026-12-20T09:01:27.533Z",
     "by": "agent",
-    "source": "2026-12-20 项目知识恢复审计 + GitHub/Workbench 接入（docs-only）",
+    "source": "workbench_handoff_publish publication 52082f8（L1/L2/L3 13/13 回读验证）；2026-12-20",
     "evidence_refs": [
-      "交接包/docs/项目恢复_2026-12-20/05_DEVELOPMENT_STATUS.md",
-      "交接包/docs/项目恢复_2026-12-20/99_EVIDENCE_INDEX.md"
+      "handoff/current.md",
+      "state/rounds/3DBUILD-20261220-01.json"
     ]
   }
 }
