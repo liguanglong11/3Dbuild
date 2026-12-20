@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 11,
+  "revision": 12,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T10:55:37.844024Z",
+  "updated_at": "2026-12-20T10:59:21.609Z",
   "project_id": "3dbuild",
   "current_phase": "A3-AS",
   "current_milestone": "AM3-AS",
@@ -159,7 +159,7 @@
       "交接包/docs/A3_assessment_2026-12-20/README.md"
     ]
   },
-  "technical_state": "2026-12-20 晚 A2-0 已发布：round 3DBUILD-20261220-04（delivery，固定 commit 4ee5ff9，base 77157a6），publication 7e7e47e（handoff 分支，51/51 files verified），HARNESS_REPORTED。59/59 tests PASS；sharded 16-bucket；小改写 65,243B（A1 760,591）；propose 61.665ms（A1 111.974）；commit 112.134ms（A1 190.268）；QueryIndex load 29.853ms（A1 26.073，未改善）；旧 A1 revision 不变；F-05..F-08 addressed。A2-1/A2-2 仍未启动。Remaining: QueryIndex 回退、commit 全量 validate/hash、无 shard GC、同 revision 外改 cache blind spot、UNRESOLVED 无自动解决、无 power-loss/multi-host。 2026-12-20 A3 Assessment（仅评估，未改产品代码）：B1 1F 146.01m²（2×58.72+28.57，宽×深；__corr.面积是走廊别用）；39 件引擎陈设；1 个南门 1.8×2.2m；现 audit 5低；无 wall/slab/colum/beam；无结构字段；旧文件声明不作施工依据。关键缺口：zone/program/constraint/metrics/动线校验未实现，48/51 空间无 功能。工具只读官方资料未跑。建议 CONDITIONAL GO → 仅 A3-1S B1 1F 垂直切片；A2-1/A2-2/A3 实施未授权。A2-0 59/59 重跑通过，旧 JSON sha 未变。",
+  "technical_state": "2026-12-20 A3 Assessment 已发布：round 3DBUILD-20261220-05（assessment，固定 commit a42a0b1，base 6ead8b8，publication f8256bb，66/66 files verified，HARNESS_REPORTED）。结论 CONDITIONAL GO：只建议有界 A3-1S B1 1F 垂直切片；不建议现在 MCP/几何内核。B1 1F 146.01m²；__corr.面积是走廊矩形，必须 width×depth；Vena 无 wall/slab/column/beam、无结构；48/51 空间无 功能；39 引擎陈设；1 个南门；5 条 low audit；家具成本 19,480–54,900 无装修/人工。F-05..F-08 closed；A3-F-01..06 open。无产品代码 diff；59/59 tests pass；旧 JSON sha 未变；469 dirty 未动。A2-0 限制仍在。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -210,14 +210,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A3 Assessment（round 3DBUILD-20261220-05）；请 Human 决定是否接受 A3 评估结论与是否另行授权有界的 A3-1S（B1 1F vertical slice）。A2-1/A2-2/A3 实施未授权，不启动。",
+  "next_action": "等待 ChatGPT 独立审查 A3 Assessment（round 3DBUILD-20261220-05，assessment；固定 commit a42a0b1，publication f8256bb，66/66 files verified，HARNESS_REPORTED）；请 Human 决定是否接受 CONDITIONAL GO 与是否授权有界的 A3-1S。A2-1/A2-2/A3 实施未授权，不启动。",
   "last_change": {
-    "at": "2026-12-20T10:55:37.844024Z",
+    "at": "2026-12-20T10:59:21.609Z",
     "by": "agent",
-    "source": "2026-12-20 A3 Assessment（assessment only；文档/状态更新）",
+    "source": "workbench_handoff_publish 3DBUILD-20261220-05 @ f8256bb；assessment；66/66 verified",
     "evidence_refs": [
-      "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md",
-      "state/plan.json"
+      "handoff/current.md",
+      "state/rounds/3DBUILD-20261220-05.json",
+      "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md"
     ]
   }
 }
