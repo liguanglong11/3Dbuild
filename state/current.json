@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 4,
+  "revision": 5,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T09:28:28.259440Z",
+  "updated_at": "2026-12-20T09:30:41.270Z",
   "project_id": "3dbuild",
   "current_phase": "A1",
   "current_milestone": "AM1",
@@ -62,7 +62,7 @@
       "交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md"
     ]
   },
-  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。 2026-12-20 下午：AI-Native 架构规划（A0）完成 10 份文档（docs/下一代架构_2026-12-20/）：核心结论=MBP 模块项目包 + MOP 事务型 Agent API + Manifold/Blender 外置内核 + 任务分层上下文；实测 base64 占 spec 83.5%（3,085,688B）、剥后 543KB/gzip 125KB；路线 A0→A5，旧 P1–P4 保留并映射。待 Human 决定 H-01..H-06（产品定位/架构押注/A1 授权/AI 数据边界/精度目标/旧数据保护）。",
+  "technical_state": "2026-12-20 审计（快照 ffd5a82，205 commits）：--fast 重跑 PASS；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26 + orient 108/14）；schedule/audit CLI 实跑（7706.61 m² / 1337 件 / 高0中0低92）。发现：无 CI/tag、469 项脏工作区（11 M + 458 ??）、Mac 数据链不可复现（缺 numpy/ezdxf/trimesh + dwg2dxf 是 Linux ELF + /root 路径）、公网 404、文档数字过期、无几何内核/无单测。GitHub liguanglong11/3Dbuild 已建并推送；Workbench 已接入。技术路线（03）全部为 PROPOSED，待用户/ChatGPT 确认。2026-12-20 round 3DBUILD-20261220-01 published: HARNESS_REPORTED；固定 commit 4591580（base ffd5a82），publication 52082f8（handoff 分支）；handoff/current.md 已 13/13 文件哈希回读校验。 2026-12-20 下午：AI-Native 架构规划（A0）完成 10 份文档（docs/下一代架构_2026-12-20/）：核心结论=MBP 模块项目包 + MOP 事务型 Agent API + Manifold/Blender 外置内核 + 任务分层上下文；实测 base64 占 spec 83.5%（3,085,688B）、剥后 543KB/gzip 125KB；路线 A0→A5，旧 P1–P4 保留并映射。待 Human 决定 H-01..H-06（产品定位/架构押注/A1 授权/AI 数据边界/精度目标/旧数据保护）。A0 published：round 3DBUILD-20261220-02（assessment，固定 commit d1ba593，base 4fc0819），publication 40845a2（handoff 分支），25/25 handoff 文件 SHA-256 回读验证，HARNESS_REPORTED。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。"
   ],
@@ -94,14 +94,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 审查 3DBUILD-20261220-02（A0 架构规划）；请 Human 对 09_HUMAN_DECISIONS 的 H-01..H-06 做决定（尤其 H-03 是否批准 A1 限时 2–4 周试点）。批准前不启动实施。",
+  "next_action": "等待 ChatGPT 独立审查 3DBUILD-20261220-02（A0 架构规划，handoff/current.md）；请 Human 对 H-01..H-06 做战略决定（尤其 H-03 是否批准 A1 限时 2–4 周试点）。在获得授权前不启动 A1/任何实施。",
   "last_change": {
-    "at": "2026-12-20T09:01:27.533Z",
+    "at": "2026-12-20T09:30:41.270Z",
     "by": "agent",
-    "source": "workbench_handoff_publish publication 52082f8（L1/L2/L3 13/13 回读验证）；2026-12-20",
+    "source": "workbench_handoff_publish publication 40845a2（25/25 回读验证）；2026-12-20 A0 架构规划",
     "evidence_refs": [
       "handoff/current.md",
-      "state/rounds/3DBUILD-20261220-01.json"
+      "state/rounds/3DBUILD-20261220-02.json"
     ]
   }
 }
