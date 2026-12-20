@@ -1,0 +1,1 @@
+branch a3-2-t1-exp @120a756e (not merged main); bridge incremental A→A-v2 7ops vs full rebuild181, capacity10, 0 errors, rollbackEqualsPrev true; 4/4 bridge tests; quantity cost official table; render 2D. prototype median96.92ms>54.58ms overhead; limitations.

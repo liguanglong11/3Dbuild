@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T17:27:14.856Z",
+  "round": "3DBUILD-20261221-01",
+  "slug": "3DBUILD-20261221-01",
+  "project": {
+    "name": "维纳乐园陈设工具链（MAIBuild）",
+    "id": "3dbuild"
+  },
+  "repo": "liguanglong11/3Dbuild",
+  "mode": "assessment",
+  "branch": "a3-2-t1-delivery",
+  "commit": "01ad86712d39015e93be2363a305a3d8c65e762a",
+  "base": "30e220f85d3c03cf768ddb9694a8fb6af62cf8be",
+  "question": "请独立审查 A3-2-T1「AI 自主设计、工具发现与产品进化实验」（round 3DBUILD-20261221-01；main-only report，base30e220f，fixed01ad867；设计能力自评84.5/100<85，未认定通过；Round自评SELF_REVIEW_PASS）。重点核查：1) 盲测是否真正独立、只用了原始资料/测试 brief，没有用 A3-1S 旧答案；输入哈希/基线冻结/tag 8d1820b 是否可验证；2) 基线评分75/100与升级后84.5/100是否由证据支持，尤其是iteration_trace从7→14（A→A-v2 7 ops vs181、rollback exact）和B area range 4/5→5/5；是否出现“为了过线改标准”或把自我评分当独立验收；3) 10项gap根因分类与影响是否真实，外部工具研究（OR-Tools/Shapely/Blender/IfcOpenShell/Manifold）是否过度/不足，是否不该先接内核；4) 隔离实验仅分支a3-2-t1-exp@120a756e，main无实验代码、无生产/旧JSON/469dirty改动；是否有违规合并或数据改动；5) 复测是否同task/brief/inputs/evaluator、是否未用升级答案反改基线；6) 新缺陷与回归（capacity无独立check、软target报告易漏、bridge慢于full rebuild、unpriced、B NV3）是否诚实；7) 剩余真实数据/需求缺口与下一阶段产品优先级是否合理。请指出是否接受此自评/实验成果，哪些需Human决定或返工。不允许把自我评分直接当成通过。",
+  "declared_change_count": 62,
+  "cumulative_change_count": 62,
+  "files": [
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 434,
+      "bytes": 22134,
+      "sha256": "271ec2d6c69452abf8ce7618651265eef73e2e78c468fcd48f046aa1e5afb2eb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 23,
+      "bytes": 8315,
+      "sha256": "e321dad68efd6166fc329c49f5b7e6b3ae307d987738ee707e73f636964d2c86",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/state/decisions.jsonl"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 912,
+      "bytes": 34581,
+      "sha256": "15e8004913a88fcf582b74d3277b030105d8f567cf14801e0ff75f1742be8233",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/state/plan.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/state/plan.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/A3_2_T1_AI_DESIGN_AND_TOOL_EVOLUTION_REPORT.md",
+      "status": "added",
+      "lines": 267,
+      "bytes": 26653,
+      "sha256": "d0e5da6eb0c2a9f164fbdf4e8bdeb2a8249c86b2f6ea298231c609788dabd146",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/A3_2_T1_AI_DESIGN_AND_TOOL_EVOLUTION_REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/A3_2_T1_AI_DESIGN_AND_TOOL_EVOLUTION_REPORT.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/DELIVERY_SCOPE.md",
+      "status": "added",
+      "lines": 11,
+      "bytes": 1562,
+      "sha256": "ef22555353b536cab4450f4dd43dd0544d89193033d9ae519d69723f262b45f5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/DELIVERY_SCOPE.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/DELIVERY_SCOPE.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/EXTERNAL_TOOL_RESEARCH.md",
+      "status": "added",
+      "lines": 18,
+      "bytes": 3618,
+      "sha256": "02a998bbbeb05b6971fcaca8e592e4fd0e1cacf1e667cf9a2f3dde28d01c5db6",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/EXTERNAL_TOOL_RESEARCH.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/EXTERNAL_TOOL_RESEARCH.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/GAP_ANALYSIS.md",
+      "status": "added",
+      "lines": 16,
+      "bytes": 4565,
+      "sha256": "dc47f16b1af4b936dff20ac9e939485839b253f1223bf7ee38dd7a16437508dd",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/GAP_ANALYSIS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/GAP_ANALYSIS.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/README.md",
+      "status": "added",
+      "lines": 29,
+      "bytes": 2408,
+      "sha256": "f3e5ccb1a8ea2f8c79eb2b9552cb75b045ca7da97ab125c573e7996a3f7d648f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/README.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/blind_protocol.md",
+      "status": "added",
+      "lines": 23,
+      "bytes": 2054,
+      "sha256": "8ef630fb25dcba89507f646f6e40e6007dbe2e1197ea136146db05596113b6d7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/blind_protocol.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/blind_protocol.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/benchmark.json",
+      "status": "added",
+      "lines": 36,
+      "bytes": 830,
+      "sha256": "ecca3440c149c43027bddfb96536895a2cf998bfb01967af72ee6e0b3261d8fc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/benchmark.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/benchmark.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/bridge-tests.tap",
+      "status": "added",
+      "lines": 30,
+      "bytes": 1029,
+      "sha256": "1ab6cc0abce67a3597a8953820f6ece92e903f087317f13bbe456cd1ddcdb434",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/bridge-tests.tap",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/bridge-tests.tap"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-A-v2.json",
+      "status": "added",
+      "lines": 95,
+      "bytes": 1765,
+      "sha256": "79741ce085192aeb7e36ef555d496c7d12052e8cac2f72ddb40ced548da79158",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-A-v2.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-A-v2.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-A.json",
+      "status": "added",
+      "lines": 95,
+      "bytes": 1765,
+      "sha256": "998cc4b58043231f84b3a2a82d664e9ce400cfe9f98d944ad0bf55c1299eba10",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-A.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-A.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-B.json",
+      "status": "added",
+      "lines": 87,
+      "bytes": 1624,
+      "sha256": "2748167eae148356b5ed7bb9a224850ce6ca3a96e6cc300922ffcf0d72a76e10",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-B.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/cost/cost-B.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/increment/incremental-ops.json",
+      "status": "added",
+      "lines": 82,
+      "bytes": 1862,
+      "sha256": "8aca5ea9dea07466f23d04df0fcdb132542db6f884cedb98d5180ee0808b44f1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/increment/incremental-ops.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/increment/incremental-ops.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/increment/incremental-summary.json",
+      "status": "added",
+      "lines": 149,
+      "bytes": 4139,
+      "sha256": "ff5b149cf58e3b2531280dab27cae77d8d20a599c936c86c9a7d41a7ddf3d1e5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/increment/incremental-summary.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/increment/incremental-summary.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/increment/rollback-ops.json",
+      "status": "added",
+      "lines": 22,
+      "bytes": 530,
+      "sha256": "4cc8981346c91e7060fbd15eb4a66c992242f9fa749cb7635f03d27cf4a33355",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/increment/rollback-ops.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/increment/rollback-ops.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-A-v2.json",
+      "status": "added",
+      "lines": 96,
+      "bytes": 1748,
+      "sha256": "5ffb42463bd54dc3dd110a4e4c7b1d7b11dc6dc001dd1bbfb89636550a2a87c1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-A-v2.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-A-v2.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-A.json",
+      "status": "added",
+      "lines": 96,
+      "bytes": 1748,
+      "sha256": "c51e21bf87f84221cdbf8d7fd028537807d1c4c3df62dd2adc85efea8dc9ff1e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-A.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-A.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-B.json",
+      "status": "added",
+      "lines": 104,
+      "bytes": 1884,
+      "sha256": "1092e810127aa415c070ad4f4e680eecbd920f397a0fd38ea01c92412118792c",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-B.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/cost/cost-B.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-A-v2.json",
+      "status": "added",
+      "lines": 2478,
+      "bytes": 89219,
+      "sha256": "2b6e518aaaa8aecfbc899214f14e5a4972a857fb3097a8d1ca6513e8d9a9fca1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-A-v2.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-A-v2.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-A.json",
+      "status": "added",
+      "lines": 2466,
+      "bytes": 87700,
+      "sha256": "588ee061dd4dea814f47c2da2aaa350f0bae3dead84d6b3ece4316e5227acba6",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-A.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-A.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-B.json",
+      "status": "added",
+      "lines": 2586,
+      "bytes": 94174,
+      "sha256": "ef9bf6fdfeca0db9908accc2c58010266c0058fc2451488c0fe08fd0b3c82118",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-B.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/evaluation-B.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-A-v2.json",
+      "status": "added",
+      "lines": 2428,
+      "bytes": 57530,
+      "sha256": "0d670c7aeab659589eb92709cc73002edfeaadd0c706c3b3f36aecad4c4f9633",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-A-v2.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-A-v2.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-A.json",
+      "status": "added",
+      "lines": 2358,
+      "bytes": 55276,
+      "sha256": "60c909f76dcd561d797c83c1c148e089ec71bcbe0e3103261d00086df64ebc06",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-A.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-A.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-B.json",
+      "status": "added",
+      "lines": 2498,
+      "bytes": 58480,
+      "sha256": "f86c37ce1f49c87331053b77b73bffd3799ccbf1d9b9c7d8a44e3550117884b1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-B.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/evaluated/ops-B.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/incremental-ops.json",
+      "status": "added",
+      "lines": 82,
+      "bytes": 1930,
+      "sha256": "693779de296cf0dbea6ab1b11a6ad01fceaf673812d8fb150cd453f497c56062",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/incremental-ops.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/incremental-ops.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/incremental-summary.json",
+      "status": "added",
+      "lines": 149,
+      "bytes": 4201,
+      "sha256": "edec749e515428fb7a4bd265a0c70bfbac8c4f360c1e94e4c032fbd0cd0d1c5f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/incremental-summary.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/incremental-summary.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/rollback-ops.json",
+      "status": "added",
+      "lines": 22,
+      "bytes": 512,
+      "sha256": "de9fcb60dd99c055325d4150ac3937384741b27270b392a13d582c76cd37585b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/rollback-ops.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/increment/inc/rollback-ops.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/index.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 429,
+      "sha256": "9e6ddd279b8d391872a01c4c958ff1d72ed80fca2d96afe495c82c8d9ac7fa3a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/index.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-A-v2.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 20390,
+      "sha256": "946d3fb8a2685379343079e417563adeda3b37aaa862b2618452d11d904ad9bc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-A-v2.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-A-v2.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-A.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 19841,
+      "sha256": "66df6f27255b86577accbb72bd0ad0766752916364db3787c0097d03ec79f034",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-A.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-A.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-B.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 21147,
+      "sha256": "14b2152220ad6cdc1ccf4ffcbb40c4519369555da81e006f6793033dbc962b7f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-B.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/preview/plan-B.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/retest_design.json",
+      "status": "added",
+      "lines": 1804,
+      "bytes": 57256,
+      "sha256": "e5df4fcbc284b9dd6ec5bcd8e9c6a6f76168fb2d8d5529c3d58c0f9b85476c42",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/retest_design.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/retest_design.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/retest_scorecard.json",
+      "status": "added",
+      "lines": 127,
+      "bytes": 4761,
+      "sha256": "58380020025b438ed00b9a79f8c40e8e5bce5c848ceb525e936ce7939f1f314b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/retest_scorecard.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/retest_scorecard.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/after/retest/scorecard.json",
+      "status": "added",
+      "lines": 127,
+      "bytes": 4761,
+      "sha256": "58380020025b438ed00b9a79f8c40e8e5bce5c848ceb525e936ce7939f1f314b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/scorecard.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/after/retest/scorecard.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/FREEZE.md",
+      "status": "added",
+      "lines": 4,
+      "bytes": 408,
+      "sha256": "24beb75683abe379ee321f6827ce5ac8c6e00f11b29592a57e2babd2772013a6",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/FREEZE.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/FREEZE.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/README.md",
+      "status": "added",
+      "lines": 26,
+      "bytes": 2396,
+      "sha256": "7676418ba2e98c85b3af9d267e25575cf9ad0740312ce0f9899a2ec9d0f0cf48",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/README.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/baseline_scorecard.json",
+      "status": "added",
+      "lines": 109,
+      "bytes": 4150,
+      "sha256": "fadf0d234618ea3b6e54c2d75705af44a903adf0aae77fc0dc59106a22be086a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/baseline_scorecard.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/baseline_scorecard.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_cost_addendum.json",
+      "status": "added",
+      "lines": 347,
+      "bytes": 9139,
+      "sha256": "0dc92b09451bce7e819c2adb8327a6a868231ea67122feccedb60b1773e94d76",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_cost_addendum.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_cost_addendum.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_design.json",
+      "status": "added",
+      "lines": 1629,
+      "bytes": 51933,
+      "sha256": "52161dfc5510d7f07474ba5a3a7163543d0bb2bd19f0464ff0bf62f6c578bc9f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_design.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_design.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A-v2.json",
+      "status": "added",
+      "lines": 2430,
+      "bytes": 87493,
+      "sha256": "e0741ae048802cfcc0ac546a68fc9327eb7cb4fd8f36e943794fffb82eb20477",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A-v2.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A-v2.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A.json",
+      "status": "added",
+      "lines": 2418,
+      "bytes": 86118,
+      "sha256": "56b40e01ef2f5aa6f7c259ff60514a06a5b58a152c76503ebcd671d8f5bd47f0",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-B.json",
+      "status": "added",
+      "lines": 2499,
+      "bytes": 88684,
+      "sha256": "72651d974615a48efc286e496c33713bf069db05b1e7cf1e411743f6cb2dee56",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-B.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-B.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A-v2.json",
+      "status": "added",
+      "lines": 2148,
+      "bytes": 51037,
+      "sha256": "67fd6ed613c18d5aff3eb572e9450e66c05f8037e66894941efe14e7081f3509",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A-v2.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A-v2.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A.json",
+      "status": "added",
+      "lines": 2078,
+      "bytes": 48965,
+      "sha256": "73a31d680c8f1ed4c271882abd42c937e4235981ce5c795791e2d5e9c0504b13",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-B.json",
+      "status": "added",
+      "lines": 2434,
+      "bytes": 57478,
+      "sha256": "53c085c019b903e5d3932410c00830d820835f9f16c2955ab67981cd530b3b86",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-B.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-B.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/index.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 429,
+      "sha256": "9e6ddd279b8d391872a01c4c958ff1d72ed80fca2d96afe495c82c8d9ac7fa3a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/index.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A-v2.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 18212,
+      "sha256": "078000e41c789e4bfb159fdfbaf551d62b5f996d0ba26881e6ef0b277f824bc9",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A-v2.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A-v2.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 17674,
+      "sha256": "830b6f05cd9e205b42a2ca8e4f39a4047bdf2f244796b4d44adb854d0c994728",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-B.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 20179,
+      "sha256": "df5a5776a4d818e502f13d58d23b27381560997aa185f91ff05f46fd4091fccf",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-B.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-B.html"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/rubric.json",
+      "status": "added",
+      "lines": 61,
+      "bytes": 1368,
+      "sha256": "c5d9b6962a7036b6f54861aa1357db40b628073f3174fb673aef98704d8787eb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/rubric.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline/rubric.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline_manifest.json",
+      "status": "added",
+      "lines": 150,
+      "bytes": 6102,
+      "sha256": "da92fbd874892270dbcd32e2553cf270980de4b72861922ee0ab73e6516b8258",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline_manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/baseline_manifest.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/before_after_metrics.json",
+      "status": "added",
+      "lines": 371,
+      "bytes": 9800,
+      "sha256": "5a30e6f29e8ed787372514c6b84c44c9e0b038660d30a36ae8d91fa196e466f8",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/before_after_metrics.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/before_after_metrics.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/gap-analysis.json",
+      "status": "added",
+      "lines": 175,
+      "bytes": 13502,
+      "sha256": "313119bc1f62be71ccf5866d644e5945f745468b57add5db5e23ad76731e5bc0",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/gap-analysis.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/gap-analysis.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/main_files_sha256.json",
+      "status": "added",
+      "lines": 312,
+      "bytes": 12642,
+      "sha256": "5401cd94872f71a13a5991c363bff756e9a10859e2f1138ef3997552e95e92a8",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/main_files_sha256.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/main_files_sha256.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/tool-availability.json",
+      "status": "added",
+      "lines": 28,
+      "bytes": 699,
+      "sha256": "0d240360f79626a488a346ab001ea3f0b8c83040d6d77d742abc79fcf122317b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/tool-availability.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/tool-availability.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/tool-evolution-assessment.json",
+      "status": "added",
+      "lines": 57,
+      "bytes": 2332,
+      "sha256": "a075afd65692955ef61ae680fb42548521e5fb67d9ffd0cb7a8a8a024e8a89c0",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/tool-evolution-assessment.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/evidence/tool-evolution-assessment.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/SHA256SUMS.txt",
+      "status": "added",
+      "lines": 3,
+      "bytes": 250,
+      "sha256": "89c536f9023bfe14ee0360e85037820d547e052f55b0999efd0de8f160406b1e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/SHA256SUMS.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/SHA256SUMS.txt"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/blind_brief.md",
+      "status": "added",
+      "lines": 64,
+      "bytes": 5999,
+      "sha256": "f4b7c607750d3b0754548ec5ff4679c279b2d857c7a48728fa922bd63efb5757",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/blind_brief.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/blind_brief.md"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/building-facts.json",
+      "status": "added",
+      "lines": 1113,
+      "bytes": 22309,
+      "sha256": "d11391566c8fdd2467c3b98e848b0ff291842928978aae75b486579478e6c224",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/building-facts.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/building-facts.json"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/unit-prices.json",
+      "status": "added",
+      "lines": 63,
+      "bytes": 1033,
+      "sha256": "e096d309ed7e6fdeeddad664cc265eda2b7d649d0b7af79a7efea2451127b51f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/unit-prices.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/01ad86712d39015e93be2363a305a3d8c65e762a/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/A3-2-T1_2026-12-21/inputs/unit-prices.json"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261221-01/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261221-01/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261221-01/L3.json"
+  },
+  "report_sha256": {
+    "L1": "7a94951376c8a590e9d038a1b3d1c99bf5fe83a6ea032ffd1c1207d8436e8851",
+    "L2": "dc35088217e69fbce31bd742c73cf0e59d788c3d40be576cfd875df4d82dadbf",
+    "L3": "fa8484e44de881d222bb9ce42bb2e0ce75928ecb8652f95464a4de5e43f7cadd"
+  }
+}

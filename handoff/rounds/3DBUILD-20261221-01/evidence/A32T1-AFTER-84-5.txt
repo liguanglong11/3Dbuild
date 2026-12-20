@@ -1,0 +1,1 @@
+blind-designer-r2 clean context; same brief/inputs/evaluator. A/B/A-v2 44/48/46 props; A yes 11/0/2/7; B 10/0/3/7; all 5 proposed area targets in range for both A/B. score84.5<85 NOT PASS; iteration7→14; no fabricated PASS.
