@@ -208,7 +208,7 @@
   "outputSchema": {
     "type": "object",
     "required": [
-      "feasibility",
+      "resultStatus",
       "spaceAreaM2",
       "requirementRows",
       "allocations",
@@ -216,14 +216,6 @@
       "statusSummary"
     ],
     "properties": {
-      "feasibility": {
-        "enum": [
-          "FEASIBLE",
-          "INFEASIBLE",
-          "PARTIAL",
-          "UNKNOWN"
-        ]
-      },
       "spaceAreaM2": {
         "type": "number"
       },
@@ -241,6 +233,16 @@
       },
       "statusSummary": {
         "type": "object"
+      },
+      "resultStatus": {
+        "enum": [
+          "FEASIBLE",
+          "FEASIBLE_CONDITIONAL",
+          "INFEASIBLE",
+          "UNDETERMINED",
+          "PENDING_PROFESSIONAL",
+          "NOT_APPLICABLE"
+        ]
       }
     }
   },
@@ -321,9 +323,9 @@
     "note": "capacity/area screen only; occupancy/fire/healthcode not certified"
   },
   "executionClass": "AUTO_CHECK",
-  "implementationState": "SPEC_ONLY",
-  "active": false,
   "lifecycleState": "DRAFT",
   "reviewerRefs": [],
-  "notes": "A3-4 design artifact, not product implementation. T2 is prototype evidence only; must pass Alpha contract tests and independent review before active."
+  "notes": "A3-4 design artifact, not product implementation. T2 is prototype evidence only; must pass Alpha contract tests and independent review before active. [A3-4-FR: no implementationState/active; sole lifecycleState; DRAFT not executable] FR F-03: area accounting must use net usable; see area-model.",
+  "transitionRefs": [],
+  "gateRecords": {}
 }

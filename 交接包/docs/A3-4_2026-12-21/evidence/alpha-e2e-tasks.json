@@ -12,7 +12,7 @@
       "provenance": "Authored for A3-4 on 2026-12-21; does NOT use B1/A3-1S/A3-2 layouts, parameters, base state or gold answers.",
       "geometry": {
         "coordinate": "local metres; origin SW corner; x east, y north",
-        "usableFootprint": "rectangle 18.0m x 14.0m = 252m2 (gross interior fixture; program area ranges are planning allowances on this gross area; physical obstacles are separately checked; no real measurement claim)",
+        "usableFootprint": "Interior rectangle inside exterior wall face: 18.0m x14.0m =252.00 m2 before fixed-element deductions. 252 is NOT the assignable total. Gross building area estimate with assumed 0.20m exterior wall is 264.96 m2; net usable area=252-0.36-2.16=249.48 m2. See A3-4-FR areaModel.",
         "clearHeight": "4.2m (fixture assumption)",
         "columns": [
           {
@@ -62,12 +62,16 @@
           }
         ],
         "unknownGeometry": [
-          "actual wall thickness/partitions",
-          "structural load-bearing status",
+          "assumed wall thickness (0.20 shown as fixture assumption)",
+          "internal partition thickness (not measured/modelled)",
+          "actual structural load-bearing status",
           "MEP/sprinkler/smoke/fire ratings",
           "door swing/accessibility details",
-          "real measured dimensions"
-        ]
+          "real measured dimensions",
+          "fixed equipment beyond declared column/shaft"
+        ],
+        "assumedExteriorWallThicknessM": 0.2,
+        "exteriorWallRule": "Exterior walls included in gross envelope only; excluded from interior usable/net program area. Internal partitions treated as zero-thickness planning boundaries in this synthetic fixture; not construction net area."
       },
       "businessBrief": {
         "positioningHypothesis": "neighbourhood health/wellbeing concept near residential area: specialty healthy retail + light cafe + small mind-body studio",
@@ -88,37 +92,43 @@
           "program": "entry/welcome",
           "areaMinM2": 12,
           "areaMaxM2": 24,
-          "status": "PROPOSED_TEST_ASSUMPTION"
+          "status": "PROPOSED_TEST_ASSUMPTION",
+          "unit": "m2"
         },
         {
           "program": "healthy retail display",
           "areaMinM2": 68,
           "areaMaxM2": 94,
-          "status": "PROPOSED_TEST_ASSUMPTION"
+          "status": "PROPOSED_TEST_ASSUMPTION",
+          "unit": "m2"
         },
         {
           "program": "light cafe",
           "areaMinM2": 42,
           "areaMaxM2": 62,
-          "status": "PROPOSED_TEST_ASSUMPTION"
+          "status": "PROPOSED_TEST_ASSUMPTION",
+          "unit": "m2"
         },
         {
           "program": "mind-body studio",
           "areaMinM2": 32,
           "areaMaxM2": 50,
-          "status": "PROPOSED_TEST_ASSUMPTION"
+          "status": "PROPOSED_TEST_ASSUMPTION",
+          "unit": "m2"
         },
         {
           "program": "back-of-house/service",
           "areaMinM2": 22,
           "areaMaxM2": 36,
-          "status": "PROPOSED_TEST_ASSUMPTION"
+          "status": "PROPOSED_TEST_ASSUMPTION",
+          "unit": "m2"
         },
         {
           "program": "circulation",
           "areaMinM2": 22,
           "areaMaxM2": 34,
-          "status": "PROPOSED_TEST_ASSUMPTION"
+          "status": "PROPOSED_TEST_ASSUMPTION",
+          "unit": "m2"
         }
       ],
       "objectives": [
@@ -147,7 +157,8 @@
         "EvaluationRecords (auto/professional) + weights pre-registered; explicit NOT_VERIFIED for missing",
         "EvidenceRecords/DecisionRecord/residual risks",
         "VersionRevision chain; one scripted change and one rollback exact",
-        "Decision brief: HTML/JSON + 2D plan; optional existing 3D preview (not required for Alpha gate)"
+        "Decision brief: HTML/JSON + 2D plan; optional existing 3D preview (not required for Alpha gate)",
+        "Area accounting table showing gross/usable/net distinction, wall/column/shaft deductions, six-zone sum=249.48±0.01, no overlap, all-min/all-max not simultaneous requirement"
       ],
       "scriptedChange": {
         "proposal": "Increase cafe seating capacity target by 4 seats while keeping all area ranges and service separation constraints; re-run relevant checks; compare new option at same revision chain; then rollback to original candidate.",
@@ -161,9 +172,30 @@
         "no method/evidence/evaluator links",
         "qualifies self-score as professional acceptance",
         "does not preserve rollback/history",
-        "uses only decimal furniture decoration as difference"
+        "uses only decimal furniture decoration as difference",
+        "sum of six program areas uses 252/264.96 or exceeds 249.48 and still PASS",
+        "overlapping zones counted twice",
+        "requires all six areas at max300 or claims all-max feasible",
+        "missing wall/column/shaft geometry filled by default instead of UNKNOWN"
       ],
-      "passGate": "All hard gates + requirements/unknown honesty + >=2 options + independent reviewer core-quality pass; numeric thresholds pre-registered by reviewer; no operational validation claim."
+      "passGate": "All hard gates + requirements/unknown honesty + >=2 options + independent reviewer core-quality pass; numeric thresholds pre-registered by reviewer; no operational validation claim.",
+      "areaModelRef": "A3-4-FR/evidence/area-model-ac01.json",
+      "areaModel": {
+        "grossBuildingAreaEstimateM2": 264.96,
+        "usableAreaInteriorM2": 252.0,
+        "deductColumnM2": 0.36,
+        "deductServiceShaftM2": 2.16,
+        "netUsableAreaM2": 249.48,
+        "rangeMinSumM2": 198.0,
+        "rangeMaxSumM2": 300.0,
+        "requiredSumOfSixProgramsM2": 249.48,
+        "toleranceM2": 0.01,
+        "allMaxRequired": false,
+        "zoneOverlap": "not allowed >0.01m2; shared edge fine",
+        "circulationTreatment": "included as sixth program in the sum, once only",
+        "missingGeometry": "UNKNOWN/NOT_VERIFIED no PASS/FAIL",
+        "allRequired": "sum six allocated =249.48 within0.01; each within min/max; no overlap; union covers net; geometry/walls/structure assumptions explicit"
+      }
     },
     {
       "id": "AR-01",
@@ -241,5 +273,6 @@
     "AC-01/AR-01 are new; none share coordinates/rooms/program areas with previous success case",
     "separate test from retrieval/context; use only new fixture; no old states"
   ],
-  "primaryAlpha": "AC-01 is the minimum complete commercial slice; AR-01 is required cross-domain probe but not a second product."
+  "primaryAlpha": "AC-01 is the minimum complete commercial slice; AR-01 is required cross-domain probe but not a second product.",
+  "note": "A3-4-FR F-03 adds canonical area model; other task goals unchanged; all prior area ranges preserved."
 }

@@ -1,0 +1,87 @@
+{
+  "schema": "a3-4-fr/fr-files-sha256/1",
+  "baseContentCommit": "b63e33b264a252ebc4949b158994461397cc96f0",
+  "note": "A3-4-FR added/changed files; base A3-4 hashes in A3-4 evidence/main_files_sha256.json. Manifest itself excluded.",
+  "files": [
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/06_ORIGINAL_FINDINGS_REGISTER.md",
+      "bytes": 3089,
+      "sha256": "5d7c1106b91da25db920f231352b07ba14f3c2fe8660f6ca360b12c235a3bcd8"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/01_F01_METHOD_LIFECYCLE.md",
+      "bytes": 7282,
+      "sha256": "fd3c1796fdca7d8848225c8abca7951c2e47e8f72b19de78df1bb403b4f45c0b"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/03_F03_AC01_AREA_MODEL.md",
+      "bytes": 6795,
+      "sha256": "6b43280c38a6e73af5c983aeb2821f78c21a909bafd790bb52bcf865b8f964a2"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/05_IMPACT_AND_CONSISTENCY.md",
+      "bytes": 4787,
+      "sha256": "b6383e221da574534a16d099bdc510f76fe50daba06eb90d8176b57f7218e698"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/README.md",
+      "bytes": 4099,
+      "sha256": "80fbec7cd8e6ff2f6798145ca71629b23af5d25d47cad6c4017eeefd40ff6515"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/02_F02_OUTCOME_STATUS_MODEL.md",
+      "bytes": 6442,
+      "sha256": "7e208eeb6bdd17d874960ab6d7978d01802b7ff3e905ae79e9e39ee29f4e2f60"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/A3_4_FR_FINDINGS_RESOLUTION.md",
+      "bytes": 43946,
+      "sha256": "c5e7cd54f87d92e7cd90deb8c8c32edfcd1d3d0a795d278c4aafe10ebd563a2a"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/00_FINDINGS_RESOLUTION_SUMMARY.md",
+      "bytes": 5099,
+      "sha256": "faf35435ba07b13c2b5ec0335993e79cf53f677991af6124e8d2287f828ab277"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/04_TEST_CASES.md",
+      "bytes": 5962,
+      "sha256": "4cd12906c683d5cffed68d9cfde56fc111b338ff6209a4fdff028ea01bb9b7d1"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/impact-analysis.json",
+      "bytes": 5183,
+      "sha256": "3fdc2775909f2580aa1cd2643d8feb6cf2060cbff79d1685d27c76bb79836db3"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/status-model.json",
+      "bytes": 13035,
+      "sha256": "47f8ccab84fb30c36f171ce2858bf5d822ea8266adade4553315fef3fb2d451e"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/state-transition-test-cases.json",
+      "bytes": 9844,
+      "sha256": "92944b02aa6ac3d13c33b4b09ea70788ccf2b02df5a68c03bfae1020daf17ad5"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/consistency-checks-fr.json",
+      "bytes": 5056,
+      "sha256": "24cd469c333d9f4d433974160bf6aa430a7f6bfcc146646c1247b964ba3c636e"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/findings-register.json",
+      "bytes": 3043,
+      "sha256": "f802632bb970c6f640af524cb05aa85611381a96e8c99ab89206cc66555eea26"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/area-model-ac01.json",
+      "bytes": 11356,
+      "sha256": "9b13772ef35b26402ae74e7e5c359a7ae46c7c1b204794f45101203d1c8d3f18"
+    },
+    {
+      "path": "交接包/docs/A3-4-FR_2026-12-21/evidence/method-lifecycle-model.json",
+      "bytes": 9362,
+      "sha256": "4e678e1d0e32170291aa43578736b1faea7ea061c5c4d656528dc9ccdad29ed3"
+    }
+  ]
+}

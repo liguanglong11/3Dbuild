@@ -1,3 +1,5 @@
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # A3-4 Executive Summary — Product Definition & Design Core Alpha Architecture
 
 > 2026-12-21 · research/architecture only · statuses: **SELF_REVIEW_PASS**（自审）/ **BLOCKED_BY_HUMAN_DECISION**（开发/产品方向）/ **BLOCKED_BY_EXTERNAL_DEPENDENCY**（真实数据/专业）/ **NOT AUTHORIZED**（产品开发/部署）

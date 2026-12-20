@@ -1,3 +1,5 @@
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # 12. 关键产品决策登记表
 
 > 已固定（本轮不可改）：
@@ -19,7 +21,7 @@
 | D-07 | evidence_ready_recommendation | Agent Runtime是否上多Agent swarm？ | Alpha用单 Orchestrator + 独立validator/critic + 外部独立专业reviewer；多agent/multi-tenant后置。 | Architecture · A0 |
 | D-08 | evidence_ready_recommendation | Alpha用真实项目数据吗？ | Alpha只用新合成fixtures AC-01/AR-01，非真实施工/营业；真实客户/运营作为后续B3条件；所有fixture不是旧B1答案。 | Product/Legal · A0 |
 | D-09 | evidence_ready_recommendation | 商业“fit”/体验判断如何表达？ | 只作ADVISORY假设/问题+data need；不输出收入/转化预测，不把自评分当专业验收；任何商业选择Human/owner。 | Product · A0 |
-| D-10 | evidence_ready_recommendation | 知识/方法如何避免变成死文档？ | 每个Knowledge/Method必须驱动AC-01/AR-01并具备执行契约/验证记录；SPEC_ONLY/自然语言steps不得运行或计为能力。 | Research/Architecture · A0 |
+| D-10 | evidence_ready_recommendation | 知识/方法如何避免变成死文档？ | 每个Knowledge/Method必须驱动AC-01/AR-01并具备执行契约/验证记录；未达到lifecycleState=ACTIVE且isExecutable的method不得运行或计为能力（F-01）。 | Research/Architecture · A0 |
 | D-11 | human_choice | 是否批准 Alpha A0–A1 的立项、预算和人员？ | 建议只批准A0+ A1合同验证小包；A2/A3按阶段gate再放款；不许自动启动。 | Human/Sponsor · A0 |
 | D-12 | human_choice | 目标地区/法律与标准版本的优先配置？ | 建议先中国大陆 + `jurisdiction=CN` domainpack，所有规则带region/version可配置；其他地区不硬编码。 | Human/legal · A0 |
 | D-13 | human_choice | 是否给真实现场/运营数据与专业评审预算？ | 建议A0就锁定至少2–3位独立专业reviewer；真实测量/POS/租金数据后Alpha阶段再议；无预算则限制在合成fixture不能验证真实。 | Human · A0 |

@@ -48,7 +48,7 @@
       "outputs": "selected methods, rejected methods/reasons, knowledge citations",
       "dependencies": "C01,C03; knowledge registry",
       "alphaScope": "IN_ALPHA (minimal domain packs)",
-      "acceptance": "Every invoked method exists, is applicable, is implementationState active; no specOnly auto execution."
+      "acceptance": "Every invoked method has lifecycleState=ACTIVE and passes the executable predicate (validation/activation valid); DRAFT or any non-ACTIVE method never executes."
     },
     {
       "id": "C05",
@@ -151,5 +151,6 @@
     "advisoryOnly": [
       "C02"
     ]
-  }
+  },
+  "note": "A3-4-FR: C04 acceptance synced to F-01 lifecycleState"
 }

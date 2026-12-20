@@ -1,0 +1,216 @@
+{
+  "schema": "a3-4-fr/consistency-checks/1",
+  "generated": "2026-12-21",
+  "checks": [
+    {
+      "id": "F01-01-state7",
+      "pass": true,
+      "detail": [
+        "DRAFT",
+        "REVIEWED",
+        "IMPLEMENTED",
+        "TESTED",
+        "VALIDATED",
+        "ACTIVE",
+        "DEPRECATED"
+      ]
+    },
+    {
+      "id": "F01-02-authority",
+      "pass": true,
+      "detail": "sole authority"
+    },
+    {
+      "id": "F01-03-transitions",
+      "pass": true,
+      "detail": {
+        "count": 11
+      }
+    },
+    {
+      "id": "F01-04-illegal-not-allowed",
+      "pass": true,
+      "detail": {
+        "illegal": 9
+      }
+    },
+    {
+      "id": "F01-05-schema-no-old",
+      "pass": true,
+      "detail": "old fields absent from canonical schema"
+    },
+    {
+      "id": "F01-06-schema-lifecycle7",
+      "pass": true,
+      "detail": [
+        "DRAFT",
+        "REVIEWED",
+        "IMPLEMENTED",
+        "TESTED",
+        "VALIDATED",
+        "ACTIVE",
+        "DEPRECATED"
+      ]
+    },
+    {
+      "id": "F01-07-example-DRAFT",
+      "pass": true,
+      "detail": "DRAFT"
+    },
+    {
+      "id": "F01-08-registry-DRAFT",
+      "pass": true,
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "id": "F01-09-core-enums",
+      "pass": true,
+      "detail": "core enums lifecycle match incl TESTED"
+    },
+    {
+      "id": "F02-01-enums",
+      "pass": true,
+      "detail": "5 fields present"
+    },
+    {
+      "id": "F02-02-no-partial",
+      "pass": true,
+      "detail": "PARTIAL removed"
+    },
+    {
+      "id": "F02-03-cases-fields",
+      "pass": true,
+      "detail": {
+        "cases": 11
+      }
+    },
+    {
+      "id": "F02-04-no-solution",
+      "pass": true,
+      "detail": {
+        "id": "S2",
+        "name": "normal completed, proven infeasible",
+        "stage": "solver_result",
+        "condition": "solver terminates normally and returns proof/unsat certificate for declared inputs",
+        "executionStatus": "SUCCEEDED",
+        "evaluationStatus": "FAIL",
+        "resultStatus": "INFEASIBLE",
+        "errorCode": "E_DESIGN_INFEASIBLE",
+        "evidenceStatus": "SUFFICIENT (for the proof within declared scope; if based on assumptions, the model is conditional and must say so)",
+        "output": "unsat/proof + conflicting constraints/min/max/residual; no fabricated candidate; not a runtime failure"
+      }
+    },
+    {
+      "id": "F02-05-fail-not-designfail",
+      "pass": true,
+      "detail": {
+        "S3": true,
+        "S4a": true,
+        "S4b": true,
+        "S5a": true,
+        "S5b": true,
+        "S7": true
+      }
+    },
+    {
+      "id": "F02-06-waiting-review",
+      "pass": true,
+      "detail": "professional pending has NOT_VERIFIED/PENDING_PROFESSIONAL/AWAITING_REVIEW"
+    },
+    {
+      "id": "F02-07-pass-evidence",
+      "pass": true,
+      "detail": "PASS requires SUFFICIENT"
+    },
+    {
+      "id": "F03-01-gross",
+      "pass": true,
+      "detail": 264.96
+    },
+    {
+      "id": "F03-02-net",
+      "pass": true,
+      "detail": 249.48
+    },
+    {
+      "id": "F03-03-sum-range",
+      "pass": true,
+      "detail": "198..300"
+    },
+    {
+      "id": "F03-04-allmax",
+      "pass": true,
+      "detail": "all-max not needed"
+    },
+    {
+      "id": "F03-05-sample",
+      "pass": true,
+      "detail": {
+        "sum": 249.48
+      }
+    },
+    {
+      "id": "F03-06-ac-sync",
+      "pass": true,
+      "detail": {
+        "grossBuildingAreaEstimateM2": 264.96,
+        "usableAreaInteriorM2": 252.0,
+        "deductColumnM2": 0.36,
+        "deductServiceShaftM2": 2.16,
+        "netUsableAreaM2": 249.48,
+        "rangeMinSumM2": 198.0,
+        "rangeMaxSumM2": 300.0,
+        "requiredSumOfSixProgramsM2": 249.48,
+        "toleranceM2": 0.01,
+        "allMaxRequired": false,
+        "zoneOverlap": "not allowed >0.01m2; shared edge fine",
+        "circulationTreatment": "included as sixth program in the sum, once only",
+        "missingGeometry": "UNKNOWN/NOT_VERIFIED no PASS/FAIL",
+        "allRequired": "sum six allocated =249.48 within0.01; each within min/max; no overlap; union covers net; geometry/walls/structure assumptions explicit"
+      }
+    },
+    {
+      "id": "F03-07-ranges-unchanged",
+      "pass": true,
+      "detail": "original ranges identical"
+    },
+    {
+      "id": "F02-08-benchmark-sync",
+      "pass": true,
+      "detail": "gates present"
+    },
+    {
+      "id": "F01-10-testcases",
+      "pass": true,
+      "detail": {
+        "allowed": 11,
+        "invalid": 10,
+        "gate": 12
+      }
+    },
+    {
+      "id": "BOUNDARY-01",
+      "pass": true,
+      "detail": {
+        "nonDocStateChanges": []
+      }
+    },
+    {
+      "id": "FINDINGS-01",
+      "pass": true,
+      "detail": "not closed/accepted"
+    }
+  ],
+  "summary": {
+    "total": 27,
+    "pass": 27,
+    "fail": 0
+  },
+  "limitations": [
+    "design-level only; no implementation/runtime test",
+    "external comparison none; no Alpha run",
+    "some checks test existence/values in design artifacts, not actual code validation"
+  ]
+}

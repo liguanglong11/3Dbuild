@@ -1,3 +1,5 @@
+> **A3-4-FR 修订（2026-12-21）**：按独立审查F-01/F-02/F-03同步生命周期、五字段状态与AC-01面积模型；原始finding/修订记录见 `../A3-4-FR_2026-12-21/`。状态仍待独立复审，不写closed/accepted。
+
 # 04. G2 — Design Core Alpha 总体架构
 
 > 本文件定义模块边界/依赖/数据流/生命周期/接口；对象精确定义见06+evidence/core-contracts.json，执行契约见05，Agent/Tool接口见07。所有名称一致：**Design Core + Agent Runtime + Replaceable Tool Mesh**。
@@ -40,7 +42,7 @@
 | 对象 | 作用/归属 | 主要生产者→消费者 | 关键关系 |
 |---|---|---|---|
 | **DesignKnowledge** | 可引用/有条件的知识条目（K1–K8） | 知识维护/审核→method selection、evaluation reasoning | `sourceRefs→EvidenceRecord`；`usedBy→DesignMethod` |
-| **DesignMethod** | 可执行方法合同（不是步骤文字） | 方法作者/验证→DesignExecution plan | `knowledgeRefs`; `toolCapabilities`; `validationRules`; `implementationState` |
+| **DesignMethod** | 可执行方法合同（不是步骤文字） | 方法作者/验证→DesignExecution plan | `knowledgeRefs`; `toolCapabilities`; `validationRules`; `lifecycleState` |
 | **DesignIntent** | 一个版本化的设计问题：要求/目标/约束/变量/验收 | 业主/Agent intake→execution/evaluation/decision | `requirementRefs`, `revisionRef`; `supersedes` |
 | **DesignExecution** | 一次有预算的运行实例/计划/工具调用/产出候选 | Runtime→Evaluation→decision | `intentRef`, `selectedMethodRefs`, `stepRuns`, `toolCallRefs`, `outputCandidateRefs` |
 | **DesignEvaluation** | 在看完候选前预注册的评分计划（维度/阈值/评估者） | 评估设计者→EvaluationRecord | `candidateRefs`/`rubricVersion`/`hardGates` |
@@ -66,9 +68,9 @@
 
 **生命周期摘要**
 - DesignKnowledge: DRAFT→REVIEWED→ACTIVE→DEPRECATED。
-- DesignMethod: DRAFT→REVIEWED→IMPLEMENTED→VALIDATED→ACTIVE→DEPRECATED；active+implementationState=TESTED/VALIDATED才可调用。
+- DesignMethod: DRAFT→REVIEWED→IMPLEMENTED→TESTED→VALIDATED→ACTIVE→DEPRECATED；`lifecycleState`为唯一权威状态，ACTIVE且`isExecutable(method,now)`才可调用；审核/实现/测试/验证/启用证据逐门必需（F-01）。
 - DesignIntent: DRAFT→REVIEWED→FROZEN_FOR_RUN→SUPERSEDED；任何改动出新版本。
-- DesignExecution: PLANNED→RUNNING→WAITING_INPUT/WAITING_REVIEW/PARTIAL→SUCCEEDED/FAILED/BLOCKED/CANCELLED。
+- DesignExecution: PLANNED→RUNNING→SUCCEEDED/INCOMPLETE/WAITING_INPUT/WAITING_REVIEW/BLOCKED/FAILED/CANCELLED（`PARTIAL`已退役；正常找到可行解与正常证明无解都是SUCCEEDED，但EvaluationRecord分别为PASS/FAIL；异常/超时/缺输入不得判设计FAIL）。
 - DesignEvaluation: DRAFT→PRE_REGISTERED→ACTIVE→CLOSED→SUPERSEDED；见候选后不可改权重。
 - EvaluationRecord/EvidenceRecord/DecisionRecord: issued然后 immutably superseded；不删除/不原地改。
 - VersionRevision: DRAFT→COMMITTED→(REVERTED/SUPERSEDED)；回滚生成补偿版本，历史不删。
@@ -81,7 +83,7 @@
 | `design.intake` | 导入资料、抽取 Requirement/Evidence、标冲突未知 | Source→Requirement ledger + Evidence Records |
 | `intent.compose/freeze` | 从需求/目标形成 `DesignIntent`，审阅并冻结版本 | Requirements + Goal→DesignIntent vN |
 | `knowledge.search/get` | 按domain/region/applicability/grade检索知识 | query→DesignKnowledge refs |
-| `method.list/get/validate` | 按domain/applicability/implementationState筛选 | context→eligible method list |
+| `method.list/get/validate` | 按domain/applicability筛选；仅`lifecycleState=ACTIVE`且`isExecutable`通过才可调用 | context→eligible method list + rejection reasons; DRAFT不可调用 |
 | `execution.plan/start/status/cancel` | 选方法→计划→有预算运行→步骤/工具→候选 | Intent+registry→DesignExecution/候选 |
 | `evaluation.plan/run` | 预注册 rubric→自动/人工/运营评测→record | candidates/method→DesignEvaluation+EvaluationRecords |
 | `evidence.record/list` | 记录来源/claim/grade/地区/有效期；不可变；冲突 | observation→EvidenceRecord |
@@ -102,7 +104,7 @@
 ## 6. 失败、未知、可信度与独立评价（架构级）
 
 - 状态：`requirementStatus` (CONFIRMED/SOURCE_VERIFIED/PROPOSED/UNKNOWN/CONFLICT), `evaluationStatus` five values, `evidenceGrade` A–D, `executionStatus`.
-- **fail-closed**：缺输入/规则/工具无→NOT_VERIFIED/BLOCKED；不能默认0/100、不能编造专业结论；有冲突就冲突记录；不得以UI隐藏。
+- **fail-closed**：缺输入→WAITING_INPUT；前置非法/工具不可用→BLOCKED；工具异常→FAILED；超时→INCOMPLETE；它们的evaluationStatus都NOT_VERIFIED、resultStatus UNDETERMINED，不可伪PASS/FAIL。正常证明无解是SUCCEEDED+FAIL+INFEASIBLE；不能默认0/100、不能编造专业结论；有冲突就冲突记录；不得以UI隐藏。
 - **可信度**：输出置信度由 evidence grade + applicability + method confidence + tool validation + reviewer independence 组成；不能以LLM语气/美观度给分。
 - **独立评价**：evaluatorType分 AUTO_DETERMINISTIC / BLIND_PROFESSIONAL / USER_REVIEW / OPERATIONAL_DATA；同一个 Agent 不得作为独立评价唯一来源；designer≠sole evaluator；rubric先冻结；reviewer identity/COI记录。
 - **审查 gate**：C01商业/经营选择、C07专业合规、C08最终选案、C09预算承诺为 HUMAN/专业 gate；automatic仅做筛查。

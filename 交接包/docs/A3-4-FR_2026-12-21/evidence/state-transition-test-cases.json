@@ -1,0 +1,316 @@
+{
+  "schema": "a3-4-fr/method-transition-test-cases/1",
+  "generated": "2026-12-21",
+  "status": "DESIGNED_NOT_IMPLEMENTED_UNIT_TESTS",
+  "note": "These are contract test cases for Alpha validator, not product code/tests run. They derive from method-lifecycle-model.json.",
+  "allowed": [
+    {
+      "id": "T-L01",
+      "kind": "allowed_transition",
+      "from": "DRAFT",
+      "to": "REVIEWED",
+      "preconditions": [
+        "reviewRecord.status=approved",
+        "reviewer not method author",
+        "review.scope covers contract content/evidence/applicability"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=REVIEWED"
+    },
+    {
+      "id": "T-L02",
+      "kind": "allowed_transition",
+      "from": "REVIEWED",
+      "to": "IMPLEMENTED",
+      "preconditions": [
+        "all required steps have implementationRef",
+        "all toolCapabilities resolve to existing capability/version",
+        "schema/contract binding validates"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=IMPLEMENTED"
+    },
+    {
+      "id": "T-L03",
+      "kind": "allowed_transition",
+      "from": "IMPLEMENTED",
+      "to": "TESTED",
+      "preconditions": [
+        "contract tests pass",
+        "negative fixtures pass",
+        "reproducibility/versioned-input tests pass",
+        "test artifacts hashed"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=TESTED"
+    },
+    {
+      "id": "T-L04",
+      "kind": "allowed_transition",
+      "from": "TESTED",
+      "to": "VALIDATED",
+      "preconditions": [
+        "independent validation report accepted",
+        "scope/fixtures/limits defined",
+        "validator/owner independent from implementer",
+        "evidence refs recorded"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=VALIDATED"
+    },
+    {
+      "id": "T-L05",
+      "kind": "allowed_transition",
+      "from": "VALIDATED",
+      "to": "ACTIVE",
+      "preconditions": [
+        "named activation approval with role/owner",
+        "activation scope/region/validUntil recorded",
+        "all prior gates still valid",
+        "resulting method hash pinned"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=ACTIVE"
+    },
+    {
+      "id": "T-L06",
+      "kind": "allowed_transition",
+      "from": "DRAFT",
+      "to": "DEPRECATED",
+      "preconditions": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=DEPRECATED"
+    },
+    {
+      "id": "T-L07",
+      "kind": "allowed_transition",
+      "from": "REVIEWED",
+      "to": "DEPRECATED",
+      "preconditions": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=DEPRECATED"
+    },
+    {
+      "id": "T-L08",
+      "kind": "allowed_transition",
+      "from": "IMPLEMENTED",
+      "to": "DEPRECATED",
+      "preconditions": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=DEPRECATED"
+    },
+    {
+      "id": "T-L09",
+      "kind": "allowed_transition",
+      "from": "TESTED",
+      "to": "DEPRECATED",
+      "preconditions": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=DEPRECATED"
+    },
+    {
+      "id": "T-L10",
+      "kind": "allowed_transition",
+      "from": "VALIDATED",
+      "to": "DEPRECATED",
+      "preconditions": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=DEPRECATED"
+    },
+    {
+      "id": "T-L11",
+      "kind": "allowed_transition",
+      "from": "ACTIVE",
+      "to": "DEPRECATED",
+      "preconditions": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "expected": "transition succeeds only if all requirements present; new lifecycleState=DEPRECATED"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "T-I01",
+      "kind": "illegal_transition",
+      "from": "DRAFT",
+      "to": "ACTIVE",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged DRAFT"
+    },
+    {
+      "id": "T-I02",
+      "kind": "illegal_transition",
+      "from": "REVIEWED",
+      "to": "VALIDATED",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged REVIEWED"
+    },
+    {
+      "id": "T-I03",
+      "kind": "illegal_transition",
+      "from": "IMPLEMENTED",
+      "to": "ACTIVE",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged IMPLEMENTED"
+    },
+    {
+      "id": "T-I04",
+      "kind": "illegal_transition",
+      "from": "TESTED",
+      "to": "ACTIVE",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged TESTED"
+    },
+    {
+      "id": "T-I05",
+      "kind": "illegal_transition",
+      "from": "VALIDATED",
+      "to": "TESTED",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged VALIDATED"
+    },
+    {
+      "id": "T-I06",
+      "kind": "illegal_transition",
+      "from": "DEPRECATED",
+      "to": "ACTIVE",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged DEPRECATED"
+    },
+    {
+      "id": "T-I07",
+      "kind": "illegal_transition",
+      "from": "DRAFT",
+      "to": "IMPLEMENTED",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged DRAFT"
+    },
+    {
+      "id": "T-I08",
+      "kind": "illegal_transition",
+      "from": "REVIEWED",
+      "to": "TESTED",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged REVIEWED"
+    },
+    {
+      "id": "T-I09",
+      "kind": "illegal_transition",
+      "from": "IMPLEMENTED",
+      "to": "VALIDATED",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged IMPLEMENTED"
+    },
+    {
+      "id": "T-I10",
+      "kind": "illegal_transition",
+      "from": "ACTIVE",
+      "to": "DRAFT",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION; state unchanged ACTIVE"
+    }
+  ],
+  "gateAndCompatibility": [
+    {
+      "id": "T-G01",
+      "kind": "gate_missing",
+      "from": "DRAFT",
+      "to": "REVIEWED",
+      "missing": "review record/independent review",
+      "expected": "stay DRAFT; E_METHOD_GATE_MISSING; no state change"
+    },
+    {
+      "id": "T-G02",
+      "kind": "gate_missing",
+      "from": "REVIEWED",
+      "to": "IMPLEMENTED",
+      "missing": "implementation binding",
+      "expected": "stay REVIEWED"
+    },
+    {
+      "id": "T-G03",
+      "kind": "gate_failed",
+      "from": "IMPLEMENTED",
+      "to": "TESTED",
+      "missing": "test pass record; tests failed",
+      "expected": "stay IMPLEMENTED; record failure; no automatic skip"
+    },
+    {
+      "id": "T-G04",
+      "kind": "gate_failed",
+      "from": "TESTED",
+      "to": "VALIDATED",
+      "missing": "independent validation report",
+      "expected": "stay TESTED; no ACTIVE"
+    },
+    {
+      "id": "T-G05",
+      "kind": "gate_denied",
+      "from": "VALIDATED",
+      "to": "ACTIVE",
+      "missing": "activation approval/scope/validity",
+      "expected": "stay VALIDATED"
+    },
+    {
+      "id": "T-G06",
+      "kind": "expired_or_tool_missing",
+      "from": "ACTIVE",
+      "to": "ACTIVE",
+      "missing": "validation expired or required capability unavailable",
+      "expected": "lifecycle still ACTIVE but isExecutable=false; no automatic PASS; block with E_TOOL_UNAVAILABLE/E_VALIDATION_EXPIRED"
+    },
+    {
+      "id": "T-L01",
+      "kind": "legacy_import",
+      "legacy": {
+        "implementationState": "SPEC_ONLY",
+        "active": false,
+        "lifecycleState": "DRAFT"
+      },
+      "expected": "normalize DRAFT; discarded legacy authority; no executable"
+    },
+    {
+      "id": "T-L02",
+      "kind": "legacy_import",
+      "legacy": {
+        "implementationState": "VALIDATED",
+        "active": true,
+        "lifecycleState": "VALIDATED"
+      },
+      "expected": "not automatically ACTIVE or VALIDATED without gate evidence; downgrade to highest evidenced state (expected DRAFT if none); E_METHOD_GATE_MISSING/legacy audit"
+    },
+    {
+      "id": "T-L03",
+      "kind": "legacy_import",
+      "legacy": {
+        "implementationState": "PROTOTYPE",
+        "active": true,
+        "lifecycleState": "DRAFT"
+      },
+      "expected": "E_STATE_CONFLICT quarantine; do not pick higher state"
+    },
+    {
+      "id": "T-N01",
+      "kind": "semantic_change",
+      "current": "ACTIVE",
+      "change": "contract semantics/tool binding changed",
+      "expected": "new method version with DRAFT; old version deprecated or remains? old version no silent continuation; new cannot inherit validation"
+    },
+    {
+      "id": "T-N02",
+      "kind": "repeated_transition",
+      "from": "REVIEWED",
+      "to": "REVIEWED",
+      "expected": "REJECT E_METHOD_STATE_TRANSITION (not a legal forward transition)"
+    },
+    {
+      "id": "T-N03",
+      "kind": "deprecation",
+      "from": "ACTIVE",
+      "to": "DEPRECATED",
+      "expected": "success with deprecation record; no new executions; history readable; terminal"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # A3-4 — Product Definition & Design Core Alpha Architecture
 
 > 2026-12-21 · **产品定义 / 架构 / 契约设计 only** · Round **`3DBUILD-20261221-04`**（待发布）
@@ -45,6 +47,6 @@
 
 - **Alpha 生命周期的最小完整切片** = 一个新合成商业任务 **AC-01** 的完整决策包（输入/策略假设/空间策略/方法/≥2方案/评估/证据/决策/版本/迭代）；加一个住宅探针 **AR-01** 检验 Design Core 跨领域复用。**不是**知识库平台，**不是**完整 3D/BIM，**不是**自动商业预测。
 - **Design Core** 自持：DesignKnowledge/DesignMethod/DesignIntent/DesignExecution/DesignEvaluation/EvidenceRecord/EvaluationRecord/DecisionRecord/VersionRevision + 证据/版本/权限门。外部可换：几何内核、几何测量、IFC/BIM、渲染、结构/环境仿真、运营数据。
-- **方法可执行是硬门槛**：`DesignMethod` = typed inputs + bound tool capabilities + checkable steps + validators + failure/degradation + executionClass + implementationState。`SPEC_ONLY`/自然语言 steps 不能被调用；未实现或未验证的状态不能标“可自动执行”。
+- **方法可执行是硬门槛**：`DesignMethod` = typed inputs + bound tool capabilities + checkable steps + validators + failure/degradation + executionClass + lifecycleState。`DRAFT`/自然语言 steps 不能被调用；未实现或未验证的状态不能标“可自动执行”。
 - **Alpha 不把 T2 当答案**：旧 A3-1S/T1/T2 的设计布局、B1 参数或旧状态不进入新任务答案；保留为工程/回归证据时也冻结不复用为设计答案。
 - **F-01 暂无外部工具实测**：本轮只有环境探测（Blender/Rhino/Revit/Archicad 无命令；Python 无 ortools/shapely/ifcopenshell/trimesh/ezdxf/numpy；Node 无 manifold-3d/three；有 playwright 包）。因此关键选型是**待实测的候选**，09 给出对照实验设计；不能凭文档宣布 Blender/CP-SAT 等已验证优劣。

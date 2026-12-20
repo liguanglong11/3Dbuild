@@ -1,0 +1,293 @@
+{
+  "schema": "a3-4-fr/status-model/1",
+  "generated": "2026-12-21",
+  "amends": "A3-4 F-02",
+  "fieldOwnership": {
+    "DesignExecution.executionStatus": "canonical run-process outcome; only this field says whether computation ran to normal completion; a normal SUCCEEDED includes proven infeasible",
+    "EvaluationRecord.evaluationStatus": "verdict about design/constraint satisfaction; NOT an execution outcome",
+    "EvaluationRecord.resultStatus": "feasibility/solution result for evaluated candidate/run; not a verdict; owned by evaluation-level result",
+    "DesignExecution.errorCode": "stable diagnosis code or null; presence alone NEVER implies runtime failure (E_DESIGN_INFEASIBLE is a correct proof outcome)",
+    "EvaluationRecord.evidenceStatus": "adequacy/authority status of the evidence supporting the result"
+  },
+  "enums": {
+    "executionStatus": [
+      "PLANNED",
+      "RUNNING",
+      "WAITING_INPUT",
+      "WAITING_REVIEW",
+      "SUCCEEDED",
+      "INCOMPLETE",
+      "BLOCKED",
+      "FAILED",
+      "CANCELLED"
+    ],
+    "evaluationStatus": [
+      "PASS",
+      "FAIL",
+      "NOT_VERIFIED",
+      "ASSUMPTION_BASED",
+      "NOT_APPLICABLE"
+    ],
+    "resultStatus": [
+      "FEASIBLE",
+      "FEASIBLE_CONDITIONAL",
+      "INFEASIBLE",
+      "UNDETERMINED",
+      "PENDING_PROFESSIONAL",
+      "NOT_APPLICABLE"
+    ],
+    "evidenceStatus": [
+      "SUFFICIENT",
+      "PROVISIONAL",
+      "INSUFFICIENT",
+      "AWAITING_REVIEW",
+      "NOT_APPLICABLE"
+    ],
+    "errorCode": [
+      "E_DESIGN_INFEASIBLE",
+      "E_TIMEOUT",
+      "E_BUDGET_EXHAUSTED",
+      "E_INPUT_INCOMPLETE",
+      "E_INPUT_INVALID",
+      "E_PRECONDITION_FAILED",
+      "E_TOOL_UNAVAILABLE",
+      "E_TOOL_ERROR",
+      "E_PERMISSION",
+      "E_PROFESSIONAL_REVIEW_REQUIRED",
+      "E_CANCELLED"
+    ]
+  },
+  "definitions": {
+    "executionStatus": {
+      "SUCCEEDED": "process ran to completion normally (including a valid proof of infeasibility). Does not imply design PASS.",
+      "INCOMPLETE": "ended without proof due to timeout/resource cap; neither feasible nor infeasible established",
+      "WAITING_INPUT": "required input missing; may resume if supplied",
+      "WAITING_REVIEW": "authority/professional review needed; not an automated verdict",
+      "BLOCKED": "cannot run (precondition/permission/external tool unavailable)",
+      "FAILED": "internal/tool crash or malformed returns; result unreliable",
+      "CANCELLED": "cancelled by user/policy/budget"
+    },
+    "evaluationStatus": {
+      "PASS": "evaluated requirement(s) satisfied within declared verified scope; no unresolved critical unknown",
+      "FAIL": "design constraint(s) violated or proven infeasible under declared model/inputs",
+      "NOT_VERIFIED": "insufficient evidence or unapproved authority; no verdict",
+      "ASSUMPTION_BASED": "evaluation depends on proposed/assumed inputs; conditional, not formal compliance",
+      "NOT_APPLICABLE": "no applicable requirement"
+    },
+    "resultStatus": {
+      "FEASIBLE": "candidate satisfies checked hard constraints in verified scope",
+      "FEASIBLE_CONDITIONAL": "candidate exists only under declared assumptions; conditions must be listed",
+      "INFEASIBLE": "proven no solution for declared inputs/model; preserve conflict/proof",
+      "UNDETERMINED": "no complete answer (timeout/missing/invalid/tool failure/etc.)",
+      "PENDING_PROFESSIONAL": "automated screening complete but licensed/human judgement required before a verdict",
+      "NOT_APPLICABLE": "no applicable requirement"
+    },
+    "evidenceStatus": {
+      "SUFFICIENT": "required evidence/inputs for that verdict present and valid for its declared scope",
+      "PROVISIONAL": "evidence exists but only assumption/limited scope; conclusion is conditional",
+      "INSUFFICIENT": "required evidence/inputs missing or invalid; no verdict allowed",
+      "AWAITING_REVIEW": "evidence assembled but authorized professional/reviewer signoff is pending",
+      "NOT_APPLICABLE": "no applicable requirement"
+    }
+  },
+  "cases": [
+    {
+      "id": "S1a",
+      "name": "normal completed, verified feasible",
+      "stage": "solver_result",
+      "condition": "solver terminates normally with a satisfying assignment; all hard constraint inputs verified",
+      "executionStatus": "SUCCEEDED",
+      "evaluationStatus": "PASS",
+      "resultStatus": "FEASIBLE",
+      "errorCode": null,
+      "evidenceStatus": "SUFFICIENT",
+      "output": "candidate assignment/solution + proof/metrics + validators traces; no conflict reason"
+    },
+    {
+      "id": "S1b",
+      "name": "normal completed, feasible only under assumptions",
+      "stage": "solver_result",
+      "condition": "solver terminates normally with satisfying assignment; at least one critical requirement is PROPOSED_TEST_ASSUMPTION (AC-01 typical)",
+      "executionStatus": "SUCCEEDED",
+      "evaluationStatus": "ASSUMPTION_BASED",
+      "resultStatus": "FEASIBLE_CONDITIONAL",
+      "errorCode": null,
+      "evidenceStatus": "PROVISIONAL",
+      "output": "candidate + explicit assumed inputs/conditions; not formal PASS; no business/regulatory claim"
+    },
+    {
+      "id": "S2",
+      "name": "normal completed, proven infeasible",
+      "stage": "solver_result",
+      "condition": "solver terminates normally and returns proof/unsat certificate for declared inputs",
+      "executionStatus": "SUCCEEDED",
+      "evaluationStatus": "FAIL",
+      "resultStatus": "INFEASIBLE",
+      "errorCode": "E_DESIGN_INFEASIBLE",
+      "evidenceStatus": "SUFFICIENT",
+      "output": "unsat/proof + conflicting constraints/min/max/residual; no fabricated candidate; not a runtime failure",
+      "evidenceNote": "Sufficient for the proof within declared scope; if based on assumptions the model is conditional and must say so."
+    },
+    {
+      "id": "S3",
+      "name": "time/resource limit, no proof",
+      "stage": "solver_result",
+      "condition": "solver hits time/resource limit without feasible/unsat proof",
+      "executionStatus": "INCOMPLETE",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "UNDETERMINED",
+      "errorCode": "E_TIMEOUT or E_BUDGET_EXHAUSTED",
+      "evidenceStatus": "INSUFFICIENT",
+      "output": "elapsed/budget, partial candidates flagged not accepted, no conclusion, retry scope"
+    },
+    {
+      "id": "S4a",
+      "name": "missing/incomplete inputs or preconditions",
+      "stage": "solver_result",
+      "condition": "required field/geometry/evidence absent",
+      "executionStatus": "WAITING_INPUT",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "UNDETERMINED",
+      "errorCode": "E_INPUT_INCOMPLETE",
+      "evidenceStatus": "INSUFFICIENT",
+      "output": "missing input list, owner, required evidence; no default fill"
+    },
+    {
+      "id": "S4b",
+      "name": "invalid inputs / precondition violation",
+      "stage": "solver_result",
+      "condition": "invalid unit/state/range/min>max or unmet precondition",
+      "executionStatus": "BLOCKED",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "UNDETERMINED",
+      "errorCode": "E_INPUT_INVALID or E_PRECONDITION_FAILED",
+      "evidenceStatus": "INSUFFICIENT",
+      "output": "violated rule/constraint path; no design verdict"
+    },
+    {
+      "id": "S5a",
+      "name": "tool unavailable/permission/external dependency",
+      "stage": "solver_result",
+      "condition": "required tool/capability not installed, inaccessible, unlicensed or blocked; fallback not validated",
+      "executionStatus": "BLOCKED",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "UNDETERMINED",
+      "errorCode": "E_TOOL_UNAVAILABLE or E_PERMISSION",
+      "evidenceStatus": "INSUFFICIENT",
+      "output": "capability/version/provider, retry/alternative only if validated"
+    },
+    {
+      "id": "S5b",
+      "name": "tool crash/exception/malformed output",
+      "stage": "solver_result",
+      "condition": "tool exits abnormally, throws, or returns schema-invalid output; retry exhausted",
+      "executionStatus": "FAILED",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "UNDETERMINED",
+      "errorCode": "E_TOOL_ERROR",
+      "evidenceStatus": "INSUFFICIENT",
+      "output": "preserve error log/inputs hash, retry count; no design FAIL"
+    },
+    {
+      "id": "S6",
+      "name": "professional judgement required",
+      "stage": "solver_result",
+      "condition": "method executionClass=PROFESSIONAL_CONFIRMATION; automated screening finished but licensed review needed",
+      "executionStatus": "WAITING_REVIEW",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "PENDING_PROFESSIONAL",
+      "errorCode": "E_PROFESSIONAL_REVIEW_REQUIRED",
+      "evidenceStatus": "AWAITING_REVIEW",
+      "output": "issue list/authority role/evidence for reviewer; later reviewer may issue PASS/FAIL/... record"
+    },
+    {
+      "id": "S7",
+      "name": "cancelled before conclusion",
+      "stage": "solver_result",
+      "condition": "user/policy cancels",
+      "executionStatus": "CANCELLED",
+      "evaluationStatus": "NOT_VERIFIED",
+      "resultStatus": "UNDETERMINED",
+      "errorCode": "E_CANCELLED",
+      "evidenceStatus": "INSUFFICIENT",
+      "output": "partial work marked partial; no conclusion"
+    },
+    {
+      "id": "S8",
+      "name": "no applicable requirement",
+      "stage": "solver_result",
+      "condition": "method successfully determines no requirement applies",
+      "executionStatus": "SUCCEEDED",
+      "evaluationStatus": "NOT_APPLICABLE",
+      "resultStatus": "NOT_APPLICABLE",
+      "errorCode": null,
+      "evidenceStatus": "NOT_APPLICABLE",
+      "output": "applicability reason; not counted as PASS"
+    }
+  ],
+  "invariants": [
+    "executionStatus=SUCCEEDED is required for PASS, FAIL, ASSUMPTION_BASED or NOT_APPLICABLE design verdict; WAITING_REVIEW may later yield verdict via separate professional EvaluationRecord.",
+    "executionStatus in INCOMPLETE/BLOCKED/FAILED/CANCELLED/WAITING_INPUT => evaluationStatus MUST be NOT_VERIFIED and resultStatus UNDETERMINED (or PENDING_PROFESSIONAL for WAITING_REVIEW). Never FAIL/PASS merely because solver/error/input failed.",
+    "A valid normal proof of infeasibility is SUCCEEDED+FAIL+INFEASIBLE; never FAILED/BLOCKED.",
+    "errorCode non-null plus executionStatus SUCCEEDED is allowed only for E_DESIGN_INFEASIBLE (normal negative result); it is not a runtime failure.",
+    "PASS requires evidenceStatus SUFFICIENT; ASSUMPTION_BASED maps to evidenceStatus PROVISIONAL; NOT_VERIFIED maps to INSUFFICIENT or AWAITING_REVIEW; NOT_APPLICABLE maps to NOT_APPLICABLE.",
+    "NO Pass/FAIL when required evidence missing; no averaging across statuses; aggregate uses explicit gate precedence and lists unknown.",
+    "timeout is not proof of infeasibility; FAILED/TOOL error is not design FAIL; input failure is not design FAIL; professional pending is not PASS.",
+    "executionStatus/resultStatus/evaluationStatus not a single ordinal and must not be collapsed into one “runStatus”. Legacy runStatus and PARTIAL are retired aliases; see compatibility.",
+    "When multiple candidates/evaluation dimensions exist, outcomeSummary lists per-dimension records; overall verdict only if all required hard gates evaluated and pass; otherwise NOT_VERIFIED/UNDETERMINED with unresolved list."
+  ],
+  "outputEnvelope": {
+    "description": "DesignExecution.outcome = canonical view with five fields; per-dimension EvaluationRecord carries evaluationStatus,resultStatus,evidenceStatus,errorCode and executionRef",
+    "required": [
+      "executionId",
+      "intentRef",
+      "candidateRefs",
+      "executionStatus",
+      "resultStatus",
+      "evaluationStatus",
+      "errorCode",
+      "evidenceStatus",
+      "evaluationRecordRefs",
+      "summary",
+      "missingRequirements",
+      "limitations",
+      "evidenceRefs"
+    ],
+    "note": "Read-only aggregated view; it may not be used to overwrite per-record statuses. If per-record statuses conflict, report conflict; do not average."
+  },
+  "compatibility": {
+    "runStatus": "deprecated alias for executionStatus; mapping only; no stored authority",
+    "PARTIAL": "removed; use INCOMPLETE with explicit errorCode/limitations for incomplete outcome",
+    "EvidenceStatus": "new field; previous free-text/warnings not sufficient",
+    "errorCode E_NO_FEASIBLE_SOLUTION": "renamed E_DESIGN_INFEASIBLE",
+    "errorCode E_BLOCKED_EXTERNAL": "normalized to E_TOOL_UNAVAILABLE (with detail); E_TOOL_ERROR for failures"
+  },
+  "executionStateTransitions": {
+    "PLANNED": [
+      "RUNNING",
+      "CANCELLED"
+    ],
+    "RUNNING": [
+      "SUCCEEDED",
+      "INCOMPLETE",
+      "WAITING_INPUT",
+      "WAITING_REVIEW",
+      "BLOCKED",
+      "FAILED",
+      "CANCELLED"
+    ],
+    "WAITING_INPUT": [
+      "RUNNING",
+      "CANCELLED"
+    ],
+    "WAITING_REVIEW": [
+      "RUNNING",
+      "CANCELLED"
+    ],
+    "SUCCEEDED": [],
+    "INCOMPLETE": [],
+    "BLOCKED": [],
+    "FAILED": [],
+    "CANCELLED": []
+  }
+}

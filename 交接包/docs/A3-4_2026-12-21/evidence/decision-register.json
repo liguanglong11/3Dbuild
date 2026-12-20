@@ -100,7 +100,7 @@
       "id": "D-10",
       "category": "evidence_ready_recommendation",
       "question": "知识/方法如何避免变成死文档？",
-      "recommendation": "每个Knowledge/Method必须驱动AC-01/AR-01并具备执行契约/验证记录；SPEC_ONLY/自然语言steps不得运行或计为能力。",
+      "recommendation": "每个Knowledge/Method必须驱动AC-01/AR-01并具备执行契约/验证记录；未达到lifecycleState=ACTIVE且isExecutable的method（含DRAFT/REVIEWED/IMPLEMENTED/TESTED/VALIDATED）不得运行或计为能力（A3-4-FR F-01）。",
       "impact": "知识投入受限，Alpha通过先证明可执行价值。",
       "owner": "Research/Architecture",
       "neededBy": "A0"
@@ -220,5 +220,6 @@
     "needs_real_data": 2,
     "needs_professional_confirmation": 3,
     "unknown_cannot_judge": 2
-  }
+  },
+  "note": "A3-4-FR: F-01 lifecycleState; F-02; F-03 synced; decisions unchanged except wording"
 }

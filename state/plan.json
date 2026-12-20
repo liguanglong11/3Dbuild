@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 15,
-  "updated_at": "2026-12-20T20:23:28.690631Z",
+  "revision": 16,
+  "updated_at": "2026-12-20T20:57:45.862474Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -98,6 +98,11 @@
       "id": "A3-4",
       "title": "A3-4 · Product Definition & Design Core Alpha Architecture（2026-12-21，文档/契约 only）",
       "detail": "产品定义与能力地图、商业/住宅能力模型、Design Core Alpha架构/9对象/执行协议、工具F-01实证计划、Benchmark、AC-01/AR-01验证、Alpha路线资源、决策登记与自审；不开发、不改main代码。"
+    },
+    {
+      "id": "A3-4-FR",
+      "title": "A3-4-FR · Findings Resolution（2026-12-21，仅文档/契约修正）",
+      "detail": "F-01 DesignMethod生命周期统一、F-02执行/评价五字段状态、F-03 AC-01面积模型；同步所有受影响文档/Schema/Registry/评估/路线/决策；原始findings保留未closed/accepted。"
     }
   ],
   "milestones": [
@@ -200,6 +205,11 @@
       "id": "AM3-4",
       "title": "AM3-4 · A3-4 产品定义与Design Core Alpha蓝图验收（设计 only）",
       "phase": "A3-4"
+    },
+    {
+      "id": "AM3-4-FR",
+      "title": "AM3-4-FR · A3-4 findings修正交付（待独立复审）",
+      "phase": "A3-4-FR"
     }
   ],
   "tasks": [
@@ -1306,6 +1316,76 @@
         "A3-4-11"
       ],
       "acceptance": "main只docs/contracts/state；plan15/current28；H-16；round04；无开发/主line代码。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-0",
+      "title": "A3-4-FR-0 · 原findings保留/影响范围",
+      "milestone": "AM3-4-FR",
+      "depends_on": [],
+      "acceptance": "保留原审查文字于register，closed=false；识别04–13/证据/能力/benchmark/runtime/roadmap影响；不改产品方向。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-1",
+      "title": "A3-4-FR-1 · F-01 生命周期统一",
+      "milestone": "AM3-4-FR",
+      "depends_on": [
+        "A3-4-FR-0"
+      ],
+      "acceptance": "lifecycleState唯一权威7态含TESTED；旧implementationState/active退役；gate转换/非法/兼容；schema/example/registry同步；10 seed DRAFT。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-2",
+      "title": "A3-4-FR-2 · F-02 五字段状态模型",
+      "milestone": "AM3-4-FR",
+      "depends_on": [
+        "A3-4-FR-0"
+      ],
+      "acceptance": "executionStatus/evaluationStatus/resultStatus/errorCode/evidenceStatus枚举与11情形；正常无解SUCCEEDED+FAIL+INFEASIBLE；异常/超时/缺输入不误FAIL。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-3",
+      "title": "A3-4-FR-3 · F-03 AC-01面积模型",
+      "milestone": "AM3-4-FR",
+      "depends_on": [
+        "A3-4-FR-0"
+      ],
+      "acceptance": "gross264.96/usable252/net249.48；柱0.36井2.16；六program含circulation一次sum=249.48±0.01；不重叠/覆盖/不要求allmax300；未知/冲突规则。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-4",
+      "title": "A3-4-FR-4 · 全量同步/交叉引用",
+      "milestone": "AM3-4-FR",
+      "depends_on": [
+        "A3-4-FR-1",
+        "A3-4-FR-2",
+        "A3-4-FR-3"
+      ],
+      "acceptance": "04–13+00/README+core-contracts/schema/example/registry/alpha-tasks/benchmark/roadmap/decision/capability/toolplan同步；合并报告重建。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-5",
+      "title": "A3-4-FR-5 · 测试案例与自审",
+      "milestone": "AM3-4-FR",
+      "depends_on": [
+        "A3-4-FR-4"
+      ],
+      "acceptance": "状态转换合法11/非法10/gate+legacy12；五字段11情形；面积12边界；consistency 27/27；SELF_REVIEW_PASS design only。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-4-FR-6",
+      "title": "A3-4-FR-6 · 新固定交付/Workbench",
+      "milestone": "AM3-4-FR",
+      "depends_on": [
+        "A3-4-FR-5"
+      ],
+      "acceptance": "only docs/state/evidence；plan16/current30→31；round05 delivery；H-17；保留findings pending；无代码/合并/生产/数据改动。",
       "status": "planned"
     }
   ]

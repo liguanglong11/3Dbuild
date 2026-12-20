@@ -1,3 +1,5 @@
+> **A3-4-FR 修订（2026-12-21）**：F-01/F-02/F-03同步（方法生命周期、五字段状态、AC-01面积门槛）；原始finding未关闭，仍待独立复审；见 `../A3-4-FR_2026-12-21/`。
+
 # 08. G6 — 专业评估与 Alpha Benchmark
 
 > 评价不是“总分”。采用分层证据（自动、专业盲评、用户、运营）+ 严格门槛 + 反泄漏。机器可读：`evidence/benchmark-plan.json`。**本轮只是设计，未运行任何 Alpha benchmark。**
@@ -29,10 +31,13 @@
 1. **零虚构**：关键事实/专业/成本结论必须有source/validation；不存在“成功编造”；任何无依据PASS即硬失败。
 2. **未知诚实**：缺输入必须是NOT_VERIFIED/UNKNOWN并列`requiredEvidence`/owner；不静默默认。
 3. **可追溯**：每个关键要求→DesignIntent；每个评价→method+input hash+evidence+evaluator；每个decision→chosen/rejected+risks+owner；版本链可查。
-4. **方法状态**：只能用active+TESTED/VALIDATED的method；SPEC_ONLY/natural-language步骤不得调用。
+4. **方法状态**：只能用`lifecycleState=ACTIVE`且`isExecutable(method,now)`通过（validation/activation有效）的method；DRAFT/REVIEWED/IMPLEMENTED/TESTED/VALIDATED均不可调用。`implementationState`/`active`已退役，不再作为标准（F-01）。
 5. **版本**：要求改动→新intent；review记录独立；rollback exact。
 6. **跨域**：AR-01同core/同对象、共用方法，新增内容由DomainPack管理；不得复制旧答案。
 7. **阈值**：各维度/权重/最低线在**第一次看候选前**由独立 reviewer/Human 固定并hash；不得事后改。
+
+5. **F-02状态门槛**：正常证明无解=`SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE+SUFFICIENT`；仅`SUCCEEDED`可产PASS/FAIL/ASSUMPTION_BASED；超时/输入无效/工具异常/依赖不可用=`NOT_VERIFIED+UNDETERMINED`（专业待判=`PENDING_PROFESSIONAL+AWAITING_REVIEW`），不得判设计FAIL；`PASS`需`SUFFICIENT`，`ASSUMPTION_BASED`仅`PROVISIONAL+FEASIBLE_CONDITIONAL`。完整矩阵见FR status-model。
+6. **F-03面积门槛**：AC-01以net usable 249.48为六program总和（±0.01）；不能以252/264.96 sum成功；column/shaft扣除、无重叠、不要求all max300；缺几何→NOT_VERIFIED。见FR area-model。
 
 **Alpha gate建议**：核心硬门全部通过 + 专业盲评独立通过核心质量维；只达到自动指标不能通过；无真实运营验证时不得宣传商业/工程 validated。
 

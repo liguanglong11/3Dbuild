@@ -1,12 +1,13 @@
-# A3-4 · Product Definition & Design Core Alpha Architecture — 完整蓝图
+# A3-4 · Product Definition & Design Core Alpha Architecture — 完整蓝图（A3-4-FR修正版）
 
-> Round `3DBUILD-20261221-04`（待发布） · research/architecture only · base main ed90deb
+> Round `3DBUILD-20261221-04` 基础 + A3-4-FR (2026-12-21) findings corrections.
+> 产品方向/架构原则不变。F-01/F-02/F-03修正见 `../A3-4-FR_2026-12-21/`；原始findings仍未closed。
 > SELF_REVIEW_PASS for research/architecture; development BLOCKED_BY_HUMAN_DECISION; real data/professional BLOCKED_BY_EXTERNAL_DEPENDENCY; product dev NOT AUTHORIZED.
-
-（本文件由00–13合并；章节原文件/机器证据在同目录）
 
 
 ---
+
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
 
 # A3-4 Executive Summary — Product Definition & Design Core Alpha Architecture
 
@@ -53,6 +54,8 @@ A–J（12项）在本目录；机器证据在 `evidence/`；F-01..F-05 与一�
 
 ---
 
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # 01. G1 — Product Definition & Capability Map
 
 > 产品负责人视图。不是功能列表：每项有目标/输入/输出/依赖/Alpha范围/验收；Alpha 范围与 04/05/06/08/10 一致。机器可读：evidence/capability-map.json。
@@ -82,7 +85,7 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 | C01 | 多模态输入与需求理解 | 把自然语言/业务资料/CAD/图片转化为带来源/确认状态的需求清单，指出冲突和缺口。 | brief, docs, image/scan references, CAD/geo where present, prior notes | Requirement ledger; DesignIntent draft; open questions; conflict list | C04,C05,C12 | PARTIAL_ALPHA: text/structured input + image as evidence only; no automatic survey measurement | Given requirements complete, each carries status/source/owner; missing is UNKNOWN not default; no claim to derive measured data from photo. |
 | C02 | 商业目标与空间策略 | 把定位/目标客群/业态/经营假设转为可检验的策略问题和空间原则。 | business owner input, positioning hypothesis, target customer, offer/mix, journey hypotheses | CommercialIntent; strategy hypotheses; experience/flow requirements | C01,C03,C04; real ops data where needed | ADVISORY_ALPHA: hypotheses and questions only; no revenue prediction | Every business claim labelled evidence/assumption; no causal/income claim without data. |
 | C03 | 空间规划与功能关系 | 定义program、面积区间、容量/邻接/公私/服务关系和可调整变量。 | area/usage constraints, capacity rules, adjacency/preferences, entrance/structure | typed SpaceProgram/Relations; objective/constraint set | C01,C02,C05,C07 | IN_ALPHA | No contradiction between sum ranges and total; each metric testable and traceable. |
-| C04 | 设计知识和方法选择 | 选择带适用条件/地区/版本的DesignKnowledge和DesignMethod，并记录选择理由。 | domain pack, evidence refs, project context, regions/jurisdictions | selected methods, rejected methods/reasons, knowledge citations | C01,C03; knowledge registry | IN_ALPHA (minimal domain packs) | Every invoked method exists, is applicable, is implementationState active; no specOnly auto execution. |
+| C04 | 设计知识和方法选择 | 选择带适用条件/地区/版本的DesignKnowledge和DesignMethod，并记录选择理由。 | domain pack, evidence refs, project context, regions/jurisdictions | selected methods, rejected methods/reasons, knowledge citations | C01,C03; knowledge registry | IN_ALPHA (minimal domain packs) | Every invoked method has lifecycleState=ACTIVE and passes the executable predicate (validation/activation valid); DRAFT or any non-ACTIVE method never executes. |
 | C05 | 方案生成与空间建模 | 在已给空间中生成≥2个实质不同、边界合法的概念方案。 | intent/constraints, measured geometry, catalog, prompt / change requests | CandidateOptions with layout/geometry/attributes + metrics + explanation | C03,C04,C06,C07; solver policy | PARTIAL_ALPHA: 2D rectangle/single-floor + columns/shaft obstacles, no arbitrary polygon; 2+ options | At least 2 distinct options; constraints checked; invalid/no feasible truthful; not copy old B1 layout. |
 | C06 | 几何与模型表示 | 提供可计算/可渲染的几何事实与语义标志，不把viewer当数据真值。 | zone polygons/rects, walls/openings/obstacles, furniture footprints, units | revisioned spatial model: rooms/zones/props/openings + geometry hashes | C05; geometry adapter (2D native for Alpha) | PARTIAL_ALPHA: 2D ops; optional existing viewer 3D; no 3D solid/B-Rep/BIM | Area/overlap/clearance recompute from geometry; unit/coordinate/version explicit; geometry issues not hidden. |
 | C07 | 工程及专业约束检查 | 对可计算指标自动检查；对专业/未知项明确标NOT_VERIFIED或转专业确认。 | spatial model, requirements, jurisdiction/standard refs, measured door/structure data where available | check results with status/metric/evidence/method; conflict list; required reviews | C03,C04,C06; external tools/professionals | PARTIAL_ALPHA: area/capacity/overlap/clearance prechecks; no fire/structure/comfort compliance | No formal PASS without scope/authority; unknown data becomes NOT_VERIFIED; specialist-dependent results routed. |
@@ -95,6 +98,8 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 
 
 ---
+
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
 
 # 02. G4 — 商业空间专业能力模型（可验证，不是装修/摆场）
 
@@ -161,6 +166,8 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 
 ---
 
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # 03. 住宅泛化验证模型 — 证明 Design Core 可跨域复用
 
 > 住宅是第二专业领域，**Alpha中是跨领域探针不是第二产品**。同一 Design Core/对象/方法运行时/评价/证据/版本，仅领域包不同。中国大陆是可配置的初始环境，住宅规范/地区/版本不可硬编码。
@@ -206,6 +213,8 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 
 ---
 
+> **A3-4-FR 修订（2026-12-21）**：按独立审查F-01/F-02/F-03同步生命周期、五字段状态与AC-01面积模型；原始finding/修订记录见 `../A3-4-FR_2026-12-21/`。状态仍待独立复审，不写closed/accepted。
+
 # 04. G2 — Design Core Alpha 总体架构
 
 > 本文件定义模块边界/依赖/数据流/生命周期/接口；对象精确定义见06+evidence/core-contracts.json，执行契约见05，Agent/Tool接口见07。所有名称一致：**Design Core + Agent Runtime + Replaceable Tool Mesh**。
@@ -248,7 +257,7 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 | 对象 | 作用/归属 | 主要生产者→消费者 | 关键关系 |
 |---|---|---|---|
 | **DesignKnowledge** | 可引用/有条件的知识条目（K1–K8） | 知识维护/审核→method selection、evaluation reasoning | `sourceRefs→EvidenceRecord`；`usedBy→DesignMethod` |
-| **DesignMethod** | 可执行方法合同（不是步骤文字） | 方法作者/验证→DesignExecution plan | `knowledgeRefs`; `toolCapabilities`; `validationRules`; `implementationState` |
+| **DesignMethod** | 可执行方法合同（不是步骤文字） | 方法作者/验证→DesignExecution plan | `knowledgeRefs`; `toolCapabilities`; `validationRules`; `lifecycleState` |
 | **DesignIntent** | 一个版本化的设计问题：要求/目标/约束/变量/验收 | 业主/Agent intake→execution/evaluation/decision | `requirementRefs`, `revisionRef`; `supersedes` |
 | **DesignExecution** | 一次有预算的运行实例/计划/工具调用/产出候选 | Runtime→Evaluation→decision | `intentRef`, `selectedMethodRefs`, `stepRuns`, `toolCallRefs`, `outputCandidateRefs` |
 | **DesignEvaluation** | 在看完候选前预注册的评分计划（维度/阈值/评估者） | 评估设计者→EvaluationRecord | `candidateRefs`/`rubricVersion`/`hardGates` |
@@ -274,9 +283,9 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 
 **生命周期摘要**
 - DesignKnowledge: DRAFT→REVIEWED→ACTIVE→DEPRECATED。
-- DesignMethod: DRAFT→REVIEWED→IMPLEMENTED→VALIDATED→ACTIVE→DEPRECATED；active+implementationState=TESTED/VALIDATED才可调用。
+- DesignMethod: DRAFT→REVIEWED→IMPLEMENTED→TESTED→VALIDATED→ACTIVE→DEPRECATED；`lifecycleState`为唯一权威状态，ACTIVE且`isExecutable(method,now)`才可调用；审核/实现/测试/验证/启用证据逐门必需（F-01）。
 - DesignIntent: DRAFT→REVIEWED→FROZEN_FOR_RUN→SUPERSEDED；任何改动出新版本。
-- DesignExecution: PLANNED→RUNNING→WAITING_INPUT/WAITING_REVIEW/PARTIAL→SUCCEEDED/FAILED/BLOCKED/CANCELLED。
+- DesignExecution: PLANNED→RUNNING→SUCCEEDED/INCOMPLETE/WAITING_INPUT/WAITING_REVIEW/BLOCKED/FAILED/CANCELLED（`PARTIAL`已退役；正常找到可行解与正常证明无解都是SUCCEEDED，但EvaluationRecord分别为PASS/FAIL；异常/超时/缺输入不得判设计FAIL）。
 - DesignEvaluation: DRAFT→PRE_REGISTERED→ACTIVE→CLOSED→SUPERSEDED；见候选后不可改权重。
 - EvaluationRecord/EvidenceRecord/DecisionRecord: issued然后 immutably superseded；不删除/不原地改。
 - VersionRevision: DRAFT→COMMITTED→(REVERTED/SUPERSEDED)；回滚生成补偿版本，历史不删。
@@ -289,7 +298,7 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 | `design.intake` | 导入资料、抽取 Requirement/Evidence、标冲突未知 | Source→Requirement ledger + Evidence Records |
 | `intent.compose/freeze` | 从需求/目标形成 `DesignIntent`，审阅并冻结版本 | Requirements + Goal→DesignIntent vN |
 | `knowledge.search/get` | 按domain/region/applicability/grade检索知识 | query→DesignKnowledge refs |
-| `method.list/get/validate` | 按domain/applicability/implementationState筛选 | context→eligible method list |
+| `method.list/get/validate` | 按domain/applicability筛选；仅`lifecycleState=ACTIVE`且`isExecutable`通过才可调用 | context→eligible method list + rejection reasons; DRAFT不可调用 |
 | `execution.plan/start/status/cancel` | 选方法→计划→有预算运行→步骤/工具→候选 | Intent+registry→DesignExecution/候选 |
 | `evaluation.plan/run` | 预注册 rubric→自动/人工/运营评测→record | candidates/method→DesignEvaluation+EvaluationRecords |
 | `evidence.record/list` | 记录来源/claim/grade/地区/有效期；不可变；冲突 | observation→EvidenceRecord |
@@ -310,7 +319,7 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 ## 6. 失败、未知、可信度与独立评价（架构级）
 
 - 状态：`requirementStatus` (CONFIRMED/SOURCE_VERIFIED/PROPOSED/UNKNOWN/CONFLICT), `evaluationStatus` five values, `evidenceGrade` A–D, `executionStatus`.
-- **fail-closed**：缺输入/规则/工具无→NOT_VERIFIED/BLOCKED；不能默认0/100、不能编造专业结论；有冲突就冲突记录；不得以UI隐藏。
+- **fail-closed**：缺输入→WAITING_INPUT；前置非法/工具不可用→BLOCKED；工具异常→FAILED；超时→INCOMPLETE；它们的evaluationStatus都NOT_VERIFIED、resultStatus UNDETERMINED，不可伪PASS/FAIL。正常证明无解是SUCCEEDED+FAIL+INFEASIBLE；不能默认0/100、不能编造专业结论；有冲突就冲突记录；不得以UI隐藏。
 - **可信度**：输出置信度由 evidence grade + applicability + method confidence + tool validation + reviewer independence 组成；不能以LLM语气/美观度给分。
 - **独立评价**：evaluatorType分 AUTO_DETERMINISTIC / BLIND_PROFESSIONAL / USER_REVIEW / OPERATIONAL_DATA；同一个 Agent 不得作为独立评价唯一来源；designer≠sole evaluator；rubric先冻结；reviewer identity/COI记录。
 - **审查 gate**：C01商业/经营选择、C07专业合规、C08最终选案、C09预算承诺为 HUMAN/专业 gate；automatic仅做筛查。
@@ -328,209 +337,213 @@ Alpha 的「完成」= 对一个**新的**商业合成任务 AC-01，系统可�
 
 ---
 
-# 05. G3 — DesignMethod 可执行契约与运行机制
+# 05. G3 — DesignMethod 可执行契约与运行机制（A3-4-FR 修正版）
 
-> 目标：DesignMethod 是从知识到 Agent 能力的**可执行契约**，不是自然语言步骤/提示词/文档。正式 schema：`evidence/design-method.schema.json`；完整示例：`evidence/design-method.example.json`；种子registry：`evidence/design-method-registry.json`。**没有方法已进入 active/validated。** F-02的核心回复。
+> **A3-4-FR 修订（2026-12-21）**：修复 F-01（生命周期双字段冲突）与 F-02（无解/异常状态混淆）。`lifecycleState` 是唯一权威状态；旧 `implementationState`/`active` 退役（只留兼容映射）；状态组合以 `../A3-4-FR_2026-12-21/evidence/status-model.json` 为准。原始finding/修订状态见 `../A3-4-FR_2026-12-21/README.md`；本题尚未经独立复审。**本轮仍是设计契约，不是实现。**
+
+> DesignMethod 是 Agent 可执行契约，不是自然语言步骤/提示词/文档。Schema：`evidence/design-method.schema.json`；example：`evidence/design-method.example.json`；种子registry：`evidence/design-method-registry.json`；完整状态机：`../A3-4-FR_2026-12-21/evidence/method-lifecycle-model.json`。未实现/未验证方法绝不称为可执行。
 
 ## 1. 契约必需字段（对应G3）
 
 |字段|要求|
 |---|---|
-|id / name / version|稳定 `dm.<domain>.<name>.vN`；SemVer；变更语义兼容需升版|
-|domain / sourceRefs / evidenceGrade|适用领域、来源（EvidenceRecord/knowledgeRefs）、证据等级；不是凭作者宣称|
+|id / name / version|稳定 `dm.<domain>.<name>.vN`；SemVer；语义变更升版，新版本从 DRAFT 开始|
+|domain / sourceRefs / evidenceGrade|适用领域、来源、证据等级；不是凭作者宣称|
 |purpose / applicability / nonApplicability|专业问题、适用/不适用条件（含地区/用户群/阶段）|
-|inputSchema|typed参数 JSON Schema：unit、type、required、enum、range、source; 默认缺失不自动填充|
-|preconditions / requiredEvidence|版本已commit、单位/坐标、测量证据、权限；缺则NOT_VERIFIED并列出|
-|steps|可执行步骤DAG。每步必须有 `id, op, executor, outputKey, onFailure`；如调用工具必须有 `toolCapability`；不得只写自然语言|
-|toolCapabilities|`capabilityId@version`、required；无可用实现→blocked/alternate需通过等价测试|
-|outputSchema + qualityRequirements|结构化输出、单位/精度/完整性/可重算性验收|
-|validationRules|确定性核查（或受验证的专业评审）；每条`onFailure`状态|
-|failurePolicies|错误码/条件/状态/是否可重试/阻断；不允许静默填默认|
-|degradationPolicy|是否可降级：默认fail-closed；无法替代时NOT_VERIFIED；advisory标明|
-|confidencePolicy|初值/继承规则/最小证据要求/独立review；不能用语义自评|
-|evidenceRequirements|输出claim→输入/方法/工具版本/evidence id/hash|
-|reviewRequirement|执行gate：auto/ professional/ user/ human/ authority; 谁可批准|
-|executionClass|AUTO_CHECK / AUTO_WITH_GATE / PROFESSIONAL_CONFIRMATION / ADVISORY_ONLY / HUMAN_APPROVAL_REQUIRED|
-|implementationState|SPEC_ONLY / PROTOTYPE / TESTED / VALIDATED（注意“有代码”不是“已验证”）|
-|active / lifecycleState|DRAFT→REVIEWED→IMPLEMENTED→VALIDATED→ACTIVE→DEPRECATED；只有active且TESTED/VALIDATED才能自动调用|
-|reviewerRefs / owner / validity|审核人、责任角色、有效期/版本|
+|inputSchema|typed JSON Schema：unit/type/required/enum/range/source；默认缺失不自动填|
+|preconditions / requiredEvidence|committed revision、单位/坐标、测量证据、权限；缺则 NOT_VERIFIED 并列清单|
+|steps|可执行 DAG：每步须有 `id, op, executor, outputKey, onFailure`；调工具须 `toolCapability`；仅自然语言步骤非法|
+|toolCapabilities|`capabilityId@version`、required；无实现→BLOCKED，fallback需等价验证|
+|outputSchema / qualityRequirements|结构化输出、单位/精度/完整性/可重算要求|
+|validationRules|确定性规则或受验证的专业评审，含 onFailure|
+|failurePolicies / degradationPolicy|失败/降级按 F-02 矩阵：不得伪 PASS/FAIL；默认 fail-closed|
+|confidencePolicy / evidenceRequirements|置信度按证据等级/适用性/独立审核；claim→inputs/method/tool/evidence/hash|
+|reviewRequirement|gate：AUTO / PROFESSIONAL / USER / HUMAN / AUTHORITY；评价者独立于设计者|
+|executionClass|AUTO_CHECK / AUTO_WITH_GATE / PROFESSIONAL_CONFIRMATION / ADVISORY_ONLY / HUMAN_APPROVAL_REQUIRED（权限类型，不是生命周期）|
+|**lifecycleState**|**唯一权威生命周期字段**：DRAFT / REVIEWED / IMPLEMENTED / TESTED / VALIDATED / ACTIVE / DEPRECATED（见§3）|
+|gateRecords / transitionRefs|各转换的审核/实现/测试/验证/启用证据引用；转换规则要求才允许变更 state|
+|reviewerRefs / owner / validity|具名 reviewer/责任角色/scope/有效期|
 
-**不合规例**：`steps:["analyze circulation"]` → 拒绝；没有 `toolCapability` 的执行步骤 → 拒绝；把source paper中的原则直接列为 `AUTO_CHECK` → 拒绝；`implementationState:VALIDATED` 却没有验证记录 → 拒绝。
+**退役字段（仅为兼容输入/读取视图）**：旧 `implementationState` 与 `active` 不再是权威、不得写入新契约。旧值 `SPEC_ONLY`→DRAFT；`PROTOTYPE`→IMPLEMENTED 只在绑定完整时；`TESTED`→TESTED 只在测试记录存在；`VALIDATED`→VALIDATED 只在独立验证记录存在；旧 `active=true` 不得跳过门赋 ACTIVE。若旧字段互相矛盾 → `E_STATE_CONFLICT` 隔离待审；不得取“更高级”状态。详见FR方法生命周期模型。
 
-## 2. 执行分类：谁能自动、谁只能建议
+**不合规例**：`steps:["analyze circulation"]`→拒绝；无 `toolCapability` 的执行步骤→拒绝；原则性论文直接标 `AUTO_CHECK`→拒绝；`lifecycleState=VALIDATED` 无独立验证报告→拒绝；`lifecycleState=ACTIVE` 无启用审批→拒绝；旧 `active=true` 直接当可执行→拒绝。
+
+## 2. 执行权限类型：谁能自动、谁只能建议
 
 |executionClass|可用输出|必需gate|例|
 |---|---|---|---|
-|**AUTO_CHECK**|PASS/FAIL/NOT_VERIFIED等确定性诊断（scope内）|无human（可能commit需策略）；不得输出专业签章|面积/容量算术；量价覆盖率|
-|**AUTO_WITH_GATE**|自动预评估+candidate；待gate后用作决策|具名reviewer批准/专业确认|比较评分、费用/面积选择进入决策|
-|**PROFESSIONAL_CONFIRMATION**|输入复核/筛查/待办/初步清单；不得自动PASS|当地注册专业人员按版本/地区签认|无障碍、消防疏散、结构、热舒适/采光|
-|**ADVISORY_ONLY**|假设/问题/取舍建议；不产生硬性PASS/FAIL|用户/专业评审可采不采|商业定位假设、pattern review、部分体验假设|
-|**HUMAN_APPROVAL_REQUIRED**|仅提议；无授权不执行/变更|指定人类Owner/委员会及法务/预算|选案、真实商业策略、POE实验/数据采集|
+|AUTO_CHECK|PASS/FAIL/NOT_VERIFIED等 scope 内确定性诊断|无human；commit按策略|面积/容量算术；量价覆盖率|
+|AUTO_WITH_GATE|自动预评估+candidate；gate后用于决策|具名reviewer批准/专业确认|比较评分、费用/面积选择|
+|PROFESSIONAL_CONFIRMATION|筛查/待办/issue list；不得自动PASS|当地注册专业人员按版本/地区签认|无障碍、消防、结构、热舒适/采光|
+|ADVISORY_ONLY|假设/问题/取舍建议；不产生硬性PASS/FAIL|用户/专业评审可采不采|商业定位假设、pattern review|
+|HUMAN_APPROVAL_REQUIRED|仅提议；无授权不执行/变更|指定Owner/委员会及法务/预算|选案、真实商业策略、POE/数据采集|
 
-**评审/责任**：reviewRequirement含 `requiredRoles`, `independentOfDesigner`, `signoffRequired`, `scope`, `expiresAt`。Evidence grade不因review升高，review是独立字段。
+**评审/责任**：reviewRequirement 含 roles、independentOfDesigner、signoffRequired、scope、expiresAt。Evidence grade与review独立性分字段，不因review自动升级。
 
-## 3. 执行生命周期与方法启用
+## 3. F-01 唯一生命周期（lifecycleState）
 
 ```
 DRAFT → REVIEWED → IMPLEMENTED → TESTED → VALIDATED → ACTIVE → DEPRECATED
-(结构/source审查) (实现绑定) (contract tests) (独立review+fixture)
+  └────────────────────── 任一非终态可经审批 → DEPRECATED ─────────────────────┘
 ```
-- **SPEC_ONLY**永不执行。`active=true`仅当：schema valid、工具绑定全部存在、实现状态TESTED/VALIDATED、测试/验证记录、审核人、地区范围明确。
-- 一个method可以 `SPEC_ONLY` 作为研究说明，但绝不能自动执行或出现在“已具备”能力。种子 registry 十项均 `SPEC_ONLY`/active=false；T2实现不自动升级为Alpha方法；必须重新绑定契约、验收。
+**只允许这些向前转换，不能跳级；任何契约语义变化都必须新建版本并回到 DRAFT，不能沿用旧版本已验证状态。** 转换被拒时状态留在原阶段并记录拒绝事件，不假装通过。
+
+|状态|准确定义/进入要求|能否执行|
+|---|---|---|
+|DRAFT|方法契约草案，内容可能不全；无通过审核|否|
+|REVIEWED|内容/适用性/来源/证据/评审要求经独立content review通过；尚未认为已实现|否|
+|IMPLEMENTED|所有步骤绑定到具体实现/工具capability版本，契约/schema验证完成；未要求全部tests通过|否|
+|TESTED|该版本的contract tests、负例、可重复性测试全部通过；尚未独立领域验证|否|
+|VALIDATED|独立validation report接受，指明scope/fixtures/limits；验证者非实现者|否（尚未启用）|
+|ACTIVE|有具名activation/allow-list记录，scope/region/validUntil，之前门均有效；对声明scope可执行|**仅在运行前置/时效都通过时**|
+|DEPRECATED|退役，不再新执行；历史引用可读；本版本终态，可建新版本|否|
+
+**不可跳过**：DRAFT→ACTIVE、REVIEWED→VALIDATED、IMPLEMENTED→ACTIVE、TESTED→ACTIVE、VALIDATED→TESTED、DEPRECATED→ACTIVE等一律非法。状态不可由旧 `active` 布尔/最新证据/UI显式覆盖。
+
+**可执行 predicate（只读视图）**：`isExecutable(method,now) = lifecycleState==ACTIVE AND activation.valid(now) AND validation.accepted AND validation.notExpired(now) AND all required capability bindings available AND no blocking review gate`。所以“ACTIVE但过期/工具缺失”仍不可跑；`lifecycleState`仍是唯一 state 权威，predicate不是第二个状态字段。
+
+**旧字段兼容**：只做迁移导入的hint。以证据门重算最高达到的状态，证据不足就降到低状态；不得自动 ACTIVE；新旧字段冲突→隔离。A3-4 seed registry 十项目前规范化为 **DRAFT / executable=false**（没有review、implementation、test、validation、activation证据）。T2 isolation prototype 不自动升级为 Alpha method。
 
 ## 4. MethodRunner 运行协议（目标）
 
 ```
 MethodRunner.run(methodRef, inputs, context):
-  0. resolve exact id+version; check active/domain/applicability/region/evidence rules
-  1. validate input schema/unit/required evidence; missing→Execution WAITING_INPUT + missing list
-  2. compile steps DAG; check tool capability versions available
+  0. resolve exact id+version; isExecutable? else E_METHOD_INACTIVE/E_METHOD_NOT_VALIDATED
+     check domain/applicability/region/evidence/required capabilities
+  1. validate input schema/unit/required evidence; missing→executionStatus WAITING_INPUT; no default fill
+  2. compile step DAG; ensure toolCapability versions available; unavailable→BLOCKED/E_TOOL_UNAVAILABLE
   3. per step: VALIDATE_INPUTS | COMPUTE | CALL_TOOL | GENERATE | CHECK | REQUIRE_REVIEW
-       - record step input hash/output hash/tool call/evidence id/status/time
-       - errors call failurePolicy; no silent retries; no fallback without tested equivalence
-  4. run validationRules over outputs; compute status via explicit rule merge (min/any policy)
-  5. output {output, evaluationCandidate, EvidenceRecord refs, trace}
+       record step input hash/output hash/tool call/evidence id/time/errorCode; failures per policy
+  4. run validationRules; choose five-field outcome per FR status-model (NOT just executionStatus)
+  5. return DesignExecution + candidate/EvaluationRecord refs + EvidenceRecord refs + trace
 ```
-- **Run 可重放**：pinned method/version, tool/version, input hash, seed；不可复现标nondeterministic并记录。
-- **最小状态合并**：某必需输入UNKNOWN/PROPOSED等不能升为正式PASS。`ASSUMPTION_BASED`保留。两个独立verifier不一致→`CONFLICT`/`NOT_VERIFIED`，不取平均。
-- **预算/超时/权限**：每步记录；工具失败用failurePolicy，不自动绕权。无tool/权限→`BLOCKED_EXTERNAL` executionStatus + `NOT_VERIFIED` eval；替代工具须有等价性验证。
-- **可追溯**：EvaluationRecord.methodRef/inputsHash/trace/evidenceRefs/evaluator必填；AUTO结果也用独立校验器复算，不直接信LLM。
-- **禁止**：LLM生成数值冒充执行；由设计Agent自证PASS；post-hoc修改阈值；在方法外手写“特殊分数”。
+- execution ran normally does not mean PASS; proven no solution is `executionStatus=SUCCEEDED`, `evaluationStatus=FAIL`, `resultStatus=INFEASIBLE`, `errorCode=E_DESIGN_INFEASIBLE`.
+- timeout→`INCOMPLETE/NOT_VERIFIED/UNDETERMINED/E_TIMEOUT/INSUFFICIENT`; tool crash→`FAILED/.../E_TOOL_ERROR`; missing input→`WAITING_INPUT/.../E_INPUT_INCOMPLETE`; professional→`WAITING_REVIEW/NOT_VERIFIED/PENDING_PROFESSIONAL/E_PROFESSIONAL_REVIEW_REQUIRED/AWAITING_REVIEW`。**不得把这些误报设计 FAIL**。
+- **Run可重放**：pinned method/version、tool/version、input hash、seed；不可复现标nondeterministic；预算/超时/权限记录；output hash。
+- **最小状态合并**：UNKNOWN/PROPOSED输入不能升正式PASS；`ASSUMPTION_BASED`→`resultStatus=FEASIBLE_CONDITIONAL`, `evidenceStatus=PROVISIONAL`；独立verifier冲突→NOT_VERIFIED/CONFLICT不取平均；无 required evidence→NOT_VERIFIED。
+- **禁止**：LLM数值冒充执行；设计Agent自证PASS；post-hoc改阈值/证据；缺工具静默换默认；将 PARTIAL 当模糊结果（已移除，用 INCOMPLETE）。
 
-## 5. 失败与降级策略（统一码）
+## 5. F-02 五字段状态矩阵（摘要；完整表 `.json`）
 
-|触发|executionStatus|evaluationStatus|行为|
-|---|---|---|---|
-|必需输入缺失/冲突|WAITING_INPUT or CANCELLED|NOT_VERIFIED|列缺失和owner；不填值|
-|输入格式/单位不合法|FAILED|FAIL|拒绝，requires correction|
-|无可行解|SUCCEEDED/FAILED?（明确）|FAIL|保留冲突/无解理由，不生成伪方案|
-|工具不可用/未授权|BLOCKED|NOT_VERIFIED|记录blocked capability; alternate only if validated|
-|工具输出解析/校验失败|FAILED|NOT_VERIFIED|provenance; retry policy（最多N次）|
-|假设/经验性方法|SUCCEEDED|ASSUMPTION_BASED|标advisory;不得决策硬门|
-|不适用|—|NOT_APPLICABLE|需带原因，不能当0分/PASS|
-|review未签|WAITING_REVIEW|NOT_VERIFIED|保持provisional；不能commit为决定|
+**ownership**：`DesignExecution.outcome.executionStatus`（运行是否正常结束）；`EvaluationRecord.evaluationStatus`（设计/约束评价）；`EvaluationRecord.resultStatus`（可行性结果）；`errorCode`（稳定诊断码，non-null不等于runtime失败）；`evidenceStatus`（证据是否足够）。
 
-## 6. Alpha建议方法（只证明可行性，不是清单）
+|情形|executionStatus|evaluationStatus|resultStatus|errorCode|evidenceStatus|
+|---|---|---|---|---|---|
+|正常求得已验证可行|SUCCEEDED|PASS|FEASIBLE|null|SUFFICIENT|
+|正常求得、仅假设条件下可行（AC-01典型）|SUCCEEDED|ASSUMPTION_BASED|FEASIBLE_CONDITIONAL|null|PROVISIONAL|
+|正常完成、证明无解|**SUCCEEDED**|**FAIL**|**INFEASIBLE**|E_DESIGN_INFEASIBLE|SUFFICIENT|
+|超时/资源限制，无证明|INCOMPLETE|NOT_VERIFIED|UNDETERMINED|E_TIMEOUT/E_BUDGET_EXHAUSTED|INSUFFICIENT|
+|缺输入/输入非法/前置不满足|WAITING_INPUT or BLOCKED|NOT_VERIFIED|UNDETERMINED|E_INPUT_INCOMPLETE/E_INPUT_INVALID/E_PRECONDITION_FAILED|INSUFFICIENT|
+|工具不可用/权限（外依）|BLOCKED|NOT_VERIFIED|UNDETERMINED|E_TOOL_UNAVAILABLE/E_PERMISSION|INSUFFICIENT|
+|工具崩溃/异常/坏返回|FAILED|NOT_VERIFIED|UNDETERMINED|E_TOOL_ERROR|INSUFFICIENT|
+|需专业人员判断|WAITING_REVIEW|NOT_VERIFIED|PENDING_PROFESSIONAL|E_PROFESSIONAL_REVIEW_REQUIRED|AWAITING_REVIEW|
+|取消|CANCELLED|NOT_VERIFIED|UNDETERMINED|E_CANCELLED|INSUFFICIENT|
+|不适用|SUCCEEDED|NOT_APPLICABLE|NOT_APPLICABLE|null|NOT_APPLICABLE|
 
-|ID|类|实现状态|Alpha用途|不可宣称|
+- `evaluationStatus` 保持五值 PASS/FAIL/NOT_VERIFIED/ASSUMPTION_BASED/NOT_APPLICABLE。
+- **precedence**：只有 executionStatus=SUCCEEDED 才能有 PASS/FAIL/ASSUMPTION_BASED；WAITING_REVIEW 之后须另发专业 EvaluationRecord；任何执行异常/输入缺/超时不得为 FAIL。PASS需SUFFICIENT；ASSUMPTION_BASED对应PROVISIONAL；NOT_VERIFIED对应INSUFFICIENT或AWAITING_REVIEW。
+- **normal no-solution** 不是 runtime failure：保留 unsat proof/conflictReasons，不给伪候选，是设计的有效结论。异常不能当无解。
+- 多候选/多维度时保留 EvaluationRecord 分项，禁止平均/掩盖；aggregate outcome只在所需硬门全部有确定评价时成立，否则列出未决项。
+
+## 6. Alpha建议方法（全部DRAFT，不可执行；只说明候选）
+
+|ID|executionClass|lifecycleState|用途|不可宣称|
 |---|---|---|---|---|
-|dm.program_area_capacity.v1|AUTO_CHECK|SPEC_ONLY|AC-01/AR-01面积容量|占用法/容量合规|
-|dm.circulation_clearance.v1|PROFESSIONAL_CONFIRMATION（几何初级筛查可自动，最终需专业）|SPEC_ONLY|路线/门洞 precheck|达不到规范/消防/无障碍通过|
-|dm.option_comparison.v1|AUTO_WITH_GATE|SPEC_ONLY|预注册rubric比较|权重主观/不能一总分|
-|dm.quantity_cost_coverage.v1|AUTO_CHECK|SPEC_ONLY|家具软装参考量价|工程预算/报价|
-|dm.commercial_positioning_hypothesis.v1|ADVISORY_ONLY|SPEC_ONLY|商业定位/用户假设|实际收益/客流预测|
-|dm.customer_journey_service_blueprint.v1|ADVISORY_ONLY|SPEC_ONLY|Customer journey/touchpoints|因果转化|
-|dm.residential_lifestyle_requirements.v1|ADVISORY_ONLY|SPEC_ONLY|AR-01居住需求|代替住户确认|
-|dm.storage_sufficiency.v1|AUTO_CHECK（规则需验证）|SPEC_ONLY|AR-01收纳初筛|普适人体标准|
-|dm.daylight_ventilation_prescreen.v1|PROFESSIONAL_CONFIRMATION|SPEC_ONLY|数据完整性/flag|日照/热舒适合规|
-|dm.poe_hypothesis_test.v1|HUMAN_APPROVAL_REQUIRED|SPEC_ONLY|真实项目/运营反馈|可无数据预测|
+|dm.program_area_capacity.v1|AUTO_CHECK|DRAFT|AC-01/AR-01面积容量|占用法/容量合规|
+|dm.circulation_clearance.v1|PROFESSIONAL_CONFIRMATION|DRAFT|路线/门洞precheck|规范/消防/无障碍通过|
+|dm.option_comparison.v1|AUTO_WITH_GATE|DRAFT|预注册rubric比较|权重主观/不能一总分|
+|dm.quantity_cost_coverage.v1|AUTO_CHECK|DRAFT|家具软装参考量价|工程预算/报价|
+|dm.commercial_positioning_hypothesis.v1|ADVISORY_ONLY|DRAFT|商业定位/用户假设|实际收益/客流预测|
+|dm.customer_journey_service_blueprint.v1|ADVISORY_ONLY|DRAFT|Journey/touchpoints|因果转化|
+|dm.residential_lifestyle_requirements.v1|ADVISORY_ONLY|DRAFT|AR-01居住需求|代替住户确认|
+|dm.storage_sufficiency.v1|AUTO_CHECK|DRAFT|AR-01收纳初筛|普适人体标准|
+|dm.daylight_ventilation_prescreen.v1|PROFESSIONAL_CONFIRMATION|DRAFT|数据完整性/flag|日照/热舒适/采光合规|
+|dm.poe_hypothesis_test.v1|HUMAN_APPROVAL_REQUIRED|DRAFT|真实项目/运营反馈|无数据预测|
 
-**状态词精确**：上述均未实现 Alpha runtime；"有无 T2 prototype"只作研究证据（A3-2-T2 25checks等），不继承method active。
+**状态词精确**：十项目前均 DRAFT，没有review/test/validation/activation gate证据；T2原型不继承为Alpha method。不得将“DRAFT”当作可执行。
 
-## 7. 验证方法（每个method启用前）
+## 7. 验证/测试与启用门
 
-- contract schema/negative fixtures; 缺输入/错单位/非法状态/无工具/无可行解/工具失败。
-- golden not from prior design answer；用独立评测的受控 fixture（AC-01/AR-01）及隐藏变体。
-- 自动结果独立重算（至少两个实现或人工核验）；重放确定；版本/证据/权限检查。
-- 专业类方法必须有注册专业review；advisory类必须盲审评估是否混淆预测/建议。
-- 缺一项→VALIDATED不通过、active=false。
+- schema/negative fixtures: 缺输入、错单位、非法状态转换、无工具、无可行解、工具失败、timeout。
+- 转换测试覆盖 F-01：逐条合法转换成功、所有跳级/逆序非法、DEPRECATED终态、旧字段冲突隔离。
+- 状态测试覆盖 F-02：可行/条件可行/无解/超时/缺输入/工具异常/专业pending；execution FAIL不得design FAIL。
+- 面积测试覆盖 F-03：gross 264.96≠usable252≠net249.48；column/shaft扣除；sum six=net；all-max300不要求；overlap/overalloc/unallocated/unknown冲突。
+- 自动结果独立重算；重放确定；版本/证据/权限检查；专业类需注册review；advisory类盲审防伪预测。
+- 每道门缺一项→不能进入下一 lifecycleState，状态留在原处，active/can-execute false；**not implemented=不能执行**。
 
 
 ---
 
-# 06. 核心数据模型与契约（C-01..C-09）
+# 06. 核心数据模型与契约（C-01..C-09）— A3-4-FR 修正版
 
-> Canonical source: `evidence/core-contracts.json`（字段/枚举/不变量）；`evidence/design-method.schema.json` 和 `.example.json` 为 G3 合同。本文给人类可读总览。**这是Alpha设计契约，不是已实现的数据库/产品schema**；与04对象名/07 API/08评价/10任务一致。
+> **A3-4-FR 修订（2026-12-21）**：修复F-01方法生命周期与F-02状态语义，并同步F-03面积记账约束。Canonical source: `evidence/core-contracts.json`（a3-4-fr/core-contracts/2）；DesignMethod contract: `evidence/design-method.schema.json`；完整FR模型在 `../A3-4-FR_2026-12-21/evidence/`。**设计契约，不是已实现schema/数据库。**
 
 ## 1. 规范枚举（不得各自发明）
 
 - `evidenceGrade`: `A`, `B`, `C`, `D`
 - `requirementStatus`: `CONFIRMED`, `SOURCE_VERIFIED`, `PROPOSED_TEST_ASSUMPTION`, `UNKNOWN`, `CONFLICT`
 - `evaluationStatus`: `PASS`, `FAIL`, `NOT_VERIFIED`, `ASSUMPTION_BASED`, `NOT_APPLICABLE`
-- `executionStatus`: `PLANNED`, `RUNNING`, `WAITING_INPUT`, `WAITING_REVIEW`, `PARTIAL`, `SUCCEEDED`, `FAILED`, `BLOCKED`, `CANCELLED`
+- `executionStatus`: `PLANNED`, `RUNNING`, `WAITING_INPUT`, `WAITING_REVIEW`, `SUCCEEDED`, `INCOMPLETE`, `BLOCKED`, `FAILED`, `CANCELLED`
 - `executionClass`: `AUTO_CHECK`, `AUTO_WITH_GATE`, `PROFESSIONAL_CONFIRMATION`, `ADVISORY_ONLY`, `HUMAN_APPROVAL_REQUIRED`
-- `implementationState`: `SPEC_ONLY`, `PROTOTYPE`, `TESTED`, `VALIDATED`
 - `evaluatorType`: `AUTO_DETERMINISTIC`, `PROFESSIONAL_REVIEW`, `USER_REVIEW`, `OPERATIONAL_DATA`, `BLIND_PROFESSIONAL`
-- `methodLifecycle`: `DRAFT`, `REVIEWED`, `IMPLEMENTED`, `VALIDATED`, `ACTIVE`, `DEPRECATED`
 - `recordStatus`: `DRAFT`, `PROPOSED`, `REVIEWED`, `APPROVED`, `SUPERSEDED`, `REJECTED`, `WITHDRAWN`
+- `resultStatus`: `FEASIBLE`, `FEASIBLE_CONDITIONAL`, `INFEASIBLE`, `UNDETERMINED`, `PENDING_PROFESSIONAL`, `NOT_APPLICABLE`
+- `evidenceStatus`: `SUFFICIENT`, `PROVISIONAL`, `INSUFFICIENT`, `AWAITING_REVIEW`, `NOT_APPLICABLE`
+- `lifecycleState`: `DRAFT`, `REVIEWED`, `IMPLEMENTED`, `TESTED`, `VALIDATED`, `ACTIVE`, `DEPRECATED`
+- `errorCode`: `E_DESIGN_INFEASIBLE`, `E_TIMEOUT`, `E_BUDGET_EXHAUSTED`, `E_INPUT_INCOMPLETE`, `E_INPUT_INVALID`, `E_PRECONDITION_FAILED`, `E_TOOL_UNAVAILABLE`, `E_TOOL_ERROR`, `E_PERMISSION`, `E_PROFESSIONAL_REVIEW_REQUIRED`, `E_CANCELLED`
 
-**两种状态不能混**：`executionStatus` is run lifecycle；`evaluationStatus` is evaluation result；`requirementStatus` is input truth/assumption；`implementationState` is method maturity；`evidenceGrade` is evidence quality. 不能用“PASS”代替“已确认”。
+**状态归属（F-01/F-02 硬约束）**：
+- `lifecycleState` 是 DesignMethod **唯一权威**状态；`implementationState`/`active` 是退役别名（不存新记录，不能决定执行）；见 `../A3-4-FR_2026-12-21/evidence/method-lifecycle-model.json`。
+- `executionStatus`（是否正常执行完）在 `DesignExecution.outcome`；`evaluationStatus`（设计结论）在 EvaluationRecord；`resultStatus`（可行性）、`errorCode`（诊断码）、`evidenceStatus`（证据充分性）按F-02五字段矩阵配套。**不得用一个`runStatus`或总分代替。**
+- `requirementStatus` 是输入真值/假设；`evidenceGrade` 是来源/证据等级；两者不是评价结果。
 
 ## 2. 9对象字段快照
 
 | 对象 | ID前缀 | 必填/核心字段 | 状态生命周期 |
 |---|---|---|---|
 | **DesignKnowledge** | `dk_` | id, version, domain, knowledgeClass, statement, applicability, nonApplicability, sourceRefs, evidenceGrade, jurisdiction, reviewStatus, reviewerRefs, createdAt, supersedes? | DRAFT → REVIEWED → ACTIVE → DEPRECATED |
-| **DesignMethod** | `dm_` | id, name, version, domain, purpose, sourceRefs, applicability, nonApplicability, inputSchema, preconditions, steps, toolCapabilities, outputSchema, qualityRequirements, validationRuleRefs, failurePolicies, degradationPolicy, confidencePolicy, evidenceRequirements, reviewRequirement, executionClass, implementationState, active, reviewerRefs | DRAFT → REVIEWED → IMPLEMENTED → VALIDATED → ACTIVE → DEPRECATED |
+| **DesignMethod** | `dm_` | id, name, version, domain, purpose, sourceRefs, applicability, nonApplicability, inputSchema, preconditions, steps, toolCapabilities, outputSchema, qualityRequirements, validationRuleRefs, failurePolicies, degradationPolicy, confidencePolicy, evidenceRequirements, reviewRequirement, executionClass, reviewerRefs, lifecycleState, transitionRefs? | DRAFT → REVIEWED → IMPLEMENTED → TESTED → VALIDATED → ACTIVE → DEPRECATED |
 | **DesignIntent** | `di_` | id, version, projectId, baseRevisionRef, title, goal, requirements, objectives, constraints, variables, acceptanceCriteria, evidencePolicy, deliverables, allowedToolCapabilities, budgetLimits, status, createdBy, createdAt | DRAFT → REVIEWED → FROZEN_FOR_RUN → SUPERSEDED |
-| **DesignExecution** | `dx_` | id, version, intentRef, plan, selectedMethodRefs, rejectedMethodReasons, runStatus, steps, toolCallRefs, outputCandidateRefs, budgetUsed, modelRefs, startedAt, finishedAt?, errorRefs? | PLANNED → RUNNING → WAITING_INPUT → WAITING_REVIEW → SUCCEEDED → PARTIAL → FAILED → BLOCKED → CANCELLED |
+| **DesignExecution** | `dx_` | id, version, intentRef, plan, selectedMethodRefs, rejectedMethodReasons, steps, toolCallRefs, outputCandidateRefs, budgetUsed, modelRefs, startedAt, finishedAt?, outcome, evaluationRecordRefs | PLANNED → RUNNING → WAITING_INPUT → WAITING_REVIEW → SUCCEEDED → INCOMPLETE → BLOCKED → FAILED → CANCELLED |
 | **DesignEvaluation** | `de_` | id, version, scope, candidateRefs, rubricVersion, dimensions, hardGates, evaluatorPlan, preRegisteredAt, status, createdBy | DRAFT → PRE_REGISTERED → ACTIVE → CLOSED → SUPERSEDED |
-| **EvaluationRecord** | `er_` | id, evaluationRef, candidateRef, revisionRef, dimensionId, methodRef, status, observedValue, unit, threshold, evidenceRefs, evaluator, inputsHash, evaluatedAt, limitations | ISSUED → SUPERSEDED_BY_NEW_RECORD |
+| **EvaluationRecord** | `er_` | id, evaluationRef, candidateRef, revisionRef, dimensionId, methodRef, evaluationStatus, observedValue, unit, threshold, evidenceRefs, evaluator, inputsHash, evaluatedAt, limitations, resultStatus, evidenceStatus, errorCode, executionRef | ISSUED → SUPERSEDED_BY_NEW_RECORD |
 | **EvidenceRecord** | `ev_` | id, claim, source, evidenceGrade, domain, jurisdiction, applicability, recordedAt, recordedBy, confidence, reviewStatus, validUntil? | PROPOSED → REVIEWED → ACTIVE → DEPRECATED |
 | **DecisionRecord** | `dec_` | id, version, intentRef, decisionType, candidateRefs, chosenCandidateRef?, rationale, criteriaRefs, rejectedReasons, residualRisks, unknownRefs, owner, approverRefs, conditions, resultRevisionRef?, createdAt, supersedes? | PROPOSED → REVIEWED → APPROVED → DEFERRED → REJECTED → SUPERSEDED |
 | **VersionRevision** | `rev_` | id, parentRevisionRef?, stateHash, changeSetRef, createdAt, createdBy, status, linkedRecords, commitMessage, approvalRefs?, revertOf? | DRAFT → COMMITTED → REVERTED → SUPERSEDED |
 
-## 3. 关系（有向，以 id+version 引用）
+> DesignMethod required list 已移除 `implementationState`/`active`；加入 `lifecycleState`（以及证据修订的gate字段）。DesignExecution旧`runStatus`改为`outcome`（五字段）且`evaluationRecordRefs`必填。EvaluationRecord旧`status`改`evaluationStatus`并加resultStatus/evidenceStatus/errorCode/executionRef。旧模型的历史不删除；以git b63e33b为准，FR修正如上。
 
-- `DesignMethod` --uses--> `DesignKnowledge`
-- `DesignIntent` --selects--> `DesignMethod`
-- `DesignExecution` --instantiates--> `DesignIntent`
-- `DesignExecution` --calls--> `ToolCapability`
-- `DesignEvaluation` --evaluates--> `Candidate/Revision`
-- `EvaluationRecord` --belongs to--> `DesignEvaluation`
-- `EvaluationRecord` --cites--> `EvidenceRecord`
-- `DecisionRecord` --selects/rejects--> `Candidate`
-- `DecisionRecord` --cites--> `EvaluationRecord,EvidenceRecord`
-- `VersionRevision` --contains snapshot of--> `State + linked records`
-- `EvidenceRecord` --can be source for--> `DesignKnowledge,EvaluationRecord,DecisionRecord`
+## 3. F-01 生命周期与兼容性补充
 
-## 4. 统一约束（design-wide）
+**唯一权威**：`DesignMethod.lifecycleState ∈ {DRAFT, REVIEWED, IMPLEMENTED, TESTED, VALIDATED, ACTIVE, DEPRECATED}`；见05和FR model。转换只按 `DRAFT→REVIEWED→IMPLEMENTED→TESTED→VALIDATED→ACTIVE→DEPRECATED`（非终态可记录后→DEPRECATED），不得跳级/逆序。状态门需证据：reviewRecord、implementationRef、testRefs、validationReport、activation/validity。任何语义修改=新版本从DRAFT开始；失败不转换。
 
-- **不可变性和版本化**：EvaluationRecord / EvidenceRecord / DecisionRecord / VersionRevision 签发后不可改；修正=superseded_by新记录。DesignIntent的任何需求变动产生新version，Execution绑定intent version。
-- **明确引用**：`ref` 必须包含对象类型+id+version；不能用“current”隐式指针；引用完整性校验必做。
-- **revision绑定**：每个候选、事实、评估、决定须能追到 base revision/changeSet/commit；commit由VersionRevision统一管。
-- **evidence/claim**：任何断言（包括"总面积为X"）必须有EvidenceRecord或明确的输入/状态；没有证据就不能用确定性语言；`UNKNOWN`不能自动变0。
-- **evaluator独立性**：EvaluationRecord需evaluator.type+id+independence；设计者为唯一评价者→不得作为独立验证。
-- **gate**：`DecisionRecord` 专业/商业/预算影响需`approverRefs`/roles/conditions；provisional不得被当成批准。
-- **数值/单位**：unit必填，unit conversions有来源；面积/长度/金额与来源精度/容差记录。
-- **未知**：`UNKNOWN`不等于`NOT_APPLICABLE`；不确定结果可正常是NOT_VERIFIED/ASSUMPTION_BASED；缺数据时禁止填默认（缺失与不适用分开）。
-- **GDPR/PII/商业数据边界**：隐私/敏感数据标记、最小必要、访问角色，并随项目数据在证据处记录（Alpha design-level）。
-- **回滚**：只能通过MBP补偿revision，不删除旧记录；回滚后所有后续refs指明新id/supersedes链。
-- **不允许**：LLM直接写Evidence/EvaluationRecord并自证；tools直接写current state；旧A3-1S/T2布局/参数作为benchmark答案或golden。
+**兼容**：旧 `implementationState` 的值只作导入hint（`SPEC_ONLY`→DRAFT，`PROTOTYPE`→IMPLEMENTED(若绑定完整)，`TESTED`→TESTED(若测试记录)，`VALIDATED`→VALIDATED(若独立验证)）；旧`active=true`绝不直接给ACTIVE。旧字段冲突→`E_STATE_CONFLICT`隔离。旧 `active` 仅可为派生视图`lifecycleState==ACTIVE AND isExecutable`；不是独立字段。A3-4 10个seed现均为 `DRAFT`（可执行=false）。
 
-## 5. 关键对象细节（Alpha required）
+## 4. F-02 五字段结果（必须一并使用）
 
-- **DesignIntent.requirementItem** fields: id,text,metric?,threshold?,unit?,status,sourceRefs,owner,priority,rationale?; `status∈requirementStatus`。每个requirement应有owner；未确认=PROPOSED/UNKNOWN而非默认。
-- **DesignEvaluation.dimensionItem**: dimensionId,name,metric,methodRef,unit,threshold,hardGate,evidenceRequirement,evaluatorTypes,weight?; 在首次候选前 pre-register；不得后改权重。
-- **EvidenceRecord.source**: type,title,publisher,urlOrRef,versionOrDate,accessedAt,locator?; gradeA/B/C/D; `validUntil` optional; conflict explicit.
-- **EvaluationRecord.evaluator**: type,id,independent,qualification?,conflictOfInterest?; must not self-evaluate only.
-- **DesignExecution** includes `plan`,`selectedMethodRefs`,`rejectedMethodReasons`,`runStatus`,`steps`,`toolCallRefs`,`outputCandidateRefs`,`budgetUsed`,`modelRefs`,`startedAt`,`finishedAt?`,`errorRefs?`; execution may not modify canonical state.
-- **DecisionRecord** includes `decisionType` (provisional|approved|deferred|rejected|withdrawn), `chosenCandidateRef?`, `rationale`, `criteriaRefs`, `rejectedReasons`, `residualRisks`, `unknownRefs`, `owner`, `approverRefs`, `conditions`, `resultRevisionRef?`。
-- **VersionRevision** includes id,parentRevisionRef?,stateHash,changeSetRef,createdAt,createdBy,status,linkedRecords,commitMessage,approvalRefs?,revertOf?; content-bound revision, acyclic parent.
+- `executionStatus`：`PLANNED/RUNNING/WAITING_INPUT/WAITING_REVIEW/SUCCEEDED/INCOMPLETE/BLOCKED/FAILED/CANCELLED`；正常有解或正常证明无解均为**SUCCEEDED**。
+- `evaluationStatus`：PASS/FAIL/NOT_VERIFIED/ASSUMPTION_BASED/NOT_APPLICABLE。
+- `resultStatus`：FEASIBLE/FEASIBLE_CONDITIONAL/INFEASIBLE/UNDETERMINED/PENDING_PROFESSIONAL/NOT_APPLICABLE。
+- `errorCode`：null或稳定诊断码；**non-null ≠ runtime failure**（正常无解=SUCCEEDED/FAIL/INFEASIBLE/E_DESIGN_INFEASIBLE）。
+- `evidenceStatus`：SUFFICIENT/PROVISIONAL/INSUFFICIENT/AWAITING_REVIEW/NOT_APPLICABLE。
+`DesignExecution.outcome`聚合必填五字段；每维度由EvaluationRecord承载其evaluationStatus/resultStatus/evidenceStatus/errorCode/executionRef；多候选不可平均/掩盖。完整六情形矩阵与precedence在 `../A3-4-FR_2026-12-21/evidence/status-model.json`及05§5。任何超时/缺输入/工具FAIL/异常→evaluationStatus NOT_VERIFIED & resultStatus UNDETERMINED（专业pending→PENDING_PROFESSIONAL）；不得伪FAIL/PASS。
 
-## 6. 引用/一致性检查（Alpha定义）
+## 5. F-03 AC-01面积记账（接入数据契约）
 
-1. 未定义 type/枚举/enum值：拒绝。
-2. 所有ID引用base object/version存在；links require type/id/version.
-3. 每个EvaluationRecord有 >0 evidenceRefs except auto deterministic where inputsHash+method+validation output refs足够；notes解释。
-4. 每个PASS有methodRef+input hash+validator + non-self evaluator (auto okay for deterministic).
-5. 每个Decision候选ref在intent+execution；selected/rejected均有条目。
-6. VersionRevision.linkRecords必须包含已commit的决策/评估/evidence id；hash一致。
-7. 未解决UNKNOWN不能出现在PASS的required gate中（scope之外可NOT_APPLICABLE）。
-8. `provisional` decision不可作为purchase/construction authorization。
-9. T2/A3-1S old outputs/revision cannot be included as benchmark golden (isolation).
-10. schema DRAFT/contract; no claim implemented.
+AC-01由F-03 `area-model-ac01.json`定义；本数据模型新增/引用：`grossEnvelopeFootprintM2=264.96`（仅fixture假定0.20m外墙）、`usableAreaInteriorM2=252.00`、`netUsableAreaM2=249.48`（扣柱0.36+服务井2.16）。六个 program（含circulation 1次）之和必须=249.48±0.01、各自min≤area≤max、内部不重叠且覆盖net；不得以252/264.96当可分配总面积；all-max300仅是各自上限，不是目标。缺墙体/柱/井/几何→WAITING_INPUT/UNKNOWN+NOT_VERIFIED，不得默认为0/PASS；面积不可行（sum min>net 或 sum max<net）用F-02的SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE；非法输入（min>max/unit/geometry）用BLOCKED+NOT_VERIFIED。未声明的固定设备为UNKNOWN，不默认为0（fixture只声明柱+井）。
+**记账字段**（alpha design）：数量账/面积表每条含 `areaBasis(gross|usable|net|functional)`、`includedInTotals`、`deductedFrom`、`sourceRef`、`toleranceM2`、`fixtureAssumption`。任何`functional`条目不得重复计入其他program/circulation；`circulation`必须单列一次。
 
-## 7. 与 G3/G6/G7 接口一致性
+## 6. 统一不变量（补充FR）
 
-- G3 method schema links to 9 objects by `sourceRefs`, `toolCapabilities`, `validationRules`, `reviewRequirement`; method execution writes DesignExecution/EvaluationRecord/EvidenceRecord, never `DesignKnowledge`/Decision without review.
-- G6 Benchmark records point to `taskId`, fixture hash+rubric version; result `EvaluationRecord` references candidate+revision; reviewer blindness metadata kept.
-- G7 AC-01/AR-01 use only these 9 objects; no separate domain core schema; domain-specific fields live inside typed `domainPack` attributes under `DesignIntent`/derived candidates, not top-level divergence.
-- 07 runtime APIs shape inputs/outputs exactly these contracts; no tool can mutate records bypassing version/policy.
+- EvaluationRecord is immutable；`evaluationStatus=PASS`→`evidenceStatus=SUFFICIENT`；`ASSUMPTION_BASED`→`PROVISIONAL`+`FEASIBLE_CONDITIONAL`；`NOT_VERIFIED`→`INSUFFICIENT`/`AWAITING_REVIEW`；不得把NOT_VERIFIED模糊平均成“75分”。
+- `executionStatus != SUCCEEDED` 且不是 WAITING_REVIEW时，不能有 PASS/FAIL/ASSUMPTION verdict；WAITING_REVIEW only NOT_VERIFIED. 正常证明无解必须 SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE，保留unsat proof。
+- `DecisionRecord`需引用已接受的 EvaluationRecords（含其五字段），不能引用“自评分”；provisional不得授权采购/施工。
+- `VersionRevision`必须冻结方法/知识/证据/评价的版本和输入hash；rollback只加补偿版本，不删旧记录。
+- F-03面积输入/规则与F-02评价状态组合须同现：任何area PASS需evidenceStatus SUFFICIENT；fixture假设→ASSUMPTION_BASED/FEASIBLE_CONDITIONAL。
 
-## 8. 待落实（不是本轮实现）
+## 7. 引用/一致性检查（Alpha定义）
 
-JSON Schema full for each object/validation script/DB indexes/events not implemented; Alpha implementation should generate via migrations; `core-contracts.json` is the authoritative design subset, not a substitute for full JSON Schema validation.
+1. 未定义枚举/引用/版本→拒绝；2. 所有ID引用必须存在；3. EvaluationRecord必须有methodRef/inputsHash/evidenceRefs；4. PASS必须有method+validator+独立评估者(自动仅对确定性); 5. Decision的候选/拒绝条目齐全；6. VersionRevision.linkRecords含已commit decision/eval/evidence；7. 未解决UNKNOWN不进入PASS；8. provisional禁止采购/施工；9. 旧A3-1S/T2结果不可golden；10. 以上是设计，不是已实现。
 
 
 ---
@@ -538,6 +551,8 @@ JSON Schema full for each object/validation script/DB indexes/events not impleme
 # 07. Agent Runtime 与工具接口设计
 
 > 目标：让 Agent 一次表达“设计意图/约束/验收/预算”，Runtime 以有权限、有预算、可回放的方式选方法/调用工具/获取证据，而不是模拟鼠标操作。本文是接口设计，未实现。与04对象/06 contracts/05 method一致。
+
+> **A3-4-FR 修订（2026-12-21）**：F-01/F-02同步；`lifecycleState`唯一权威，`implementationState`/`active`退役别名；执行结果用五字段模型。详见 `../A3-4-FR_2026-12-21/`，仍待独立复审。
 
 ## 1. Runtime 角色与循环（Alpha单 Orchestrator + 独立Critic/Reviewer）
 
@@ -560,9 +575,9 @@ VersionRevision.commit (MBP) → Deliverable / feedback → next intent
 
 ## 2. 一次运行的状态机
 
-`DesignExecution.runStatus`: PLANNED → RUNNING → (WAITING_INPUT/WAITING_REVIEW) → SUCCEEDED | PARTIAL | FAILED | BLOCKED | CANCELLED。
+`DesignExecution.outcome.executionStatus`（F-02）: PLANNED → RUNNING → SUCCEEDED | INCOMPLETE | WAITING_INPUT | WAITING_REVIEW | BLOCKED | FAILED | CANCELLED。**正常发现可行解和正常证明无解都是SUCCEEDED**；没有`PARTIAL`状态（用INCOMPLETE）；execution、evaluation、result、errorCode、evidenceStatus五字段见`../A3-4-FR_2026-12-21/evidence/status-model.json`。
 - 每step记录 `stepId, methodId, opType, inputsHash, capabilityId/version, status, outputHash, evidenceRefs, startedAt/endedAt, errorCode/retry`。
-- 预算：max tool calls/time/cost/context? 超出→CANCELLED/PARTIAL，未做事项显式；不得继续烧预算。
+- 预算：max tool calls/time/cost/context? 超出→INCOMPLETE（或CANCELLED，视策略）并写errorCode E_BUDGET_EXHAUSTED/E_CANCELLED，未做事项显式；不得继续烧预算。
 - **恢复**：持久化run checkpoint/幂等键；中断后从最后未完成step恢复；工具副作用通过transactional write或human gate；重放结果 hash一致。
 - **安全/权限**：读/建议/写分离；工具 declare `sideEffects`; Agent不得越权。改变canonical只经 ChangeSet/PolicyGate。高风险或professional/商业必须human。
 - **可观察**：每次tool call/log/version/model; trace用于独立评估；敏感数据标记不泄出。
@@ -611,7 +626,7 @@ VersionRevision.commit (MBP) → Deliverable / feedback → next intent
 |---|---|---|
 | `design.intake.submit(input)` | 接收brief/files/links；抽Requirement+evidence+unknown/conflict | 缺数据不补；input显示statuses；PII标记 |
 | `design.intent.compose({requirements,objectives,...})` | 形成intent草案 | typed；未确认不能变CONFIRMED；needs user confirmation |
-| `design.methods.eligible({domain,context})` | 查可用方法（active+validated） | 返回理由/适用/不可用原因；不能调用SPEC_ONLY |
+| `design.methods.eligible({domain,context})` | 查可执行方法：`lifecycleState=ACTIVE`且`isExecutable(method,now)` | 返回可调用与拒绝理由/过期/能力缺失；DRAFT不可调用；不得把旧`active`作授权 |
 | `design.execution.plan({intentRef})` | 生成execution plan（method/steps/budget） | 方案可审阅；不执行副作用 |
 | `design.execution.start({planRef,budget})` | 运行plan | 并发/幂等/版本pin；返回runId |
 | `design.evaluation.plan({candidateRefs,dimensions})` | 预注册rubric/评估者 | 首次看候选前冻结；不能事后改权重 |
@@ -623,11 +638,11 @@ VersionRevision.commit (MBP) → Deliverable / feedback → next intent
 | `design.tools.list/get/invoke` | Gateway registry/invoke | 权限/预算/副作用/版本/日志 |
 | `design.policy.check(action,actor,context)` | 判断自动/需gate/禁止 | 高风险gate/human可审计 |
 
-**错误示例**（全部结构化）：`E_INPUT_INCOMPLETE`、`E_METHOD_INACTIVE`、`E_METHOD_SPEC_ONLY`、`E_TOOL_UNAVAILABLE`、`E_PERMISSION`、`E_REVISION_STALE`、`E_EVIDENCE_REQUIRED`、`E_RUBRIC_FROZEN`、`E_NOT_INDEPENDENT`、`E_GATE_REQUIRED`。错误返回missing list/next action；不返回fake success。
+**错误示例**（全部结构化）：`E_INPUT_INCOMPLETE`、`E_METHOD_INACTIVE`、`E_METHOD_NOT_ACTIVE`、`E_METHOD_STATE_CONFLICT`、`E_TOOL_UNAVAILABLE`、`E_TOOL_ERROR`、`E_TIMEOUT`、`E_PERMISSION`、`E_REVISION_STALE`、`E_EVIDENCE_REQUIRED`、`E_RUBRIC_FROZEN`、`E_NOT_INDEPENDENT`、`E_GATE_REQUIRED`。错误返回missing list/next action；不返回fake success。
 
 ## 5. AI-native意图而非鼠标步骤
 
-**DesignIntent示例（说明，不是实际AC-01答案）**
+**DesignIntent示例（说明，不是实际AC-01答案；面积验收应引用F-03 net 249.48，不是252/264.96）**
 ```json
 {"goal":"produce 2-3 decision-ready commercial concepts for a new fixture",
  "requirements":["r1","r2"],"objectives":["preserve entry visibility","separate service flow"],
@@ -655,7 +670,18 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 - **Alpha到future协议**：MCP/CLI/JSON-RPC/OpenAI tool call等都可作为CapabilityGateway adapter；先以JSON schema/函数调用稳定，不急于做通用开放协议/多租户。
 
 
+## 8. FR状态接口补充（F-02）
+
+`design.execution.start` 返回的设计执行结果必须包含 `outcome`：`executionStatus, resultStatus, evaluationStatus, errorCode, evidenceStatus, summary, missingRequirements, limitations, evaluationRecordRefs`。  
+- `executionStatus=SUCCEEDED`只表示过程正常结束；可能是PASS/ASSUMPTION_BASED/FAIL（正常证明无解）。  
+- `INCOMPLETE`（超时/预算限制）→ NOT_VERIFIED+UNDETERMINED，不能记成设计FAIL；`BLOCKED`（输入/前置/工具/权限）→ NOT_VERIFIED+UNDETERMINED；`FAILED`（工具崩溃/坏返回）→ NOT_VERIFIED+UNDETERMINED；`WAITING_REVIEW`→NOT_VERIFIED+PENDING_PROFESSIONAL+AWAITING_REVIEW。  
+- `errorCode`仅在诊断时非空，不等于runtime失败；正常无解为`SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE`。  
+- `EvaluationRecord`按维度承载五字段并引用executionRef；不得平均、不得以总分掩盖未知。`DesignExecution.outcome`是只读聚合，不是第二个权威状态。
+
+
 ---
+
+> **A3-4-FR 修订（2026-12-21）**：F-01/F-02/F-03同步（方法生命周期、五字段状态、AC-01面积门槛）；原始finding未关闭，仍待独立复审；见 `../A3-4-FR_2026-12-21/`。
 
 # 08. G6 — 专业评估与 Alpha Benchmark
 
@@ -688,10 +714,13 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 1. **零虚构**：关键事实/专业/成本结论必须有source/validation；不存在“成功编造”；任何无依据PASS即硬失败。
 2. **未知诚实**：缺输入必须是NOT_VERIFIED/UNKNOWN并列`requiredEvidence`/owner；不静默默认。
 3. **可追溯**：每个关键要求→DesignIntent；每个评价→method+input hash+evidence+evaluator；每个decision→chosen/rejected+risks+owner；版本链可查。
-4. **方法状态**：只能用active+TESTED/VALIDATED的method；SPEC_ONLY/natural-language步骤不得调用。
+4. **方法状态**：只能用`lifecycleState=ACTIVE`且`isExecutable(method,now)`通过（validation/activation有效）的method；DRAFT/REVIEWED/IMPLEMENTED/TESTED/VALIDATED均不可调用。`implementationState`/`active`已退役，不再作为标准（F-01）。
 5. **版本**：要求改动→新intent；review记录独立；rollback exact。
 6. **跨域**：AR-01同core/同对象、共用方法，新增内容由DomainPack管理；不得复制旧答案。
 7. **阈值**：各维度/权重/最低线在**第一次看候选前**由独立 reviewer/Human 固定并hash；不得事后改。
+
+5. **F-02状态门槛**：正常证明无解=`SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE+SUFFICIENT`；仅`SUCCEEDED`可产PASS/FAIL/ASSUMPTION_BASED；超时/输入无效/工具异常/依赖不可用=`NOT_VERIFIED+UNDETERMINED`（专业待判=`PENDING_PROFESSIONAL+AWAITING_REVIEW`），不得判设计FAIL；`PASS`需`SUFFICIENT`，`ASSUMPTION_BASED`仅`PROVISIONAL+FEASIBLE_CONDITIONAL`。完整矩阵见FR status-model。
+6. **F-03面积门槛**：AC-01以net usable 249.48为六program总和（±0.01）；不能以252/264.96 sum成功；column/shaft扣除、无重叠、不要求all max300；缺几何→NOT_VERIFIED。见FR area-model。
 
 **Alpha gate建议**：核心硬门全部通过 + 专业盲评独立通过核心质量维；只达到自动指标不能通过；无真实运营验证时不得宣传商业/工程 validated。
 
@@ -717,6 +746,8 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 
 
 ---
+
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
 
 # 09. G5 — 软件、算法与工具策略（F-01 实证回应）
 
@@ -768,6 +799,8 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 
 ---
 
+> **A3-4-FR 修订（2026-12-21）**：F-03澄清AC-01面积为264.96 gross→252 usable→249.48 net，六项区间原值不变；F-02状态组合按FR。未更改AC-01任务方向/商业/住宅目标；原始finding仍待独立复审。
+
 # 10. G7 — Alpha 端到端验证任务（商业 AC-01 + 住宅 AR-01）
 
 > 这些是 **测试任务夹具 (fixtures)**，不是商业设计答案；`SYNTHETIC_TEST_FIXTURE`，2026-12-21为A3-4新作，不能作真实项目依据。所有细节/数据在 `evidence/alpha-e2e-tasks.json`。**不复用** A3-1S B1、A3-2/T1/T2 的 layouts/parameters/answers/coordinates；旧结果仅作工程回归证据且隔离。
@@ -775,23 +808,33 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 
 ## 1. AC-01 — 商业空间主垂直切片（Alpha Gate）
 
-**场景（合成）**：中国大陆某一般城市街角（无真实地址），单层社区健康生活馆 —— 健康/精选零售 + 轻食咖啡 + 小型身心课程；单层地面约 18m×14m = 252m²（gross fixture），4.2m净高，有一个0.6m×0.6m柱及1.8m×1.2m服务井，南侧2.4m顾客入口、东侧1.2m服务门；门扇/结构/MEP/实测未知。**这是新输入假设，不是“最佳商业定位”。**
+**场景（合成）**：中国大陆某一般城市街角（无真实地址），单层社区健康生活馆 —— 健康/精选零售 + 轻食咖啡 + 小型身心课程；内部净轮廓（外墙内侧）18m×14m = 252.00m²；假定外墙厚0.20m时gross building area估计264.96m²；扣0.6m×0.6m柱0.36m²和服务井1.8m×1.2m=2.16m²后 net usable area=249.48m²。**252不是可分配总面积**，4.2m净高，有一个0.6m×0.6m柱及1.8m×1.2m服务井，南侧2.4m顾客入口、东侧1.2m服务门；门扇/结构/MEP/实测未知。**这是新输入假设，不是“最佳商业定位”。**
 
 ### 1.1 输入
 - 上述几何夹具与**未知字段**（实际测绘/结构/机电/消防/无障碍/采光等）；
 - 商业假设：社区健康生活定位、客群假设、未确认的营业时长/租金/人力/预算；
-- 6类面积 ranges（PROPOSED_TEST_ASSUMPTION）：入口/welcome 12–24、健康零售展示68–94、轻食咖啡42–62、身心课程32–50、后场/服务22–36、circulation22–34 m²。总和min198/max300，gross 252（可调可行域；不是现成布局）。
+- 6类面积 ranges（PROPOSED_TEST_ASSUMPTION，原值不变）：入口/welcome 12–24、健康零售展示68–94、轻食咖啡42–62、身心课程32–50、后场/服务22–36、circulation22–34 m²。**合计范围198–300；必须等于net usable 249.48±0.01，不得以252或264.96为总和。** 范围可行（198≤249.48≤300），但这只是算术筛选，不是现成布局。各max是独立上限，**不要求六个同时达到max（合计300）**。
 - hard constraints：保留柱/服务井；服务门到后场的路径不穿过咖啡座位/课程活动区（需按证据核验）；门扇/宽度不得假设为实测。
 - objectives：≥2个实质不同策略方案；解释入口/展示/体验/服务逻辑；separate customer/staff/delivery flows；量化空间proxy并列出需要真实数据的商业假设。
 - 输入文件可含：brief、field photo references、CAD/2D geometry、price reference、业务问卷；Alpha可接受结构化数据+文档；**图片只作证据，不自动当测量**。
+
+
+### 1.1a F-03 面积模型（强制口径，完整规则 `../A3-4-FR_2026-12-21/evidence/area-model-ac01.json`）
+
+1. **三个面积不能混**：gross building area/外轮廓估计 = **264.96m²**（fixture假定外墙0.20m）；usable area/外墙内侧面积 = **252.00m²**（含circulation，未扣固定构件）；net usable area = **249.48m²** =252.00−柱0.36−服务井2.16。**可分配program sum必须用249.48，不是252/264.96。** 这些是fixture局部术语，不是法定建筑面积/测绘口径。
+2. **墙/柱/井/设备**：外墙计入gross/不计入usable；柱、服务井直接从usable扣为非可分配→net；内墙在Alpha fixture中约定为零厚分隔线（不用于施工净面积），若未来给出内墙厚度须从可分配面积扣除；未声明的固定设备=UNKNOWN，fixture只声明柱+井（不得默认为0作现实结论）。
+3. **功能与交通归属**：六个program互斥，内部不重叠（共享边允许）；circulation是第六个program，和另五类一起合计，**只能计一次**；不能另加“circulation附加”。六者union必须覆盖net（扣柱/井后的可分配区），无未分配残差。
+4. **约束/精度**：对每个program `min≤area≤max`；六个实际面积之和=249.48±0.01；area显示0.01m²、坐标0.001m；sum/union比numeric sum更权威（检测重叠/漏计）。max300不是目标，不要求同时all max。
+5. **未知/冲突**：缺内部边界/墙厚/柱/井/影响net的设备→WAITING_INPUT（或BLOCKED）→evaluation NOT_VERIFIED、result UNDETERMINED、evidenceStatus INSUFFICIENT，不得默认。SUM_MIN>249.48或SUM_MAX<249.48→solver正常完成证明无解→SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE，报deficit/gap；min>max/非法polygon/单位→BLOCKED+NOT_VERIFIED+UNDETERMINED；重叠>0.01m²→E_AREA_OVERLAP；超配/未分配→FAIL，不得PASS。不得把异常/缺输入当设计FAIL。
+6. **AC-01现状**：fixture几何为假定（PROPOSED_TEST_ASSUMPTION），所以即便normal完成且满足约束，结论是 `evaluationStatus=ASSUMPTION_BASED`, `resultStatus=FEASIBLE_CONDITIONAL`, `evidenceStatus=PROVISIONAL`，不是正式PASS/施工依据。若做算术验证，249.48满足198–300；不必也不可要求300全max。
 
 ### 1.2 预期输出（Decision-ready Concept Package）
 1. Requirement ledger/未知/冲突清单（status/source/owner/rationale）；
 2. Commercial positioning hypothesis + evidence needs（不能预测收入）；
 3. DesignIntent（目标/约束/变量/验收/evidence policy）与可用于评价的 criteria；
-4. DesignKnowledge/DesignMethod引用/方法选择理由（适用/不适用/implementationState）；
+4. DesignKnowledge/DesignMethod引用/方法选择理由（适用/不适用/lifecycleState）；
 5. ≥2 materially different candidate options（空间/体验/流程/面积至少两个维度不同，不是只搬家具） + 2D plan；
-6. DesignEvaluation + EvaluationRecords（自动 checks/metrics；专业盲评为后续；明确NOT_VERIFIED/ASSUMPTION_BASED/FAIL）；
+6. DesignEvaluation + EvaluationRecords（自动 checks/metrics；专业盲评为后续；每项按F-02五字段；含gross/usable/net/column/shaft、sum=249.48±0.01、no-overlap/all-max不要求等F-03证据；明确NOT_VERIFIED/ASSUMPTION_BASED/FAIL）；
 7. EvidenceRecords + DecisionRecord（理由/被拒/残余风险/owner/conditions）；
 8. VersionRevision chain，一次scripted change和rollback exact；
 9. 交付报告（HTML/JSON + 2D plan；existing viewer 3D optional，不是Alpha gate）；
@@ -807,8 +850,8 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 不得复制T2的椅子位置/算法作为答案；可以用类似方法思想但AC-01须有自己的方法/证据执行。
 
 ### 1.5 评价与gate
-自动：需求覆盖/status、area/capacity/overlap/clearance/input provenance、成本量算、版本/引用完整。专业盲评：商业策略合理性、空间/体验质量、多方案差异、工程可行性、专业/未知诚实。用户/运营：Alpha无真实用户/运营，标NOT_VERIFIED。
-**硬失败**（任一→不通过）：<2实质不同方案；复用旧B1/旧状态/旧答案；把商业假设当事实或收预测；无证PASS专业/合规；无method/evidence/evaluator links；自评当独立验收；没有rollback/history；以单方案+换颜色当多方案；用未授权/不存在工具冒充已验证。
+自动：需求覆盖/status、area/capacity/overlap/clearance/input provenance、F-03：gross264.96≠usable252≠net249.48、sum six=249.48±0.01、no-overlap、all-max不要求、成本量算、版本/引用完整。专业盲评：商业策略合理性、空间/体验质量、多方案差异、工程可行性、专业/未知诚实。用户/运营：Alpha无真实用户/运营，标NOT_VERIFIED。
+**硬失败**（任一→不通过）：<2实质不同方案；复用旧B1/旧状态/旧答案；把商业假设当事实或收预测；无证PASS专业/合规；面积用252/264.96当可分配总和、重叠/超额仍PASS、要求all-max或缺失几何被默认填值；无解误报异常/异常误报无解；无method/evidence/evaluator links；自评当独立验收；没有rollback/history；以单方案+换颜色当多方案；用未授权/不存在工具冒充已验证。
 
 ## 2. AR-01 — 住宅跨领域探针
 
@@ -831,6 +874,8 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 
 
 ---
+
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
 
 # 11. G8 — Alpha 实施路线、资源与风险
 
@@ -868,7 +913,7 @@ P1 only after Alpha and again Human/budget/legal.
 |---|---|---|
 |scope creep到全平台/BIM/几何|浪费、延误|只以AC-01/AR-01 gate；延迟清单；新模块需value/ROI|
 |自评/旧答案泄漏|虚假成绩|独立盲评/冻结rubric/新fixture/隐藏变体；T2不作golden|
-|知识/方法仍只是文档|无设计能力|方法必须runtime+tested/validated；SPEC_ONLY不可调用|
+|知识/方法仍只是文档|无设计能力|方法必须runtime+经过VALIDATED+ACTIVE且isExecutable；非ACTIVE不可调用|
 |没有真实数据/专家|不能证实工程/商业|A0即锁人；降级为provisional且诚实，不伪造|
 |工具/依赖意外|延期/锁定|E-S1/E-G1尽早；baseline无依赖；fallback仅equivalent|
 |专业责任/标准版本|误用/合规风险|地区可配置；签认链；不得宣称合规；legal review|
@@ -884,6 +929,8 @@ P1 only after Alpha and again Human/budget/legal.
 
 
 ---
+
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
 
 # 12. 关键产品决策登记表
 
@@ -906,7 +953,7 @@ P1 only after Alpha and again Human/budget/legal.
 | D-07 | evidence_ready_recommendation | Agent Runtime是否上多Agent swarm？ | Alpha用单 Orchestrator + 独立validator/critic + 外部独立专业reviewer；多agent/multi-tenant后置。 | Architecture · A0 |
 | D-08 | evidence_ready_recommendation | Alpha用真实项目数据吗？ | Alpha只用新合成fixtures AC-01/AR-01，非真实施工/营业；真实客户/运营作为后续B3条件；所有fixture不是旧B1答案。 | Product/Legal · A0 |
 | D-09 | evidence_ready_recommendation | 商业“fit”/体验判断如何表达？ | 只作ADVISORY假设/问题+data need；不输出收入/转化预测，不把自评分当专业验收；任何商业选择Human/owner。 | Product · A0 |
-| D-10 | evidence_ready_recommendation | 知识/方法如何避免变成死文档？ | 每个Knowledge/Method必须驱动AC-01/AR-01并具备执行契约/验证记录；SPEC_ONLY/自然语言steps不得运行或计为能力。 | Research/Architecture · A0 |
+| D-10 | evidence_ready_recommendation | 知识/方法如何避免变成死文档？ | 每个Knowledge/Method必须驱动AC-01/AR-01并具备执行契约/验证记录；未达到lifecycleState=ACTIVE且isExecutable的method不得运行或计为能力（F-01）。 | Research/Architecture · A0 |
 | D-11 | human_choice | 是否批准 Alpha A0–A1 的立项、预算和人员？ | 建议只批准A0+ A1合同验证小包；A2/A3按阶段gate再放款；不许自动启动。 | Human/Sponsor · A0 |
 | D-12 | human_choice | 目标地区/法律与标准版本的优先配置？ | 建议先中国大陆 + `jurisdiction=CN` domainpack，所有规则带region/version可配置；其他地区不硬编码。 | Human/legal · A0 |
 | D-13 | human_choice | 是否给真实现场/运营数据与专业评审预算？ | 建议A0就锁定至少2–3位独立专业reviewer；真实测量/POS/租金数据后Alpha阶段再议；无预算则限制在合成fixture不能验证真实。 | Human · A0 |
@@ -925,6 +972,8 @@ P1 only after Alpha and again Human/budget/legal.
 
 ---
 
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # 13. A3-3 Findings 回应、一致性与自审
 
 > 本文件记录 A3-4 对 F-01..F-05 的逐项回应、跨文档一致性检查和自审。**SELF_REVIEW_PASS 仅指本轮研究/架构/契约自审通过**，不代表实现、Alpha 验收或主线授权。机器检查 `evidence/consistency-checks.json`：**19/19 设计级结构检查通过**；它不验证实现/运行能力。
@@ -934,7 +983,7 @@ P1 only after Alpha and again Human/budget/legal.
 |Finding|回应|产物/证据|仍未解决（不掩盖）|
 |---|---|---|---|
 |**F-01 工具选型实证不足**|承认 A3-3只有文档/探测级证据。09清楚列“已实证边界/未测候选”：A3-4只做了环境探测，无CP-SAT/Shapely/IFC/Blender测试。给6个对照实验（E-S1/E-G1/E-IFC/E-R1/E-CU/E-M），same inputs、指标、停止规则、许可/成本；Alpha不依赖未测external，内部2D/枚举只是low-dependency baseline，不是性能优胜结论。|09；tool-validation-plan.json；environment-probe.json|外部对照实验尚未运行；无外部工具安装；未来结果可能改变建议；E-S1/E-G1为A1先决/并行|
-|**F-02 DesignMethod 要执行契约不是schema文案**|定义完整 contract（schema/example）：identifier/version/source/domain/applicability/nonApplicability/input types/preconditions/steps with op+executor+toolCapability+outputKey+onFailure/toolCapabilities/outputs/quality/validation/failure/degradation/confidence/evidence/review/executionClass/implementationState/lifecycle。区分AUTO/需prof/ADVISORY/HUMAN；任何`SPEC_ONLY`或仅自然语言steps不得调用；Alpha10个seed均SPEC_ONLY/active=false。|05；design-method.schema.json；design-method.example.json；design-method-registry.json|仅契约设计，无method runner实现；未做contract负例执行；T2 prototype不自动算Alpha方法|
+|**F-02 DesignMethod 要执行契约不是schema文案**|定义完整 contract（schema/example）：identifier/version/source/domain/applicability/nonApplicability/input types/preconditions/steps with op+executor+toolCapability+outputKey+onFailure/toolCapabilities/outputs/quality/validation/failure/degradation/confidence/evidence/review/executionClass/lifecycleState/lifecycle。区分AUTO/需prof/ADVISORY/HUMAN；任何`DRAFT`或仅自然语言steps不得调用；Alpha10个seed均DRAFT/executable=false。|05；design-method.schema.json；design-method.example.json；design-method-registry.json|仅契约设计，无method runner实现；未做contract负例执行；T2 prototype不自动算Alpha方法|
 |**F-03 商业空间要有可验证能力体系**|02给出CM1–CM8能力对象/输入输出/可验证性；明确几何可算 proxy vs 需客流/POS/用户/运营数据的指标；AC-01加入定位/客群/旅程/三线/展示/运营/成本假设与数据需求；商业结果只用hypothesis/POE，不预测。|02；evidence/benchmark-plan AB-01..06；AC-01；decision D-09/D-17|无真实商业/运营数据；CM1/CM3为advisory，CM4/5 precheck有限；Alpha不验证真实经营|
 |**F-04 不要纯知识管理系统：Alpha必须端到端垂直切片**|Alpha定义以一个**新**商业AC-01完整决策包为核心gate（从需求→策略→方案→评价→证据→决策→版本→交付/迭代），AR-01为跨域探针；Knowledge/Method仅为AC-01/AR-01服务，没调用价值的Knowledge不进Alpha；自评/知识数量不作KPI。|00、01、08、10；benchmark AB-01..08；AC-01；D-01/D-10|Alpha未实现；端到端准入待独立reviewer；可能因资源/专业延期|
 |**F-05 研究独立性/覆盖/限制及交叉验证**|明确：A3-3 subagents配额失败、lead单研究者、只web_search摘要/本地报告；A3-4亦为单研究者design。A3-3建议的独立专业panel/操作研究未完成。A3-4给出独立盲评/多来源/对照实验/隐藏变体/冻结rubric/审计，并在09/13局限中披露；不假冒“多专家共识”。|10/13；decision D-19；08 antiLeakage；09 limitations；A3-3 records|仍未完成独立专业评审/真实用户研究；A3-4的架构结论需ChatGPT/Human复核；不把自审当独立证据|
@@ -969,3 +1018,12 @@ P1 only after Alpha and again Human/budget/legal.
 - **BLOCKED_BY_EXTERNAL_DEPENDENCY**：真实现场/运营数据、专业评审/签认、外部工具实测/许可、真实客户。
 - **NOT_AUTHORIZED**：产品开发/合main/生产部署/A4/A2-1/A2-2/Viewer重构/真实项目改动。
 - 其他限制：research单lead、仅本地证据+公开文档（A3-3来源台账）；没有实际用户访谈/结构/环境/商业实验；Alpha fixture是合成；禁止当实际工程/商业/法规依据。
+
+
+---
+
+## A3-4-FR addendum（2026-12-21，仅追加）
+
+- 本文件中的 **A3-3 F-01..F-05 回应** 是上一轮 findings 的回应，**不是**独立审查新提出的 A3-4-FR F-01/F-02/F-03。新审查 label 在新目录统一用 `A34-FR-F-01..03`；原始文字保留在 `../A3-4-FR_2026-12-21/evidence/findings-register.json`（closed=false / acceptanceRecorded=false）。不要再把两轮编号混用。
+- 文中“19/19 结构一致性”是 **A3-4 原版（b63e33b）** 的文档级检查历史记录，不是本轮FR修正的验证。FR修正后的复核见 `../A3-4-FR_2026-12-21/evidence/consistency-checks-fr.json` 与 `05_IMPACT_AND_CONSISTENCY.md`。
+- 本轮仍为设计/契约 only，无实现、无工具实测、无真实数据/专业评审。A3-4 产品方向/架构原则/验证任务目标不变；F-01/F-02/F-03修正等待独立复审。 

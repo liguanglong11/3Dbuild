@@ -1,5 +1,5 @@
 {
-  "schema": "a3-4-core-contracts/1",
+  "schema": "a3-4-fr/core-contracts/2",
   "generated": "2026-12-21",
   "canonicalEnums": {
     "evidenceGrade": [
@@ -27,10 +27,10 @@
       "RUNNING",
       "WAITING_INPUT",
       "WAITING_REVIEW",
-      "PARTIAL",
       "SUCCEEDED",
-      "FAILED",
+      "INCOMPLETE",
       "BLOCKED",
+      "FAILED",
       "CANCELLED"
     ],
     "executionClass": [
@@ -40,26 +40,12 @@
       "ADVISORY_ONLY",
       "HUMAN_APPROVAL_REQUIRED"
     ],
-    "implementationState": [
-      "SPEC_ONLY",
-      "PROTOTYPE",
-      "TESTED",
-      "VALIDATED"
-    ],
     "evaluatorType": [
       "AUTO_DETERMINISTIC",
       "PROFESSIONAL_REVIEW",
       "USER_REVIEW",
       "OPERATIONAL_DATA",
       "BLIND_PROFESSIONAL"
-    ],
-    "methodLifecycle": [
-      "DRAFT",
-      "REVIEWED",
-      "IMPLEMENTED",
-      "VALIDATED",
-      "ACTIVE",
-      "DEPRECATED"
     ],
     "recordStatus": [
       "DRAFT",
@@ -69,6 +55,43 @@
       "SUPERSEDED",
       "REJECTED",
       "WITHDRAWN"
+    ],
+    "resultStatus": [
+      "FEASIBLE",
+      "FEASIBLE_CONDITIONAL",
+      "INFEASIBLE",
+      "UNDETERMINED",
+      "PENDING_PROFESSIONAL",
+      "NOT_APPLICABLE"
+    ],
+    "evidenceStatus": [
+      "SUFFICIENT",
+      "PROVISIONAL",
+      "INSUFFICIENT",
+      "AWAITING_REVIEW",
+      "NOT_APPLICABLE"
+    ],
+    "lifecycleState": [
+      "DRAFT",
+      "REVIEWED",
+      "IMPLEMENTED",
+      "TESTED",
+      "VALIDATED",
+      "ACTIVE",
+      "DEPRECATED"
+    ],
+    "errorCode": [
+      "E_DESIGN_INFEASIBLE",
+      "E_TIMEOUT",
+      "E_BUDGET_EXHAUSTED",
+      "E_INPUT_INCOMPLETE",
+      "E_INPUT_INVALID",
+      "E_PRECONDITION_FAILED",
+      "E_TOOL_UNAVAILABLE",
+      "E_TOOL_ERROR",
+      "E_PERMISSION",
+      "E_PROFESSIONAL_REVIEW_REQUIRED",
+      "E_CANCELLED"
     ]
   },
   "objects": [
@@ -142,25 +165,30 @@
         "evidenceRequirements",
         "reviewRequirement",
         "executionClass",
-        "implementationState",
-        "active",
-        "reviewerRefs"
+        "reviewerRefs",
+        "lifecycleState",
+        "transitionRefs?"
       ],
       "invariants": [
-        "invocable only if active and implementationState in TESTED|VALIDATED and all required steps bound",
-        "specOnly cannot be invoked automatically",
+        "lifecycleState is the sole writable authoritative method lifecycle; retired aliases implementationState/active have no authority",
+        "executable only if lifecycleState=ACTIVE AND activation/validation valid/not expired AND all required capability bindings available (read-only isExecutable)",
+        "transitions follow evidence-gated table DRAFT→REVIEWED→IMPLEMENTED→TESTED→VALIDATED→ACTIVE→DEPRECATED; no skipping",
+        "any semantic change requires a new method version starting DRAFT",
+        "active boolean is computed view only; lifecycleState is not canonical",
         "every step has executor/capability binding; natural-language-only steps are invalid",
-        "tools are referenced by capability id and version, not hardcoded vendor",
-        "failing input gives NOT_VERIFIED/FAIL not PASS"
+        "tools referenced by capability id+version; no vendor hardcode",
+        "missing input never PASS"
       ],
       "lifecycle": [
         "DRAFT",
         "REVIEWED",
         "IMPLEMENTED",
+        "TESTED",
         "VALIDATED",
         "ACTIVE",
         "DEPRECATED"
-      ]
+      ],
+      "lifecycleModelRef": "A3-4-FR/evidence/method-lifecycle-model.json"
     },
     {
       "name": "DesignIntent",
@@ -225,7 +253,6 @@
         "plan",
         "selectedMethodRefs",
         "rejectedMethodReasons",
-        "runStatus",
         "steps",
         "toolCallRefs",
         "outputCandidateRefs",
@@ -233,12 +260,16 @@
         "modelRefs",
         "startedAt",
         "finishedAt?",
-        "errorRefs?"
+        "outcome",
+        "evaluationRecordRefs"
       ],
       "invariants": [
         "execution never writes ProjectState directly",
         "every step result links to tool call/evidence/record",
-        "runStatus uses executionStatus",
+        "outcome.executionStatus uses executionStatus; status meanings per A3-4-FR status-model",
+        "SUCCEEDED does not mean PASS; proven infeasible is SUCCEEDED+FAIL+INFEASIBLE",
+        "INCOMPLETE/BLOCKED/FAILED/CANCELLED/WAITING_INPUT must NOT yield PASS/FAIL",
+        "normal proof of infeasibility is not a runtime failure",
         "input revision/intent hash pinned",
         "budget exceeded stops with explicit state",
         "same inputs+version+seed produce same reproducible output or documented nondeterminism"
@@ -249,11 +280,25 @@
         "WAITING_INPUT",
         "WAITING_REVIEW",
         "SUCCEEDED",
-        "PARTIAL",
-        "FAILED",
+        "INCOMPLETE",
         "BLOCKED",
+        "FAILED",
         "CANCELLED"
-      ]
+      ],
+      "outcome": {
+        "type": "object",
+        "required": [
+          "executionStatus",
+          "resultStatus",
+          "evaluationStatus",
+          "errorCode",
+          "evidenceStatus",
+          "summary",
+          "missingRequirements",
+          "limitations"
+        ],
+        "rule": "uses a3-4-fr/status-model; canonical aggregate view; per-dimension EvaluationRecords authoritative for each dimension; do not average conflicting verdicts"
+      }
     },
     {
       "name": "DesignEvaluation",
@@ -312,7 +357,7 @@
         "revisionRef",
         "dimensionId",
         "methodRef",
-        "status",
+        "evaluationStatus",
         "observedValue",
         "unit",
         "threshold",
@@ -320,7 +365,11 @@
         "evaluator",
         "inputsHash",
         "evaluatedAt",
-        "limitations"
+        "limitations",
+        "resultStatus",
+        "evidenceStatus",
+        "errorCode",
+        "executionRef"
       ],
       "evaluator": {
         "fields": [
@@ -332,12 +381,13 @@
         ]
       },
       "invariants": [
-        "status must use evaluationStatus exactly",
-        "PASS/FAIL only when required evidence/inputs meet method preconditions",
-        "NOT_VERIFIED is valid and not failure",
+        "evaluationStatus must use evaluationStatus enum; resultStatus/evidenceStatus/errorCode use A3-4-FR status-model",
+        "status must be paired per the 5-field outcome matrix; NOT_VERIFIED not failure; FAIL only for a real design/constraint violation/proven infeasible",
+        "PASS requires SUFFICIENT evidence; assumption-based must be PROVISIONAL/FEASIBLE_CONDITIONAL",
         "evaluatorType required; self evaluation flagged non-independent",
         "no record without methodRef and evidence/inputs hash",
-        "result includes threshold/units, no bare score"
+        "result includes threshold/units, no bare score",
+        "executionRef/outcome must agree; cannot mark FAIL when executionStatus not SUCCEEDED"
       ],
       "lifecycle": [
         "ISSUED",
@@ -523,7 +573,31 @@
     "Evaluation gate uses evaluationStatus enum",
     "Unknown data never assigned a numeric default",
     "Missing evidence never produces PASS",
-    "T2 old states/outputs not a golden answer"
+    "T2 old states/outputs not a golden answer",
+    "F-01: DesignMethod.lifecycleState sole authority; implementationState/active are retired/derived aliases; DRAFT..ACTIVE transitions require gate evidence and TESTED cannot be skipped",
+    "F-02: status fields owned separately; no PASS/FAIL for failed execution; no FAIL for timeout/tool/input; normal infeasible is SUCCEEDED/FAIL/INFEASIBLE (not runtime failure)",
+    "F-03: AC-01 uses net usable area 249.48 = 252 interior - 0.36 column - 2.16 shaft; program total incl circulation = 249.48; no overlaps; all-max not required"
   ],
-  "note": "Contracts are design artifacts for A3-4, not implemented code or product schema."
+  "note": "Contracts are design artifacts for A3-4, not implemented code or product schema.",
+  "amends": "A3-4 core-contracts b63e33b (fixes F-01/F-02)",
+  "deprecatedAliases": {
+    "lifecycleState": {
+      "status": "DEPRECATED_ALIAS_NOT_CANONICAL",
+      "reason": "A3-4 had two overlapping lifecycles; the new model has one ordered lifecycle that includes TESTED. Do not persist or write after normalization.",
+      "legacyValues": [
+        "DRAFT",
+        "PROTOTYPE",
+        "TESTED",
+        "VALIDATED"
+      ]
+    },
+    "active": {
+      "status": "DERIVED_VIEW_ONLY",
+      "derivation": "activeView == (lifecycleState == ACTIVE) AND eligibilityAt(now).activeGateValid; never an independent state input.",
+      "reason": "A3-4 had active boolean next to lifecycleState; removed as authority to avoid contradictions."
+    }
+  },
+  "lifecycleModelRef": "A3-4-FR/evidence/method-lifecycle-model.json",
+  "statusModelRef": "A3-4-FR/evidence/status-model.json",
+  "areaModelRef": "A3-4-FR/evidence/area-model-ac01.json"
 }

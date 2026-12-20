@@ -45,120 +45,120 @@
       "capability": "2D geometry measure/overlap/clearance",
       "candidate": "internal deterministic 2D (A3-1S/T2 prototype concepts)",
       "role": "Alpha core baseline; low dependency",
-      "evidenceStatus": "T2 prototype (branch only; 25checks); NOT Alpha-validated",
       "decision": "Alpha default if requirements within rectangle/simple obstacles; not arbitrary polygon.",
       "test": "contract tests on AC-01/AR-01 area/overlap/door route; independent recompute; known negative fixtures",
-      "licenseNote": "own code"
+      "licenseNote": "own code",
+      "validationEvidence": "T2 prototype (branch only; 25checks); NOT Alpha-validated"
     },
     {
       "id": "T02",
       "capability": "2D polygon geometry",
       "candidate": "Shapely (Python)",
       "role": "candidate for arbitrary polygons",
-      "evidenceStatus": "NOT INSTALLED (environment probe); docs only",
       "decision": "not Alpha dependency; evaluate if AC-01 needs polygon; import may create runtime dependency",
       "test": "E-G1: equality with internal geometry on area/touches/contains; precision/perf; Python packaging/license; no production install",
-      "licenseNote": "BSD-3 (verify current version/README before use)"
+      "licenseNote": "BSD-3 (verify current version/README before use)",
+      "validationEvidence": "NOT INSTALLED (environment probe); docs only"
     },
     {
       "id": "T03",
       "capability": "allocation/constraint solve",
       "candidate": "OR-Tools CP-SAT",
       "role": "candidate for program-area/adjacency/capacity solver; not core truth",
-      "evidenceStatus": "NOT INSTALLED (probe); docs only; no independent benchmark",
       "decision": "do not assert better than enumeration; run E-S1 controlled comparison before design dependency",
       "test": "E-S1: identical instances including infeasible; metrics feasibility rate, objective optimal/proof, wall time p50/p95, memory, determinism, explanation, code effort; report all sample seeds",
-      "licenseNote": "Apache-2.0 (verify version)"
+      "licenseNote": "Apache-2.0 (verify version)",
+      "validationEvidence": "NOT INSTALLED (probe); docs only; no independent benchmark"
     },
     {
       "id": "T04",
       "capability": "allocation/constraint solve baseline",
       "candidate": "own deterministic enumeration/branch-and-bound",
       "role": "zero-dep baseline for small spaces; not general",
-      "evidenceStatus": "T2 prototype 14 assignments, 3 feasible; branch only; no hard cases",
       "decision": "used as baseline in E-S1, not presumed winner",
       "test": "same as T03; stress 10^n; failure on >small spaces must be explicit",
-      "licenseNote": "own code"
+      "licenseNote": "own code",
+      "validationEvidence": "T2 prototype 14 assignments, 3 feasible; branch only; no hard cases"
     },
     {
       "id": "T05",
       "capability": "IFC import/export",
       "candidate": "IfcOpenShell / web-ifc",
       "role": "future exchange only; not internal truth",
-      "evidenceStatus": "NOT INSTALLED; docs/previous research only",
       "decision": "defer beyond Alpha; require real sample and round-trip tests",
       "test": "E-IFC: import/export unit/ID/geometry roundtrip; coordinate systems; file fidelity; license scan; time/size on 1–2 real sample IFC (if permitted)",
-      "licenseNote": "IfcOpenShell LGPL-3.0 (verify; legal)"
+      "licenseNote": "IfcOpenShell LGPL-3.0 (verify; legal)",
+      "validationEvidence": "NOT INSTALLED; docs/previous research only"
     },
     {
       "id": "T06",
       "capability": "3D solid/B-Rep/boolean",
       "candidate": "Manifold (mesh), OCCT (B-Rep), Blender",
       "role": "future geometry; not Alpha requirement",
-      "evidenceStatus": "NOT INSTALLED (probe), no runtime test",
       "decision": "defer; no self-built kernel; choose only after real geometry demand+licensing/benchmark",
       "test": "E-G2: holes/booleans/manifold closed/volume/area/time; OCCT exact topology; Blender bpy app/harness overhead; packaging/license",
-      "licenseNote": "Manifold Apache-2.0; OCCT LGPL2.1+exception; Blender GPL3+ (verify)"
+      "licenseNote": "Manifold Apache-2.0; OCCT LGPL2.1+exception; Blender GPL3+ (verify)",
+      "validationEvidence": "NOT INSTALLED (probe), no runtime test"
     },
     {
       "id": "T07",
       "capability": "high-fidelity render/3D worker",
       "candidate": "existing three.js viewer or Blender headless",
       "role": "presentation, optional; never proof",
-      "evidenceStatus": "T2 existing viewer HTML 6.4MB×3 generated; no browser pixel test; Blender not installed",
       "decision": "Alpha: existing viewer optional; no renderer construction; Blender as future optional worker if measured benefit",
       "test": "E-R1: same scene screenshot/hash/determinism, start latency, memory, pixel difference for known change, license/data isolation; compare existing viewer",
-      "licenseNote": "three.js MIT; Blender GPL3+; asset licenses"
+      "licenseNote": "three.js MIT; Blender GPL3+; asset licenses",
+      "validationEvidence": "T2 existing viewer HTML 6.4MB×3 generated; no browser pixel test; Blender not installed"
     },
     {
       "id": "T08",
       "capability": "parametric/exact CAD",
       "candidate": "Rhino+Grasshopper / Rhino.Compute",
       "role": "future expert parametric tool; not core",
-      "evidenceStatus": "NOT INSTALLED (no rhino cmd); docs only",
       "decision": "defer; no GUI coupling to Agent",
       "test": "E-CAD: headless/precision/parameter API and export roundtrip if actual client provides Rhino files; no direct integration assumed",
-      "licenseNote": "commercial; plugin terms"
+      "licenseNote": "commercial; plugin terms",
+      "validationEvidence": "NOT INSTALLED (no rhino cmd); docs only"
     },
     {
       "id": "T09",
       "capability": "BIM authoring/documentation",
       "candidate": "Revit/ArchiCAD",
       "role": "future partner/client exchange, not Alpha dependency",
-      "evidenceStatus": "NOT INSTALLED",
       "decision": "do not adopt before real BIM client/scope/data; external API evaluation later",
       "test": "E-BIM: roundtrip sample, API performance, license/authorization; not now",
-      "licenseNote": "commercial"
+      "licenseNote": "commercial",
+      "validationEvidence": "NOT INSTALLED"
     },
     {
       "id": "T10",
       "capability": "existing CAD input",
       "candidate": "DWG/DXF via ezdxf/LibreDWG/ODA",
       "role": "alpha could accept base geometry export (DXF) only after validation",
-      "evidenceStatus": "NOT INSTALLED (probe); legacy DWG files untrusted/unaudited",
       "decision": "no automatic import as measured truth; research later",
       "test": "E-DWG: read known file, units/scale/closedness; compare to source; license",
-      "licenseNote": "ezdxf MIT; LibreDWG GPL; ODA commercial"
+      "licenseNote": "ezdxf MIT; LibreDWG GPL; ODA commercial",
+      "validationEvidence": "NOT INSTALLED (probe); legacy DWG files untrusted/unaudited"
     },
     {
       "id": "T11",
       "capability": "multimodal perception",
       "candidate": "LLM/VLM provider APIs",
       "role": "extract/organize/ask, not measured truth; provider-neutral",
-      "evidenceStatus": "not tested in A3-4; no API usage",
       "decision": "use only with provenance and validation; images references not legal measurements",
       "test": "E-M: prompt/extraction agreement against human labeled sample; error/cost/latency/leakage; requires data/legal approval",
-      "licenseNote": "provider terms/data residency"
+      "licenseNote": "provider terms/data residency",
+      "validationEvidence": "not tested in A3-4; no API usage"
     },
     {
       "id": "T12",
       "capability": "desktop software automation",
       "candidate": "Computer Use / screen",
       "role": "last resort for legacy desktop; never default",
-      "evidenceStatus": "not tested; not selected",
       "decision": "not in Alpha path; any use logged/human supervised",
       "test": "E-CU: only after API missing; measure success rate/steps/time/failure recovery; compare against API",
-      "licenseNote": "software UI/contract limits"
+      "licenseNote": "software UI/contract limits",
+      "validationEvidence": "not tested; not selected"
     }
   ],
   "experiments": [
@@ -285,5 +285,6 @@
     "License/legal review before bundling/distributing external tools",
     "Tool selection can be revisited with evidence; no vendor lock-in"
   ],
-  "F01Response": "This is the empirical validation plan and current evidence boundary; no external tool claims considered validated."
+  "F01Response": "This is the empirical validation plan and current evidence boundary; no external tool claims considered validated.",
+  "fieldNote": "validationEvidence is tool validation state, not F-02 evidenceStatus"
 }

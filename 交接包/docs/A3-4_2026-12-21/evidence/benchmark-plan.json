@@ -1,5 +1,5 @@
 {
-  "schema": "a3-4-alpha-benchmark-plan/1",
+  "schema": "a3-4-fr/alpha-benchmark-plan/2",
   "generated": "2026-12-21",
   "status": "DESIGNED_NOT_RUN",
   "suiteCount": 8,
@@ -146,7 +146,10 @@
     "qualityDimensions": "auto+blind professional; user and operations separated; do not collapse to single average as claim of professional compliance",
     "thresholds": "must be pre-registered by independent reviewer before seeing system outputs; proposed numeric thresholds are tuning parameters not validated truth",
     "selfScore": "designer/agent self-score = diagnostic only, cannot be sole basis",
-    "businessClaims": "no actual revenue/conversion claim in Alpha; missing ops data remains NOT_VERIFIED"
+    "businessClaims": "no actual revenue/conversion claim in Alpha; missing ops data remains NOT_VERIFIED",
+    "statusGate": "Only executionStatus=SUCCEEDED can give PASS/FAIL/ASSUMPTION_BASED. Proven infeasible = SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE+SUFFICIENT counts as design fail, not reliability failure. Timeout/tool error/blocked/input incomplete/waiting review must NOT be counted design FAIL; report NOT_VERIFIED/UNDETERMINED or PENDING_PROFESSIONAL separately.",
+    "evidenceStatusGate": "PASS requires evidenceStatus=SUFFICIENT; ASSUMPTION_BASED requires PROVISIONAL+FEASIBLE_CONDITIONAL; NOT_VERIFIED requires INSUFFICIENT/AWAITING_REVIEW; NOT_APPLICABLE requires NOT_APPLICABLE. Never average/cover unknown.",
+    "areaGate": "AC-01 uses gross264.96(fixture assumption) -> usable252 -> net249.48; six program areas include circulation once and sum=249.48±0.01, each in its interval, no overlap, union covers net, no all-max300 requirement. 252/264.96 as total is fail. Missing geometry is NOT_VERIFIED; invalid input is BLOCKED not design FAIL."
   },
   "antiLeakage": [
     "Do not seed old A3-1S/A3-2 answers, layouts, parameters, states, prompts or grading rubrics into runs",
@@ -157,5 +160,11 @@
     "log model/provider/version, tool calls/inputs hashes, run seeds, memory/context",
     "report all runs including failed runs; no cherry picking; no post-hoc dimension/weight changes"
   ],
-  "evidenceBoundary": "A3-3 89 self-score and T2 results are not Alpha acceptance; they remain historical engineering context only."
+  "evidenceBoundary": "A3-3 89 self-score and T2 results are not Alpha acceptance; they remain historical engineering context only.",
+  "amends": "A3-4 b63e33b (F-02/F-03 gates)",
+  "gateReferences": {
+    "lifecycle": "A3-4-FR/evidence/method-lifecycle-model.json",
+    "status": "A3-4-FR/evidence/status-model.json",
+    "area": "A3-4-FR/evidence/area-model-ac01.json"
+  }
 }

@@ -1,3 +1,5 @@
+> **A3-4-FR 修订（2026-12-21）**：本文件按独立审查F-01/F-02/F-03同步；基础内容版本 b63e33b264a252ebc4949b158994461397cc96f0。原始finding、变更清单、状态机/面积模型与测试案例见 `../A3-4-FR_2026-12-21/`。**更正仍待独立复审，不标记closed或accepted。**
+
 # 11. G8 — Alpha 实施路线、资源与风险
 
 > 计划建议，不是开发授权。详细数据 `evidence/roadmap.json`。规划区间低置信度、非报价/承诺；需 Human/预算确认后重估。
@@ -34,7 +36,7 @@ P1 only after Alpha and again Human/budget/legal.
 |---|---|---|
 |scope creep到全平台/BIM/几何|浪费、延误|只以AC-01/AR-01 gate；延迟清单；新模块需value/ROI|
 |自评/旧答案泄漏|虚假成绩|独立盲评/冻结rubric/新fixture/隐藏变体；T2不作golden|
-|知识/方法仍只是文档|无设计能力|方法必须runtime+tested/validated；SPEC_ONLY不可调用|
+|知识/方法仍只是文档|无设计能力|方法必须runtime+经过VALIDATED+ACTIVE且isExecutable；非ACTIVE不可调用|
 |没有真实数据/专家|不能证实工程/商业|A0即锁人；降级为provisional且诚实，不伪造|
 |工具/依赖意外|延期/锁定|E-S1/E-G1尽早；baseline无依赖；fallback仅equivalent|
 |专业责任/标准版本|误用/合规风险|地区可配置；签认链；不得宣称合规；legal review|

@@ -2,6 +2,8 @@
 
 > 目标：让 Agent 一次表达“设计意图/约束/验收/预算”，Runtime 以有权限、有预算、可回放的方式选方法/调用工具/获取证据，而不是模拟鼠标操作。本文是接口设计，未实现。与04对象/06 contracts/05 method一致。
 
+> **A3-4-FR 修订（2026-12-21）**：F-01/F-02同步；`lifecycleState`唯一权威，`implementationState`/`active`退役别名；执行结果用五字段模型。详见 `../A3-4-FR_2026-12-21/`，仍待独立复审。
+
 ## 1. Runtime 角色与循环（Alpha单 Orchestrator + 独立Critic/Reviewer）
 
 ```
@@ -23,9 +25,9 @@ VersionRevision.commit (MBP) → Deliverable / feedback → next intent
 
 ## 2. 一次运行的状态机
 
-`DesignExecution.runStatus`: PLANNED → RUNNING → (WAITING_INPUT/WAITING_REVIEW) → SUCCEEDED | PARTIAL | FAILED | BLOCKED | CANCELLED。
+`DesignExecution.outcome.executionStatus`（F-02）: PLANNED → RUNNING → SUCCEEDED | INCOMPLETE | WAITING_INPUT | WAITING_REVIEW | BLOCKED | FAILED | CANCELLED。**正常发现可行解和正常证明无解都是SUCCEEDED**；没有`PARTIAL`状态（用INCOMPLETE）；execution、evaluation、result、errorCode、evidenceStatus五字段见`../A3-4-FR_2026-12-21/evidence/status-model.json`。
 - 每step记录 `stepId, methodId, opType, inputsHash, capabilityId/version, status, outputHash, evidenceRefs, startedAt/endedAt, errorCode/retry`。
-- 预算：max tool calls/time/cost/context? 超出→CANCELLED/PARTIAL，未做事项显式；不得继续烧预算。
+- 预算：max tool calls/time/cost/context? 超出→INCOMPLETE（或CANCELLED，视策略）并写errorCode E_BUDGET_EXHAUSTED/E_CANCELLED，未做事项显式；不得继续烧预算。
 - **恢复**：持久化run checkpoint/幂等键；中断后从最后未完成step恢复；工具副作用通过transactional write或human gate；重放结果 hash一致。
 - **安全/权限**：读/建议/写分离；工具 declare `sideEffects`; Agent不得越权。改变canonical只经 ChangeSet/PolicyGate。高风险或professional/商业必须human。
 - **可观察**：每次tool call/log/version/model; trace用于独立评估；敏感数据标记不泄出。
@@ -74,7 +76,7 @@ VersionRevision.commit (MBP) → Deliverable / feedback → next intent
 |---|---|---|
 | `design.intake.submit(input)` | 接收brief/files/links；抽Requirement+evidence+unknown/conflict | 缺数据不补；input显示statuses；PII标记 |
 | `design.intent.compose({requirements,objectives,...})` | 形成intent草案 | typed；未确认不能变CONFIRMED；needs user confirmation |
-| `design.methods.eligible({domain,context})` | 查可用方法（active+validated） | 返回理由/适用/不可用原因；不能调用SPEC_ONLY |
+| `design.methods.eligible({domain,context})` | 查可执行方法：`lifecycleState=ACTIVE`且`isExecutable(method,now)` | 返回可调用与拒绝理由/过期/能力缺失；DRAFT不可调用；不得把旧`active`作授权 |
 | `design.execution.plan({intentRef})` | 生成execution plan（method/steps/budget） | 方案可审阅；不执行副作用 |
 | `design.execution.start({planRef,budget})` | 运行plan | 并发/幂等/版本pin；返回runId |
 | `design.evaluation.plan({candidateRefs,dimensions})` | 预注册rubric/评估者 | 首次看候选前冻结；不能事后改权重 |
@@ -86,11 +88,11 @@ VersionRevision.commit (MBP) → Deliverable / feedback → next intent
 | `design.tools.list/get/invoke` | Gateway registry/invoke | 权限/预算/副作用/版本/日志 |
 | `design.policy.check(action,actor,context)` | 判断自动/需gate/禁止 | 高风险gate/human可审计 |
 
-**错误示例**（全部结构化）：`E_INPUT_INCOMPLETE`、`E_METHOD_INACTIVE`、`E_METHOD_SPEC_ONLY`、`E_TOOL_UNAVAILABLE`、`E_PERMISSION`、`E_REVISION_STALE`、`E_EVIDENCE_REQUIRED`、`E_RUBRIC_FROZEN`、`E_NOT_INDEPENDENT`、`E_GATE_REQUIRED`。错误返回missing list/next action；不返回fake success。
+**错误示例**（全部结构化）：`E_INPUT_INCOMPLETE`、`E_METHOD_INACTIVE`、`E_METHOD_NOT_ACTIVE`、`E_METHOD_STATE_CONFLICT`、`E_TOOL_UNAVAILABLE`、`E_TOOL_ERROR`、`E_TIMEOUT`、`E_PERMISSION`、`E_REVISION_STALE`、`E_EVIDENCE_REQUIRED`、`E_RUBRIC_FROZEN`、`E_NOT_INDEPENDENT`、`E_GATE_REQUIRED`。错误返回missing list/next action；不返回fake success。
 
 ## 5. AI-native意图而非鼠标步骤
 
-**DesignIntent示例（说明，不是实际AC-01答案）**
+**DesignIntent示例（说明，不是实际AC-01答案；面积验收应引用F-03 net 249.48，不是252/264.96）**
 ```json
 {"goal":"produce 2-3 decision-ready commercial concepts for a new fixture",
  "requirements":["r1","r2"],"objectives":["preserve entry visibility","separate service flow"],
@@ -116,3 +118,12 @@ Agent不需要指定每一次点击/拖拽/相机；只需 required outcomes / c
 - **模型供应商**：LLM/VLM只用于计划/解释/抽取，数值/规范/评价必须由确定性工具/独立人员；provider-neutral。模型prompt/模型版本/费用记入trace；切换不改变核心对象。
 - **失败恢复**：幂等键/事务/回滚/报告partial；工具超时→stop/retry按policy；不能伪补全。
 - **Alpha到future协议**：MCP/CLI/JSON-RPC/OpenAI tool call等都可作为CapabilityGateway adapter；先以JSON schema/函数调用稳定，不急于做通用开放协议/多租户。
+
+
+## 8. FR状态接口补充（F-02）
+
+`design.execution.start` 返回的设计执行结果必须包含 `outcome`：`executionStatus, resultStatus, evaluationStatus, errorCode, evidenceStatus, summary, missingRequirements, limitations, evaluationRecordRefs`。  
+- `executionStatus=SUCCEEDED`只表示过程正常结束；可能是PASS/ASSUMPTION_BASED/FAIL（正常证明无解）。  
+- `INCOMPLETE`（超时/预算限制）→ NOT_VERIFIED+UNDETERMINED，不能记成设计FAIL；`BLOCKED`（输入/前置/工具/权限）→ NOT_VERIFIED+UNDETERMINED；`FAILED`（工具崩溃/坏返回）→ NOT_VERIFIED+UNDETERMINED；`WAITING_REVIEW`→NOT_VERIFIED+PENDING_PROFESSIONAL+AWAITING_REVIEW。  
+- `errorCode`仅在诊断时非空，不等于runtime失败；正常无解为`SUCCEEDED+FAIL+INFEASIBLE+E_DESIGN_INFEASIBLE`。  
+- `EvaluationRecord`按维度承载五字段并引用executionRef；不得平均、不得以总分掩盖未知。`DesignExecution.outcome`是只读聚合，不是第二个权威状态。

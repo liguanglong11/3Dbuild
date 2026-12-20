@@ -1,0 +1,242 @@
+{
+  "schema": "a3-4-fr/ac01-area-model/1",
+  "generated": "2026-12-21",
+  "fixture": "AC-01",
+  "fixtureStatus": "SYNTHETIC_TEST_FIXTURE_NOT_REAL_PROJECT",
+  "terms": {
+    "grossEnvelopeFootprint": " outermost assumed rectangle incl. exterior wall thickness, for this fixture only; not a legal 建筑面积 certification",
+    "grossBuildingAreaEstimateCM": "fixture-only estimate: outer rectangle (18+2*0.20) x (14+2*0.20) = 264.96 m2. This is an assumed external wall thickness test fixture, not measured and not a statutory calculation.",
+    "usableAreaInterior": " floor area inside external wall inner face: 18.0 x 14.0 = 252.00 m2. Includes functional zones and circulation; still includes columns/service shaft before deductions.",
+    "netUsableArea": " usableAreaInterior minus non-assignable fixed building elements (column, service shaft, known fixed equipment) = 249.48 m2. This is the maximum assignable program-area total incl. circulation. This term is fixture-local.",
+    "functionalArea": " one of the six six program zones listed below. Functional area includes its own internal circulation? NO: circulation is a separate sixth program; no duplicate allocation.",
+    "circulationArea": " a separately allocated functional program (6th) from the six ranges; included in netUsableArea once and not also added to any other zone."
+  },
+  "geometryBasis": {
+    "interiorRectangleM": [
+      18.0,
+      14.0
+    ],
+    "interiorAreaM2": 252.0,
+    "coordinate": "origin SW interior corner; x east y north; metres; polygons closed; units normalized to m",
+    "assumedExteriorWallThicknessM": 0.2,
+    "assumedOuterRectangleM": [
+      18.4,
+      14.4
+    ],
+    "assumedGrossAreaM2": 264.96,
+    "assumedInternalPartitionThicknessM": 0.0,
+    "partitionConvention": "AC-01 Alpha planning geometry treats internal partitions as zero-thickness boundaries; this is NOT a construction net area. If actual partitions are specified, their footprint is non-assignable and must be deducted; no construction-net claim.",
+    "columns": [
+      {
+        "id": "col-1",
+        "areaM2": 0.36,
+        "rectM": [
+          5.7,
+          5.2,
+          6.3,
+          5.8
+        ]
+      }
+    ],
+    "serviceShafts": [
+      {
+        "id": "sh-1",
+        "areaM2": 2.16,
+        "rectM": [
+          16.2,
+          12.8,
+          18.0,
+          14.0
+        ]
+      }
+    ],
+    "fixedEquipmentDeclared": [],
+    "fixedEquipmentNote": "fixture declares no additional equipment footprints; actual installations/requirements remain UNKNOWN and must be verified before real design. No other equipment is assumed to exist for real-world conclusions."
+  },
+  "deductions": {
+    "usableToNet": [
+      {
+        "item": "col-1",
+        "areaM2": 0.36,
+        "rule": "inside interior boundary; non-assignable; deducted"
+      },
+      {
+        "item": "sh-1",
+        "areaM2": 2.16,
+        "rule": "inside interior boundary; non-assignable; deducted"
+      }
+    ],
+    "grossToUsable": [
+      {
+        "item": "assumed exterior walls",
+        "areaM2": 12.96,
+        "rule": "included in gross envelope, excluded from interior usable; exterior wall footprint is not assignable"
+      }
+    ],
+    "otherFixedEquipment": "0 declared in fixture; actual unknown (UNKNOWN/NOT_VERIFIED). No default 0 for an unknown real project."
+  },
+  "calculated": {
+    "grossEnvelopeFootprintM2": 264.96,
+    "usableAreaInteriorM2": 252.0,
+    "wallFootprintM2": 12.96,
+    "columnAreaM2": 0.36,
+    "serviceShaftAreaM2": 2.16,
+    "otherFixedEquipmentAreaM2": 0.0,
+    "netUsableAreaM2": 249.48,
+    "check": "252 - 0.36 - 2.16 = 249.48",
+    "rangeMinSumM2": 198.0,
+    "rangeMaxSumM2": 300.0,
+    "canAllSixRangesBeSimultaneouslyMax": false,
+    "notRequiredToAllMax": true
+  },
+  "programRanges": [
+    {
+      "program": "entry/welcome",
+      "minM2": 12,
+      "maxM2": 24
+    },
+    {
+      "program": "healthy retail display",
+      "minM2": 68,
+      "maxM2": 94
+    },
+    {
+      "program": "light cafe",
+      "minM2": 42,
+      "maxM2": 62
+    },
+    {
+      "program": "mind-body studio",
+      "minM2": 32,
+      "maxM2": 50
+    },
+    {
+      "program": "back-of-house/service",
+      "minM2": 22,
+      "maxM2": 36
+    },
+    {
+      "program": "circulation",
+      "minM2": 22,
+      "maxM2": 34
+    }
+  ],
+  "constraints": {
+    "unitPrecision": "geometry coordinates 0.001 m; area reports 0.01 m2",
+    "areaToleranceM2": 0.01,
+    "partitionRule": "all six program zones pairwise non-overlapping in interior (shared boundaries of zero area allowed); union must equal net assignable region within tolerance except the fixed column/shaft already deducted (do not allocate them).",
+    "coverageRule": "sum of six actual zoned areas must equal netUsableArea=249.48 within +/-0.01 m2; no residual/unassigned area above tolerance; no double-count.",
+    "individualBounds": "for each program: minM2 <= allocatedArea <= maxM2",
+    "globalFeasibilityCondition": "range-feasibility iff sum(min)<=netUsableArea<=sum(max); 198<=249.48<=300 -> feasible in the simplified arithmetic model. This does not prove spatial/geometric feasibility; actual layout/adjoining constraints must still be checked.",
+    "noAllMaxRequirement": "Ranges are independent upper bounds, not simultaneous targets. It is INCORRECT to require all six max: sum max =300 >249.48. Only individual min/max + sum equality apply.",
+    "circulationOwnership": "circulation is included as a sixth program in the sum and appears exactly once; it cannot be counted as extra outside program totals. Functional zones must not absorb circulation-related area twice.",
+    "overlapRule": "interior overlap area > tolerance => candidate invalid E_AREA_OVERLAP; shared edge is OK. If a shared-use overlay feature is ever modeled, it does not consume extra area twice and must be explicitly classified.",
+    "wallRule": "exterior walls are counted in gross building estimate but not in usable/net program area; internal partitions not modeled (zero-thickness convention) in fixture; if added later, deduct actual footprint from assignable area before net accounting.",
+    "equipmentRule": "fixed/known equipment footprint is non-assignable and deducted; unknown equipment must be represented UNKNOWN, not assumed 0 for real-world conclusion. In fixture only column+shaft are declared as fixed deductions."
+  },
+  "stateRules": {
+    "completeAndVerified": "if all geometry/wall/column/shaft/partition inputs verified -> SUCCEEDED; arithmetic may PASS/FEASIBLE if bounds covered; for AC-01 inputs are PROPOSED_TEST_ASSUMPTION so use ASSUMPTION_BASED/FEASIBLE_CONDITIONAL and evidenceStatus PROVISIONAL",
+    "fixtureTypical": "AC-01 is synthetic with assumed geometry: solver normal success yields ASSUMPTION_BASED + FEASIBLE_CONDITIONAL; evaluation is not PASS for construction/legal",
+    "missingGeometry": "missing interior boundary / wall thickness / column/shaft / partition rule / equipment affecting net -> WAITING_INPUT or BLOCKED, evaluation NOT_VERIFIED, result UNDETERMINED, evidenceStatus INSUFFICIENT; never PASS or FAIL based on guessed area",
+    "conflictInfeasible": "sum min > net or sum max < net after complete declared inputs -> SUCCEEDED + FAIL + INFEASIBLE + E_DESIGN_INFEASIBLE (detailCode)/E_AREA_MIN_EXCEEDS_NET or E_AREA_MAX_BELOW_NET; evidenceStatus SUFFICIENT for arithmetic proof under declared fixture; no fake candidate",
+    "inputInvalid": "min>max, invalid geometry, self-intersection, non-normalized units -> BLOCKED + NOT_VERIFIED + UNDETERMINED + E_INPUT_INVALID/E_PRECONDITION_FAILED; this is not design infeasibility",
+    "conflictMechanism": "report deficit/surplus/net vs sum min/sum max in conflictReasons; solver must not force allocation by ignoring max or overflowing net"
+  },
+  "workedArithmetic": {
+    "notADesignAnswer": true,
+    "basis": "fixture assumption; demonstration of arithmetic only",
+    "exampleAllocationM2": {
+      "entry/welcome": 18.0,
+      "healthy retail display": 80.0,
+      "light cafe": 50.0,
+      "mind_body_studio": 40.0,
+      "back-of-house/service": 30.0,
+      "circulation": 31.48
+    },
+    "sumM2": 249.48,
+    "allWithinRanges": true,
+    "allAtMax": false,
+    "note": "This is not an AC-01 design option and cannot be used as an answer; only arithmetic fixture."
+  },
+  "boundaryCases": [
+    {
+      "id": "AREA-01",
+      "case": "fixture baseline, correct area basis",
+      "net": 249.48,
+      "minSum": 198,
+      "maxSum": 300,
+      "expected": "range-feasible arithmetic; result conditional because geometry is fixture assumption; not all-max",
+      "verdict": "FEASIBLE_CONDITIONAL/ASSUMPTION_BASED"
+    },
+    {
+      "id": "AREA-02",
+      "case": "naive sum using gross 264.96",
+      "sumNominal": 264.96,
+      "net": 249.48,
+      "excess": 15.48,
+      "expected": "reject over-allocation (gross includes walls); not a valid program total"
+    },
+    {
+      "id": "AREA-03",
+      "case": "naive sum using interior252 before column/shaft",
+      "excess": 2.52,
+      "expected": "reject E_AREA_OVER_ALLOCATION; must use net249.48"
+    },
+    {
+      "id": "AREA-04",
+      "case": "over-demand: raise retail min to140 (min total270)",
+      "minSum": 270.0,
+      "net": 249.48,
+      "deficit": 20.52,
+      "expected": "normal solver proof infeasible SUCCEEDED+FAIL+INFEASIBLE E_AREA_MIN_EXCEEDS_NET; not runtime error"
+    },
+    {
+      "id": "AREA-05",
+      "case": "under-capacity maxima sum217<net249.48",
+      "maxSum": 217.0,
+      "gap": 32.48,
+      "expected": "infeasible (cannot allocate all without exceeding max); SUCCEEDED+FAIL+INFEASIBLE"
+    },
+    {
+      "id": "AREA-06",
+      "case": "require all six at max (300)",
+      "expected": "INCORRECT requirement; upper bounds are not simultaneous targets; do not fail base case for not achieving all max"
+    },
+    {
+      "id": "AREA-07",
+      "case": "two zones overlap5m2 but sum still249.48",
+      "overlap": 5.0,
+      "union": 244.48,
+      "expected": "invalid E_AREA_OVERLAP; FAIL; no PASS from numeric sum alone"
+    },
+    {
+      "id": "AREA-08",
+      "case": "sum246.48 leaves3m2 unassigned",
+      "gap": 3.0,
+      "expected": "E_AREA_UNALLOCATED; not full assignment; FAIL or NOT_VERIFIED per policy; no PASS"
+    },
+    {
+      "id": "AREA-09",
+      "case": "sum249.47 vs net249.48",
+      "diff": 0.01,
+      "tolerance": 0.01,
+      "expected": "within tolerance PASS arithmetic (conditional fixture); diff0.011 -> fail"
+    },
+    {
+      "id": "AREA-10",
+      "case": "missing wall thickness or column/shaft geometry",
+      "expected": "WAITING_INPUT/BLOCKED + NOT_VERIFIED + UNDETERMINED + E_INPUT_INCOMPLETE; no default fill"
+    },
+    {
+      "id": "AREA-11",
+      "case": "min>max or invalid polygon/units",
+      "expected": "BLOCKED + NOT_VERIFIED + UNDETERMINED + E_INPUT_INVALID/E_PRECONDITION_FAILED; not design FAIL"
+    },
+    {
+      "id": "AREA-12",
+      "case": "unknown equipment footprint affecting net",
+      "expected": "UNKNOWN/NOT_VERIFIED; cannot claim complete area until verified"
+    }
+  ],
+  "doesNotOverride": "AC-01 program ranges, first-domain direction and Alpha scope unchanged; this clarifies accounting only. The 252 m2 remains the interior reference footprint, not the assignable total. Only synthetic test; not legal/measurement."
+}

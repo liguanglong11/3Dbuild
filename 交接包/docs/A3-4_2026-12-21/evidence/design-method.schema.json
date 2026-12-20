@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://maibuild.local/schema/a3-4/design-method.schema.json",
+  "$id": "https://maibuild.local/schema/a3-4-fr/design-method.schema.json",
   "title": "MAIBuild A3-4 DesignMethod executable contract",
   "type": "object",
   "additionalProperties": false,
@@ -27,8 +27,6 @@
     "evidenceRequirements",
     "reviewRequirement",
     "executionClass",
-    "implementationState",
-    "active",
     "lifecycleState",
     "reviewerRefs"
   ],
@@ -210,26 +208,17 @@
         "HUMAN_APPROVAL_REQUIRED"
       ]
     },
-    "implementationState": {
-      "enum": [
-        "SPEC_ONLY",
-        "PROTOTYPE",
-        "TESTED",
-        "VALIDATED"
-      ]
-    },
-    "active": {
-      "type": "boolean"
-    },
     "lifecycleState": {
       "enum": [
         "DRAFT",
         "REVIEWED",
         "IMPLEMENTED",
+        "TESTED",
         "VALIDATED",
         "ACTIVE",
         "DEPRECATED"
-      ]
+      ],
+      "description": "SOLE authoritative lifecycle. DRAFT→REVIEWED→IMPLEMENTED→TESTED→VALIDATED→ACTIVE→DEPRECATED; see method-lifecycle-model.json"
     },
     "reviewerRefs": {
       "type": "array",
@@ -239,6 +228,58 @@
     },
     "notes": {
       "type": "string"
+    },
+    "transitionRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gateRecords": {
+      "type": "object",
+      "description": "Gate evidence: reviewRefs, implementationRef, testRefs, validationRef, activationRef, deprecationRef (required by state-specific rules)"
     }
-  }
+  },
+  "description": "A3-4-FR corrected: lifecycleState sole authority; implementationState/active removed; transitions gate evidence",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycleState": {
+            "enum": [
+              "REVIEWED",
+              "IMPLEMENTED",
+              "TESTED",
+              "VALIDATED",
+              "ACTIVE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "transitionRefs"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycleState": {
+            "enum": [
+              "IMPLEMENTED",
+              "TESTED",
+              "VALIDATED",
+              "ACTIVE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "gateRecords"
+        ]
+      }
+    }
+  ]
 }

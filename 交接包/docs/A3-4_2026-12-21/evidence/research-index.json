@@ -54,5 +54,7 @@
     "pass": 19,
     "fail": 0
   },
-  "status": "SELF_REVIEW_PASS (research/architecture only); development NOT_AUTHORIZED; tests NOT RUN for Alpha"
+  "status": "SELF_REVIEW_PASS (research/architecture only); development NOT_AUTHORIZED; tests NOT RUN for Alpha",
+  "amendedBy": "A3-4-FR_2026-12-21",
+  "frStatus": "HARNESS_RESOLUTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW"
 }

@@ -1,0 +1,264 @@
+{
+  "schema": "a3-4-fr/method-lifecycle-model/1",
+  "generated": "2026-12-21",
+  "amends": "A3-4 core-contracts/method envelope (b63e33b)",
+  "authoritativeField": "DesignMethod.lifecycleState",
+  "authorityStatement": "lifecycleState is the ONLY writable authoritative method lifecycle field. No other field (active, implementationState, boolean flags, latest evidence, UI state) may be used to decide execution eligibility or overwrite it.",
+  "retiredAliases": {
+    "implementationState": {
+      "status": "DEPRECATED_ALIAS_NOT_CANONICAL",
+      "reason": "A3-4 had two overlapping lifecycles; the new model has one ordered lifecycle that includes TESTED. Do not persist or write after normalization.",
+      "legacyValues": [
+        "SPEC_ONLY",
+        "PROTOTYPE",
+        "TESTED",
+        "VALIDATED"
+      ]
+    },
+    "active": {
+      "status": "DERIVED_VIEW_ONLY",
+      "derivation": "activeView == (lifecycleState == ACTIVE) AND eligibilityAt(now).activeGateValid; never an independent state input.",
+      "reason": "A3-4 had active boolean next to lifecycleState; removed as authority to avoid contradictions."
+    }
+  },
+  "states": {
+    "DRAFT": "Initial draft of a method contract. May be incomplete or not reviewed; not executable.",
+    "REVIEWED": "Contract content (scope, source, applicability, inputs, evidence/review requirements) completed and independently reviewed as acceptable. No implementation assumed; not executable.",
+    "IMPLEMENTED": "Every declared step is bound to a reviewed implementation/tool capability; code/adapter exists for this exact version. No pass of full contract tests assumed; not executable.",
+    "TESTED": "All required contract/negative tests and reproducibility tests have passed for this exact version/scope. Independent domain validation not yet accepted; not executable.",
+    "VALIDATED": "Independent validation report accepted for the declared scope/fixtures/limits (not just self-tests). Not enabled for production/Alpha runtime use; not executable until ACTIVE.",
+    "ACTIVE": "Runtime execution authorized for the declared domain/version/scope/region. All prior gates valid and activation approval/validity recorded. Executable only if runtime preconditions/freshness checks also pass.",
+    "DEPRECATED": "Retired; no new executions allowed. Historical references remain readable. Terminal for this version; successor may be a new version."
+  },
+  "allowedTransitions": [
+    {
+      "from": "DRAFT",
+      "to": "REVIEWED",
+      "requires": [
+        "reviewRecord.status=approved",
+        "reviewer not method author",
+        "review.scope covers contract content/evidence/applicability"
+      ],
+      "doesNotRequire": [
+        "implementation",
+        "testPass"
+      ],
+      "onFailure": "state remains DRAFT; no transition; rejected review recorded"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "IMPLEMENTED",
+      "requires": [
+        "all required steps have implementationRef",
+        "all toolCapabilities resolve to existing capability/version",
+        "schema/contract binding validates"
+      ],
+      "doesNotRequire": [
+        "testPass",
+        "validation"
+      ],
+      "onFailure": "state remains REVIEWED"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "TESTED",
+      "requires": [
+        "contract tests pass",
+        "negative fixtures pass",
+        "reproducibility/versioned-input tests pass",
+        "test artifacts hashed"
+      ],
+      "doesNotRequire": [
+        "independent validation"
+      ],
+      "onFailure": "state remains IMPLEMENTED; failed tests recorded"
+    },
+    {
+      "from": "TESTED",
+      "to": "VALIDATED",
+      "requires": [
+        "independent validation report accepted",
+        "scope/fixtures/limits defined",
+        "validator/owner independent from implementer",
+        "evidence refs recorded"
+      ],
+      "doesNotRequire": [
+        "runtime activation"
+      ],
+      "onFailure": "state remains TESTED"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "ACTIVE",
+      "requires": [
+        "named activation approval with role/owner",
+        "activation scope/region/validUntil recorded",
+        "all prior gates still valid",
+        "resulting method hash pinned"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "state remains VALIDATED"
+    },
+    {
+      "from": "DRAFT",
+      "to": "DEPRECATED",
+      "requires": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "no transition"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "DEPRECATED",
+      "requires": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "no transition"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "DEPRECATED",
+      "requires": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "no transition"
+    },
+    {
+      "from": "TESTED",
+      "to": "DEPRECATED",
+      "requires": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "no transition"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "DEPRECATED",
+      "requires": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "no transition"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "DEPRECATED",
+      "requires": [
+        "deprecationRecord with reason",
+        "effectiveAt",
+        "replacement/new-version recommendation (optional for DRAFT)"
+      ],
+      "doesNotRequire": [],
+      "onFailure": "no transition"
+    }
+  ],
+  "illegalTransitions": [
+    [
+      "DRAFT",
+      "ACTIVE"
+    ],
+    [
+      "REVIEWED",
+      "VALIDATED"
+    ],
+    [
+      "IMPLEMENTED",
+      "ACTIVE"
+    ],
+    [
+      "TESTED",
+      "ACTIVE"
+    ],
+    [
+      "VALIDATED",
+      "TESTED"
+    ],
+    [
+      "DEPRECATED",
+      "ACTIVE"
+    ],
+    [
+      "DRAFT",
+      "IMPLEMENTED"
+    ],
+    [
+      "REVIEWED",
+      "TESTED"
+    ],
+    [
+      "IMPLEMENTED",
+      "VALIDATED"
+    ]
+  ],
+  "noBackwardTransitions": true,
+  "mutantRule": "Any semantic change to the reviewed/validated contract requires a NEW method version starting at DRAFT; cannot reuse the prior state as evidence for the new version. Failed gate does not transition; it records rejection.",
+  "failureHandling": {
+    "review_fail": "state remains DRAFT; rejected review recorded",
+    "implementation_missing": "state remains REVIEWED",
+    "test_fail": "state remains IMPLEMENTED; test failure recorded",
+    "validation_fail": "state remains TESTED; validation rejected recorded",
+    "activation_denied": "state remains VALIDATED"
+  },
+  "executablePredicate": "isExecutable(method, now) = (lifecycleState == \"ACTIVE\") AND activation.valid(now) AND validation.accepted AND validation.notExpired(now) AND all required capability bindings available AND no unresolved review/test blocking flag. This predicate is read-only; lifecycleState remains the only state authority.",
+  "gateDependencies": {
+    "REVIEWED": [
+      "review"
+    ],
+    "IMPLEMENTED": [
+      "implementation binding"
+    ],
+    "TESTED": [
+      "test"
+    ],
+    "VALIDATED": [
+      "validation"
+    ],
+    "ACTIVE": [
+      "validation+activation"
+    ],
+    "DEPRECATED": [
+      "deprecation decision"
+    ]
+  },
+  "evidenceRequirementsByTransition": {
+    "DRAFT": "none",
+    "REVIEWED": "independent content review record",
+    "IMPLEMENTED": "implementation binding + schema validation",
+    "TESTED": "contract/negative/reproducibility test records",
+    "VALIDATED": "independent validation report; reviewer ≠ implementer; scoping",
+    "ACTIVE": "named activation/allowlist record; validUntil; owner; scope",
+    "DEPRECATED": "deprecation record/reason"
+  },
+  "legacyNormalization": {
+    "rule": "Never promote based on legacy active/implementationState alone. Recompute state from evidence gates, highest reached; record source version and audit trail.",
+    "steps": [
+      "discard active as authority",
+      "accept legacy fields only as import hints",
+      "if required evidence absent → lower state; no auto-ACTIVE",
+      "if legacy fields conflict internally → E_STATE_CONFLICT and quarantine for review",
+      "write only canonical lifecycleState"
+    ],
+    "seedRegistryResult": "all 10 A3-4 seeded methods are DRAFT; never executable"
+  },
+  "currentA34SeedResult": {
+    "count": 10,
+    "canonicalState": "DRAFT",
+    "executable": false,
+    "note": "all old implementationState=SPEC_ONLY/active=false are retired aliases; no method has evidence for any higher gate"
+  },
+  "validationModel": "Separate from lifecycle transitions: a VALIDATED/ACTIVE method still requires runtime preconditions/current validation/required capability/permissions; validation freshness is an execution gate, not a second lifecycle enum."
+}

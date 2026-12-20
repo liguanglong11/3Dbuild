@@ -151,7 +151,7 @@
     },
     {
       "risk": "knowledge/method inactive or pure text",
-      "mitigation": "must be executable runtime with tests; SPEC_ONLY cannot run"
+      "mitigation": "must be executable runtime with contract tests; lifecycleState ACTIVE + isExecutable required; DRAFT cannot run"
     },
     {
       "risk": "no data/professional reviewers",
@@ -166,5 +166,6 @@
       "mitigation": "config region; professional signoff; no compliance claims; legal review"
     }
   ],
-  "nextStageRecommendation": "Do not start full development now. After Human acceptance, first approved candidate step is Alpha A0 + A1 contract validation (small), using AC-01/AR-01; then stage gates. No A4/A2-1/A2-2/viewer authorization."
+  "nextStageRecommendation": "Do not start full development now. After Human acceptance, first approved candidate step is Alpha A0 + A1 contract validation (small), using AC-01/AR-01; then stage gates. No A4/A2-1/A2-2/viewer authorization.",
+  "note": "A3-4-FR synced F-01 lifecycle wording"
 }

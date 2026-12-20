@@ -188,5 +188,7 @@
     "checks validate design artifacts, not implementation/runtime",
     "No external tool/benchmark run; tool tests NOT RUN",
     "Alpha not run/not implemented"
-  ]
+  ],
+  "note": "A3-4 original pre-FR structural self-check; historical only, not current after A3-4-FR. Current: A3-4-FR/evidence/consistency-checks-fr.json",
+  "supersededBy": "A3-4-FR_2026-12-21/evidence/consistency-checks-fr.json"
 }

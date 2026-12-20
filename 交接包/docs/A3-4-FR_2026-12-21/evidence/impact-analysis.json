@@ -1,0 +1,164 @@
+{
+  "schema": "a3-4-fr/impact-analysis/1",
+  "generated": "2026-12-21",
+  "baseFixedContentCommit": "b63e33b264a252ebc4949b158994461397cc96f0",
+  "baseBranch": "97a8b82570330e9103b18ee23056f62ab10360c5",
+  "findingsResolved": [
+    "A34-FR-F-01",
+    "A34-FR-F-02",
+    "A34-FR-F-03"
+  ],
+  "documentationOnly": true,
+  "productCodeChanged": false,
+  "methodologyChanged": "No: commercial first domain, residential generalization, China-first configurable, core objects/architecture principles, AC-01 goals/area ranges, Alpha scope remain.",
+  "components": [
+    {
+      "component": "Method contract / lifecycle",
+      "files": [
+        "A3-4/05",
+        "A3-4/evidence/design-method.schema.json",
+        "design-method.example.json",
+        "design-method-registry.json",
+        "A3-4-FR/evidence/method-lifecycle-model.json",
+        "state-transition-test-cases.json"
+      ],
+      "findings": [
+        "F-01"
+      ],
+      "change": "lifecycleState single authority; 7-state incl TESTED; retired implementationState/active; old seed => DRAFT; gate requirements; test design"
+    },
+    {
+      "component": "Core data contracts",
+      "files": [
+        "A3-4/06",
+        "A3-4/evidence/core-contracts.json"
+      ],
+      "findings": [
+        "F-01",
+        "F-02"
+      ],
+      "change": "enums updated; DesignExecution outcome five fields; EvaluationRecord fields; old lifecycle/method status removed; binding rules"
+    },
+    {
+      "component": "Architecture",
+      "files": [
+        "A3-4/04"
+      ],
+      "findings": [
+        "F-01",
+        "F-02"
+      ],
+      "change": "lifecycle sequence/ACTIVE+isExecutable; execution statuses incl INCOMPLETE/no PARTIAL; status ownership summary; failure semantics"
+    },
+    {
+      "component": "Agent Runtime & tool interface",
+      "files": [
+        "A3-4/07"
+      ],
+      "findings": [
+        "F-01",
+        "F-02"
+      ],
+      "change": "method eligibility; execution outcome envelope; error codes; old runStatus removed; status matrix link"
+    },
+    {
+      "component": "Evaluation & benchmark",
+      "files": [
+        "A3-4/08",
+        "A3-4/evidence/benchmark-plan.json"
+      ],
+      "findings": [
+        "F-01",
+        "F-02",
+        "F-03"
+      ],
+      "change": "method status gate; do not count timeout/tool error as design fail; PASS requires SUFFICIENT; AC-01 area gate"
+    },
+    {
+      "component": "AC-01 E2E fixture",
+      "files": [
+        "A3-4/10",
+        "A3-4/evidence/alpha-e2e-tasks.json",
+        "A3-4-FR/evidence/area-model-ac01.json"
+      ],
+      "findings": [
+        "F-02",
+        "F-03"
+      ],
+      "change": "AC-01 area definitions gross264.96/usable252/net249.48; six ranges same; sum=249.48; no all-max; unknown/conflict rules; F-02 mapping"
+    },
+    {
+      "component": "Product capability map",
+      "files": [
+        "A3-4/01",
+        "A3-4/evidence/capability-map.json"
+      ],
+      "findings": [
+        "F-01"
+      ],
+      "change": "C04 acceptance uses ACTIVE+isExecutable; DRAFT/non-ACTIVE never executes; product direction unchanged"
+    },
+    {
+      "component": "Roadmap & resource",
+      "files": [
+        "A3-4/11",
+        "A3-4/evidence/roadmap.json"
+      ],
+      "findings": [
+        "F-01"
+      ],
+      "change": "risk mitigation wording: methods need ACTIVE+isExecutable; no scope/cost change"
+    },
+    {
+      "component": "Decision register",
+      "files": [
+        "A3-4/12",
+        "A3-4/evidence/decision-register.json"
+      ],
+      "findings": [
+        "F-01"
+      ],
+      "change": "D-10 wording sync; 22 items/categories unchanged; no approval decision altered"
+    },
+    {
+      "component": "Tool validation plan",
+      "files": [
+        "A3-4/09",
+        "A3-4/evidence/tool-validation-plan.json"
+      ],
+      "findings": [],
+      "change": "banner; rename tool evidence field to validationEvidence to avoid collision with canonical evidenceStatus; no technical selection change/tests not run"
+    },
+    {
+      "component": "Findings/self-review/README",
+      "files": [
+        "A3-4/00,02,03,09,11,13,README (FR banners)",
+        "A3-4-FR/*"
+      ],
+      "findings": [
+        "F-01",
+        "F-02",
+        "F-03"
+      ],
+      "change": "preserve original findings; report corrections; add test designs/consistency report; no closed/accepted claim"
+    },
+    {
+      "component": "Source files / production data",
+      "files": [
+        "no change"
+      ],
+      "findings": [],
+      "change": "none; no code/merge/deploy/data/A-B modifications"
+    }
+  ],
+  "unchanged": [
+    "fixed directions: commercial first, residential cross-domain, mainland China initial configurable",
+    "A3-4 nine core object types & names",
+    "architecture principles (Design Core+Runtime+Tool Mesh)",
+    "AC-01 six original area ranges/values; target/program roles",
+    "A3-4 original tool experiments NOT RUN status",
+    "A3-4 original decisions 22/categories",
+    "no product development/main merge/production"
+  ],
+  "changedFileEnumerationNote": "Exact file list is in git diff of round05 fixed commit; includes 25 modified A3-4 files plus new A3-4-FR package."
+}
