@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 5,
-  "updated_at": "2026-12-20T10:26:22.075458Z",
-  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1 已交付；A2-0（仅 MBP 内核强化）完成并 HARNESS_REPORTED 待审；A2-1/A2-2 未授权。",
+  "revision": 6,
+  "updated_at": "2026-12-20T10:55:37.844024Z",
+  "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0 已被 Human 接受；2026-12-20 Human 授权 A3 Assessment（仅评估）。A2-1/A2-2/A3 实施均未授权。评估建议 CONDITIONAL GO 至有界 A3-1S，等 Human 决策。",
   "phases": [
     {
       "id": "R0",
@@ -63,6 +63,11 @@
       "id": "A2-0",
       "title": "A2-0 · MBP 内核强化（2026-12-20 Human 批准）",
       "detail": "仅 MBP 内核强化：增量存储、状态缓存/局部加载、事务一致性与恢复、F-05 跨语言 canonicalization、F-08 validator、维纳真实数据回归、Benchmark。不授权 A2-1/A2-2。"
+    },
+    {
+      "id": "A3-AS",
+      "title": "A3 Assessment · 首个端到端建筑设计场景评估（2026-12-20，assessment only）",
+      "detail": "只读评估 + 文档：B1 1F 场景定义、AI 能力依赖图、外部工具与许可评估、下一阶段路线与决策建议。不修改产品代码，不启动 A2-1/A2-2/A3 实施。"
     }
   ],
   "milestones": [
@@ -130,6 +135,11 @@
       "id": "AM2-0",
       "title": "AM2-0 · A2-0 内核强化验收（shard/cache/recovery/F-05/F-08）",
       "phase": "A2-0"
+    },
+    {
+      "id": "AM3-AS",
+      "title": "AM3-AS · A3 Assessment 验收（场景/能力/工具/路线/报告）",
+      "phase": "A3-AS"
     }
   ],
   "tasks": [
@@ -463,6 +473,59 @@
         "A2-0-5"
       ],
       "acceptance": "1583/1657/2；703 重复 legacy id；15 未匹配 opening；legacy.path/legacyId/sourceHash/pathToIdDigest；旧 A1 revision；分片完整性；编辑/移动/关系/revert。不修歧义。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-AS-1",
+      "title": "A3-AS-1 · 首个端到端场景定义 + 验收标准",
+      "milestone": "AM3-AS",
+      "depends_on": [],
+      "acceptance": "B1 一层 146.01 m² 雨林主题亲子体验+轻食+文创零售概念设计；用户输入/初始状态/工作/工具/交付/人工节点/AC/失败边界；不虚构现有条件。交付 A3_SCENARIO.md。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-AS-2",
+      "title": "A3-AS-2 · AI/能力依赖图",
+      "milestone": "AM3-AS",
+      "depends_on": [
+        "A3-AS-1"
+      ],
+      "acceptance": "MBP/感知/领域操作/几何/设计/工程能力逐项现状→缺口；必要/可组合/暂不需要；AI 直接操控的最小契约。交付 A3_CAPABILITY_MAP.md。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-AS-3",
+      "title": "A3-AS-3 · 外部工具比较与许可评估",
+      "milestone": "AM3-AS",
+      "depends_on": [
+        "A3-AS-1"
+      ],
+      "acceptance": "几何/BIM/渲染/查看/图纸分开；官方来源+日期；自研 vs 外部；Blender/Manifold/OCCT/IfcOpenShell/three.js 等；许可风险；未验证明确。交付 A3_TOOL_EVALUATION.md。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-AS-4",
+      "title": "A3-AS-4 · 下一轮路线/依赖/优先级/暂缓/前置条件",
+      "milestone": "AM3-AS",
+      "depends_on": [
+        "A3-AS-1",
+        "A3-AS-2",
+        "A3-AS-3"
+      ],
+      "acceptance": "CONDITIONAL GO；A3-1S 垂直切片范围；P0/P1/P2；AC/exit gate；Human 决策。交付 A3_ROADMAP.md。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-AS-5",
+      "title": "A3-AS-5 · 综合评估报告 + Workbench 交付",
+      "milestone": "AM3-AS",
+      "depends_on": [
+        "A3-AS-1",
+        "A3-AS-2",
+        "A3-AS-3",
+        "A3-AS-4"
+      ],
+      "acceptance": "A3_ASSESSMENT_REPORT + A3_EVIDENCE + docs index；plan/current/findings/round 05；publication 与 SHA-256 验证；HARNESS_REPORTED（不得设置 review/accepted）。",
       "status": "planned"
     }
   ]

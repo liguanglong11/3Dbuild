@@ -1,5 +1,7 @@
 # MAIBuild · AI-Native 产品架构与下一代技术路线（2026-12-20）
 
+> **2026-12-20 A3 Assessment 后续**：首个端到端场景评估与工具/路线结论见 [`../A3_assessment_2026-12-20/README.md`](../A3_assessment_2026-12-20/README.md)。本轮仅评估（CONDITIONAL GO to A3-1S），不改产品代码。
+
 > **本轮性质：Planning / Assessment / Architecture Research。**
 > **无实施授权**：本目录全部是评估、设计与规划，不是已经实现的功能；本轮未改业务代码、数据、基线。
 > 基准：`main @ 4fc0819`（= 上一轮 3DBUILD-20261220-01 的后续文档提交）；旧 Workbench 阶段记录保持可查（git / state）。

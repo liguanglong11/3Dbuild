@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 10,
+  "revision": 11,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T10:29:27.402Z",
+  "updated_at": "2026-12-20T10:55:37.844024Z",
   "project_id": "3dbuild",
-  "current_phase": "A2-0",
-  "current_milestone": "AM2-0",
+  "current_phase": "A3-AS",
+  "current_milestone": "AM3-AS",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -48,7 +48,12 @@
     "A2-0-3": "completed",
     "A2-0-4": "completed",
     "A2-0-5": "completed",
-    "A2-0-6": "completed"
+    "A2-0-6": "completed",
+    "A3-AS-1": "completed",
+    "A3-AS-2": "completed",
+    "A3-AS-3": "completed",
+    "A3-AS-4": "completed",
+    "A3-AS-5": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -133,14 +138,34 @@
       "mbp/test/03_legacy_adapter.test.mjs",
       "mbp/test/09_sharded_storage.test.mjs",
       "mbp/bench/results/fbench-a2-0-2026-12-20.json"
+    ],
+    "A3-AS-1": [
+      "交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md",
+      "交接包/docs/A3_assessment_2026-12-20/evidence/b1_baseline_facts.json",
+      "交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json"
+    ],
+    "A3-AS-2": [
+      "交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md"
+    ],
+    "A3-AS-3": [
+      "交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md"
+    ],
+    "A3-AS-4": [
+      "交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md"
+    ],
+    "A3-AS-5": [
+      "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md",
+      "交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md",
+      "交接包/docs/A3_assessment_2026-12-20/README.md"
     ]
   },
-  "technical_state": "2026-12-20 晚 A2-0 已发布：round 3DBUILD-20261220-04（delivery，固定 commit 4ee5ff9，base 77157a6），publication 7e7e47e（handoff 分支，51/51 files verified），HARNESS_REPORTED。59/59 tests PASS；sharded 16-bucket；小改写 65,243B（A1 760,591）；propose 61.665ms（A1 111.974）；commit 112.134ms（A1 190.268）；QueryIndex load 29.853ms（A1 26.073，未改善）；旧 A1 revision 不变；F-05..F-08 addressed。A2-1/A2-2 仍未启动。Remaining: QueryIndex 回退、commit 全量 validate/hash、无 shard GC、同 revision 外改 cache blind spot、UNRESOLVED 无自动解决、无 power-loss/multi-host。",
+  "technical_state": "2026-12-20 晚 A2-0 已发布：round 3DBUILD-20261220-04（delivery，固定 commit 4ee5ff9，base 77157a6），publication 7e7e47e（handoff 分支，51/51 files verified），HARNESS_REPORTED。59/59 tests PASS；sharded 16-bucket；小改写 65,243B（A1 760,591）；propose 61.665ms（A1 111.974）；commit 112.134ms（A1 190.268）；QueryIndex load 29.853ms（A1 26.073，未改善）；旧 A1 revision 不变；F-05..F-08 addressed。A2-1/A2-2 仍未启动。Remaining: QueryIndex 回退、commit 全量 validate/hash、无 shard GC、同 revision 外改 cache blind spot、UNRESOLVED 无自动解决、无 power-loss/multi-host。 2026-12-20 A3 Assessment（仅评估，未改产品代码）：B1 1F 146.01m²（2×58.72+28.57，宽×深；__corr.面积是走廊别用）；39 件引擎陈设；1 个南门 1.8×2.2m；现 audit 5低；无 wall/slab/colum/beam；无结构字段；旧文件声明不作施工依据。关键缺口：zone/program/constraint/metrics/动线校验未实现，48/51 空间无 功能。工具只读官方资料未跑。建议 CONDITIONAL GO → 仅 A3-1S B1 1F 垂直切片；A2-1/A2-2/A3 实施未授权。A2-0 59/59 重跑通过，旧 JSON sha 未变。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
     "2026-12-20 A2-0：新增 A2-0 阶段/AM2-0 里程碑与 A2-0-1…A2-0-6 六个任务（依赖/验收见 plan）；A2-1..A2-6 保持 not_started。H-09 = Human 接受 A1 PASS_WITH_FINDINGS 并批准 H-08 仅限 A2-0（confirmed）；移除 H-08 open。",
-    "2026-12-20 晚 A2-0：6 个任务 completed（evidence 见 task_evidence）；F-05..F-08 状态 open→addressed；current_phase A2-0 / AM2-0。"
+    "2026-12-20 晚 A2-0：6 个任务 completed（evidence 见 task_evidence）；F-05..F-08 状态 open→addressed；current_phase A2-0 / AM2-0。",
+    "2026-12-20 A3 Assessment：新增阶段 A3-AS / 里程碑 AM3-AS 与 A3-AS-1..5（5 任务 completed）；未启动任何 A2-1/A2-2 或 A3 实施。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -165,7 +190,13 @@
     "A2-0 未解决：commit 仍全量 validate/hash（112ms 中值）；无增量验证/无 shard GC",
     "A2-0 未解决：同 revision 下外部直接篡改 shard 时同进程 cache 可能暂时掩盖，verify 可检出",
     "A2-0 未解决：SIGKILL/EFBIG 已测，但无断电/整盘满/多 host；UNRESOLVED 无自动解决命令",
-    "A2-0 未解决：无真实身份认证；A2-1/A2-2 未授权未做"
+    "A2-0 未解决：无真实身份认证；A2-1/A2-2 未授权未做",
+    "A3 发现：__corr.面积 是所有空间共享的走廊矩形，不是房间面积（B1 1F 全部 28.566；正确 58.72/28.57/58.72）；必须用宽×深。",
+    "A3 发现：Vena MBP 无 wall/slab/column/beam、无结构字段（旧文件“不作为施工或下料依据”）；不能做结构/合规/施工。",
+    "A3 发现：当前无 zone/program/capacity/constraint 求值；48/51 空间无 功能；3 个必选功能/动线/净宽/比较/重算未实现。",
+    "A3 发现：只有家具/软装价格（B1 1F 19,480–54,900），无装修人工/辅材/机电/拆除单价；预算 B 未提供。",
+    "A3 发现：照片/旧 DWG 不在 repo/MBP 且未标定；源视频未找到；只能当参考，不能测量。",
+    "A3 发现：A0 的 Manifold/Blender/OCCT/Ifc 仍是候选，未在本轮实测；当前不应启动 MCP/几何。"
   ],
   "blockers": [],
   "open_decision_ids": [
@@ -179,15 +210,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A2-0（round 3DBUILD-20261220-04，固定 commit 4ee5ff9，publication 7e7e47e，51/51 files verified，HARNESS_REPORTED）；请 Human 决定是否接受 A2-0 及另行授权 A2-1/A2-2。未授权 A2-1/A2-2，不启动。",
+  "next_action": "等待 ChatGPT 独立审查 A3 Assessment（round 3DBUILD-20261220-05）；请 Human 决定是否接受 A3 评估结论与是否另行授权有界的 A3-1S（B1 1F vertical slice）。A2-1/A2-2/A3 实施未授权，不启动。",
   "last_change": {
-    "at": "2026-12-20T10:29:27.402Z",
+    "at": "2026-12-20T10:55:37.844024Z",
     "by": "agent",
-    "source": "workbench_handoff_publish publication 7e7e47e（51/51 文件回读验证）；2026-12-20 A2-0",
+    "source": "2026-12-20 A3 Assessment（assessment only；文档/状态更新）",
     "evidence_refs": [
-      "handoff/current.md",
-      "state/rounds/3DBUILD-20261220-04.json",
-      "mbp/docs/A2-0_IMPLEMENTATION_REPORT.md"
+      "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md",
+      "state/plan.json"
     ]
   }
 }
