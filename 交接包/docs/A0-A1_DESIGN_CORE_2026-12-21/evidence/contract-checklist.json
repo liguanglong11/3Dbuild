@@ -1,0 +1,70 @@
+{
+  "schema": "maibuild/a0-a1/contract-checklist/1",
+  "generated": "2026-12-21",
+  "checks": [
+    {
+      "check": "A0 nine core object contracts exist and are tested nonempty in normal flow",
+      "pass": true,
+      "evidence": [
+        "00_A0_ARCHITECTURE_FREEZE.md",
+        "21_design_core_a1_scenarios.test.mjs"
+      ]
+    },
+    {
+      "check": "F-06 exact illegal set canonical=doc comp; 11 allowed/38 illegal union49 intersection0",
+      "pass": true,
+      "evidence": [
+        "lifecycle-state-machine.frozen.json",
+        "20_design_core_a0_contracts.test.mjs"
+      ]
+    },
+    {
+      "check": "lifecycleState single authority; no implementationState/active canonical fields; registration rejects legacy fields",
+      "pass": true
+    },
+    {
+      "check": "DRAFT/REVIEWED blocked; ACTIVE+eligibility only executes",
+      "pass": true
+    },
+    {
+      "check": "F-02 five statuses and no designFAIL for error/timeout/missing/unavailable",
+      "pass": true,
+      "evidence": [
+        "scenarios.json",
+        "21_design_core_a1_scenarios.test.mjs"
+      ]
+    },
+    {
+      "check": "evidence missing cannot PASS; D grade ASSUMPTION_BASED; both tested",
+      "pass": true
+    },
+    {
+      "check": "provisional decision to separate APPROVER only creates superseding APPROVED; self approval denied",
+      "pass": true
+    },
+    {
+      "check": "revision snapshot/rollback exact, stale guard, duplicate idempotency, permission",
+      "pass": true
+    },
+    {
+      "check": "traceDecision reaches execution/method/intent/input/evaluation/evidence",
+      "pass": true
+    },
+    {
+      "check": "full tests 110/110 (13 new,97 old unchanged except test-only temp path fix)",
+      "pass": true,
+      "evidence": [
+        "tests.tap",
+        "test-summary.json"
+      ]
+    },
+    {
+      "check": "no product data/old dirty/A3-2 branches/A4/AC-01/AR-01 changes",
+      "pass": true
+    },
+    {
+      "check": "no external tool/LLM/network; test-only injected capabilities labeled provider test-only",
+      "pass": true
+    }
+  ]
+}

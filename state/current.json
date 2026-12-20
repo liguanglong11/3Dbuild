@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 31,
+  "revision": 32,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-20T21:06:14.191Z",
+  "updated_at": "2026-12-20T21:24:19.492878Z",
   "project_id": "3dbuild",
-  "current_phase": "A3-4-FR",
-  "current_milestone": "AM3-4-FR",
+  "current_phase": "A0-A1",
+  "current_milestone": "AM-A0A1",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -129,7 +129,17 @@
     "A3-4-FR-3": "completed",
     "A3-4-FR-4": "completed",
     "A3-4-FR-5": "completed",
-    "A3-4-FR-6": "completed"
+    "A3-4-FR-6": "completed",
+    "A0-A1-0": "completed",
+    "A0-A1-1": "completed",
+    "A0-A1-2": "completed",
+    "A0-A1-3": "completed",
+    "A0-A1-4": "completed",
+    "A0-A1-5": "completed",
+    "A0-A1-6": "completed",
+    "A0-A1-7": "completed",
+    "A0-A1-8": "completed",
+    "A0-A1-9": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -536,9 +546,46 @@
     ],
     "A3-4-FR-6": [
       "交接包/docs/A3-4-FR_2026-12-21/README.md"
+    ],
+    "A0-A1-0": [
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/README.md"
+    ],
+    "A0-A1-1": [
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/00_A0_ARCHITECTURE_FREEZE.md"
+    ],
+    "A0-A1-2": [
+      "mbp/design-core/contracts/lifecycle-state-machine.json",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/lifecycle-state-machine.frozen.json"
+    ],
+    "A0-A1-3": [
+      "mbp/design-core/core.mjs",
+      "mbp/test/20_design_core_a0_contracts.test.mjs"
+    ],
+    "A0-A1-4": [
+      "mbp/design-core/builtins.mjs",
+      "mbp/test/21_design_core_a1_scenarios.test.mjs"
+    ],
+    "A0-A1-5": [
+      "mbp/design-core/core.mjs",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/01_A1_IMPLEMENTATION_REPORT.md"
+    ],
+    "A0-A1-6": [
+      "mbp/design-core/core.mjs",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/02_A1_VERIFICATION_REPORT.md"
+    ],
+    "A0-A1-7": [
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/tests.tap",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/scenarios.json"
+    ],
+    "A0-A1-8": [
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/04_SELF_REVIEW_AND_LIMITATIONS.md",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/contract-checklist.json"
+    ],
+    "A0-A1-9": [
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/README.md"
     ]
   },
-  "technical_state": "2026-12-21 A3-4-FR Findings Resolution 交付 round 3DBUILD-20261221-05，main fixed b27eebdb9a、publication cdb50b55e6，215/215 verified，HARNESS_REPORTED；SELF_REVIEW_PASS（文档/契约自审）且原findings状态HARNESS_RESOLUTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW（未关闭）。F-01: lifecycleState唯一权威7态含TESTED；旧implementationState/active退役；10 seed DRAFT。F-02:五字段11情形，正常无解SUCCEEDED+FAIL+INFEASIBLE；超时/缺输入/工具异常NOT_VERIFIED不误设计FAIL。F-03: gross264.96→usable252→net249.48；六范围198–300原值保留；sum249.48±.01；不要求allmax300；tolerance/overlap/unknown。27/27 consistency。无代码/生产/旧数据改动；未授权A0/A1。",
+  "technical_state": "2026-12-21 A3-4-FR Findings Resolution 交付 round 3DBUILD-20261221-05，main fixed b27eebdb9a、publication cdb50b55e6，215/215 verified，HARNESS_REPORTED；SELF_REVIEW_PASS（文档/契约自审）且原findings状态HARNESS_RESOLUTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW（未关闭）。F-01: lifecycleState唯一权威7态含TESTED；旧implementationState/active退役；10 seed DRAFT。F-02:五字段11情形，正常无解SUCCEEDED+FAIL+INFEASIBLE；超时/缺输入/工具异常NOT_VERIFIED不误设计FAIL。F-03: gross264.96→usable252→net249.48；六范围198–300原值保留；sum249.48±.01；不要求allmax300；tolerance/overlap/unknown。27/27 consistency。无代码/生产/旧数据改动；未授权A0/A1。 | A0+A1 DESIGN CORE (2026-12-21): new mbp/design-core implementation (core, builtins, utils, errors, lifecycle-state-machine canonical). 9 core objects persist; lifecycleState single authority 7-state; F-06 complete allowed11/illegal38 exact; F-02 five fields; 3 deterministic builtin capabilities + area_range_feasibility method; atomic revisions/rollback/idempotency/roles; 13 new tests+97 existing=110/110; scenarios A-H pass. Controlled foundation only: no LLM/external tool/geometry/real data; no AC-01/AR-01; no production.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -554,7 +601,8 @@
     "A3-2-T2 plan r13/current r24：新增 phase A3-2-T2、milestone AM3-2T2、tasks A3-2-T2-0..11 completed；设计自评89.0（T1 84.5递增）；G1–G7 isolated implementation。",
     "A3-3 plan r14/current r26：新增 phase A3-3、milestone AM3-3、tasks A3-3-0..9 completed；research only；no production code。",
     "A3-4 plan r15/current r28：phase A3-4、milestone AM3-4、tasks A3-4-0..12 completed；docs/contracts only。",
-    "A3-4-FR plan r16/current r30：新 phase A3-4-FR/AM3-4-FR/tasks0..6 completed；F-01/F-02/F-03 corrected; findings pending review。"
+    "A3-4-FR plan r16/current r30：新 phase A3-4-FR/AM3-4-FR/tasks0..6 completed；F-01/F-02/F-03 corrected; findings pending review。",
+    "A0-A1 plan r17/current r32：新 phase A0-A1/AM-A0A1/tasks0..9 completed；实际实现Design Core A1、13新tests、110/110。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -615,10 +663,14 @@
     "A3-4：18–26周/44–83人周/外部费用为低置信度规划非报价；需Human批准A0/A1与预算",
     "A3-4-FR：修正仍只设计级；无实现/真实unit test运行/外部工具实测/专业复核；等待独立复审",
     "A3-4-FR：原findings未closed；旧implementationState/active作为legacy需迁移，历史引用保留",
-    "A3-4-FR：AC-01面积由252→net249.48并含外墙/柱/井假设；fixture结论仅conditional非正式PASS"
+    "A3-4-FR：AC-01面积由252→net249.48并含外墙/柱/井假设；fixture结论仅conditional非正式PASS",
+    "A0+A1：A1仅受控foundation（1个真实arithmetic method，无LLM/外部tool/几何/BIM/真实数据）；不可称Alpha设计能力",
+    "A0+A1：single-writer JSON store full snapshots，无多进程锁/生产auth/性能claim；actors角色为trusted caller断言",
+    "A0+A1：人工评价/专业review仅通过recordEvaluation字段，未有真实专业评审；计划其他维度不会自动评估",
+    "A0+A1：既有测试helper共享临时报告路径偶发race已修复；最终两次全量均110/110"
   ],
   "blockers": [
-    "A3-4-FR 预计的 ChatGPT 复审/Human A0/A1 立项决定 BLOCKED_BY_HUMAN_DECISION；真实项目/运营/专业确认 BLOCKED_BY_EXTERNAL_DEPENDENCY；产品开发/部署/合main/A4等 NOT_AUTHORIZED"
+    "A0+A1 后续阶段（AC-01/AR-01/A4等）BLOCKED_BY_HUMAN_DECISION；生产部署/超出授权 NOT_AUTHORIZED；真实数据/外部工具仍BLOCKED_BY_EXTERNAL_DEPENDENCY for later，不是A1当前阻塞"
   ],
   "open_decision_ids": [
     "H-01",
@@ -631,15 +683,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 对 A3-4-FR 修正的复审（round 3DBUILD-20261221-05，fixed b27eebd，publication cdb50b55，215/215 verified，HARNESS_REPORTED）；原始findings仍未closed/accepted。等待 Human 对 A0/A1 是否立项作出决定。本轮不开发，不自动执行。",
+  "next_action": "A0+A1 已实现并自审，等待 ChatGPT/Human 最终验收。不得自动启动 AC-01/AR-01/A4 或后续阶段；下一步由 Human 明确新授权。",
   "last_change": {
-    "at": "2026-12-20T21:06:14.191Z",
+    "at": "2026-12-20T21:24:19.492878Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-20261221-05 @ cdb50b55; 215/215 handoff files verified; HARNESS_REPORTED",
+    "source": "A0+A1 Design Core implementation and self-review; authorized by Human; ready for final acceptance",
     "evidence_refs": [
-      "state/rounds/3DBUILD-20261221-05.json",
-      "handoff/rounds/3DBUILD-20261221-05/publication.json",
-      "交接包/docs/A3-4-FR_2026-12-21/A3_4_FR_FINDINGS_RESOLUTION.md"
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/A0_A1_DESIGN_CORE_REPORT.md",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/tests.tap"
     ]
   }
 }

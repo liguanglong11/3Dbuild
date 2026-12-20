@@ -26,7 +26,7 @@ test('legacy import is read-only, complete per declared mapping, and determinist
   assert.equal(s.manifest.meta.legacySource.sha256, beforeSha)
   assert.equal(s.manifest.meta.legacySource.bytes, 3695082)
 
-  const report = JSON.parse(readFileSync(join(base, '..', 'maibuild-a1-report.json'), 'utf8'))
+  const report = JSON.parse(readFileSync(join(base, 'maibuild-a1-report.json'), 'utf8'))
   assert.equal(report.summary.entities, 1583)
   assert.equal(report.mapping.pathToIdDigest, 'sha256:73f3799c713673cc84f760dbc2af5eab18314d25efbf301f51ab9e3ce1f14575')
   assert.equal(report.targetRevision, s.manifest.revision)
@@ -78,7 +78,7 @@ test('legacy mapping preserves source pointers, legacyId, asset references and L
 
 test('import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it', () => {
   const base = venaBase(); const s = loadState(base)
-  const rec = JSON.parse(readFileSync(join(base, '..', 'maibuild-a1-report.json'), 'utf8'))
+  const rec = JSON.parse(readFileSync(join(base, 'maibuild-a1-report.json'), 'utf8'))
   const issue = rec.issues.find((i) => i.kind === 'UNMATCHED_OPENING')
   assert.ok(issue)
   assert.equal(issue.count, 15)

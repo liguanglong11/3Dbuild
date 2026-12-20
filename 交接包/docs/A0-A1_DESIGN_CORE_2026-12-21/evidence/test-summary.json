@@ -1,0 +1,16 @@
+{
+  "schema": "maibuild/a0-a1/test-summary/1",
+  "date": "2026-12-21",
+  "command": "cd mbp && node --test test/*.test.mjs",
+  "tests": 110,
+  "pass": 110,
+  "fail": 0,
+  "newTests": 13,
+  "baselineTests": 97,
+  "newTestFiles": [
+    "mbp/test/20_design_core_a0_contracts.test.mjs",
+    "mbp/test/21_design_core_a1_scenarios.test.mjs"
+  ],
+  "tap": "evidence/tests.tap",
+  "note": "passed final full run; first full run in this worktree had one pre-existing shared legacy report path flake, fixed helper/test path and rerun cleanly."
+}

@@ -1,0 +1,319 @@
+{
+  "schema": "maibuild/design-core/lifecycle-state-machine/1",
+  "generated": "2026-12-21",
+  "source": "A3-4-FR F-01 + A0 F-06 (complete illegal set)",
+  "states": [
+    "DRAFT",
+    "REVIEWED",
+    "IMPLEMENTED",
+    "TESTED",
+    "VALIDATED",
+    "ACTIVE",
+    "DEPRECATED"
+  ],
+  "allowedTransitions": [
+    {
+      "from": "DRAFT",
+      "to": "REVIEWED",
+      "gate": "content_review",
+      "roles": [
+        "REVIEWER",
+        "ADMIN"
+      ],
+      "required": [
+        "evidenceRefs",
+        "reviewRef"
+      ]
+    },
+    {
+      "from": "REVIEWED",
+      "to": "IMPLEMENTED",
+      "gate": "implementation_binding",
+      "roles": [
+        "DESIGNER",
+        "ADMIN"
+      ],
+      "required": [
+        "implementationRef"
+      ]
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "TESTED",
+      "gate": "contract_tests",
+      "roles": [
+        "REVIEWER",
+        "ADMIN"
+      ],
+      "required": [
+        "testRefs"
+      ]
+    },
+    {
+      "from": "TESTED",
+      "to": "VALIDATED",
+      "gate": "independent_validation",
+      "roles": [
+        "REVIEWER",
+        "ADMIN"
+      ],
+      "required": [
+        "validationRef"
+      ]
+    },
+    {
+      "from": "VALIDATED",
+      "to": "ACTIVE",
+      "gate": "activation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "activationRef",
+        "validUntil",
+        "scope"
+      ]
+    },
+    {
+      "from": "DRAFT",
+      "to": "DEPRECATED",
+      "gate": "deprecation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "deprecationRef"
+      ]
+    },
+    {
+      "from": "REVIEWED",
+      "to": "DEPRECATED",
+      "gate": "deprecation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "deprecationRef"
+      ]
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "DEPRECATED",
+      "gate": "deprecation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "deprecationRef"
+      ]
+    },
+    {
+      "from": "TESTED",
+      "to": "DEPRECATED",
+      "gate": "deprecation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "deprecationRef"
+      ]
+    },
+    {
+      "from": "VALIDATED",
+      "to": "DEPRECATED",
+      "gate": "deprecation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "deprecationRef"
+      ]
+    },
+    {
+      "from": "ACTIVE",
+      "to": "DEPRECATED",
+      "gate": "deprecation",
+      "roles": [
+        "APPROVER",
+        "ADMIN"
+      ],
+      "required": [
+        "deprecationRef"
+      ]
+    }
+  ],
+  "illegalTransitions": [
+    {
+      "from": "DRAFT",
+      "to": "DRAFT"
+    },
+    {
+      "from": "DRAFT",
+      "to": "IMPLEMENTED"
+    },
+    {
+      "from": "DRAFT",
+      "to": "TESTED"
+    },
+    {
+      "from": "DRAFT",
+      "to": "VALIDATED"
+    },
+    {
+      "from": "DRAFT",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "DRAFT"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "REVIEWED"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "TESTED"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "VALIDATED"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "DRAFT"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "REVIEWED"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "IMPLEMENTED"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "VALIDATED"
+    },
+    {
+      "from": "IMPLEMENTED",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "TESTED",
+      "to": "DRAFT"
+    },
+    {
+      "from": "TESTED",
+      "to": "REVIEWED"
+    },
+    {
+      "from": "TESTED",
+      "to": "IMPLEMENTED"
+    },
+    {
+      "from": "TESTED",
+      "to": "TESTED"
+    },
+    {
+      "from": "TESTED",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "DRAFT"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "REVIEWED"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "IMPLEMENTED"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "TESTED"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "VALIDATED"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "DRAFT"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "REVIEWED"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "IMPLEMENTED"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "TESTED"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "VALIDATED"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "DRAFT"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "REVIEWED"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "IMPLEMENTED"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "TESTED"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "VALIDATED"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "DEPRECATED",
+      "to": "DEPRECATED"
+    }
+  ],
+  "completeIllegalSetDerivation": "all 7×7 ordered pairs minus allowedTransitions",
+  "counts": {
+    "allowed": 11,
+    "illegal": 38
+  },
+  "rules": [
+    "lifecycleState is the only writable lifecycle authority",
+    "only these transitions are allowed; no implicit/skip/backward/self transitions",
+    "any transition not in allowedTransitions is in illegalTransitions; absence from allowed = reject",
+    "semantic contract change requires new method version starting DRAFT",
+    "failed gate does not change state; record failure evidence",
+    "DEPRECATED is terminal for its version",
+    "legacy implementationState/active never bypasses gates"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "maibuild/a0-a1/scenario-evidence/1",
+  "date": "2026-12-21",
+  "implementation": "controlled Design Core A1; no LLM/external tool",
+  "scenarios": {
+    "A": {
+      "name": "normal execution",
+      "outcome": {
+        "executionStatus": "SUCCEEDED",
+        "evaluationStatus": "PASS",
+        "resultStatus": "FEASIBLE",
+        "errorCode": null,
+        "evidenceStatus": "SUFFICIENT"
+      },
+      "stepStatus": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "evaluationRecord": "PASS",
+      "decisionProvisional": "PROVISIONAL",
+      "decisionApproved": "APPROVED",
+      "objects": {
+        "knowledge": 1,
+        "methods": 1,
+        "intents": 1,
+        "executions": 1,
+        "evaluations": 1,
+        "evaluationRecords": 1,
+        "evidence": 6,
+        "decisions": 2,
+        "revisions": 18
+      }
+    },
+    "H": {
+      "trace": {
+        "decision": "dec_500a9a0a7c429211",
+        "execution": "dx_13faee2d4e55afaa",
+        "method": "dm.area_range_feasibility.v1",
+        "methodVersion": "1.0.0",
+        "intent": "di_437e444b552b7bf5",
+        "inputTotalAreaM2": 100,
+        "evaluationRecordCount": 1,
+        "evidenceRecordCount": 2,
+        "hasInputEvidence": true
+      }
+    },
+    "B": {
+      "draftBlocked": {
+        "executionStatus": "BLOCKED",
+        "evaluationStatus": "NOT_VERIFIED",
+        "resultStatus": "UNDETERMINED",
+        "errorCode": "E_METHOD_NOT_ACTIVE",
+        "evidenceStatus": "INSUFFICIENT"
+      },
+      "methodStateAfter": "DRAFT",
+      "stepResults": 0,
+      "evaluationRecords": 0,
+      "blockEvidence": true
+    },
+    "C": {
+      "outcome": {
+        "executionStatus": "SUCCEEDED",
+        "evaluationStatus": "FAIL",
+        "resultStatus": "INFEASIBLE",
+        "errorCode": "E_DESIGN_INFEASIBLE",
+        "evidenceStatus": "SUFFICIENT"
+      },
+      "normalExecutionSucceeded": true,
+      "evaluationRecord": {
+        "evaluationStatus": "FAIL",
+        "resultStatus": "INFEASIBLE",
+        "errorCode": "E_DESIGN_INFEASIBLE",
+        "evidenceStatus": "SUFFICIENT"
+      }
+    },
+    "D": {
+      "missingInput": {
+        "executionStatus": "WAITING_INPUT",
+        "evaluationStatus": "NOT_VERIFIED",
+        "resultStatus": "UNDETERMINED",
+        "errorCode": "E_INPUT_INCOMPLETE",
+        "evidenceStatus": "INSUFFICIENT"
+      },
+      "invalidInput": {
+        "executionStatus": "BLOCKED",
+        "evaluationStatus": "NOT_VERIFIED",
+        "resultStatus": "UNDETERMINED",
+        "errorCode": "E_INPUT_INVALID",
+        "evidenceStatus": "INSUFFICIENT"
+      },
+      "cancelled": {
+        "executionStatus": "CANCELLED",
+        "evaluationStatus": "NOT_VERIFIED",
+        "resultStatus": "UNDETERMINED",
+        "errorCode": "E_CANCELLED",
+        "evidenceStatus": "INSUFFICIENT"
+      },
+      "injectedFailureNote": "tool unavailable/crash/timeout are covered by automated test Scenario D using test-only capabilities; see tests.tap and 21_design_core_a1_scenarios.test.mjs"
+    },
+    "E": {
+      "missingEvidence": {
+        "executionStatus": "SUCCEEDED",
+        "evaluationStatus": "NOT_VERIFIED",
+        "resultStatus": "UNDETERMINED",
+        "errorCode": "E_EVIDENCE_REQUIRED",
+        "evidenceStatus": "INSUFFICIENT"
+      },
+      "assumption": {
+        "executionStatus": "SUCCEEDED",
+        "evaluationStatus": "ASSUMPTION_BASED",
+        "resultStatus": "FEASIBLE_CONDITIONAL",
+        "errorCode": null,
+        "evidenceStatus": "PROVISIONAL"
+      },
+      "missingEvidenceEvaluationRecord": "NOT_VERIFIED"
+    },
+    "F": {
+      "versionBefore": 1,
+      "versionAfterRevise": 2,
+      "rev1Result": "FEASIBLE",
+      "rev2Result": "INFEASIBLE",
+      "rollbackRestoredTarget": true,
+      "newCurrentRevision": "rev_ad91dd688d8f8473",
+      "revertOf": "rev_b8838c1031d59bfe",
+      "versionAfterRollback": 1,
+      "oldSecondExecutionAbsent": true,
+      "historyStillContainsSecondRev": true
+    },
+    "G": {
+      "viewerPermission": "E_PERMISSION",
+      "duplicateReplay": true,
+      "sameExecution": true,
+      "sameKeyDifferentRequest": "E_IDEMPOTENCY_CONFLICT",
+      "staleBase": "E_REVISION_STALE",
+      "historyDoesNotMoveOnReplay": true
+    }
+  }
+}

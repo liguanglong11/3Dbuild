@@ -12,7 +12,7 @@ let base = null
 export function venaBase() {
   if (!base) {
     base = mkdtempSync(join(tmpdir(), 'mbp-a1-base-'))
-    importLegacyVena({ specPath: LEGACY, outDir: base, reportPath: join(base, '..', 'maibuild-a1-report.json') })
+    importLegacyVena({ specPath: LEGACY, outDir: base, reportPath: join(base, 'maibuild-a1-report.json') })
   }
   return base
 }

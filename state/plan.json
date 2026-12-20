@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 16,
-  "updated_at": "2026-12-20T20:57:45.862474Z",
+  "revision": 17,
+  "updated_at": "2026-12-20T21:24:19.492878Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -103,6 +103,11 @@
       "id": "A3-4-FR",
       "title": "A3-4-FR · Findings Resolution（2026-12-21，仅文档/契约修正）",
       "detail": "F-01 DesignMethod生命周期统一、F-02执行/评价五字段状态、F-03 AC-01面积模型；同步所有受影响文档/Schema/Registry/评估/路线/决策；原始findings保留未closed/accepted。"
+    },
+    {
+      "id": "A0-A1",
+      "title": "A0+A1 · Design Core Architecture Freeze & Foundation Implementation（2026-12-21，已授权实现）",
+      "detail": "A0冻结9对象、生命周期、F-06完整非法集合、五字段状态、证据/评价/决策/版本与Agent边界；A1实际实现Registry/Runner/Evidence/Evaluation/Decision/Version+rollback，并通过场景A–H与110/110测试。"
     }
   ],
   "milestones": [
@@ -210,6 +215,11 @@
       "id": "AM3-4-FR",
       "title": "AM3-4-FR · A3-4 findings修正交付（待独立复审）",
       "phase": "A3-4-FR"
+    },
+    {
+      "id": "AM-A0A1",
+      "title": "AM-A0A1 · Design Core A0+A1 基础闭环验收",
+      "phase": "A0-A1"
     }
   ],
   "tasks": [
@@ -1386,6 +1396,108 @@
         "A3-4-FR-5"
       ],
       "acceptance": "only docs/state/evidence；plan16/current30→31；round05 delivery；H-17；保留findings pending；无代码/合并/生产/数据改动。",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-0",
+      "title": "A0+A1-0 · 基线/范围取证",
+      "milestone": "AM-A0A1",
+      "depends_on": [],
+      "acceptance": "main0397dff；既有97测试；A3-4/FR契约；仅授权A0+A1；不改生产数据。",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-1",
+      "title": "A0+A1-1 · A0架构冻结（9对象等）",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-0"
+      ],
+      "acceptance": "A0 freeze: nine objects, lifecycles, F-02 five fields, Evidence/Eval/Decision/Version, Agent boundaries, scope vs deferred。",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-2",
+      "title": "A0+A1-2 · F-06 完整非法转换集合",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-1"
+      ],
+      "acceptance": "canonical JSON states7 allowed11 illegal38 exact complement; frozen doc copy byte-identical; tests compare exact pairs.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-3",
+      "title": "A0+A1-3 · A1 Registry与生命周期",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-1",
+        "A0-A1-2"
+      ],
+      "acceptance": "DesignMethod register/get/version/lifecycle gate/eligibility; DRAFT/REVIEWED blocked; 10 seed not applicable.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-4",
+      "title": "A0+A1-4 · A1 Runner与内置方法",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-3"
+      ],
+      "acceptance": "real deterministic area_range_feasibility method with 3 capabilities; step runner; timeout/error/missing/unavailable/cancel distinction.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-5",
+      "title": "A0+A1-5 · Evidence/Evaluation/Decision",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-4"
+      ],
+      "acceptance": "Evidence records/hash, EvaluationPlan+EvaluationRecord, PROVISIONAL→APPROVED by independent approver, traceDecision.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-6",
+      "title": "A0+A1-6 · Version/Revision/rollback",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-5"
+      ],
+      "acceptance": "atomic store/snapshot/stateHash/history/linkedRecords; stale rejection; revise intent; exact rollback new revision; idempotency ledger.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-7",
+      "title": "A0+A1-7 · 自动化测试/场景A–H",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-3",
+        "A0-A1-4",
+        "A0-A1-5",
+        "A0-A1-6"
+      ],
+      "acceptance": "13 new tests (5 A0+8 integration), full110/110; scenario evidence; existing test helper path race fixed.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-8",
+      "title": "A0+A1-8 · 自审/限制/交付",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-7"
+      ],
+      "acceptance": "A0/A1 docs/evidence; SELF_REVIEW_PASS batch only; no next stage started; known limitations recorded.",
+      "status": "planned"
+    },
+    {
+      "id": "A0-A1-9",
+      "title": "A0+A1-9 · Workbench新round交付",
+      "milestone": "AM-A0A1",
+      "depends_on": [
+        "A0-A1-8"
+      ],
+      "acceptance": "new round fixed commit; docs/tests/evidence; no AC01/AR01/A4.",
       "status": "planned"
     }
   ]

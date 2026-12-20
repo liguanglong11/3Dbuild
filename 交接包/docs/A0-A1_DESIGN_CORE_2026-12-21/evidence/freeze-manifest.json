@@ -1,0 +1,71 @@
+{
+  "schema": "maibuild/a0-a1/freeze-manifest/1",
+  "baseMain": "0397dffb3c434752b39d6c04fd1f7aa8b98414e6",
+  "lifecycleContract": {
+    "stateMachineSha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba",
+    "docFrozenSha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba",
+    "byteIdentical": true,
+    "states": 7,
+    "allowed": 11,
+    "illegal": 38,
+    "illegalDerivation": "all 7x7 minus allowed; exact complement"
+  },
+  "files": [
+    {
+      "path": "mbp/design-core/core.mjs",
+      "sha256": "24645c3e6023fe2d6f346c7e2289bbea84edc4aa14c22e489bda16b599a14b16",
+      "bytes": 45491
+    },
+    {
+      "path": "mbp/design-core/builtins.mjs",
+      "sha256": "48579f7d0fc35bf6f38e602eaac9d8fac2c416a046e4ce68ec6af1640e45e610",
+      "bytes": 7347
+    },
+    {
+      "path": "mbp/design-core/utils.mjs",
+      "sha256": "aa091f11c36338a84f03c15d06e832337536c2eac452f0f08a3a60d571e0c215",
+      "bytes": 5069
+    },
+    {
+      "path": "mbp/design-core/errors.mjs",
+      "sha256": "ece6d90baefdce2f35d01c5161c416c64bc9f072734fdc577846eceecd2446bd",
+      "bytes": 346
+    },
+    {
+      "path": "mbp/design-core/index.mjs",
+      "sha256": "77bc3cfd2c15cc86f29fcffb8b15fe3caaac812be3cae69312e2ed78feeb846c",
+      "bytes": 266
+    },
+    {
+      "path": "mbp/design-core/contracts/lifecycle-state-machine.json",
+      "sha256": "3406f522eccdf7584c3e789d65f87727791da26be09d47640595d5d0fbba4eba",
+      "bytes": 5703
+    },
+    {
+      "path": "mbp/test/20_design_core_a0_contracts.test.mjs",
+      "sha256": "393111f060745622b72899c65374fbeff868fd690ad425f1e9cacbdab4c074ad",
+      "bytes": 6242
+    },
+    {
+      "path": "mbp/test/21_design_core_a1_scenarios.test.mjs",
+      "sha256": "7137f26383a15b43556359656eeecdbe28e1025ab57a0ecf359016640633462b",
+      "bytes": 23411
+    },
+    {
+      "path": "mbp/test/design-core-helpers.mjs",
+      "sha256": "489a01f5c0d7535aefd037b6e1f2c692c19cf3b33ca07b4273c86a502043394a",
+      "bytes": 4472
+    },
+    {
+      "path": "mbp/test/helpers.mjs",
+      "sha256": "0689a7bb30e22d30f019e657b491a6dbfd6e3b8f3ef5612010c44ef5acaa7f92",
+      "bytes": 930
+    },
+    {
+      "path": "mbp/test/03_legacy_adapter.test.mjs",
+      "sha256": "fd7c6d05214d0c57d7ec41c28a4f4bffac96d5c2f958f07655cbdc9bc96de416",
+      "bytes": 4473
+    }
+  ],
+  "generated": "2026-12-21"
+}
