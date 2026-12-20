@@ -1,0 +1,1 @@
+30 gaps: VERIFIED4/PARTIALLY_VERIFIED6/UNVERIFIED4/MISSING16. VERIFIED is data-integrity not field measurement. Missing: survey, structure, MEP, fire/accessibility, door positions, actual budgets/rates, ops, physical state of old props.

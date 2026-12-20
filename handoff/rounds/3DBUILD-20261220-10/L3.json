@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-10",
+  "project_id": "3dbuild",
+  "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+  "base_commit": "6905c436e0bc871bb26b5e73f408356c4ae3573f",
+  "generated_at": "2026-12-20T15:49:04.581Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 6905c436e0bc871bb26b5e73f408356c4ae3573f..a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/diff.patch",
+      "bytes": 162832,
+      "lines": 2768,
+      "sha256": "07e6d8827f7c86ab5a997877e138f2e574428c11a3be566c11ad3ba4b61c316f"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/git-log.txt",
+      "bytes": 116,
+      "lines": 1,
+      "sha256": "23d63c4c10c8c18e377182bd120671c7184c2bb87191071fd1625b1cb04f1ad1"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 19988,
+      "lines": 391,
+      "sha256": "ec21257f195dca1eccd5bd97eea475c6bf85741656c477e5a9687bbecb6d332a"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 7594,
+      "lines": 22,
+      "sha256": "08b1dc90c8440b22b9964eb07f4e46ff31233b25d6af74d59df74110c09861de"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 31040,
+      "lines": 822,
+      "sha256": "5f050c596058d677d85eb16f97b3df07eaab4d3cb12bb933a359b69713b2e1d6"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md",
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 3582,
+      "lines": 24,
+      "sha256": "089f3c0ad6e95e3c5487a395f25e70db0a338b023fa2c904d44e43ef9c703b27"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md",
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 7532,
+      "lines": 26,
+      "sha256": "670339d1622840d678731a6bc7c6f0e59009f6b6ac289e1a975f6ae1662e1985"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 22617,
+      "lines": 200,
+      "sha256": "4a104eef9098c209d0596d89cb009d45d0d098dc9f0a08029a9a982e84393847"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md",
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 1389,
+      "lines": 17,
+      "sha256": "b9d1e72e7f5df61ca4cd599b0f2b6831c68309fdc1bff3f96044135e77eb0507"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md",
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 12583,
+      "lines": 75,
+      "sha256": "439f89efe1a2a0473492e62bcacd9404d0e3d65d214f50748fa76a153e553866"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md",
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 8404,
+      "lines": 48,
+      "sha256": "577b5538f71ce88738393736d87072bc0c9fc6a4de8efea19dd557731bee47c1"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/README.md",
+      "path": "交接包/docs/A3-2_2026-12-20/README.md",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 1910,
+      "lines": 27,
+      "sha256": "b1258ba48caead15652b1900b60d5513d297261a113438a75c40bc31ef2bdfad"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 22164,
+      "lines": 495,
+      "sha256": "bb22e35c5cf4ecbbae6499e45edfdf93918a91ec9e60ea93340356f28cb111ac"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 7660,
+      "lines": 263,
+      "sha256": "732cb86188e278fe9f2bc1111be37e1e5a6fc683991439b8fd849fb7297df937"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 11030,
+      "lines": 176,
+      "sha256": "a16c2ac1342e3073e34e4fea15c7cec2d0460c91ecfeda4752fd30405c03d751"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 22394,
+      "lines": 574,
+      "sha256": "8c7c18ea319c0b438e9b2d00414666c8de142b5192f3babb166450b33e0d66e8"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 3662,
+      "lines": 106,
+      "sha256": "2c6171dbe6dfe20cc77d429eeb06a4f756579eecc7a90c24fd98ded16cfa6388"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/self-review.json",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/self-review.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 3662,
+      "lines": 116,
+      "sha256": "553029bf2e4fd1f60c9914fb42828050d123f9857eda400b32654ac912029d01"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json",
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json",
+      "commit": "a32ac83bfa0047bae0c7ff4066db26a83236cb8b",
+      "bytes": 11491,
+      "lines": 292,
+      "sha256": "14edb594fdb46c2a92134823b1efe2859b8e2f4d90d75453598f411bb88b2c87"
+    },
+    {
+      "id": "EV-020",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/checks.txt",
+      "bytes": 636,
+      "lines": 1,
+      "sha256": "ca83340d277d21262f38fa0b0581e9277bc1aad9a81764cc20ce7c79cebcc344"
+    },
+    {
+      "id": "A32-EV-REQ",
+      "kind": "note",
+      "title": "A3-2 requirements status counts",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/A32-EV-REQ.txt",
+      "bytes": 293,
+      "lines": 1,
+      "sha256": "b3c734e1867d60cfe1844d996ea7547785b2f9c9f3e3c1e63a46e5d961adcf73",
+      "note": ""
+    },
+    {
+      "id": "A32-EV-GAPS",
+      "kind": "note",
+      "title": "A3-2 site data gaps",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/A32-EV-GAPS.txt",
+      "bytes": 236,
+      "lines": 1,
+      "sha256": "0f767fb6217f817c6c91541dba7caed2570ff1cfe7ac6611bd1a31750622f3e3",
+      "note": ""
+    },
+    {
+      "id": "A32-EV-AB",
+      "kind": "note",
+      "title": "A3-2 A/B fit (read-only, no winner)",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/A32-EV-AB.txt",
+      "bytes": 267,
+      "lines": 1,
+      "sha256": "7302d584452c6f69f0f50e4df1d579c0cc8ccddf14d051eda41b688ae525c23a",
+      "note": ""
+    },
+    {
+      "id": "A32-EV-AC",
+      "kind": "note",
+      "title": "A3-2-T1 next-stage AI design acceptance",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/A32-EV-AC.txt",
+      "bytes": 316,
+      "lines": 1,
+      "sha256": "7a9340f8a511087b48babe64bae1d69ac6ec4cea540f1fef7c75a9959e684182",
+      "note": ""
+    },
+    {
+      "id": "A32-EV-SELF",
+      "kind": "note",
+      "title": "A3-2 self-review",
+      "file": "handoff/rounds/3DBUILD-20261220-10/evidence/A32-EV-SELF.txt",
+      "bytes": 192,
+      "lines": 1,
+      "sha256": "7ce713559f71030491b169dae4cb96284d04d11c5da1d54505fa33202b47b307",
+      "note": ""
+    }
+  ]
+}

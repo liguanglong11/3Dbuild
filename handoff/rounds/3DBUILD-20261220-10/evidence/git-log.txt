@@ -1,0 +1,1 @@
+a32ac83 docs(a3-2): design requirements & site data assessment — 61 requirements, 30 gaps, A/B fit, AI acceptance
