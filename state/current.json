@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 32,
+  "revision": 33,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-20T21:24:19.492878Z",
+  "updated_at": "2026-12-20T21:30:43.930Z",
   "project_id": "3dbuild",
   "current_phase": "A0-A1",
   "current_milestone": "AM-A0A1",
@@ -585,7 +585,7 @@
       "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/README.md"
     ]
   },
-  "technical_state": "2026-12-21 A3-4-FR Findings Resolution 交付 round 3DBUILD-20261221-05，main fixed b27eebdb9a、publication cdb50b55e6，215/215 verified，HARNESS_REPORTED；SELF_REVIEW_PASS（文档/契约自审）且原findings状态HARNESS_RESOLUTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW（未关闭）。F-01: lifecycleState唯一权威7态含TESTED；旧implementationState/active退役；10 seed DRAFT。F-02:五字段11情形，正常无解SUCCEEDED+FAIL+INFEASIBLE；超时/缺输入/工具异常NOT_VERIFIED不误设计FAIL。F-03: gross264.96→usable252→net249.48；六范围198–300原值保留；sum249.48±.01；不要求allmax300；tolerance/overlap/unknown。27/27 consistency。无代码/生产/旧数据改动；未授权A0/A1。 | A0+A1 DESIGN CORE (2026-12-21): new mbp/design-core implementation (core, builtins, utils, errors, lifecycle-state-machine canonical). 9 core objects persist; lifecycleState single authority 7-state; F-06 complete allowed11/illegal38 exact; F-02 five fields; 3 deterministic builtin capabilities + area_range_feasibility method; atomic revisions/rollback/idempotency/roles; 13 new tests+97 existing=110/110; scenarios A-H pass. Controlled foundation only: no LLM/external tool/geometry/real data; no AC-01/AR-01; no production.",
+  "technical_state": "2026-12-21 A0+A1 Design Core Foundation 交付 round 3DBUILD-20261221-06，fixed 87edf32a、publication eeba64f2、229/229 verified、HARNESS_REPORTED；SELF_REVIEW_PASS（控制范围）。新 mbp/design-core: 9对象持久化、lifecycleState唯一7态、F-06 exact allowed11/illegal38、F-02五字段、3 builtin deterministic capabilities + real area_range_feasibility method、Runner/Evidence/Evaluation/Decision/atomic revisions+rollback/idempotency/roles。13新测试+97旧=110/110；场景A–H通过；无LLM/外部tool/真实数据/几何/A C-01。等待Human验收。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -683,14 +683,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "A0+A1 已实现并自审，等待 ChatGPT/Human 最终验收。不得自动启动 AC-01/AR-01/A4 或后续阶段；下一步由 Human 明确新授权。",
+  "next_action": "A0+A1 已实现并自审，当前 main publication eeba64f2（round 3DBUILD-20261221-06）已 HARNESS_REPORTED，等待 ChatGPT 独立评估与 Human 最终验收。验收前不得自动启动 AC-01、AR-01、A4、A2 或后续阶段。",
   "last_change": {
-    "at": "2026-12-20T21:24:19.492878Z",
+    "at": "2026-12-20T21:30:43.930Z",
     "by": "agent",
-    "source": "A0+A1 Design Core implementation and self-review; authorized by Human; ready for final acceptance",
+    "source": "workbench_handoff_publish 3DBUILD-20261221-06 @ eeba64f2; 229/229 handoff files verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/A0_A1_DESIGN_CORE_REPORT.md",
-      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/evidence/tests.tap"
+      "state/rounds/3DBUILD-20261221-06.json",
+      "handoff/rounds/3DBUILD-20261221-06/publication.json",
+      "交接包/docs/A0-A1_DESIGN_CORE_2026-12-21/A0_A1_DESIGN_CORE_REPORT.md"
     ]
   }
 }
