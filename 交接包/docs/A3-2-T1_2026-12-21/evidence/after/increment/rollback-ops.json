@@ -1,0 +1,22 @@
+[
+  {
+    "op": "entity.delete",
+    "id": "a32t1.prop.A.inc.1000",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "a32t1.prop.A.inc.1001",
+    "cascade": true
+  },
+  {
+    "op": "entity.update",
+    "id": "a32t1.meta.A",
+    "set": {
+      "name": "A3-2-T1 blind design A",
+      "attrs.optionId": "A",
+      "attrs.title": "A｜溪畔雨林客厅 · 南厅轻食文创 + 北厅整间手作工坊",
+      "attrs.baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2"
+    }
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "schema": "a3-2-t1-quantity-cost/1",
+  "currency": "CNY",
+  "basis": "counts from the evaluated state × original asset_registry static unit price table; not quotes",
+  "totalProps": 48,
+  "items": [
+    {
+      "type": "吧椅",
+      "quantity": 2,
+      "unitLow": 400,
+      "unitHigh": 900,
+      "low": 800,
+      "high": 1800
+    },
+    {
+      "type": "橱柜",
+      "quantity": 1,
+      "unitLow": 1000,
+      "unitHigh": 2500,
+      "low": 1000,
+      "high": 2500
+    },
+    {
+      "type": "花箱",
+      "quantity": 1,
+      "unitLow": 300,
+      "unitHigh": 900,
+      "low": 300,
+      "high": 900
+    },
+    {
+      "type": "书架",
+      "quantity": 4,
+      "unitLow": 800,
+      "unitHigh": 2000,
+      "low": 3200,
+      "high": 8000
+    },
+    {
+      "type": "仙人掌盆栽",
+      "quantity": 5,
+      "unitLow": 100,
+      "unitHigh": 400,
+      "low": 500,
+      "high": 2000
+    },
+    {
+      "type": "椅子",
+      "quantity": 20,
+      "unitLow": 300,
+      "unitHigh": 800,
+      "low": 6000,
+      "high": 16000
+    },
+    {
+      "type": "展示柜",
+      "quantity": 3,
+      "unitLow": 2500,
+      "unitHigh": 6000,
+      "low": 7500,
+      "high": 18000
+    },
+    {
+      "type": "长椅",
+      "quantity": 2,
+      "unitLow": 600,
+      "unitHigh": 1500,
+      "low": 1200,
+      "high": 3000
+    },
+    {
+      "type": "桌子",
+      "quantity": 7,
+      "unitLow": 1200,
+      "unitHigh": 3000,
+      "low": 8400,
+      "high": 21000
+    }
+  ],
+  "unpriced": [
+    {
+      "type": "边几",
+      "quantity": 1
+    },
+    {
+      "type": "落地灯",
+      "quantity": 2
+    }
+  ],
+  "totalLow": 28900,
+  "totalHigh": 73200,
+  "excluded": [
+    "设计",
+    "运输",
+    "安装",
+    "税",
+    "照明",
+    "布艺",
+    "施工",
+    "养护",
+    "设备机电"
+  ],
+  "budgetCompliance": "UNKNOWN (budget B not supplied)"
+}

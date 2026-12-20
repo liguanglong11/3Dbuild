@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 11,
-  "updated_at": "2026-12-20T15:48:02.265814Z",
+  "revision": 12,
+  "updated_at": "2026-12-20T17:26:49.516373Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -78,6 +78,11 @@
       "id": "A3-2",
       "title": "A3-2 · Design Requirements & Site Data Assessment（2026-12-20，assessment only）",
       "detail": "只评估：真实需求台账（四状态）与现场数据缺口（四级）、只读 A/B 需求符合性、下一阶段 AI 设计能力验收方案；不改 A/B/旧JSON/门墙/469dirty；不开发。"
+    },
+    {
+      "id": "A3-2-T1",
+      "title": "A3-2-T1 · AI 自主设计、工具发现与产品进化实验（2026-12-21，独立 Round）",
+      "detail": "盲测基线→工具缺口→外部研究→隔离实验升级→同题复测→前后评分；只在隔离分支提交实验代码；不合并主线/不生产部署/不改旧数据。Round 自审SELF_REVIEW_PASS，设计能力84.5/100<85，未通过。"
     }
   ],
   "milestones": [
@@ -160,6 +165,11 @@
       "id": "AM3-2",
       "title": "AM3-2 · A3-2 需求与现场数据评估验收（assessment only）",
       "phase": "A3-2"
+    },
+    {
+      "id": "AM3-2T1",
+      "title": "AM3-2T1 · A3-2-T1 自主设计/工具进化实验自审",
+      "phase": "A3-2-T1"
     }
   ],
   "tasks": [
@@ -289,7 +299,8 @@
       "milestone": "M5",
       "status": "deferred",
       "superseded_by": "A5",
-      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表",
+      "acceptance": ""
     },
     {
       "id": "P4-2",
@@ -297,7 +308,8 @@
       "milestone": "M5",
       "status": "deferred",
       "superseded_by": "A5",
-      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表"
+      "note": "旧计划（2026-12-20-01）历史：被 A5 的新路线取代，不删除。见 08_ROADMAP.md 映射表",
+      "acceptance": ""
     },
     {
       "id": "A0-1",
@@ -816,6 +828,84 @@
         "A3-2-5"
       ],
       "acceptance": "新唯一 assessment round；plan/current；fixed/publication；未设review/accepted；等待ChatGPT/Human。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-0",
+      "title": "A3-2-T1-0 · 盲测协议/输入隔离/基线冻结",
+      "milestone": "AM3-2T1",
+      "depends_on": [],
+      "acceptance": "独立子agent只读干净输入（无A3-1S答案）；baseline v1.1（tag 8d1820b）冻结；cost omission缺陷及修正。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-1",
+      "title": "A3-2-T1-1 · 首次独立设计基线",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-0"
+      ],
+      "acceptance": "blind-designer 独立给 A/B + A-v2；20 checks；A 11/0/2/7、B 11/0/2/7；0结构错误；基线分数75/100 not pass。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-2",
+      "title": "A3-2-T1-2 · 工具缺口与根因",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-1"
+      ],
+      "acceptance": "10 gaps分类8类：无API/通用compile、无layout solver、无增量lineage、检查报告、可视化、外部依赖、现场数据、测试缺陷、性能回归。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-3",
+      "title": "A3-2-T1-3 · 外部工具/替代路线研究",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-2"
+      ],
+      "acceptance": "CP-SAT/Shapely/Blender/IfcOpenShell/Manifold官方资料+本地可用性；不接内核；推荐CP-SAT下步实验。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-4",
+      "title": "A3-2-T1-4 · 隔离分支实验升级",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-2"
+      ],
+      "acceptance": "bridge增量/回滚+quantityCost+4tests（隔离分支）；A→A-v2 7ops vs 181全编，0错误，rollback exact；仅实验branch不merge。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-5",
+      "title": "A3-2-T1-5 · 同题复测",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-4"
+      ],
+      "acceptance": "新盲测上下文、同brief/输入/evaluator；retest A/B/A-v2；A11/0/2/7、B10/0/3/7、A-v2 11/0/2/7；费用 official table; 3NV B；2D preview.",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-6",
+      "title": "A3-2-T1-6 · 前后评分/回归/产品优先级",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-5"
+      ],
+      "acceptance": "baseline75→84.5(+9.5) 仍<85；迭代7→14；新缺陷/回归（检查状态、性能、unpriced、NV）；next priority layout/检查报告。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-T1-7",
+      "title": "A3-2-T1-7 · 最终报告/主line交付/Workbench round",
+      "milestone": "AM3-2T1",
+      "depends_on": [
+        "A3-2-T1-6"
+      ],
+      "acceptance": "主line仅报告+证据；分支代码120a756e；未改生产/旧数据；Round 3DBUILD-20261221-01; self review pass/design gate not pass; wait ChatGPT/Human.",
       "status": "planned"
     }
   ]

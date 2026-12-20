@@ -1,0 +1,61 @@
+{
+  "schema": "a3-2-t1-rubric/1",
+  "reference": "User-provided weights; thresholds authored by Harness evaluation rubric before upgrade.",
+  "principles": [
+    "Score only demonstrated capability; untested is not PASS",
+    "Do not reward screenshots or code volume",
+    "Minimum per capability required plus total 85"
+  ],
+  "criteria": [
+    {
+      "id": "requirements",
+      "name": "需求理解",
+      "weight": 10,
+      "min": 8
+    },
+    {
+      "id": "space_model",
+      "name": "空间约束建模",
+      "weight": 15,
+      "min": 12
+    },
+    {
+      "id": "multiple_options",
+      "name": "多方案生成",
+      "weight": 10,
+      "min": 8
+    },
+    {
+      "id": "furniture_layout",
+      "name": "家具和设备布置",
+      "weight": 10,
+      "min": 8
+    },
+    {
+      "id": "professional_checks",
+      "name": "专业约束检查",
+      "weight": 20,
+      "min": 16
+    },
+    {
+      "id": "visualization",
+      "name": "可视化",
+      "weight": 10,
+      "min": 6
+    },
+    {
+      "id": "quantity_cost",
+      "name": "工程量和成本",
+      "weight": 10,
+      "min": 7
+    },
+    {
+      "id": "iteration_trace",
+      "name": "修改迭代和版本追溯",
+      "weight": 15,
+      "min": 12
+    }
+  ],
+  "total_pass": 85,
+  "status": "PROPOSED_TEST_EVALUATION_RUBRIC; not Human-confirmed; ChatGPT may revise"
+}

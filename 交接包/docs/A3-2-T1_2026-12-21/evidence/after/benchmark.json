@@ -1,0 +1,36 @@
+{
+  "schema": "a3-2-t1-benchmark/1",
+  "sameProcessAfterBaseLoad": true,
+  "runs": 7,
+  "full_rebuild_A_v2": {
+    "ops": 181,
+    "median_ms": 54.58,
+    "runs_ms": [
+      143.13,
+      116.86,
+      69.08,
+      54.37,
+      54.58,
+      54.51,
+      54.34
+    ]
+  },
+  "incremental_A_to_A_v2": {
+    "ops": 7,
+    "median_ms": 96.92,
+    "runs_ms": [
+      187.54,
+      123.46,
+      96.92,
+      96.38,
+      98.7,
+      94.53,
+      96.83
+    ]
+  },
+  "sharedChecks": "bridge path runs validateDesignProject.applyOps; same 20 checks; 0 errors",
+  "notes": [
+    "full rebuild includes building programs/constraints/zones and 38 props from base; incremental only applies two prop creates + meta lineage update",
+    "incremental 7 ops vs full 181 ops; benchmark wall-clock local machine, not a production latency SLA"
+  ]
+}

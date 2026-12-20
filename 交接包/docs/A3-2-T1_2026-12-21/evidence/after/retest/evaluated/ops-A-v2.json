@@ -1,0 +1,2428 @@
+[
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.0",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.1",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.10",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.11",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.12",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.13",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.14",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.15",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.16",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.2",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.3",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.4",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.5",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.6",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.7",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.8",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.0.9",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.1.0",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.1.1",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.1.2",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.1.3",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.1.4",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.0",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.1",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.10",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.11",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.12",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.13",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.14",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.15",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.16",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.2",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.3",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.4",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.5",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.6",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.7",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.8",
+    "cascade": true
+  },
+  {
+    "op": "entity.delete",
+    "id": "vena.prop.B1.0.2.9",
+    "cascade": true
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.meta.A-v2",
+      "type": "design_meta",
+      "name": "A3-2-T1 blind design A-v2",
+      "attrs": {
+        "schema": "a3-1s/1",
+        "scenarioId": "B1-1F-a3-2-t1-blind",
+        "optionId": "A-v2",
+        "title": "雨林种子站 · Seed & Sip v2（10 工位）",
+        "floorId": "vena.level.B1.0",
+        "entranceOpeningId": "vena.opening.0067",
+        "sourceProjectId": "vena-a1",
+        "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+        "author": "agent:deepseek-harness-a3-2-t1-blind",
+        "status": "concept-proposal",
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "humanConfirmed": false,
+        "requirementAuthority": "A3-2-T1 blind test brief (test-only; not a real project decision)",
+        "requiredProgramKeys": [
+          "experience",
+          "lightfood",
+          "retail",
+          "welcome",
+          "circulation"
+        ],
+        "accessProgramKeys": [
+          "experience",
+          "lightfood",
+          "retail"
+        ],
+        "assumptions": [
+          {
+            "id": "T1-A1",
+            "statement": "A3-2-T1 blind test: all numeric/business values are PROPOSED_TEST_ASSUMPTION; no field measurement; budget B not supplied."
+          }
+        ]
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind design output; current MBP design schema",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.program.experience.A-v2",
+      "type": "program_requirement",
+      "name": "亲子自然体验",
+      "attrs": {
+        "programKey": "experience",
+        "label": "亲子自然体验",
+        "category": "experience",
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "humanConfirmed": false,
+        "requirementAuthority": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "areaRequirement": {
+          "min_m2": 34,
+          "target_m2": 45,
+          "max_m2": 60,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "capacityRequirement": {
+          "metric": "workstations",
+          "min": 8,
+          "unit": "seat",
+          "counting": "each 椅子 in an experience zone = 1 workstation",
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "must": [
+          "accessible from main entrance",
+          "8 work stations"
+        ],
+        "mustNot": [
+          "change exterior envelope or structural walls",
+          "claim building-code compliance"
+        ],
+        "source": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "confidence": "low",
+        "assumptionStatus": "ASSUMPTION_BASED",
+        "mustIsProposed": true
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind test brief",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.program.lightfood.A-v2",
+      "type": "program_requirement",
+      "name": "轻食",
+      "attrs": {
+        "programKey": "lightfood",
+        "label": "轻食",
+        "category": "lightfood",
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "humanConfirmed": false,
+        "requirementAuthority": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "areaRequirement": {
+          "min_m2": 25,
+          "target_m2": 31,
+          "max_m2": 40,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "capacityRequirement": {
+          "metric": "seats",
+          "min": 12,
+          "unit": "seat",
+          "counting": "seat-equivalent: 椅子/吧椅/扶手椅/凳子=1; 长椅/沙发=2",
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "must": [
+          "accessible in the circulation design",
+          "12 seats"
+        ],
+        "mustNot": [
+          "change exterior envelope or structural walls",
+          "claim building-code compliance"
+        ],
+        "source": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "confidence": "low",
+        "assumptionStatus": "ASSUMPTION_BASED",
+        "mustIsProposed": true
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind test brief",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.program.retail.A-v2",
+      "type": "program_requirement",
+      "name": "文创零售",
+      "attrs": {
+        "programKey": "retail",
+        "label": "文创零售",
+        "category": "retail",
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "humanConfirmed": false,
+        "requirementAuthority": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "areaRequirement": {
+          "min_m2": 12,
+          "target_m2": 20,
+          "max_m2": 30,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "capacityRequirement": {
+          "metric": "display_frontage_m",
+          "min": 8,
+          "unit": "m",
+          "counting": "sum 宽 of 展示柜 and 书架 in retail zones",
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "must": [
+          "display frontage >= 8m"
+        ],
+        "mustNot": [
+          "change exterior envelope or structural walls",
+          "claim building-code compliance"
+        ],
+        "source": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "confidence": "low",
+        "assumptionStatus": "ASSUMPTION_BASED",
+        "mustIsProposed": true
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind test brief",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.program.welcome.A-v2",
+      "type": "program_requirement",
+      "name": "入口接待/导览/等候",
+      "attrs": {
+        "programKey": "welcome",
+        "label": "入口接待/导览/等候",
+        "category": "welcome",
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "humanConfirmed": false,
+        "requirementAuthority": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "areaRequirement": {
+          "min_m2": 10,
+          "target_m2": 15,
+          "max_m2": 25,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "capacityRequirement": {
+          "metric": "waiting_seats",
+          "min": 4,
+          "unit": "seat",
+          "counting": "same seat weights, welcome zone only",
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "must": [
+          "keep the 1m entrance apron clear",
+          "4 waiting seats"
+        ],
+        "mustNot": [
+          "change exterior envelope or structural walls",
+          "claim building-code compliance"
+        ],
+        "source": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "confidence": "low",
+        "assumptionStatus": "ASSUMPTION_BASED",
+        "mustIsProposed": true
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind test brief",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.program.circulation.A-v2",
+      "type": "program_requirement",
+      "name": "通行与集散",
+      "attrs": {
+        "programKey": "circulation",
+        "label": "通行与集散",
+        "category": "circulation",
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "humanConfirmed": false,
+        "requirementAuthority": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "areaRequirement": {
+          "min_m2": 28,
+          "target_m2": 28.57,
+          "max_m2": 29,
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "capacityRequirement": {
+          "metric": null,
+          "min": null,
+          "unit": null,
+          "counting": "not applicable",
+          "basis": "ASSUMPTION_BASED",
+          "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+          "confirmationRequired": true
+        },
+        "must": [
+          "keep a continuous clear route"
+        ],
+        "mustNot": [
+          "change exterior envelope or structural walls",
+          "claim building-code compliance"
+        ],
+        "source": "A3-2-T1 blind test brief; PROPOSED_TEST_ASSUMPTION; not Human-confirmed",
+        "confidence": "low",
+        "assumptionStatus": "ASSUMPTION_BASED",
+        "mustIsProposed": true
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind test brief",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.program_coverage.A-v2",
+      "kind": "program_coverage",
+      "expr": {
+        "requiredProgramKeys": [
+          "experience",
+          "lightfood",
+          "retail",
+          "welcome",
+          "circulation"
+        ]
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.zone_within_space.A-v2",
+      "kind": "zone_within_space",
+      "expr": {
+        "tolerance_m": 0.001
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.zone_non_overlap.A-v2",
+      "kind": "zone_non_overlap",
+      "expr": {
+        "allowed_overlap_m2": 0
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.prop_within_space.A-v2",
+      "kind": "prop_within_space",
+      "expr": {
+        "tolerance_m": 0
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.prop_non_overlap.A-v2",
+      "kind": "prop_non_overlap",
+      "expr": {
+        "threshold_m2": 0.02,
+        "allowedAdjacentFrom": "mbp/design/a3-1s-rules.json"
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.entrance_clearance.A-v2",
+      "kind": "entrance_clearance",
+      "expr": {
+        "depth_m": 1,
+        "openingId": "vena.opening.0067",
+        "swingAssumption": "inside south facade"
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "constraint.add",
+    "constraint": {
+      "id": "a32t1.constraint.circulation_min_width.A-v2",
+      "kind": "circulation_min_width",
+      "expr": {
+        "min_m": 1.2,
+        "from": "entrance",
+        "to": "accessProgramKeys",
+        "interiorDoorAssumption": "viewer.roomDoorSpec"
+      },
+      "attrs": {
+        "source": "A3-2-T1 blind test brief (PROPOSED_TEST_ASSUMPTION); current MBP domain constraint",
+        "severity": "hard",
+        "description": "A3-2-T1 test gate; not building-code compliance",
+        "note": "A3-2-T1 test gate; not building-code compliance"
+      },
+      "hard": true
+    }
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.zone.A-v2.welcome",
+      "type": "zone",
+      "name": "welcome · 雨林客厅（接待/等候）",
+      "geometry": {
+        "kind": "rect",
+        "x_m": -33.83,
+        "y_m": 56.72,
+        "width_m": 3.5,
+        "depth_m": 3.7
+      },
+      "attrs": {
+        "zoneKey": "welcome",
+        "label": "welcome · 雨林客厅（接待/等候）",
+        "note": "A3-2-T1 blind design zone; concept boundary, not a wall"
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind design",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "located_in",
+    "to": "vena.space.B1.0.0"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "implements",
+    "to": "a32t1.program.welcome.A-v2"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.zone.A-v2.lightfood",
+      "type": "zone",
+      "name": "lightfood · 叶间轻食吧",
+      "geometry": {
+        "kind": "rect",
+        "x_m": -41.33,
+        "y_m": 56.72,
+        "width_m": 7.5,
+        "depth_m": 3.7
+      },
+      "attrs": {
+        "zoneKey": "lightfood",
+        "label": "lightfood · 叶间轻食吧",
+        "note": "A3-2-T1 blind design zone; concept boundary, not a wall"
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind design",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "located_in",
+    "to": "vena.space.B1.0.0"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "implements",
+    "to": "a32t1.program.lightfood.A-v2"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.zone.A-v2.retail",
+      "type": "zone",
+      "name": "retail · 雨林种子小铺",
+      "geometry": {
+        "kind": "rect",
+        "x_m": -46.2,
+        "y_m": 56.72,
+        "width_m": 4.87,
+        "depth_m": 3.7
+      },
+      "attrs": {
+        "zoneKey": "retail",
+        "label": "retail · 雨林种子小铺",
+        "note": "A3-2-T1 blind design zone; concept boundary, not a wall"
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind design",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "located_in",
+    "to": "vena.space.B1.0.0"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "implements",
+    "to": "a32t1.program.retail.A-v2"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.zone.A-v2.circulation",
+      "type": "zone",
+      "name": "circulation · 雨林光影廊",
+      "geometry": {
+        "kind": "rect",
+        "x_m": -46.2,
+        "y_m": 60.42,
+        "width_m": 15.87,
+        "depth_m": 1.8
+      },
+      "attrs": {
+        "zoneKey": "circulation",
+        "label": "circulation · 雨林光影廊",
+        "note": "A3-2-T1 blind design zone; concept boundary, not a wall"
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind design",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.circulation",
+    "kind": "located_in",
+    "to": "vena.space.B1.0.1"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.circulation",
+    "kind": "implements",
+    "to": "a32t1.program.circulation.A-v2"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.zone.A-v2.experience",
+      "type": "zone",
+      "name": "experience · 雨林探索工坊",
+      "geometry": {
+        "kind": "rect",
+        "x_m": -46.2,
+        "y_m": 62.22,
+        "width_m": 15.87,
+        "depth_m": 3.7
+      },
+      "attrs": {
+        "zoneKey": "experience",
+        "label": "experience · 雨林探索工坊",
+        "note": "A3-2-T1 blind design zone; concept boundary, not a wall"
+      },
+      "provenance": [
+        {
+          "source": "A3-2-T1 blind design",
+          "optionId": "A-v2"
+        }
+      ]
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "located_in",
+    "to": "vena.space.B1.0.2"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "implements",
+    "to": "a32t1.program.experience.A-v2"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.001",
+      "type": "prop",
+      "name": "A-接待台01",
+      "transform": {
+        "position": [
+          -32.05,
+          58.5,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-接待台01",
+        "类型": "接待台",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.001"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.001"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.002",
+      "type": "prop",
+      "name": "A-等候长椅01",
+      "transform": {
+        "position": [
+          -32.97,
+          60.16,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-等候长椅01",
+        "类型": "长椅",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.002"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.002"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.003",
+      "type": "prop",
+      "name": "A-等候长椅02",
+      "transform": {
+        "position": [
+          -31.33,
+          60.16,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-等候长椅02",
+        "类型": "长椅",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.003"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.003"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.004",
+      "type": "prop",
+      "name": "A-扶手椅01",
+      "transform": {
+        "position": [
+          -33.2,
+          59.3,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-扶手椅01",
+        "类型": "扶手椅",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.004"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.004"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.005",
+      "type": "prop",
+      "name": "A-扶手椅02",
+      "transform": {
+        "position": [
+          -31,
+          59.3,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-扶手椅02",
+        "类型": "扶手椅",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.005"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.005"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.006",
+      "type": "prop",
+      "name": "A-边几01",
+      "transform": {
+        "position": [
+          -32.1,
+          59.3,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-边几01",
+        "类型": "边几",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.006"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.welcome",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.006"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.007",
+      "type": "prop",
+      "name": "A-轻食桌01",
+      "transform": {
+        "position": [
+          -40.08,
+          59.3,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食桌01",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.007"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.007"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.008",
+      "type": "prop",
+      "name": "A-轻食椅01-S1",
+      "transform": {
+        "position": [
+          -40.43,
+          58.48,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食椅01-S1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.008"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.008"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.009",
+      "type": "prop",
+      "name": "A-轻食椅01-N1",
+      "transform": {
+        "position": [
+          -40.43,
+          60.12,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-轻食椅01-N1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.009"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.009"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.010",
+      "type": "prop",
+      "name": "A-轻食椅01-S2",
+      "transform": {
+        "position": [
+          -39.73,
+          58.48,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食椅01-S2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.010"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.010"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.011",
+      "type": "prop",
+      "name": "A-轻食椅01-N2",
+      "transform": {
+        "position": [
+          -39.73,
+          60.12,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-轻食椅01-N2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.011"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.011"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.012",
+      "type": "prop",
+      "name": "A-轻食桌02",
+      "transform": {
+        "position": [
+          -37.63,
+          59.3,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食桌02",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.012"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.012"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.013",
+      "type": "prop",
+      "name": "A-轻食椅02-S1",
+      "transform": {
+        "position": [
+          -37.98,
+          58.48,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食椅02-S1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.013"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.013"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.014",
+      "type": "prop",
+      "name": "A-轻食椅02-N1",
+      "transform": {
+        "position": [
+          -37.98,
+          60.12,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-轻食椅02-N1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.014"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.014"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.015",
+      "type": "prop",
+      "name": "A-轻食椅02-S2",
+      "transform": {
+        "position": [
+          -37.28,
+          58.48,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食椅02-S2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.015"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.015"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.016",
+      "type": "prop",
+      "name": "A-轻食椅02-N2",
+      "transform": {
+        "position": [
+          -37.28,
+          60.12,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-轻食椅02-N2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.016"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.016"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.017",
+      "type": "prop",
+      "name": "A-轻食桌03",
+      "transform": {
+        "position": [
+          -35.18,
+          59.3,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食桌03",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.017"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.017"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.018",
+      "type": "prop",
+      "name": "A-轻食椅03-S1",
+      "transform": {
+        "position": [
+          -35.53,
+          58.48,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食椅03-S1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.018"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.018"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.019",
+      "type": "prop",
+      "name": "A-轻食椅03-N1",
+      "transform": {
+        "position": [
+          -35.53,
+          60.12,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-轻食椅03-N1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.019"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.019"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.020",
+      "type": "prop",
+      "name": "A-轻食椅03-S2",
+      "transform": {
+        "position": [
+          -34.83,
+          58.48,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-轻食椅03-S2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.020"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.020"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.021",
+      "type": "prop",
+      "name": "A-轻食椅03-N2",
+      "transform": {
+        "position": [
+          -34.83,
+          60.12,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-轻食椅03-N2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.021"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.lightfood",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.021"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.022",
+      "type": "prop",
+      "name": "A-绘本书架01",
+      "transform": {
+        "position": [
+          -45.2,
+          60.26,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-绘本书架01",
+        "类型": "书架",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.022"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.022"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.023",
+      "type": "prop",
+      "name": "A-绘本书架02",
+      "transform": {
+        "position": [
+          -43.3,
+          60.26,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-绘本书架02",
+        "类型": "书架",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.023"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.023"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.024",
+      "type": "prop",
+      "name": "A-文创书架03",
+      "transform": {
+        "position": [
+          -46.04,
+          59.2,
+          0.45
+        ],
+        "rotationDeg": 90
+      },
+      "attrs": {
+        "名称": "A-文创书架03",
+        "类型": "书架",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.024"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.024"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.025",
+      "type": "prop",
+      "name": "A-标本展示柜01",
+      "transform": {
+        "position": [
+          -44.3,
+          59.35,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-标本展示柜01",
+        "类型": "展示柜",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.025"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.025"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.026",
+      "type": "prop",
+      "name": "A-标本展示柜02",
+      "transform": {
+        "position": [
+          -42.8,
+          59.35,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-标本展示柜02",
+        "类型": "展示柜",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.026"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.026"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.027",
+      "type": "prop",
+      "name": "A-小铺盆栽01",
+      "transform": {
+        "position": [
+          -41.6,
+          59.8,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-小铺盆栽01",
+        "类型": "仙人掌盆栽",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.027"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.027"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.028",
+      "type": "prop",
+      "name": "A-小铺盆栽02",
+      "transform": {
+        "position": [
+          -41.6,
+          58.2,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-小铺盆栽02",
+        "类型": "仙人掌盆栽",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.0",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.028"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.retail",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.028"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.029",
+      "type": "prop",
+      "name": "A-体验工作桌01",
+      "transform": {
+        "position": [
+          -44,
+          64.55,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工作桌01",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.029"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.029"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.030",
+      "type": "prop",
+      "name": "A-体验工位椅01-1",
+      "transform": {
+        "position": [
+          -44.35,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅01-1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.030"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.030"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.031",
+      "type": "prop",
+      "name": "A-体验工位椅01-2",
+      "transform": {
+        "position": [
+          -43.65,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅01-2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.031"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.031"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.032",
+      "type": "prop",
+      "name": "A-体验工作桌02",
+      "transform": {
+        "position": [
+          -40.9,
+          64.55,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工作桌02",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.032"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.032"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.033",
+      "type": "prop",
+      "name": "A-体验工位椅02-1",
+      "transform": {
+        "position": [
+          -41.25,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅02-1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.033"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.033"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.034",
+      "type": "prop",
+      "name": "A-体验工位椅02-2",
+      "transform": {
+        "position": [
+          -40.55,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅02-2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.034"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.034"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.035",
+      "type": "prop",
+      "name": "A-体验工作桌03",
+      "transform": {
+        "position": [
+          -37.8,
+          64.55,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工作桌03",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.035"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.035"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.036",
+      "type": "prop",
+      "name": "A-体验工位椅03-1",
+      "transform": {
+        "position": [
+          -38.15,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅03-1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.036"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.036"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.037",
+      "type": "prop",
+      "name": "A-体验工位椅03-2",
+      "transform": {
+        "position": [
+          -37.45,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅03-2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.037"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.037"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.038",
+      "type": "prop",
+      "name": "A-体验工作桌04",
+      "transform": {
+        "position": [
+          -34.7,
+          64.55,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工作桌04",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.038"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.038"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.039",
+      "type": "prop",
+      "name": "A-体验工位椅04-1",
+      "transform": {
+        "position": [
+          -35.05,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅04-1",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.039"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.039"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.040",
+      "type": "prop",
+      "name": "A-体验工位椅04-2",
+      "transform": {
+        "position": [
+          -34.35,
+          63.75,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-体验工位椅04-2",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.040"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.040"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.041",
+      "type": "prop",
+      "name": "A-自然材料架01",
+      "transform": {
+        "position": [
+          -45.3,
+          65.76,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-自然材料架01",
+        "类型": "书架",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.041"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.041"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.042",
+      "type": "prop",
+      "name": "A-自然绘本架02",
+      "transform": {
+        "position": [
+          -32.5,
+          65.76,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-自然绘本架02",
+        "类型": "书架",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.042"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.042"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.043",
+      "type": "prop",
+      "name": "A-香草种植箱01",
+      "transform": {
+        "position": [
+          -36.1,
+          65.6,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-香草种植箱01",
+        "类型": "花箱",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.043"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.043"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.044",
+      "type": "prop",
+      "name": "A-角落盆栽01",
+      "transform": {
+        "position": [
+          -30.7,
+          65.5,
+          0.45
+        ],
+        "rotationDeg": 0
+      },
+      "attrs": {
+        "名称": "A-角落盆栽01",
+        "类型": "仙人掌盆栽",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.044"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.044"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.045",
+      "type": "prop",
+      "name": "A-v2-新增体验工位椅09",
+      "transform": {
+        "position": [
+          -40.9,
+          65.35,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-v2-新增体验工位椅09",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.045"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.045"
+  },
+  {
+    "op": "entity.create",
+    "entity": {
+      "id": "a32t1.prop.A-v2.046",
+      "type": "prop",
+      "name": "A-v2-新增体验工位椅10",
+      "transform": {
+        "position": [
+          -37.8,
+          65.35,
+          0.45
+        ],
+        "rotationDeg": 180
+      },
+      "attrs": {
+        "名称": "A-v2-新增体验工位椅10",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T1 blind design; catalog type sizes"
+      }
+    }
+  },
+  {
+    "op": "relation.add",
+    "from": "vena.space.B1.0.2",
+    "kind": "contains",
+    "to": "a32t1.prop.A-v2.046"
+  },
+  {
+    "op": "relation.add",
+    "from": "a32t1.zone.A-v2.experience",
+    "kind": "zone_contains_prop",
+    "to": "a32t1.prop.A-v2.046"
+  }
+]

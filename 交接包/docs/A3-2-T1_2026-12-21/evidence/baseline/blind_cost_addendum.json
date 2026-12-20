@@ -1,0 +1,347 @@
+{
+  "schema": "a3-2-t1-blind-cost-addendum/1",
+  "blind": true,
+  "baselineVersion": "v1.1",
+  "note": "这是原盲测之后、工具升级之前的 baseline v1.1 成本/工程量更正。原盲测输入遗漏了项目已有的原始静态价表 unit-prices.json（测试任务缺陷）；本次仅按该表对 blind_design.json 既有的 A、B、A-v2 三组 props 逐 type 统计数量并重算 low/high，不改任何设计几何、区划、家具数量或位置，也不改 blind_design.json。价表是静态估算参考价（元/件，[低,高]），不是供应商报价；预算 B 仍未知，预算符合性 UNKNOWN。",
+  "correctionType": "cost_quantity_only",
+  "appliedTo": {
+    "designFile": "/tmp/a3-2-t1-blind/output/blind_design.json",
+    "designFileModified": false,
+    "geometryChanged": false,
+    "zonesChanged": false,
+    "furnitureCountChanged": false,
+    "positionsChanged": false,
+    "propsCounts": {
+      "A": 36,
+      "B": 44,
+      "A-v2": 38
+    }
+  },
+  "priceSource": {
+    "path": "/tmp/a3-2-t1-blind/inputs/unit-prices.json",
+    "schema": "a3-2-t1-price-input/1",
+    "source": "交接包/asset_registry.json",
+    "note": "官方静态估算价表，元/件 [低,高]；不是报价。仅用于成本估算；基准时未包含在原始盲测输入中，基线 v1.1 前补作成本更正。全部为原始项目资料，不含A3-1S方案答案。"
+  },
+  "currency": "CNY",
+  "costBasis": "unit-prices.json 的 prices[type]=[low,high]（元/件）乘以 blind_design.json 对应 option 的 props 中该 type 的数量；逐项相加得总范围。仅家具/软装的有形件；未含税、运输、安装等。",
+  "options": [
+    {
+      "key": "A",
+      "appliedTo": {
+        "designFile": "/tmp/a3-2-t1-blind/output/blind_design.json",
+        "designPath": "options[0].props",
+        "optionKey": "A",
+        "propsCount": 36,
+        "samePropsCount": true
+      },
+      "items": [
+        {
+          "type": "书架",
+          "quantity": 4,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 3200,
+          "high": 8000
+        },
+        {
+          "type": "吧椅",
+          "quantity": 4,
+          "unitLow": 400,
+          "unitHigh": 900,
+          "low": 1600,
+          "high": 3600
+        },
+        {
+          "type": "接待台",
+          "quantity": 1,
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "low": 2000,
+          "high": 5000
+        },
+        {
+          "type": "桌子",
+          "quantity": 4,
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "low": 4800,
+          "high": 12000
+        },
+        {
+          "type": "椅子",
+          "quantity": 16,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 4800,
+          "high": 12800
+        },
+        {
+          "type": "橱柜",
+          "quantity": 1,
+          "unitLow": 1000,
+          "unitHigh": 2500,
+          "low": 1000,
+          "high": 2500
+        },
+        {
+          "type": "花坛",
+          "quantity": 1,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 800,
+          "high": 2000
+        },
+        {
+          "type": "长椅",
+          "quantity": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000
+        },
+        {
+          "type": "展示柜",
+          "quantity": 3,
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "low": 7500,
+          "high": 18000
+        }
+      ],
+      "total": {
+        "quantity": 36,
+        "low": 26900,
+        "high": 66900
+      },
+      "uncoveredPropTypes": [],
+      "budgetCompliance": "UNKNOWN"
+    },
+    {
+      "key": "B",
+      "appliedTo": {
+        "designFile": "/tmp/a3-2-t1-blind/output/blind_design.json",
+        "designPath": "options[1].props",
+        "optionKey": "B",
+        "propsCount": 44,
+        "samePropsCount": true
+      },
+      "items": [
+        {
+          "type": "书架",
+          "quantity": 5,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 4000,
+          "high": 10000
+        },
+        {
+          "type": "仙人掌盆栽",
+          "quantity": 2,
+          "unitLow": 100,
+          "unitHigh": 400,
+          "low": 200,
+          "high": 800
+        },
+        {
+          "type": "桌子",
+          "quantity": 6,
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "low": 7200,
+          "high": 18000
+        },
+        {
+          "type": "椅子",
+          "quantity": 24,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 7200,
+          "high": 19200
+        },
+        {
+          "type": "花坛",
+          "quantity": 1,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 800,
+          "high": 2000
+        },
+        {
+          "type": "长椅",
+          "quantity": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000
+        },
+        {
+          "type": "展示柜",
+          "quantity": 2,
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "low": 5000,
+          "high": 12000
+        },
+        {
+          "type": "花箱",
+          "quantity": 2,
+          "unitLow": 300,
+          "unitHigh": 900,
+          "low": 600,
+          "high": 1800
+        }
+      ],
+      "total": {
+        "quantity": 44,
+        "low": 26200,
+        "high": 66800
+      },
+      "uncoveredPropTypes": [],
+      "budgetCompliance": "UNKNOWN"
+    },
+    {
+      "key": "A-v2",
+      "appliedTo": {
+        "designFile": "/tmp/a3-2-t1-blind/output/blind_design.json",
+        "designPath": "iteration.options[0].props",
+        "optionKey": "A-v2",
+        "propsCount": 38,
+        "samePropsCount": true,
+        "basedOnOptionKey": "A",
+        "iterationOf": "A"
+      },
+      "items": [
+        {
+          "type": "书架",
+          "quantity": 4,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 3200,
+          "high": 8000
+        },
+        {
+          "type": "吧椅",
+          "quantity": 4,
+          "unitLow": 400,
+          "unitHigh": 900,
+          "low": 1600,
+          "high": 3600
+        },
+        {
+          "type": "接待台",
+          "quantity": 1,
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "low": 2000,
+          "high": 5000
+        },
+        {
+          "type": "桌子",
+          "quantity": 4,
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "low": 4800,
+          "high": 12000
+        },
+        {
+          "type": "椅子",
+          "quantity": 18,
+          "unitLow": 300,
+          "unitHigh": 800,
+          "low": 5400,
+          "high": 14400
+        },
+        {
+          "type": "橱柜",
+          "quantity": 1,
+          "unitLow": 1000,
+          "unitHigh": 2500,
+          "low": 1000,
+          "high": 2500
+        },
+        {
+          "type": "花坛",
+          "quantity": 1,
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "low": 800,
+          "high": 2000
+        },
+        {
+          "type": "长椅",
+          "quantity": 2,
+          "unitLow": 600,
+          "unitHigh": 1500,
+          "low": 1200,
+          "high": 3000
+        },
+        {
+          "type": "展示柜",
+          "quantity": 3,
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "low": 7500,
+          "high": 18000
+        }
+      ],
+      "total": {
+        "quantity": 38,
+        "low": 27500,
+        "high": 68500
+      },
+      "uncoveredPropTypes": [],
+      "budgetCompliance": "UNKNOWN"
+    }
+  ],
+  "summary": {
+    "note": "仅家具/软装；不是报价；预算符合性 UNKNOWN。",
+    "options": {
+      "A": {
+        "quantity": 36,
+        "low": 26900,
+        "high": 66900
+      },
+      "B": {
+        "quantity": 44,
+        "low": 26200,
+        "high": 66800
+      },
+      "A-v2": {
+        "quantity": 38,
+        "low": 27500,
+        "high": 68500
+      }
+    }
+  },
+  "coverage": {
+    "allPropTypesPriced": true,
+    "uncoveredPropTypes": [],
+    "uncoveredPropInstances": 0,
+    "priceTableKeysNotInAnyOption": [],
+    "otherRelevantKeysWithoutPrice": [
+      "台灯",
+      "吊灯",
+      "地毯",
+      "壁灯",
+      "挂画",
+      "树",
+      "石灯笼·极简",
+      "落地灯",
+      "路灯",
+      "指示牌"
+    ],
+    "notIncludedInScope": [
+      "设计费、施工/改造、报审与审批费用",
+      "运输、搬运、安装、税费",
+      "照明灯具（台灯、吊灯、壁灯、落地灯、路灯等）",
+      "地毯、窗帘/布艺/软包、挂画、装饰树、石灯笼·极简、指示牌等未采用或未定价项目",
+      "专业种植土、灌溉、养护、维护",
+      "强弱电改造、消防、暖通、给排水等机电工程",
+      "措施费、管理费、不可预见费"
+    ]
+  },
+  "budgetCompliance": "UNKNOWN",
+  "budgetB": "UNKNOWN",
+  "supersedes": "blind_design.json 的 option notes 中先前的 agent-assumption 概念成本范围；baseline v1.1 以本附录的 unit-prices.json 重算结果为准。"
+}

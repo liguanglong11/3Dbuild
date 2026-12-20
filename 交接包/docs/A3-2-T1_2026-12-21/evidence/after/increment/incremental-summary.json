@@ -1,0 +1,149 @@
+{
+  "prevRevision": "rev_af22ddb111b7d3d532ed787c3419496c9cb72df1eec6a270cd31d75b821dfd0d",
+  "newRevision": "rev_a6044ddbca90a0555f24740c2365c267a4f17f383d6299416d18fa9c3cefacfa",
+  "ops": [
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a32t1.prop.A.inc.1000",
+        "type": "prop",
+        "name": "体验椅09",
+        "transform": {
+          "position": [
+            -43.7,
+            65.58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅09",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-2-T1 blind design; catalog type sizes"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a32t1.prop.A.inc.1000"
+    },
+    {
+      "op": "relation.add",
+      "from": "a32t1.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t1.prop.A.inc.1000"
+    },
+    {
+      "op": "entity.create",
+      "entity": {
+        "id": "a32t1.prop.A.inc.1001",
+        "type": "prop",
+        "name": "体验椅10",
+        "transform": {
+          "position": [
+            -40.4,
+            65.58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        "attrs": {
+          "名称": "体验椅10",
+          "类型": "椅子",
+          "托管": "设计稿",
+          "颜色": "#8AA37B",
+          "数据来源": "A3-2-T1 blind design; catalog type sizes"
+        }
+      }
+    },
+    {
+      "op": "relation.add",
+      "from": "vena.space.B1.0.2",
+      "kind": "contains",
+      "to": "a32t1.prop.A.inc.1001"
+    },
+    {
+      "op": "relation.add",
+      "from": "a32t1.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t1.prop.A.inc.1001"
+    },
+    {
+      "op": "entity.update",
+      "id": "a32t1.meta.A",
+      "set": {
+        "name": "A3-2-T1 blind design A-v2",
+        "attrs.optionId": "A-v2",
+        "attrs.title": "A-v2｜溪畔雨林客厅 · 工位+2（10工位）",
+        "attrs.baseRevision": "rev_af22ddb111b7d3d532ed787c3419496c9cb72df1eec6a270cd31d75b821dfd0d"
+      }
+    }
+  ],
+  "opCount": 7,
+  "added": [
+    {
+      "name": "体验椅09",
+      "id": "a32t1.prop.A.inc.1000"
+    },
+    {
+      "name": "体验椅10",
+      "id": "a32t1.prop.A.inc.1001"
+    }
+  ],
+  "removed": [],
+  "changed": [],
+  "metaSet": {
+    "name": "A3-2-T1 blind design A-v2",
+    "attrs.optionId": "A-v2",
+    "attrs.title": "A-v2｜溪畔雨林客厅 · 工位+2（10工位）",
+    "attrs.baseRevision": "rev_af22ddb111b7d3d532ed787c3419496c9cb72df1eec6a270cd31d75b821dfd0d"
+  },
+  "oldMeta": {
+    "name": "A3-2-T1 blind design A",
+    "optionId": "A",
+    "title": "A｜溪畔雨林客厅 · 南厅轻食文创 + 北厅整间手作工坊",
+    "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2"
+  },
+  "rollbackOps": [
+    {
+      "op": "entity.delete",
+      "id": "a32t1.prop.A.inc.1000",
+      "cascade": true
+    },
+    {
+      "op": "entity.delete",
+      "id": "a32t1.prop.A.inc.1001",
+      "cascade": true
+    },
+    {
+      "op": "entity.update",
+      "id": "a32t1.meta.A",
+      "set": {
+        "name": "A3-2-T1 blind design A",
+        "attrs.optionId": "A",
+        "attrs.title": "A｜溪畔雨林客厅 · 南厅轻食文创 + 北厅整间手作工坊",
+        "attrs.baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2"
+      }
+    }
+  ],
+  "rollbackRevision": "rev_af22ddb111b7d3d532ed787c3419496c9cb72df1eec6a270cd31d75b821dfd0d",
+  "rollbackEqualsPrev": true,
+  "validation": {
+    "applicable": true,
+    "errors": [],
+    "evaluation_summary": {
+      "PASS": 11,
+      "FAIL": 0,
+      "NOT_VERIFIED": 2,
+      "ASSUMPTION_BASED": 7,
+      "total": 20,
+      "verified_pass_rate": 1,
+      "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+    }
+  },
+  "note": "slim summary for main delivery; full state retained in exp branch (a3-2-t1-exp @ 120a756e8efa4eb03f1b8b3c5acbd31addb73589)"
+}

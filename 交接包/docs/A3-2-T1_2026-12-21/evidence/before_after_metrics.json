@@ -1,0 +1,371 @@
+{
+  "schema": "a3-2-t1-before-after/1",
+  "sameTask": "B1 1F rainforest blind brief; same inputs incl v1.1 unit prices; same 20-check evaluator; different tool version and independent designer context",
+  "baseline": {
+    "tools": "current main 30e220f + evaluation-only harness",
+    "designer": "blind-designer",
+    "commit": "8d1820bb042b924db42e9c685535a1af4ff01f13"
+  },
+  "after": {
+    "tools": "isolated branch a3-2-t1-exp with incremental bridge; no main merge",
+    "designer": "blind-designer-r2"
+  },
+  "comparison": {
+    "baseline": {
+      "A": {
+        "revision": "rev_af22ddb111b7d3d532ed787c3419496c9cb72df1eec6a270cd31d75b821dfd0d",
+        "opCount": 175,
+        "summary": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT_VERIFIED": 2,
+          "ASSUMPTION_BASED": 7,
+          "total": 20,
+          "verified_pass_rate": 1,
+          "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+        },
+        "areas": {
+          "circulation": 28.566,
+          "experience": 58.719,
+          "lightfood": 25.53,
+          "retail": 20.35,
+          "welcome": 12.839
+        },
+        "capacity": {
+          "experience_workstations": 8,
+          "lightfood_seats": 12,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        },
+        "propCount": 36,
+        "routeStatuses": [
+          {
+            "route": "experience",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "route": "lightfood",
+            "status": "PASS"
+          },
+          {
+            "route": "retail",
+            "status": "PASS"
+          }
+        ],
+        "areaInProposedRange": {
+          "experience": true,
+          "lightfood": true,
+          "retail": true,
+          "welcome": true,
+          "circulation": true
+        },
+        "areaTargetsMet": "5/5"
+      },
+      "B": {
+        "revision": "rev_fa750463d17da9ee36afdb210b3b159a98cd5481ea4c0e2a44acf0038142de6f",
+        "opCount": 203,
+        "summary": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT_VERIFIED": 2,
+          "ASSUMPTION_BASED": 7,
+          "total": 20,
+          "verified_pass_rate": 1,
+          "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+        },
+        "areas": {
+          "circulation": 28.566,
+          "experience": 27.38,
+          "lightfood": 37,
+          "nature_nook": 21.719,
+          "retail": 18.5,
+          "welcome": 12.839
+        },
+        "capacity": {
+          "experience_workstations": 8,
+          "lightfood_seats": 16,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        },
+        "propCount": 44,
+        "routeStatuses": [
+          {
+            "route": "experience",
+            "status": "PASS"
+          },
+          {
+            "route": "lightfood",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "route": "retail",
+            "status": "PASS"
+          }
+        ],
+        "areaInProposedRange": {
+          "experience": false,
+          "lightfood": true,
+          "retail": true,
+          "welcome": true,
+          "circulation": true
+        },
+        "areaTargetsMet": "4/5"
+      },
+      "A-v2": {
+        "revision": "rev_b29a7a9a5fe7fcedf4892d3e640a5df9ed5a99ef92691aa44b4a91f5ce1c0c9a",
+        "opCount": 181,
+        "summary": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT_VERIFIED": 2,
+          "ASSUMPTION_BASED": 7,
+          "total": 20,
+          "verified_pass_rate": 1,
+          "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+        },
+        "areas": {
+          "circulation": 28.566,
+          "experience": 58.719,
+          "lightfood": 25.53,
+          "retail": 20.35,
+          "welcome": 12.839
+        },
+        "capacity": {
+          "experience_workstations": 10,
+          "lightfood_seats": 12,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        },
+        "propCount": 38,
+        "routeStatuses": [
+          {
+            "route": "experience",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "route": "lightfood",
+            "status": "PASS"
+          },
+          {
+            "route": "retail",
+            "status": "PASS"
+          }
+        ],
+        "areaInProposedRange": {
+          "experience": true,
+          "lightfood": true,
+          "retail": true,
+          "welcome": true,
+          "circulation": true
+        },
+        "areaTargetsMet": "5/5"
+      }
+    },
+    "after": {
+      "A": {
+        "revision": "rev_04564753ad0553557fdb64be61f856b957dc89e4b94adca7ef9fd5e43d4b099d",
+        "opCount": 199,
+        "summary": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT_VERIFIED": 2,
+          "ASSUMPTION_BASED": 7,
+          "total": 20,
+          "verified_pass_rate": 1,
+          "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+        },
+        "areas": {
+          "circulation": 28.566,
+          "experience": 58.719,
+          "lightfood": 27.75,
+          "retail": 18.019,
+          "welcome": 12.95
+        },
+        "capacity": {
+          "experience_workstations": 8,
+          "lightfood_seats": 12,
+          "retail_display_m": 8.2,
+          "welcome_seats": 6
+        },
+        "propCount": 44,
+        "routeStatuses": [
+          {
+            "route": "experience",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "route": "lightfood",
+            "status": "PASS"
+          },
+          {
+            "route": "retail",
+            "status": "PASS"
+          }
+        ],
+        "areaInProposedRange": {
+          "experience": true,
+          "lightfood": true,
+          "retail": true,
+          "welcome": true,
+          "circulation": true
+        },
+        "areaTargetsMet": "5/5"
+      },
+      "B": {
+        "revision": "rev_461ffc41e2b51af9fd214779db5cd97b827f11f3fe429db8b9ad0ebfade03d56",
+        "opCount": 211,
+        "summary": {
+          "PASS": 10,
+          "FAIL": 0,
+          "NOT_VERIFIED": 3,
+          "ASSUMPTION_BASED": 7,
+          "total": 20,
+          "verified_pass_rate": 1,
+          "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+        },
+        "areas": {
+          "circulation": 28.566,
+          "experience": 48.359,
+          "lightfood": 37.74,
+          "retail": 20.979,
+          "welcome": 10.36
+        },
+        "capacity": {
+          "experience_workstations": 8,
+          "lightfood_seats": 14,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        },
+        "propCount": 48,
+        "routeStatuses": [
+          {
+            "route": "experience",
+            "status": "PASS"
+          },
+          {
+            "route": "lightfood",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "route": "retail",
+            "status": "NOT_VERIFIED"
+          }
+        ],
+        "areaInProposedRange": {
+          "experience": true,
+          "lightfood": true,
+          "retail": true,
+          "welcome": true,
+          "circulation": true
+        },
+        "areaTargetsMet": "5/5"
+      },
+      "A-v2": {
+        "revision": "rev_c95ef51d6339e7accafb984901d2af26db03c43f808401d5b46bb8d1a9da6ecf",
+        "opCount": 205,
+        "summary": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT_VERIFIED": 2,
+          "ASSUMPTION_BASED": 7,
+          "total": 20,
+          "verified_pass_rate": 1,
+          "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+        },
+        "areas": {
+          "circulation": 28.566,
+          "experience": 58.719,
+          "lightfood": 27.75,
+          "retail": 18.019,
+          "welcome": 12.95
+        },
+        "capacity": {
+          "experience_workstations": 10,
+          "lightfood_seats": 12,
+          "retail_display_m": 8.2,
+          "welcome_seats": 6
+        },
+        "propCount": 46,
+        "routeStatuses": [
+          {
+            "route": "experience",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "route": "lightfood",
+            "status": "PASS"
+          },
+          {
+            "route": "retail",
+            "status": "PASS"
+          }
+        ],
+        "areaInProposedRange": {
+          "experience": true,
+          "lightfood": true,
+          "retail": true,
+          "welcome": true,
+          "circulation": true
+        },
+        "areaTargetsMet": "5/5"
+      }
+    }
+  },
+  "cost": {
+    "baseline": {
+      "source": "baseline v1.1 addendum, official asset_registry",
+      "A": {
+        "low": 26900,
+        "high": 66900,
+        "props": 36,
+        "unpriced": 0
+      },
+      "B": {
+        "low": 26200,
+        "high": 66800,
+        "props": 44,
+        "unpriced": 0
+      },
+      "A-v2": {
+        "low": 27500,
+        "high": 68500,
+        "props": 38,
+        "unpriced": 0
+      }
+    },
+    "after": {
+      "source": "bridge quantity, same official price table",
+      "A": {
+        "low": 27200,
+        "high": 69100,
+        "props": 44,
+        "unpricedUnits": 3,
+        "unpricedTypes": [
+          "边几",
+          "扶手椅"
+        ]
+      },
+      "B": {
+        "low": 28900,
+        "high": 73200,
+        "props": 48,
+        "unpricedUnits": 3,
+        "unpricedTypes": [
+          "边几",
+          "落地灯"
+        ]
+      },
+      "A-v2": {
+        "low": 27800,
+        "high": 70700,
+        "props": 46,
+        "unpricedUnits": 3,
+        "unpricedTypes": [
+          "边几",
+          "扶手椅"
+        ]
+      }
+    },
+    "budget": "UNKNOWN; only static furniture/soft reference, not construction total"
+  }
+}
