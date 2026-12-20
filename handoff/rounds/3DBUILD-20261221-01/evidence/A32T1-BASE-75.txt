@@ -1,0 +1,1 @@
+blind-designer clean context; baseline v1.1 tag8d1820b; A/B/A-v2 20checks each 11PASS/0FAIL/2NV/7ASSUMPTION; structureErrors0; 36/44/38 props; score 75/100 NOT PASS (iteration7<12). cost v1.1 official table.

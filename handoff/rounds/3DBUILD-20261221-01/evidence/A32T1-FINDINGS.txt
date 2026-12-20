@@ -1,0 +1,1 @@
+10 gaps: no agent API, fixed compilePlan, no layout solver, no incremental lineage, capacity threshold/softtarget reporting, no reusable preview, external tools missing, field data missing, price-table omission (corrected v1.1), bridge slower than full rebuild. All disclosed; no finding closed.
