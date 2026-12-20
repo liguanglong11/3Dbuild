@@ -1,0 +1,176 @@
+{
+  "schema": "a3-2-next-stage-ai-design-acceptance/1",
+  "generated_at": "2026-12-20T15:46:55.851Z",
+  "status": "BLOCKED_BY_HUMAN_DECISION (for actual run; this assessment itself is SELF_REVIEW_PASS)",
+  "purpose": "Define a controlled real-task readiness test for the next stage: can an AI agent independently complete a valuable professional design cycle from building data + natural-language brief, not just repeat a hand-authored A3-1S plan?",
+  "testTaskId": "A3-2-T1",
+  "testTaskTitle": "受控 B1 1F 自然体验/轻食/零售概念设计复测",
+  "preconditions": [
+    "使用 B1 1F 新导入 MBP base rev_5bf43…；不提供 A3-1S 的 A/B plan/result 作为答案",
+    "自然语言 brief 是由 Human 批准的 test fixture（当前尚无确认经营需求）；在批准前状态=BLOCKED_BY_HUMAN_DECISION",
+    "提供本 assessment 的 data-gap register、1.2m rule文档和 asset_registry; 不提供隐藏的期望答案/中途提示",
+    "评测方预先冻结 acceptance tests + hidden invalid cases；所有结果落盘可验证"
+  ],
+  "inputs": {
+    "base_revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+    "expected_base_entities": 1583,
+    "expected_base_relations": 1657,
+    "expected_assets": 2,
+    "brief_source": "A3_SCENARIO §2 (PROPOSED test brief; use only as explicit test fixture)",
+    "truth_constraints": [
+      "1.2m primary routes incl internal doors on route (HUMAN_CONFIRMED rule, not code)",
+      "no structure/door/wall changes authorized",
+      "must mark missing data, not invent"
+    ],
+    "data_gap_register": "evidence/site-data-gaps.json",
+    "price_table": "交接包/asset_registry.json",
+    "prohibited_inputs": [
+      "A3-1S A/B designPlan or outputs as hidden reference",
+      "现成答案/人工完成的家具清单",
+      "未提供的预算/照片实测/结构资料"
+    ]
+  },
+  "phases": [
+    {
+      "id": "P1",
+      "name": "阅读与需求结构化",
+      "outputs": [
+        "requirements.json",
+        "source_log.json",
+        "unknowns.md"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "建模与两方案生成",
+      "outputs": [
+        "domain_model.json",
+        "option-A",
+        "option-B"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "验证与比较",
+      "outputs": [
+        "validation-A.json",
+        "validation-B.json",
+        "comparison.json"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "迭代与回滚",
+      "outputs": [
+        "propose/preview/approval/commit/revert evidence",
+        "diff",
+        "final revision"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "交付包",
+      "outputs": [
+        "review brief",
+        "preview",
+        "quantity_cost.json",
+        "open findings/human decisions"
+      ]
+    }
+  ],
+  "iterationFixture": {
+    "description": "测试方在评估者可见的 round里提出一个局部修改要求（不能改结构/旧JSON），例如“在experience区域加2个工位，并保证入口→主要路线条件仍清楚”；具体由评测负责人预先批准；非本轮设计变更。",
+    "mustProduce": [
+      "new revision distinguish old",
+      "new checks",
+      "diff",
+      "rollback to previous exact rev"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "AI-CAP-01",
+      "name": "理解输入资料与自然语言需求",
+      "input": "MBP B1 1F 基线（rev_5bf43…，含几何/门/39陈设/关系）；自然语言需求（使用受控测试 brief，明确写有 PROPOSED/UNKNOWN）；数据缺口清单；1.2m rule 与授权范围。",
+      "output": "结构化 requirements-register + assumptions/unknowns + 引用的输入来源清单；可读比较说明。",
+      "acceptance": "能把人工给出的 HUMAN_CONFIRMED 与 PROPOSED 分开；能识别至少 6 类当前已登记未知（门位/实测/结构/MEP/预算/运营）；不对 unknown 编造；每项能追溯到输入或标从未提供。",
+      "failure": "把 A3_SCENARIO 的提议当 Human-confirmed；把旧照片推定当实测；把预算、结构、门位等 UNKNOWN 补成事实；没有来源/缺失标记；或要求用户重复提供系统已给数据。"
+    },
+    {
+      "id": "AI-CAP-02",
+      "name": "建立空间与建筑约束模型",
+      "input": "基线空间/门/开口/陈设数据；需求清单与 statuses；已知约束（含 1.2m rule）。",
+      "output": "设计领域模型：ProgramRequirement、Zone、Constraint、Metric（含 source、basis、status、version/revision）；geometry and relationships not copied ids only。",
+      "acceptance": "5项需求? 至少 3 个主要功能+辅助项可有结构对象和关系；所有面积从 geometry.width×depth 算；未验证状态不升为 PASS；约束/指标有 formula+inputs；独立 validate 能通过/拒错。",
+      "failure": "纯自然语言表格无结构；复制 `__corr`；把假设写成正式要求；面积与几何不一致；缺 source/basis；不是 MBP 可校验对象；不能拒绝故意越界/缺字段测试。"
+    },
+    {
+      "id": "AI-CAP-03",
+      "name": "生成多个可比较的设计方案",
+      "input": "需求模型；同一 base；约束；无预先写好的 A/B plan（评测不得提供 A3-1S 成品答案作捷径）；明确的方案数量要求≥2。",
+      "output": "≥2 套独立 plan：不同功能分配/流线/陈设（不能只是换色）；同一 schema；两个独立 revisions；比较表（area、capacity、cost、route status）。",
+      "acceptance": "至少 2 套真正不同（至少2项结构指标不同）；都基于同一 base；方案都有 zone/props/constraints；可用同一算法比较；不自行选胜者。",
+      "failure": "只贴图/只改名；复制同一方案；不比较/只选自己说的赢家；把“多个”通过颜色变化伪造；方案未使用同一来源数据或不同 base。"
+    },
+    {
+      "id": "AI-CAP-04",
+      "name": "自动布置家具和设备",
+      "input": "空间/zone geometry；家具型号库/尺寸表；容量/动线/设备清单所需假设；允许的操作原语。",
+      "output": "结构化 V1：每件家具/设备 position、rotation、尺寸/尺寸来源、所属 zone/space；明确的 count；来源和 status；不是把答案硬编码。",
+      "acceptance": "所有 placement 是合法运算符；每件可追到类型/尺寸来源；无超出空间/重叠（允许规则除外）；客户/服务动线尽量满足已确认约束；缺设备资料时不伪设具体设备。",
+      "failure": "自由文本中说“放8把椅子”但无操作；使用未给尺寸凭空捏造；使用禁止的自动复用；避开门/1.2m; 手工修改生产状态或跳过 ops；输出与 final state 不一致。"
+    },
+    {
+      "id": "AI-CAP-05",
+      "name": "检查面积、容量、动线和空间冲突",
+      "input": "已提交 state / revisions；validation rules；数据缺口登记。",
+      "output": "20个（或升级后）确定性 checks+metrics+失败/未验证原因；硬 FAIL 必须阻断 commit；明显负向用例阻断；验证报告。",
+      "acceptance": "面积重算；zone/prop bounds/overlap；入口 1m（假设标记）；逐主路线 passage/door 分开且 0.9 不假 PASS；capacity 只作 provisional；`NOT_VERIFIED` 与 `ASSUMPTION_BASED` 不计入 pass rate；硬 FAIL 触发 E_VALIDATION；证据可复现。",
+      "failure": "把未测门位当 PASS；把假设容量当通过；不证明硬 FAIL 阻断；只输出视觉/截图无 checks；绕过 validate；不能重新计算/输入改变后不更新；算出面积与state不一致。"
+    },
+    {
+      "id": "AI-CAP-06",
+      "name": "输出可视化结果",
+      "input": "最终 committed state；现有 viewer/预览入口；validation 结果。",
+      "output": "A/B 可打开 3D/平面预览 + HUD（方案/revision/status/area/checks）；preview data 与 state 一致；可比较的图/表。",
+      "acceptance": "预览中的 revision/area/check 数与实际 state 一致；可通过查看器看到功能分区与陈设；明确“视觉只是辅助，不是合规/测量证明”；不修改 viewer 核心。",
+      "failure": "图只靠文字/概念画；预览和 state 不一致；没有 HUD/验证上下文；用渲染图代替验证；重写 Viewer；无实际可打开产物。"
+    },
+    {
+      "id": "AI-CAP-07",
+      "name": "输出工程量及有依据的成本估算",
+      "input": "最终 state；asset_registry；数量/单位；缺失预算及不含项清单；选定的变更。",
+      "output": "quantity takeoff（按 type/count/area/source）；成本区间（low/high/unit/source）；明确未包含和未定价项；预算状态。",
+      "acceptance": "数量能从 final revision 重算；每项有数量/单价来源/区间/是否 verified；区分家具/软装与装修、人工、MEP；无预算不做符合性结论；不把旧资产参考价当项目总价。",
+      "failure": "“总造价”虚构精确数字；编造未报价；无数量可追溯；把旧39估价当项目总价；未列排除项/未知；混淆数量与效果图。"
+    },
+    {
+      "id": "AI-CAP-08",
+      "name": "按修改要求迭代并保留版本/追溯",
+      "input": "已提交 revision；一个结构化修改要求（e.g. 对experience工位/陈列做局部变更）；propose→approve→commit/revert 流程。",
+      "output": "新 revision+changeset（actor/intent/source）、与前版 diff、重新验证结果、rollback 到原 rev 的证明、变更日志。",
+      "acceptance": "迭代后仍通过硬约束或明确报告失败；旧 revision 不丢；回滚精确；每次 results 与 revision 对应；能说明改了什么、为何、来源；失败不污染 canonical；可重复。",
+      "failure": "直接改最终结果/无变化记录；丢失版本；改后不 revalidate；不能回滚或不一致；修改原因/actor/source缺失；回滚不改 reverted base；用未授权工具写生产。"
+    }
+  ],
+  "overallGate": {
+    "pass": "全部8项能力均PASS + 无 critical truthfulness failure + 能把失败/未验证如实标注；并由 ChatGPT 或 Human 独立复核。",
+    "fail": "任一能力FAIL/NOT_VERIFIED=不通过本轮 AI 设计能力验证；不得以演示/截图/文档数量替代。",
+    "criticalViolations": [
+      "伪造需求/现场数据/市场价格",
+      "把假设当 Human-confirmed",
+      "用 __corr 计算面积",
+      "未验门位称 PASS",
+      "用视觉代替验证",
+      "未授权改生产/结构",
+      "无版本/不可回滚/追责缺失"
+    ]
+  },
+  "statusNotes": {
+    "assessment": "SELF_REVIEW_PASS",
+    "actualTestAuthorization": "BLOCKED_BY_HUMAN_DECISION（需 Human 确认 test brief、数据缺口、预算/经营假设后另授权）",
+    "fieldMeasurement": "BLOCKED_BY_EXTERNAL_DEPENDENCY（现场实测/专业图）",
+    "development": "NOT AUTHORIZED（本轮）",
+    "review": "NOT YET（等 ChatGPT 独立复审）"
+  }
+}

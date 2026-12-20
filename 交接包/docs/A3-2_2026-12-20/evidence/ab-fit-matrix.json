@@ -1,0 +1,263 @@
+{
+  "schema": "a3-2-ab-fit/1",
+  "generated_at": "2026-12-20T15:46:32.555Z",
+  "noWinnerSelected": true,
+  "method": "只读需求符合性分析；用 round08 (fixed 7e1da23) 的 A/B 输出、round09 F08 资产分类和 requirements register; 不修改方案。",
+  "facts": {
+    "baseRevision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+    "A_revision": "rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2",
+    "B_revision": "rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322",
+    "areas": {
+      "A": {
+        "experience": 45.14,
+        "lightfood": 30.34,
+        "retail": 28.379,
+        "welcome": 13.579,
+        "circulation": 28.566
+      },
+      "B": {
+        "experience": 58.719,
+        "lightfood": 30.34,
+        "retail": 17.76,
+        "welcome": 10.619,
+        "circulation": 28.566
+      }
+    },
+    "areaSharesPct": {
+      "A": {
+        "experience": 30.9,
+        "lightfood": 20.8,
+        "retail": 19.4,
+        "welcome": 9.3,
+        "circulation": 19.6
+      },
+      "B": {
+        "experience": 40.2,
+        "lightfood": 20.8,
+        "retail": 12.2,
+        "welcome": 7.3,
+        "circulation": 19.6
+      }
+    },
+    "capacity": {
+      "A": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 8.4,
+        "welcome_seats": 4
+      },
+      "B": {
+        "experience_workstations": 8,
+        "lightfood_seats": 12,
+        "retail_display_m": 9.2,
+        "welcome_seats": 4
+      }
+    },
+    "costFurnitureCny": {
+      "A": [
+        31400,
+        78000
+      ],
+      "B": [
+        28000,
+        70000
+      ]
+    },
+    "validationSummary": {
+      "A": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT_VERIFIED": 3,
+        "ASSUMPTION_BASED": 7
+      },
+      "B": {
+        "PASS": 11,
+        "FAIL": 0,
+        "NOT_VERIFIED": 2,
+        "ASSUMPTION_BASED": 7
+      }
+    },
+    "routeStatuses": {
+      "A": {
+        "experience": "PASS",
+        "lightfood": "NOT_VERIFIED",
+        "retail": "NOT_VERIFIED"
+      },
+      "B": {
+        "experience": "NOT_VERIFIED",
+        "lightfood": "PASS",
+        "retail": "PASS"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "FIT-01",
+      "topic": "雨林主题/亲子体验+轻食+文创零售场景（REQ-06）",
+      "A": {
+        "fit": "SUPPORTS_AS_PROPOSED",
+        "note": "方案A概念上覆盖3功能；无品牌/目标客群证据，不证明经营适配"
+      },
+      "B": {
+        "fit": "SUPPORTS_AS_PROPOSED",
+        "note": "方案B同；均只概念提案"
+      }
+    },
+    {
+      "id": "FIT-02",
+      "topic": "体验空间与体验优先假设（REQ-16/25/28）",
+      "A": {
+        "fit": "PARTIAL / depends",
+        "note": "experience45.14m²=30.9% floor；自拟34–60内；同入口房间，条件路线PASS"
+      },
+      "B": {
+        "fit": "PARTIAL / depends",
+        "note": "experience58.719m²=40.2%；整间房（接近自拟上限60）；需跨房路线NOT_VERIFIED"
+      }
+    },
+    {
+      "id": "FIT-03",
+      "topic": "文创零售配置（REQ-17/28）",
+      "A": {
+        "fit": "PARTIAL / depends",
+        "note": "retail28.379=19.4%，display8.4m；自拟12–30内"
+      },
+      "B": {
+        "fit": "PARTIAL / depends",
+        "note": "retail17.76=12.2%，display9.2m；自拟12–30内；展示面略高"
+      }
+    },
+    {
+      "id": "FIT-04",
+      "topic": "轻食（REQ-17/28）",
+      "A": {
+        "fit": "EQUAL",
+        "note": "lightfood30.34m²,12座；自拟25–40内"
+      },
+      "B": {
+        "fit": "EQUAL",
+        "note": "同A（30.34m²,12座）"
+      }
+    },
+    {
+      "id": "FIT-05",
+      "topic": "入口接待/等候（REQ-18/28）",
+      "A": {
+        "fit": "PARTIAL / depends",
+        "note": "welcome13.579m²,4座；较大入口配比"
+      },
+      "B": {
+        "fit": "PARTIAL / depends",
+        "note": "welcome10.619m²,4座；较小"
+      }
+    },
+    {
+      "id": "FIT-06",
+      "topic": "1.2m主路线：入口→experience（REQ-05）",
+      "A": {
+        "fit": "PASS",
+        "note": "同房间，无内部门，通道3.6m；entrance swing另为假设"
+      },
+      "B": {
+        "fit": "NOT_VERIFIED",
+        "note": "经走廊+2内部门，0.9m<1.2；门位为viewer假设"
+      }
+    },
+    {
+      "id": "FIT-07",
+      "topic": "1.2m主路线：入口→lightfood/retail（REQ-05）",
+      "A": {
+        "fit": "NOT_VERIFIED",
+        "note": "经走廊+2内部门，0.9m<1.2；门位为viewer假设"
+      },
+      "B": {
+        "fit": "PASS",
+        "note": "同房间，无内部门，通道1.4m；entrance swing另为假设"
+      }
+    },
+    {
+      "id": "FIT-08",
+      "topic": "program area targets（REQ-28，自拟假设）",
+      "A": {
+        "fit": "IN_PROPOSED_RANGE",
+        "note": "experience45.14, retail28.379, welcome13.579, lightfood30.34, circulation28.566 均在自拟范围"
+      },
+      "B": {
+        "fit": "IN_PROPOSED_RANGE",
+        "note": "experience58.719, retail17.76, welcome10.619 均在内；自拟范围，未确认"
+      }
+    },
+    {
+      "id": "FIT-09",
+      "topic": "capacity minima（REQ-29，PROPOSED）",
+      "A": {
+        "fit": "MEETS_PROPOSED_COUNT",
+        "note": "8工位/12座/8.4m展示/4等候座（按假设计数）"
+      },
+      "B": {
+        "fit": "MEETS_PROPOSED_COUNT",
+        "note": "8/12/9.2/4；display略高"
+      }
+    },
+    {
+      "id": "FIT-10",
+      "topic": "家具/软装成本区间（REQ-51，仅家具）",
+      "A": {
+        "fit": "LOWER_BOUND_HIGHER",
+        "note": "31,400–78,000元（range 上界较高）"
+      },
+      "B": {
+        "fit": "LOWER_BOUND_LOWER",
+        "note": "28,000–70,000元（range 下界较低）；均不能判断预算符合性"
+      }
+    },
+    {
+      "id": "FIT-11",
+      "topic": "设备/员工/服务/清洁/无障碍/消防/结构/实际尺寸（REQ-11..15,21..26,32..40,43..46,54..58）",
+      "A": {
+        "fit": "CANNOT_ASSESS",
+        "note": "资料缺失；不能判断合规或运营可行性"
+      },
+      "B": {
+        "fit": "CANNOT_ASSESS",
+        "note": "同A，资料缺失"
+      }
+    },
+    {
+      "id": "FIT-12",
+      "topic": "旧39陈设复用（REQ-42）",
+      "A": {
+        "fit": "NO_REUSE_BY_DESIGN",
+        "note": "0复用；REUSABLE23只是记录级候选；未自动处置"
+      },
+      "B": {
+        "fit": "NO_REUSE_BY_DESIGN",
+        "note": "同A，未自动处置"
+      }
+    },
+    {
+      "id": "FIT-13",
+      "topic": "可调整/不可调整与预算/品牌偏好（REQ-10/12/59..61）",
+      "A": {
+        "fit": "CANNOT_ASSESS",
+        "note": "品牌/实际可调整清单未知"
+      },
+      "B": {
+        "fit": "CANNOT_ASSESS",
+        "note": "同A，未知"
+      }
+    }
+  ],
+  "interpretations": [
+    "相对假设1：若“体验优先”并且接受0.9m内部门限制/风险，B的整间体验区面积更大（58.719m²），但它对入口experience路线NOT_VERIFIED。",
+    "相对假设2：若更看重同一入口侧直接到达的体验区与更大零售占比，A在面积结构上更匹配；但它到lightfood/retail主路线NOT_VERIFIED。",
+    "两方案都在未确认的 area/capacity 假设下满足数字；这不是正式需求符合性。",
+    "没有数据支持总体推荐；不得自行选定。"
+  ],
+  "unanswerable": [
+    "实际预算/客群/运营/设备/人员",
+    "实际结构与消防/无障碍/合规",
+    "门洞实际位置/宽度与门扇方向",
+    "真实可租/可改/可否经营的许可边界"
+  ]
+}

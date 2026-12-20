@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 19,
+  "revision": 20,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T13:28:01.790Z",
+  "updated_at": "2026-12-20T15:48:02.265814Z",
   "project_id": "3dbuild",
-  "current_phase": "A3-1S",
-  "current_milestone": "AM3-1S",
+  "current_phase": "A3-2",
+  "current_milestone": "AM3-2",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -72,7 +72,14 @@
     "A3-1S-F08-1": "completed",
     "A3-1S-F08-2": "completed",
     "A3-1S-F08-3": "completed",
-    "A3-1S-F08-4": "completed"
+    "A3-1S-F08-4": "completed",
+    "A3-2-0": "completed",
+    "A3-2-1": "completed",
+    "A3-2-2": "completed",
+    "A3-2-3": "completed",
+    "A3-2-4": "completed",
+    "A3-2-5": "completed",
+    "A3-2-6": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -273,9 +280,32 @@
     ],
     "A3-1S-F08-4": [
       "交接包/docs/A3-1S-F08_2026-12-20/README.md"
+    ],
+    "A3-2-0": [
+      "state/rounds/3DBUILD-20261220-09.json",
+      "交接包/docs/A3-2_2026-12-20/evidence/f08-evidence-audit.json"
+    ],
+    "A3-2-1": [
+      "交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json"
+    ],
+    "A3-2-2": [
+      "交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json"
+    ],
+    "A3-2-3": [
+      "交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json"
+    ],
+    "A3-2-4": [
+      "交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json"
+    ],
+    "A3-2-5": [
+      "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
+      "交接包/docs/A3-2_2026-12-20/evidence/self-review.json"
+    ],
+    "A3-2-6": [
+      "交接包/docs/A3-2_2026-12-20/README.md"
     ]
   },
-  "technical_state": "2026-12-20 A3-1S-F-08 Evidence Completeness 最终交付 round 3DBUILD-20261220-09（base e551b62, fixed 4e81dc7, publication a7caff22, 123/123 handoff files verified, HARNESS_REPORTED）。reuse-review.mjs schema v2 强制 REUSABLE 六组必要证据：uniqueId(39/39 pass), type(39/39; whitelist必要不充分), originalPosition(39/39), rotation(39/39), sizeSource(34/39; 5个参数冲突: 书架2/接待台2/壁灯1), provenance(39/39; legacy.sourceSha256==旧规格sha69c7…7566, legacy.path解析到源且id匹配)。allRequiredEvidence34; whitelistCandidates23且全部通过→ REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；与round08数字同但现由强制门禁得出；REUSABLE仅记录级候选非实物验收。新增6项F08负向tests（缺/重复ID、unknown type、缺/NaN/越界位置、缺/NaN旋转、无效尺寸、错provenance、白名单缺position）全部降级；原91 tests未改；总97/97 pass。A/B未改：候选revision仍 rev_5a0613…/rev_423a34…；旧JSONsha69c7…7566、469dirty未动。new finding A3-1S-F-08 addressed(待审)；此前F-04/F-05/F-07等open不变。Human接受/round07-08 ChatGPT审查为输入，未写review/accepted字段。",
+  "technical_state": "2026-12-20 A3-1S-F-08 Evidence Completeness 最终交付 round 3DBUILD-20261220-09（base e551b62, fixed 4e81dc7, publication a7caff22, 123/123 handoff files verified, HARNESS_REPORTED）。reuse-review.mjs schema v2 强制 REUSABLE 六组必要证据：uniqueId(39/39 pass), type(39/39; whitelist必要不充分), originalPosition(39/39), rotation(39/39), sizeSource(34/39; 5个参数冲突: 书架2/接待台2/壁灯1), provenance(39/39; legacy.sourceSha256==旧规格sha69c7…7566, legacy.path解析到源且id匹配)。allRequiredEvidence34; whitelistCandidates23且全部通过→ REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；与round08数字同但现由强制门禁得出；REUSABLE仅记录级候选非实物验收。新增6项F08负向tests（缺/重复ID、unknown type、缺/NaN/越界位置、缺/NaN旋转、无效尺寸、错provenance、白名单缺position）全部降级；原91 tests未改；总97/97 pass。A/B未改：候选revision仍 rev_5a0613…/rev_423a34…；旧JSONsha69c7…7566、469dirty未动。new finding A3-1S-F-08 addressed(待审)；此前F-04/F-05/F-07等open不变。Human接受/round07-08 ChatGPT审查为输入，未写review/accepted字段。 | A3-2 ASSESSMENT (round10): 61 requirements=HUMAN6/SOURCE2/PROPOSED17/UNKNOWN36; 30 site gaps=VERIFIED4/PARTIALLY6/UNVERIFIED4/MISSING16; A/B only read fit matrix13 (A favors entrance-room experience + larger retail; B bigger experience room + front lightfood/retail; both only in self-authored targets; different main routes NOT_VERIFIED; no winner). 8 AI capability acceptance defined (A3-2-T1); actual run BLOCKED_BY_HUMAN_DECISION; field measurement BLOCKED_BY_EXTERNAL_DEPENDENCY; development NOT AUTHORIZED; no code/A-B/data changes; old JSON sha69c7…7566 & 469dirty unchanged.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -285,7 +315,8 @@
     "2026-12-20 A3-1S：新增 A3-1S 阶段/AM3-1S 与 A3-1S-0..6 任务；H-11-confirmed（Human 授权 A3-1S）。",
     "2026-12-20 A3-1S 实施完成：A3-1S-1..6 completed，task evidence 已记；A3-F-01/03 addressed；新增 A3-1S-F-01..05 open；未启动任何后续授权。",
     "round08 plan r9：新增 A3-1S-FR-0..6 任务（Findings Resolution）；current r16记录全部 completed；四项 review 问题→F-01/F-02/F-03 addressed + A3-1S-F-06 addressed；A3-1S-F-01..03 状态更新；新增 A3-1S-F-06/07；A3-1S-F-04/05 与继承 A3-F 仍有 open；未关闭 review/accepted。",
-    "round09 plan r10/current r18：新增 A3-1S-F08-0..4 completed；新增 finding A3-1S-F-08→addressed；重跑39件 23/0/16 未变（现在证据门禁通过）；tests 97。"
+    "round09 plan r10/current r18：新增 A3-1S-F08-0..4 completed；新增 finding A3-1S-F-08→addressed；重跑39件 23/0/16 未变（现在证据门禁通过）；tests 97。",
+    "A3-2 assessment plan r11/current r20：新增 phase A3-2、milestone AM3-2、tasks A3-2-0..6 completed；需求61(6/2/17/36)、缺口30(4/6/4/16)、A/B fits13、AI能力8；不选A/B赢家、不开发。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -328,9 +359,14 @@
     "round08 仍未解决：A3-1S-F-03 旧39件是否复用需Human（23 REUSABLE候选/0 NOT_REUSABLE/16 INSUFFICIENT_DATA）",
     "round08 新开放：A3-1S-F-07 旧道具尺寸参数矛盾（书架1.6vs1.8/接待台2.4vs2.92/壁灯2.2vs0.235）",
     "round08 未做：交接包regression --fast在diff.py缺PIL处失败（工作区环境）；spec_coverage strict通过；未改viewer/数据",
-    "round09 F-08：REUSABLE 仅记录级候选（证据为类型模板/legacy provenance，未实物验收）；如 reviewer 不接受 legacy provenance 作为 provenance 需 Human 定义"
+    "round09 F-08：REUSABLE 仅记录级候选（证据为类型模板/legacy provenance，未实物验收）；如 reviewer 不接受 legacy provenance 作为 provenance 需 Human 定义",
+    "A3-2：所有面积/容量/经营需求仍 PROPOSED/UNKNOWN；无现场实测/结构MEP/预算B；下一阶段不能当真实经营需求验证",
+    "A3-2：1.2m主路线含内部门 vs 0.9m门位未测仍 NOT_VERIFIED；A/B各有不同主路线未过",
+    "A3-2：旧39件记录级候选非实物；无产权/状况/实测；未自动复用；预算B仍缺"
   ],
-  "blockers": [],
+  "blockers": [
+    "A3-2 下一阶段 A3-2-T1：BLOCKED_BY_HUMAN_DECISION（需求/预算/test brief 未确认）；现场测量 BLOCKED_BY_EXTERNAL_DEPENDENCY；开发 NOT AUTHORIZED"
+  ],
   "open_decision_ids": [
     "H-01",
     "H-02",
@@ -342,15 +378,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立复审 A3-1S-F-08 round 3DBUILD-20261220-09（fixed 4e81dc7，publication a7caff22，123/123 handoff files verified，HARNESS_REPORTED）与 Human 后续决定。F-08 已修：REUSABLE 强制六组证据字段，39件重跑仍23/0/16，97/97测试。未改A/B/旧JSON/469dirty；未设置审查或接受状态；不启动A4。",
+  "next_action": "等待 ChatGPT 独立审查 A3-2（round 3DBUILD-20261220-10，assessment）；等待 Human 就 D-01..D-11（经营需求/面积容量/预算B/门洞1.2m/设备运营/旧资产/测试brief/现场测量授权）决策。未获授权不启动 A3-2-T1、A4、A2-1、A2-2 或任何开发。",
   "last_change": {
-    "at": "2026-12-20T13:28:01.790Z",
+    "at": "2026-12-20T15:48:02.265814Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-20261220-09 @ a7caff22；123/123 files verified；HARNESS_REPORTED",
+    "source": "A3-2 assessment: requirements/gaps/A-B fit/AI acceptance; self-review SELF_REVIEW_PASS",
     "evidence_refs": [
-      "state/rounds/3DBUILD-20261220-09.json",
-      "handoff/rounds/3DBUILD-20261220-09/publication.json",
-      "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md"
+      "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
+      "交接包/docs/A3-2_2026-12-20/evidence/self-review.json"
     ]
   }
 }

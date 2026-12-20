@@ -1,0 +1,495 @@
+TAP version 13
+# Subtest: canonicalJson: key ordering, nesting, number handling, failure on non-finite
+ok 1 - canonicalJson: key ordering, nesting, number handling, failure on non-finite
+  ---
+  duration_ms: 1.20275
+  ...
+# Subtest: F-01: revision input range is explicit and excludes self-reference / derived fields
+ok 2 - F-01: revision input range is explicit and excludes self-reference / derived fields
+  ---
+  duration_ms: 5.148
+  ...
+# Subtest: F-01: same canonical content = same revision (key order and object insertion order irrelevant)
+ok 3 - F-01: same canonical content = same revision (key order and object insertion order irrelevant)
+  ---
+  duration_ms: 0.527792
+  ...
+# Subtest: F-01: changing canonical content changes revision; assets participate
+ok 4 - F-01: changing canonical content changes revision; assets participate
+  ---
+  duration_ms: 0.408959
+  ...
+# Subtest: F-01: verifyRevision detects tamper; no cyclic object graph is hashable
+ok 5 - F-01: verifyRevision detects tamper; no cyclic object graph is hashable
+  ---
+  duration_ms: 1.676958
+  ...
+# Subtest: F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
+ok 6 - F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
+  ---
+  duration_ms: 0.106083
+  ...
+# Subtest: schemas declare JSON Schema 2020-12 and load
+ok 7 - schemas declare JSON Schema 2020-12 and load
+  ---
+  duration_ms: 3.451542
+  ...
+# Subtest: actual imported Vena state satisfies schemas + semantic checks
+ok 8 - actual imported Vena state satisfies schemas + semantic checks
+  ---
+  duration_ms: 1911.620916
+  ...
+# Subtest: manifest square: valid passes; missing required / wrong units / bad revision fail
+ok 9 - manifest square: valid passes; missing required / wrong units / bad revision fail
+  ---
+  duration_ms: 1.082541
+  ...
+# Subtest: entity schema: valid and negative tests; parent is forbidden
+ok 10 - entity schema: valid and negative tests; parent is forbidden
+  ---
+  duration_ms: 0.464542
+  ...
+# Subtest: relation schema: valid and negative tests
+ok 11 - relation schema: valid and negative tests
+  ---
+  duration_ms: 0.173875
+  ...
+# Subtest: semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
+ok 12 - semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
+  ---
+  duration_ms: 123.35425
+  ...
+# Subtest: manifest stats are not part of the revision preimage
+ok 13 - manifest stats are not part of the revision preimage
+  ---
+  duration_ms: 36.559083
+  ...
+# Subtest: legacy import is read-only, complete per declared mapping, and deterministic
+ok 14 - legacy import is read-only, complete per declared mapping, and deterministic
+  ---
+  duration_ms: 2970.500333
+  ...
+# Subtest: legacy mapping preserves source pointers, legacyId, asset references and L0
+ok 15 - legacy mapping preserves source pointers, legacyId, asset references and L0
+  ---
+  duration_ms: 3.795666
+  ...
+# Subtest: import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
+ok 16 - import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
+  ---
+  duration_ms: 0.671375
+  ...
+# Subtest: happy path: create → update → move → add/remove relation; preview never mutates canonical state
+ok 17 - happy path: create → update → move → add/remove relation; preview never mutates canonical state
+  ---
+  duration_ms: 3930.160625
+  ...
+# Subtest: invalid operations are rejected and leave canonical state untouched
+ok 18 - invalid operations are rejected and leave canonical state untouched
+  ---
+  duration_ms: 379.406875
+  ...
+# Subtest: optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
+ok 19 - optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
+  ---
+  duration_ms: 770.623458
+  ...
+# Subtest: preview lifecycle: expiry, cancel, one-time consumption
+ok 20 - preview lifecycle: expiry, cancel, one-time consumption
+  ---
+  duration_ms: 935.220916
+  ...
+# Subtest: F-04 approval is bound to project, actor, baseRevision, preview digest and scope
+ok 21 - F-04 approval is bound to project, actor, baseRevision, preview digest and scope
+  ---
+  duration_ms: 1401.535709
+  ...
+# Subtest: F-04 failed object persistence does not pollute canonical state and the same preview can retry
+ok 22 - F-04 failed object persistence does not pollute canonical state and the same preview can retry
+  ---
+  duration_ms: 674.777666
+  ...
+# Subtest: F-04 revert appends compensation, restores business state, and does not rewrite history
+ok 23 - F-04 revert appends compensation, restores business state, and does not rewrite history
+  ---
+  duration_ms: 649.17925
+  ...
+# Subtest: approval record carries the bound fields explicitly
+ok 24 - approval record carries the bound fields explicitly
+  ---
+  duration_ms: 353.657708
+  ...
+# Subtest: local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
+ok 25 - local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
+  ---
+  duration_ms: 1842.098083
+  ...
+# Subtest: L0 is tiny and loads from manifest + derived/l0.json only
+ok 26 - L0 is tiny and loads from manifest + derived/l0.json only
+  ---
+  duration_ms: 77.717667
+  ...
+# Subtest: query: summary-like counts, get by id, object catalog, by type
+ok 27 - query: summary-like counts, get by id, object catalog, by type
+  ---
+  duration_ms: 98.758625
+  ...
+# Subtest: query: building / level / space scope filters resolve via relations
+ok 28 - query: building / level / space scope filters resolve via relations
+  ---
+  duration_ms: 62.189917
+  ...
+# Subtest: query: pagination + field projection keeps local responses small
+ok 29 - query: pagination + field projection keeps local responses small
+  ---
+  duration_ms: 65.699417
+  ...
+# Subtest: F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
+ok 30 - F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
+  ---
+  duration_ms: 2932.972125
+  ...
+# Subtest: F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
+ok 31 - F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
+  ---
+  duration_ms: 1.200792
+  ...
+# Subtest: F-05 numeric boundaries and string escaping are deterministic
+ok 32 - F-05 numeric boundaries and string escaping are deterministic
+  ---
+  duration_ms: 1.230083
+  ...
+# Subtest: F-05 illegal values are rejected, never silently serialized
+ok 33 - F-05 illegal values are rejected, never silently serialized
+  ---
+  duration_ms: 1.608959
+  ...
+# Subtest: F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
+ok 34 - F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
+  ---
+  duration_ms: 200.782583
+  ...
+# Subtest: F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
+ok 35 - F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
+  ---
+  duration_ms: 69.56925
+  ...
+# Subtest: F-08 shipped MBP schemas use only keywords the validator executes
+ok 36 - F-08 shipped MBP schemas use only keywords the validator executes
+  ---
+  duration_ms: 1.556375
+  ...
+# Subtest: F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
+ok 37 - F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
+  ---
+  duration_ms: 1.437625
+  ...
+# Subtest: F-08 every declared keyword has an effect (positive / negative cases)
+ok 38 - F-08 every declared keyword has an effect (positive / negative cases)
+  ---
+  duration_ms: 0.424625
+  ...
+# Subtest: F-08 valid schemas still validate the real 1583-entity Vena state
+ok 39 - F-08 valid schemas still validate the real 1583-entity Vena state
+  ---
+  duration_ms: 1976.431875
+  ...
+# Subtest: A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
+ok 40 - A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
+  ---
+  duration_ms: 1767.925167
+  ...
+# Subtest: A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
+ok 41 - A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
+  ---
+  duration_ms: 1721.355084
+  ...
+# Subtest: split/merge buckets is maintenance-only and preserves revision + content
+ok 42 - split/merge buckets is maintenance-only and preserves revision + content
+  ---
+  duration_ms: 2439.126917
+  ...
+# Subtest: local entity read reads exactly one shard (not all entities) and returns the same entity
+ok 43 - local entity read reads exactly one shard (not all entities) and returns the same entity
+  ---
+  duration_ms: 4.2995
+  ...
+# Subtest: a tampered shard is caught by full load (not silently trusted)
+ok 44 - a tampered shard is caught by full load (not silently trusted)
+  ---
+  duration_ms: 155.267458
+  ...
+# Subtest: manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
+ok 45 - manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
+  ---
+  duration_ms: 1.106542
+  ...
+# Subtest: revision-level state cache: miss -> hit, and clear makes disk authoritative again
+ok 46 - revision-level state cache: miss -> hit, and clear makes disk authoritative again
+  ---
+  duration_ms: 2184.069625
+  ...
+# Subtest: multi-process: a child commit changes the manifest; the parent never reuses the old cached state
+ok 47 - multi-process: a child commit changes the manifest; the parent never reuses the old cached state
+  ---
+  duration_ms: 901.24825
+  ...
+# Subtest: cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
+ok 48 - cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
+  ---
+  duration_ms: 1096.016542
+  ...
+# Subtest: cache state carries revision identity; a stale revision lookup cannot return another revision
+ok 49 - cache state carries revision identity; a stale revision lookup cannot return another revision
+  ---
+  duration_ms: 219.879791
+  ...
+# Subtest: preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
+ok 50 - preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
+  ---
+  duration_ms: 3253.466084
+  ...
+# Subtest: preview state machine: approved preview can be cancelled; expired cannot be approved
+ok 51 - preview state machine: approved preview can be cancelled; expired cannot be approved
+  ---
+  duration_ms: 1940.50125
+  ...
+# Subtest: F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
+ok 52 - F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
+  ---
+  duration_ms: 805.478125
+  ...
+# Subtest: F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
+ok 53 - F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
+  ---
+  duration_ms: 1336.092917
+  ...
+# Subtest: F-06 concurrent commit of one preview: exactly one success, no duplicate commit
+ok 54 - F-06 concurrent commit of one preview: exactly one success, no duplicate commit
+  ---
+  duration_ms: 516.56
+  ...
+# Subtest: F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
+ok 55 - F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
+  ---
+  duration_ms: 701.393625
+  ...
+# Subtest: SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
+ok 56 - SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
+  ---
+  duration_ms: 474.767375
+  ...
+# Subtest: SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
+ok 57 - SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
+  ---
+  duration_ms: 527.392125
+  ...
+# Subtest: disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
+ok 58 - disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
+  ---
+  duration_ms: 2768.529459
+  ...
+# Subtest: UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
+ok 59 - UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
+  ---
+  duration_ms: 2220.29625
+  ...
+# Subtest: no design_meta: design validation is not applicable, old A1/A2 state is untouched
+ok 60 - no design_meta: design validation is not applicable, old A1/A2 state is untouched
+  ---
+  duration_ms: 2.852208
+  ...
+# Subtest: A/B plans are structurally valid; required semantic objects, sources and assumptions are present
+ok 61 - A/B plans are structurally valid; required semantic objects, sources and assumptions are present
+  ---
+  duration_ms: 448.893459
+  ...
+# Subtest: zone area is derived from rect geometry (146.004 m2 total), not copied from an attr or __corr
+ok 62 - zone area is derived from rect geometry (146.004 m2 total), not copied from an attr or __corr
+  ---
+  duration_ms: 229.937292
+  ...
+# Subtest: design metrics are derived (formula + inputs) and not LLM-provided numbers
+ok 63 - design metrics are derived (formula + inputs) and not LLM-provided numbers
+  ---
+  duration_ms: 60.476292
+  ...
+# Subtest: evaluation is deterministic (same state -> same JSON) and does not mutate state
+ok 64 - evaluation is deterministic (same state -> same JSON) and does not mutate state
+  ---
+  duration_ms: 86.018333
+  ...
+# Subtest: a zone outside its space fails the hard gate and validateDesignProject reports it
+ok 65 - a zone outside its space fails the hard gate and validateDesignProject reports it
+  ---
+  duration_ms: 105.570917
+  ...
+# Subtest: missing design_meta fields / wrong constraint kinds are rejected structurally
+ok 66 - missing design_meta fields / wrong constraint kinds are rejected structurally
+  ---
+  duration_ms: 23.342333
+  ...
+# Subtest: rect geometry / overlap helpers and footprint rotation are deterministic
+ok 67 - rect geometry / overlap helpers and footprint rotation are deterministic
+  ---
+  duration_ms: 1.366042
+  ...
+# Subtest: A/B satisfy area, boundary, overlap, program coverage and entrance-region checks (hard FAIL = 0)
+ok 68 - A/B satisfy area, boundary, overlap, program coverage and entrance-region checks (hard FAIL = 0)
+  ---
+  duration_ms: 373.9065
+  ...
+# Subtest: zone overlapping or crossing the space boundary is a hard FAIL
+ok 69 - zone overlapping or crossing the space boundary is a hard FAIL
+  ---
+  duration_ms: 188.612209
+  ...
+# Subtest: unauthorized prop overlap and prop out-of-bound are hard FAIL
+ok 70 - unauthorized prop overlap and prop out-of-bound are hard FAIL
+  ---
+  duration_ms: 98.194792
+  ...
+# Subtest: furniture inside the 1m entrance apron is a hard FAIL; missing entrance is NOT_VERIFIED
+ok 71 - furniture inside the 1m entrance apron is a hard FAIL; missing entrance is NOT_VERIFIED
+  ---
+  duration_ms: 49.71875
+  ...
+# Subtest: interior doors are explicit assumptions: 0.9m doorway limits the conditional 1.2m route
+ok 72 - interior doors are explicit assumptions: 0.9m doorway limits the conditional 1.2m route
+  ---
+  duration_ms: 85.627834
+  ...
+# Subtest: circulationModel alone returns the assumed-door raster model and conditional results
+ok 73 - circulationModel alone returns the assumed-door raster model and conditional results
+  ---
+  duration_ms: 53.373833
+  ...
+# Subtest: E2E: same base produces two different, independently committed designs with 39 explicit dispositions each
+ok 74 - E2E: same base produces two different, independently committed designs with 39 explicit dispositions each
+  ---
+  duration_ms: 0.90575
+  ...
+# Subtest: E2E: design states carry ProgramRequirement/Zone/Constraint semantics and derived metrics
+ok 75 - E2E: design states carry ProgramRequirement/Zone/Constraint semantics and derived metrics
+  ---
+  duration_ms: 101.622875
+  ...
+# Subtest: E2E: each option can be reverted to the exact base revision with an audited revert change set
+ok 76 - E2E: each option can be reverted to the exact base revision with an audited revert change set
+  ---
+  duration_ms: 0.226958
+  ...
+# Subtest: domain ops: zone geometry adjustment, move/rotate, delete and restore a new prop are structured and evaluation follows geometry
+ok 77 - domain ops: zone geometry adjustment, move/rotate, delete and restore a new prop are structured and evaluation follows geometry
+  ---
+  duration_ms: 99.827208
+  ...
+# Subtest: invalid design is rejected by propose/validateProject and leaves the state and previews untouched
+ok 78 - invalid design is rejected by propose/validateProject and leaves the state and previews untouched
+  ---
+  duration_ms: 172.820625
+  ...
+# Subtest: transaction gates: expired preview, stale base and failed preview do not change HEAD; failed commit leaves no new change set
+ok 79 - transaction gates: expired preview, stale base and failed preview do not change HEAD; failed commit leaves no new change set
+  ---
+  duration_ms: 965.958708
+  ...
+# Subtest: cost/quantity reports separate new furniture, known baseline reference, unknown renovation and missing budget
+ok 80 - cost/quantity reports separate new furniture, known baseline reference, unknown renovation and missing budget
+  ---
+  duration_ms: 0.279166
+  ...
+# Subtest: comparison is structural, same-base, same-rule and shows material allocation differences
+ok 81 - comparison is structural, same-base, same-rule and shows material allocation differences
+  ---
+  duration_ms: 0.170792
+  ...
+# Subtest: E2E determinism: a fresh rebuild from the same base yields the same design revisions and evaluation
+ok 82 - E2E determinism: a fresh rebuild from the same base yields the same design revisions and evaluation
+  ---
+  duration_ms: 2545.181917
+  ...
+# Subtest: both preview HTMLs embed the same validation data as the committed evidence
+ok 83 - both preview HTMLs embed the same validation data as the committed evidence
+  ---
+  duration_ms: 53.5675
+  ...
+# Subtest: preview embedded legacy spec has exactly the design furniture (35) and no old B1 1F prop ids
+ok 84 - preview embedded legacy spec has exactly the design furniture (35) and no old B1 1F prop ids
+  ---
+  duration_ms: 1401.807292
+  ...
+# Subtest: preview exposes zone colors, per-zone area, constraints and the A/B compare page
+ok 85 - preview exposes zone colors, per-zone area, constraints and the A/B compare page
+  ---
+  duration_ms: 59.243125
+  ...
+# Subtest: viewer preview file exists for both options and has no network-only asset reference injected
+ok 86 - viewer preview file exists for both options and has no network-only asset reference injected
+  ---
+  duration_ms: 41.024542
+  ...
+# Subtest: F-01: 172 actual ops = mutually exclusive op types; 39 relation removals are cascade effects, not ops
+ok 87 - F-01: 172 actual ops = mutually exclusive op types; 39 relation removals are cascade effects, not ops
+  ---
+  duration_ms: 31.427625
+  ...
+# Subtest: F-02: 1.2m is checked per primary route and per interior door; passage and door width are separate
+ok 88 - F-02: 1.2m is checked per primary route and per interior door; passage and door width are separate
+  ---
+  duration_ms: 274.266
+  ...
+# Subtest: F-02: unknown door position stays NOT_VERIFIED even if door width is made 1.2m+; a blocked no-door route can FAIL
+ok 89 - F-02: unknown door position stays NOT_VERIFIED even if door width is made 1.2m+; a blocked no-door route can FAIL
+  ---
+  duration_ms: 378.527667
+  ...
+# Subtest: F-03: PROPOSED program targets are unconfirmed assumptions; out-of-range is not a formal PASS/FAIL
+ok 90 - F-03: PROPOSED program targets are unconfirmed assumptions; out-of-range is not a formal PASS/FAIL
+  ---
+  duration_ms: 119.876167
+  ...
+# Subtest: F-04: all 39 old props have a per-item reuse classification with evidence, gaps and dispositions
+ok 91 - F-04: all 39 old props have a per-item reuse classification with evidence, gaps and dispositions
+  ---
+  duration_ms: 19.025541
+  ...
+# Subtest: F-08: mandatory evidence fields are declared; 39-item evidence gate reproduces 23/0/16
+ok 92 - F-08: mandatory evidence fields are declared; 39-item evidence gate reproduces 23/0/16
+  ---
+  duration_ms: 47.642375
+  ...
+# Subtest: F-08: missing unique ID / type / position / rotation downgrades a whitelisted REUSABLE item
+ok 93 - F-08: missing unique ID / type / position / rotation downgrades a whitelisted REUSABLE item
+  ---
+  duration_ms: 95.54375
+  ...
+# Subtest: F-08: invalid/ambiguous dimensions and unknown types are not REUSABLE
+ok 94 - F-08: invalid/ambiguous dimensions and unknown types are not REUSABLE
+  ---
+  duration_ms: 88.388083
+  ...
+# Subtest: F-08: missing/wrong provenance or source identity mismatch downgrades REUSABLE
+ok 95 - F-08: missing/wrong provenance or source identity mismatch downgrades REUSABLE
+  ---
+  duration_ms: 140.026125
+  ...
+# Subtest: F-08: whitelist alone is not sufficient; record-level candidate is not physical acceptance
+ok 96 - F-08: whitelist alone is not sufficient; record-level candidate is not physical acceptance
+  ---
+  duration_ms: 24.507167
+  ...
+# Subtest: F-08: invalid sizes and unknown positions fail closed (no throw, no REUSABLE)
+ok 97 - F-08: invalid sizes and unknown positions fail closed (no throw, no REUSABLE)
+  ---
+  duration_ms: 12.271834
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14417.593

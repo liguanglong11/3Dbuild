@@ -1,0 +1,116 @@
+{
+  "schema": "a3-2-self-review/1",
+  "date": "2026-12-20",
+  "deliverable_status": "SELF_REVIEW_PASS",
+  "next_stage_status": {
+    "actual_ai_task_run": "BLOCKED_BY_HUMAN_DECISION",
+    "field_measurement": "BLOCKED_BY_EXTERNAL_DEPENDENCY",
+    "development": "NOT_AUTHORIZED"
+  },
+  "checks": [
+    {
+      "item": "only allowed requirement statuses used",
+      "result": true,
+      "detail": "HUMAN_CONFIRMED 6 / SOURCE_VERIFIED 2 / PROPOSED_ASSUMPTION 17 / UNKNOWN 36"
+    },
+    {
+      "item": "only allowed gap levels used",
+      "result": true,
+      "detail": "VERIFIED 4 / PARTIALLY_VERIFIED 6 / UNVERIFIED 4 / MISSING 16"
+    },
+    {
+      "item": "no historical assumption promoted to HUMAN_CONFIRMED",
+      "result": true,
+      "detail": "A3_SCENARIO identity, targets and style remain PROPOSED; only 6 direct Human scope/rule/theme items marked confirmed"
+    },
+    {
+      "item": "A/B not modified",
+      "result": true,
+      "detail": "no code or evidence changes; revisions still A rev_5a0613…, B rev_423a34…"
+    },
+    {
+      "item": "no Vena JSON change",
+      "result": true,
+      "detail": "sha256 69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566"
+    },
+    {
+      "item": "469 dirty untouched",
+      "result": true
+    },
+    {
+      "item": "no development/no new deps",
+      "result": true
+    },
+    {
+      "item": "8 capability acceptance defined with input/output/acceptance/failure",
+      "result": true,
+      "detail": "AI-CAP-01..08 in ai-design-acceptance.json"
+    },
+    {
+      "item": "human decisions listed",
+      "result": true,
+      "detail": "D-01..D-11"
+    },
+    {
+      "item": "review/accepted state not set",
+      "result": true,
+      "detail": "state reviews remain unchanged; HARNESS_REPORTED only"
+    },
+    {
+      "item": "other findings not closed",
+      "result": true,
+      "detail": "A3-1S-F-01/02/03/04/05/07 and A3-F-02/04/05/06 remain open; F08 addressed"
+    }
+  ],
+  "unknowns_not_resolved": [
+    "site measurements",
+    "structures/MEP/fire/accessibility",
+    "door location/swing",
+    "budget B",
+    "business requirements/customer targets",
+    "asset physical condition",
+    "actual operating flows/equipment"
+  ],
+  "note": "Self-review only. Independent ChatGPT review and Human decisions not yet performed.",
+  "baseline": {
+    "base_commit": "6905c436e0bc871bb26b5e73f408356c4ae3573f",
+    "inherited_rounds": [
+      "3DBUILD-20261220-05 A3 assessment (accepted)",
+      "3DBUILD-20261220-07 A3-1S (Human accepted limited scope)",
+      "3DBUILD-20261220-08 Findings Resolution (Human accepted)",
+      "3DBUILD-20261220-09 F-08 (ChatGPT PASS_WITH_FINDINGS; Human accepted per instruction)"
+    ]
+  },
+  "observed": {
+    "requirements": {
+      "total": 61,
+      "HUMAN_CONFIRMED": 6,
+      "SOURCE_VERIFIED": 2,
+      "PROPOSED_ASSUMPTION": 17,
+      "UNKNOWN": 36
+    },
+    "site_gaps": {
+      "total": 30,
+      "VERIFIED": 4,
+      "PARTIALLY_VERIFIED": 6,
+      "UNVERIFIED": 4,
+      "MISSING": 16
+    },
+    "ab_fit_rows": 13,
+    "capabilities": 8,
+    "oldJsonSha256": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "originalDirty": 469,
+    "aRevisions": [
+      "rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2"
+    ],
+    "bRevision": "rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322"
+  },
+  "baseline_tests": {
+    "command": "node --test mbp/test/*.test.mjs",
+    "total": 97,
+    "pass": 97,
+    "fail": 0,
+    "tap": "evidence/a32-baseline-tests.tap",
+    "note": "assessment did not change code; existing test suite re-run as baseline sanity"
+  }
+}

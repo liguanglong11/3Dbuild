@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 10,
-  "updated_at": "2026-12-20T13:20:56.806834Z",
+  "revision": 11,
+  "updated_at": "2026-12-20T15:48:02.265814Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -73,6 +73,11 @@
       "id": "A3-1S",
       "title": "A3-1S · B1 栋一层 146.01 m² 概念设计垂直切片（2026-12-20 Human 授权）",
       "detail": "只 B1 1F：最小领域语义 ProgramRequirement/Zone/Constraint/Metric；确定性面积/边界/重叠/入口/动线检查；结构化领域操作；两套不同概念方案；MBP 事务/回滚；复用现有 three.js viewer；E2E + AC。不改旧 JSON/469 dirty；不启动 A2-1/A2-2。"
+    },
+    {
+      "id": "A3-2",
+      "title": "A3-2 · Design Requirements & Site Data Assessment（2026-12-20，assessment only）",
+      "detail": "只评估：真实需求台账（四状态）与现场数据缺口（四级）、只读 A/B 需求符合性、下一阶段 AI 设计能力验收方案；不改 A/B/旧JSON/门墙/469dirty；不开发。"
     }
   ],
   "milestones": [
@@ -150,6 +155,11 @@
       "id": "AM3-1S",
       "title": "AM3-1S · A3-1S 验收（B1 1F 垂直切片）",
       "phase": "A3-1S"
+    },
+    {
+      "id": "AM3-2",
+      "title": "AM3-2 · A3-2 需求与现场数据评估验收（assessment only）",
+      "phase": "A3-2"
     }
   ],
   "tasks": [
@@ -733,6 +743,79 @@
         "A3-1S-F08-3"
       ],
       "acceptance": "plan/current/finding更新；build/publish round09；fixed/publication真实；L1/L2/L3/stable；不设review/accepted；不改A/B/数据。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-0",
+      "title": "A3-2-0 · 继承/恢复信任基线",
+      "milestone": "AM3-2",
+      "depends_on": [],
+      "acceptance": "继承 A3 Assessment/round07-08-09 accepted 范围；旧JSONsha/469dirty保护；不升级历史假设。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-1",
+      "title": "A3-2-1 · 真实需求台账",
+      "milestone": "AM3-2",
+      "depends_on": [
+        "A3-2-0"
+      ],
+      "acceptance": "围绕 B1 1F 整理经营定位/功能/面积容量/动线/设备运营/预算/建筑安全/可调待定；61项每项 HUMAN_CONFIRMED/SOURCE_VERIFIED/PROPOSED_ASSUMPTION/UNKNOWN；6/2/17/36。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-2",
+      "title": "A3-2-2 · 现场数据缺口清单",
+      "milestone": "AM3-2",
+      "depends_on": [
+        "A3-2-0"
+      ],
+      "acceptance": "平面尺寸/结构/门洞/旧家具实物/媒体/测量项；30项 VERIFIED/PARTIALLY_VERIFIED/UNVERIFIED/MISSING；4/6/4/16。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-3",
+      "title": "A3-2-3 · A/B 只读需求符合性",
+      "milestone": "AM3-2",
+      "depends_on": [
+        "A3-2-1",
+        "A3-2-2"
+      ],
+      "acceptance": "A/B 各自适合的假设经营目标、支持/反对需求、缺失数据、需测量/需商业决策；不选赢家；13行 fit matrix。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-4",
+      "title": "A3-2-4 · 下一阶段 AI 设计能力验收草案",
+      "milestone": "AM3-2",
+      "depends_on": [
+        "A3-2-1",
+        "A3-2-2"
+      ],
+      "acceptance": "A3-2-T1 受控真实任务；8能力 input/output/验收/失败；测试资料、hidden invalid、总gate；BLOCKED_BY_HUMAN_DECISION。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-5",
+      "title": "A3-2-5 · 评估报告与自审",
+      "milestone": "AM3-2",
+      "depends_on": [
+        "A3-2-1",
+        "A3-2-2",
+        "A3-2-3",
+        "A3-2-4"
+      ],
+      "acceptance": "主报告+4支持文档+READM/决策；事实-推断-假设-建议区分；SELF_REVIEW_PASS。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-2-6",
+      "title": "A3-2-6 · assessment round10 发布",
+      "milestone": "AM3-2",
+      "depends_on": [
+        "A3-2-5"
+      ],
+      "acceptance": "新唯一 assessment round；plan/current；fixed/publication；未设review/accepted；等待ChatGPT/Human。",
       "status": "planned"
     }
   ]

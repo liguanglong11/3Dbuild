@@ -1,0 +1,574 @@
+{
+  "schema": "a3-2-requirements-register/1",
+  "generated_at": "2026-12-20T15:46:02.027Z",
+  "definitions": {
+    "HUMAN_CONFIRMED": "已由当前/历史 Human 指令明确确认；仅限该原文范围",
+    "SOURCE_VERIFIED": "从权威旧规格/可复算源数据或已发布证据核对；不等于现场实测",
+    "PROPOSED_ASSUMPTION": "A3/A3-1S/设计方案中提出的假设，未经 Human 确认",
+    "UNKNOWN": "没有足够资料确认"
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "category": "scope",
+      "statement": "本轮只对 B1 栋一层 146.01 m² 概念设计做评估；不得扩展到其他楼层、其他建筑、施工设计或结构设计。",
+      "status": "HUMAN_CONFIRMED",
+      "source": "A3-2 指令 + A3-1S 授权范围",
+      "evidence": "当前 prompt §三; A3-1S round07/08 范围",
+      "decision_needed": "无"
+    },
+    {
+      "id": "REQ-02",
+      "category": "scope",
+      "statement": "A3-2 是评估任务，不是开发任务；本轮不得开始下一阶段开发。",
+      "status": "HUMAN_CONFIRMED",
+      "source": "A3-2 指令 §二/§四",
+      "evidence": "当前 prompt",
+      "decision_needed": "无"
+    },
+    {
+      "id": "REQ-03",
+      "category": "scope",
+      "statement": "不得修改 A/B 方案、Vena 原始 JSON、墙/柱/梁/门洞等结构、旧家具自动复用/处置、原工作区469 dirty；不得关闭其他 findings；不得实现 A4/A2-1/A2-2/Viewer 重构。",
+      "status": "HUMAN_CONFIRMED",
+      "source": "A3-2 指令 §四",
+      "evidence": "当前 prompt",
+      "decision_needed": "无"
+    },
+    {
+      "id": "REQ-04",
+      "category": "scope",
+      "statement": "Round07/08 的 acceptance 只针对概念设计工程原型，不代表接受 A/B 经营方案或未经确认的业务假设；Round09 F-08 已 Human 接受，本轮仍未授权下一阶段。",
+      "status": "HUMAN_CONFIRMED",
+      "source": "A3-2 指令 §一",
+      "evidence": "当前 prompt",
+      "decision_needed": "Human 若未来接受某个经营方案需单独决策"
+    },
+    {
+      "id": "REQ-05",
+      "category": "circulation",
+      "statement": "1.2m 净宽适用于入口→各主要功能区的指定主要路线（包括这些路线经过的内部门洞）；不自动要求所有房间之间的所有门洞达到1.2m；这是概念设计约束，不是建筑规范。",
+      "status": "HUMAN_CONFIRMED",
+      "source": "A3-1S-FINDINGS-RESOLUTION F-02 指令（2026-12-20）",
+      "evidence": "round08 A3_1S_F02_ROUTES_AND_DOORS.md; round02/03 tests",
+      "decision_needed": "门位/0.9m冲突仍待现场 or Human 决策"
+    },
+    {
+      "id": "REQ-06",
+      "category": "positioning",
+      "statement": "B1 1F 场景主题为雨林主题的亲子体验 + 轻食 + 文创零售概念；仅作为本次概念场景。",
+      "status": "HUMAN_CONFIRMED",
+      "source": "A3-1S 正式实施指令；A3-2 §三",
+      "evidence": "用户指令（场景描述）",
+      "decision_needed": null
+    },
+    {
+      "id": "REQ-07",
+      "category": "positioning",
+      "statement": "“园区首个自然教育主题的配套商业首店”作为经营定位。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3 Assessment A3_SCENARIO §2 brief",
+      "evidence": "A3_SCENARIO.md §2 (proposed)",
+      "decision_needed": "Human 确认是否采用此定位"
+    },
+    {
+      "id": "REQ-08",
+      "category": "positioning",
+      "statement": "目标客户为“亲子家庭与园区游客”。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief",
+      "evidence": "A3_SCENARIO.md §2",
+      "decision_needed": "Human 确认客户优先级与画像"
+    },
+    {
+      "id": "REQ-09",
+      "category": "positioning",
+      "statement": "典型停留时长 30–60 分钟。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief",
+      "evidence": "A3_SCENARIO.md §2",
+      "decision_needed": "Human/运营确认停留、翻台与客流"
+    },
+    {
+      "id": "REQ-10",
+      "category": "positioning",
+      "statement": "风格“温润雨林、浅色木、绿植与自然材料；不要高饱和游乐场”。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief",
+      "evidence": "A3_SCENARIO.md §2",
+      "decision_needed": "Human/品牌确认"
+    },
+    {
+      "id": "REQ-11",
+      "category": "positioning",
+      "statement": "实际目标客群优先级、年/高峰客流、转化与消费力数据。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "A3_SCENARIO 列为待用户补充输入",
+      "decision_needed": "需 Human/调研"
+    },
+    {
+      "id": "REQ-12",
+      "category": "positioning",
+      "statement": "品牌名称、视觉识别、导视内容与品牌规则。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/品牌"
+    },
+    {
+      "id": "REQ-13",
+      "category": "positioning",
+      "statement": "营业日/营业时间、季节性、峰谷。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-14",
+      "category": "positioning",
+      "statement": "商业模式、定价、收入目标与回报期。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-15",
+      "category": "positioning",
+      "statement": "实际经营方/团队、服务标准与人员配置。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-16",
+      "category": "program",
+      "statement": "功能应包含亲子自然教育/手作体验区。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief; A3-1S 方案计划",
+      "evidence": "A3_SCENARIO.md §2; scenario.mjs",
+      "decision_needed": "需 Human 确认实际用途与强度"
+    },
+    {
+      "id": "REQ-17",
+      "category": "program",
+      "statement": "功能应包含轻食咖啡 + 文创零售。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief; A3-1S 方案计划",
+      "evidence": "A3_SCENARIO.md §2; scenario.mjs",
+      "decision_needed": "需 Human 确认具体业态"
+    },
+    {
+      "id": "REQ-18",
+      "category": "program",
+      "statement": "功能应包含入口接待/导览/等候。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief; A3-1S 方案计划",
+      "evidence": "A3_SCENARIO.md §2; scenario.mjs",
+      "decision_needed": "需 Human 确认是否有此需求"
+    },
+    {
+      "id": "REQ-19",
+      "category": "program",
+      "statement": "A3-1S 的 requiredProgramKeys 为 experience/lightfood/retail/welcome/circulation（welcome、circulation 为自加辅助规划）。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S scenario.mjs (meta.programSetBasis)",
+      "evidence": "round08 evidence option-a/plan.json; f03 report",
+      "decision_needed": "Human 确认 program set"
+    },
+    {
+      "id": "REQ-20",
+      "category": "program",
+      "statement": "主要 accessProgramKeys = experience/lightfood/retail，逐条从入口检查主路线。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S scenario.mjs",
+      "evidence": "round08 validation checks",
+      "decision_needed": "可与 Human 确认主要功能优先级"
+    },
+    {
+      "id": "REQ-21",
+      "category": "program",
+      "statement": "实际活动内容、年龄范围、成组人数、单场时长、是否工作人员带领/自由活动。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "A3_SCENARIO 待补充",
+      "decision_needed": "需 Human/运营/教育负责人"
+    },
+    {
+      "id": "REQ-22",
+      "category": "program",
+      "statement": "实际菜单/轻食制作方式、座位服务模型、峰值翻台。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/餐饮运营"
+    },
+    {
+      "id": "REQ-23",
+      "category": "program",
+      "statement": "实际文创品类、供应商、库存、展示与储藏需求。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/零售运营"
+    },
+    {
+      "id": "REQ-24",
+      "category": "program",
+      "statement": "是否需要后台、员工休息、储物、收货/垃圾区；是否需要与顾客流线分离。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-25",
+      "category": "program",
+      "statement": "experience/lightfood/retail 的优先级、比例与冲突取舍。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "A3-1S A/B 只是两套假设，不是经营决定",
+      "decision_needed": "需 Human"
+    },
+    {
+      "id": "REQ-26",
+      "category": "program",
+      "statement": "B1 该空间是否被允许用于上述经营用途（租赁/许可/规划/消防使用性质）。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/法务/许可"
+    },
+    {
+      "id": "REQ-27",
+      "category": "area",
+      "statement": "可用空间基数：B1 1F 三个 space 合计宽×深为 58.719+28.566+58.719=146.004 m²。",
+      "status": "SOURCE_VERIFIED",
+      "source": "维纳旧规格 JSON 的 geometry.width×depth；A3-1S preflight",
+      "evidence": "source sha 69c7…7566; A3_1S_PREFLIGHT.md; preflight.json rooms",
+      "decision_needed": "若现场测量不同需重新计算"
+    },
+    {
+      "id": "REQ-28",
+      "category": "area",
+      "statement": "A3-1S 的 program area range：experience34–60(45)、lightfood25–40(31)、retail12–30(20)、welcome10–25(15)、circulation28–29(28.57) m²。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S self-authored；**不在 A3 AC-07**",
+      "evidence": "round08 F03 report and scenario.mjs; F08 evidence",
+      "decision_needed": "Human 逐项确认/替换，不能当正式需求"
+    },
+    {
+      "id": "REQ-29",
+      "category": "area",
+      "statement": "4 项 capacity minima：体验8工位、轻食12座、文创展示8m、入口等候4座。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3 Assessment AC-07 (假设值，待确认)",
+      "evidence": "A3_SCENARIO.md AC-07",
+      "decision_needed": "Human 确认阈值与计数"
+    },
+    {
+      "id": "REQ-30",
+      "category": "capacity",
+      "statement": "capacity 计数假设：椅子/吧椅/扶手椅/凳子=1座，长椅/沙发=2，展示柜/书架宽度求和，工作椅=工位。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S scenario.mjs / validation rules",
+      "evidence": "round08 F03 report",
+      "decision_needed": "需 Human 确认计法"
+    },
+    {
+      "id": "REQ-31",
+      "category": "area",
+      "statement": "Human 最后确认的面积、容量目标和可接受区间。",
+      "status": "UNKNOWN",
+      "source": "尚待确认",
+      "evidence": "F03 16项 checklist 全部 humanConfirmed:false",
+      "decision_needed": "需 Human"
+    },
+    {
+      "id": "REQ-32",
+      "category": "area",
+      "statement": "真实可经营容量、舒适度/客流容量、法定人员荷载或最大容纳人数。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需现场/消防/运营确认"
+    },
+    {
+      "id": "REQ-33",
+      "category": "area",
+      "statement": "扣除墙厚、柱、井道、机电末端后的实际净使用面积。",
+      "status": "UNKNOWN",
+      "source": "无资料；墙柱结构数据缺失",
+      "evidence": "site gaps",
+      "decision_needed": "需测绘/结构/MEP"
+    },
+    {
+      "id": "REQ-34",
+      "category": "area",
+      "statement": "未来扩展需求、可接受的面积弹性。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human"
+    },
+    {
+      "id": "REQ-35",
+      "category": "circulation",
+      "statement": "A3-1S 的主路线以房间1→走廊→房间2的空间邻接假设（experience/lightfood/retail 三个 accessProgramKeys）。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S scenario.mjs / evaluation",
+      "evidence": "round08 F02 report",
+      "decision_needed": "需 Human 确认主路线与优先级"
+    },
+    {
+      "id": "REQ-36",
+      "category": "circulation",
+      "statement": "内部门洞实际位置、宽/高、门扇形式/开启方向、走廊净宽和可用净空。",
+      "status": "UNKNOWN",
+      "source": "旧 data 仅 room.attrs.门洞 0.9×2.05；门位由 viewer.roomDoorSpec 假设推导，无实测",
+      "evidence": "round08 F02 report; round09 Bldg gaps",
+      "decision_needed": "需现场测量；门位不确定则 NOT_VERIFIED"
+    },
+    {
+      "id": "REQ-37",
+      "category": "circulation",
+      "statement": "顾客峰值动线、排队、入口缓冲与避开陈列/座位的实际行为。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需运营调研/人流模拟"
+    },
+    {
+      "id": "REQ-38",
+      "category": "circulation",
+      "statement": "员工/服务/上菜/清洁/收货动线及与顾客分离要求。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-39",
+      "category": "circulation",
+      "statement": "无障碍通行与使用要求。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/法规专业"
+    },
+    {
+      "id": "REQ-40",
+      "category": "circulation",
+      "statement": "消防疏散路线、出口和安全出口要求、占用人数/疏散距离。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需消防专业"
+    },
+    {
+      "id": "REQ-41",
+      "category": "furniture",
+      "statement": "A/B 各新增35件家具；具体数量与尺寸假设见 round08 计划与 evidence。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S design plan",
+      "evidence": "round08 F04/evidence option-a/b plan.json",
+      "decision_needed": "需 Human 确认实际需求与样式"
+    },
+    {
+      "id": "REQ-42",
+      "category": "furniture",
+      "statement": "A3-1S 中39件旧陈设逐件 not_participating（0复用）；F08分类为 REUSABLE23/NOT_REUSABLE0/INSUFFICIENT16（均为记录级）。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S design choice; round09 F08 evidence",
+      "evidence": "round09 report and asset-reuse-review.json",
+      "decision_needed": "Human 未决定是否复用/处置；不得自动改变"
+    },
+    {
+      "id": "REQ-43",
+      "category": "furniture",
+      "statement": "实际设备清单（咖啡机、水槽、冰箱、收银、消毒、储物等）及规格/尺寸。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/设备供应"
+    },
+    {
+      "id": "REQ-44",
+      "category": "furniture",
+      "statement": "设备所需的电、水、排水、通风、排烟、声学、照明条件与设备维护空间。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 MEP 专业"
+    },
+    {
+      "id": "REQ-45",
+      "category": "furniture",
+      "statement": "实际员工人数、工作位置、服务点位与培训/安全要求。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-46",
+      "category": "furniture",
+      "statement": "清洁、维护、储物、垃圾清运、补货等运营条件。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-47",
+      "category": "furniture",
+      "statement": "39件旧陈设的实物存在/尺寸/状态/产权需要现场或人工确认。",
+      "status": "UNKNOWN",
+      "source": "F08 evidence: physical baseline NOT_VERIFIED",
+      "evidence": "round09 report; F08 evidence",
+      "decision_needed": "需清点/产权确认"
+    },
+    {
+      "id": "REQ-48",
+      "category": "budget",
+      "statement": "预算 B 金额 / 可接受总投入上限。",
+      "status": "UNKNOWN",
+      "source": "A3_SCENARIO 明示本轮未提供",
+      "evidence": "round08 F03; A3_SCENARIO §2",
+      "decision_needed": "需 Human 提供"
+    },
+    {
+      "id": "REQ-49",
+      "category": "budget",
+      "statement": "预算范围（仅家具/软装，还是含装修/设备/运营/税费等）与审批流程。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human"
+    },
+    {
+      "id": "REQ-50",
+      "category": "cost",
+      "statement": "asset_registry 存在旧家具/软装参考价表；B1 1F 旧39估算19,480–54,900元（仅旧家具软装、非项目总价）。",
+      "status": "SOURCE_VERIFIED",
+      "source": "asset_registry 单价表；旧 05-造价汇总",
+      "evidence": "round08/09 F04/COST docs and 旧 JSON",
+      "decision_needed": "不是报价或预算确认；不能当总造价"
+    },
+    {
+      "id": "REQ-51",
+      "category": "cost",
+      "statement": "A/B 新增家具/软装估算：A 31,400–78,000元，B 28,000–70,000元（仅asset_registry家具/软装）。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3-1S build cost computation",
+      "evidence": "round08 evidence option-a/b summary cost",
+      "decision_needed": "Human 确认适用范围；预算B未提供"
+    },
+    {
+      "id": "REQ-52",
+      "category": "budget",
+      "statement": "装修人工、辅材、机电、拆除、运输、税、设计费、不可预见费、运营成本单价。",
+      "status": "UNKNOWN",
+      "source": "无数据",
+      "evidence": "A3-F-04 open; A3-1S cost excluded list",
+      "decision_needed": "需造价专业/供应商"
+    },
+    {
+      "id": "REQ-53",
+      "category": "budget",
+      "statement": "收入、毛利、回报/回本期目标。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/运营"
+    },
+    {
+      "id": "REQ-54",
+      "category": "building_safety",
+      "statement": "实际承重墙、柱梁板、结构体系、可开洞/不可动部位与荷载信息。",
+      "status": "UNKNOWN",
+      "source": "旧规格无 wall/slab/column/beam 和结构字段",
+      "evidence": "A3-F-02; preflight wall_slab_column_beam=[0,0,0,0]",
+      "decision_needed": "需结构测量/专业确认"
+    },
+    {
+      "id": "REQ-55",
+      "category": "building_safety",
+      "statement": "消防、无障碍、卫生、节能、暖通、电气等适用法规和审批要求。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需专业顾问/主管部门"
+    },
+    {
+      "id": "REQ-56",
+      "category": "building_safety",
+      "statement": "实际层高、吊顶净高、机电管线与末端、消防喷淋等；现有层高2.65m仅是旧规格照片推定。",
+      "status": "UNKNOWN",
+      "source": "旧规格有层高但未实测；MEP资料缺失",
+      "evidence": "A3_SCENARIO; site gaps",
+      "decision_needed": "需现场实测/图纸"
+    },
+    {
+      "id": "REQ-57",
+      "category": "building_safety",
+      "statement": "业主/租户是否允许改造、是否允许设置这些经营功能、装修限制。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human/业主"
+    },
+    {
+      "id": "REQ-58",
+      "category": "building_safety",
+      "statement": "现场是否存在结构/消防/无障碍等硬约束，必须据此调整方案。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "A3_F-02/04/05; F05",
+      "decision_needed": "需专业评估"
+    },
+    {
+      "id": "REQ-59",
+      "category": "flexibility",
+      "statement": "A3 brief 允许的概念调整范围：家具、软装、可移动展陈与导视；不得拆改承重/外墙，不新开窗，不新增夹层。",
+      "status": "PROPOSED_ASSUMPTION",
+      "source": "A3_SCENARIO §2 brief; A3-1S no structural change constraint",
+      "evidence": "A3_SCENARIO §2; current scope",
+      "decision_needed": "其中“不拆改结构”与当前HUMAN禁止相符；“可调整范围”待 Human确认"
+    },
+    {
+      "id": "REQ-60",
+      "category": "flexibility",
+      "statement": "实际可接受调整/不可调整/需审批的事项清单（资产、品牌、标识、租约、机电、开放时间）。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human"
+    },
+    {
+      "id": "REQ-61",
+      "category": "flexibility",
+      "statement": "发生冲突时的优先级（安全 > 法规 > 运营？体验/容量/成本/预算/工期？）。",
+      "status": "UNKNOWN",
+      "source": "无资料",
+      "evidence": "未提供",
+      "decision_needed": "需 Human"
+    }
+  ],
+  "summary": {
+    "total": 61,
+    "byStatus": {
+      "HUMAN_CONFIRMED": 6,
+      "PROPOSED_ASSUMPTION": 17,
+      "UNKNOWN": 36,
+      "SOURCE_VERIFIED": 2
+    }
+  },
+  "warnings": [
+    "Historical A3_SCENARIO brief is explicitly PROPOSED; do not promote.",
+    "HUMAN_CONFIRMED doesn’t mean A/B business scheme accepted; only the quoted scope/rule."
+  ]
+}

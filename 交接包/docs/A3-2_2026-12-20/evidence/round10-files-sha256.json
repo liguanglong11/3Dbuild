@@ -1,0 +1,106 @@
+{
+  "schema": "a3-2-file-sha256/1",
+  "base_commit": "6905c436e0bc871bb26b5e73f408356c4ae3573f",
+  "generated_at": "2026-12-20T15:48:47.761Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "bytes": 19988,
+      "sha256": "ec21257f195dca1eccd5bd97eea475c6bf85741656c477e5a9687bbecb6d332a"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "bytes": 7594,
+      "sha256": "08b1dc90c8440b22b9964eb07f4e46ff31233b25d6af74d59df74110c09861de"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "bytes": 31040,
+      "sha256": "5f050c596058d677d85eb16f97b3df07eaab4d3cb12bb933a359b69713b2e1d6"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_AB_FIT_ANALYSIS.md",
+      "status": "added",
+      "bytes": 3582,
+      "sha256": "089f3c0ad6e95e3c5487a395f25e70db0a338b023fa2c904d44e43ef9c703b27"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_AI_DESIGN_ACCEPTANCE.md",
+      "status": "added",
+      "bytes": 7532,
+      "sha256": "670339d1622840d678731a6bc7c6f0e59009f6b6ac289e1a975f6ae1662e1985"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
+      "status": "added",
+      "bytes": 22617,
+      "sha256": "4a104eef9098c209d0596d89cb009d45d0d098dc9f0a08029a9a982e84393847"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_HUMAN_DECISIONS.md",
+      "status": "added",
+      "bytes": 1389,
+      "sha256": "b9d1e72e7f5df61ca4cd599b0f2b6831c68309fdc1bff3f96044135e77eb0507"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_REQUIREMENTS_REGISTER.md",
+      "status": "added",
+      "bytes": 12583,
+      "sha256": "439f89efe1a2a0473492e62bcacd9404d0e3d65d214f50748fa76a153e553866"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/A3_2_SITE_DATA_GAPS.md",
+      "status": "added",
+      "bytes": 8404,
+      "sha256": "577b5538f71ce88738393736d87072bc0c9fc6a4de8efea19dd557731bee47c1"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/README.md",
+      "status": "added",
+      "bytes": 1910,
+      "sha256": "b1258ba48caead15652b1900b60d5513d297261a113438a75c40bc31ef2bdfad"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/a32-baseline-tests.tap",
+      "status": "added",
+      "bytes": 22164,
+      "sha256": "bb22e35c5cf4ecbbae6499e45edfdf93918a91ec9e60ea93340356f28cb111ac"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/ab-fit-matrix.json",
+      "status": "added",
+      "bytes": 7660,
+      "sha256": "732cb86188e278fe9f2bc1111be37e1e5a6fc683991439b8fd849fb7297df937"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/ai-design-acceptance.json",
+      "status": "added",
+      "bytes": 11030,
+      "sha256": "a16c2ac1342e3073e34e4fea15c7cec2d0460c91ecfeda4752fd30405c03d751"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/requirements-register.json",
+      "status": "added",
+      "bytes": 22394,
+      "sha256": "8c7c18ea319c0b438e9b2d00414666c8de142b5192f3babb166450b33e0d66e8"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/self-review.json",
+      "status": "added",
+      "bytes": 3662,
+      "sha256": "553029bf2e4fd1f60c9914fb42828050d123f9857eda400b32654ac912029d01"
+    },
+    {
+      "path": "交接包/docs/A3-2_2026-12-20/evidence/site-data-gaps.json",
+      "status": "added",
+      "bytes": 11491,
+      "sha256": "14edb594fdb46c2a92134823b1efe2859b8e2f4d90d75453598f411bb88b2c87"
+    }
+  ],
+  "count": 16,
+  "excluded_self": "交接包/docs/A3-2_2026-12-20/evidence/round10-files-sha256.json"
+}
