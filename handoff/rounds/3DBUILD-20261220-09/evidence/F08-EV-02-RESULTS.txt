@@ -1,0 +1,1 @@
+pass counts 39/39/39/39/34/39 allRequired34 whitelistCandidates23. REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16 (same counts as round08, now evidence-gated). 23 white list candidates all pass evidence; 16 = 5 sizeSource (书架2 接待台2 壁灯1) + 11 type-specific (挂画5 青瓷2 仙鹤2 茶罐2).

@@ -1,0 +1,1 @@
+No edits to scenario.mjs/design.mjs/build-a3-1s.mjs or A/B validation. Recomputed candidate revisions: A rev_5a0613cd…, B rev_423a3404… (same as round08). All39 dispositions still not_participating; no automatic reuse. Old JSON sha69c7…7566; original dirty469, mbp dirty0.
