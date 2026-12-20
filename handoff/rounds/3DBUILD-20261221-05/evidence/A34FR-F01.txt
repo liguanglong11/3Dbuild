@@ -1,0 +1,1 @@
+lifecycleState sole writable authority DRAFT/REVIEWED/IMPLEMENTED/TESTED/VALIDATED/ACTIVE/DEPRECATED. implementationState and active retired/derived. Only ACTIVE + isExecutable (valid validation, activation, capabilities) can run. Forced sequence with evidence gates; no skip; changes create new version at DRAFT. 11 allowed, 10 illegal test cases; 10 seed methods all DRAFT.
