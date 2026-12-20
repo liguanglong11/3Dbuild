@@ -1,5 +1,8 @@
 # MBP A1 · Revision Hash Specification（F-01 修复 / 规范性）
 
+> **A2-0（2026-12-20）补充**：A2-0 的 hash 输入不变；`manifest.storage`（sharded layout）**不进** revisionInput。
+> 内容 hash / 同内容同 revision / 旧 A1 revision 均保持不变；canonical JSON 的正式跨语言说明见 `CANONICALIZATION_SPEC.md`。
+
 Status: **implemented in A1 prototype** (`mbp/src/canonical.mjs`) — tests: `mbp/test/01_canonical_revision.test.mjs`。
 本文件是 A0 评审 F-01 的答复；与 `mbp/schema/*.schema.json`、`mbp/src/validate.mjs` 互相校验。
 

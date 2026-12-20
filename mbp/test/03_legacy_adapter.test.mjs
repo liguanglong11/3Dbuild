@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { venaBase, LEGACY, tempDir } from './helpers.mjs'
 import { importLegacyVena } from '../src/legacy-vena.mjs'
-import { loadState, readManifest, partPath } from '../src/store.mjs'
+import { loadState, readManifest } from '../src/store.mjs'
 import { loadL0 } from '../src/query.mjs'
 
 test('legacy import is read-only, complete per declared mapping, and deterministic', () => {
@@ -28,6 +28,8 @@ test('legacy import is read-only, complete per declared mapping, and determinist
 
   const report = JSON.parse(readFileSync(join(base, '..', 'maibuild-a1-report.json'), 'utf8'))
   assert.equal(report.summary.entities, 1583)
+  assert.equal(report.mapping.pathToIdDigest, 'sha256:73f3799c713673cc84f760dbc2af5eab18314d25efbf301f51ab9e3ce1f14575')
+  assert.equal(report.targetRevision, s.manifest.revision)
   assert.equal(report.summary.duplicateLegacyIdRows, 703)
   assert.equal(report.summary.duplicateLegacyIdGroups, 237)
   assert.equal(report.summary.legacyIdUnique, 634)
@@ -63,7 +65,8 @@ test('legacy mapping preserves source pointers, legacyId, asset references and L
   assert.equal(b1.ref, 'B1')
   assert.equal(b1.geometry.kind, 'polygon')
 
-  const text = readFileSync(partPath(base, 'entities', s.manifest.parts.entities), 'utf8')
+  assert.ok(s.manifest.storage, 'A2-0 default import should be sharded storage')
+  const text = JSON.stringify(s.entities)
   assert.equal(text.includes('"base64":'), false)
   assert.ok(text.includes('"legacyId":"p1-nhzs"'))
 

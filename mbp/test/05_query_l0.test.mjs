@@ -5,11 +5,13 @@ import { loadQueryIndex, loadL0, summaryFromL0, buildL0 } from '../src/query.mjs
 
 test('local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis', () => {
   const index = loadQueryIndex(venaBase())
-  assert.equal(index.reads.length, 4)
   assert.equal(index.reads[0], 'manifest.json')
+  assert.ok(index.reads.length > 4, 'sharded layout reads multiple shard objects')
   assert.ok(index.reads.every((r) => !r.startsWith('assets/') && !r.includes('blobs')))
   assert.ok(index.reads.every((r) => r.startsWith('objects/') || r === 'manifest.json'))
   assert.ok(!index.reads.some((r) => r.includes('derived/')))
+  const shardFiles = ['entities', 'relations', 'constraints'].reduce((n, k) => n + index.manifest.storage.parts[k].length, 0)
+  assert.equal(index.reads.length, 1 + shardFiles)
 })
 
 test('L0 is tiny and loads from manifest + derived/l0.json only', () => {

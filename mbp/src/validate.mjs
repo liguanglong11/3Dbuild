@@ -10,6 +10,38 @@ import {
 
 const SCHEMA_DIR = new URL('../schema/', import.meta.url)
 
+// F-08: only these JSON Schema keywords are executed. Unknown keywords are a hard
+// error, not silently ignored. Annotations are accepted but have no validation effect.
+export const SUPPORTED_SCHEMA_KEYWORDS = Object.freeze([
+  'type', 'required', 'properties', 'additionalProperties', 'items',
+  'enum', 'const', 'pattern', 'minLength', 'maxLength', 'minItems', 'maxItems',
+  'minimum', 'maximum',
+])
+export const ANNOTATION_SCHEMA_KEYWORDS = Object.freeze(['$schema', '$id', '$comment', 'title', 'description', 'default', 'examples'])
+const ALLOWED = new Set([...SUPPORTED_SCHEMA_KEYWORDS, ...ANNOTATION_SCHEMA_KEYWORDS])
+const checkedKeywordSchemas = new WeakSet()
+const SCHEMA_CONTAINER_KEYWORDS = ['properties', 'items', 'additionalProperties']
+
+/** Return [{path, keyword}] for every keyword this validator would silently ignore. */
+export function findUnknownSchemaKeywords(schema, path = '$') {
+  const out = []
+  if (!schema || typeof schema !== 'object' || Array.isArray(schema)) return [{ path, keyword: '<schema-not-object>' }]
+  for (const k of Object.keys(schema)) if (!ALLOWED.has(k)) out.push({ path, keyword: k })
+  if (schema.properties && typeof schema.properties === 'object') {
+    for (const [k, sub] of Object.entries(schema.properties)) out.push(...findUnknownSchemaKeywords(sub, `${path}.properties.${k}`))
+  }
+  if (schema.items && typeof schema.items === 'object' && !Array.isArray(schema.items)) out.push(...findUnknownSchemaKeywords(schema.items, `${path}.items`))
+  if (schema.additionalProperties && typeof schema.additionalProperties === 'object') out.push(...findUnknownSchemaKeywords(schema.additionalProperties, `${path}.additionalProperties`))
+  return out
+}
+
+function assertSupportedSchema(schema, path = '$') {
+  const unknown = findUnknownSchemaKeywords(schema, path)
+  if (unknown.length) {
+    throw new Error('UNSUPPORTED_SCHEMA_KEYWORD: ' + unknown.map((x) => `${x.keyword} at ${x.path}`).join('; '))
+  }
+}
+
 export function loadSchema(name) {
   return JSON.parse(readFileSync(new URL(name, SCHEMA_DIR), 'utf8'))
 }
@@ -34,6 +66,10 @@ function matchesType(expected, v) {
 
 /** Validate a value against the subset of JSON Schema used by MBP schemas. */
 export function validateSchema(schema, value, path = '$') {
+  if (!checkedKeywordSchemas.has(schema)) {
+    assertSupportedSchema(schema)
+    checkedKeywordSchemas.add(schema)
+  }
   const errors = []
   if (schema.const !== undefined && JSON.stringify(value) !== JSON.stringify(schema.const)) {
     errors.push({ path, message: `expected const ${JSON.stringify(schema.const)}` })

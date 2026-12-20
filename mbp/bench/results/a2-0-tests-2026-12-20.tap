@@ -1,0 +1,305 @@
+TAP version 13
+# Subtest: canonicalJson: key ordering, nesting, number handling, failure on non-finite
+ok 1 - canonicalJson: key ordering, nesting, number handling, failure on non-finite
+  ---
+  duration_ms: 2.191875
+  ...
+# Subtest: F-01: revision input range is explicit and excludes self-reference / derived fields
+ok 2 - F-01: revision input range is explicit and excludes self-reference / derived fields
+  ---
+  duration_ms: 5.30875
+  ...
+# Subtest: F-01: same canonical content = same revision (key order and object insertion order irrelevant)
+ok 3 - F-01: same canonical content = same revision (key order and object insertion order irrelevant)
+  ---
+  duration_ms: 1.075041
+  ...
+# Subtest: F-01: changing canonical content changes revision; assets participate
+ok 4 - F-01: changing canonical content changes revision; assets participate
+  ---
+  duration_ms: 0.588125
+  ...
+# Subtest: F-01: verifyRevision detects tamper; no cyclic object graph is hashable
+ok 5 - F-01: verifyRevision detects tamper; no cyclic object graph is hashable
+  ---
+  duration_ms: 1.685625
+  ...
+# Subtest: F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
+ok 6 - F-01: part hashes change when a set is reordered (sets are canonicalized by caller)
+  ---
+  duration_ms: 0.123416
+  ...
+# Subtest: schemas declare JSON Schema 2020-12 and load
+ok 7 - schemas declare JSON Schema 2020-12 and load
+  ---
+  duration_ms: 2.156208
+  ...
+# Subtest: actual imported Vena state satisfies schemas + semantic checks
+ok 8 - actual imported Vena state satisfies schemas + semantic checks
+  ---
+  duration_ms: 1838.248792
+  ...
+# Subtest: manifest square: valid passes; missing required / wrong units / bad revision fail
+ok 9 - manifest square: valid passes; missing required / wrong units / bad revision fail
+  ---
+  duration_ms: 2.887917
+  ...
+# Subtest: entity schema: valid and negative tests; parent is forbidden
+ok 10 - entity schema: valid and negative tests; parent is forbidden
+  ---
+  duration_ms: 1.960333
+  ...
+# Subtest: relation schema: valid and negative tests
+ok 11 - relation schema: valid and negative tests
+  ---
+  duration_ms: 0.274791
+  ...
+# Subtest: semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
+ok 12 - semantic validation: duplicate IDs, dangling relations, bad asset refs, hash mismatch are caught
+  ---
+  duration_ms: 90.424125
+  ...
+# Subtest: manifest stats are not part of the revision preimage
+ok 13 - manifest stats are not part of the revision preimage
+  ---
+  duration_ms: 30.762541
+  ...
+# Subtest: legacy import is read-only, complete per declared mapping, and deterministic
+ok 14 - legacy import is read-only, complete per declared mapping, and deterministic
+  ---
+  duration_ms: 2942.319417
+  ...
+# Subtest: legacy mapping preserves source pointers, legacyId, asset references and L0
+ok 15 - legacy mapping preserves source pointers, legacyId, asset references and L0
+  ---
+  duration_ms: 4.226083
+  ...
+# Subtest: import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
+ok 16 - import report identifies the floor-name ambiguity (2层 vs 二层) without silently remapping it
+  ---
+  duration_ms: 0.496292
+  ...
+# Subtest: happy path: create → update → move → add/remove relation; preview never mutates canonical state
+ok 17 - happy path: create → update → move → add/remove relation; preview never mutates canonical state
+  ---
+  duration_ms: 3571.809459
+  ...
+# Subtest: invalid operations are rejected and leave canonical state untouched
+ok 18 - invalid operations are rejected and leave canonical state untouched
+  ---
+  duration_ms: 264.602208
+  ...
+# Subtest: optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
+ok 19 - optimistic CAS: stale preview and stale baseRevision are rejected; first winner stays
+  ---
+  duration_ms: 599.124833
+  ...
+# Subtest: preview lifecycle: expiry, cancel, one-time consumption
+ok 20 - preview lifecycle: expiry, cancel, one-time consumption
+  ---
+  duration_ms: 758.156917
+  ...
+# Subtest: F-04 approval is bound to project, actor, baseRevision, preview digest and scope
+ok 21 - F-04 approval is bound to project, actor, baseRevision, preview digest and scope
+  ---
+  duration_ms: 600.324375
+  ...
+# Subtest: F-04 failed object persistence does not pollute canonical state and the same preview can retry
+ok 22 - F-04 failed object persistence does not pollute canonical state and the same preview can retry
+  ---
+  duration_ms: 346.435
+  ...
+# Subtest: F-04 revert appends compensation, restores business state, and does not rewrite history
+ok 23 - F-04 revert appends compensation, restores business state, and does not rewrite history
+  ---
+  duration_ms: 462.550541
+  ...
+# Subtest: approval record carries the bound fields explicitly
+ok 24 - approval record carries the bound fields explicitly
+  ---
+  duration_ms: 350.009292
+  ...
+# Subtest: local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
+ok 25 - local query loads manifest + canonical parts only — never asset blobs, images, or derived analysis
+  ---
+  duration_ms: 1591.624834
+  ...
+# Subtest: L0 is tiny and loads from manifest + derived/l0.json only
+ok 26 - L0 is tiny and loads from manifest + derived/l0.json only
+  ---
+  duration_ms: 46.800417
+  ...
+# Subtest: query: summary-like counts, get by id, object catalog, by type
+ok 27 - query: summary-like counts, get by id, object catalog, by type
+  ---
+  duration_ms: 61.874583
+  ...
+# Subtest: query: building / level / space scope filters resolve via relations
+ok 28 - query: building / level / space scope filters resolve via relations
+  ---
+  duration_ms: 64.564666
+  ...
+# Subtest: query: pagination + field projection keeps local responses small
+ok 29 - query: pagination + field projection keeps local responses small
+  ---
+  duration_ms: 83.536166
+  ...
+# Subtest: F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
+ok 30 - F-04 two concurrent commits from the same base: exactly one wins, the other is E_STALE
+  ---
+  duration_ms: 2772.973208
+  ...
+# Subtest: F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
+ok 31 - F-05 MBP-Canon 0.1: non-BMP keys sort by Unicode code point (not UTF-16) and are documented as such
+  ---
+  duration_ms: 1.233208
+  ...
+# Subtest: F-05 numeric boundaries and string escaping are deterministic
+ok 32 - F-05 numeric boundaries and string escaping are deterministic
+  ---
+  duration_ms: 0.130125
+  ...
+# Subtest: F-05 illegal values are rejected, never silently serialized
+ok 33 - F-05 illegal values are rejected, never silently serialized
+  ---
+  duration_ms: 0.967459
+  ...
+# Subtest: F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
+ok 34 - F-05 independent Python reference implementation matches Node bytes + hashes on all vectors
+  ---
+  duration_ms: 100.508125
+  ...
+# Subtest: F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
+ok 35 - F-05 cross-language number fuzz: 200 deterministic doubles agree with Python
+  ---
+  duration_ms: 73.155042
+  ...
+# Subtest: F-08 shipped MBP schemas use only keywords the validator executes
+ok 36 - F-08 shipped MBP schemas use only keywords the validator executes
+  ---
+  duration_ms: 1.129958
+  ...
+# Subtest: F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
+ok 37 - F-08 unknown keywords are hard errors at root and nested schema positions (not silently ignored)
+  ---
+  duration_ms: 0.472541
+  ...
+# Subtest: F-08 every declared keyword has an effect (positive / negative cases)
+ok 38 - F-08 every declared keyword has an effect (positive / negative cases)
+  ---
+  duration_ms: 1.335917
+  ...
+# Subtest: F-08 valid schemas still validate the real 1583-entity Vena state
+ok 39 - F-08 valid schemas still validate the real 1583-entity Vena state
+  ---
+  duration_ms: 1755.724958
+  ...
+# Subtest: A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
+ok 40 - A2-0 sharded layout: 16 hash buckets, every record once in its bucket, logical part hashes/revision identical to A1
+  ---
+  duration_ms: 1681.794791
+  ...
+# Subtest: A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
+ok 41 - A1 single-part project is readable, can be upgraded in place, and the revision does NOT change
+  ---
+  duration_ms: 1673.054209
+  ...
+# Subtest: split/merge buckets is maintenance-only and preserves revision + content
+ok 42 - split/merge buckets is maintenance-only and preserves revision + content
+  ---
+  duration_ms: 1691.34175
+  ...
+# Subtest: local entity read reads exactly one shard (not all entities) and returns the same entity
+ok 43 - local entity read reads exactly one shard (not all entities) and returns the same entity
+  ---
+  duration_ms: 3.843458
+  ...
+# Subtest: a tampered shard is caught by full load (not silently trusted)
+ok 44 - a tampered shard is caught by full load (not silently trusted)
+  ---
+  duration_ms: 13.432458
+  ...
+# Subtest: manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
+ok 45 - manifest/revision remain independent of storage layout (adding/removing storage does not change revision)
+  ---
+  duration_ms: 0.498417
+  ...
+# Subtest: revision-level state cache: miss -> hit, and clear makes disk authoritative again
+ok 46 - revision-level state cache: miss -> hit, and clear makes disk authoritative again
+  ---
+  duration_ms: 1889.158959
+  ...
+# Subtest: multi-process: a child commit changes the manifest; the parent never reuses the old cached state
+ok 47 - multi-process: a child commit changes the manifest; the parent never reuses the old cached state
+  ---
+  duration_ms: 772.44325
+  ...
+# Subtest: cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
+ok 48 - cache is not an authority: loadStateFromDisk verifies disk even when cache exists; after clear cache it catches corruption
+  ---
+  duration_ms: 199.623
+  ...
+# Subtest: cache state carries revision identity; a stale revision lookup cannot return another revision
+ok 49 - cache state carries revision identity; a stale revision lookup cannot return another revision
+  ---
+  duration_ms: 153.262166
+  ...
+# Subtest: preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
+ok 50 - preview state machine: open -> approved -> consumed; no approval for non-required; only one approval
+  ---
+  duration_ms: 2717.429167
+  ...
+# Subtest: preview state machine: approved preview can be cancelled; expired cannot be approved
+ok 51 - preview state machine: approved preview can be cancelled; expired cannot be approved
+  ---
+  duration_ms: 847.057917
+  ...
+# Subtest: F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
+ok 52 - F-06 concurrent approve on one preview: exactly one wins (no double approval), rest see state error
+  ---
+  duration_ms: 443.094667
+  ...
+# Subtest: F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
+ok 53 - F-06 concurrent cancel vs commit on one preview: exactly one wins, state remains consistent
+  ---
+  duration_ms: 874.466333
+  ...
+# Subtest: F-06 concurrent commit of one preview: exactly one success, no duplicate commit
+ok 54 - F-06 concurrent commit of one preview: exactly one success, no duplicate commit
+  ---
+  duration_ms: 515.75675
+  ...
+# Subtest: F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
+ok 55 - F-07 post-switch event write failure: commit/revert still return committed success, recovery finishes bookkeeping
+  ---
+  duration_ms: 642.074167
+  ...
+# Subtest: SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
+ok 56 - SIGKILL after HEAD switch: stale lock is detected, recovery finalizes idempotently, state is consistent
+  ---
+  duration_ms: 448.287
+  ...
+# Subtest: SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
+ok 57 - SIGKILL before manifest switch: HEAD unchanged, recovery marks tx aborted, preview can be retried
+  ---
+  duration_ms: 454.672334
+  ...
+# Subtest: disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
+ok 58 - disk-full (OS EFBIG via RLIMIT_FSIZE): commit aborts without switching HEAD, tx is aborted, preview can retry
+  ---
+  duration_ms: 2356.277917
+  ...
+# Subtest: UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
+ok 59 - UNRESOLVED: if HEAD is neither base nor target, recovery refuses to guess or overwrite; new writes are blocked
+  ---
+  duration_ms: 1880.083459
+  ...
+1..59
+# tests 59
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8955.9415

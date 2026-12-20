@@ -1,0 +1,475 @@
+{
+  "schema": "mbp.fbench-a2-0/0.1",
+  "runAt": "2026-12-20T10:24:54.185Z",
+  "host": {
+    "platform": "darwin",
+    "release": "27.0.0",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "cores": 8,
+    "totalMemGiB": 8,
+    "node": "v20.19.5"
+  },
+  "data": {
+    "importMs": 509.691,
+    "legacyBytes": 3695082,
+    "legacyGzipBytes": 2213414,
+    "mbpTotalBytes": 3202406,
+    "manifestBytes": 7681,
+    "l0Bytes": 4669,
+    "assetBlobBytes": 2314264,
+    "storage": {
+      "layout": "mbp-shards/1",
+      "bucketCount": 16,
+      "entityShards": 16,
+      "relationShards": 16,
+      "constraintShards": 0
+    },
+    "canonicalTextBytes": 867872,
+    "largestShardBytes": 55553,
+    "entitiesPartBytes": 751830,
+    "relationsPartBytes": 116042,
+    "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+    "stats": {
+      "entities": 1583,
+      "relations": 1657,
+      "constraints": 0,
+      "byType": {
+        "building": 9,
+        "config": 5,
+        "level": 17,
+        "material": 22,
+        "opening": 129,
+        "prop": 1337,
+        "site": 1,
+        "space": 51,
+        "template": 12
+      }
+    },
+    "entityShardCount": 16
+  },
+  "measurements": {
+    "full_verify_first": {
+      "ms": 84.705
+    },
+    "full_verify_warm": {
+      "n": 20,
+      "min": 68.225,
+      "median": 69.435,
+      "p95": 71.656,
+      "max": 72.754,
+      "mean": 69.61
+    },
+    "l0_warm_load": {
+      "n": 200,
+      "min": 0.104,
+      "median": 0.108,
+      "p95": 0.14,
+      "max": 0.307,
+      "mean": 0.116
+    },
+    "l0_new_process": {
+      "n": 3,
+      "min": 1.503,
+      "median": 1.677,
+      "p95": 1.823,
+      "max": 1.823,
+      "mean": 1.668,
+      "wallMs": {
+        "n": 3,
+        "min": 34.084,
+        "median": 34.271,
+        "p95": 35.845,
+        "max": 35.845,
+        "mean": 34.733
+      },
+      "samples": [
+        {
+          "mode": "l0",
+          "ms": 1.8226249999999986,
+          "uptimeMs": 18.751791,
+          "bytes": 2452,
+          "wallMs": 35.845
+        },
+        {
+          "mode": "l0",
+          "ms": 1.677417000000002,
+          "uptimeMs": 18.249499999999998,
+          "bytes": 2452,
+          "wallMs": 34.271
+        },
+        {
+          "mode": "l0",
+          "ms": 1.5032089999999982,
+          "uptimeMs": 18.127084,
+          "bytes": 2452,
+          "wallMs": 34.084
+        }
+      ]
+    },
+    "query_index_load_first": {
+      "ms": 29.853,
+      "reads": 33,
+      "readBytesFromManifest": 875553
+    },
+    "first_query": {
+      "ms": 0.358,
+      "count": 12
+    },
+    "query_first_queryable_new_process": {
+      "totalMs": {
+        "n": 3,
+        "min": 40.487,
+        "median": 41.198,
+        "p95": 41.894,
+        "max": 41.894,
+        "mean": 41.193
+      },
+      "wallMs": {
+        "n": 3,
+        "min": 74.423,
+        "median": 74.68,
+        "p95": 75.169,
+        "max": 75.169,
+        "mean": 74.757
+      },
+      "samples": [
+        {
+          "mode": "query",
+          "loadMs": 40.900417,
+          "queryMs": 0.2975839999999934,
+          "totalMs": 41.19800099999999,
+          "uptimeMs": 57.521958999999995,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 74.423
+        },
+        {
+          "mode": "query",
+          "loadMs": 40.185834,
+          "queryMs": 0.3008749999999978,
+          "totalMs": 40.486709,
+          "uptimeMs": 57.217791,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 74.68
+        },
+        {
+          "mode": "query",
+          "loadMs": 41.589791,
+          "queryMs": 0.30383300000000446,
+          "totalMs": 41.893624,
+          "uptimeMs": 58.456,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 75.169
+        }
+      ]
+    },
+    "local_query_spaces_b1": {
+      "n": 500,
+      "min": 0.015,
+      "median": 0.019,
+      "p95": 0.033,
+      "max": 0.704,
+      "mean": 0.024
+    },
+    "local_get_by_id": {
+      "n": 2000,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0.004,
+      "mean": 0
+    },
+    "single_entity_local_disk_read": {
+      "fileBytes": 41756,
+      "manifestBytes": 7681,
+      "totalBytes": 49437,
+      "reads": 1,
+      "shardBucket": 14,
+      "shardCount": 90,
+      "note": "manifest + one entity shard; A1 had to parse all 751,830B entities JSONL (its loadState did not expose a local read)"
+    },
+    "state_cache": {
+      "first": {
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      },
+      "afterSecond": {
+        "hits": 1,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      },
+      "note": "first load miss, second same-process revision hit; keyed by manifest.revision; cross-process invalidation tested in 10_cache_consistency"
+    },
+    "small_change_propose": {
+      "n": 8,
+      "min": 56.945,
+      "median": 61.665,
+      "p95": 63.531,
+      "max": 63.531,
+      "mean": 61.475
+    },
+    "small_change_commit": {
+      "n": 8,
+      "min": 107.157,
+      "median": 112.134,
+      "p95": 149.268,
+      "max": 149.268,
+      "mean": 116.385
+    },
+    "full_verify_after_8_changes": {
+      "n": 10,
+      "min": 68.352,
+      "median": 69.431,
+      "p95": 71.317,
+      "max": 71.317,
+      "mean": 69.627
+    },
+    "building_object_edit_shards": {
+      "changedShardEntries": 1,
+      "totalShardEntries": 32,
+      "note": "changed storage shard entries in new manifest vs previous (one hash-bucket shard)"
+    },
+    "concurrent_commit": {
+      "outcomes": [
+        {
+          "ok": true,
+          "revision": "rev_7704916c34849482376370c069a5e623d141017b8d589c17535a3b50669f1762",
+          "changesetId": "cs_6cefd12fd71e4925914f871a"
+        },
+        {
+          "ok": false,
+          "code": "E_STALE",
+          "message": "baseRevision is stale at commit time"
+        }
+      ],
+      "exactlyOneWin": true
+    }
+  },
+  "a1Reference": {
+    "old_full_json_read": {
+      "ms": 0.937
+    },
+    "old_full_json_parse": {
+      "ms": 10.815
+    },
+    "old_full_index_load": {
+      "ms": 11.752,
+      "note": "仅 readFile+JSON.parse 的旧路径代理；旧实现没有 query/index API"
+    },
+    "l0_warm_load": {
+      "n": 200,
+      "min": 0.083,
+      "median": 0.096,
+      "p95": 0.221,
+      "max": 1.162,
+      "mean": 0.118
+    },
+    "l0_new_process": {
+      "n": 5,
+      "min": 1.11,
+      "median": 1.184,
+      "p95": 1.816,
+      "max": 1.816,
+      "mean": 1.292,
+      "wallMs": {
+        "n": 5,
+        "min": 35.122,
+        "median": 37.82,
+        "p95": 42.571,
+        "max": 42.571,
+        "mean": 38.345
+      },
+      "samples": [
+        {
+          "mode": "l0",
+          "ms": 1.183833,
+          "uptimeMs": 19.83975,
+          "bytes": 2452,
+          "wallMs": 42.571
+        },
+        {
+          "mode": "l0",
+          "ms": 1.1257920000000006,
+          "uptimeMs": 18.768541,
+          "bytes": 2452,
+          "wallMs": 37.82
+        },
+        {
+          "mode": "l0",
+          "ms": 1.816208999999997,
+          "uptimeMs": 18.928875,
+          "bytes": 2452,
+          "wallMs": 35.122
+        },
+        {
+          "mode": "l0",
+          "ms": 1.2256249999999973,
+          "uptimeMs": 23.005042,
+          "bytes": 2452,
+          "wallMs": 40.254
+        },
+        {
+          "mode": "l0",
+          "ms": 1.1097090000000023,
+          "uptimeMs": 18.971542,
+          "bytes": 2452,
+          "wallMs": 35.958
+        }
+      ]
+    },
+    "l0_json_bytes": 2272,
+    "query_index_load_first": {
+      "ms": 26.073
+    },
+    "first_query": {
+      "ms": 0.385,
+      "count": 12
+    },
+    "query_first_queryable_new_process": {
+      "totalMs": {
+        "n": 3,
+        "min": 31.683,
+        "median": 33.881,
+        "p95": 35.41,
+        "max": 35.41,
+        "mean": 33.658
+      },
+      "wallMs": {
+        "n": 3,
+        "min": 67.846,
+        "median": 70.371,
+        "p95": 74.895,
+        "max": 74.895,
+        "mean": 71.037
+      },
+      "samples": [
+        {
+          "mode": "query",
+          "loadMs": 35.065041,
+          "queryMs": 0.34466700000000117,
+          "totalMs": 35.409708,
+          "uptimeMs": 54.628,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 74.895
+        },
+        {
+          "mode": "query",
+          "loadMs": 33.529459,
+          "queryMs": 0.3515000000000015,
+          "totalMs": 33.880959000000004,
+          "uptimeMs": 51.519000000000005,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 70.371
+        },
+        {
+          "mode": "query",
+          "loadMs": 31.3335,
+          "queryMs": 0.34900000000000375,
+          "totalMs": 31.682500000000005,
+          "uptimeMs": 49.610791,
+          "count": 12,
+          "bytes": 10008,
+          "wallMs": 67.846
+        }
+      ]
+    },
+    "local_query_spaces_b1": {
+      "n": 500,
+      "min": 0.015,
+      "median": 0.019,
+      "p95": 0.038,
+      "max": 0.415,
+      "mean": 0.024
+    },
+    "local_get_by_id": {
+      "n": 2000,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0.007,
+      "mean": 0
+    },
+    "small_change_propose": {
+      "n": 8,
+      "min": 110.274,
+      "median": 111.974,
+      "p95": 126.162,
+      "max": 126.162,
+      "mean": 115.113
+    },
+    "small_change_commit": {
+      "n": 8,
+      "min": 185.121,
+      "median": 190.268,
+      "p95": 204.126,
+      "max": 204.126,
+      "mean": 193.838
+    }
+  },
+  "aiTask": {
+    "description": "summary → B1 spaces (<=20) → first space props (5)+count",
+    "aiFacingPayloadBytes": 3598,
+    "oldFullJsonBytes": 3695082,
+    "engineFileReadBytes": {
+      "canonicalParts": 867872,
+      "assets": 0
+    },
+    "note": "AI-facing bytes only; engine independently reads canonical parts to build the in-memory index"
+  },
+  "incrementalSmallChange": {
+    "filesChanged": [
+      "history/changesets/cs_f3d2566c37214500a6f815a0.json",
+      "history/events.jsonl",
+      "manifest.json",
+      "objects/entities/01eaa11a7f196a5c53cf6f1a5c04d84f349feb499d28cd6f34ed82d0c1182be8.jsonl",
+      "revisions/rev_ace23395e87ca57754fd18697907526181db356a0755e4d324a38d608c13f8bc.json",
+      "runtime/previews/pv_9bd1da07eb0a424eb3069589.json",
+      "runtime/tx/tx_9b0cb63979af43a1a9ce79fb.json"
+    ],
+    "filesAdded": [
+      "history/changesets/cs_f3d2566c37214500a6f815a0.json",
+      "objects/entities/01eaa11a7f196a5c53cf6f1a5c04d84f349feb499d28cd6f34ed82d0c1182be8.jsonl",
+      "revisions/rev_ace23395e87ca57754fd18697907526181db356a0755e4d324a38d608c13f8bc.json",
+      "runtime/previews/pv_9bd1da07eb0a424eb3069589.json",
+      "runtime/tx/tx_9b0cb63979af43a1a9ce79fb.json"
+    ],
+    "filesChangedExisting": [
+      "history/events.jsonl",
+      "manifest.json"
+    ],
+    "bytesChangedOrNew": 65243,
+    "assetsChanged": [],
+    "entityShardsChanged": [
+      41772
+    ],
+    "fullEntitiesPartBytesA1": 751830,
+    "note": "look at objects/entities entries; a small entity update should create exactly one new entity shard, not the 751,830B whole part"
+  },
+  "faultRecovery": {
+    "ms": 27.475,
+    "decisions": [
+      "commit_recovered"
+    ],
+    "previewState": "consumed",
+    "txStates": [
+      "committed"
+    ],
+    "note": "SIGKILL after manifest switch; recoverPending completed bookkeeping"
+  },
+  "limitations": [
+    "单个机器一次运行；cold = 新 Node 进程，不是清空 OS page cache 的 OS-cold 测量。",
+    "A1 参考是同一 session 在修改前重跑的结果（results/a1-baseline-2026-12-20.json）；两次之间 A1 代码未变。",
+    "fbench 不包含 three.js 渲染、几何内核、视图。",
+    "旧架构没有 query API，旧基线只是 readFile+JSON.parse 全量 spec 代理。",
+    "计时是单机 CPU，p95 基于小样本；保留原始 samples/样本量。",
+    "disk-full 测试在 test/12 用 RLIMIT_FSIZE 触发 OS EFBIG（不是填满整个磁盘）；kill -9 见 test/11 与 fbench.faultRecovery。"
+  ]
+}

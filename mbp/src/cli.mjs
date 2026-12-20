@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { importLegacyVena } from './legacy-vena.mjs'
 import { loadQueryIndex, loadL0, summaryFromL0 } from './query.mjs'
-import { loadState, readEvents, readManifest } from './store.mjs'
+import { loadStateFromDisk, readEvents, readManifest, getEntityFromStorage } from './store.mjs'
+import { recoverPending, upgradeStorage, repartitionStorage } from './ops.mjs'
 
 const argv = process.argv.slice(2)
 const cmd = argv.shift()
@@ -28,8 +29,8 @@ function need(v, msg) { if (!v) { console.error(msg); process.exit(2) } }
 switch (cmd) {
   case 'import-legacy': {
     need(pos[0] && pos[1], 'usage: import-legacy <old-spec.json> <new.mbp-dir> [--report <path>] [--project-id <id>]')
-    const r = importLegacyVena({ specPath: resolve(pos[0]), outDir: resolve(pos[1]), reportPath: opt('report') ? resolve(opt('report')) : null, projectId: opt('project-id', 'vena-a1') })
-    out({ ok: true, revision: r.store.manifest.revision, entities: r.store.manifest.stats.entities, relations: r.store.manifest.stats.relations, assets: r.store.manifest.assets.length })
+    const r = importLegacyVena({ specPath: resolve(pos[0]), outDir: resolve(pos[1]), reportPath: opt('report') ? resolve(opt('report')) : null, projectId: opt('project-id', 'vena-a1'), storageLayout: opt('storage-layout', 'sharded') })
+    out({ ok: true, revision: r.store.manifest.revision, entities: r.store.manifest.stats.entities, relations: r.store.manifest.stats.relations, assets: r.store.manifest.assets.length, storage: r.store.manifest.storage?.layout || 'single' })
     break
   }
   case 'summary': {
@@ -49,7 +50,7 @@ switch (cmd) {
   }
   case 'get': {
     need(pos[0] && pos[1], 'usage: get <mbp-dir> <entity-id>')
-    const idx = loadQueryIndex(resolve(pos[0])); const e = idx.get(pos[1]); if (!e) { console.error('not found'); process.exit(1) } out(e); break
+    const r = getEntityFromStorage(resolve(pos[0]), pos[1]); if (!r.entity) { console.error('not found'); process.exit(1) } out(r.entity); break
   }
   case 'history': {
     need(pos[0], 'usage: history <mbp-dir>')
@@ -57,9 +58,21 @@ switch (cmd) {
   }
   case 'verify': {
     need(pos[0], 'usage: verify <mbp-dir>')
-    const s = loadState(resolve(pos[0])); out({ ok: true, revision: s.manifest.revision, entities: s.entities.length, relations: s.relations.length }); break
+    const s = loadStateFromDisk(resolve(pos[0])); out({ ok: true, revision: s.manifest.revision, entities: s.entities.length, relations: s.relations.length, storage: s.manifest.storage?.layout || 'single' }); break
+  }
+  case 'recover': {
+    need(pos[0], 'usage: recover <mbp-dir>')
+    out({ results: recoverPending(resolve(pos[0])) }); break
+  }
+  case 'upgrade-storage': {
+    need(pos[0], 'usage: upgrade-storage <mbp-dir>')
+    out(upgradeStorage(resolve(pos[0]))); break
+  }
+  case 'repartition-storage': {
+    need(pos[0] && opt('buckets'), 'usage: repartition-storage <mbp-dir> --buckets N')
+    out(repartitionStorage(resolve(pos[0]), { bucketCount: Number(opt('buckets')) })); break
   }
   default:
-    console.error('MBP A1 CLI commands: import-legacy | summary | query | catalog | get | history | verify')
+    console.error('MBP A2-0 CLI: import-legacy | summary | query | catalog | get | history | verify | recover | upgrade-storage | repartition-storage')
     process.exit(cmd === '--help' || cmd === 'help' ? 0 : 2)
 }

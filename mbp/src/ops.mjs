@@ -2,7 +2,7 @@
 // The transaction lock (commit.lock) serializes commits; the preview is an
 // isolated in-memory overlay which only touches canonical files on commit.
 import { randomUUID } from 'node:crypto'
-import { readFileSync, existsSync, unlinkSync, openSync, closeSync, writeSync, statSync } from 'node:fs'
+import { readFileSync, existsSync, unlinkSync, openSync, closeSync, writeSync, statSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   canonicalJson, canonicalizeEntityArray, canonicalizeRelationArray,
@@ -12,6 +12,8 @@ import {
   MbpError, atomicWriteFile, loadState, loadStateAtRevision,
   manifestPath, revisionPath, changesetPath, previewPath, approvalPath, readEvents, appendEvent,
   statePartHashes, stateStats, writeParts, ensureDir,
+  buildShardedStorage, writeStateLayout, chooseBucketCount, putStateInCache, readManifest,
+  buildIncrementalShardedStorage, writeIncrementalShardedStorage,
 } from './store.mjs'
 import { validateProject, validateEntity, validateRelation } from './validate.mjs'
 
@@ -61,7 +63,7 @@ export function applyOps(state, ops) {
   const relations = structuredClone(state.relations)
   const constraints = structuredClone(state.constraints)
   const byId = new Map(entities.map((e) => [e.id, e]))
-  const diff = { created: [], updated: [], deleted: [], relationsAdded: [], relationsRemoved: [] }
+  const diff = { created: [], updated: [], deleted: [], relationsAdded: [], relationsRemoved: [], relationChanges: [], constraintChanges: [] }
   const find = (id) => {
     const e = byId.get(id)
     if (!e) throw new MbpError('E_NOT_FOUND', 'entity not found: ' + id)
@@ -105,7 +107,7 @@ export function applyOps(state, ops) {
         if (op.cascade === true) {
           for (const r of refs) {
             const idx = relations.indexOf(r); relations.splice(idx, 1)
-            diff.relationsRemoved.push(`${r.from} ${r.kind} ${r.to}`)
+            diff.relationsRemoved.push(`${r.from} ${r.kind} ${r.to}`); diff.relationChanges.push({ action: 'remove', from: r.from, kind: r.kind, to: r.to })
           }
         }
         entities.splice(entities.indexOf(e), 1); byId.delete(e.id); diff.deleted.push(e.id); break
@@ -116,23 +118,23 @@ export function applyOps(state, ops) {
         const errs = validateRelation(r); if (errs.length) throw new MbpError('E_SCHEMA', 'relation invalid: ' + errs.map((x) => x.message).join('; '), { errors: errs })
         if (!byId.has(r.from) || !byId.has(r.to)) throw new MbpError('E_REF', 'relation endpoints must exist')
         if (relations.some((x) => x.from === r.from && x.kind === r.kind && x.to === r.to)) throw new MbpError('E_RELATION_EXISTS', 'relation already exists')
-        relations.push(r); diff.relationsAdded.push(`${r.from} ${r.kind} ${r.to}`); break
+        relations.push(r); diff.relationsAdded.push(`${r.from} ${r.kind} ${r.to}`); diff.relationChanges.push({ action: 'add', from: r.from, kind: r.kind, to: r.to }); break
       }
       case 'relation.remove': {
         const i = relations.findIndex((x) => x.from === op.from && x.kind === op.kind && x.to === op.to)
         if (i < 0) throw new MbpError('E_NOT_FOUND', 'relation not found')
-        const [r] = relations.splice(i, 1); diff.relationsRemoved.push(`${r.from} ${r.kind} ${r.to}`); break
+        const [r] = relations.splice(i, 1); diff.relationsRemoved.push(`${r.from} ${r.kind} ${r.to}`); diff.relationChanges.push({ action: 'remove', from: r.from, kind: r.kind, to: r.to }); break
       }
       case 'constraint.add': {
         const c = structuredClone(op.constraint)
         if (!isObj(c) || !c.id) throw new MbpError('E_SCHEMA', 'constraint.add requires constraint with id')
         if (constraints.some((x) => x.id === c.id)) throw new MbpError('E_ALREADY_EXISTS', 'constraint exists: ' + c.id)
-        constraints.push(c); break
+        constraints.push(c); diff.constraintChanges.push({ action: 'add', id: c.id }); break
       }
       case 'constraint.remove': {
         const i = constraints.findIndex((x) => x.id === op.id)
         if (i < 0) throw new MbpError('E_NOT_FOUND', 'constraint not found: ' + op.id)
-        constraints.splice(i, 1); break
+        constraints.splice(i, 1); diff.constraintChanges.push({ action: 'remove', id: op.id }); break
       }
       default:
         throw new MbpError('E_BAD_OP', 'unsupported operation: ' + op.op)
@@ -153,9 +155,11 @@ export function stateToParts(state) {
   return { entities: state.entities, relations: state.relations, constraints: state.constraints }
 }
 
-export function candidateManifest(baseManifest, stateParts) {
+export function candidateManifest(baseManifest, stateParts, { storage = undefined } = {}) {
   const m = { ...baseManifest, parts: statePartHashes(stateParts) }
   delete m.revision
+  delete m.storage
+  if (storage) m.storage = storage
   m.stats = stateStats(stateParts)
   m.revision = computeRevision(m)
   return m
@@ -192,6 +196,17 @@ export function readChangesetRecord(dir, id) {
   return JSON.parse(readFileSync(f, 'utf8'))
 }
 
+// ---------------------------------------------------------------------------
+// Locking. The lock file records the owning pid; if that process is gone, the
+// lock is stale and may be removed by the next writer (needed after kill -9).
+// ---------------------------------------------------------------------------
+function pidAlive(pid) {
+  try { process.kill(pid, 0); return true } catch (e) { return e.code === 'EPERM' }
+}
+function sleepSync(ms) {
+  const sab = new Int32Array(new SharedArrayBuffer(4))
+  Atomics.wait(sab, 0, 0, ms)
+}
 function acquireLock(dir, timeoutMs = 8000) {
   ensureDir(dir)
   const file = join(dir, '.lock')
@@ -199,14 +214,21 @@ function acquireLock(dir, timeoutMs = 8000) {
   for (;;) {
     try {
       const fd = openSync(file, 'wx')
-      try { writeSync(fd, `${process.pid} ${new Date().toISOString()}\n`) } finally { closeSync(fd) }
+      try { writeSync(fd, JSON.stringify({ pid: process.pid, at: new Date().toISOString() }) + '\n') } finally { closeSync(fd) }
       return () => { try { unlinkSync(file) } catch {} }
     } catch (e) {
       if (e.code !== 'EEXIST') throw e
+      let info = null
+      try { info = JSON.parse(readFileSync(file, 'utf8')) } catch { /* maybe a mid-write lock */ }
+      if (!info || !info.pid) {
+        try { info = { pid: Number(readFileSync(file, 'utf8').split(/\s+/)[0]) } } catch {}
+      }
+      if (info && info.pid && !pidAlive(info.pid)) {
+        try { unlinkSync(file) } catch {}
+        continue
+      }
       if (Date.now() > deadline) throw new MbpError('E_LOCKED', 'commit lock busy: another writer is committing')
-      // short synchronous sleep (10 ms) without a dependency
-      const sab = new Int32Array(new SharedArrayBuffer(4))
-      Atomics.wait(sab, 0, 0, 10)
+      sleepSync(10)
     }
   }
 }
@@ -215,9 +237,107 @@ export function withLock(dir, fn) {
   try { return fn() } finally { release() }
 }
 
+// ---------------------------------------------------------------------------
+// Transaction journal (runtime/tx/*.json). This is bookkeeping, not canonical
+// truth. It exists so a crash between HEAD switch and history/preview updates
+// can be classified and finalized (or explicitly marked UNRESOLVED).
+// ---------------------------------------------------------------------------
+export function txPathLocal(dir, id) { return join(txDirLocal(dir), `${id}.json`) }
+function txDirLocal(dir) { return join(dir, 'runtime', 'tx') }
+export function writeTxRecord(dir, tx) { atomicWriteFile(txPathLocal(dir, tx.id), JSON.stringify(tx, null, 2) + '\n') }
+export function listTxRecords(dir) {
+  try { return readdirSync(txDirLocal(dir)).filter((n) => n.endsWith('.json')).sort().map((n) => JSON.parse(readFileSync(join(txDirLocal(dir), n), 'utf8'))) } catch (e) { if (e.code === 'ENOENT') return []; throw e }
+}
+
+/**
+ * Finish post-HEAD bookkeeping for a transaction whose manifest switch succeeded.
+ * Never throws: a failure is a pending recovery warning (caller remains successful
+ * with committed=true). Idempotent: only appends an event if it is not present.
+ */
+export function finalizeCommittedTx(dir, tx, options = {}) {
+  const warnings = []
+  try {
+    const f = changesetPath(dir, tx.changeSet.id)
+    if (!existsSync(f)) atomicWriteFile(f, JSON.stringify(tx.changeSet, null, 2) + '\n')
+  } catch (e) { warnings.push('changeset: ' + (e.code || e.message)) }
+  try {
+    if (options.failEvent) throw Object.assign(new Error('injected event failure'), { code: 'E_INJECTED_EVENT' })
+    const evs = readEvents(dir)
+    if (!evs.some((e) => e.changeSetId === tx.changeSet.id)) appendEvent(dir, { ...tx.event, seq: evs.length })
+  } catch (e) { warnings.push('event: ' + (e.code || e.message)) }
+  try {
+    if (tx.previewId) {
+      const p = readPreviewRecord(dir, tx.previewId)
+      if (p.state !== 'consumed' || p.changeSetId !== tx.changeSet.id || p.committedRevision !== tx.targetRevision) {
+        p.state = 'consumed'; p.consumedAt = tx.at; p.changeSetId = tx.changeSet.id; p.committedRevision = tx.targetRevision
+        writePreviewRecord(dir, p)
+      }
+    }
+  } catch (e) { warnings.push('preview: ' + (e.code || e.message)) }
+  if (warnings.length === 0) {
+    try { tx.state = 'committed'; tx.completedAt = tx.at; delete tx.lastWarnings; writeTxRecord(dir, tx) } catch (e) { warnings.push('tx: ' + (e.code || e.message)) }
+  } else {
+    try { tx.lastWarnings = warnings; tx.lastAttemptAt = new Date().toISOString(); writeTxRecord(dir, tx) } catch {}
+  }
+  return warnings
+}
+
+/**
+ * Resolve pending (prepared) transactions. MUST be called while holding the lock.
+ * - HEAD == targetRevision -> the switch succeeded: finalize bookkeeping (idempotent)
+ * - HEAD == baseRevision   -> the switch did not happen: mark aborted (no data change)
+ * - anything else          -> UNRESOLVED: do not guess, do not overwrite.
+ */
+export function recoverPendingLocked(dir, { now = new Date() } = {}) {
+  const results = []
+  const at = iso(now)
+  for (const tx of listTxRecords(dir)) {
+    if (tx.state !== 'prepared') continue
+    let manifest = null
+    try { manifest = readManifest(dir) } catch (e) {
+      tx.state = 'unresolved'; tx.unresolvedAt = at; tx.unresolvedReason = 'manifest unreadable: ' + (e.code || e.message)
+      try { writeTxRecord(dir, tx) } catch {}
+      results.push({ txId: tx.id, decision: 'unresolved', reason: tx.unresolvedReason }); continue
+    }
+    if (tx.targetRevision === tx.baseRevision) {
+      tx.state = 'unresolved'; tx.unresolvedAt = at; tx.unresolvedReason = 'targetRevision equals baseRevision (ambiguous)'
+      try { writeTxRecord(dir, tx) } catch {}
+      results.push({ txId: tx.id, decision: 'unresolved', reason: tx.unresolvedReason }); continue
+    }
+    if (manifest.revision === tx.targetRevision) {
+      const warnings = finalizeCommittedTx(dir, tx)
+      results.push({ txId: tx.id, decision: warnings.length ? 'still_pending' : 'commit_recovered', warnings })
+    } else if (manifest.revision === tx.baseRevision) {
+      tx.state = 'aborted'; tx.abortedAt = at; tx.abortReason = 'manifest still at baseRevision (switch did not happen)'
+      try { writeTxRecord(dir, tx) } catch {}
+      results.push({ txId: tx.id, decision: 'aborted' })
+    } else {
+      tx.state = 'unresolved'; tx.unresolvedAt = at; tx.unresolvedReason = `manifest revision ${manifest.revision} is neither base nor target`
+      try { writeTxRecord(dir, tx) } catch {}
+      results.push({ txId: tx.id, decision: 'unresolved', reason: tx.unresolvedReason })
+    }
+  }
+  return results
+}
+
+export function recoverPending(dir, opts = {}) {
+  return withLock(dir, () => recoverPendingLocked(dir, opts))
+}
+
+function assertNoUnresolvedTx(dir) {
+  const bad = listTxRecords(dir).filter((t) => t.state === 'unresolved')
+  if (bad.length) throw new MbpError('E_TX_UNRESOLVED', 'unresolved transaction(s) require investigation: ' + bad.map((t) => t.id).join(', '))
+}
+
+
+function doCrash(options, stage) {
+  if (options?.crashAt === stage) process.kill(process.pid, 'SIGKILL')
+}
+
 /**
  * Propose: validate in overlay, persist only a preview (under runtime/previews).
- * No canonical file is written.
+ * No canonical file is written. A preview is state 'open' while awaiting an
+ * optional approval; approve() transitions open -> approved; commit() consumes it.
  */
 export function propose(dir, { baseRevision, ops, actor, intent = '', now = new Date(), ttlMs = DEFAULT_PREVIEW_TTL_MS }) {
   if (!baseRevision) throw new MbpError('E_BAD_REQUEST', 'baseRevision is required')
@@ -244,27 +364,47 @@ export function propose(dir, { baseRevision, ops, actor, intent = '', now = new 
   return preview
 }
 
-export function cancelPreview(dir, { previewId, now = new Date() }) {
-  const p = readPreviewRecord(dir, previewId)
-  if (p.state !== 'open') throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}, cannot cancel`)
-  p.state = 'cancelled'; p.cancelledAt = iso(now)
-  writePreviewRecord(dir, p)
-  return p
+function assertPreviewOpen(p) {
+  if (p.state === 'consumed') throw new MbpError('E_PREVIEW_CONSUMED', 'preview already consumed')
+  if (p.state === 'cancelled') throw new MbpError('E_PREVIEW_CANCELLED', 'preview was cancelled')
+  if (p.state === 'expired') throw new MbpError('E_PREVIEW_EXPIRED', 'preview is marked expired')
 }
 
-/** Approve a preview: approval is bound to previewDigest + all identity fields. */
+export function cancelPreview(dir, { previewId, now = new Date() }) {
+  return withLock(dir, () => {
+    recoverPendingLocked(dir, { now })
+    assertNoUnresolvedTx(dir)
+    const p = readPreviewRecord(dir, previewId)
+    if (['consumed', 'cancelled', 'expired'].includes(p.state)) throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}, cannot cancel`)
+    p.state = 'cancelled'; p.cancelledAt = iso(now)
+    writePreviewRecord(dir, p)
+    return p
+  })
+}
+
+/** Approve a preview: under the commit lock, open -> approved, one approval only. */
 export function approve(dir, { previewId, approver, now = new Date(), ttlMs = DEFAULT_APPROVAL_TTL_MS }) {
-  const p = readPreviewRecord(dir, previewId)
-  if (p.state !== 'open') throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}`)
-  if (new Date(now) > new Date(p.expiresAt)) throw new MbpError('E_PREVIEW_EXPIRED', 'preview expired')
-  if (!approver) throw new MbpError('E_BAD_REQUEST', 'approver identity is required')
-  const a = {
-    id: newId('apr_'), previewId, projectId: p.projectId, actor: p.actor, baseRevision: p.baseRevision,
-    previewDigest: p.previewDigest, scope: p.scope, approver,
-    approvedAt: iso(now), expiresAt: iso(new Date(new Date(now).getTime() + ttlMs)),
-  }
-  atomicWriteFile(approvalPath(dir, a.id), JSON.stringify(a, null, 2) + '\n')
-  return a
+  return withLock(dir, () => {
+    recoverPendingLocked(dir, { now })
+    assertNoUnresolvedTx(dir)
+    const p = readPreviewRecord(dir, previewId)
+    if (p.state !== 'open') throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}, cannot approve`)
+    if (!p.requiresApproval) throw new MbpError('E_APPROVAL_NOT_REQUIRED', 'this preview does not need approval')
+    if (new Date(now) > new Date(p.expiresAt)) {
+      p.state = 'expired'; writePreviewRecord(dir, p)
+      throw new MbpError('E_PREVIEW_EXPIRED', 'preview expired')
+    }
+    if (!approver) throw new MbpError('E_BAD_REQUEST', 'approver identity is required')
+    const a = {
+      id: newId('apr_'), previewId, projectId: p.projectId, actor: p.actor, baseRevision: p.baseRevision,
+      previewDigest: p.previewDigest, scope: p.scope, approver,
+      approvedAt: iso(now), expiresAt: iso(new Date(new Date(now).getTime() + ttlMs)),
+    }
+    atomicWriteFile(approvalPath(dir, a.id), JSON.stringify(a, null, 2) + '\n')
+    p.state = 'approved'; p.approvalId = a.id; p.approvedAt = iso(now)
+    writePreviewRecord(dir, p)
+    return a
+  })
 }
 
 function verifyApproval(dir, p, approvalId, now) {
@@ -274,25 +414,26 @@ function verifyApproval(dir, p, approvalId, now) {
   const a = JSON.parse(readFileSync(f, 'utf8'))
   if (a.previewId !== p.id) throw new MbpError('E_APPROVAL_MISMATCH', 'approval binding mismatch: previewId')
   const fields = ['projectId', 'actor', 'baseRevision', 'previewDigest']
-  for (const k of fields) {
-    if (a[k] !== p[k]) throw new MbpError('E_APPROVAL_MISMATCH', `approval binding mismatch: ${k}`)
-  }
+  for (const k of fields) if (a[k] !== p[k]) throw new MbpError('E_APPROVAL_MISMATCH', `approval binding mismatch: ${k}`)
   if (canonicalJson(a.scope) !== canonicalJson(p.scope)) throw new MbpError('E_APPROVAL_MISMATCH', 'approval scope mismatch')
   if (new Date(now) > new Date(a.expiresAt)) throw new MbpError('E_APPROVAL_EXPIRED', 'approval expired')
   return a
 }
 
 /**
- * Commit a preview. Synchronous; uses a directory lock; atomic HEAD via manifest rename.
- * `faultAfterObjectWrites` is a test-only fault injection to prove canonical state
- * is untouched when persistence fails before the manifest switch.
+ * Commit a preview. Under one directory lock: validate, journal (prepared), write
+ * immutable content objects, atomically switch manifest.json (HEAD), then finalize.
+ * If anything fails before the switch, the journal is marked aborted and canonical
+ * state is untouched. After the switch we return success even if post-commit
+ * bookkeeping is pending; recoverPending() will finish it (never a thrown error
+ * for a commit that actually happened).
  */
 export function commit(dir, { previewId, baseRevision, actor, approvalId = null, now = new Date() }, options = {}) {
   return withLock(dir, () => {
+    recoverPendingLocked(dir, { now })
+    assertNoUnresolvedTx(dir)
     const p = readPreviewRecord(dir, previewId)
-    if (p.state === 'consumed') throw new MbpError('E_PREVIEW_CONSUMED', 'preview already consumed')
-    if (p.state === 'cancelled') throw new MbpError('E_PREVIEW_CANCELLED', 'preview was cancelled')
-    if (p.state === 'expired') throw new MbpError('E_PREVIEW_EXPIRED', 'preview is marked expired')
+    assertPreviewOpen(p)
     if (new Date(now) > new Date(p.expiresAt)) {
       p.state = 'expired'; writePreviewRecord(dir, p)
       throw new MbpError('E_PREVIEW_EXPIRED', 'preview expired')
@@ -304,44 +445,77 @@ export function commit(dir, { previewId, baseRevision, actor, approvalId = null,
     const state = loadState(dir)
     if (state.manifest.revision !== baseRevision) throw new MbpError('E_STALE', 'baseRevision is stale at commit time')
     if (state.manifest.projectId !== p.projectId) throw new MbpError('E_PROJECT_MISMATCH', 'preview projectId does not match store')
+
     let approval = null
-    if (p.requiresApproval) approval = verifyApproval(dir, p, approvalId, now)
+    if (p.requiresApproval) {
+      approval = verifyApproval(dir, p, approvalId, now)
+      if (p.state !== 'approved' || p.approvalId !== approval.id) throw new MbpError('E_PREVIEW_STATE', 'preview must be approved before commit')
+    } else if (p.state !== 'open') {
+      throw new MbpError('E_PREVIEW_STATE', `preview is ${p.state}, cannot commit`)
+    }
 
     const { state: next, diff } = applyOps(state, p.ops)
-    const manifest = candidateManifest(state.manifest, stateToParts(next))
+    const nextParts = stateToParts(next)
+    const manifest = candidateManifest(state.manifest, nextParts)
     if (manifest.revision !== p.predictedRevision) throw new MbpError('E_PREVIEW_STALE', 'predicted revision differs; re-propose')
-    const v = validateProject({ manifest, ...stateToParts(next) })
+    if (manifest.revision === state.manifest.revision) throw new MbpError('E_NO_CHANGE', 'operations produce no canonical change')
+    const v = validateProject({ manifest, ...nextParts })
     if (!v.ok) throw new MbpError('E_VALIDATION', 'commit validation failed: ' + v.message, v)
 
+    let storageBuilt
+    if (state.manifest.storage) {
+      storageBuilt = buildIncrementalShardedStorage(state.manifest, nextParts, diff)
+      manifest.storage = storageBuilt.storage
+    }
+
     const changesetId = newId('cs_')
+    const txId = newId('tx_')
     const at = iso(now)
     manifest.meta = { ...manifest.meta, lastChangeSetId: changesetId, lastChangeAt: at, updatedAt: at }
-    // New immutable objects first. If anything fails here the manifest still points at old state.
-    writeParts(dir, stateToParts(next))
-    if (options.faultAfterObjectWrites) throw new MbpError('E_INJECTED_FAULT', 'injected fault after canonical object writes')
-    atomicWriteFile(revisionPath(dir, manifest.revision), JSON.stringify(manifest, null, 2) + '\n')
     const changeset = {
       id: changesetId, projectId: manifest.projectId, kind: 'change', status: 'committed',
       intent: p.intent, actor, createdAt: at, baseRevision, revision: manifest.revision,
       template: p.ops, ops: p.ops, changed: diff, scope: p.scope, previewId, previewDigest: p.previewDigest,
-      approvalId: approval?.id || null, approver: approval?.approver || null,
-      sourceRevision: state.manifest.revision,
+      approvalId: approval?.id || null, approver: approval?.approver || null, sourceRevision: state.manifest.revision,
     }
-    atomicWriteFile(changesetPath(dir, changesetId), JSON.stringify(changeset, null, 2) + '\n')
-    // ---- atomic HEAD switch ----
-    atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
-    // Post-commit bookkeeping must not turn a committed HEAD into a thrown error.
-    // (The changeset file was written before the manifest switch and is the durable audit source.)
-    try { appendEvent(dir, { seq: readEvents(dir).length, at, kind: 'commit', actor, changeSetId: changesetId, revision: manifest.revision, parentRevision: baseRevision, intent: p.intent }) } catch { /* best effort; changeset remains */ }
-    p.state = 'consumed'; p.consumedAt = at; p.changeSetId = changesetId; p.committedRevision = manifest.revision
-    try { writePreviewRecord(dir, p) } catch { /* retry after a successful HEAD switch becomes E_STALE, never a duplicate commit */ }
-    return { ok: true, revision: manifest.revision, changesetId, previewId, changed: diff, requiresApproval: p.requiresApproval, approvalId: approval?.id || null, scope: p.scope }
+    const event = { at, kind: 'commit', actor, changeSetId: changesetId, revision: manifest.revision, parentRevision: baseRevision, intent: p.intent }
+    const tx = {
+      id: txId, kind: 'commit', state: 'prepared', at, createdAt: at, baseRevision, targetRevision: manifest.revision,
+      changeSetId: changesetId, previewId, changeSet: changeset, event, actor,
+    }
+    let switched = false
+    try {
+      writeTxRecord(dir, tx)
+      if (state.manifest.storage) writeIncrementalShardedStorage(dir, storageBuilt)
+      else writeStateLayout(dir, nextParts, { layout: 'single' })
+      if (options.faultAfterObjectWrites) throw new MbpError('E_INJECTED_FAULT', 'injected fault after canonical object writes')
+      doCrash(options, 'afterObjectWrites')
+      atomicWriteFile(revisionPath(dir, manifest.revision), JSON.stringify(manifest, null, 2) + '\n')
+      doCrash(options, 'beforeManifestSwitch')
+      atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
+      switched = true
+    } catch (e) {
+      if (!switched) {
+        try { tx.state = 'aborted'; tx.abortedAt = iso(new Date()); tx.abortReason = e.code || e.message; writeTxRecord(dir, tx) } catch {}
+      }
+      throw e
+    }
+    doCrash(options, 'afterManifestSwitch')
+    putStateInCache(dir, { ...next, manifest })
+    const warnings = finalizeCommittedTx(dir, tx, { failEvent: options.faultFinalizeEvent === true })
+    return { ok: true, committed: true, revision: manifest.revision, changesetId, previewId, changed: diff, requiresApproval: p.requiresApproval, approvalId: approval?.id || null, scope: p.scope, warnings, recoveryPending: warnings.length > 0 }
   })
 }
 
-/** A1 revert: only the current HEAD change can be reverted; append a compensation changeset. */
-export function revert(dir, { changeSetId, actor, now = new Date(), intent = '' }) {
+/**
+ * A1 revert: only the current HEAD change can be reverted; append a compensation
+ * changeset. Uses the same journal/result semantics as commit. The old changeset,
+ * revision snapshots and historical events are never rewritten.
+ */
+export function revert(dir, { changeSetId, actor, now = new Date(), intent = '' }, options = {}) {
   return withLock(dir, () => {
+    recoverPendingLocked(dir, { now })
+    assertNoUnresolvedTx(dir)
     const cs = readChangesetRecord(dir, changeSetId)
     if (cs.kind === 'revert') throw new MbpError('E_NOT_REVERTIBLE', 'A1 cannot revert a revert changeset')
     if (cs.projectId !== readManifestProject(dir)) throw new MbpError('E_PROJECT_MISMATCH', 'changeset belongs to another project')
@@ -349,20 +523,88 @@ export function revert(dir, { changeSetId, actor, now = new Date(), intent = '' 
     if (state.manifest.meta?.lastChangeSetId !== changeSetId) throw new MbpError('E_NOT_HEAD', 'A1 revert supports only the current HEAD change set')
     if (state.manifest.revision !== cs.revision) throw new MbpError('E_CORRUPT', 'HEAD revision differs from changeset recorded revision')
     const target = loadStateAtRevision(dir, cs.baseRevision)
+    const targetParts = stateToParts(target)
     const manifest = { ...target.manifest }
+    manifest.meta = { ...(manifest.meta || {}) }
+    manifest.storage = state.manifest.storage ? buildShardedStorage(targetParts, state.manifest.storage.bucketCount).storage : undefined
+    if (!state.manifest.storage) delete manifest.storage
     const at = iso(now)
     const rid = newId('cs_')
-    manifest.meta = { ...(manifest.meta || {}), lastChangeSetId: rid, lastChangeAt: at, updatedAt: at }
-    // Compensation changeset points at restored content; previous files & changesets are untouched.
+    const txId = newId('tx_')
+    manifest.meta = { ...manifest.meta, lastChangeSetId: rid, lastChangeAt: at, updatedAt: at }
+    if (computeRevision(manifest) !== target.manifest.revision) throw new MbpError('E_REVISION', 'revert manifest revision mismatch')
     const rec = {
       id: rid, projectId: manifest.projectId, kind: 'revert', status: 'committed',
       intent: intent || `revert ${changeSetId}`, actor, createdAt: at, baseRevision: state.manifest.revision,
       revision: target.manifest.revision, ops: [], reverts: changeSetId, restoredFrom: cs.baseRevision,
     }
-    atomicWriteFile(changesetPath(dir, rid), JSON.stringify(rec, null, 2) + '\n')
+    const event = { at, kind: 'revert', actor, changeSetId: rid, reverts: changeSetId, revision: manifest.revision, parentRevision: state.manifest.revision, intent: rec.intent }
+    const tx = { id: txId, kind: 'revert', state: 'prepared', at, createdAt: at, baseRevision: state.manifest.revision, targetRevision: manifest.revision, changeSetId: rid, previewId: null, changeSet: rec, event, actor }
+    let switched = false
+    try {
+      writeTxRecord(dir, tx)
+      writeStateLayout(dir, targetParts, { layout: state.manifest.storage ? 'sharded' : 'single', built: state.manifest.storage ? buildShardedStorage(targetParts, state.manifest.storage.bucketCount) : undefined })
+      doCrash(options, 'afterObjectWrites')
+      atomicWriteFile(revisionPath(dir, manifest.revision), JSON.stringify(manifest, null, 2) + '\n')
+      doCrash(options, 'beforeManifestSwitch')
+      atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
+      switched = true
+    } catch (e) {
+      if (!switched) {
+        try { tx.state = 'aborted'; tx.abortedAt = iso(new Date()); tx.abortReason = e.code || e.message; writeTxRecord(dir, tx) } catch {}
+      }
+      throw e
+    }
+    doCrash(options, 'afterManifestSwitch')
+    putStateInCache(dir, { ...target, manifest })
+    const warnings = finalizeCommittedTx(dir, tx, { failEvent: options.faultFinalizeEvent === true })
+    return { ok: true, committed: true, revision: manifest.revision, changesetId: rid, reverts: changeSetId, warnings, recoveryPending: warnings.length > 0 }
+  })
+}
+
+/**
+ * One-shot physical layout upgrade: single-part (A1) -> sharded. Content revision
+ * is identical because sharding is not part of revisionInput. Old single parts
+ * and old revision snapshots remain readable. Idempotent when already sharded.
+ */
+export function upgradeStorage(dir, { bucketCount = undefined, actor = 'system:storage-upgrade', now = new Date() } = {}) {
+  return withLock(dir, () => {
+    recoverPendingLocked(dir, { now })
+    const state = loadState(dir)
+    if (state.manifest.storage) return { ok: true, alreadySharded: true, revision: state.manifest.revision }
+    const parts = stateToParts(state)
+    const n = bucketCount ?? chooseBucketCount(state.entities.length)
+    const { storage } = buildShardedStorage(parts, n)
+    writeStateLayout(dir, parts, { layout: 'sharded', bucketCount: n })
+    const manifest = { ...state.manifest, storage }
+    manifest.meta = { ...state.manifest.meta, canonicalization: 'mbp-canon/0.1', storageUpgradedAt: iso(now) }
+    if (computeRevision(manifest) !== state.manifest.revision) throw new MbpError('E_REVISION', 'storage upgrade changed revision')
     atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
-    appendEvent(dir, { seq: readEvents(dir).length, at, kind: 'revert', actor, changeSetId: rid, reverts: changeSetId, revision: manifest.revision, parentRevision: state.manifest.revision, intent: rec.intent })
-    return { ok: true, revision: manifest.revision, changesetId: rid, reverts: changeSetId }
+    appendEvent(dir, { seq: readEvents(dir).length, at: iso(now), kind: 'storage_migration', actor, changeSetId: null, revision: manifest.revision, parentRevision: manifest.revision, intent: `single -> ${storage.layout} (${storage.bucketCount} buckets)` })
+    putStateInCache(dir, { ...state, manifest })
+    return { ok: true, revision: manifest.revision, bucketCount: n, storage }
+  })
+}
+
+/** Maintenance-only: re-shard the current content (SPLIT/MERGE buckets). Revision is unchanged. */
+export function repartitionStorage(dir, { bucketCount, actor = 'system:storage-repartition', now = new Date() } = {}) {
+  return withLock(dir, () => {
+    recoverPendingLocked(dir, { now })
+    const state = loadState(dir)
+    if (!state.manifest.storage) throw new MbpError('E_NOT_SHARDED', 'repartition requires sharded storage')
+    const old = state.manifest.storage.bucketCount
+    if (!Number.isInteger(bucketCount) || bucketCount < 1 || bucketCount > 1024 || (bucketCount & (bucketCount - 1))) throw new MbpError('E_STORAGE', 'bucketCount must be a power of two in 1..1024')
+    if (bucketCount === old) return { ok: true, noop: true, revision: state.manifest.revision, bucketCount }
+    const parts = stateToParts(state)
+    const built = buildShardedStorage(parts, bucketCount)
+    writeStateLayout(dir, parts, { layout: 'sharded', built })
+    const manifest = { ...state.manifest, storage: built.storage }
+    manifest.meta = { ...state.manifest.meta, storageRepartitionedAt: iso(now) }
+    if (computeRevision(manifest) !== state.manifest.revision) throw new MbpError('E_REVISION', 'repartition changed revision')
+    atomicWriteFile(manifestPath(dir), JSON.stringify(manifest, null, 2) + '\n')
+    appendEvent(dir, { seq: readEvents(dir).length, at: iso(now), kind: 'storage_repartition', actor, changeSetId: null, revision: manifest.revision, parentRevision: manifest.revision, intent: `bucketCount ${old} -> ${bucketCount}` })
+    putStateInCache(dir, { ...state, manifest })
+    return { ok: true, revision: manifest.revision, oldBucketCount: old, bucketCount }
   })
 }
 

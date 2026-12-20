@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto'
 
 export const MBP_FORMAT_VERSION = '0.1'
+export const CANONICAL_VERSION = 'mbp-canon/0.1'
 export const REVISION_INPUT_DOMAIN = 'mbp-revision-input/0.1'
 
 /** UTF-8 byte hash, returned with the sha256: prefix used in part hashes. */
@@ -22,29 +23,61 @@ export function revisionFromHex(hex) {
 /**
  * Deterministic JSON serialization for the subset used by MBP.
  *
- * - Object keys are sorted by Unicode code point (RFC 8785 uses UTF-16 code units;
- *   for our ASCII keys both orders are identical; compareCodePoints is used here).
- * - Arrays keep their order. Callers canonicalize *sets* (entities by id,
+ * MBP-Canon 0.1 (frozen A1 semantics; see mbp/docs/CANONICALIZATION_SPEC.md):
+ * - Object keys sort by Unicode code point (NOT by UTF-16 code units).
+ *   This is an intentional difference from RFC 8785/JCS and must not be changed
+ *   without a new canonical version + explicit migration (it would change old revisions).
+ * - Arrays preserve order. Callers canonicalize *sets* (entities by id,
  *   relations by (from,kind,to), assets by sha256) before hashing.
+ * - `undefined` object properties are omitted (same as JSON.stringify); a sparse array,
+ *   a non-finite number, a bigint/symbol/function, or a string with a lone surrogate is
+ *   rejected (never silently encoded).
  * - No whitespace; no trailing newline; UTF-8 when encoded.
  * - Finite numbers use ECMAScript's shortest round-trip JSON representation;
- *   -0 is normalized to 0, non-finite numbers are rejected.
+ *   -0 is normalized to 0.
  */
+export function assertWellFormedString(s) {
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i)
+    if (c >= 0xd800 && c <= 0xdbff) {
+      const d = i + 1 < s.length ? s.charCodeAt(i + 1) : 0
+      if (!(d >= 0xdc00 && d <= 0xdfff)) throw new TypeError('canonicalJson: string contains a lone high surrogate')
+      i++
+    } else if (c >= 0xdc00 && c <= 0xdfff) {
+      throw new TypeError('canonicalJson: string contains a lone low surrogate')
+    }
+  }
+  return s
+}
+
 export function canonicalJson(value) {
   if (value === null) return 'null'
   const t = typeof value
-  if (t === 'string') return JSON.stringify(value)
+  if (t === 'string') return JSON.stringify(assertWellFormedString(value))
   if (t === 'boolean') return value ? 'true' : 'false'
   if (t === 'number') {
     if (!Number.isFinite(value)) throw new TypeError('canonicalJson: non-finite number')
     return JSON.stringify(Object.is(value, -0) ? 0 : value)
   }
-  if (Array.isArray(value)) return '[' + value.map(canonicalJson).join(',') + ']'
+  if (Array.isArray(value)) {
+    let out = '['
+    for (let i = 0; i < value.length; i++) {
+      if (!(i in value)) throw new TypeError('canonicalJson: sparse arrays are not valid MBP values')
+      if (i) out += ','
+      out += canonicalJson(value[i])
+    }
+    return out + ']'
+  }
   if (t === 'object') {
     const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort(compareCodePoints)
+    for (const k of keys) assertWellFormedString(k)
     return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalJson(value[k])).join(',') + '}'
   }
   throw new TypeError('canonicalJson: unsupported value type ' + t)
+}
+
+export function canonicalBytes(value) {
+  return Buffer.from(canonicalJson(value), 'utf8')
 }
 
 function compareCodePoints(a, b) {

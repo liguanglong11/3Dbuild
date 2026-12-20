@@ -1,0 +1,13 @@
+A2-0 F-08 — optional mature JSON Schema implementation evaluation
+Date: 2026-12-20
+Local package: ajv 8.20.0, MIT (found in another local project's node_modules; NOT added to this repo/package.json)
+Mode A: new Ajv2020({strict:false, allErrors:true}) + compile OUR 4 schemas as-is:
+  manifest: accepted (0 errors)
+  entities: 1583 accepted / 0 errors
+  relations: 1657 accepted / 0 errors
+  negative control: entity with top-level `parent` rejected
+Mode B: new Ajv2020({strict:true, allErrors:true}):
+  compile error 'strictRequired: required property "entities" is not defined at .../properties/parts'
+  (our parts schema is a pattern-map using required + additionalProperties without properties)
+Decision: A2-0 keeps the in-tree keyword-subset validator with an explicit unsupported-keyword error.
+No dependency was added. Ajv cross-check is an ad-hoc evaluation, not reproducible from this repo alone.

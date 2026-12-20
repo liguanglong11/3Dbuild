@@ -1,9 +1,7 @@
 // MBP A1 L0 + local query. Loading for query reads manifest + entities/relations
 // + constraints ONLY. It never reads assets/blobs or derived analytics/images.
 import { readFileSync, existsSync } from 'node:fs'
-import { relative } from 'node:path'
-import { canonicalizeEntityArray, canonicalizeRelationArray, partHash } from './canonical.mjs'
-import { readManifest, partPath, parseJsonl, l0Path, atomicWriteFile } from './store.mjs'
+import { readManifest, readStateParts, l0Path, atomicWriteFile } from './store.mjs'
 
 function getAt(obj, path) {
   let cur = obj
@@ -95,24 +93,13 @@ export class QueryIndex {
   }
 }
 
-/** Read manifest + 3 canonical parts. Records exact file reads for audit. */
+/** Read manifest + canonical parts (sharded or A1 single). Records exact file reads for audit. */
 export function loadQueryIndex(dir) {
-  const reads = []
   const manifest = readManifest(dir)
-  reads.push('manifest.json')
-  const loadPart = (kind) => {
-    const p = partPath(dir, kind, manifest.parts[kind])
-    reads.push(relative(dir, p).split('\\').join('/'))
-    return parseJsonl(readFileSync(p, 'utf8'))
-  }
-  const raw = { entities: loadPart('entities'), relations: loadPart('relations'), constraints: loadPart('constraints') }
-  const entities = canonicalizeEntityArray(raw.entities)
-  const relations = canonicalizeRelationArray(raw.relations)
-  const constraints = raw.constraints
-  if (partHash(entities) !== manifest.parts.entities) throw new Error('entities part hash mismatch')
-  if (partHash(relations) !== manifest.parts.relations) throw new Error('relations part hash mismatch')
-  if (partHash(constraints) !== manifest.parts.constraints) throw new Error('constraints part hash mismatch')
-  return new QueryIndex(manifest, entities, relations, constraints, reads)
+  // Query load verifies aggregate logical part hashes + bucket membership + counts;
+  // the stronger per-shard hash check is done by loadState/full verify (not duplicated here).
+  const { parts, reads } = readStateParts(dir, manifest, { verify: true, collectReads: true, verifyShardHashes: false })
+  return new QueryIndex(manifest, parts.entities, parts.relations, parts.constraints, ['manifest.json', ...reads])
 }
 
 export function buildL0(index) {

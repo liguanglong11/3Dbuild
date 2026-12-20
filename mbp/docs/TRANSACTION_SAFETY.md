@@ -1,5 +1,7 @@
 # MBP A1 · 最小事务安全（F-04 答复 / 实现说明）
 
+> **A2-0 提示**：本文件是 A1 历史说明；A2-0 对 preview 生命周期、锁、journal/恢复的修订见 `TRANSACTION_RECOVERY.md`。
+
 Status: **implemented in A1 prototype** (`mbp/src/ops.mjs`, `mbp/src/store.mjs`)；tests：`04_ops_transactions.test.mjs`、`06_concurrency.test.mjs`。
 范围只是 A1 最小闭环，**不是** A2 完整 MOP/MCP 平台。没有真实身份认证（approval 是记录级绑定，不是密码学签名）。
 

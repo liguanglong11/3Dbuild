@@ -231,13 +231,13 @@ export function readLegacyVena(path) {
 }
 
 /** Read-only import: create a new MBP directory (must not exist) from the legacy JSON. */
-export function importLegacyVena({ specPath, outDir, projectId = 'vena-a1', projectName = '维纳乐园 (legacy read-only import)', sourcePath = specPath, reportPath = null }) {
+export function importLegacyVena({ specPath, outDir, projectId = 'vena-a1', projectName = '维纳乐园 (legacy read-only import)', sourcePath = specPath, reportPath = null, storageLayout = 'sharded', bucketCount = undefined }) {
   const { raw, sourceSha256, sourceBytes } = readLegacyVena(specPath)
   const c = convertLegacyVena(raw, { sourcePath, sourceSha256, sourceBytes })
   const store = createProjectDir({
     dir: outDir, projectId, projectName, entities: c.entities, relations: c.relations, constraints: c.constraints,
     assets: c.assets, assetBlobs: c.assetBlobs,
-    actor: 'system:legacy-import',
+    actor: 'system:legacy-import', storageLayout, bucketCount,
     meta: { legacySource: { path: sourcePath, sha256: sourceSha256, bytes: sourceBytes } },
   })
   c.report.targetRevision = store.manifest.revision
