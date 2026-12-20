@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "previewId": "pv_49b9f5420fda4f14b1bdc835",
+  "baseRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+  "predictedRevision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b",
+  "opCount": 7,
+  "requiresApproval": false,
+  "approvalReason": null,
+  "validationBeforeCommit": {
+    "summary": {
+      "PASS": 11,
+      "FAIL": 0,
+      "NOT_VERIFIED": 2,
+      "ASSUMPTION_BASED": 7,
+      "total": 20,
+      "verified_pass_rate": 1,
+      "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+    }
+  }
+}

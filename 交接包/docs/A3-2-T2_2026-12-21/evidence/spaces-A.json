@@ -1,0 +1,38 @@
+[
+  {
+    "id": "vena.space.B1.0.0",
+    "name": "房间1",
+    "geometry": {
+      "depth_m": 3.7,
+      "kind": "rect",
+      "width_m": 15.87,
+      "x_m": -46.2,
+      "y_m": 56.72
+    },
+    "area_m2": 58.719
+  },
+  {
+    "id": "vena.space.B1.0.1",
+    "name": "走廊",
+    "geometry": {
+      "depth_m": 1.8,
+      "kind": "rect",
+      "width_m": 15.87,
+      "x_m": -46.2,
+      "y_m": 60.42
+    },
+    "area_m2": 28.566
+  },
+  {
+    "id": "vena.space.B1.0.2",
+    "name": "房间2",
+    "geometry": {
+      "depth_m": 3.7,
+      "kind": "rect",
+      "width_m": 15.87,
+      "x_m": -46.2,
+      "y_m": 62.22
+    },
+    "area_m2": 58.719
+  }
+]

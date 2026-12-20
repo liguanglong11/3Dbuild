@@ -1,0 +1,306 @@
+{
+  "schema": "a3-2-t2-e2e/1",
+  "generatedAt": "2026-12-20T17:51:53.940Z",
+  "requestSha": "1128fec5184477b660d82d106d800721feb53cbd261c8851cc8bc3bb520ce479",
+  "sourceFrozen": {
+    "brief": "交接包/docs/A3-2-T1_2026-12-21/inputs/blind_brief.md",
+    "briefSha256": "f4b7c607750d3b0754548ec5ff4679c279b2d857c7a48728fa922bd63efb5757",
+    "buildingFacts": "交接包/docs/A3-2-T1_2026-12-21/inputs/building-facts.json",
+    "buildingFactsSha256": "d11391566c8fdd2467c3b98e848b0ff291842928978aae75b486579478e6c224",
+    "unitPrices": "交接包/docs/A3-2-T1_2026-12-21/inputs/unit-prices.json",
+    "unitPricesSha256": "e096d309ed7e6fdeeddad664cc265eda2b7d649d0b7af79a7efea2451127b51f",
+    "baselineManifest": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline_manifest.json",
+    "baselineManifestSha256": "da92fbd874892270dbcd32e2553cf270980de4b72861922ee0ab73e6516b8258"
+  },
+  "solver": {
+    "method": "deterministic feasible-topology enumeration + min-slack uniform area allocation + catalog furniture kits; no external solver",
+    "candidateCount": 3,
+    "selected": [
+      {
+        "id": "A",
+        "name": "体验主导（最大化 experience 面积）",
+        "objectiveScore": 58.719,
+        "areas": {
+          "lightfood": 28.906,
+          "retail": 15.906,
+          "welcome": 13.906,
+          "experience": 58.719,
+          "circulation": 28.566
+        },
+        "capacity": {
+          "experience_workstations": 8,
+          "lightfood_seats": 12,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        }
+      },
+      {
+        "id": "B",
+        "name": "轻食主导（最大化 lightfood 面积）",
+        "objectiveScore": 36.86,
+        "areas": {
+          "lightfood": 36.86,
+          "welcome": 21.86,
+          "experience": 40.36,
+          "retail": 18.36,
+          "circulation": 28.566
+        },
+        "capacity": {
+          "experience_workstations": 8,
+          "lightfood_seats": 12,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        }
+      }
+    ],
+    "diagnostics": {
+      "assignmentCount": 14,
+      "rejectedCount": 11,
+      "circulationSpace": "vena.space.B1.0.1"
+    }
+  },
+  "initial": {
+    "A": {
+      "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+      "changeSetId": "cs_c94330f6db904199a5a6e9aa",
+      "previewId": "pv_92b3232dc5e9498a909ed67d",
+      "opCount": 169,
+      "requiresApproval": true,
+      "summary": {
+        "total": 25,
+        "byStatus": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT_VERIFIED": 2,
+          "ASSUMPTION_BASED": 11,
+          "NOT_APPLICABLE": 1
+        },
+        "formalFailures": 0,
+        "notVerified": 2,
+        "provisionalTargetsTotal": 5,
+        "provisionalTargetsInRange": 5,
+        "provisionalTargetsOutOfRange": 0,
+        "capacityThresholds": {
+          "total": 5,
+          "met": 4,
+          "below": 0,
+          "notApplicable": 1
+        },
+        "assumptionBasedBelowThreshold": 0
+      },
+      "capacity": [
+        {
+          "id": "capacity.experience",
+          "status": "ASSUMPTION_BASED",
+          "observed": 8,
+          "threshold": 8,
+          "meets": true
+        },
+        {
+          "id": "capacity.lightfood",
+          "status": "ASSUMPTION_BASED",
+          "observed": 12,
+          "threshold": 12,
+          "meets": true
+        },
+        {
+          "id": "capacity.retail",
+          "status": "ASSUMPTION_BASED",
+          "observed": 8.2,
+          "threshold": 8,
+          "meets": true
+        },
+        {
+          "id": "capacity.welcome",
+          "status": "ASSUMPTION_BASED",
+          "observed": 4,
+          "threshold": 4,
+          "meets": true
+        },
+        {
+          "id": "capacity.circulation",
+          "status": "NOT_APPLICABLE",
+          "observed": null,
+          "threshold": null,
+          "meets": null
+        }
+      ]
+    },
+    "B": {
+      "revision": "rev_e981ff0233a8796379edc3158e83c68443f5becd16a899a8915226f109154c68",
+      "changeSetId": "cs_40fbef01869b4b4393ea7f1a",
+      "previewId": "pv_28c81dc9d3304ab084602d7e",
+      "opCount": 169,
+      "requiresApproval": true,
+      "summary": {
+        "total": 25,
+        "byStatus": {
+          "PASS": 10,
+          "FAIL": 0,
+          "NOT_VERIFIED": 3,
+          "ASSUMPTION_BASED": 11,
+          "NOT_APPLICABLE": 1
+        },
+        "formalFailures": 0,
+        "notVerified": 3,
+        "provisionalTargetsTotal": 5,
+        "provisionalTargetsInRange": 5,
+        "provisionalTargetsOutOfRange": 0,
+        "capacityThresholds": {
+          "total": 5,
+          "met": 4,
+          "below": 0,
+          "notApplicable": 1
+        },
+        "assumptionBasedBelowThreshold": 0
+      },
+      "capacity": [
+        {
+          "id": "capacity.experience",
+          "status": "ASSUMPTION_BASED",
+          "observed": 8,
+          "threshold": 8,
+          "meets": true
+        },
+        {
+          "id": "capacity.lightfood",
+          "status": "ASSUMPTION_BASED",
+          "observed": 12,
+          "threshold": 12,
+          "meets": true
+        },
+        {
+          "id": "capacity.retail",
+          "status": "ASSUMPTION_BASED",
+          "observed": 8.2,
+          "threshold": 8,
+          "meets": true
+        },
+        {
+          "id": "capacity.welcome",
+          "status": "ASSUMPTION_BASED",
+          "observed": 4,
+          "threshold": 4,
+          "meets": true
+        },
+        {
+          "id": "capacity.circulation",
+          "status": "NOT_APPLICABLE",
+          "observed": null,
+          "threshold": null,
+          "meets": null
+        }
+      ]
+    }
+  },
+  "modification": {
+    "text": "把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。",
+    "parsed": {
+      "ok": true,
+      "kind": "increaseCapacity",
+      "programKey": "experience",
+      "metric": "workstations",
+      "delta": 2,
+      "targetTotal": 10,
+      "text": "把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。",
+      "parser": "deterministic-keyword-v1"
+    },
+    "beforeRevision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+    "afterRevision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b",
+    "previewId": "pv_49b9f5420fda4f14b1bdc835",
+    "opCount": 7,
+    "requiresApproval": false,
+    "changeSetId": "cs_23ac0ba332c24907b67fa724",
+    "addedProps": [
+      {
+        "name": "修订新增体验工位椅01",
+        "type": "椅子",
+        "position": [
+          -44.57,
+          65.35,
+          0.45
+        ],
+        "rotationDeg": 180,
+        "table": "体验桌01"
+      },
+      {
+        "name": "修订新增体验工位椅02",
+        "type": "椅子",
+        "position": [
+          -40.6,
+          65.35,
+          0.45
+        ],
+        "rotationDeg": 180,
+        "table": "体验桌02"
+      }
+    ],
+    "beforeCapacity": {
+      "experience_workstations": 8,
+      "lightfood_seats": 12,
+      "retail_display_m": 8.2,
+      "welcome_seats": 4
+    },
+    "afterCapacity": {
+      "experience_workstations": 10,
+      "lightfood_seats": 12,
+      "retail_display_m": 8.2,
+      "welcome_seats": 4
+    },
+    "otherMetricsNonDecrease": true,
+    "summary": {
+      "total": 25,
+      "byStatus": {
+        "PASS": 11,
+        "FAIL": 0,
+        "NOT_VERIFIED": 2,
+        "ASSUMPTION_BASED": 11,
+        "NOT_APPLICABLE": 1
+      },
+      "formalFailures": 0,
+      "notVerified": 2,
+      "provisionalTargetsTotal": 5,
+      "provisionalTargetsInRange": 5,
+      "provisionalTargetsOutOfRange": 0,
+      "capacityThresholds": {
+        "total": 5,
+        "met": 4,
+        "below": 0,
+        "notApplicable": 1
+      },
+      "assumptionBasedBelowThreshold": 0
+    }
+  },
+  "rollback": {
+    "targetChangeSetId": "cs_23ac0ba332c24907b67fa724",
+    "revision": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+    "returnedToInitialA": true,
+    "revisionAfterRollback": "rev_afe3ad7b45ca68911d17602bf0c024ef7dc591351d482423b211fe0b865d2027",
+    "capacityAfterRollback": [
+      8
+    ],
+    "summary": {
+      "total": 25,
+      "byStatus": {
+        "PASS": 11,
+        "FAIL": 0,
+        "NOT_VERIFIED": 2,
+        "ASSUMPTION_BASED": 11,
+        "NOT_APPLICABLE": 1
+      },
+      "formalFailures": 0,
+      "notVerified": 2,
+      "provisionalTargetsTotal": 5,
+      "provisionalTargetsInRange": 5,
+      "provisionalTargetsOutOfRange": 0,
+      "capacityThresholds": {
+        "total": 5,
+        "met": 4,
+        "below": 0,
+        "notApplicable": 1
+      },
+      "assumptionBasedBelowThreshold": 0
+    }
+  },
+  "note": "All MBP directories are temporary experiment copies from copyBase; production Vena JSON and main were not modified. Full raw transaction dirs remain in /tmp only; this evidence contains state/evaluation/history snapshots."
+}

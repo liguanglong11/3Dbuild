@@ -1,0 +1,26 @@
+{
+  "runs": 7,
+  "full_ms": [
+    132.11,
+    67.652,
+    41.482,
+    44.601,
+    41.252,
+    41.524,
+    43.91
+  ],
+  "delta_ms": [
+    228.851,
+    91.342,
+    73.432,
+    73.732,
+    75.843,
+    98.196,
+    75.903
+  ],
+  "median_full_ms": 43.91,
+  "median_delta_ms": 75.903,
+  "full_ops": 175,
+  "delta_ops": 7,
+  "note": "same-process compileIntent, includes applyOps+validateDesignProject, excludes disk propose/commit; A3-2-T1 benchmark had different boundary (old bridge incremental 96.92ms vs full 54.58ms)."
+}

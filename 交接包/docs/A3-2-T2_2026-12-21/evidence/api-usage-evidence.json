@@ -1,0 +1,315 @@
+{
+  "project": {
+    "projectId": "vena-a1",
+    "projectName": "维纳乐园 (legacy read-only import)",
+    "revision": "rev_c839d5bd97dafe449743020f30e65a7f45da492f9fb83595d9e15287dd76776b",
+    "stats": {
+      "entities": 1591,
+      "relations": 1700,
+      "constraints": 7,
+      "byType": {
+        "building": 9,
+        "config": 5,
+        "design_meta": 1,
+        "level": 17,
+        "material": 22,
+        "opening": 129,
+        "program_requirement": 5,
+        "prop": 1334,
+        "site": 1,
+        "space": 51,
+        "template": 12,
+        "zone": 5
+      }
+    },
+    "floorId": "vena.level.B1.0",
+    "entranceOpeningId": "vena.opening.0067",
+    "requestId": "A3-2-T2-B1-1F-rainforest",
+    "requirementStatus": "PROPOSED_TEST_ASSUMPTION"
+  },
+  "zones": [
+    {
+      "id": "a32t2.zone.A.circulation",
+      "type": "zone",
+      "name": "通行与集散",
+      "attrs": {
+        "zoneKey": "circulation",
+        "label": "通行与集散",
+        "note": "A3-2-T2 auto-layout zone; concept boundary, not a wall"
+      },
+      "geometry": {
+        "kind": "rect",
+        "x_m": -46.2,
+        "y_m": 60.42,
+        "width_m": 15.87,
+        "depth_m": 1.8
+      },
+      "transform": null
+    },
+    {
+      "id": "a32t2.zone.A.experience",
+      "type": "zone",
+      "name": "亲子自然体验 / 手作区",
+      "attrs": {
+        "zoneKey": "experience",
+        "label": "亲子自然体验 / 手作区",
+        "note": "A3-2-T2 auto-layout zone; concept boundary, not a wall"
+      },
+      "geometry": {
+        "kind": "rect",
+        "x_m": -46.2,
+        "y_m": 62.22,
+        "width_m": 15.87,
+        "depth_m": 3.7
+      },
+      "transform": null
+    },
+    {
+      "id": "a32t2.zone.A.lightfood",
+      "type": "zone",
+      "name": "轻食咖啡",
+      "attrs": {
+        "zoneKey": "lightfood",
+        "label": "轻食咖啡",
+        "note": "A3-2-T2 auto-layout zone; concept boundary, not a wall"
+      },
+      "geometry": {
+        "kind": "rect",
+        "x_m": -46.2,
+        "y_m": 56.72,
+        "width_m": 7.813,
+        "depth_m": 3.7
+      },
+      "transform": null
+    },
+    {
+      "id": "a32t2.zone.A.retail",
+      "type": "zone",
+      "name": "文创零售",
+      "attrs": {
+        "zoneKey": "retail",
+        "label": "文创零售",
+        "note": "A3-2-T2 auto-layout zone; concept boundary, not a wall"
+      },
+      "geometry": {
+        "kind": "rect",
+        "x_m": -38.387,
+        "y_m": 56.72,
+        "width_m": 4.299,
+        "depth_m": 3.7
+      },
+      "transform": null
+    },
+    {
+      "id": "a32t2.zone.A.welcome",
+      "type": "zone",
+      "name": "入口接待 / 导览 / 等候",
+      "attrs": {
+        "zoneKey": "welcome",
+        "label": "入口接待 / 导览 / 等候",
+        "note": "A3-2-T2 auto-layout zone; concept boundary, not a wall"
+      },
+      "geometry": {
+        "kind": "rect",
+        "x_m": -34.088,
+        "y_m": 56.72,
+        "width_m": 3.758,
+        "depth_m": 3.7
+      },
+      "transform": null
+    }
+  ],
+  "propsSample": [
+    {
+      "id": "a32t2.prop.A.001",
+      "type": "prop",
+      "name": "轻食桌01",
+      "attrs": {
+        "名称": "轻食桌01",
+        "类型": "桌子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+      },
+      "geometry": null,
+      "transform": {
+        "position": [
+          -44.898,
+          59.05,
+          0.45
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "id": "a32t2.prop.A.002",
+      "type": "prop",
+      "name": "轻食南椅01-a",
+      "attrs": {
+        "名称": "轻食南椅01-a",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+      },
+      "geometry": null,
+      "transform": {
+        "position": [
+          -45.248,
+          58.25,
+          0.45
+        ],
+        "rotationDeg": 0
+      }
+    },
+    {
+      "id": "a32t2.prop.A.003",
+      "type": "prop",
+      "name": "轻食北椅01-a",
+      "attrs": {
+        "名称": "轻食北椅01-a",
+        "类型": "椅子",
+        "托管": "设计稿",
+        "颜色": "#8AA37B",
+        "数据来源": "A3-2-T2 solver kit; catalog propSizes"
+      },
+      "geometry": null,
+      "transform": {
+        "position": [
+          -45.248,
+          59.85,
+          0.45
+        ],
+        "rotationDeg": 180
+      }
+    }
+  ],
+  "zoneRelations": [
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "implements",
+      "to": "a32t2.program.A.experience"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "located_in",
+      "to": "vena.space.B1.0.2"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.023"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.024"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.025"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.026"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.027"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.028"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.029"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.030"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.031"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.032"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.033"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.034"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.035"
+    },
+    {
+      "from": "a32t2.zone.A.experience",
+      "kind": "zone_contains_prop",
+      "to": "a32t2.prop.A.036"
+    }
+  ],
+  "constraintCount": 7,
+  "historyChangeSets": [
+    "cs_23ac0ba332c24907b67fa724",
+    "cs_c94330f6db904199a5a6e9aa"
+  ],
+  "previewKeys": [
+    "id",
+    "projectId",
+    "baseRevision",
+    "actor",
+    "intent",
+    "ops",
+    "scope",
+    "previewDigest",
+    "requiresApproval",
+    "approvalReason",
+    "createdAt",
+    "expiresAt",
+    "state",
+    "predictedRevision",
+    "diff",
+    "nextStats",
+    "consumedAt",
+    "changeSetId",
+    "committedRevision"
+  ],
+  "changesetKeys": [
+    "id",
+    "projectId",
+    "kind",
+    "status",
+    "intent",
+    "actor",
+    "createdAt",
+    "baseRevision",
+    "revision",
+    "template",
+    "ops",
+    "changed",
+    "scope",
+    "previewId",
+    "previewDigest",
+    "approvalId",
+    "approver",
+    "sourceRevision"
+  ]
+}

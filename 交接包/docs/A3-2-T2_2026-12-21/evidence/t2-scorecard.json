@@ -1,0 +1,105 @@
+{
+  "schema": "a3-2-t2-scorecard/1",
+  "stage": "after T2 integrated toolchain (Harness self-assessment; not independent)",
+  "rule": "same weights and minimums as A3-2-T1 rubric; copied unchanged",
+  "previousT1AfterTotal": 84.5,
+  "total": 89,
+  "deltaFromPrev": 4.5,
+  "passGate": true,
+  "pass": true,
+  "criteria": [
+    {
+      "id": "requirements",
+      "name": "需求理解",
+      "weight": 10,
+      "min": 8,
+      "previousT1After": 9,
+      "afterT2": 9,
+      "delta": 0,
+      "passedThreshold": true
+    },
+    {
+      "id": "space_model",
+      "name": "空间约束建模",
+      "weight": 15,
+      "min": 12,
+      "previousT1After": 14,
+      "afterT2": 14,
+      "delta": 0,
+      "passedThreshold": true
+    },
+    {
+      "id": "multiple_options",
+      "name": "多方案生成",
+      "weight": 10,
+      "min": 8,
+      "previousT1After": 9,
+      "afterT2": 9,
+      "delta": 0,
+      "passedThreshold": true
+    },
+    {
+      "id": "furniture_layout",
+      "name": "家具和设备布置",
+      "weight": 10,
+      "min": 8,
+      "previousT1After": 8.5,
+      "afterT2": 8.5,
+      "delta": 0,
+      "passedThreshold": true
+    },
+    {
+      "id": "professional_checks",
+      "name": "专业约束检查",
+      "weight": 20,
+      "min": 16,
+      "previousT1After": 17,
+      "afterT2": 18,
+      "delta": 1,
+      "passedThreshold": true
+    },
+    {
+      "id": "visualization",
+      "name": "可视化",
+      "weight": 10,
+      "min": 6,
+      "previousT1After": 6,
+      "afterT2": 8.5,
+      "delta": 2.5,
+      "passedThreshold": true
+    },
+    {
+      "id": "quantity_cost",
+      "name": "工程量和成本",
+      "weight": 10,
+      "min": 7,
+      "previousT1After": 7,
+      "afterT2": 8,
+      "delta": 1,
+      "passedThreshold": true
+    },
+    {
+      "id": "iteration_trace",
+      "name": "修改迭代和版本追溯",
+      "weight": 15,
+      "min": 12,
+      "previousT1After": 14,
+      "afterT2": 14,
+      "delta": 0,
+      "passedThreshold": true
+    }
+  ],
+  "evidence": [
+    "evidence/validation-A-initial.json",
+    "evidence/validation-B.json",
+    "evidence/validation-A-v2.json",
+    "evidence/e2e-summary.json",
+    "evidence/bench/t2-benchmark.json",
+    "evidence/bench/compiler-inmemory.json",
+    "evidence/preview/plan3d-A.html"
+  ],
+  "notes": [
+    "All values are Harness self-assessment; ChatGPT/Human independent review not performed.",
+    "Scores measure this delivered concept/toolchain, not a real client design or building-code compliance."
+  ]
+}

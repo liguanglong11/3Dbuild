@@ -1,0 +1,130 @@
+{
+  "schema": "a3-2-t2-goals/1",
+  "goals": [
+    {
+      "id": "G1",
+      "title": "统一 Agent API",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/agent-api.mjs"
+      ],
+      "evidence": [
+        "evidence/api-usage-evidence.json",
+        "evidence/api-calls.json",
+        "tests 110/110"
+      ],
+      "methods": [
+        "getProject",
+        "getSpaces",
+        "queryObjects",
+        "queryRelations",
+        "queryConstraints",
+        "getDesignState",
+        "getValidationReport",
+        "solveLayout",
+        "intentFromCandidate",
+        "proposeIntent",
+        "validatePreview",
+        "approvePreview",
+        "commitPreview",
+        "getHistory",
+        "getPreview",
+        "getChangeset",
+        "rollback",
+        "getCostReport",
+        "resourceUsage",
+        "explainError"
+      ],
+      "limits": [
+        "in-process module API, no network/MCP/auth service; not product main",
+        "Approval is explicit evaluator role in temp experiments only"
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "通用设计编译器",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/compiler.mjs"
+      ],
+      "evidence": [
+        "compileIntent 0 structure errors, 169 initial ops; delta equality tests; compiler delta supports add/update/delete/relations/constraint/param edits"
+      ],
+      "limits": [
+        "intent schema is experimental; only design namespace a32t2.* is diffed; not production schema"
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "自动布局与候选求解",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/layout-solver.mjs"
+      ],
+      "evidence": [
+        "14 assignments enumerated, 11 rejected with reasons, 3 feasible; selected A/B by objective; unsat test"
+      ],
+      "limits": [
+        "own finite enumeration, not CP-SAT; rectangular single-floor assumption; catalogue kits only; no equipment catalog"
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "独立专业验证体系",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/validator.mjs"
+      ],
+      "evidence": [
+        "25 checks; statuses PASS 11/FAIL0/NV2/AB11/NA1 for A; capacity 5 independent checks; out-of-range test"
+      ],
+      "limits": [
+        "base 20 checks are A3-1S evaluator; 3 fields remain NOT_VERIFIED/ASSUMPTION_BASED by data absence; not code compliance; geometry limited to rects"
+      ]
+    },
+    {
+      "id": "G5",
+      "title": "通用2D/3D可视化",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/preview.mjs"
+      ],
+      "evidence": [
+        "plan2d-A/B/A-v2.html; plan3d-A/B/A-v2.html built by existing three.js viewer; HUD+zone overlays; 3D post-update preview"
+      ],
+      "limits": [
+        "3D HTML ~6.72MB each; no automated browser pixel test added; existing viewer reused, not rewritten; 2D uses T1 renderer"
+      ]
+    },
+    {
+      "id": "G6",
+      "title": "工程量与成本治理",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/costing.mjs"
+      ],
+      "evidence": [
+        "cost-A/B/A-v2; state counts, official asset_registry hash 1b14c7…, priced types5, unpriced0, scope/exclusions, budget UNKNOWN"
+      ],
+      "limits": [
+        "furniture/soft reference estimate only; no construction/equipment rates; price date absent in registry; not quote"
+      ]
+    },
+    {
+      "id": "G7",
+      "title": "增量/版本/性能",
+      "status": "implemented-experimental",
+      "files": [
+        "mbp/examples/a3-2-t2/agent-api.mjs",
+        "mbp/examples/a3-2-t2/compiler.mjs"
+      ],
+      "evidence": [
+        "e2e-summary; history-A-after-v2; changeset-A-v2 ops7; rollback exact; benchmark 5 runs; CAS/stale tests"
+      ],
+      "limits": [
+        "in-memory compiler delta slower than full (75.9 vs43.9ms) even though real transaction total is faster; no production deployment; lock/CAS from existing MBP"
+      ]
+    }
+  ],
+  "overall": "G1..G7 implemented as integrated experimental system; design capability self-score 89.0/100 meets the fixed rubric; not yet independently verified or merged main."
+}
