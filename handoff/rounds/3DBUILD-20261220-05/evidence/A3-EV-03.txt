@@ -1,0 +1,1 @@
+Vena MBP wall/slab/column/beam=0; no 结构 field; 48/51 spaces have no 功能; old spec says '不作为施工或下料依据'. Cannot do structure/compliance/construction.

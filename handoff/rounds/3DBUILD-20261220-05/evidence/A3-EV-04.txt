@@ -1,0 +1,1 @@
+B1 1F existing furniture cost low/high 19,480/54,900; no renovation labour/material/MEP rates; budget B not supplied. Old v10 has 12 JPG + 1 36KB DWG outside repo; source 113.7s video not found; not calibrated.

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-05",
+  "project_id": "3dbuild",
+  "mode": "assessment",
+  "created_at": "2026-12-20T10:56:16.885Z",
+  "task": {
+    "task_id": "A3-AS",
+    "title": "MAIBuild A3 Assessment（AUTHORIZED — ASSESSMENT ONLY）：以维纳乐园为首个真实场景，定义并分析一个完整端到端建筑设计任务；评估 AI 项目理解/感知、Agent 原生操作、几何与建模工具、自动设计与陈设、工程计算与交付；给出 GO/CONDITIONAL GO/NO-GO、下一轮边界/风险/验收。不得改产品代码，不启动 A2-1 MCP、A2-2 几何、viewer/furnish/工程量模块或生产迁移。",
+    "text_path": "state/tasks/3DBUILD-20261220-05.md",
+    "text_sha256": "ac2f70ae55bff59069227528b5cee3dc3c833f23823c533da69dc71696d1a1b5"
+  },
+  "commit": "a42a0b1d951660cba84e1a2ce5d936856e011ef6",
+  "base_commit": "6ead8b8",
+  "branch": "a3-assessment",
+  "changed_files": [
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 223,
+      "bytes": 10297,
+      "sha256": "57e594c192375bb9c2ab31a114a534abe4a1e4cf115ff1aa441dc3dd5d891c5c"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 20,
+      "bytes": 6320,
+      "sha256": "68fce0f4f9c8025330ca575a704a842e7ec5ed05e5a09afb9ea254bbea77fa5a"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "modified",
+      "lines": 10,
+      "bytes": 10723,
+      "sha256": "76c775da322caa28ef109f50e82f90f74131eb2ee8ba6eb84b01405b6a4eca1d"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 532,
+      "bytes": 20348,
+      "sha256": "9cb6e769c4fcff33ec9c02682b653696b51663e504f6ee5761d3d59064c8ee44"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/A3_ASSESSMENT_REPORT.md",
+      "status": "added",
+      "lines": 159,
+      "bytes": 14588,
+      "sha256": "a963d4703aa3e2e3757d9d34b4ece78dae31af3d734ec9f7a2816860f94fa7d8"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/A3_CAPABILITY_MAP.md",
+      "status": "added",
+      "lines": 142,
+      "bytes": 12403,
+      "sha256": "351575b4321f5cab9f1032fcd1709dd55da40d11566fad8c83b29bae4b026eba"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/A3_EVIDENCE.md",
+      "status": "added",
+      "lines": 109,
+      "bytes": 8237,
+      "sha256": "065c141e9df0f6cf4f96f3bc3f60a23eb4e6a1be228e0c76096e6503113f7ff7"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/A3_ROADMAP.md",
+      "status": "added",
+      "lines": 147,
+      "bytes": 12055,
+      "sha256": "cd9ffa7c1334ae9d860aaa407b6aed86ba8fdbdb6762a1df23690b482b081b83"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/A3_SCENARIO.md",
+      "status": "added",
+      "lines": 172,
+      "bytes": 16875,
+      "sha256": "82c10ec76707e83010b217b7a8a6d224c46ff8ec7ad7aeda95638f2ecbe9dfaf"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/A3_TOOL_EVALUATION.md",
+      "status": "added",
+      "lines": 161,
+      "bytes": 15623,
+      "sha256": "26b06f24070de3badd52ac922109f5805957c704f82cf401afb6b547d6b58f97"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/README.md",
+      "status": "added",
+      "lines": 31,
+      "bytes": 2170,
+      "sha256": "75f6c366bcc862a26328f969f06177254dd706d137bc35256784910fa927fb24"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/evidence/a3_baseline_tests.tap",
+      "status": "added",
+      "lines": 305,
+      "bytes": 13156,
+      "sha256": "7ff2718feef1d058d13c0d0f5bc119a2f009eee4a71f9689856c79b38d2320d7"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/evidence/b1_audit_cost.json",
+      "status": "added",
+      "lines": 76,
+      "bytes": 2156,
+      "sha256": "fe94c6be510ed5210a4ba0e05232d202c6739b4aa27ce03d2f32de18b4876516"
+    },
+    {
+      "path": "交接包/docs/A3_assessment_2026-12-20/evidence/b1_baseline_facts.json",
+      "status": "added",
+      "lines": 113,
+      "bytes": 2931,
+      "sha256": "c7ce96a4e4d67be2f9b1ffbbc6e24bd43483161ddc9111293febfc3e13048ac4"
+    },
+    {
+      "path": "交接包/docs/下一代架构_2026-12-20/README.md",
+      "status": "modified",
+      "lines": 67,
+      "bytes": 6935,
+      "sha256": "c7356a244c53231a62d48b0d7963af75c3e795f848605ca1b09b870e390d34dd"
+    }
+  ],
+  "plan_changes": [
+    "新增 phase A3-AS / milestone AM3-AS / 任务 A3-AS-1..5（均 completed；plan r6，current r11）",
+    "H-10 confirmed：Human 接受 A2-0 基线并仅授权 A3 Assessment（2026-12-20 指令）",
+    "F-05..F-08：addressed→closed（Human 确认 + A2-0 证据）；新增 A3-F-01..06 open（数据/语义/成本/媒体/工具）",
+    "没有改旧 plan 的 A3-1..4（未来专业设计任务）状态，不把 assessment 当实施授权"
+  ],
+  "question": "请独立审查 A3 Assessment（round 05，assessment only，固定 commit a42a0b1，base 6ead8b8）：1) B1 1F 146.01m² 雨林主题亲子体验+轻食+文创零售概念设计是否是合适的首个场景，brief 是否明确区分假设与现状？2) “__corr.面积是走廊矩形，量算必须宽×深；无结构/墙/窗数据，不能做结构/合规/施工”的事实是否正确？3) 四个必需能力缺口（zone/program、动线/净宽检查、方案比较、可信数量/成本）是否抓对，优先级是否合理？4) 工具评估（Blender GPL、Manifold/OCCT、IfcOpenShell、three.js）的定位/许可/是否应该暂缓是否公允，是否遗漏明显替代方案？5) CONDITIONAL GO 与“先 A3-1S 垂直切片，MCP/A2-2 后置”的建议是否成立？6) 8 条前置条件与 AC-01..12 是否有遗漏/过度承诺？哪些必须由 Human 决定？",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261220-05/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261220-05/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261220-05/L3.json"
+  },
+  "report_sha256": {
+    "L1": "dc1da4ef4403af04652d7f6a9ed3001e69c69f86f0dc8d73a1ac7462fddf336d",
+    "L2": "5624e9377d4aa44dde75f2a03aa72df2a841dfaf3ba8ff5ce1ca52178da7ef38",
+    "L3": "7c1c3ec0a129b8b66f06bba30f4c841d8f63841a0f6b6757e0407fd383ddb8ae"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-20261220-05/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "c5e0e20401e114b922a811b6b5665ba84fc5726a0a77e1f6452c1e088fd246ce"
+}
