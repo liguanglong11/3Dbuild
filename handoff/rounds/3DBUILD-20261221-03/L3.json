@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261221-03",
+  "project_id": "3dbuild",
+  "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+  "base_commit": "5fb04fa6b24cd29fa59d1ebbc0d8f8484849ae67",
+  "generated_at": "2026-12-20T19:40:19.007Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 5fb04fa6b24cd29fa59d1ebbc0d8f8484849ae67..54b9c8881e5f56b416ee467aa920e355af345a06",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/diff.patch",
+      "bytes": 306308,
+      "lines": 4167,
+      "sha256": "859bc5e8fbf46ddd3895f5393c049d64ce87a0abbca23a69bda1a82b9f626b9b"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/git-log.txt",
+      "bytes": 135,
+      "lines": 1,
+      "sha256": "c0f5ac409e71cf247b62fd98a91f02074e5f9e4b4aa38dc1accb63a4caf5779a"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 26020,
+      "lines": 541,
+      "sha256": "0323fac73ab697abda78e4659daa681a7bc27cd55aac2139eea1e915f8015b7f"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 9733,
+      "lines": 25,
+      "sha256": "66ad7ba36b74f3a8772e794a1a62d42ff57fa35a97856e9128eb5a6cdace0ef7"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 43319,
+      "lines": 1162,
+      "sha256": "2d28ae204ef1ebb66521d781e5be26d21525d6dc29ae05015825ace3b057f659"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/00_EXECUTIVE_SUMMARY.md",
+      "path": "交接包/docs/A3-3_2026-12-21/00_EXECUTIVE_SUMMARY.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 8143,
+      "lines": 49,
+      "sha256": "52b268ed58f4118439121674f1e997cf410212b80048c74d0e6ed0184abc2979"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/01_DESIGN_KNOWLEDGE_TAXONOMY.md",
+      "path": "交接包/docs/A3-3_2026-12-21/01_DESIGN_KNOWLEDGE_TAXONOMY.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 7779,
+      "lines": 55,
+      "sha256": "a2af352d1f9701618f9df01045625aedf1c429107ddf0565dfec97eafd69dd3c"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/02_EXECUTABLE_DESIGN_METHODS.md",
+      "path": "交接包/docs/A3-3_2026-12-21/02_EXECUTABLE_DESIGN_METHODS.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 6523,
+      "lines": 68,
+      "sha256": "22a03a34339698cfdabf4ba7d5ec7b126e8ccab77f6d42362a48028332084775"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/03_COMMERCIAL_SPACE_INTELLIGENCE.md",
+      "path": "交接包/docs/A3-3_2026-12-21/03_COMMERCIAL_SPACE_INTELLIGENCE.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 6525,
+      "lines": 72,
+      "sha256": "de53637648a006df815ed609f452644efeb7206bec900047d8a3000c6f55bb4e"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/04_COMPETITOR_AND_TOOL_CAPABILITY.md",
+      "path": "交接包/docs/A3-3_2026-12-21/04_COMPETITOR_AND_TOOL_CAPABILITY.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 12188,
+      "lines": 88,
+      "sha256": "1e0b6038cc687b26a39bfe743e094aba2bdbb50a89a3cb0264fcc8a0bd20999d"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/05_CAPABILITY_GAP_MATRIX.md",
+      "path": "交接包/docs/A3-3_2026-12-21/05_CAPABILITY_GAP_MATRIX.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 13031,
+      "lines": 51,
+      "sha256": "475abb7b5a907d3421e83f0700b41c941372235d5d15159a8cc19531fe6c3084"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/06_TARGET_ARCHITECTURE.md",
+      "path": "交接包/docs/A3-3_2026-12-21/06_TARGET_ARCHITECTURE.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 11943,
+      "lines": 117,
+      "sha256": "046b6814de5053ba5dd78fd0a3edf6e42fef091e42923626d7bb1b083a617d99"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/07_EVALUATION_BENCHMARK_FRAMEWORK.md",
+      "path": "交接包/docs/A3-3_2026-12-21/07_EVALUATION_BENCHMARK_FRAMEWORK.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 5817,
+      "lines": 57,
+      "sha256": "5ee7a8837fb8c75960a99d5d5ee43c23c0e9d46d707b7d1fa6a8891fec35675f"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/08_PRODUCT_ROADMAP.md",
+      "path": "交接包/docs/A3-3_2026-12-21/08_PRODUCT_ROADMAP.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 6563,
+      "lines": 50,
+      "sha256": "60a4e052926eae6a5e05de75506f78c32de6df5cddd47fd0933384460509ac13"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/09_DECISION_REGISTER.md",
+      "path": "交接包/docs/A3-3_2026-12-21/09_DECISION_REGISTER.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 5673,
+      "lines": 28,
+      "sha256": "b679cec094b8b6ae0d5fb2e189b8674e5319d63763f2e77c75fdd9cc1a6f38a8"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/10_RESEARCH_METHOD_LIMITS_AND_SOURCES.md",
+      "path": "交接包/docs/A3-3_2026-12-21/10_RESEARCH_METHOD_LIMITS_AND_SOURCES.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 9232,
+      "lines": 61,
+      "sha256": "d56319be863ecb85c43ad4f7d3b4f6fcc14e7a79c2a77bb21996838573b32832"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/A3_3_RESEARCH_FULL_REPORT.md",
+      "path": "交接包/docs/A3-3_2026-12-21/A3_3_RESEARCH_FULL_REPORT.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 93912,
+      "lines": 767,
+      "sha256": "71a07a61c4d3c831813e955e4f9207a04551593027fcdbf0335149360c289659"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/README.md",
+      "path": "交接包/docs/A3-3_2026-12-21/README.md",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 3166,
+      "lines": 35,
+      "sha256": "0a33d1ac91c2774ee4844ca4d2e78ea1f8bd12610a6d0326fbafa28a718f7e7d"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/benchmark-tasks.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/benchmark-tasks.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 12776,
+      "lines": 396,
+      "sha256": "9e4ca38eb76f288d2a80c23cf78703dac89d47e59af7c62c9a9571f314eb63fe"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/capability-matrix.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/capability-matrix.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 29522,
+      "lines": 665,
+      "sha256": "4ce8998e7a7acac27502ef25551ae03f2efbefa30b919b20732fc1d8bacc956f"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/decision-register.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/decision-register.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 10013,
+      "lines": 201,
+      "sha256": "cb0b51290fde9a21cf6d8f4acd47397a227b147e6bddc1ffcb18a7ddbe57224f"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/design-methods.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/design-methods.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 16810,
+      "lines": 447,
+      "sha256": "4156e34dee73558b6b1025f1fcec829f97f0df1126a42b77befefba2c4a270ea"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/main_files_sha256.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/main_files_sha256.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 4477,
+      "lines": 121,
+      "sha256": "e8e5ae838549f876b994caf33680b25fa44bab1b79d3d51bdf583ae7d5922c64"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/research-index.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/research-index.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 690,
+      "lines": 29,
+      "sha256": "df49e940be5f9e7727844d407a66159a76e33572394044624f84bb26b0a798b8"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/research-sources.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/research-sources.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 11612,
+      "lines": 283,
+      "sha256": "d3f7218b6d4caf0e13c61d8a977a27f24a912aa2ba66225e80f4d426fc889712"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/A3-3_2026-12-21/evidence/self-review.json",
+      "path": "交接包/docs/A3-3_2026-12-21/evidence/self-review.json",
+      "commit": "54b9c8881e5f56b416ee467aa920e355af345a06",
+      "bytes": 2870,
+      "lines": 108,
+      "sha256": "762690795aeb8bd75c084fd5ec9cf40fc3d0e511d27ac248c9ad1d26f2e1da41"
+    },
+    {
+      "id": "EV-027",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/checks.txt",
+      "bytes": 646,
+      "lines": 1,
+      "sha256": "c15bd61220f7a8f71504724cdd3e7f31e16575b3a0099f6a74db8ec9b854ac22"
+    },
+    {
+      "id": "A33-KNOWLEDGE",
+      "kind": "note",
+      "title": "A3-3 knowledge & methods",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/A33-KNOWLEDGE.txt",
+      "bytes": 259,
+      "lines": 1,
+      "sha256": "458727534f8b454d078f03e5cfedf9109267d98db3bfc502cba350f4cd0f14dc",
+      "note": ""
+    },
+    {
+      "id": "A33-COMMERCIAL",
+      "kind": "note",
+      "title": "A3-3 commercial intelligence",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/A33-COMMERCIAL.txt",
+      "bytes": 232,
+      "lines": 1,
+      "sha256": "21bf6fd6da9834bf29ea933e89a13c038cb006e5711a8b685b80d990b165f628",
+      "note": ""
+    },
+    {
+      "id": "A33-GAPS",
+      "kind": "note",
+      "title": "A3-3 capability gap matrix",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/A33-GAPS.txt",
+      "bytes": 305,
+      "lines": 1,
+      "sha256": "27af11aa5aa06fc2ed972c3188880f1cf3e83b20475d1bc96016564404468c6e",
+      "note": ""
+    },
+    {
+      "id": "A33-ARCH",
+      "kind": "note",
+      "title": "A3-3 target architecture",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/A33-ARCH.txt",
+      "bytes": 264,
+      "lines": 1,
+      "sha256": "f3e4bf1812df5bd00fc57cb4ed0d5af0e51f188f3d0a1705dbb34336ce9e42d1",
+      "note": ""
+    },
+    {
+      "id": "A33-EVAL",
+      "kind": "note",
+      "title": "A3-3 eval & roadmap",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/A33-EVAL.txt",
+      "bytes": 290,
+      "lines": 1,
+      "sha256": "dea5623a681d95827efceb623114a4e78d69d476ceb49d8df567adb1f2cdb72b",
+      "note": ""
+    },
+    {
+      "id": "A33-LIMITS",
+      "kind": "note",
+      "title": "A3-3 research limitations",
+      "file": "handoff/rounds/3DBUILD-20261221-03/evidence/A33-LIMITS.txt",
+      "bytes": 265,
+      "lines": 1,
+      "sha256": "14ed33053d1c98fe958310973f792f90f11bc95608e3fea0aa10008288d9371e",
+      "note": ""
+    }
+  ]
+}

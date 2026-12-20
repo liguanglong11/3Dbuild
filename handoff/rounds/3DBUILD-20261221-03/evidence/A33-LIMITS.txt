@@ -1,0 +1,1 @@
+No external tool installs/tests; no real user/site/operational data; 5 subagents quota-failed -> single lead; only web_search summaries/local evidence; not systematic review/legal advice; sources/standards need jurisdiction/version review; T2 89 self-score limited.

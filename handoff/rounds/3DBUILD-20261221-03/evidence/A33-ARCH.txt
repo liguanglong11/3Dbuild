@@ -1,0 +1,1 @@
+Design Core + Agent Runtime + Replaceable Tool Mesh; 7 core objects ProjectState/Requirement/DesignIntent/DesignMethod/EvidenceRecord/EvaluationRecord/DecisionRecord; internal semantics/eval/evidence owned, geometry/BIM/simulation/render external; not A0 layering.
