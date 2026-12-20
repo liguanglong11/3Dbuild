@@ -70,3 +70,8 @@
 
 - tests: 91/91 pass（原86+新5）；原59/27未修改继续通过。
 - 数据保护：旧 JSON sha 69c7…7566 未变；原工作区469 dirty未动。
+
+
+## 7. F-08 Evidence Completeness（round09 追加）
+
+- **A3-1S-F-08**：第二轮审查发现旧资产复用分类主要按类型白名单判 REUSABLE、未强制检查证据字段。round09 已改 **reuse-review.mjs** 为六组证据必需 gate（uniqueId,type,originalPosition,rotation,sizeSource,provenance）；白名单仅必要条件；新增6项负向测试与97/97 pass；39件重跑仍 REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；A/B未改、旧JSON/469dirty未改。见 `../A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md`。状态 addressed（待独立复审/不是 accepted）。

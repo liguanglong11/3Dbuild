@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 9,
-  "updated_at": "2026-12-20T12:36:32.847667Z",
+  "revision": 10,
+  "updated_at": "2026-12-20T13:20:56.806834Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -683,6 +683,56 @@
         "A3-1S-FR-5"
       ],
       "acceptance": "主报告+5支持文档；findings registry；plan/current；新唯一 round08；HARNESS_REPORTED；不改 ChatGPT/Human 状态。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-F08-0",
+      "title": "A3-1S-F08-0 · 恢复/核对 F-08 基线",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-FR-6"
+      ],
+      "acceptance": "核实 round08 fixed7e1da23/publicatione65d4417/base e551b62；旧 JSON/469dirty 保护；Human 接受只读作为输入，不修改 review/accepted 字段。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-F08-1",
+      "title": "A3-1S-F08-1 · 定义/强制复用证据完整性",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-F08-0"
+      ],
+      "acceptance": "定义 uniqueId/type/originalPosition/rotation/sizeSource/provenance 6必要证据；白名单仅必要条件；缺项/无效尺寸/未知位置降级 INSUFFICIENT_DATA；保留记录级vs实物区别。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-F08-2",
+      "title": "A3-1S-F08-2 · 重跑39件 + F-08 负向测试",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-F08-1"
+      ],
+      "acceptance": "39件重跑（证据完善且数量仍23/0/16）；6个负向测试；保持原91 tests；总97/97 pass；A/B未改。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-F08-3",
+      "title": "A3-1S-F08-3 · F-08 报告/evidence/文件哈希",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-F08-2"
+      ],
+      "acceptance": "新报告回答5问题；asset-reuse-review v2+f08-evidence-audit+97 TAP+file sha；旧文档链接更新。",
+      "status": "planned"
+    },
+    {
+      "id": "A3-1S-F08-4",
+      "title": "A3-1S-F08-4 · 新唯一 Round09 发布 HARNESS_REPORTED",
+      "milestone": "AM3-1S",
+      "depends_on": [
+        "A3-1S-F08-3"
+      ],
+      "acceptance": "plan/current/finding更新；build/publish round09；fixed/publication真实；L1/L2/L3/stable；不设review/accepted；不改A/B/数据。",
       "status": "planned"
     }
   ]

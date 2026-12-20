@@ -1,0 +1,94 @@
+{
+  "schema": "a3-1s-f08-file-sha256/1",
+  "base_commit": "e551b62a0d73e75aee1dc7ddfce83ad21aa8329f",
+  "generated_at": "2026-12-20T13:21:26.787Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "mbp/README.md",
+      "status": "modified",
+      "bytes": 5317,
+      "sha256": "3791d465f7188545f7a2dd4d6e2d5603cef3f2696959c1628a08660cfd41e6c5"
+    },
+    {
+      "path": "mbp/examples/a3-1s/reuse-review.mjs",
+      "status": "modified",
+      "bytes": 17573,
+      "sha256": "a1bf2dbdfd61f2176e64c7473b659741212626a96020ac02ec8f47d6705e5c12"
+    },
+    {
+      "path": "mbp/test/19_f08_evidence_completeness.test.mjs",
+      "status": "added",
+      "bytes": 7585,
+      "sha256": "71f390f875d8815aab94d23b5fc7e3dac4ea1ea175c885a9eaa14bd090a92d54"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "bytes": 18785,
+      "sha256": "2ae39b5e2eae8ed95e7d0dbecc07f2f5f0b7786c7ccb327231e24caafc0673cd"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "modified",
+      "bytes": 23511,
+      "sha256": "8d64c9eddfe88dd5e93b0ec6bd43b02fd5b7a3df744449e30ef64a5cd09e5d42"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "bytes": 28061,
+      "sha256": "bcd44de636e1b6a59bab7ac6fd6238581c0ce4bd56ade84fa7e5098d15aebecd"
+    },
+    {
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md",
+      "status": "added",
+      "bytes": 11445,
+      "sha256": "c42695d39c9d437f6b4e92069430240a2bef67205e50db5c3a2b0db27bcb0636"
+    },
+    {
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/README.md",
+      "status": "added",
+      "bytes": 1439,
+      "sha256": "ad12dc8f8e428a78a2854bb90201ee82e11786dba4d11936d4640d89833e5ce7"
+    },
+    {
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/a31s-f08-tests.tap",
+      "status": "added",
+      "bytes": 22157,
+      "sha256": "533c546252df71310ca996ec403e245f0464905e843061dbb733999f95815038"
+    },
+    {
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/asset-reuse-review.json",
+      "status": "added",
+      "bytes": 158558,
+      "sha256": "4ccb920aca43cb6a66039874c3619c2954e33a803964d0e5fe54fc326a8147ca"
+    },
+    {
+      "path": "交接包/docs/A3-1S-F08_2026-12-20/evidence/f08-evidence-audit.json",
+      "status": "added",
+      "bytes": 4915,
+      "sha256": "d912b7644809dac78e31c12f4aebbfbc6ece77967c610320b839d8d600804f24"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_F04_OLD_ASSET_REUSE.md",
+      "status": "modified",
+      "bytes": 13901,
+      "sha256": "685c2a9e9afc7ea3ba06a60d9345e7fa74740d0fa1b9a7d5afb7907b561e1141"
+    },
+    {
+      "path": "交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md",
+      "status": "modified",
+      "bytes": 38025,
+      "sha256": "377c6c864c827fcdb9e76d8ed64a5bbf03b18f909d81abc14ce0a12684d9788b"
+    },
+    {
+      "path": "交接包/docs/A3-1S_2026-12-20/A3_1S_OPEN_FINDINGS.md",
+      "status": "modified",
+      "bytes": 8338,
+      "sha256": "de1644cec2aedcb31c2a5e64616dbca1b84f910a2bc908561784dfc9e2b7bdf7"
+    }
+  ],
+  "count": 14,
+  "excluded_self": "交接包/docs/A3-1S-F08_2026-12-20/evidence/round09-files-sha256.json"
+}

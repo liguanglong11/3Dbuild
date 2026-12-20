@@ -1,4 +1,6 @@
 # A3_1S_F04 — 39 件旧陈设逐件分类（REUSABLE 23 / NOT_REUSABLE 0 / INSUFFICIENT_DATA 16）
+> **2026-12-20 F-08 follow-up**：复用分类代码现强制六组证据字段（uniqueId/type/originalPosition/rotation/sizeSource/provenance）；白名单仅为必要条件。39件重跑计数仍23/0/16（23件字段都通过；5件sizeSource、11件类型数据不足），见 `../A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md`。以下 round08 报告是历史。
+
 
 > 对应审查问题 F-04（workbench **A3-1S-F-03**）。
 > 代码：`mbp/examples/a3-1s/reuse-review.mjs`；machine：`evidence/asset-reuse-review.json`；

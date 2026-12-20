@@ -37,7 +37,7 @@ node mbp/examples/a3-1s/build-previews.mjs --evidence 交接包/docs/A3-1S_2026-
 | `src/legacy-vena.mjs` | 维纳旧 JSON 只读→MBP（含差异报告） |
 | `src/query.mjs` | L0 index、summary、catalog、按 id/type/建筑-层-空间 scope 查询 |
 | `src/cli.mjs` | import/summary/query/catalog/get/history/verify/recover/upgrade-storage/repartition-storage |
-| `test/` | **91** 个 node:test 测试（A1 30 + A2-0 29 + A3-1S 27 + findings-resolution 5）|
+| `test/` | **97** 个 node:test 测试（A1 30 + A2-0 29 + A3-1S 27 + findings-resolution 5 + F08 evidence 6）|
 | `bench/` | F-Bench + 原始结果（`bench/results/`） |
 | `docs/` | A1: REVISION_HASH_SPEC / TRANSACTION_SAFETY / A1_IMPLEMENTATION_REPORT；A2-0: A2-0_PREFLIGHT / A2-0_IMPLEMENTATION_REPORT / STORAGE_SHARDS / CACHE_AND_LOCAL_LOAD / TRANSACTION_RECOVERY / CANONICALIZATION_SPEC / VALIDATOR_SUPPORT |
 
@@ -50,6 +50,7 @@ node mbp/examples/a3-1s/build-previews.mjs --evidence 交接包/docs/A3-1S_2026-
 - A2-0 设计：[shards](docs/STORAGE_SHARDS.md) · [cache/局部读](docs/CACHE_AND_LOCAL_LOAD.md) · [事务恢复](docs/TRANSACTION_RECOVERY.md) · [canonicalization](docs/CANONICALIZATION_SPEC.md) · [validator](docs/VALIDATOR_SUPPORT.md)
 - **A3-1S 报告**：`../交接包/docs/A3-1S_2026-12-20/A3_1S_IMPLEMENTATION_REPORT.md`（`A3_1S_DOMAIN_MODEL`/`OPERATIONS`/`VALIDATION_RULES`/`DESIGN_A/B`/`COST_AND_QUANTITY`/`E2E_TEST_REPORT`/`OPEN_FINDINGS`）
 - **A3-1S-FINDINGS-RESOLUTION**：`../交接包/docs/A3-1S-FINDINGS-RESOLUTION_2026-12-20/A3_1S_FINDINGS_RESOLUTION_REPORT.md`（F-01 op计数 172；F-02 逐路线；F-03 假设来源；F-04 39件资产）
+- **F-08 证据完整性**：`../交接包/docs/A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md`（REUSABLE 6组必要证据＋白名单必要不充分；97 tests）
 - 任务映射（F-02）：`../交接包/docs/下一代架构_2026-12-20/08_ROADMAP.md` H3
 
 ## 边界备忘

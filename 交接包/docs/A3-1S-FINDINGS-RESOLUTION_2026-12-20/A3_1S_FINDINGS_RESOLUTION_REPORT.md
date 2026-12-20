@@ -1,4 +1,6 @@
 # A3-1S Findings Resolution Report（2026-12-20）
+> **2026-12-20 F-08 follow-up**：`reuse-review.mjs` 已补强制证据完整性门禁；原39件重跑数量不变（23/0/16）。见 `../A3-1S-F08_2026-12-20/A3_1S_F08_EVIDENCE_COMPLETENESS_REPORT.md`。round08 内容保留为历史。
+
 
 > **State: HARNESS_REPORTED — only.** This round resolves/clarifies the four A3-1S review items.
 > It is **not** a ChatGPT review, **not** Human acceptance, and **not** authorization for A2-1 / A2-2 / A4 / any next phase.

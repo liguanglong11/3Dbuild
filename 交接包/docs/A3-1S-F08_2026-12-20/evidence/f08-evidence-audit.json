@@ -1,0 +1,122 @@
+{
+  "schema": "a3-1s-f08-evidence-audit/1",
+  "generated_at": "2026-12-20T13:20:12.039Z",
+  "baseline": {
+    "base_main": "e551b62a0d73e75aee1dc7ddfce83ad21aa8329f",
+    "round08_fixed": "7e1da23880a053e2690ee38d3b2e2651604df4e5",
+    "round08_publication": "e65d4417cedfbed81ed93eb659f96ac046602cb5"
+  },
+  "task": "A3-1S-F-08 Legacy Asset Reuse Classification Evidence Completeness",
+  "scope": "Only reuse-review classification evidence completeness. No design/plan/data changes.",
+  "before": {
+    "schema": "a3-1s-asset-reuse-review/1",
+    "counts": {
+      "REUSABLE": 23,
+      "NOT_REUSABLE": 0,
+      "INSUFFICIENT_DATA": 16
+    },
+    "note": "round08 F-04 classification used type whitelist as main gate and did not expose mandatory evidence-field checks."
+  },
+  "after": {
+    "schema": "a3-1s-asset-reuse-review/2",
+    "counts": {
+      "REUSABLE": 23,
+      "NOT_REUSABLE": 0,
+      "INSUFFICIENT_DATA": 16
+    },
+    "evidenceAudit": {
+      "total": 39,
+      "requiredFieldPassCounts": {
+        "uniqueId": 39,
+        "type": 39,
+        "originalPosition": 39,
+        "rotation": 39,
+        "sizeSource": 34,
+        "provenance": 39
+      },
+      "allRequiredFieldsPassed": 34,
+      "whitelistCandidates": 23,
+      "whitelistAndEvidenceAndNoTypeIssue": 23,
+      "whitelistButEvidenceFailed": 0
+    }
+  },
+  "requiredEvidenceFields": [
+    {
+      "key": "uniqueId",
+      "label": "唯一 ID",
+      "definition": "entity.id / attrs.id / legacy.legacyId 非空、各自在本组旧陈设内唯一，且 attrs.id == legacy.legacyId"
+    },
+    {
+      "key": "type",
+      "label": "类型",
+      "definition": "attrs.类型 是非空字符串且存在于规则尺寸表；只是必要证据，不等于可复用资格"
+    },
+    {
+      "key": "originalPosition",
+      "label": "原位置",
+      "definition": "transform.position 三个数有限、位于原所属 space 矩形内，且存在 space--contains-->prop 关系"
+    },
+    {
+      "key": "rotation",
+      "label": "旋转/方向",
+      "definition": "transform.rotationDeg 是有限数；用于 footprint 方向判定（本轮全部类型均要求记录）"
+    },
+    {
+      "key": "sizeSource",
+      "label": "尺寸或可验证的尺寸来源",
+      "definition": "propFootprint 可算且尺寸均为正；来源是规则快照 propSizes 且对其来源文件 SHA-256 验证通过，或完整可识别的实例参数；参数键不完整/冲突→不通过"
+    },
+    {
+      "key": "provenance",
+      "label": "原始数据来源及 provenance",
+      "definition": "legacy.sourceSha256 == 当前旧规格文件 SHA-256，legacy.path 可解析到源 JSON 且源对象 id == attrs.id，legacyId 一致"
+    }
+  ],
+  "sourceVerification": {
+    "legacySpecPath": "交接包/维纳乐园_园区规格.json",
+    "legacySpecSha256": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "legacySpecReadable": true,
+    "propSizesSourcePath": "交接包/tools/prop_sizes.json",
+    "propSizesSourceDeclaredSha256": "2ba682c6f9f21c070226d3d2ea34480b9837ac7bd7278ed0b5a8f38f9d7a5db8",
+    "propSizesSourceFileSha256": "2ba682c6f9f21c070226d3d2ea34480b9837ac7bd7278ed0b5a8f38f9d7a5db8",
+    "propSizesSourceVerified": true
+  },
+  "negativeTestEvidence": {
+    "file": "mbp/test/19_f08_evidence_completeness.test.mjs",
+    "cases": [
+      "uniqueId missing/empty/inconsistent/duplicate",
+      "type missing/unknown",
+      "originalPosition missing/NaN/outside recorded space",
+      "rotation missing/NaN",
+      "sizeSource negative/zero/incomplete key/unrecognized key/unknown type",
+      "provenance missing/wrong SHA/unresolvable/mismatched id/legacyId mismatch",
+      "whitelist alone cannot rescue missing position",
+      "invalid sizes + unknown positions fail closed"
+    ],
+    "noneGetsREUSABLE": true
+  },
+  "abUnchanged": {
+    "A_revision": "rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2",
+    "B_revision": "rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322",
+    "expected_A": "rev_5a0613cd27c6d18b04f26c41e8b68a6b93cef45d4c2ba132c6063cca013f68f2",
+    "expected_B": "rev_423a340476a0e861e70726f586e2ed1cf642456f2e6dbb7da7b6f536eb021322",
+    "match": true,
+    "note": "recomputed from base scenario; no edits to scenario/design/build; no A/B validation/evidence files changed in this round."
+  },
+  "dataProtection": {
+    "oldJsonSha256": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "oldJsonExpected": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "originalDirtyCount": 469,
+    "originalDirtyUnderMbp": 0,
+    "originalHead": "e551b62a0d73e75aee1dc7ddfce83ad21aa8329f"
+  },
+  "tests": {
+    "command": "node --test mbp/test/*.test.mjs",
+    "total": 97,
+    "pass": 97,
+    "fail": 0,
+    "base91Retained": true,
+    "newF08": 6,
+    "tap": "evidence/a31s-f08-tests.tap"
+  }
+}
