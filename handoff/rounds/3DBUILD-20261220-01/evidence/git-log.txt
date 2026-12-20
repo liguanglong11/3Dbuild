@@ -1,0 +1,5 @@
+4591580 chore(workbench): 初始化 Project Workbench 项目记忆（3dbuild, r1→2）
+208a6e4 docs: 补 GitHub 公开仓库 3Dbuild 链接、根 README 与恢复包入口
+e0fe061 Merge remote-tracking branch 'origin/main'
+6a2ad5a Initial commit
+0c5fddb docs(recovery): 2026-12-20 项目知识恢复包（00–06 + 历史原话 + 证据索引）

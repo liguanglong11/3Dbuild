@@ -1,0 +1,1 @@
+2026-12-20: bash regression/run_all.sh --fast PASS（14 层引擎 0 告警；构建 3.04MB；7 闸门 PASS；orient 108 数值 PASS）；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26，最大 0.419%，orient 108+14 PASS）；schedule: 7706.61 m² / 1337 件 / 96.9–256.1 万元；audit: 高0 中0 低92（79 设计相邻 + 10 动线 + 3 窗墙比）；node --check 12 JS OK；JSON parse OK。无单元测试/CI；全量未在 12-20 重跑。

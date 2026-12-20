@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T08:58:07.404Z",
+  "round": "3DBUILD-20261220-01",
+  "slug": "3DBUILD-20261220-01",
+  "project": {
+    "name": "维纳乐园陈设工具链（MAIBuild）",
+    "id": "3dbuild"
+  },
+  "repo": "liguanglong11/3Dbuild",
+  "mode": "delivery",
+  "branch": "master",
+  "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+  "base": "ffd5a82184fd078b310936d8dc42deb972c1de6f",
+  "question": "请独立审查 2026-12-20 的 3D 建模项目知识恢复包（00–06 / 90 / 99）与 GitHub/Workbench 接入：1) 产品/技术现状的结论是否与证据一致，是否把 PROPOSED 当成已批准？2) 文件/数字/commit 是否可核？3) 下一步 P1 工程基座优先级的建议是否合理？4) 待确认问题（Q-01..Q-04）有没有遗漏或应重排？",
+  "declared_change_count": 19,
+  "cumulative_change_count": 19,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "status": "added",
+      "lines": 26,
+      "bytes": 1513,
+      "sha256": "59eb9055d593ce4750bbe7c0067e427e542cfa1e8e6eb6e60395c99a46e23aa5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/AGENTS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/AGENTS.md"
+    },
+    {
+      "path": "README.md",
+      "status": "added",
+      "lines": 59,
+      "bytes": 4006,
+      "sha256": "5f2d4c5444a3b21230150180fc703d9843f88786000b8efd37f0cc43eb4dbb29",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/README.md"
+    },
+    {
+      "path": "state/current.json",
+      "status": "added",
+      "lines": 68,
+      "bytes": 2644,
+      "sha256": "568f8a4d61f5010e15e97ec59d2227718150170a91deb39e5441e662e45221b0",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "added",
+      "lines": 9,
+      "bytes": 2212,
+      "sha256": "f3c8a11ac53ec35dc610b272e67a1144e5c4b36c3f209f6d3277e1afc02abaaa",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/decisions.jsonl"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/findings.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/findings.jsonl"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "added",
+      "lines": 163,
+      "bytes": 5301,
+      "sha256": "d675b2aa58021c004b7797194b885399e018956483d567969a1959b7e9927a2e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/plan.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/plan.json"
+    },
+    {
+      "path": "state/project.json",
+      "status": "added",
+      "lines": 11,
+      "bytes": 512,
+      "sha256": "fc1927a696377f3a0ab5315ff644e89a8191a6437edcef09c1cf7746cb0c44bc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/project.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/project.json"
+    },
+    {
+      "path": "交接包/docs/PROJECT.md",
+      "status": "modified",
+      "lines": 311,
+      "bytes": 24940,
+      "sha256": "ed6f8f3b01697f2ca1c917bcc0850fdcff6a9f1f276cac8caf8bfc8d179bca32",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/00_MASTER_CONTEXT.md",
+      "status": "added",
+      "lines": 194,
+      "bytes": 16955,
+      "sha256": "9853b481c153b0a091795129c7f78f0ae8f3bf5d2c7958444ae42fe2f2d69bac",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/00_MASTER_CONTEXT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/00_MASTER_CONTEXT.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/01_PRODUCT_SPEC.md",
+      "status": "added",
+      "lines": 225,
+      "bytes": 15646,
+      "sha256": "f007f6adfc110576ac8f8c6bfa4a1166b5ec5ceec32d69e8c8b355a0f80b28a1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/01_PRODUCT_SPEC.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/01_PRODUCT_SPEC.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/02_CURRENT_TECHNICAL_STATE.md",
+      "status": "added",
+      "lines": 255,
+      "bytes": 21387,
+      "sha256": "a670585900503c460fd19d765bc03d1398a3ed160ab4b3bf4cf7785cda5cc84b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/02_CURRENT_TECHNICAL_STATE.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/02_CURRENT_TECHNICAL_STATE.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md",
+      "status": "added",
+      "lines": 192,
+      "bytes": 17326,
+      "sha256": "4afa4b8c45bcbbc9eec356fcd4a73c0db45ecbcb7a17fd4d73c8c0514b675ebc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/03_TECHNICAL_ROADMAP.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/03_TECHNICAL_ROADMAP.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/04_DECISION_LOG.md",
+      "status": "added",
+      "lines": 168,
+      "bytes": 17071,
+      "sha256": "4f31948826727ff517345697c353d865c37b2d1a22ee9fa26c6f088a942ed887",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/04_DECISION_LOG.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/04_DECISION_LOG.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/05_DEVELOPMENT_STATUS.md",
+      "status": "added",
+      "lines": 122,
+      "bytes": 8175,
+      "sha256": "fefa2533231ea1a1ea68cc6bccf96a9cfd32dfd4b020d060cdbc633cade946fd",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/05_DEVELOPMENT_STATUS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/05_DEVELOPMENT_STATUS.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/06_CHATGPT_HANDOFF.md",
+      "status": "added",
+      "lines": 158,
+      "bytes": 11933,
+      "sha256": "2c5656562453e69394b122d080a1ec1d36d7b9172811b60840ad146b7d32b953",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/06_CHATGPT_HANDOFF.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/06_CHATGPT_HANDOFF.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/90_HISTORICAL_USER_QUOTES.md",
+      "status": "added",
+      "lines": 125,
+      "bytes": 11571,
+      "sha256": "d1ab24988c9c146f2bd2ac5cdb97ed0f5ac1c3c09081c9b6a8bc61d57f9aa318",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/90_HISTORICAL_USER_QUOTES.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/90_HISTORICAL_USER_QUOTES.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/99_EVIDENCE_INDEX.md",
+      "status": "added",
+      "lines": 183,
+      "bytes": 10905,
+      "sha256": "53e43ae77d1b179d7473fdcc3a9264fbda04a58bbd843e8e49a4639f5f95a4d7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/99_EVIDENCE_INDEX.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/99_EVIDENCE_INDEX.md"
+    },
+    {
+      "path": "交接包/docs/项目恢复_2026-12-20/README.md",
+      "status": "added",
+      "lines": 62,
+      "bytes": 5013,
+      "sha256": "7da4d1959669cc7001eafc8ae145a4d0805291a6b0e8101ecb1bab1f9b31ecc4",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/README.md"
+    },
+    {
+      "path": "交接包/交付说明.md",
+      "status": "modified",
+      "lines": 249,
+      "bytes": 11743,
+      "sha256": "2102fb32da8cada8c55545958e8e8c4a75fe4100bdf41d405d855c1984f76f89",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E.md"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-20261220-01/L1.md",
+    "L2": "handoff/rounds/3DBUILD-20261220-01/L2.md",
+    "L3": "handoff/rounds/3DBUILD-20261220-01/L3.json"
+  },
+  "report_sha256": {
+    "L1": "39ce8cfc1314273f3ba5d9fc9ae5df06f6b3ad30af4d34f0dd64f5b4a27978e2",
+    "L2": "eea9b5fd4011dd23bb7793ab36df67a64454653b4f773d4874ebb8b4a12b1997",
+    "L3": "cf698fb5806bfdc5c038bd28dafc81adecc2dc376d905c042de131aeb3c0e39e"
+  }
+}

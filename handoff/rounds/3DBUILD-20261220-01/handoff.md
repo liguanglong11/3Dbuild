@@ -1,0 +1,71 @@
+# Project Workbench handoff — 3DBUILD-20261220-01
+
+> 固定版本审查页。请只审查本页指向的 commit；分支名只是导航，不是版本依据。
+
+| Field | Value |
+|---|---|
+| Project | 维纳乐园陈设工具链（MAIBuild） |
+| Repository | liguanglong11/3Dbuild |
+| Round | 3DBUILD-20261220-01 |
+| Commit | `459158023ad639c905465e4a74ee42d4ed803da0` · [commit](https://github.com/liguanglong11/3Dbuild/commit/459158023ad639c905465e4a74ee42d4ed803da0) |
+| Base | `ffd5a82184fd078b310936d8dc42deb972c1de6f` · [compare](https://github.com/liguanglong11/3Dbuild/compare/ffd5a82184fd078b310936d8dc42deb972c1de6f...459158023ad639c905465e4a74ee42d4ed803da0) |
+| Branch | master |
+| Mode | delivery |
+| Generated | 2026-12-20T08:58:07.404Z |
+
+## Ask
+
+请独立审查 2026-12-20 的 3D 建模项目知识恢复包（00–06 / 90 / 99）与 GitHub/Workbench 接入：1) 产品/技术现状的结论是否与证据一致，是否把 PROPOSED 当成已批准？2) 文件/数字/commit 是否可核？3) 下一步 P1 工程基座优先级的建议是否合理？4) 待确认问题（Q-01..Q-04）有没有遗漏或应重排？
+
+## This Round's changed files
+
+| File | Change | Lines | Bytes | SHA-256 | Links |
+|---|---|---:|---:|---|---|
+| [`AGENTS.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/AGENTS.md) | added | 26 | 1513 | `59eb9055d593ce4750bbe7c0067e427e542cfa1e8e6eb6e60395c99a46e23aa5` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/AGENTS.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/AGENTS.md) |
+| [`README.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/README.md) | added | 59 | 4006 | `5f2d4c5444a3b21230150180fc703d9843f88786000b8efd37f0cc43eb4dbb29` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/README.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/README.md) |
+| [`state/current.json`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/current.json) | added | 68 | 2644 | `568f8a4d61f5010e15e97ec59d2227718150170a91deb39e5441e662e45221b0` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/current.json) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/current.json) |
+| [`state/decisions.jsonl`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/decisions.jsonl) | added | 9 | 2212 | `f3c8a11ac53ec35dc610b272e67a1144e5c4b36c3f209f6d3277e1afc02abaaa` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/decisions.jsonl) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/decisions.jsonl) |
+| [`state/findings.jsonl`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/findings.jsonl) | added | 0 | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/findings.jsonl) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/findings.jsonl) |
+| [`state/plan.json`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/plan.json) | added | 163 | 5301 | `d675b2aa58021c004b7797194b885399e018956483d567969a1959b7e9927a2e` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/plan.json) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/plan.json) |
+| [`state/project.json`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/project.json) | added | 11 | 512 | `fc1927a696377f3a0ab5315ff644e89a8191a6437edcef09c1cf7746cb0c44bc` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/state/project.json) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/state/project.json) |
+| [`交接包/docs/PROJECT.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md) | modified | 311 | 24940 | `ed6f8f3b01697f2ca1c917bcc0850fdcff6a9f1f276cac8caf8bfc8d179bca32` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/PROJECT.md) |
+| [`交接包/docs/项目恢复_2026-12-20/00_MASTER_CONTEXT.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/00_MASTER_CONTEXT.md) | added | 194 | 16955 | `9853b481c153b0a091795129c7f78f0ae8f3bf5d2c7958444ae42fe2f2d69bac` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/00_MASTER_CONTEXT.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/00_MASTER_CONTEXT.md) |
+| [`交接包/docs/项目恢复_2026-12-20/01_PRODUCT_SPEC.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/01_PRODUCT_SPEC.md) | added | 225 | 15646 | `f007f6adfc110576ac8f8c6bfa4a1166b5ec5ceec32d69e8c8b355a0f80b28a1` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/01_PRODUCT_SPEC.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/01_PRODUCT_SPEC.md) |
+| [`交接包/docs/项目恢复_2026-12-20/02_CURRENT_TECHNICAL_STATE.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/02_CURRENT_TECHNICAL_STATE.md) | added | 255 | 21387 | `a670585900503c460fd19d765bc03d1398a3ed160ab4b3bf4cf7785cda5cc84b` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/02_CURRENT_TECHNICAL_STATE.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/02_CURRENT_TECHNICAL_STATE.md) |
+| [`交接包/docs/项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/03_TECHNICAL_ROADMAP.md) | added | 192 | 17326 | `4afa4b8c45bcbbc9eec356fcd4a73c0db45ecbcb7a17fd4d73c8c0514b675ebc` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/03_TECHNICAL_ROADMAP.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/03_TECHNICAL_ROADMAP.md) |
+| [`交接包/docs/项目恢复_2026-12-20/04_DECISION_LOG.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/04_DECISION_LOG.md) | added | 168 | 17071 | `4f31948826727ff517345697c353d865c37b2d1a22ee9fa26c6f088a942ed887` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/04_DECISION_LOG.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/04_DECISION_LOG.md) |
+| [`交接包/docs/项目恢复_2026-12-20/05_DEVELOPMENT_STATUS.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/05_DEVELOPMENT_STATUS.md) | added | 122 | 8175 | `fefa2533231ea1a1ea68cc6bccf96a9cfd32dfd4b020d060cdbc633cade946fd` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/05_DEVELOPMENT_STATUS.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/05_DEVELOPMENT_STATUS.md) |
+| [`交接包/docs/项目恢复_2026-12-20/06_CHATGPT_HANDOFF.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/06_CHATGPT_HANDOFF.md) | added | 158 | 11933 | `2c5656562453e69394b122d080a1ec1d36d7b9172811b60840ad146b7d32b953` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/06_CHATGPT_HANDOFF.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/06_CHATGPT_HANDOFF.md) |
+| [`交接包/docs/项目恢复_2026-12-20/90_HISTORICAL_USER_QUOTES.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/90_HISTORICAL_USER_QUOTES.md) | added | 125 | 11571 | `d1ab24988c9c146f2bd2ac5cdb97ed0f5ac1c3c09081c9b6a8bc61d57f9aa318` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/90_HISTORICAL_USER_QUOTES.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/90_HISTORICAL_USER_QUOTES.md) |
+| [`交接包/docs/项目恢复_2026-12-20/99_EVIDENCE_INDEX.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/99_EVIDENCE_INDEX.md) | added | 183 | 10905 | `53e43ae77d1b179d7473fdcc3a9264fbda04a58bbd843e8e49a4639f5f95a4d7` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/99_EVIDENCE_INDEX.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/99_EVIDENCE_INDEX.md) |
+| [`交接包/docs/项目恢复_2026-12-20/README.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/README.md) | added | 62 | 5013 | `7da4d1959669cc7001eafc8ae145a4d0805291a6b0e8101ecb1bab1f9b31ecc4` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/README.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/%E9%A1%B9%E7%9B%AE%E6%81%A2%E5%A4%8D_2026-12-20/README.md) |
+| [`交接包/交付说明.md`](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E.md) | modified | 249 | 11743 | `2102fb32da8cada8c55545958e8e8c4a75fe4100bdf41d405d855c1984f76f89` | [blob](https://github.com/liguanglong11/3Dbuild/blob/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E.md) · [raw](https://raw.githubusercontent.com/liguanglong11/3Dbuild/459158023ad639c905465e4a74ee42d4ed803da0/%E4%BA%A4%E6%8E%A5%E5%8C%85/%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E.md) |
+
+## Change scope
+
+- This Round's declared changes: **19** file(s) (table above).
+- Cumulative base → commit delta: **19** file(s) — [compare](https://github.com/liguanglong11/3Dbuild/compare/ffd5a82184fd078b310936d8dc42deb972c1de6f...459158023ad639c905465e4a74ee42d4ed803da0). This includes earlier Rounds and is **not** this Round's change list.
+- Mode: **delivery**
+
+## Validation / checks
+
+2026-12-20: bash regression/run_all.sh --fast PASS（14 层引擎 0 告警；构建 3.04MB；7 闸门 PASS；orient 108 数值 PASS）；2026-12-17 REG_BASELINE=mac-arm64 全量终验 PASS（26/26，最大 0.419%，orient 108+14 PASS）；schedule: 7706.61 m² / 1337 件 / 96.9–256.1 万元；audit: 高0 中0 低92（79 设计相邻 + 10 动线 + 3 窗墙比）；node --check 12 JS OK；JSON parse OK。无单元测试/CI；全量未在 12-20 重跑。
+
+## Reply format
+
+先写明确的 Verdict 字段（PASS / PASS_WITH_FINDINGS / FAIL），例如 `Verdict: PASS`。
+
+只把**本轮新增** findings 写在 `## Findings` 区域；无新 findings 写 `No new findings.`。历史 Review、引用和已解决说明不要放进该区域。
+
+- F-01: …（文件路径 + 行号）
+- F-02: …
+
+## Report files in this publication
+
+| Layer | Report | SHA-256 |
+|---|---|---|
+| L1 | [L1.md](./L1.md) | `39ce8cfc1314273f3ba5d9fc9ae5df06f6b3ad30af4d34f0dd64f5b4a27978e2` |
+| L2 | [L2.md](./L2.md) | `eea9b5fd4011dd23bb7793ab36df67a64454653b4f773d4874ebb8b4a12b1997` |
+| L3 | [L3.json](./L3.json) | `cf698fb5806bfdc5c038bd28dafc81adecc2dc376d905c042de131aeb3c0e39e` |
+
+These files are siblings of this page in the same Round directory. The displayed SHA-256 values are the fixed report hashes for this publication; use them to verify the files you read.

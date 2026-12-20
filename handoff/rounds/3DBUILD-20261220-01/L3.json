@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-20261220-01",
+  "project_id": "3dbuild",
+  "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+  "base_commit": "ffd5a82184fd078b310936d8dc42deb972c1de6f",
+  "generated_at": "2026-12-20T08:58:07.404Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff ffd5a82184fd078b310936d8dc42deb972c1de6f..459158023ad639c905465e4a74ee42d4ed803da0",
+      "file": "handoff/rounds/3DBUILD-20261220-01/evidence/diff.patch",
+      "bytes": 159639,
+      "lines": 2148,
+      "sha256": "5b3507af0a1f3885d45071521aa2d0334e7d9e21157d03a68d2367d383db436c"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-20261220-01/evidence/git-log.txt",
+      "bytes": 347,
+      "lines": 5,
+      "sha256": "d23576d0ca79a4c263c21d8347be652c4f85b04cd64760b87fff05b1616a7313"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "AGENTS.md",
+      "path": "AGENTS.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 1513,
+      "lines": 26,
+      "sha256": "59eb9055d593ce4750bbe7c0067e427e542cfa1e8e6eb6e60395c99a46e23aa5"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "README.md",
+      "path": "README.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 4006,
+      "lines": 59,
+      "sha256": "5f2d4c5444a3b21230150180fc703d9843f88786000b8efd37f0cc43eb4dbb29"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 2644,
+      "lines": 68,
+      "sha256": "568f8a4d61f5010e15e97ec59d2227718150170a91deb39e5441e662e45221b0"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 2212,
+      "lines": 9,
+      "sha256": "f3c8a11ac53ec35dc610b272e67a1144e5c4b36c3f209f6d3277e1afc02abaaa"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "state/findings.jsonl",
+      "path": "state/findings.jsonl",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 5301,
+      "lines": 163,
+      "sha256": "d675b2aa58021c004b7797194b885399e018956483d567969a1959b7e9927a2e"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "state/project.json",
+      "path": "state/project.json",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 512,
+      "lines": 11,
+      "sha256": "fc1927a696377f3a0ab5315ff644e89a8191a6437edcef09c1cf7746cb0c44bc"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "交接包/docs/PROJECT.md",
+      "path": "交接包/docs/PROJECT.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 24940,
+      "lines": 311,
+      "sha256": "ed6f8f3b01697f2ca1c917bcc0850fdcff6a9f1f276cac8caf8bfc8d179bca32"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/00_MASTER_CONTEXT.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/00_MASTER_CONTEXT.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 16955,
+      "lines": 194,
+      "sha256": "9853b481c153b0a091795129c7f78f0ae8f3bf5d2c7958444ae42fe2f2d69bac"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/01_PRODUCT_SPEC.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/01_PRODUCT_SPEC.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 15646,
+      "lines": 225,
+      "sha256": "f007f6adfc110576ac8f8c6bfa4a1166b5ec5ceec32d69e8c8b355a0f80b28a1"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/02_CURRENT_TECHNICAL_STATE.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/02_CURRENT_TECHNICAL_STATE.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 21387,
+      "lines": 255,
+      "sha256": "a670585900503c460fd19d765bc03d1398a3ed160ab4b3bf4cf7785cda5cc84b"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/03_TECHNICAL_ROADMAP.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 17326,
+      "lines": 192,
+      "sha256": "4afa4b8c45bcbbc9eec356fcd4a73c0db45ecbcb7a17fd4d73c8c0514b675ebc"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/04_DECISION_LOG.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/04_DECISION_LOG.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 17071,
+      "lines": 168,
+      "sha256": "4f31948826727ff517345697c353d865c37b2d1a22ee9fa26c6f088a942ed887"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/05_DEVELOPMENT_STATUS.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/05_DEVELOPMENT_STATUS.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 8175,
+      "lines": 122,
+      "sha256": "fefa2533231ea1a1ea68cc6bccf96a9cfd32dfd4b020d060cdbc633cade946fd"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/06_CHATGPT_HANDOFF.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/06_CHATGPT_HANDOFF.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 11933,
+      "lines": 158,
+      "sha256": "2c5656562453e69394b122d080a1ec1d36d7b9172811b60840ad146b7d32b953"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/90_HISTORICAL_USER_QUOTES.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/90_HISTORICAL_USER_QUOTES.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 11571,
+      "lines": 125,
+      "sha256": "d1ab24988c9c146f2bd2ac5cdb97ed0f5ac1c3c09081c9b6a8bc61d57f9aa318"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/99_EVIDENCE_INDEX.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/99_EVIDENCE_INDEX.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 10905,
+      "lines": 183,
+      "sha256": "53e43ae77d1b179d7473fdcc3a9264fbda04a58bbd843e8e49a4639f5f95a4d7"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/项目恢复_2026-12-20/README.md",
+      "path": "交接包/docs/项目恢复_2026-12-20/README.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 5013,
+      "lines": 62,
+      "sha256": "7da4d1959669cc7001eafc8ae145a4d0805291a6b0e8101ecb1bab1f9b31ecc4"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/交付说明.md",
+      "path": "交接包/交付说明.md",
+      "commit": "459158023ad639c905465e4a74ee42d4ed803da0",
+      "bytes": 11743,
+      "lines": 249,
+      "sha256": "2102fb32da8cada8c55545958e8e8c4a75fe4100bdf41d405d855c1984f76f89"
+    },
+    {
+      "id": "EV-022",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-20261220-01/evidence/checks.txt",
+      "bytes": 458,
+      "lines": 1,
+      "sha256": "a1b4d17d851ba67dc6457d9fc202624f92751350071567d56e8a3d178b67db68"
+    },
+    {
+      "id": "EV-GITHUB-REPO",
+      "kind": "link",
+      "title": "GitHub 公开仓库",
+      "file": "handoff/rounds/3DBUILD-20261220-01/evidence/EV-GITHUB-REPO.txt",
+      "bytes": 174,
+      "lines": 1,
+      "sha256": "0227379a95fe826199d502f8771d468e69c5e70f73e262cba2124b28e90e570a",
+      "note": ""
+    },
+    {
+      "id": "EV-AUDIT-20261220",
+      "kind": "note",
+      "title": "2026-12-20 审计摘要",
+      "file": "handoff/rounds/3DBUILD-20261220-01/evidence/EV-AUDIT-20261220.txt",
+      "bytes": 264,
+      "lines": 1,
+      "sha256": "cd171475a016fbc9493ffd1bd6b9da562449d8c9c6a1676f34e2305d148ec90d",
+      "note": ""
+    }
+  ]
+}

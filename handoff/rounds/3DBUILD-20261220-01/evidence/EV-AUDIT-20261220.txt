@@ -1,0 +1,1 @@
+HEAD 审计快照 ffd5a82（205 commits）。--fast 2026-12-20 重跑 PASS；2026-12-17 mac-arm64 全量终验 26/26 + orient PASS；schedule 1337 件 7706.61 m² 96.9–256.1 万元；audit 高0中0低92；无 GitHub remote / Workbench 未接（现已补建）。
