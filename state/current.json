@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 24,
+  "revision": 25,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-20T17:55:48.002439Z",
+  "updated_at": "2026-12-20T18:01:29.057Z",
   "project_id": "3dbuild",
   "current_phase": "A3-2-T2",
   "current_milestone": "AM3-2T2",
@@ -399,7 +399,7 @@
       "交接包/docs/A3-2-T2_2026-12-21/evidence/goals-status.json"
     ]
   },
-  "technical_state": "2026-12-21 A3-2-T1 完整实验交付 round 3DBUILD-20261221-01，main fixed 01ad8671 publication 60e2c812，153/153 verified，HARNESS_REPORTED；自评 Round SELF_REVIEW_PASS，设计能力84.5/100<85，未通过（baseline75）。盲测基线tag8d1820b（base30e220f）固定；盲测/复测均为独立上下文、只用clean inputs；基线A/B/A-v2 20checks 11/0/2/7 each；after A11/0/2/7 B10/0/3/7；all proposed areas A/B 5/5；iteration 7→14；baseline B4/5→after5/5。实验branch a3-2-t1-exp @120a756e：bridge增量7ops vs181，rollback exact，0 errors/4 tests pass；2D SVG；cost official static; no external tools installed. 10 gaps; new defects capacity check missing/soft target summary/bridge perf regression/unpriced/B NV3. main无实验code，旧JSONsha69c7…7566与469dirty未改，未merge/deploy。 | A3-2-T2 (round 3DBUILD-20261221-02, isolated branch baa33a12): G1 API/G2 compiler/G3 solver/G4 25check/G5 2D+3D/G6 cost/G7 delta. 110/110 tests. A/B34 props, A-v2 36; A 11P/0F/2NV/11AB/1NA, B10/0/3/11/1. NL A→A-v2 7ops, rollback exact. 5-run initial768ms delta432ms(1.78x); compiler in-memory delta75.9ms>full43.9ms known regression. selfscore89.0 vs T1 84.5; rubric unchanged. No main merge/production/Vena JSON/469dirty changes.",
+  "technical_state": "2026-12-21 A3-2-T2 完整实验交付 round 3DBUILD-20261221-02，main fixed 821a53a7 publication 256e4fc2，168/168 verified, HARNESS_REPORTED; round SELF_REVIEW_PASS; design self-score89.0/100 (T1 84.5, rubric unchanged, pending independent). 7 modules G1-G7 integrated; 25checks, A 11/0/2/11/1 B10/0/3/11/1; solver14→3 feasible A/B; initial169ops, NL A→A-v2 7ops, rollback exact, CAS/stale; 110/110 tests; 5-run median initial768ms vs delta432ms(1.78x); in-memory delta75.9>full43.9ms regression reported. 3D real existing viewer 3 files 6.4MB branch only; output costs23000–58000; budget unknown. Branch a3-2-t2-exp @baa33a12 (not merged), main report only; oldJSONsha69c7…7566, 469dirty unchanged.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -480,14 +480,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A3-2-T2（round 3DBUILD-20261221-02；fixed/publication见round record）与 Human 决定正式主线集成。Round SELF_REVIEW_PASS；设计能力自评89/100达85且各项最低线；实验代码仅分支 a3-2-t2-exp @ baa33a12，未合main；无生产部署。",
+  "next_action": "等待 ChatGPT 独立审查 A3-2-T2 round 3DBUILD-20261221-02（fixed 821a53a, publication 256e4fc2, 168/168 verified, HARNESS_REPORTED）与 Human 决定是否把 G1-G7 的哪些实验成果纳入正式产品线。Round SELF_REVIEW_PASS；设计能力自评89.0/100（同一T1 rubric，待独立审查）；实验代码仅分支 a3-2-t2-exp @baa33a12，未合main；无生产部署/旧JSON/469dirty修改。",
   "last_change": {
-    "at": "2026-12-20T17:55:48.002439Z",
+    "at": "2026-12-20T18:01:29.057Z",
     "by": "agent",
-    "source": "A3-2-T2 integrated toolchain experimental round; self-review SELF_REVIEW_PASS; design self-score89.0 pending independent review",
+    "source": "workbench_handoff_publish 3DBUILD-20261221-02 @ 256e4fc2; 168/168 verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/A3-2-T2_2026-12-21/A3_2_T2_FINAL_REPORT.md",
-      "交接包/docs/A3-2-T2_2026-12-21/evidence/t2-scorecard.json"
+      "state/rounds/3DBUILD-20261221-02.json",
+      "handoff/rounds/3DBUILD-20261221-02/publication.json",
+      "交接包/docs/A3-2-T2_2026-12-21/A3_2_T2_FINAL_REPORT.md"
     ]
   }
 }
