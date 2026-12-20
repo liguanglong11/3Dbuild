@@ -1,0 +1,2499 @@
+{
+  "optionId": "B",
+  "revision": "rev_fa750463d17da9ee36afdb210b3b159a98cd5481ea4c0e2a44acf0038142de6f",
+  "opCount": 203,
+  "structureErrors": [],
+  "checkCount": 20,
+  "byStatus": {
+    "PASS": 11,
+    "ASSUMPTION_BASED": 7,
+    "NOT_VERIFIED": 2
+  },
+  "summary": {
+    "PASS": 11,
+    "FAIL": 0,
+    "NOT_VERIFIED": 2,
+    "ASSUMPTION_BASED": 7,
+    "total": 20,
+    "verified_pass_rate": 1,
+    "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+  },
+  "metrics": {
+    "zone_area_total": 146.004,
+    "space_utilization_pct": 100,
+    "program_area.circulation": 28.566,
+    "program_area.experience": 27.38,
+    "program_area.lightfood": 37,
+    "program_area.nature_nook": 21.719,
+    "program_area.retail": 18.5,
+    "program_area.welcome": 12.839,
+    "prop_count": 44,
+    "capacity_indicators_provisional": {
+      "experience_workstations": 8,
+      "lightfood_seats": 16,
+      "retail_display_m": 8.2,
+      "welcome_seats": 4
+    }
+  },
+  "capacity": {
+    "experience_workstations": 8,
+    "lightfood_seats": 16,
+    "retail_display_m": 8.2,
+    "welcome_seats": 4
+  },
+  "routes": {
+    "experience": 2,
+    "lightfood": 2.263,
+    "retail": 2.497
+  },
+  "checks": [
+    {
+      "id": "area_space_basis",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "空间面积由 geometry.width_m×depth_m 重算，且与 attrs 宽/深一致（未用 __corr）"
+    },
+    {
+      "id": "zone_within_space",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "所有 zone 位于所属空间内（容差 0.001m）"
+    },
+    {
+      "id": "zone_non_overlap",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "zone 之间无重叠"
+    },
+    {
+      "id": "zone_area_balance",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "zone 面积合计不超过空间面积；未分配区域已明确"
+    },
+    {
+      "id": "program_coverage",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "所有 requiredProgramKeys 都有 >0 m² 的 zone"
+    },
+    {
+      "id": "program_area_target.circulation",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (circulation: 28.566m²)；不算正式需求 PASS"
+    },
+    {
+      "id": "program_area_target.experience",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "与未经 Human 确认的 PROPOSED 区间比较：超出此区间 (experience: 27.38m²)；不算正式需求 FAIL"
+    },
+    {
+      "id": "program_area_target.lightfood",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (lightfood: 37m²)；不算正式需求 PASS"
+    },
+    {
+      "id": "program_area_target.retail",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (retail: 18.5m²)；不算正式需求 PASS"
+    },
+    {
+      "id": "program_area_target.welcome",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (welcome: 12.839m²)；不算正式需求 PASS"
+    },
+    {
+      "id": "program_area_targets",
+      "status": "ASSUMPTION_BASED",
+      "severity": "soft",
+      "message": "program area targets 是 A3-1S 自拟的 PROPOSED 假设（不是 A3 Assessment AC-07 的值），未经 Human 确认；不是正式需求"
+    },
+    {
+      "id": "prop_within_space",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "所有可定位陈设的 AABB 位于所属空间内"
+    },
+    {
+      "id": "prop_non_overlap",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "陈设之间无未授权重叠（允许接触/设计相邻另行列出）"
+    },
+    {
+      "id": "entrance_opening_geometry",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "入口投影由 门窗记录 + facade 定位表 + 水平定位_m 推导；在房间1内"
+    },
+    {
+      "id": "entrance_clearance_1m",
+      "status": "ASSUMPTION_BASED",
+      "severity": "hard",
+      "message": "门内 1m 净空在“朝内矩形”假设下无陈设；实际门扇摆向未在数据中"
+    },
+    {
+      "id": "entrance_zone_owner",
+      "status": "PASS",
+      "severity": "hard",
+      "message": "入口 1m 净空中心属于 welcome zone"
+    },
+    {
+      "id": "circulation_min_width",
+      "status": "NOT_VERIFIED",
+      "severity": "hard",
+      "message": "入口→主要功能区的逐条主要路线：PASS 2 / NOT_VERIFIED 1 / FAIL 0。1.2m 适用于入口→每个主要功能区的路线及路线上经过的内部门洞；不自动适用于所有门。门洞宽与通道净宽分开计算；0.9m 门洞不能靠绕行/栅格/开敞诊断算作满足 1.2m。"
+    },
+    {
+      "id": "circulation_route.experience",
+      "status": "PASS",
+      "severity": "soft",
+      "message": "主要路线入口→experience：PASS。main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m"
+    },
+    {
+      "id": "circulation_route.lightfood",
+      "status": "NOT_VERIFIED",
+      "severity": "soft",
+      "message": "主要路线入口→lightfood：NOT_VERIFIED。main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m)."
+    },
+    {
+      "id": "circulation_route.retail",
+      "status": "PASS",
+      "severity": "soft",
+      "message": "主要路线入口→retail：PASS。main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m"
+    }
+  ],
+  "validation": {
+    "applicable": true,
+    "errors": [],
+    "evaluation": {
+      "applicable": true,
+      "schema": "a3-1s-validation/1",
+      "scenarioId": "B1-1F-a3-2-t1-blind",
+      "optionId": "B",
+      "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+      "checks": [
+        {
+          "id": "area_space_basis",
+          "kind": "space_area_basis",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "空间面积由 geometry.width_m×depth_m 重算，且与 attrs 宽/深一致（未用 __corr）",
+          "details": {
+            "spaces": [
+              {
+                "id": "vena.space.B1.0.0",
+                "width_m": 15.87,
+                "depth_m": 3.7,
+                "area_m2": 58.719
+              },
+              {
+                "id": "vena.space.B1.0.1",
+                "width_m": 15.87,
+                "depth_m": 1.8,
+                "area_m2": 28.566
+              },
+              {
+                "id": "vena.space.B1.0.2",
+                "width_m": 15.87,
+                "depth_m": 3.7,
+                "area_m2": 58.719
+              }
+            ],
+            "__corr_ignored": true
+          }
+        },
+        {
+          "id": "zone_within_space",
+          "kind": "zone_within_space",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "所有 zone 位于所属空间内（容差 0.001m）",
+          "details": {
+            "tolerance_m": 0.001,
+            "failures": []
+          },
+          "constraintId": "a32t1.constraint.zone_within_space.B"
+        },
+        {
+          "id": "zone_non_overlap",
+          "kind": "zone_non_overlap",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "zone 之间无重叠",
+          "details": {
+            "allowed_overlap_m2": 0,
+            "overlaps": []
+          },
+          "constraintId": "a32t1.constraint.zone_non_overlap.B"
+        },
+        {
+          "id": "zone_area_balance",
+          "kind": "zone_within_space",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "zone 面积合计不超过空间面积；未分配区域已明确",
+          "details": {
+            "bySpace": [
+              {
+                "spaceId": "vena.space.B1.0.0",
+                "area_m2": 58.719,
+                "zone_area_m2": 58.719,
+                "unassigned_m2": 0,
+                "zoneCount": 3
+              },
+              {
+                "spaceId": "vena.space.B1.0.1",
+                "area_m2": 28.566,
+                "zone_area_m2": 28.566,
+                "unassigned_m2": 0,
+                "zoneCount": 1
+              },
+              {
+                "spaceId": "vena.space.B1.0.2",
+                "area_m2": 58.719,
+                "zone_area_m2": 58.719,
+                "unassigned_m2": 0,
+                "zoneCount": 2
+              }
+            ],
+            "unassigned_total_m2": 0
+          },
+          "constraintId": "a32t1.constraint.zone_within_space.B"
+        },
+        {
+          "id": "program_coverage",
+          "kind": "program_coverage",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "所有 requiredProgramKeys 都有 >0 m² 的 zone",
+          "details": {
+            "requiredProgramKeys": [
+              "experience",
+              "lightfood",
+              "retail",
+              "welcome",
+              "circulation"
+            ],
+            "areaByProgram": {
+              "circulation": 28.566,
+              "experience": 27.38,
+              "lightfood": 37,
+              "nature_nook": 21.719,
+              "retail": 18.5,
+              "welcome": 12.839
+            },
+            "missing": []
+          },
+          "constraintId": "a32t1.constraint.program_coverage.B"
+        },
+        {
+          "id": "program_area_target.circulation",
+          "kind": "program_area",
+          "status": "ASSUMPTION_BASED",
+          "severity": "soft",
+          "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (circulation: 28.566m²)；不算正式需求 PASS",
+          "details": {
+            "programKey": "circulation",
+            "actual_m2": 28.566,
+            "areaRequirement": {
+              "min_m2": 28,
+              "target_m2": 28.57,
+              "max_m2": 29,
+              "basis": "ASSUMPTION_BASED",
+              "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+              "confirmationRequired": true
+            },
+            "requirementConfirmed": false,
+            "comparison": "within_proposed_range"
+          }
+        },
+        {
+          "id": "program_area_target.experience",
+          "kind": "program_area",
+          "status": "ASSUMPTION_BASED",
+          "severity": "soft",
+          "message": "与未经 Human 确认的 PROPOSED 区间比较：超出此区间 (experience: 27.38m²)；不算正式需求 FAIL",
+          "details": {
+            "programKey": "experience",
+            "actual_m2": 27.38,
+            "areaRequirement": {
+              "min_m2": 34,
+              "target_m2": 45,
+              "max_m2": 60,
+              "basis": "ASSUMPTION_BASED",
+              "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+              "confirmationRequired": true
+            },
+            "requirementConfirmed": false,
+            "comparison": "outside_proposed_range"
+          }
+        },
+        {
+          "id": "program_area_target.lightfood",
+          "kind": "program_area",
+          "status": "ASSUMPTION_BASED",
+          "severity": "soft",
+          "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (lightfood: 37m²)；不算正式需求 PASS",
+          "details": {
+            "programKey": "lightfood",
+            "actual_m2": 37,
+            "areaRequirement": {
+              "min_m2": 25,
+              "target_m2": 31,
+              "max_m2": 40,
+              "basis": "ASSUMPTION_BASED",
+              "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+              "confirmationRequired": true
+            },
+            "requirementConfirmed": false,
+            "comparison": "within_proposed_range"
+          }
+        },
+        {
+          "id": "program_area_target.retail",
+          "kind": "program_area",
+          "status": "ASSUMPTION_BASED",
+          "severity": "soft",
+          "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (retail: 18.5m²)；不算正式需求 PASS",
+          "details": {
+            "programKey": "retail",
+            "actual_m2": 18.5,
+            "areaRequirement": {
+              "min_m2": 12,
+              "target_m2": 20,
+              "max_m2": 30,
+              "basis": "ASSUMPTION_BASED",
+              "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+              "confirmationRequired": true
+            },
+            "requirementConfirmed": false,
+            "comparison": "within_proposed_range"
+          }
+        },
+        {
+          "id": "program_area_target.welcome",
+          "kind": "program_area",
+          "status": "ASSUMPTION_BASED",
+          "severity": "soft",
+          "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (welcome: 12.839m²)；不算正式需求 PASS",
+          "details": {
+            "programKey": "welcome",
+            "actual_m2": 12.839,
+            "areaRequirement": {
+              "min_m2": 10,
+              "target_m2": 15,
+              "max_m2": 25,
+              "basis": "ASSUMPTION_BASED",
+              "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+              "confirmationRequired": true
+            },
+            "requirementConfirmed": false,
+            "comparison": "within_proposed_range"
+          }
+        },
+        {
+          "id": "program_area_targets",
+          "kind": "program_area",
+          "status": "ASSUMPTION_BASED",
+          "severity": "soft",
+          "message": "program area targets 是 A3-1S 自拟的 PROPOSED 假设（不是 A3 Assessment AC-07 的值），未经 Human 确认；不是正式需求",
+          "details": {
+            "targets": [
+              {
+                "programKey": "circulation",
+                "actual_m2": 28.566,
+                "min_m2": 28,
+                "target_m2": 28.57,
+                "max_m2": 29,
+                "inRange": true,
+                "requirementConfirmed": false
+              },
+              {
+                "programKey": "experience",
+                "actual_m2": 27.38,
+                "min_m2": 34,
+                "target_m2": 45,
+                "max_m2": 60,
+                "inRange": false,
+                "requirementConfirmed": false
+              },
+              {
+                "programKey": "lightfood",
+                "actual_m2": 37,
+                "min_m2": 25,
+                "target_m2": 31,
+                "max_m2": 40,
+                "inRange": true,
+                "requirementConfirmed": false
+              },
+              {
+                "programKey": "retail",
+                "actual_m2": 18.5,
+                "min_m2": 12,
+                "target_m2": 20,
+                "max_m2": 30,
+                "inRange": true,
+                "requirementConfirmed": false
+              },
+              {
+                "programKey": "welcome",
+                "actual_m2": 12.839,
+                "min_m2": 10,
+                "target_m2": 15,
+                "max_m2": 25,
+                "inRange": true,
+                "requirementConfirmed": false
+              }
+            ],
+            "requirementConfirmed": false,
+            "proposalSource": "A3-1S-authored area targets (not AC-07)"
+          }
+        },
+        {
+          "id": "prop_within_space",
+          "kind": "prop_within_space",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "所有可定位陈设的 AABB 位于所属空间内",
+          "details": {
+            "failures": [],
+            "missingFootprint": [],
+            "tolerance_m": 0.000001
+          },
+          "constraintId": "a32t1.constraint.prop_within_space.B"
+        },
+        {
+          "id": "prop_non_overlap",
+          "kind": "prop_non_overlap",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "陈设之间无未授权重叠（允许接触/设计相邻另行列出）",
+          "details": {
+            "threshold_m2": 0.02,
+            "unauthorized": [],
+            "allowedAdjacent": []
+          },
+          "constraintId": "a32t1.constraint.prop_non_overlap.B"
+        },
+        {
+          "id": "entrance_opening_geometry",
+          "kind": "entrance_clearance",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "入口投影由 门窗记录 + facade 定位表 + 水平定位_m 推导；在房间1内",
+          "details": {
+            "center": [
+              -31.777099999999997,
+              56.417
+            ],
+            "width_m": 1.8,
+            "height_m": 2.2,
+            "facadeKey": "B1|南",
+            "facadeSegment": {
+              "s0": 0,
+              "s1": 16.4675,
+              "from": [
+                -46.4971,
+                56.417
+              ],
+              "to": [
+                -30.0296,
+                56.417
+              ]
+            },
+            "t": 0.8938818885683922,
+            "inward": [
+              0,
+              1
+            ],
+            "clearRect": {
+              "x0": -32.677099999999996,
+              "x1": -30.8771,
+              "y0": 56.72,
+              "y1": 57.72
+            },
+            "roomId": "vena.space.B1.0.0",
+            "projectingSource": "viewer FACADES snapshot + open record 水平定位_m; swing not in data"
+          },
+          "constraintId": "a32t1.constraint.entrance_clearance.B"
+        },
+        {
+          "id": "entrance_clearance_1m",
+          "kind": "entrance_clearance",
+          "status": "ASSUMPTION_BASED",
+          "severity": "hard",
+          "message": "门内 1m 净空在“朝内矩形”假设下无陈设；实际门扇摆向未在数据中",
+          "details": {
+            "clearRect": {
+              "x0": -32.677099999999996,
+              "x1": -30.8771,
+              "y0": 56.72,
+              "y1": 57.72
+            },
+            "obstacles": [],
+            "swingDirection": "not in data; assumed inward (south facade -> north/+y)"
+          },
+          "constraintId": "a32t1.constraint.entrance_clearance.B"
+        },
+        {
+          "id": "entrance_zone_owner",
+          "kind": "entrance_clearance",
+          "status": "PASS",
+          "severity": "hard",
+          "message": "入口 1m 净空中心属于 welcome zone",
+          "details": {
+            "center": [
+              -31.777099999999997,
+              56.417
+            ],
+            "ownerZones": [
+              {
+                "zoneId": "a32t1.zone.B.welcome",
+                "programKey": "welcome"
+              }
+            ]
+          },
+          "constraintId": "a32t1.constraint.entrance_clearance.B"
+        },
+        {
+          "id": "circulation_min_width",
+          "kind": "circulation_min_width",
+          "status": "NOT_VERIFIED",
+          "severity": "hard",
+          "message": "入口→主要功能区的逐条主要路线：PASS 2 / NOT_VERIFIED 1 / FAIL 0。1.2m 适用于入口→每个主要功能区的路线及路线上经过的内部门洞；不自动适用于所有门。门洞宽与通道净宽分开计算；0.9m 门洞不能靠绕行/栅格/开敞诊断算作满足 1.2m。",
+          "details": {
+            "min_width_m": 1.2,
+            "accessProgramKeys": [
+              "experience",
+              "lightfood",
+              "retail"
+            ],
+            "routes": {
+              "experience": {
+                "programKey": "experience",
+                "fromOpeningId": "vena.opening.0067",
+                "entranceRoomId": "vena.space.B1.0.0",
+                "targetZoneIds": [
+                  "a32t1.zone.B.experience"
+                ],
+                "targetSpaceIds": [
+                  "vena.space.B1.0.0"
+                ],
+                "spacePath": [
+                  "vena.space.B1.0.0"
+                ],
+                "status": "PASS",
+                "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m",
+                "doors": [],
+                "door_clear_width_m": null,
+                "door_width_source": "no interior door on this route",
+                "door_position_basis": "NOT_APPLICABLE",
+                "passage_clear_width_m": 2,
+                "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+                "width_with_assumed_doors_m": 2,
+                "combined_width_under_assumed_door_geometry_m": 2,
+                "door_width_meets_1_2_if_position_assumed": null,
+                "door_requirement_applies_here": false
+              },
+              "lightfood": {
+                "programKey": "lightfood",
+                "fromOpeningId": "vena.opening.0067",
+                "entranceRoomId": "vena.space.B1.0.0",
+                "targetZoneIds": [
+                  "a32t1.zone.B.lightfood"
+                ],
+                "targetSpaceIds": [
+                  "vena.space.B1.0.2"
+                ],
+                "spacePath": [
+                  "vena.space.B1.0.0",
+                  "vena.space.B1.0.1",
+                  "vena.space.B1.0.2"
+                ],
+                "status": "NOT_VERIFIED",
+                "reason": "main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).",
+                "doors": [
+                  {
+                    "id": "assumed-door.vena.space.B1.0.0",
+                    "roomId": "vena.space.B1.0.0",
+                    "roomName": "房间1",
+                    "side": "N",
+                    "centerAlong_m": -38.265,
+                    "width_m": 0.9,
+                    "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                    "positionStatus": "ASSUMPTION_BASED"
+                  },
+                  {
+                    "id": "assumed-door.vena.space.B1.0.2",
+                    "roomId": "vena.space.B1.0.2",
+                    "roomName": "房间2",
+                    "side": "S",
+                    "centerAlong_m": -38.265,
+                    "width_m": 0.9,
+                    "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                    "positionStatus": "ASSUMPTION_BASED"
+                  }
+                ],
+                "door_clear_width_m": 0.9,
+                "door_width_source": "room.attrs.门洞.宽_m; location only viewer.roomDoorSpec assumption",
+                "door_position_basis": "ASSUMPTION_BASED (not in room data)",
+                "passage_clear_width_m": 2.263,
+                "passage_width_basis": "open-connection diagnostic: interior boundaries treated open to isolate passage/furniture; door width excluded — NOT a valid full route",
+                "width_with_assumed_doors_m": 0.9,
+                "combined_width_under_assumed_door_geometry_m": 0.9,
+                "door_width_meets_1_2_if_position_assumed": false,
+                "door_requirement_applies_here": true
+              },
+              "retail": {
+                "programKey": "retail",
+                "fromOpeningId": "vena.opening.0067",
+                "entranceRoomId": "vena.space.B1.0.0",
+                "targetZoneIds": [
+                  "a32t1.zone.B.retail"
+                ],
+                "targetSpaceIds": [
+                  "vena.space.B1.0.0"
+                ],
+                "spacePath": [
+                  "vena.space.B1.0.0"
+                ],
+                "status": "PASS",
+                "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m",
+                "doors": [],
+                "door_clear_width_m": null,
+                "door_width_source": "no interior door on this route",
+                "door_position_basis": "NOT_APPLICABLE",
+                "passage_clear_width_m": 2.497,
+                "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+                "width_with_assumed_doors_m": 2.497,
+                "combined_width_under_assumed_door_geometry_m": 2.497,
+                "door_width_meets_1_2_if_position_assumed": null,
+                "door_requirement_applies_here": false
+              }
+            },
+            "programs": {
+              "experience": {
+                "bottleneck_clearance_m": 1,
+                "bottleneck_width_m": 2,
+                "reachable_at_1_2": true,
+                "reachable_by_any_free_route": true,
+                "passage_width_without_door_limit_m": 2.263
+              },
+              "lightfood": {
+                "bottleneck_clearance_m": 0.45,
+                "bottleneck_width_m": 0.9,
+                "reachable_at_1_2": false,
+                "reachable_by_any_free_route": true,
+                "passage_width_without_door_limit_m": 2.263
+              },
+              "retail": {
+                "bottleneck_clearance_m": 1.249,
+                "bottleneck_width_m": 2.497,
+                "reachable_at_1_2": true,
+                "reachable_by_any_free_route": true,
+                "passage_width_without_door_limit_m": 2.497
+              }
+            },
+            "assumedInteriorDoors": [
+              {
+                "id": "assumed-door.vena.space.B1.0.0",
+                "roomId": "vena.space.B1.0.0",
+                "roomName": "房间1",
+                "side": "N",
+                "centerAlong_m": -38.265,
+                "width_m": 0.9,
+                "height_m": 2.05,
+                "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                "positionStatus": "ASSUMPTION_BASED"
+              },
+              {
+                "id": "assumed-door.vena.space.B1.0.2",
+                "roomId": "vena.space.B1.0.2",
+                "roomName": "房间2",
+                "side": "S",
+                "centerAlong_m": -38.265,
+                "width_m": 0.9,
+                "height_m": 2.05,
+                "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                "positionStatus": "ASSUMPTION_BASED"
+              }
+            ],
+            "method": "raster 0.05m; chamfer clearance; widest 4-neighbour path; walls 0.08m with assumed doors; separate open-connection passage diagnostic",
+            "note": "1.2m is a this-round product design constraint, not building code compliance; only primary routes are checked"
+          },
+          "constraintId": "a32t1.constraint.circulation_min_width.B"
+        },
+        {
+          "id": "circulation_route.experience",
+          "kind": "circulation_min_width",
+          "status": "PASS",
+          "severity": "soft",
+          "message": "主要路线入口→experience：PASS。main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m",
+          "details": {
+            "programKey": "experience",
+            "fromOpeningId": "vena.opening.0067",
+            "entranceRoomId": "vena.space.B1.0.0",
+            "targetZoneIds": [
+              "a32t1.zone.B.experience"
+            ],
+            "targetSpaceIds": [
+              "vena.space.B1.0.0"
+            ],
+            "spacePath": [
+              "vena.space.B1.0.0"
+            ],
+            "status": "PASS",
+            "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m",
+            "doors": [],
+            "door_clear_width_m": null,
+            "door_width_source": "no interior door on this route",
+            "door_position_basis": "NOT_APPLICABLE",
+            "passage_clear_width_m": 2,
+            "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+            "width_with_assumed_doors_m": 2,
+            "combined_width_under_assumed_door_geometry_m": 2,
+            "door_width_meets_1_2_if_position_assumed": null,
+            "door_requirement_applies_here": false
+          },
+          "constraintId": "a32t1.constraint.circulation_min_width.B"
+        },
+        {
+          "id": "circulation_route.lightfood",
+          "kind": "circulation_min_width",
+          "status": "NOT_VERIFIED",
+          "severity": "soft",
+          "message": "主要路线入口→lightfood：NOT_VERIFIED。main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).",
+          "details": {
+            "programKey": "lightfood",
+            "fromOpeningId": "vena.opening.0067",
+            "entranceRoomId": "vena.space.B1.0.0",
+            "targetZoneIds": [
+              "a32t1.zone.B.lightfood"
+            ],
+            "targetSpaceIds": [
+              "vena.space.B1.0.2"
+            ],
+            "spacePath": [
+              "vena.space.B1.0.0",
+              "vena.space.B1.0.1",
+              "vena.space.B1.0.2"
+            ],
+            "status": "NOT_VERIFIED",
+            "reason": "main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).",
+            "doors": [
+              {
+                "id": "assumed-door.vena.space.B1.0.0",
+                "roomId": "vena.space.B1.0.0",
+                "roomName": "房间1",
+                "side": "N",
+                "centerAlong_m": -38.265,
+                "width_m": 0.9,
+                "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                "positionStatus": "ASSUMPTION_BASED"
+              },
+              {
+                "id": "assumed-door.vena.space.B1.0.2",
+                "roomId": "vena.space.B1.0.2",
+                "roomName": "房间2",
+                "side": "S",
+                "centerAlong_m": -38.265,
+                "width_m": 0.9,
+                "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                "positionStatus": "ASSUMPTION_BASED"
+              }
+            ],
+            "door_clear_width_m": 0.9,
+            "door_width_source": "room.attrs.门洞.宽_m; location only viewer.roomDoorSpec assumption",
+            "door_position_basis": "ASSUMPTION_BASED (not in room data)",
+            "passage_clear_width_m": 2.263,
+            "passage_width_basis": "open-connection diagnostic: interior boundaries treated open to isolate passage/furniture; door width excluded — NOT a valid full route",
+            "width_with_assumed_doors_m": 0.9,
+            "combined_width_under_assumed_door_geometry_m": 0.9,
+            "door_width_meets_1_2_if_position_assumed": false,
+            "door_requirement_applies_here": true
+          },
+          "constraintId": "a32t1.constraint.circulation_min_width.B"
+        },
+        {
+          "id": "circulation_route.retail",
+          "kind": "circulation_min_width",
+          "status": "PASS",
+          "severity": "soft",
+          "message": "主要路线入口→retail：PASS。main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m",
+          "details": {
+            "programKey": "retail",
+            "fromOpeningId": "vena.opening.0067",
+            "entranceRoomId": "vena.space.B1.0.0",
+            "targetZoneIds": [
+              "a32t1.zone.B.retail"
+            ],
+            "targetSpaceIds": [
+              "vena.space.B1.0.0"
+            ],
+            "spacePath": [
+              "vena.space.B1.0.0"
+            ],
+            "status": "PASS",
+            "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m",
+            "doors": [],
+            "door_clear_width_m": null,
+            "door_width_source": "no interior door on this route",
+            "door_position_basis": "NOT_APPLICABLE",
+            "passage_clear_width_m": 2.497,
+            "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+            "width_with_assumed_doors_m": 2.497,
+            "combined_width_under_assumed_door_geometry_m": 2.497,
+            "door_width_meets_1_2_if_position_assumed": null,
+            "door_requirement_applies_here": false
+          },
+          "constraintId": "a32t1.constraint.circulation_min_width.B"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "space_area_total",
+          "name": "空间面积合计",
+          "value": 146.004,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ(width_m × depth_m) over floor spaces",
+          "inputs": [
+            "vena.space.B1.0.0",
+            "vena.space.B1.0.1",
+            "vena.space.B1.0.2"
+          ]
+        },
+        {
+          "id": "space_area.vena.space.B1.0.0",
+          "name": "空间面积 房间1",
+          "value": 58.719,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "width_m × depth_m",
+          "inputs": [
+            "vena.space.B1.0.0"
+          ]
+        },
+        {
+          "id": "space_area.vena.space.B1.0.1",
+          "name": "空间面积 走廊",
+          "value": 28.566,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "width_m × depth_m",
+          "inputs": [
+            "vena.space.B1.0.1"
+          ]
+        },
+        {
+          "id": "space_area.vena.space.B1.0.2",
+          "name": "空间面积 房间2",
+          "value": 58.719,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "width_m × depth_m",
+          "inputs": [
+            "vena.space.B1.0.2"
+          ]
+        },
+        {
+          "id": "space_area_dimension_check",
+          "name": "面积与属性一致",
+          "value": "PASS",
+          "unit": "",
+          "status": "PASS",
+          "formula": "geometry vs attrs.宽_m/深_m",
+          "inputs": [
+            "vena.space.B1.0.0",
+            "vena.space.B1.0.1",
+            "vena.space.B1.0.2"
+          ]
+        },
+        {
+          "id": "zone_boundary_fail_count",
+          "name": "zone 越界数量",
+          "value": 0,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "rect containment (tol 0.001m)",
+          "inputs": [
+            "a32t1.zone.B.circulation",
+            "a32t1.zone.B.experience",
+            "a32t1.zone.B.lightfood",
+            "a32t1.zone.B.nature_nook",
+            "a32t1.zone.B.retail",
+            "a32t1.zone.B.welcome"
+          ]
+        },
+        {
+          "id": "zone_overlap_count",
+          "name": "zone 重叠数量",
+          "value": 0,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "pairwise rect overlap > 0",
+          "inputs": [
+            "a32t1.zone.B.circulation",
+            "a32t1.zone.B.experience",
+            "a32t1.zone.B.lightfood",
+            "a32t1.zone.B.nature_nook",
+            "a32t1.zone.B.retail",
+            "a32t1.zone.B.welcome"
+          ]
+        },
+        {
+          "id": "zone_area_total",
+          "name": "zone 面积合计",
+          "value": 146.004,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area",
+          "inputs": [
+            "a32t1.zone.B.circulation",
+            "a32t1.zone.B.experience",
+            "a32t1.zone.B.lightfood",
+            "a32t1.zone.B.nature_nook",
+            "a32t1.zone.B.retail",
+            "a32t1.zone.B.welcome"
+          ]
+        },
+        {
+          "id": "space_utilization_pct",
+          "name": "空间利用率",
+          "value": 100,
+          "unit": "%",
+          "status": "PASS",
+          "formula": "(Σ zone area / Σ space area) ×100; zones are non-overlapping if zone_non_overlap PASS",
+          "inputs": [
+            "vena.space.B1.0.0",
+            "vena.space.B1.0.1",
+            "vena.space.B1.0.2"
+          ]
+        },
+        {
+          "id": "program_area.circulation",
+          "name": "功能面积 circulation",
+          "value": 28.566,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area where implements -> programKey",
+          "inputs": [
+            "a32t1.zone.B.circulation"
+          ]
+        },
+        {
+          "id": "program_area.experience",
+          "name": "功能面积 experience",
+          "value": 27.38,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area where implements -> programKey",
+          "inputs": [
+            "a32t1.zone.B.experience"
+          ]
+        },
+        {
+          "id": "program_area.lightfood",
+          "name": "功能面积 lightfood",
+          "value": 37,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area where implements -> programKey",
+          "inputs": [
+            "a32t1.zone.B.lightfood"
+          ]
+        },
+        {
+          "id": "program_area.nature_nook",
+          "name": "功能面积 nature_nook",
+          "value": 21.719,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area where implements -> programKey",
+          "inputs": [
+            "a32t1.zone.B.nature_nook"
+          ]
+        },
+        {
+          "id": "program_area.retail",
+          "name": "功能面积 retail",
+          "value": 18.5,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area where implements -> programKey",
+          "inputs": [
+            "a32t1.zone.B.retail"
+          ]
+        },
+        {
+          "id": "program_area.welcome",
+          "name": "功能面积 welcome",
+          "value": 12.839,
+          "unit": "m²",
+          "status": "PASS",
+          "formula": "Σ zone rect area where implements -> programKey",
+          "inputs": [
+            "a32t1.zone.B.welcome"
+          ]
+        },
+        {
+          "id": "prop_count",
+          "name": "B1 1F 陈设数量",
+          "value": 44,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "props linked by space contains",
+          "inputs": [
+            "vena.space.B1.0.0",
+            "vena.space.B1.0.1",
+            "vena.space.B1.0.2"
+          ]
+        },
+        {
+          "id": "prop_boundary_fail_count",
+          "name": "陈设越界数量",
+          "value": 0,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "AABB inside containing space",
+          "inputs": [
+            "a32t1.prop.B.001",
+            "a32t1.prop.B.002",
+            "a32t1.prop.B.003",
+            "a32t1.prop.B.004",
+            "a32t1.prop.B.005",
+            "a32t1.prop.B.006",
+            "a32t1.prop.B.007",
+            "a32t1.prop.B.008",
+            "a32t1.prop.B.009",
+            "a32t1.prop.B.010",
+            "a32t1.prop.B.011",
+            "a32t1.prop.B.012",
+            "a32t1.prop.B.013",
+            "a32t1.prop.B.014",
+            "a32t1.prop.B.015",
+            "a32t1.prop.B.016",
+            "a32t1.prop.B.017",
+            "a32t1.prop.B.018",
+            "a32t1.prop.B.019",
+            "a32t1.prop.B.020",
+            "a32t1.prop.B.021",
+            "a32t1.prop.B.022",
+            "a32t1.prop.B.023",
+            "a32t1.prop.B.024",
+            "a32t1.prop.B.025",
+            "a32t1.prop.B.026",
+            "a32t1.prop.B.027",
+            "a32t1.prop.B.028",
+            "a32t1.prop.B.029",
+            "a32t1.prop.B.030",
+            "a32t1.prop.B.031",
+            "a32t1.prop.B.032",
+            "a32t1.prop.B.033",
+            "a32t1.prop.B.034",
+            "a32t1.prop.B.035",
+            "a32t1.prop.B.036",
+            "a32t1.prop.B.037",
+            "a32t1.prop.B.038",
+            "a32t1.prop.B.039",
+            "a32t1.prop.B.040",
+            "a32t1.prop.B.041",
+            "a32t1.prop.B.042",
+            "a32t1.prop.B.043",
+            "a32t1.prop.B.044"
+          ]
+        },
+        {
+          "id": "prop_missing_footprint_count",
+          "name": "缺尺寸陈设数",
+          "value": 0,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "propSizes + transform",
+          "inputs": []
+        },
+        {
+          "id": "prop_overlap_count",
+          "name": "未授权陈设重叠数量",
+          "value": 0,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "AABB overlap > 0.02 m², excluding allowed adjacency",
+          "inputs": [
+            "a32t1.prop.B.001",
+            "a32t1.prop.B.002",
+            "a32t1.prop.B.003",
+            "a32t1.prop.B.004",
+            "a32t1.prop.B.005",
+            "a32t1.prop.B.006",
+            "a32t1.prop.B.007",
+            "a32t1.prop.B.008",
+            "a32t1.prop.B.009",
+            "a32t1.prop.B.010",
+            "a32t1.prop.B.011",
+            "a32t1.prop.B.012",
+            "a32t1.prop.B.013",
+            "a32t1.prop.B.014",
+            "a32t1.prop.B.015",
+            "a32t1.prop.B.016",
+            "a32t1.prop.B.017",
+            "a32t1.prop.B.018",
+            "a32t1.prop.B.019",
+            "a32t1.prop.B.020",
+            "a32t1.prop.B.021",
+            "a32t1.prop.B.022",
+            "a32t1.prop.B.023",
+            "a32t1.prop.B.024",
+            "a32t1.prop.B.025",
+            "a32t1.prop.B.026",
+            "a32t1.prop.B.027",
+            "a32t1.prop.B.028",
+            "a32t1.prop.B.029",
+            "a32t1.prop.B.030",
+            "a32t1.prop.B.031",
+            "a32t1.prop.B.032",
+            "a32t1.prop.B.033",
+            "a32t1.prop.B.034",
+            "a32t1.prop.B.035",
+            "a32t1.prop.B.036",
+            "a32t1.prop.B.037",
+            "a32t1.prop.B.038",
+            "a32t1.prop.B.039",
+            "a32t1.prop.B.040",
+            "a32t1.prop.B.041",
+            "a32t1.prop.B.042",
+            "a32t1.prop.B.043",
+            "a32t1.prop.B.044"
+          ]
+        },
+        {
+          "id": "prop_allowed_adjacent_overlap_count",
+          "name": "允许的邻接重叠数量",
+          "value": 0,
+          "unit": "count",
+          "status": "PASS",
+          "formula": "allowedAdjacentPairs from legacy rules",
+          "inputs": [
+            "a32t1.prop.B.001",
+            "a32t1.prop.B.002",
+            "a32t1.prop.B.003",
+            "a32t1.prop.B.004",
+            "a32t1.prop.B.005",
+            "a32t1.prop.B.006",
+            "a32t1.prop.B.007",
+            "a32t1.prop.B.008",
+            "a32t1.prop.B.009",
+            "a32t1.prop.B.010",
+            "a32t1.prop.B.011",
+            "a32t1.prop.B.012",
+            "a32t1.prop.B.013",
+            "a32t1.prop.B.014",
+            "a32t1.prop.B.015",
+            "a32t1.prop.B.016",
+            "a32t1.prop.B.017",
+            "a32t1.prop.B.018",
+            "a32t1.prop.B.019",
+            "a32t1.prop.B.020",
+            "a32t1.prop.B.021",
+            "a32t1.prop.B.022",
+            "a32t1.prop.B.023",
+            "a32t1.prop.B.024",
+            "a32t1.prop.B.025",
+            "a32t1.prop.B.026",
+            "a32t1.prop.B.027",
+            "a32t1.prop.B.028",
+            "a32t1.prop.B.029",
+            "a32t1.prop.B.030",
+            "a32t1.prop.B.031",
+            "a32t1.prop.B.032",
+            "a32t1.prop.B.033",
+            "a32t1.prop.B.034",
+            "a32t1.prop.B.035",
+            "a32t1.prop.B.036",
+            "a32t1.prop.B.037",
+            "a32t1.prop.B.038",
+            "a32t1.prop.B.039",
+            "a32t1.prop.B.040",
+            "a32t1.prop.B.041",
+            "a32t1.prop.B.042",
+            "a32t1.prop.B.043",
+            "a32t1.prop.B.044"
+          ]
+        },
+        {
+          "id": "entrance_clearance_status",
+          "name": "入口净空状态",
+          "value": "ASSUMPTION_BASED",
+          "unit": "",
+          "status": "ASSUMPTION_BASED",
+          "formula": "no floor prop intersects door-side 1m rect; swing assumption",
+          "inputs": [
+            "vena.opening.0067"
+          ]
+        },
+        {
+          "id": "circulation_route_passage_width_m",
+          "name": "主要路线通道净宽（不含内部门洞宽）",
+          "value": {
+            "experience": 2,
+            "lightfood": 2.263,
+            "retail": 2.497
+          },
+          "unit": "m",
+          "status": "NOT_VERIFIED",
+          "formula": "with-door routes: open-connection diagnostic (interior boundaries open, door width excluded); no-door routes: grid clearance with real walls",
+          "inputs": [
+            "a32t1.zone.B.experience",
+            "a32t1.zone.B.lightfood",
+            "a32t1.zone.B.retail"
+          ]
+        },
+        {
+          "id": "circulation_route_door_width_m",
+          "name": "主要路线内部门洞净宽（数据字段）",
+          "value": {
+            "experience": null,
+            "lightfood": 0.9,
+            "retail": null
+          },
+          "unit": "m",
+          "status": "NOT_VERIFIED",
+          "formula": "min room.attrs.门洞.宽_m for doors on route; door positions are viewer.roomDoorSpec assumption (NOT_VERIFIED). null means no interior door on route",
+          "inputs": [
+            "assumed-door.vena.space.B1.0.0",
+            "assumed-door.vena.space.B1.0.2"
+          ]
+        },
+        {
+          "id": "circulation_route_combined_width_under_door_assumption_m",
+          "name": "若假设门位成立的合并瓶颈",
+          "value": {
+            "experience": 2,
+            "lightfood": 0.9,
+            "retail": 2.497
+          },
+          "unit": "m",
+          "status": "NOT_VERIFIED",
+          "formula": "min(passage_clear_width_m, door_clear_width_m) for door routes; no-door routes use passage; conditional only",
+          "inputs": [
+            "a32t1.zone.B.experience",
+            "a32t1.zone.B.lightfood",
+            "a32t1.zone.B.retail"
+          ]
+        },
+        {
+          "id": "capacity_indicators_provisional",
+          "name": "容量指标（假设计数）",
+          "value": {
+            "experience_workstations": 8,
+            "lightfood_seats": 16,
+            "retail_display_m": 8.2,
+            "welcome_seats": 4
+          },
+          "unit": "mixed",
+          "status": "ASSUMPTION_BASED",
+          "formula": "seat weights {椅子/吧椅/扶手椅/凳子:1, 长椅/沙发:2}; display width 展示柜/书架; targets are A3 Assessment proposals, unconfirmed",
+          "inputs": [
+            "a32t1.zone.B.circulation",
+            "a32t1.zone.B.experience",
+            "a32t1.zone.B.lightfood",
+            "a32t1.zone.B.nature_nook",
+            "a32t1.zone.B.retail",
+            "a32t1.zone.B.welcome"
+          ]
+        }
+      ],
+      "summary": {
+        "PASS": 11,
+        "FAIL": 0,
+        "NOT_VERIFIED": 2,
+        "ASSUMPTION_BASED": 7,
+        "total": 20,
+        "verified_pass_rate": 1,
+        "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+      },
+      "blockingFailures": [],
+      "assumptions": [
+        {
+          "id": "T1-A1",
+          "statement": "A3-2-T1 blind test: all numeric/business values are PROPOSED_TEST_ASSUMPTION; no field measurement; budget B not supplied."
+        }
+      ],
+      "requirementConfirmation": {
+        "humanConfirmed": false,
+        "allProgramsHumanConfirmed": false,
+        "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+        "source": "A3-1S provisional plan; capacity minima from A3 Assessment AC-07; area targets authored in A3-1S; all unconfirmed",
+        "note": "proposed numbers are not formal requirements; deterministic counts are separate from business acceptance"
+      }
+    }
+  },
+  "fullEvaluation": {
+    "applicable": true,
+    "schema": "a3-1s-validation/1",
+    "scenarioId": "B1-1F-a3-2-t1-blind",
+    "optionId": "B",
+    "revision": "rev_5bf43b0d41e22552eddd0151398f00583fef565b58f06b893602bcbddead64e2",
+    "checks": [
+      {
+        "id": "area_space_basis",
+        "kind": "space_area_basis",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "空间面积由 geometry.width_m×depth_m 重算，且与 attrs 宽/深一致（未用 __corr）",
+        "details": {
+          "spaces": [
+            {
+              "id": "vena.space.B1.0.0",
+              "width_m": 15.87,
+              "depth_m": 3.7,
+              "area_m2": 58.719
+            },
+            {
+              "id": "vena.space.B1.0.1",
+              "width_m": 15.87,
+              "depth_m": 1.8,
+              "area_m2": 28.566
+            },
+            {
+              "id": "vena.space.B1.0.2",
+              "width_m": 15.87,
+              "depth_m": 3.7,
+              "area_m2": 58.719
+            }
+          ],
+          "__corr_ignored": true
+        }
+      },
+      {
+        "id": "zone_within_space",
+        "kind": "zone_within_space",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "所有 zone 位于所属空间内（容差 0.001m）",
+        "details": {
+          "tolerance_m": 0.001,
+          "failures": []
+        },
+        "constraintId": "a32t1.constraint.zone_within_space.B"
+      },
+      {
+        "id": "zone_non_overlap",
+        "kind": "zone_non_overlap",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "zone 之间无重叠",
+        "details": {
+          "allowed_overlap_m2": 0,
+          "overlaps": []
+        },
+        "constraintId": "a32t1.constraint.zone_non_overlap.B"
+      },
+      {
+        "id": "zone_area_balance",
+        "kind": "zone_within_space",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "zone 面积合计不超过空间面积；未分配区域已明确",
+        "details": {
+          "bySpace": [
+            {
+              "spaceId": "vena.space.B1.0.0",
+              "area_m2": 58.719,
+              "zone_area_m2": 58.719,
+              "unassigned_m2": 0,
+              "zoneCount": 3
+            },
+            {
+              "spaceId": "vena.space.B1.0.1",
+              "area_m2": 28.566,
+              "zone_area_m2": 28.566,
+              "unassigned_m2": 0,
+              "zoneCount": 1
+            },
+            {
+              "spaceId": "vena.space.B1.0.2",
+              "area_m2": 58.719,
+              "zone_area_m2": 58.719,
+              "unassigned_m2": 0,
+              "zoneCount": 2
+            }
+          ],
+          "unassigned_total_m2": 0
+        },
+        "constraintId": "a32t1.constraint.zone_within_space.B"
+      },
+      {
+        "id": "program_coverage",
+        "kind": "program_coverage",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "所有 requiredProgramKeys 都有 >0 m² 的 zone",
+        "details": {
+          "requiredProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail",
+            "welcome",
+            "circulation"
+          ],
+          "areaByProgram": {
+            "circulation": 28.566,
+            "experience": 27.38,
+            "lightfood": 37,
+            "nature_nook": 21.719,
+            "retail": 18.5,
+            "welcome": 12.839
+          },
+          "missing": []
+        },
+        "constraintId": "a32t1.constraint.program_coverage.B"
+      },
+      {
+        "id": "program_area_target.circulation",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (circulation: 28.566m²)；不算正式需求 PASS",
+        "details": {
+          "programKey": "circulation",
+          "actual_m2": 28.566,
+          "areaRequirement": {
+            "min_m2": 28,
+            "target_m2": 28.57,
+            "max_m2": 29,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+            "confirmationRequired": true
+          },
+          "requirementConfirmed": false,
+          "comparison": "within_proposed_range"
+        }
+      },
+      {
+        "id": "program_area_target.experience",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "与未经 Human 确认的 PROPOSED 区间比较：超出此区间 (experience: 27.38m²)；不算正式需求 FAIL",
+        "details": {
+          "programKey": "experience",
+          "actual_m2": 27.38,
+          "areaRequirement": {
+            "min_m2": 34,
+            "target_m2": 45,
+            "max_m2": 60,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+            "confirmationRequired": true
+          },
+          "requirementConfirmed": false,
+          "comparison": "outside_proposed_range"
+        }
+      },
+      {
+        "id": "program_area_target.lightfood",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (lightfood: 37m²)；不算正式需求 PASS",
+        "details": {
+          "programKey": "lightfood",
+          "actual_m2": 37,
+          "areaRequirement": {
+            "min_m2": 25,
+            "target_m2": 31,
+            "max_m2": 40,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+            "confirmationRequired": true
+          },
+          "requirementConfirmed": false,
+          "comparison": "within_proposed_range"
+        }
+      },
+      {
+        "id": "program_area_target.retail",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (retail: 18.5m²)；不算正式需求 PASS",
+        "details": {
+          "programKey": "retail",
+          "actual_m2": 18.5,
+          "areaRequirement": {
+            "min_m2": 12,
+            "target_m2": 20,
+            "max_m2": 30,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+            "confirmationRequired": true
+          },
+          "requirementConfirmed": false,
+          "comparison": "within_proposed_range"
+        }
+      },
+      {
+        "id": "program_area_target.welcome",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "与未经 Human 确认的 PROPOSED 区间比较：在此区间内 (welcome: 12.839m²)；不算正式需求 PASS",
+        "details": {
+          "programKey": "welcome",
+          "actual_m2": 12.839,
+          "areaRequirement": {
+            "min_m2": 10,
+            "target_m2": 15,
+            "max_m2": 25,
+            "basis": "ASSUMPTION_BASED",
+            "source": "A3-2-T1 blind test brief test assumption; NOT Human-confirmed",
+            "confirmationRequired": true
+          },
+          "requirementConfirmed": false,
+          "comparison": "within_proposed_range"
+        }
+      },
+      {
+        "id": "program_area_targets",
+        "kind": "program_area",
+        "status": "ASSUMPTION_BASED",
+        "severity": "soft",
+        "message": "program area targets 是 A3-1S 自拟的 PROPOSED 假设（不是 A3 Assessment AC-07 的值），未经 Human 确认；不是正式需求",
+        "details": {
+          "targets": [
+            {
+              "programKey": "circulation",
+              "actual_m2": 28.566,
+              "min_m2": 28,
+              "target_m2": 28.57,
+              "max_m2": 29,
+              "inRange": true,
+              "requirementConfirmed": false
+            },
+            {
+              "programKey": "experience",
+              "actual_m2": 27.38,
+              "min_m2": 34,
+              "target_m2": 45,
+              "max_m2": 60,
+              "inRange": false,
+              "requirementConfirmed": false
+            },
+            {
+              "programKey": "lightfood",
+              "actual_m2": 37,
+              "min_m2": 25,
+              "target_m2": 31,
+              "max_m2": 40,
+              "inRange": true,
+              "requirementConfirmed": false
+            },
+            {
+              "programKey": "retail",
+              "actual_m2": 18.5,
+              "min_m2": 12,
+              "target_m2": 20,
+              "max_m2": 30,
+              "inRange": true,
+              "requirementConfirmed": false
+            },
+            {
+              "programKey": "welcome",
+              "actual_m2": 12.839,
+              "min_m2": 10,
+              "target_m2": 15,
+              "max_m2": 25,
+              "inRange": true,
+              "requirementConfirmed": false
+            }
+          ],
+          "requirementConfirmed": false,
+          "proposalSource": "A3-1S-authored area targets (not AC-07)"
+        }
+      },
+      {
+        "id": "prop_within_space",
+        "kind": "prop_within_space",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "所有可定位陈设的 AABB 位于所属空间内",
+        "details": {
+          "failures": [],
+          "missingFootprint": [],
+          "tolerance_m": 0.000001
+        },
+        "constraintId": "a32t1.constraint.prop_within_space.B"
+      },
+      {
+        "id": "prop_non_overlap",
+        "kind": "prop_non_overlap",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "陈设之间无未授权重叠（允许接触/设计相邻另行列出）",
+        "details": {
+          "threshold_m2": 0.02,
+          "unauthorized": [],
+          "allowedAdjacent": []
+        },
+        "constraintId": "a32t1.constraint.prop_non_overlap.B"
+      },
+      {
+        "id": "entrance_opening_geometry",
+        "kind": "entrance_clearance",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "入口投影由 门窗记录 + facade 定位表 + 水平定位_m 推导；在房间1内",
+        "details": {
+          "center": [
+            -31.777099999999997,
+            56.417
+          ],
+          "width_m": 1.8,
+          "height_m": 2.2,
+          "facadeKey": "B1|南",
+          "facadeSegment": {
+            "s0": 0,
+            "s1": 16.4675,
+            "from": [
+              -46.4971,
+              56.417
+            ],
+            "to": [
+              -30.0296,
+              56.417
+            ]
+          },
+          "t": 0.8938818885683922,
+          "inward": [
+            0,
+            1
+          ],
+          "clearRect": {
+            "x0": -32.677099999999996,
+            "x1": -30.8771,
+            "y0": 56.72,
+            "y1": 57.72
+          },
+          "roomId": "vena.space.B1.0.0",
+          "projectingSource": "viewer FACADES snapshot + open record 水平定位_m; swing not in data"
+        },
+        "constraintId": "a32t1.constraint.entrance_clearance.B"
+      },
+      {
+        "id": "entrance_clearance_1m",
+        "kind": "entrance_clearance",
+        "status": "ASSUMPTION_BASED",
+        "severity": "hard",
+        "message": "门内 1m 净空在“朝内矩形”假设下无陈设；实际门扇摆向未在数据中",
+        "details": {
+          "clearRect": {
+            "x0": -32.677099999999996,
+            "x1": -30.8771,
+            "y0": 56.72,
+            "y1": 57.72
+          },
+          "obstacles": [],
+          "swingDirection": "not in data; assumed inward (south facade -> north/+y)"
+        },
+        "constraintId": "a32t1.constraint.entrance_clearance.B"
+      },
+      {
+        "id": "entrance_zone_owner",
+        "kind": "entrance_clearance",
+        "status": "PASS",
+        "severity": "hard",
+        "message": "入口 1m 净空中心属于 welcome zone",
+        "details": {
+          "center": [
+            -31.777099999999997,
+            56.417
+          ],
+          "ownerZones": [
+            {
+              "zoneId": "a32t1.zone.B.welcome",
+              "programKey": "welcome"
+            }
+          ]
+        },
+        "constraintId": "a32t1.constraint.entrance_clearance.B"
+      },
+      {
+        "id": "circulation_min_width",
+        "kind": "circulation_min_width",
+        "status": "NOT_VERIFIED",
+        "severity": "hard",
+        "message": "入口→主要功能区的逐条主要路线：PASS 2 / NOT_VERIFIED 1 / FAIL 0。1.2m 适用于入口→每个主要功能区的路线及路线上经过的内部门洞；不自动适用于所有门。门洞宽与通道净宽分开计算；0.9m 门洞不能靠绕行/栅格/开敞诊断算作满足 1.2m。",
+        "details": {
+          "min_width_m": 1.2,
+          "accessProgramKeys": [
+            "experience",
+            "lightfood",
+            "retail"
+          ],
+          "routes": {
+            "experience": {
+              "programKey": "experience",
+              "fromOpeningId": "vena.opening.0067",
+              "entranceRoomId": "vena.space.B1.0.0",
+              "targetZoneIds": [
+                "a32t1.zone.B.experience"
+              ],
+              "targetSpaceIds": [
+                "vena.space.B1.0.0"
+              ],
+              "spacePath": [
+                "vena.space.B1.0.0"
+              ],
+              "status": "PASS",
+              "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m",
+              "doors": [],
+              "door_clear_width_m": null,
+              "door_width_source": "no interior door on this route",
+              "door_position_basis": "NOT_APPLICABLE",
+              "passage_clear_width_m": 2,
+              "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+              "width_with_assumed_doors_m": 2,
+              "combined_width_under_assumed_door_geometry_m": 2,
+              "door_width_meets_1_2_if_position_assumed": null,
+              "door_requirement_applies_here": false
+            },
+            "lightfood": {
+              "programKey": "lightfood",
+              "fromOpeningId": "vena.opening.0067",
+              "entranceRoomId": "vena.space.B1.0.0",
+              "targetZoneIds": [
+                "a32t1.zone.B.lightfood"
+              ],
+              "targetSpaceIds": [
+                "vena.space.B1.0.2"
+              ],
+              "spacePath": [
+                "vena.space.B1.0.0",
+                "vena.space.B1.0.1",
+                "vena.space.B1.0.2"
+              ],
+              "status": "NOT_VERIFIED",
+              "reason": "main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).",
+              "doors": [
+                {
+                  "id": "assumed-door.vena.space.B1.0.0",
+                  "roomId": "vena.space.B1.0.0",
+                  "roomName": "房间1",
+                  "side": "N",
+                  "centerAlong_m": -38.265,
+                  "width_m": 0.9,
+                  "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                  "positionStatus": "ASSUMPTION_BASED"
+                },
+                {
+                  "id": "assumed-door.vena.space.B1.0.2",
+                  "roomId": "vena.space.B1.0.2",
+                  "roomName": "房间2",
+                  "side": "S",
+                  "centerAlong_m": -38.265,
+                  "width_m": 0.9,
+                  "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+                  "positionStatus": "ASSUMPTION_BASED"
+                }
+              ],
+              "door_clear_width_m": 0.9,
+              "door_width_source": "room.attrs.门洞.宽_m; location only viewer.roomDoorSpec assumption",
+              "door_position_basis": "ASSUMPTION_BASED (not in room data)",
+              "passage_clear_width_m": 2.263,
+              "passage_width_basis": "open-connection diagnostic: interior boundaries treated open to isolate passage/furniture; door width excluded — NOT a valid full route",
+              "width_with_assumed_doors_m": 0.9,
+              "combined_width_under_assumed_door_geometry_m": 0.9,
+              "door_width_meets_1_2_if_position_assumed": false,
+              "door_requirement_applies_here": true
+            },
+            "retail": {
+              "programKey": "retail",
+              "fromOpeningId": "vena.opening.0067",
+              "entranceRoomId": "vena.space.B1.0.0",
+              "targetZoneIds": [
+                "a32t1.zone.B.retail"
+              ],
+              "targetSpaceIds": [
+                "vena.space.B1.0.0"
+              ],
+              "spacePath": [
+                "vena.space.B1.0.0"
+              ],
+              "status": "PASS",
+              "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m",
+              "doors": [],
+              "door_clear_width_m": null,
+              "door_width_source": "no interior door on this route",
+              "door_position_basis": "NOT_APPLICABLE",
+              "passage_clear_width_m": 2.497,
+              "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+              "width_with_assumed_doors_m": 2.497,
+              "combined_width_under_assumed_door_geometry_m": 2.497,
+              "door_width_meets_1_2_if_position_assumed": null,
+              "door_requirement_applies_here": false
+            }
+          },
+          "programs": {
+            "experience": {
+              "bottleneck_clearance_m": 1,
+              "bottleneck_width_m": 2,
+              "reachable_at_1_2": true,
+              "reachable_by_any_free_route": true,
+              "passage_width_without_door_limit_m": 2.263
+            },
+            "lightfood": {
+              "bottleneck_clearance_m": 0.45,
+              "bottleneck_width_m": 0.9,
+              "reachable_at_1_2": false,
+              "reachable_by_any_free_route": true,
+              "passage_width_without_door_limit_m": 2.263
+            },
+            "retail": {
+              "bottleneck_clearance_m": 1.249,
+              "bottleneck_width_m": 2.497,
+              "reachable_at_1_2": true,
+              "reachable_by_any_free_route": true,
+              "passage_width_without_door_limit_m": 2.497
+            }
+          },
+          "assumedInteriorDoors": [
+            {
+              "id": "assumed-door.vena.space.B1.0.0",
+              "roomId": "vena.space.B1.0.0",
+              "roomName": "房间1",
+              "side": "N",
+              "centerAlong_m": -38.265,
+              "width_m": 0.9,
+              "height_m": 2.05,
+              "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+              "positionStatus": "ASSUMPTION_BASED"
+            },
+            {
+              "id": "assumed-door.vena.space.B1.0.2",
+              "roomId": "vena.space.B1.0.2",
+              "roomName": "房间2",
+              "side": "S",
+              "centerAlong_m": -38.265,
+              "width_m": 0.9,
+              "height_m": 2.05,
+              "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+              "positionStatus": "ASSUMPTION_BASED"
+            }
+          ],
+          "method": "raster 0.05m; chamfer clearance; widest 4-neighbour path; walls 0.08m with assumed doors; separate open-connection passage diagnostic",
+          "note": "1.2m is a this-round product design constraint, not building code compliance; only primary routes are checked"
+        },
+        "constraintId": "a32t1.constraint.circulation_min_width.B"
+      },
+      {
+        "id": "circulation_route.experience",
+        "kind": "circulation_min_width",
+        "status": "PASS",
+        "severity": "soft",
+        "message": "主要路线入口→experience：PASS。main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m",
+        "details": {
+          "programKey": "experience",
+          "fromOpeningId": "vena.opening.0067",
+          "entranceRoomId": "vena.space.B1.0.0",
+          "targetZoneIds": [
+            "a32t1.zone.B.experience"
+          ],
+          "targetSpaceIds": [
+            "vena.space.B1.0.0"
+          ],
+          "spacePath": [
+            "vena.space.B1.0.0"
+          ],
+          "status": "PASS",
+          "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2m >= 1.2m",
+          "doors": [],
+          "door_clear_width_m": null,
+          "door_width_source": "no interior door on this route",
+          "door_position_basis": "NOT_APPLICABLE",
+          "passage_clear_width_m": 2,
+          "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+          "width_with_assumed_doors_m": 2,
+          "combined_width_under_assumed_door_geometry_m": 2,
+          "door_width_meets_1_2_if_position_assumed": null,
+          "door_requirement_applies_here": false
+        },
+        "constraintId": "a32t1.constraint.circulation_min_width.B"
+      },
+      {
+        "id": "circulation_route.lightfood",
+        "kind": "circulation_min_width",
+        "status": "NOT_VERIFIED",
+        "severity": "soft",
+        "message": "主要路线入口→lightfood：NOT_VERIFIED。main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).",
+        "details": {
+          "programKey": "lightfood",
+          "fromOpeningId": "vena.opening.0067",
+          "entranceRoomId": "vena.space.B1.0.0",
+          "targetZoneIds": [
+            "a32t1.zone.B.lightfood"
+          ],
+          "targetSpaceIds": [
+            "vena.space.B1.0.2"
+          ],
+          "spacePath": [
+            "vena.space.B1.0.0",
+            "vena.space.B1.0.1",
+            "vena.space.B1.0.2"
+          ],
+          "status": "NOT_VERIFIED",
+          "reason": "main route crosses 2 interior door(s). Position is viewer roomDoorSpec assumption, not measured; data 门洞.宽_m=0.9m < 1.2m. Door width cannot be satisfied by detour/raster/open-diagnostic. Route remains NOT_VERIFIED (if the assumed door location is correct, the door fails 1.2m).",
+          "doors": [
+            {
+              "id": "assumed-door.vena.space.B1.0.0",
+              "roomId": "vena.space.B1.0.0",
+              "roomName": "房间1",
+              "side": "N",
+              "centerAlong_m": -38.265,
+              "width_m": 0.9,
+              "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+              "positionStatus": "ASSUMPTION_BASED"
+            },
+            {
+              "id": "assumed-door.vena.space.B1.0.2",
+              "roomId": "vena.space.B1.0.2",
+              "roomName": "房间2",
+              "side": "S",
+              "centerAlong_m": -38.265,
+              "width_m": 0.9,
+              "source": "viewer.roomDoorSpec heuristic; NOT in room data",
+              "positionStatus": "ASSUMPTION_BASED"
+            }
+          ],
+          "door_clear_width_m": 0.9,
+          "door_width_source": "room.attrs.门洞.宽_m; location only viewer.roomDoorSpec assumption",
+          "door_position_basis": "ASSUMPTION_BASED (not in room data)",
+          "passage_clear_width_m": 2.263,
+          "passage_width_basis": "open-connection diagnostic: interior boundaries treated open to isolate passage/furniture; door width excluded — NOT a valid full route",
+          "width_with_assumed_doors_m": 0.9,
+          "combined_width_under_assumed_door_geometry_m": 0.9,
+          "door_width_meets_1_2_if_position_assumed": false,
+          "door_requirement_applies_here": true
+        },
+        "constraintId": "a32t1.constraint.circulation_min_width.B"
+      },
+      {
+        "id": "circulation_route.retail",
+        "kind": "circulation_min_width",
+        "status": "PASS",
+        "severity": "soft",
+        "message": "主要路线入口→retail：PASS。main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m",
+        "details": {
+          "programKey": "retail",
+          "fromOpeningId": "vena.opening.0067",
+          "entranceRoomId": "vena.space.B1.0.0",
+          "targetZoneIds": [
+            "a32t1.zone.B.retail"
+          ],
+          "targetSpaceIds": [
+            "vena.space.B1.0.0"
+          ],
+          "spacePath": [
+            "vena.space.B1.0.0"
+          ],
+          "status": "PASS",
+          "reason": "main route is in the entrance room (no interior door on this route); passage clear width 2.497m >= 1.2m",
+          "doors": [],
+          "door_clear_width_m": null,
+          "door_width_source": "no interior door on this route",
+          "door_position_basis": "NOT_APPLICABLE",
+          "passage_clear_width_m": 2.497,
+          "passage_width_basis": "grid clearance with actual interior boundary walls; no door on route",
+          "width_with_assumed_doors_m": 2.497,
+          "combined_width_under_assumed_door_geometry_m": 2.497,
+          "door_width_meets_1_2_if_position_assumed": null,
+          "door_requirement_applies_here": false
+        },
+        "constraintId": "a32t1.constraint.circulation_min_width.B"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "space_area_total",
+        "name": "空间面积合计",
+        "value": 146.004,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ(width_m × depth_m) over floor spaces",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "space_area.vena.space.B1.0.0",
+        "name": "空间面积 房间1",
+        "value": 58.719,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "width_m × depth_m",
+        "inputs": [
+          "vena.space.B1.0.0"
+        ]
+      },
+      {
+        "id": "space_area.vena.space.B1.0.1",
+        "name": "空间面积 走廊",
+        "value": 28.566,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "width_m × depth_m",
+        "inputs": [
+          "vena.space.B1.0.1"
+        ]
+      },
+      {
+        "id": "space_area.vena.space.B1.0.2",
+        "name": "空间面积 房间2",
+        "value": 58.719,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "width_m × depth_m",
+        "inputs": [
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "space_area_dimension_check",
+        "name": "面积与属性一致",
+        "value": "PASS",
+        "unit": "",
+        "status": "PASS",
+        "formula": "geometry vs attrs.宽_m/深_m",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "zone_boundary_fail_count",
+        "name": "zone 越界数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "rect containment (tol 0.001m)",
+        "inputs": [
+          "a32t1.zone.B.circulation",
+          "a32t1.zone.B.experience",
+          "a32t1.zone.B.lightfood",
+          "a32t1.zone.B.nature_nook",
+          "a32t1.zone.B.retail",
+          "a32t1.zone.B.welcome"
+        ]
+      },
+      {
+        "id": "zone_overlap_count",
+        "name": "zone 重叠数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "pairwise rect overlap > 0",
+        "inputs": [
+          "a32t1.zone.B.circulation",
+          "a32t1.zone.B.experience",
+          "a32t1.zone.B.lightfood",
+          "a32t1.zone.B.nature_nook",
+          "a32t1.zone.B.retail",
+          "a32t1.zone.B.welcome"
+        ]
+      },
+      {
+        "id": "zone_area_total",
+        "name": "zone 面积合计",
+        "value": 146.004,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area",
+        "inputs": [
+          "a32t1.zone.B.circulation",
+          "a32t1.zone.B.experience",
+          "a32t1.zone.B.lightfood",
+          "a32t1.zone.B.nature_nook",
+          "a32t1.zone.B.retail",
+          "a32t1.zone.B.welcome"
+        ]
+      },
+      {
+        "id": "space_utilization_pct",
+        "name": "空间利用率",
+        "value": 100,
+        "unit": "%",
+        "status": "PASS",
+        "formula": "(Σ zone area / Σ space area) ×100; zones are non-overlapping if zone_non_overlap PASS",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "program_area.circulation",
+        "name": "功能面积 circulation",
+        "value": 28.566,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a32t1.zone.B.circulation"
+        ]
+      },
+      {
+        "id": "program_area.experience",
+        "name": "功能面积 experience",
+        "value": 27.38,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a32t1.zone.B.experience"
+        ]
+      },
+      {
+        "id": "program_area.lightfood",
+        "name": "功能面积 lightfood",
+        "value": 37,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a32t1.zone.B.lightfood"
+        ]
+      },
+      {
+        "id": "program_area.nature_nook",
+        "name": "功能面积 nature_nook",
+        "value": 21.719,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a32t1.zone.B.nature_nook"
+        ]
+      },
+      {
+        "id": "program_area.retail",
+        "name": "功能面积 retail",
+        "value": 18.5,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a32t1.zone.B.retail"
+        ]
+      },
+      {
+        "id": "program_area.welcome",
+        "name": "功能面积 welcome",
+        "value": 12.839,
+        "unit": "m²",
+        "status": "PASS",
+        "formula": "Σ zone rect area where implements -> programKey",
+        "inputs": [
+          "a32t1.zone.B.welcome"
+        ]
+      },
+      {
+        "id": "prop_count",
+        "name": "B1 1F 陈设数量",
+        "value": 44,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "props linked by space contains",
+        "inputs": [
+          "vena.space.B1.0.0",
+          "vena.space.B1.0.1",
+          "vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "prop_boundary_fail_count",
+        "name": "陈设越界数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "AABB inside containing space",
+        "inputs": [
+          "a32t1.prop.B.001",
+          "a32t1.prop.B.002",
+          "a32t1.prop.B.003",
+          "a32t1.prop.B.004",
+          "a32t1.prop.B.005",
+          "a32t1.prop.B.006",
+          "a32t1.prop.B.007",
+          "a32t1.prop.B.008",
+          "a32t1.prop.B.009",
+          "a32t1.prop.B.010",
+          "a32t1.prop.B.011",
+          "a32t1.prop.B.012",
+          "a32t1.prop.B.013",
+          "a32t1.prop.B.014",
+          "a32t1.prop.B.015",
+          "a32t1.prop.B.016",
+          "a32t1.prop.B.017",
+          "a32t1.prop.B.018",
+          "a32t1.prop.B.019",
+          "a32t1.prop.B.020",
+          "a32t1.prop.B.021",
+          "a32t1.prop.B.022",
+          "a32t1.prop.B.023",
+          "a32t1.prop.B.024",
+          "a32t1.prop.B.025",
+          "a32t1.prop.B.026",
+          "a32t1.prop.B.027",
+          "a32t1.prop.B.028",
+          "a32t1.prop.B.029",
+          "a32t1.prop.B.030",
+          "a32t1.prop.B.031",
+          "a32t1.prop.B.032",
+          "a32t1.prop.B.033",
+          "a32t1.prop.B.034",
+          "a32t1.prop.B.035",
+          "a32t1.prop.B.036",
+          "a32t1.prop.B.037",
+          "a32t1.prop.B.038",
+          "a32t1.prop.B.039",
+          "a32t1.prop.B.040",
+          "a32t1.prop.B.041",
+          "a32t1.prop.B.042",
+          "a32t1.prop.B.043",
+          "a32t1.prop.B.044"
+        ]
+      },
+      {
+        "id": "prop_missing_footprint_count",
+        "name": "缺尺寸陈设数",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "propSizes + transform",
+        "inputs": []
+      },
+      {
+        "id": "prop_overlap_count",
+        "name": "未授权陈设重叠数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "AABB overlap > 0.02 m², excluding allowed adjacency",
+        "inputs": [
+          "a32t1.prop.B.001",
+          "a32t1.prop.B.002",
+          "a32t1.prop.B.003",
+          "a32t1.prop.B.004",
+          "a32t1.prop.B.005",
+          "a32t1.prop.B.006",
+          "a32t1.prop.B.007",
+          "a32t1.prop.B.008",
+          "a32t1.prop.B.009",
+          "a32t1.prop.B.010",
+          "a32t1.prop.B.011",
+          "a32t1.prop.B.012",
+          "a32t1.prop.B.013",
+          "a32t1.prop.B.014",
+          "a32t1.prop.B.015",
+          "a32t1.prop.B.016",
+          "a32t1.prop.B.017",
+          "a32t1.prop.B.018",
+          "a32t1.prop.B.019",
+          "a32t1.prop.B.020",
+          "a32t1.prop.B.021",
+          "a32t1.prop.B.022",
+          "a32t1.prop.B.023",
+          "a32t1.prop.B.024",
+          "a32t1.prop.B.025",
+          "a32t1.prop.B.026",
+          "a32t1.prop.B.027",
+          "a32t1.prop.B.028",
+          "a32t1.prop.B.029",
+          "a32t1.prop.B.030",
+          "a32t1.prop.B.031",
+          "a32t1.prop.B.032",
+          "a32t1.prop.B.033",
+          "a32t1.prop.B.034",
+          "a32t1.prop.B.035",
+          "a32t1.prop.B.036",
+          "a32t1.prop.B.037",
+          "a32t1.prop.B.038",
+          "a32t1.prop.B.039",
+          "a32t1.prop.B.040",
+          "a32t1.prop.B.041",
+          "a32t1.prop.B.042",
+          "a32t1.prop.B.043",
+          "a32t1.prop.B.044"
+        ]
+      },
+      {
+        "id": "prop_allowed_adjacent_overlap_count",
+        "name": "允许的邻接重叠数量",
+        "value": 0,
+        "unit": "count",
+        "status": "PASS",
+        "formula": "allowedAdjacentPairs from legacy rules",
+        "inputs": [
+          "a32t1.prop.B.001",
+          "a32t1.prop.B.002",
+          "a32t1.prop.B.003",
+          "a32t1.prop.B.004",
+          "a32t1.prop.B.005",
+          "a32t1.prop.B.006",
+          "a32t1.prop.B.007",
+          "a32t1.prop.B.008",
+          "a32t1.prop.B.009",
+          "a32t1.prop.B.010",
+          "a32t1.prop.B.011",
+          "a32t1.prop.B.012",
+          "a32t1.prop.B.013",
+          "a32t1.prop.B.014",
+          "a32t1.prop.B.015",
+          "a32t1.prop.B.016",
+          "a32t1.prop.B.017",
+          "a32t1.prop.B.018",
+          "a32t1.prop.B.019",
+          "a32t1.prop.B.020",
+          "a32t1.prop.B.021",
+          "a32t1.prop.B.022",
+          "a32t1.prop.B.023",
+          "a32t1.prop.B.024",
+          "a32t1.prop.B.025",
+          "a32t1.prop.B.026",
+          "a32t1.prop.B.027",
+          "a32t1.prop.B.028",
+          "a32t1.prop.B.029",
+          "a32t1.prop.B.030",
+          "a32t1.prop.B.031",
+          "a32t1.prop.B.032",
+          "a32t1.prop.B.033",
+          "a32t1.prop.B.034",
+          "a32t1.prop.B.035",
+          "a32t1.prop.B.036",
+          "a32t1.prop.B.037",
+          "a32t1.prop.B.038",
+          "a32t1.prop.B.039",
+          "a32t1.prop.B.040",
+          "a32t1.prop.B.041",
+          "a32t1.prop.B.042",
+          "a32t1.prop.B.043",
+          "a32t1.prop.B.044"
+        ]
+      },
+      {
+        "id": "entrance_clearance_status",
+        "name": "入口净空状态",
+        "value": "ASSUMPTION_BASED",
+        "unit": "",
+        "status": "ASSUMPTION_BASED",
+        "formula": "no floor prop intersects door-side 1m rect; swing assumption",
+        "inputs": [
+          "vena.opening.0067"
+        ]
+      },
+      {
+        "id": "circulation_route_passage_width_m",
+        "name": "主要路线通道净宽（不含内部门洞宽）",
+        "value": {
+          "experience": 2,
+          "lightfood": 2.263,
+          "retail": 2.497
+        },
+        "unit": "m",
+        "status": "NOT_VERIFIED",
+        "formula": "with-door routes: open-connection diagnostic (interior boundaries open, door width excluded); no-door routes: grid clearance with real walls",
+        "inputs": [
+          "a32t1.zone.B.experience",
+          "a32t1.zone.B.lightfood",
+          "a32t1.zone.B.retail"
+        ]
+      },
+      {
+        "id": "circulation_route_door_width_m",
+        "name": "主要路线内部门洞净宽（数据字段）",
+        "value": {
+          "experience": null,
+          "lightfood": 0.9,
+          "retail": null
+        },
+        "unit": "m",
+        "status": "NOT_VERIFIED",
+        "formula": "min room.attrs.门洞.宽_m for doors on route; door positions are viewer.roomDoorSpec assumption (NOT_VERIFIED). null means no interior door on route",
+        "inputs": [
+          "assumed-door.vena.space.B1.0.0",
+          "assumed-door.vena.space.B1.0.2"
+        ]
+      },
+      {
+        "id": "circulation_route_combined_width_under_door_assumption_m",
+        "name": "若假设门位成立的合并瓶颈",
+        "value": {
+          "experience": 2,
+          "lightfood": 0.9,
+          "retail": 2.497
+        },
+        "unit": "m",
+        "status": "NOT_VERIFIED",
+        "formula": "min(passage_clear_width_m, door_clear_width_m) for door routes; no-door routes use passage; conditional only",
+        "inputs": [
+          "a32t1.zone.B.experience",
+          "a32t1.zone.B.lightfood",
+          "a32t1.zone.B.retail"
+        ]
+      },
+      {
+        "id": "capacity_indicators_provisional",
+        "name": "容量指标（假设计数）",
+        "value": {
+          "experience_workstations": 8,
+          "lightfood_seats": 16,
+          "retail_display_m": 8.2,
+          "welcome_seats": 4
+        },
+        "unit": "mixed",
+        "status": "ASSUMPTION_BASED",
+        "formula": "seat weights {椅子/吧椅/扶手椅/凳子:1, 长椅/沙发:2}; display width 展示柜/书架; targets are A3 Assessment proposals, unconfirmed",
+        "inputs": [
+          "a32t1.zone.B.circulation",
+          "a32t1.zone.B.experience",
+          "a32t1.zone.B.lightfood",
+          "a32t1.zone.B.nature_nook",
+          "a32t1.zone.B.retail",
+          "a32t1.zone.B.welcome"
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 11,
+      "FAIL": 0,
+      "NOT_VERIFIED": 2,
+      "ASSUMPTION_BASED": 7,
+      "total": 20,
+      "verified_pass_rate": 1,
+      "note": "pass rate counts only PASS+FAIL; NOT_VERIFIED/ASSUMPTION_BASED are excluded"
+    },
+    "blockingFailures": [],
+    "assumptions": [
+      {
+        "id": "T1-A1",
+        "statement": "A3-2-T1 blind test: all numeric/business values are PROPOSED_TEST_ASSUMPTION; no field measurement; budget B not supplied."
+      }
+    ],
+    "requirementConfirmation": {
+      "humanConfirmed": false,
+      "allProgramsHumanConfirmed": false,
+      "requirementStatus": "PROPOSED_TEST_ASSUMPTION",
+      "source": "A3-1S provisional plan; capacity minima from A3 Assessment AC-07; area targets authored in A3-1S; all unconfirmed",
+      "note": "proposed numbers are not formal requirements; deterministic counts are separate from business acceptance"
+    }
+  }
+}

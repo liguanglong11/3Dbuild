@@ -1,0 +1,150 @@
+{
+  "schema": "a3-2-t1-baseline-manifest/1",
+  "frozen_at": "2026-12-20T17:13:41.935Z",
+  "phase": "baseline v1.1 before any tool upgrade",
+  "base_commit": "30e220f85d3c03cf768ddb9694a8fb6af62cf8be",
+  "blind": {
+    "designer": "subagent blind-designer (clean context, restricted inputs)",
+    "blind_design_sha256": "52161dfc5510d7f07474ba5a3a7163543d0bb2bd19f0464ff0bf62f6c578bc9f",
+    "cost_addendum": "baseline v1.1 cost-only correction before upgrade"
+  },
+  "baseline_state_revisions": {
+    "A": "rev_af22ddb111b7d3d532ed787c3419496c9cb72df1eec6a270cd31d75b821dfd0d",
+    "B": "rev_fa750463d17da9ee36afdb210b3b159a98cd5481ea4c0e2a44acf0038142de6f",
+    "A-v2": "rev_b29a7a9a5fe7fcedf4892d3e640a5df9ed5a99ef92691aa44b4a91f5ce1c0c9a"
+  },
+  "score": 75,
+  "gate": "design capability NOT PASSED; iteration_trace below min and total<85",
+  "files": [
+    {
+      "path": "mbp/examples/a3-2-t1/harness.mjs",
+      "bytes": 9672,
+      "sha256": "b5676f74c112fb66b3541c5681daa48c5e0c59af7d533d4a11cad8c0987fe193"
+    },
+    {
+      "path": "mbp/examples/a3-2-t1/render.mjs",
+      "bytes": 5979,
+      "sha256": "5fbb82327d2a235ac5ad99d1bca5d8177cafa3aadcbb86cce8904d710e020fec"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/blind_protocol.md",
+      "bytes": 2054,
+      "sha256": "8ef630fb25dcba89507f646f6e40e6007dbe2e1197ea136146db05596113b6d7"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/FREEZE.md",
+      "bytes": 408,
+      "sha256": "24beb75683abe379ee321f6827ce5ac8c6e00f11b29592a57e2babd2772013a6"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/README.md",
+      "bytes": 2396,
+      "sha256": "7676418ba2e98c85b3af9d267e25575cf9ad0740312ce0f9899a2ec9d0f0cf48"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/baseline_scorecard.json",
+      "bytes": 4150,
+      "sha256": "fadf0d234618ea3b6e54c2d75705af44a903adf0aae77fc0dc59106a22be086a"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_cost_addendum.json",
+      "bytes": 9139,
+      "sha256": "0dc92b09451bce7e819c2adb8327a6a868231ea67122feccedb60b1773e94d76"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/blind_design.json",
+      "bytes": 51933,
+      "sha256": "52161dfc5510d7f07474ba5a3a7163543d0bb2bd19f0464ff0bf62f6c578bc9f"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A-v2.json",
+      "bytes": 87493,
+      "sha256": "e0741ae048802cfcc0ac546a68fc9327eb7cb4fd8f36e943794fffb82eb20477"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-A.json",
+      "bytes": 86118,
+      "sha256": "56b40e01ef2f5aa6f7c259ff60514a06a5b58a152c76503ebcd671d8f5bd47f0"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/evaluation-B.json",
+      "bytes": 88684,
+      "sha256": "72651d974615a48efc286e496c33713bf069db05b1e7cf1e411743f6cb2dee56"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A-v2.json",
+      "bytes": 51037,
+      "sha256": "67fd6ed613c18d5aff3eb572e9450e66c05f8037e66894941efe14e7081f3509"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-A.json",
+      "bytes": 48965,
+      "sha256": "73a31d680c8f1ed4c271882abd42c937e4235981ce5c795791e2d5e9c0504b13"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/ops-B.json",
+      "bytes": 57478,
+      "sha256": "53c085c019b903e5d3932410c00830d820835f9f16c2955ab67981cd530b3b86"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/state-A-v2.json",
+      "bytes": 882354,
+      "sha256": "ce02b75bd2a39d629e19c5eeed7bbec7eb031efa4343a90baef08be2df468293"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/state-A.json",
+      "bytes": 880924,
+      "sha256": "c912a46aa02bda3ca58862b0a2d674e3b8a6c7df22e212105dcae3b6aeabd7af"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/evaluated/state-B.json",
+      "bytes": 886142,
+      "sha256": "e0f1ecdec7bee982b78c79fdbac719c42993bd78a1372440cdac60eb2094ed3c"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/index.html",
+      "bytes": 429,
+      "sha256": "9e6ddd279b8d391872a01c4c958ff1d72ed80fca2d96afe495c82c8d9ac7fa3a"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A-v2.html",
+      "bytes": 18212,
+      "sha256": "078000e41c789e4bfb159fdfbaf551d62b5f996d0ba26881e6ef0b277f824bc9"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-A.html",
+      "bytes": 17674,
+      "sha256": "830b6f05cd9e205b42a2ca8e4f39a4047bdf2f244796b4d44adb854d0c994728"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/preview/plan-B.html",
+      "bytes": 20179,
+      "sha256": "df5a5776a4d818e502f13d58d23b27381560997aa185f91ff05f46fd4091fccf"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/evidence/baseline/rubric.json",
+      "bytes": 1368,
+      "sha256": "c5d9b6962a7036b6f54861aa1357db40b628073f3174fb673aef98704d8787eb"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/SHA256SUMS.txt",
+      "bytes": 250,
+      "sha256": "89c536f9023bfe14ee0360e85037820d547e052f55b0999efd0de8f160406b1e"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/blind_brief.md",
+      "bytes": 5999,
+      "sha256": "f4b7c607750d3b0754548ec5ff4679c279b2d857c7a48728fa922bd63efb5757"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/building-facts.json",
+      "bytes": 22309,
+      "sha256": "d11391566c8fdd2467c3b98e848b0ff291842928978aae75b486579478e6c224"
+    },
+    {
+      "path": "交接包/docs/A3-2-T1_2026-12-21/inputs/unit-prices.json",
+      "bytes": 1033,
+      "sha256": "e096d309ed7e6fdeeddad664cc265eda2b7d649d0b7af79a7efea2451127b51f"
+    }
+  ]
+}

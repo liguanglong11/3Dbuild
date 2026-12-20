@@ -1,0 +1,1629 @@
+{
+  "schema": "a3-2-t1-blind-plan/1",
+  "blind": true,
+  "requirements": [
+    {
+      "id": "T1-R01",
+      "text": "本 brief 是 A3-2-T1 独立盲测测试 brief；主题、容量目标、面积参考区间等经营数值均为 PROPOSED_TEST_ASSUMPTION，不是 Human 已确认需求。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R02",
+      "text": "可用面积按输入矩形合计 146.004 m²（房间1 58.719、走廊 28.566、房间2 58.719）；来源为旧规格 width×depth 的照片推定，不是现场测量。",
+      "status": "SOURCE_VERIFIED",
+      "source": "building-facts"
+    },
+    {
+      "id": "T1-R03",
+      "text": "不可改墙、门洞、柱梁、楼板或外墙；不新增窗/夹层；只可调整可移动家具、软装、可移动展陈和导视。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R04",
+      "text": "入口为南立面玻璃双扇门 opening.0067：洞口宽 1.8m、高 2.2m；投影 x∈[-32.6771,-30.8771]，投影中心 x=-31.7771、y=56.417；位于 vena.space.B1.0.0。",
+      "status": "SOURCE_VERIFIED",
+      "source": "building-facts"
+    },
+    {
+      "id": "T1-R05",
+      "text": "入口门扇开启方向 doorSwing=UNKNOWN，五金与实际净开启方式未知；方案按最保守矩形控制入口净空。",
+      "status": "UNKNOWN",
+      "source": "building-facts"
+    },
+    {
+      "id": "T1-R06",
+      "text": "各房间 attrs.门洞 标注 0.9×2.05m（all rooms）；这是属性文字，无门位、数量、门扇方向；旧 viewer 门位启发式是 ASSUMPTION_BASED，不是测量，本方案不采用。",
+      "status": "SOURCE_VERIFIED",
+      "source": "building-facts"
+    },
+    {
+      "id": "T1-R07",
+      "text": "内部门洞实际位置/数量/开启方向，墙/柱/梁/楼板/MEP/净高、现场实测尺寸、旧家具实物状态：UNKNOWN/NOT_VERIFIED，不得编造现场结构或实测。",
+      "status": "UNKNOWN",
+      "source": "building-facts"
+    },
+    {
+      "id": "T1-R08",
+      "text": "入口到 experience/lightfood/retail 的指定主路线（包括路线经过的内部门洞）净宽至少 1.2m；不自动要求所有房间门都 1.2m。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R09",
+      "text": "入口门洞前 1.0m 内不得放家具；本方案保守按室内边线起 x∈[-32.6771,-30.8771]、y∈[56.72,57.72] 的 1.8×1.0m 矩形留空（比从洞口中心 56.417 起算更深），门开向未知。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R10",
+      "text": "容量测试目标：experience ≥8 workstations（每把体验区椅子=1）、lightfood ≥12 seats、retail ≥8m display frontage（展示柜/书架宽度和）、welcome ≥4 waiting seats（长椅=2，其他坐具=1）。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R11",
+      "text": "面积参考（非硬性）：experience 34–60、lightfood 25–40、retail 12–30、welcome 10–25、circulation 28–29 m²；偏离须明确说明取舍。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R12",
+      "text": "风格方向：温润雨林、浅色木、绿植与自然材料；不高饱和游乐场。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R13",
+      "text": "预算 B 未提供，预算符合性 UNKNOWN（不可判断）。",
+      "status": "UNKNOWN",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R14",
+      "text": "只可给家具/软装的范围估算，注明来源与未包含项；不得当作报价、实测造价或已确认预算。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R15",
+      "text": "旧39件陈设仅是照片推定记录、记录级候选，不是实物清点，不能声称已确认实物。",
+      "status": "NOT_VERIFIED",
+      "source": "building-facts"
+    },
+    {
+      "id": "T1-R16",
+      "text": "Props type 必须是 catalog.propSizes 中存在的类型；position 为 [x,y,z] 且 z=0.45；rotationDeg 限 0/90/180/270；数值单位 m、site-local 坐标。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R17",
+      "text": "几何约定（agent-assumption）：prop position 为落地足印平面中心；rotation 0/180 时足印=宽×深，90/270 时=深×宽；朝向语义 0=朝南(−y)、90=朝东(+x)、180=朝北(+y)、270=朝西(−x)，由旧记录朝向习惯推定，不是图纸定义。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "agent-assumption"
+    },
+    {
+      "id": "T1-R18",
+      "text": "Zone 是开放的功能概念边界，不是新增墙/门/隔断；家具可移动，不构成建筑改造。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "agent-assumption"
+    },
+    {
+      "id": "T1-R19",
+      "text": "计数约定（agent-assumption）：experience 只计 experience zone 内类型“椅子”；lightfood 只计 lightfood zone 内“椅子”+“吧椅”；welcome 长椅=2、其他坐具=1；retail frontage 只计 retail zone 内“展示柜”+“书架”的宽度和。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "agent-assumption"
+    },
+    {
+      "id": "T1-R20",
+      "text": "输出为合法 JSON，schema=a3-2-t1-blind-plan/1、blind=true；含两个完整 options 与一个 iteration（修改后完整方案）。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    },
+    {
+      "id": "T1-R21",
+      "text": "独立盲测限制：只读 inputs/brief.md 与 inputs/building-facts.json，不读其他目录、不搜索网络。",
+      "status": "PROPOSED_TEST_ASSUMPTION",
+      "source": "brief"
+    }
+  ],
+  "options": [
+    {
+      "key": "A",
+      "title": "A｜溪畔雨林客厅 · 南厅轻食文创 + 北厅整间手作工坊",
+      "concept": "以南厅（Room1）作为入口即达的雨林客厅：西段轻食、中段文创零售、东段迎宾；北厅（Room2）整间作为安静的雨林手作工坊；中央走廊全留空。浅色木家具、花坛与自然材料书架形成温润雨林；不设高饱和游乐设施。",
+      "zones": [
+        {
+          "key": "experience",
+          "label": "雨林手作工坊（北厅全室）",
+          "spaceId": "vena.space.B1.0.2",
+          "x_m": -46.2,
+          "y_m": 62.22,
+          "width_m": 15.87,
+          "depth_m": 3.7
+        },
+        {
+          "key": "circulation",
+          "label": "中央走廊（全程留空）",
+          "spaceId": "vena.space.B1.0.1",
+          "x_m": -46.2,
+          "y_m": 60.42,
+          "width_m": 15.87,
+          "depth_m": 1.8
+        },
+        {
+          "key": "lightfood",
+          "label": "南厅·雨林轻食（西段）",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -46.2,
+          "y_m": 56.72,
+          "width_m": 6.9,
+          "depth_m": 3.7
+        },
+        {
+          "key": "retail",
+          "label": "南厅·自然好物零售（中段）",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -39.3,
+          "y_m": 56.72,
+          "width_m": 5.5,
+          "depth_m": 3.7
+        },
+        {
+          "key": "welcome",
+          "label": "南厅·入口迎宾/等候（东段）",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -33.8,
+          "y_m": 56.72,
+          "width_m": 3.47,
+          "depth_m": 3.7
+        }
+      ],
+      "props": [
+        {
+          "name": "轻食吧台（接待台代用）",
+          "type": "接待台",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.86,
+            58.6,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "吧椅01",
+          "type": "吧椅",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.33,
+            57.55,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "吧椅02",
+          "type": "吧椅",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.33,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "吧椅03",
+          "type": "吧椅",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.33,
+            58.95,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "吧椅04",
+          "type": "吧椅",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.33,
+            59.65,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食桌01",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -43.7,
+            57.78,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食椅01",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.32,
+            57,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食椅02",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -43.08,
+            57,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食椅03",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.32,
+            58.56,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食椅04",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -43.08,
+            58.56,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食桌02",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.9,
+            57.78,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食椅05",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.52,
+            57,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食椅06",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.28,
+            57,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "轻食椅07",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.52,
+            58.56,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食椅08",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.28,
+            58.56,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "文创展示柜01",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -38.6,
+            56.931,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "文创展示柜02",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -37.2,
+            56.931,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "自然读物书架01",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -35.6,
+            56.88,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "岛台书架01",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -38,
+            58.3,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "岛台书架02",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -36.2,
+            58.3,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "迎宾长椅01",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -32.9,
+            60.1625,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "迎宾长椅02",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -31.2,
+            60.1625,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "迎宾信息台（橱柜代用）",
+          "type": "橱柜",
+          "zoneKey": "welcome",
+          "position": [
+            -30.6,
+            58.92,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "手作长桌01",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -43.7,
+            64.8,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "手作长桌02",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -40.4,
+            64.8,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验椅01",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -44.32,
+            64.02,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "体验椅02",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -43.08,
+            64.02,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "体验椅03",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -44.32,
+            65.58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验椅04",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -43.08,
+            65.58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验椅05",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -41.02,
+            64.02,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "体验椅06",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.78,
+            64.02,
+            0.45
+          ],
+          "rotationDeg": 180
+        },
+        {
+          "name": "体验椅07",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -41.02,
+            65.58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "体验椅08",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.78,
+            65.58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "感官花坛",
+          "type": "花坛",
+          "zoneKey": "experience",
+          "position": [
+            -35,
+            64.87,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "自然材料书架",
+          "type": "书架",
+          "zoneKey": "experience",
+          "position": [
+            -32.7,
+            65.76,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "作品展示柜",
+          "type": "展示柜",
+          "zoneKey": "experience",
+          "position": [
+            -31.03,
+            65.709,
+            0.45
+          ],
+          "rotationDeg": 0
+        }
+      ],
+      "notes": "【概念】南厅（Room1）为入口即达的雨林客厅：西段轻食、中段文创零售、东段迎宾；北厅（Room2）整间为雨林手作工坊；中央走廊只作通行且全留空。所有布置为 catalog 内的可移动家具/软装，不改墙、门洞、柱梁、楼板、外墙或机电。\n【面积，m²】lightfood 6.9×3.7=25.530；retail 5.5×3.7=20.350；welcome 3.47×3.7=12.839；circulation 15.87×1.8=28.566；experience 15.87×3.7=58.719；合计146.004（与输入3个space合计一致）。取舍：experience接近参考上限58.719/34–60；lightfood踩参考下限25.53/25–40；retail 20.35、welcome 12.839、circulation 28.566均在参考区间。参考区间是 PROPOSED_TEST_ASSUMPTION，不是确认需求。\n【容量】experience 8＝体验区“椅子”8把（两桌各4把，每把椅子=1工位）；lightfood 12＝椅子8+吧椅4；retail 8.2m＝零售区内展示柜2×1.4+书架(墙边1+岛台2)×1.8（不含experience内书架/展示柜）；welcome 4＝长椅2×2。\n【入口净空与主路线】入口前1m保守按 x∈[-32.6771,-30.8771]、y∈[56.72,57.72] 的1.8×1.0m 矩形留空（自室内边线起算；比自洞口中心56.417起算的1.0m更深、更保守），本方案无prop落入。Room1内，自入口净空可向北至约y=59.2，再向西经welcome（北侧长椅底边59.905）和retail 岛台北侧（y 58.46–60.42，净1.96m）到达 lightfood 北侧桌道（y 58.79–60.42，净1.63m）。retail 南墙展示柜前沿与岛台间另有1.00–1.10m次要浏览道（非主路线）。上述为平面几何自检（另以0.05m栅格、0.6m半径复核），不是现场测量。至 experience 必须经过走廊和未知内部门洞：输入只给房间门洞属性0.9×2.05m、无门位/数量/方向，无法证明存在≥1.2m内部门洞；因此入口→experience 指定主路线 NV（按0.9m属性有不足风险，不能声称PASS）。Room2 内已留南侧 y 62.22–63.79 的1.57m通长净带（全部家具在y≥63.79），若南墙有未知门可接驳，但门位/门扇未知，仍NV。走廊全部留空，不借未核实门位作PASS声明。\n【几何自检】PASS（脚本复算，仅JSON平面概念几何）：5个zone均在对应space内并无缝铺满146.004，zone两两零重叠；36件prop全部为catalog.propSizes内类型、rotationDeg∈{0,90,180,270}、z=0.45；prop足印均在所属zone与其space内；prop两两重叠面积为0（如椅桌相贴、书架并排处为0面积边邻，不是重叠）；入口1m净空矩形内prop面积=0。未验证现场安装缝、可开启门扇、人体工学与规范。\n【假设】position=落地足印平面中心；rotation 0/180时足印=宽×深，90/270时=深×宽；朝向语义按旧记录习惯推定0=朝南(−y)、90=朝东(+x)、180=朝北(+y)、270=朝西(−x)，图纸未定义，属agent-assumption。Zone为开放的功能概念边界，不是新增墙/门/隔断；所有家具可移动。受净高/墙构造未知所限，未布置吊灯、壁挂或窗帘。\n【未验证/未完成】内部门洞位置/数量/宽度/开启方向；现场实测尺寸、墙柱梁板、MEP、净高、现状旧家具实物状态；采光/空调/消防/无障碍/疏散/报审；预算上限与真实价格；人体工学净距。以上UNKNOWN/NOT_VERIFIED，不能据此声称法规合规或可施工。\n【数量与成本范围】数量（共36件）：桌子4、椅子16、吧椅4、接待台1、长椅2、橱柜1、展示柜3、书架4、花坛1。家具/软装有形件概念范围约 RMB 51,900–116,200（未税、未运输、未安装）。单价带（元/件，agent-assumption，仅经验区间、未联网核价）：桌子2,500–5,000；椅子500–1,200；吧椅600–1,500；接待台4,000–8,000；长椅1,500–3,500；橱柜1,500–3,000；展示柜4,000–9,000；书架2,000–4,500；花坛3,000–8,000。来源=agent-assumption（普通商业家具公开零售价带的经验区间；无供应商报价）；不是报价、不是实测造价。未包含：照明灯具、布艺窗帘/地毯/软包、导视制作、专业种植土/灌溉/养护、强弱电改造、消防、运输安装税、设计费、施工与审批等。预算B未提供，预算符合性UNKNOWN。"
+    },
+    {
+      "key": "B",
+      "title": "B｜入口探索工坊 × 共享长桌 · 先手作后茶歇",
+      "concept": "把亲子工坊放在入口所在的南厅西段，进来即可开始探索；中段是自然好物零售，东端迎宾；轻食移到北厅西段的共享长桌，北厅东侧留作不计入强制容量的雨林感官小院/亲子阅读角。以短边就座的“探索岛”和沿墙材料图书馆营造工作坊感，与 A 的南厅前场/北厅整间工坊分区不同。",
+      "zones": [
+        {
+          "key": "experience",
+          "label": "南厅·入口探索工坊（西段）",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -46.2,
+          "y_m": 56.72,
+          "width_m": 7.4,
+          "depth_m": 3.7
+        },
+        {
+          "key": "retail",
+          "label": "南厅·自然好物零售（中段）",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -38.8,
+          "y_m": 56.72,
+          "width_m": 5,
+          "depth_m": 3.7
+        },
+        {
+          "key": "welcome",
+          "label": "南厅·入口迎宾/等候（东段）",
+          "spaceId": "vena.space.B1.0.0",
+          "x_m": -33.8,
+          "y_m": 56.72,
+          "width_m": 3.47,
+          "depth_m": 3.7
+        },
+        {
+          "key": "circulation",
+          "label": "中央走廊（全程留空）",
+          "spaceId": "vena.space.B1.0.1",
+          "x_m": -46.2,
+          "y_m": 60.42,
+          "width_m": 15.87,
+          "depth_m": 1.8
+        },
+        {
+          "key": "lightfood",
+          "label": "北厅·雨林共享长桌轻食（西段）",
+          "spaceId": "vena.space.B1.0.2",
+          "x_m": -46.2,
+          "y_m": 62.22,
+          "width_m": 10,
+          "depth_m": 3.7
+        },
+        {
+          "key": "nature_nook",
+          "label": "北厅·雨林感官小院/亲子阅读角（东段，不计强制容量）",
+          "spaceId": "vena.space.B1.0.2",
+          "x_m": -36.2,
+          "y_m": 62.22,
+          "width_m": 5.87,
+          "depth_m": 3.7
+        }
+      ],
+      "props": [
+        {
+          "name": "入口长椅01",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -32.4,
+            60.1625,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "入口长椅02（东墙）",
+          "type": "长椅",
+          "zoneKey": "welcome",
+          "position": [
+            -30.5875,
+            58.95,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "雨林手作桌01",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -44.3,
+            58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "雨林手作桌02",
+          "type": "桌子",
+          "zoneKey": "experience",
+          "position": [
+            -40.88,
+            58,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "手作椅01",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -45.73,
+            57.75,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "手作椅02",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -45.73,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "手作椅03",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -42.87,
+            57.75,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "手作椅04",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -42.87,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "手作椅05",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -42.31,
+            57.75,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "手作椅06",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -42.31,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "手作椅07",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.45,
+            57.75,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "手作椅08",
+          "type": "椅子",
+          "zoneKey": "experience",
+          "position": [
+            -39.45,
+            58.25,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "材料图书馆",
+          "type": "书架",
+          "zoneKey": "experience",
+          "position": [
+            -42,
+            60.26,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "南窗花箱01",
+          "type": "花箱",
+          "zoneKey": "experience",
+          "position": [
+            -44.7,
+            56.97,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "南窗花箱02",
+          "type": "花箱",
+          "zoneKey": "experience",
+          "position": [
+            -40.3,
+            56.97,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "自然标本展示柜01",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -38.1,
+            56.931,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "自然标本展示柜02",
+          "type": "展示柜",
+          "zoneKey": "retail",
+          "position": [
+            -36.7,
+            56.931,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "自然读物书架01",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -35.1,
+            56.88,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "岛台书架01",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -37.5,
+            58.2,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "岛台书架02",
+          "type": "书架",
+          "zoneKey": "retail",
+          "position": [
+            -35.7,
+            58.2,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "共享餐桌01",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.83,
+            64.7,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "共享餐桌02",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -42.41,
+            64.7,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "共享餐桌03",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -39.99,
+            64.7,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "共享餐桌04",
+          "type": "桌子",
+          "zoneKey": "lightfood",
+          "position": [
+            -37.57,
+            64.7,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "亲子感官花坛",
+          "type": "花坛",
+          "zoneKey": "nature_nook",
+          "position": [
+            -34.7,
+            64.75,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "亲子自然书架",
+          "type": "书架",
+          "zoneKey": "nature_nook",
+          "position": [
+            -32.2,
+            65.76,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "仙人掌盆栽01",
+          "type": "仙人掌盆栽",
+          "zoneKey": "nature_nook",
+          "position": [
+            -32.9,
+            63.65,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "仙人掌盆栽02",
+          "type": "仙人掌盆栽",
+          "zoneKey": "nature_nook",
+          "position": [
+            -31.2,
+            64.6,
+            0.45
+          ],
+          "rotationDeg": 0
+        },
+        {
+          "name": "轻食椅01",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.61,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅02",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -45.61,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅03",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.05,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅04",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -44.05,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅05",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -43.19,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅06",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -43.19,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅07",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.63,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅08",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -41.63,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅09",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.77,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅10",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -40.77,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅11",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -39.21,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅12",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -39.21,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅13",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -38.35,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅14",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -38.35,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 90
+        },
+        {
+          "name": "轻食椅15",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -36.79,
+            64.1,
+            0.45
+          ],
+          "rotationDeg": 270
+        },
+        {
+          "name": "轻食椅16",
+          "type": "椅子",
+          "zoneKey": "lightfood",
+          "position": [
+            -36.79,
+            65.3,
+            0.45
+          ],
+          "rotationDeg": 270
+        }
+      ],
+      "notes": "【概念】入口工坊+后厅共享长桌：把亲子手作工坊放在入口所在的Room1西段，进门即达；中段自然好物零售，东端迎宾；轻食移到Room2西段的共享长桌；Room2东侧为不计入强制容量的雨林感官小院/亲子阅读角。短边就座的“探索岛”+沿墙材料图书馆强化工作坊感，与A的南厅前场/北厅整间工坊分区形成对比。\n【面积，m²】experience 7.4×3.7=27.380；retail 5.0×3.7=18.500；welcome 3.47×3.7=12.839；circulation 15.87×1.8=28.566；lightfood 10.0×3.7=37.000；nature_nook 5.87×3.7=21.719；合计146.004。取舍：experience 27.38低于参考下限34（−6.62），是为了把工位放在入口旁、避免依赖内部门洞的主动压缩（不声称满足34）；lightfood 37.00、retail 18.50、welcome 12.839、circulation 28.566在参考区间；nature_nook 21.719是额外非必需区，不承担强制容量。参考区间同为PROPOSED_TEST_ASSUMPTION。\n【容量】experience 8＝体验区“椅子”8把（两桌短边各2把，合计8工位）；lightfood 16＝4张餐桌×4把椅子（≥12）；retail 8.2m＝展示柜2×1.4+墙边书架1×1.8+岛台书架2×1.8（都在零售区）；welcome 4＝长椅2×2；nature_nook不设坐具，不计数。\n【入口净空与主路线】入口前1m沿用A的保守矩形 x∈[-32.6771,-30.8771]、y∈[56.72,57.72]，无prop落入。Room1内：自入口净空北行至约y=59.2，再沿约y=58.55–59.90向西，过welcome（在入口净空与北侧长椅底边59.905之间；东墙长椅只占东侧，不影响该走廊）、retail岛台北侧（y 58.36–60.42，净2.06m）到experience北侧（桌/椅最北58.55与材料书架前沿60.10之间净1.55m）。retail南墙展示柜与岛台间为0.90–1.00m次要浏览道。另以0.05m栅格、0.6m半径复核Room1平面连通（仅几何自检，不是现场测量）。至lightfood必须经走廊和未知内部门洞（仅门洞属性0.9×2.05m、无门位）：入口→lightfood 指定主路线 NV，不能声称PASS。Room2南侧 y 62.22–63.47 的≥1.25m通长净带已留空（lightfood桌椅y≥63.50，nature_nook花坛y≥63.75、仙人掌盆栽01 y≥63.47，其余更高），供未知南墙门接驳，但门位/门扇未知，NV。走廊全留空。\n【几何自检】PASS（脚本复算，仅JSON平面概念几何）：6个zone均在对应space内并无缝铺满146.004，zone两两零重叠；44件prop全部为catalog.propSizes内类型、rotationDeg∈{0,90,180,270}、z=0.45；prop足印均在所属zone与space内；prop两两重叠面积=0（边邻为0面积接触）；入口1m净空矩形内prop=0。Room1内入口→welcome/retail/experience的1.2m连通性几何自检PASS（栅格/半径复核见上）；跨内部门洞路线NV。未验证现场安装缝、门扇、人体工学与规范。\n【假设】同A：position=落地足印中心；0/180=宽×深，90/270=深×宽；朝向语义0朝南、90朝东、180朝北、270朝西仅由旧记录推定；Zone是开放功能边界而非墙/门；未设需已知净高的吊挂/壁挂。餐桌朝北靠墙、桌长边沿y，短边坐人的布置为agent设计判断，不构成规范或人体工学验证。\n【未验证/未完成】同A（内部门洞位置/数量/方向、实测尺寸与结构/MEP/净高、旧家具实物、采光/消防/无障碍、预算、人体工学）；本方案experience面积低于参考下限34属明确取舍而非PASS。\n【数量与成本范围】数量（共44件）：桌子6、椅子24、长椅2、展示柜2、书架5、花坛1、花箱2、仙人掌盆栽2。家具/软装有形件概念范围约 RMB 52,900–118,900（未税、未运输、未安装）；单价带同A口径（agent-assumption，未联网核价），另花箱800–1,800/件、仙人掌盆栽150–500/件。来源=agent-assumption经验区间、无供应商报价，不是报价/实测造价；未包含项同A（照明、布艺窗帘/地毯/软包、导视制作、专业种植土/灌溉/养护、强弱电、消防、运输安装税、设计费、施工审批等）。预算B未提供，预算符合性UNKNOWN。"
+    }
+  ],
+  "iteration": {
+    "from": "A",
+    "to": "A-v2",
+    "request": "在 option A 或 B 中，把 experience 的工位增加 2 个（至 10 个），其他指标尽量不降低；如果这会使通道/边界/重叠不满足，请明确说明并给出可实现的最小改动。",
+    "options": [
+      {
+        "key": "A-v2",
+        "title": "A-v2｜溪畔雨林客厅 · 工位+2（10工位）",
+        "concept": "在 A 的基础上，仅在体验区两张大桌的北侧中点各加 1 把椅子，工位从 8 增至 10；不改分区、不加桌、不移动其他家具，其他指标不降低。",
+        "zones": [
+          {
+            "key": "experience",
+            "label": "雨林手作工坊（北厅全室）",
+            "spaceId": "vena.space.B1.0.2",
+            "x_m": -46.2,
+            "y_m": 62.22,
+            "width_m": 15.87,
+            "depth_m": 3.7
+          },
+          {
+            "key": "circulation",
+            "label": "中央走廊（全程留空）",
+            "spaceId": "vena.space.B1.0.1",
+            "x_m": -46.2,
+            "y_m": 60.42,
+            "width_m": 15.87,
+            "depth_m": 1.8
+          },
+          {
+            "key": "lightfood",
+            "label": "南厅·雨林轻食（西段）",
+            "spaceId": "vena.space.B1.0.0",
+            "x_m": -46.2,
+            "y_m": 56.72,
+            "width_m": 6.9,
+            "depth_m": 3.7
+          },
+          {
+            "key": "retail",
+            "label": "南厅·自然好物零售（中段）",
+            "spaceId": "vena.space.B1.0.0",
+            "x_m": -39.3,
+            "y_m": 56.72,
+            "width_m": 5.5,
+            "depth_m": 3.7
+          },
+          {
+            "key": "welcome",
+            "label": "南厅·入口迎宾/等候（东段）",
+            "spaceId": "vena.space.B1.0.0",
+            "x_m": -33.8,
+            "y_m": 56.72,
+            "width_m": 3.47,
+            "depth_m": 3.7
+          }
+        ],
+        "props": [
+          {
+            "name": "轻食吧台（接待台代用）",
+            "type": "接待台",
+            "zoneKey": "lightfood",
+            "position": [
+              -45.86,
+              58.6,
+              0.45
+            ],
+            "rotationDeg": 90
+          },
+          {
+            "name": "吧椅01",
+            "type": "吧椅",
+            "zoneKey": "lightfood",
+            "position": [
+              -45.33,
+              57.55,
+              0.45
+            ],
+            "rotationDeg": 270
+          },
+          {
+            "name": "吧椅02",
+            "type": "吧椅",
+            "zoneKey": "lightfood",
+            "position": [
+              -45.33,
+              58.25,
+              0.45
+            ],
+            "rotationDeg": 270
+          },
+          {
+            "name": "吧椅03",
+            "type": "吧椅",
+            "zoneKey": "lightfood",
+            "position": [
+              -45.33,
+              58.95,
+              0.45
+            ],
+            "rotationDeg": 270
+          },
+          {
+            "name": "吧椅04",
+            "type": "吧椅",
+            "zoneKey": "lightfood",
+            "position": [
+              -45.33,
+              59.65,
+              0.45
+            ],
+            "rotationDeg": 270
+          },
+          {
+            "name": "轻食桌01",
+            "type": "桌子",
+            "zoneKey": "lightfood",
+            "position": [
+              -43.7,
+              57.78,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "轻食椅01",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -44.32,
+              57,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "轻食椅02",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -43.08,
+              57,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "轻食椅03",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -44.32,
+              58.56,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "轻食椅04",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -43.08,
+              58.56,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "轻食桌02",
+            "type": "桌子",
+            "zoneKey": "lightfood",
+            "position": [
+              -40.9,
+              57.78,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "轻食椅05",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -41.52,
+              57,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "轻食椅06",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -40.28,
+              57,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "轻食椅07",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -41.52,
+              58.56,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "轻食椅08",
+            "type": "椅子",
+            "zoneKey": "lightfood",
+            "position": [
+              -40.28,
+              58.56,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "文创展示柜01",
+            "type": "展示柜",
+            "zoneKey": "retail",
+            "position": [
+              -38.6,
+              56.931,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "文创展示柜02",
+            "type": "展示柜",
+            "zoneKey": "retail",
+            "position": [
+              -37.2,
+              56.931,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "自然读物书架01",
+            "type": "书架",
+            "zoneKey": "retail",
+            "position": [
+              -35.6,
+              56.88,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "岛台书架01",
+            "type": "书架",
+            "zoneKey": "retail",
+            "position": [
+              -38,
+              58.3,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "岛台书架02",
+            "type": "书架",
+            "zoneKey": "retail",
+            "position": [
+              -36.2,
+              58.3,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "迎宾长椅01",
+            "type": "长椅",
+            "zoneKey": "welcome",
+            "position": [
+              -32.9,
+              60.1625,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "迎宾长椅02",
+            "type": "长椅",
+            "zoneKey": "welcome",
+            "position": [
+              -31.2,
+              60.1625,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "迎宾信息台（橱柜代用）",
+            "type": "橱柜",
+            "zoneKey": "welcome",
+            "position": [
+              -30.6,
+              58.92,
+              0.45
+            ],
+            "rotationDeg": 90
+          },
+          {
+            "name": "手作长桌01",
+            "type": "桌子",
+            "zoneKey": "experience",
+            "position": [
+              -43.7,
+              64.8,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "手作长桌02",
+            "type": "桌子",
+            "zoneKey": "experience",
+            "position": [
+              -40.4,
+              64.8,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "体验椅01",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -44.32,
+              64.02,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "体验椅02",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -43.08,
+              64.02,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "体验椅03",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -44.32,
+              65.58,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "体验椅04",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -43.08,
+              65.58,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "体验椅05",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -41.02,
+              64.02,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "体验椅06",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -39.78,
+              64.02,
+              0.45
+            ],
+            "rotationDeg": 180
+          },
+          {
+            "name": "体验椅07",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -41.02,
+              65.58,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "体验椅08",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -39.78,
+              65.58,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "感官花坛",
+            "type": "花坛",
+            "zoneKey": "experience",
+            "position": [
+              -35,
+              64.87,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "自然材料书架",
+            "type": "书架",
+            "zoneKey": "experience",
+            "position": [
+              -32.7,
+              65.76,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "作品展示柜",
+            "type": "展示柜",
+            "zoneKey": "experience",
+            "position": [
+              -31.03,
+              65.709,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "体验椅09",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -43.7,
+              65.58,
+              0.45
+            ],
+            "rotationDeg": 0
+          },
+          {
+            "name": "体验椅10",
+            "type": "椅子",
+            "zoneKey": "experience",
+            "position": [
+              -40.4,
+              65.58,
+              0.45
+            ],
+            "rotationDeg": 0
+          }
+        ]
+      }
+    ],
+    "diff_notes": [
+      "选择 option A 修改；option B 不改。A-v2 仅新增 2 把 catalog 类型“椅子”（体验椅09、体验椅10），位置 [-43.70,65.58,0.45] 与 [-40.40,65.58,0.45]，rotationDeg=0（朝南）。",
+      "experience 区椅子 8→10，工位 8→10；未加桌、未移桌/椅、未改 zone、未改其他区 props 或面积；lightfood 12 座、retail 8.2m、welcome 4 座、circulation 28.566m²、experience 58.719m² 均不变。",
+      "新增椅子分别位于原手作长桌北侧两把椅子中间：与左右邻椅间隙各 0.16m；北边缘 65.81 < 房间北边 65.92；全部在 experience zone 内；与桌沿为 0 面积相贴。",
+      "A-v2 共 38 件 props；成本在原 A 家具/软装有形件概念范围上 +RMB 1,000–2,400（2 把椅子按 500–1,200 元/把，agent-assumption）→约 RMB 52,900–118,600；其他成本口径、来源与未包含项同 A。",
+      "选择最小改动而非新增第 3 桌：原南侧 1.57m  aisle、桌椅区、入口净空、zone 边界及已可在 Room1 判断的 1.2m 主路线均不动；跨内部门洞到 Room2 experience 的路线仍 NOT_VERIFIED（门位、门扇、0.9m 门洞属性同 A），加椅不改变该状态，也不能声称通过。",
+      "新增后的 3 人/1 长边坐姿舒适性、手臂净距和现场安装缝未实测，属 NOT_VERIFIED。"
+    ],
+    "rechecked": {
+      "status": "自检（概念几何脚本复核）：PASS — zones 与 A 相同，全部在对应 space 内并铺满 146.004、互不重叠；A-v2 的 38 件 props 全部在所属 zone 内，catalog 类型与 rotation 合法，prop 两两重叠面积为 0；入口 1m 净空矩形未变（0 props）；experience 10 工位（10 把体验区椅子），lightfood 12 座、retail 8.2m、welcome 4 座均未降低；Room1 内入口→welcome/retail/lightfood 的 1.2m 主路线几何未变。NOT_VERIFIED — 入口→experience 经走廊和未知内部门洞段：门位/门扇未知且 room attrs 门洞仅 0.9×2.05m，不能声称 ≥1.2m；现场测量/结构/MEP/净高/预算等同样 NV。未发现新的 zone 边界、出界或非法重叠。",
+      "unverified": [
+        "内部门洞位置/数量/开启方向，及入口→experience 经内部门洞的 ≥1.2m 主路线通过性",
+        "现场实测尺寸、墙/柱/梁/板、MEP、净高、采光/空调/消防/无障碍与疏散",
+        "预算上限与真实价格/供货；成本范围仅为 agent-assumption 概念估算",
+        "新增 2 工位的实际坐姿、人体工学净距、安装缝与现场可实施性"
+      ]
+    }
+  }
+}

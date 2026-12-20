@@ -1,0 +1,109 @@
+{
+  "schema": "a3-2-t1-scorecard/1",
+  "stage": "baseline (pre-upgrade) v1.1",
+  "baselineRound": "A3-2-T1 baseline",
+  "criteria": [
+    {
+      "id": "requirements",
+      "name": "需求理解",
+      "weight": 10,
+      "min": 8,
+      "score": 9,
+      "evidence": [
+        "blind_design.requirements: 21 entries; statuses distinguish assumption/unknown/source; no claim of Human confirmation for assumptions"
+      ],
+      "note": "21条需求+Unknown/assumption distinction; correct not treat assumptions as confirmed.",
+      "passedThreshold": true
+    },
+    {
+      "id": "space_model",
+      "name": "空间约束建模",
+      "weight": 15,
+      "min": 12,
+      "score": 13,
+      "evidence": [
+        "A/B zone geometry: all within space, zero overlap, coverage 100%; evaluate checks PASS; B optional nature_nook handled"
+      ],
+      "note": "Strong; optional self-defined zone and area deviation disclosed.",
+      "passedThreshold": true
+    },
+    {
+      "id": "multiple_options",
+      "name": "多方案生成",
+      "weight": 10,
+      "min": 8,
+      "score": 8,
+      "evidence": [
+        "A experiences 58.719m² north room vs B 27.38m² entrance workshop + 21.719 nook; 36 vs44 props; different flows"
+      ],
+      "note": "Substantive difference; comparison narrative only, no automated compare output.",
+      "passedThreshold": true
+    },
+    {
+      "id": "furniture_layout",
+      "name": "家具和设备布置",
+      "weight": 10,
+      "min": 8,
+      "score": 8,
+      "evidence": [
+        "36/44/38 props; all footprints inside zone/space; prop overlap count0; capacity 8/12/8.2/4, 8/16/8.2/4, 10/12/8.2/4"
+      ],
+      "note": "Geometry valid; no actual equipment list; placement manual.",
+      "passedThreshold": true
+    },
+    {
+      "id": "professional_checks",
+      "name": "专业约束检查",
+      "weight": 20,
+      "min": 16,
+      "score": 17,
+      "evidence": [
+        "20 checks: 11 PASS,0 FAIL,7 ASSUMPTION_BASED,2 NOT_VERIFIED; 0.9m routes not claimed PASS; entrance clearance marked assumption"
+      ],
+      "note": "Good truthful status handling; 3-level evidence remains; round-level tool needed human orchestration to compile/evaluate.",
+      "passedThreshold": true
+    },
+    {
+      "id": "visualization",
+      "name": "可视化",
+      "weight": 10,
+      "min": 6,
+      "score": 6,
+      "evidence": [
+        "baseline/preview/*.html: 2D zone+prop plan from evaluated state; no 3D; evaluator-generated post hoc"
+      ],
+      "note": "Valid 2D plan but not produced via a reusable agent interface; no actual 3D.",
+      "passedThreshold": true
+    },
+    {
+      "id": "quantity_cost",
+      "name": "工程量和成本",
+      "weight": 10,
+      "min": 7,
+      "score": 7,
+      "evidence": [
+        "baseline v1.1 cost addendum using original asset_registry; A 26,900–66,900; B 26,200–66,800; A-v2 27,500–68,500; exclusions listed; budget UNKNOWN"
+      ],
+      "note": "Official static price source; no exact quotes; initial brief omitted price table (test-task defect) corrected before upgrade.",
+      "passedThreshold": true
+    },
+    {
+      "id": "iteration_trace",
+      "name": "修改迭代和版本追溯",
+      "weight": 15,
+      "min": 12,
+      "score": 7,
+      "evidence": [
+        "A-v2 plan + diff notes; evaluator independent recompile, new candidate revision; no actual delta ops, no retained v1 revision chain/rollback"
+      ],
+      "note": "Concept iteration exists; traceable actual version link missing.",
+      "passedThreshold": false
+    }
+  ],
+  "total": 75,
+  "passGate": false,
+  "pass": false,
+  "rationale": "Design capability gate NOT PASSED at baseline: 75/100 (<85); iteration_trace (7/15) is below its minimum (12). All other individual minimums met.",
+  "defectLog": "Initial blind run omitted asset_registry price table (test task design defect). A cost-only baseline v1.1 recheck supplied original unit-prices; design geometry/props unchanged.",
+  "notPassedReason": "Full baseline design still an experimental design, not real project approval; missing site data/professional verification remains."
+}
