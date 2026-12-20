@@ -1,0 +1,1 @@
+8 knowledge classes (law/standard/science/heuristics/theory/software/cases/assumption) with evidence grade/authority/jurisdiction/expiry; 10 executable methods with inputs/steps/verification/failure/confidence; masters are contextual heuristics not templates.

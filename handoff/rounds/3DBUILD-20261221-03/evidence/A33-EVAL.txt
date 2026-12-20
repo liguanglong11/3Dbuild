@@ -1,0 +1,1 @@
+12 benchmark task types, 16 dimensions, B0-B3 tiers, multi-eval and anti-leakage; self-score not independent proof. Roadmap: Phase1 method/eval/evidence alpha first, Phase2 CP-SAT comparison/runtime, Phase3 geometry/BIM only on real need, Phase4 real professional/ops POE; no authorization.
