@@ -1,0 +1,1 @@
+94/94 handoff blob SHAs verified vs local f476858; 86 tests rerun pass; A/B ops replay produce recorded revisions; preview digests/approval/rollback consistent; invalid/stale/expired tests pass; old JSON sha69c7… unchanged; 469 dirty unchanged; base6b73f85 -> a700929 -> ddde1ce -> 4923e40 -> 5de5ac4 -> f476858 -> 328f5f7; 5de parent4923e40 not ddde1ce.

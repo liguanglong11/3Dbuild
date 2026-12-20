@@ -1,0 +1,1 @@
+No old JSON change (sha69c7…7566); 469 dirty unchanged; no clean/reset; no new kernel/deps; no door/wall change; no new viewer preview/phase.
