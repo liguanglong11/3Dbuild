@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 20,
+  "revision": 21,
   "as_of": "2026-12-20",
-  "updated_at": "2026-12-20T15:48:02.265814Z",
+  "updated_at": "2026-12-20T15:56:37.891Z",
   "project_id": "3dbuild",
   "current_phase": "A3-2",
   "current_milestone": "AM3-2",
@@ -305,7 +305,7 @@
       "交接包/docs/A3-2_2026-12-20/README.md"
     ]
   },
-  "technical_state": "2026-12-20 A3-1S-F-08 Evidence Completeness 最终交付 round 3DBUILD-20261220-09（base e551b62, fixed 4e81dc7, publication a7caff22, 123/123 handoff files verified, HARNESS_REPORTED）。reuse-review.mjs schema v2 强制 REUSABLE 六组必要证据：uniqueId(39/39 pass), type(39/39; whitelist必要不充分), originalPosition(39/39), rotation(39/39), sizeSource(34/39; 5个参数冲突: 书架2/接待台2/壁灯1), provenance(39/39; legacy.sourceSha256==旧规格sha69c7…7566, legacy.path解析到源且id匹配)。allRequiredEvidence34; whitelistCandidates23且全部通过→ REUSABLE23 / NOT_REUSABLE0 / INSUFFICIENT_DATA16；与round08数字同但现由强制门禁得出；REUSABLE仅记录级候选非实物验收。新增6项F08负向tests（缺/重复ID、unknown type、缺/NaN/越界位置、缺/NaN旋转、无效尺寸、错provenance、白名单缺position）全部降级；原91 tests未改；总97/97 pass。A/B未改：候选revision仍 rev_5a0613…/rev_423a34…；旧JSONsha69c7…7566、469dirty未动。new finding A3-1S-F-08 addressed(待审)；此前F-04/F-05/F-07等open不变。Human接受/round07-08 ChatGPT审查为输入，未写review/accepted字段。 | A3-2 ASSESSMENT (round10): 61 requirements=HUMAN6/SOURCE2/PROPOSED17/UNKNOWN36; 30 site gaps=VERIFIED4/PARTIALLY6/UNVERIFIED4/MISSING16; A/B only read fit matrix13 (A favors entrance-room experience + larger retail; B bigger experience room + front lightfood/retail; both only in self-authored targets; different main routes NOT_VERIFIED; no winner). 8 AI capability acceptance defined (A3-2-T1); actual run BLOCKED_BY_HUMAN_DECISION; field measurement BLOCKED_BY_EXTERNAL_DEPENDENCY; development NOT AUTHORIZED; no code/A-B/data changes; old JSON sha69c7…7566 & 469dirty unchanged.",
+  "technical_state": "2026-12-20 A3-2 Design Requirements & Site Data Assessment（assessment only，round10 base 6905c43 fixed a32ac83 publication 00c270a1，138/138 handoff verified，HARNESS_REPORTED）交付状态 SELF_REVIEW_PASS；下一阶段 BLOCKED_BY_HUMAN_DECISION / 现场测量 BLOCKED_BY_EXTERNAL_DEPENDENCY / 开发 NOT AUTHORIZED。需求台账61 = HUMAN_CONFIRMED6 / SOURCE_VERIFIED2 / PROPOSED_ASSUMPTION17 / UNKNOWN36；现场缺口30 = VERIFIED4 / PARTIALLY_VERIFIED6 / UNVERIFIED4 / MISSING16；A/B only read fit 13（不选赢家：A入口同室体验+更大零售，B整间体验+前场轻食零售+展示9.2；各自主路线NOT_VERIFIED；都只在自拟阈值内）。8项AI设计能力验收A3-2-T1已定义（input/output/acceptance/failure），未授权执行。无代码/A-B/旧JSON/469dirty改动；旧JSONsha69c7…7566，原dirty469，97/97既有tests重跑baseline pass。plan r11 current r20; H-12 recorded.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -378,14 +378,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "等待 ChatGPT 独立审查 A3-2（round 3DBUILD-20261220-10，assessment）；等待 Human 就 D-01..D-11（经营需求/面积容量/预算B/门洞1.2m/设备运营/旧资产/测试brief/现场测量授权）决策。未获授权不启动 A3-2-T1、A4、A2-1、A2-2 或任何开发。",
+  "next_action": "等待 ChatGPT 独立审查 A3-2（assessment round 3DBUILD-20261220-10，fixed a32ac83，publication 00c270a1，138/138 verified）与 Human 决策 D-01..D-11（经营需求/面积容量/预算B/门洞1.2m/设备运营/旧资产/测试brief/现场测量授权）。本轮交付状态 SELF_REVIEW_PASS；下一阶段 A3-2-T1 BLOCKED_BY_HUMAN_DECISION + 现场测量 BLOCKED_BY_EXTERNAL_DEPENDENCY；开发 NOT AUTHORIZED。未获授权不启动 A4/A2-1/A2-2。",
   "last_change": {
-    "at": "2026-12-20T15:48:02.265814Z",
+    "at": "2026-12-20T15:56:37.891Z",
     "by": "agent",
-    "source": "A3-2 assessment: requirements/gaps/A-B fit/AI acceptance; self-review SELF_REVIEW_PASS",
+    "source": "workbench_handoff_publish 3DBUILD-20261220-10 @ 00c270a1；138/138 files verified；HARNESS_REPORTED；SELF_REVIEW_PASS",
     "evidence_refs": [
-      "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md",
-      "交接包/docs/A3-2_2026-12-20/evidence/self-review.json"
+      "state/rounds/3DBUILD-20261220-10.json",
+      "handoff/rounds/3DBUILD-20261220-10/publication.json",
+      "交接包/docs/A3-2_2026-12-20/A3_2_ASSESSMENT_REPORT.md"
     ]
   }
 }
