@@ -1,0 +1,334 @@
+{
+  "schema": "maibuild/alpha04/production-gate-results/1",
+  "date": "2026-12-21",
+  "targetLevel": "L2 / W2 / P2",
+  "assessor": "DeepSeek Harness self-assessment only",
+  "independentReview": "NOT_RUN — BLOCKED_BY_EXTERNAL_DEPENDENCY",
+  "results": [
+    {
+      "id": "DQ-01",
+      "status": "PASS",
+      "note": "A/B concepts are consistent across narrative, zones, furniture and lighting; self-assessment only.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-02",
+      "status": "FAIL",
+      "note": "No complete wall/floor/ceiling + service detail package; missing material/lighting schedules and many scope items.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "HABS-based site/river context and flood risk noted, but no field survey/flood data; ASSUMPTION_BASED.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "A/B commercial logic and program studies, but no operator/market validation; assumptions.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-05",
+      "status": "PASS",
+      "note": "Option-specific program + furniture + light/material narrative, self-judged non-generic.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-06",
+      "status": "NOT_VERIFIED",
+      "note": "No structure/MEP/egress engineer; NOT_VERIFIED.",
+      "evidence": []
+    },
+    {
+      "id": "SP-01",
+      "status": "PASS",
+      "note": "Shapely verified zone sum/inside/no overlap; geometry is schematic.",
+      "evidence": []
+    },
+    {
+      "id": "SP-02",
+      "status": "FAIL",
+      "note": "No measured door/clearance/egress/circulation model; BFS alpha02 paths not a validated egress study.",
+      "evidence": []
+    },
+    {
+      "id": "SP-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Entry sequence and focal objects designed; sightline/focal hierarchy not rigorously verified.",
+      "evidence": []
+    },
+    {
+      "id": "SP-04",
+      "status": "FAIL",
+      "note": "No dimensioned clearance/ergonomic/capacity verification.",
+      "evidence": []
+    },
+    {
+      "id": "SP-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Acoustic/privacy intentions stated, no measurement/simulation.",
+      "evidence": []
+    },
+    {
+      "id": "SP-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Service/BOH narrative limited; no operator validation.",
+      "evidence": []
+    },
+    {
+      "id": "DT-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Procedural floor/wood/stone materials and ceiling lights exist in Blender scene; no complete finish/RCP drawing package.",
+      "evidence": []
+    },
+    {
+      "id": "DT-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Some glass/columns/frames, no verified door/window schedule or façade junction detail.",
+      "evidence": []
+    },
+    {
+      "id": "DT-03",
+      "status": "FAIL",
+      "note": "No lighting plan/fixture schedule; fixture geometry alone does not pass.",
+      "evidence": []
+    },
+    {
+      "id": "DT-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Bookshelves, tables, chairs, plinths etc built with dimensions; not full FFE schedule or ergonomic certification.",
+      "evidence": []
+    },
+    {
+      "id": "DT-05",
+      "status": "FAIL",
+      "note": "No material specification board/junction detail package.",
+      "evidence": []
+    },
+    {
+      "id": "DT-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Signage text and plants/rugs present as concept; no designed wayfinding system.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-01",
+      "status": "PASS",
+      "note": "Blender Cycles procedural materials/warm wood/stone/glass; still stylised/no photoreal textures. self review.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-02",
+      "status": "PASS",
+      "note": "Path-traced lighting/shadows/glass reflections with Cycles+denoise; well-exposed test renders; no calibrated lighting analysis.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-03",
+      "status": "PASS",
+      "note": "Camera list has exterior/interior/detail/aerial; composition looks acceptable in low-res previews; self, not blind.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Plants/site context present; no people; anthropometric activity not depicted.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-05",
+      "status": "PASS",
+      "note": "Same scene/geometry/material version generates plan/Render/PDF/video; check manifest.",
+      "evidence": []
+    },
+    {
+      "id": "DR-01",
+      "status": "FAIL",
+      "note": "Had SVG plan with areas/furniture/labels but lacks complete dimensions/titleblock/standards and full FFE; FAIL.",
+      "evidence": []
+    },
+    {
+      "id": "DR-02",
+      "status": "FAIL",
+      "note": "No RCP/lighting/floor/reflected ceiling schedules generated.",
+      "evidence": []
+    },
+    {
+      "id": "DR-03",
+      "status": "FAIL",
+      "note": "Simple elevation/section exists, but lacks consistent full annotated model-linked set and details.",
+      "evidence": []
+    },
+    {
+      "id": "DR-04",
+      "status": "FAIL",
+      "note": "No sheet titleblock/rev table/sheet index/schedule package.",
+      "evidence": []
+    },
+    {
+      "id": "TE-01",
+      "status": "NOT_VERIFIED",
+      "note": "No structural engineer/record; NOT_VERIFIED.",
+      "evidence": []
+    },
+    {
+      "id": "TE-02",
+      "status": "NOT_VERIFIED",
+      "note": "No fire/egress code review; NOT_VERIFIED.",
+      "evidence": []
+    },
+    {
+      "id": "TE-03",
+      "status": "NOT_VERIFIED",
+      "note": "No accessibility review; NOT_VERIFIED.",
+      "evidence": []
+    },
+    {
+      "id": "TE-04",
+      "status": "NOT_VERIFIED",
+      "note": "No MEP/acoustic/ventilation/energy design; NOT_VERIFIED.",
+      "evidence": []
+    },
+    {
+      "id": "TE-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Furniture reference only; no construction quantity/cost basis; ASSUMPTION_BASED.",
+      "evidence": []
+    },
+    {
+      "id": "TE-06",
+      "status": "FAIL",
+      "note": "No fabrication/installation detail package; FAIL.",
+      "evidence": []
+    },
+    {
+      "id": "WV-01",
+      "status": "PASS",
+      "note": "A route covers exterior approach→threshold→bookshop→reading/tea.",
+      "evidence": []
+    },
+    {
+      "id": "WV-02",
+      "status": "PASS",
+      "note": "The 120-frame path is rendered from animated 3D camera in Blender; still-image detail cards labelled separately.",
+      "evidence": []
+    },
+    {
+      "id": "WV-03",
+      "status": "PASS",
+      "note": "Plan map, wide/medium continuous path and two detail cards give scale variety; still limited by source clarity.",
+      "evidence": []
+    },
+    {
+      "id": "WV-04",
+      "status": "FAIL",
+      "note": "The camera path crosses the south glass plane around the entry; the shared Alpha03 model has no actual door opening. Also BFS/clearance not validated.",
+      "evidence": []
+    },
+    {
+      "id": "WV-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Chapter names and plan map with zones are present; tiny plan labels/areas are not reliably legible at 1080p and no accessible subtitle file provided.",
+      "evidence": []
+    },
+    {
+      "id": "WV-06",
+      "status": "PASS",
+      "note": "Chapters and ordered shot transitions; 23.6s continuous path integrated with plan and detail cards.",
+      "evidence": []
+    },
+    {
+      "id": "WV-07",
+      "status": "PASS",
+      "note": "All footage from same Alpha03 A/B scene; AI image route blocked and unused; alternative B labelled.",
+      "evidence": []
+    },
+    {
+      "id": "WV-08",
+      "status": "FAIL",
+      "note": "Container1920x1080 but path frames upscaled from720x405 4spp; no audio; no subtitle file; clarity not client-grade.",
+      "evidence": []
+    },
+    {
+      "id": "PV-01",
+      "status": "PASS",
+      "note": "Brief/audience/logline/three-act narrative authored before edit in promo-storyboard.json.",
+      "evidence": []
+    },
+    {
+      "id": "PV-02",
+      "status": "PASS",
+      "note": "13-shot list with start/end, purpose and source; created before rendering the promo cut.",
+      "evidence": []
+    },
+    {
+      "id": "PV-03",
+      "status": "FAIL",
+      "note": "Letterbox/grade/slow push on stills and TTS; no new cinematic 3D camera shot, moving light or performance beyond 2D motion. Not mature studio film.",
+      "evidence": []
+    },
+    {
+      "id": "PV-04",
+      "status": "PASS",
+      "note": "13 shots with varied duration and beats; final cut has short alt programme and qualifying cards.",
+      "evidence": []
+    },
+    {
+      "id": "PV-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Original numpy ambient pad/bell score exists and is copyright-safe; no designed sound effects, no professional mix/vocal performance assessment.",
+      "evidence": []
+    },
+    {
+      "id": "PV-06",
+      "status": "PASS",
+      "note": "English TTS narration with line-timed on-screen captions; cues recorded in JSON.",
+      "evidence": []
+    },
+    {
+      "id": "PV-07",
+      "status": "PASS",
+      "note": "Consistent warm/teal grade, letterbox, opening title, branded end card; self-checked.",
+      "evidence": []
+    },
+    {
+      "id": "PV-08",
+      "status": "PASS",
+      "note": "All shots from Alpha03 model stills; no AI generated image/video; alternative B labelled and no invented space; not a false approval.",
+      "evidence": []
+    },
+    {
+      "id": "PV-09",
+      "status": "PASS",
+      "note": "1920x1080 24fps 36.0s H.264+AAC, 864 frames; mean audio -18.8dB max -2.7dB; first/last frames designed; playable ffprobe verified.",
+      "evidence": []
+    },
+    {
+      "id": "XM-01",
+      "status": "PASS",
+      "note": "Media share Alpha03 design version manifests and Alpha04 storyboard; plan/geometry source the same.",
+      "evidence": []
+    },
+    {
+      "id": "XM-02",
+      "status": "PASS",
+      "note": "Visual comparison: same layout/furniture/materials in model/stills/walkthrough/promo; B clearly labelled; no AI reconstruction.",
+      "evidence": []
+    },
+    {
+      "id": "XM-03",
+      "status": "PASS",
+      "note": "AI image attempt failed due missing API key, recorded; no AI image/video used; model vs artistic qualifiers disclosed.",
+      "evidence": []
+    },
+    {
+      "id": "XM-04",
+      "status": "FAIL",
+      "note": "Index/README and assets exist, but client package lacks design-grade professional drawings/engineering/cost/consents.",
+      "evidence": []
+    }
+  ],
+  "note": "PDS v1.0 design results inherited unchanged from Alpha03 self-assessment (L2 FAIL). New video gates assessed from actual delivered media; not independent film/professional review."
+}

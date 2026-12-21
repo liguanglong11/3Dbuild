@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 20,
-  "updated_at": "2026-12-21T01:59:58.062141Z",
+  "revision": 21,
+  "updated_at": "2026-12-21T03:10:41.925107Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -123,6 +123,11 @@
       "id": "PROFESSIONAL-DESIGN-ALPHA-03",
       "title": "PROFESSIONAL-DESIGN-ALPHA-03 · 专业设计标准与高品质商业空间验证（2026-12-21）",
       "detail": "8机构/专业体系研究→PDS v1.0 33判据22硬门→Alpha02失败差距→Blender4.5 Cycles新模型与6渲染/连续镜头/12页PDF→self assessment L2 FAIL。"
+    },
+    {
+      "id": "PROFESSIONAL-STUDIO-ALPHA-04",
+      "title": "PROFESSIONAL-STUDIO-ALPHA-04 · 专业设计、视觉表现与双轨视频（2026-12-21）",
+      "detail": "PDS v2.0 54判据40硬门；设计漫游与商业概念片独立成片；原创配乐/TTS/字幕；质量门 design L2、W2、P2、XM均FAIL。"
     }
   ],
   "milestones": [
@@ -250,6 +255,11 @@
       "id": "AM-PDA03",
       "title": "AM-PDA03 · Professional Design Alpha 03 自审（L2 FAIL）",
       "phase": "PROFESSIONAL-DESIGN-ALPHA-03"
+    },
+    {
+      "id": "AM-PS04",
+      "title": "AM-PS04 · Professional Studio Alpha04 自审（设计/双视频目标未通过）",
+      "phase": "PROFESSIONAL-STUDIO-ALPHA-04"
     }
   ],
   "tasks": [
@@ -1672,6 +1682,54 @@
       "milestone": "AM-PDA03",
       "depends_on": [],
       "acceptance": "self gate L2 FAIL: 7 PASS of 32,18 hard gate fail; professional/independent NOT_VERIFIED/BLOCKED; no false PASS",
+      "status": "planned"
+    },
+    {
+      "id": "PS04-1",
+      "title": "PS04 工作室深度研究与视频方法",
+      "milestone": "AM-PS04",
+      "depends_on": [],
+      "acceptance": "RESEARCH_ALPHA04 + 8 firms + Autodesk/Dezeen + source limits",
+      "status": "planned"
+    },
+    {
+      "id": "PS04-2",
+      "title": "PS04 PDS v2.0 视频质量门",
+      "milestone": "AM-PS04",
+      "depends_on": [],
+      "acceptance": "54 criteria (33 inherited +21 added),40 hard gates, group gate scripts",
+      "status": "planned"
+    },
+    {
+      "id": "PS04-3",
+      "title": "PS04 视觉路线实验",
+      "milestone": "AM-PS04",
+      "depends_on": [],
+      "acceptance": "A-dusk/A-aerial new 1400x90032spp; aerial fail; AI image route blocked by missing API key",
+      "status": "planned"
+    },
+    {
+      "id": "PS04-4",
+      "title": "PS04 设计漫游视频",
+      "milestone": "AM-PS04",
+      "depends_on": [],
+      "acceptance": "23.6s1080p15fps,120 actual Blender camera frames + plan map/chapter/details; W2 FAIL due camera-glass and source resolution",
+      "status": "planned"
+    },
+    {
+      "id": "PS04-5",
+      "title": "PS04 商业概念片",
+      "milestone": "AM-PS04",
+      "depends_on": [],
+      "acceptance": "36s1080p24fps,13 shots, TTS narration, original score, captions/grade/letterbox; P2 FAIL due mostly 2D image motion/no professional sound",
+      "status": "planned"
+    },
+    {
+      "id": "PS04-6",
+      "title": "PS04 质量门/测试/报告",
+      "milestone": "AM-PS04",
+      "depends_on": [],
+      "acceptance": "gate all groups FAIL; 114/114 tests; REPORT/README/RESEARCH/VISUAL/index/media/tool comparison",
       "status": "planned"
     }
   ]

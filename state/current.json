@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 39,
+  "revision": 40,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T02:13:45.010Z",
+  "updated_at": "2026-12-21T03:10:41.925107Z",
   "project_id": "3dbuild",
-  "current_phase": "PROFESSIONAL-DESIGN-ALPHA-03",
-  "current_milestone": "AM-PDA03",
+  "current_phase": "PROFESSIONAL-STUDIO-ALPHA-04",
+  "current_milestone": "AM-PS04",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -157,7 +157,13 @@
     "PDA03-4": "completed",
     "PDA03-5": "completed",
     "PDA03-6": "completed",
-    "PDA03-7": "completed"
+    "PDA03-7": "completed",
+    "PS04-1": "completed",
+    "PS04-2": "completed",
+    "PS04-3": "completed",
+    "PS04-4": "completed",
+    "PS04-5": "completed",
+    "PS04-6": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -670,9 +676,31 @@
     "PDA03-7": [
       "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/REPORT.md",
       "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/quality-gate-output.json"
+    ],
+    "PS04-1": [
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/RESEARCH_ALPHA04.md"
+    ],
+    "PS04-2": [
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.json",
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-output.json"
+    ],
+    "PS04-3": [
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/video-approach-comparison.json",
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/ai-image-experiment.json"
+    ],
+    "PS04-4": [
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/alpha04-design-walkthrough.mp4"
+    ],
+    "PS04-5": [
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo-with-sound.mp4",
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/promo-storyboard.json"
+    ],
+    "PS04-6": [
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md",
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/tests.tap"
     ]
   },
-  "technical_state": "PROFESSIONAL-DESIGN-ALPHA-03 已发布：round 3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03，fixed 1a60fcb，publication f020f224，262/262 verified，HARNESS_REPORTED。PDS v1.0 33 criteria/22 hard gates，self L2 gate FAIL 7 PASS/32 required/18 hard fails。Blender4.5.10 Cycles、6 stills、.blend/GLB、120帧真实相机路径12.4s视频、12页PDF、113/113 tests。等待Human验收；非专业可交付。",
+  "technical_state": "PROFESSIONAL-DESIGN-ALPHA-03 已发布：round 3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03，fixed 1a60fcb，publication f020f224，262/262 verified，HARNESS_REPORTED。PDS v1.0 33 criteria/22 hard gates，self L2 gate FAIL 7 PASS/32 required/18 hard fails。Blender4.5.10 Cycles、6 stills、.blend/GLB、120帧真实相机路径12.4s视频、12页PDF、113/113 tests。等待Human验收；非专业可交付。 | PROFESSIONAL-STUDIO-ALPHA-04 (2026-12-21): PDS v2.0 54criteria/40hard gates; walkthrough 23.6s 1080p15 120 actual Blender path frames + plan-map; promo 36s 1080p24 864frames 13shots TTS Samantha + original synth score; 2 new stills (dusk usable, aerial failed); AI image route blocked no key; all four gates FAIL; 114/114 tests.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -692,7 +720,8 @@
     "A0-A1 plan r17/current r32：新 phase A0-A1/AM-A0A1/tasks0..9 completed；实际实现Design Core A1、13新tests、110/110。",
     "COMMERCIAL-ALPHA-01 plan r18/current r34: partial success, controlled alpha; professional overall NOT_VERIFIED.",
     "AGENTIC-ALPHA-02 plan r19/current r36: real HABS case + simplified reconstruction + A/B concepts + models/drawings/video/PDF; limitations recorded.",
-    "PROFESSIONAL-DESIGN-ALPHA-03 plan r20/current r38: PDS v1.0, research, Blender renders, continuous camera path, 113/113 tests; self gate L2 FAIL."
+    "PROFESSIONAL-DESIGN-ALPHA-03 plan r20/current r38: PDS v1.0, research, Blender renders, continuous camera path, 113/113 tests; self gate L2 FAIL.",
+    "PROFESSIONAL-STUDIO-ALPHA-04 plan r21/current r40: PDS v2.0, dual videos, all quality gates FAIL, 114/114 tests."
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -769,10 +798,14 @@
     "PDA03：L2客户提案级自评FAIL-32必需中7PASS,25非PASS,18硬门失败；无独立专业评审",
     "PDA03：图纸仍缺RCP/照明/铺装/FFE/材料节点/图签；流线/净空/人体工学/结构/消防/无障碍/机电全未验证",
     "PDA03：Blender Cycles渲染明显提升但仍stylized、非photoreal；细节镜头失败；无实景/HDRI/人物/校准灯光",
-    "PDA03：真实独立LLM Agent/外部基准/token成本未测；Harness自述仅self evidence；Alpha02失败不能翻案"
+    "PDA03：真实独立LLM Agent/外部基准/token成本未测；Harness自述仅self evidence；Alpha02失败不能翻案",
+    "PS04：design L2仍FAIL未解决，未新设计方法/图纸/工程；不能以视频补足设计硬门",
+    "PS04：设计漫游W2 FAIL（相机穿过未建模玻璃、路径帧720x405放大、无音轨）；商业宣传片P2 FAIL（主要静帧2D运动、非成熟电影镜头/声音）",
+    "PS04：AI image enhancement路线因缺少 Google Gemini API key BLOCKED；未用任何AI生成图；不能评估AI优势",
+    "PS04：无独立专业/电影评审、无真实外部Agent；宣传片为概念级自制，TTS/合成音乐非专业制作"
   ],
   "blockers": [
-    "PDA03 L2未通过；专业审查/测量/工程/独立Agent BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED"
+    "PS04 design L2/W2/P2/XM均FAIL；独立专业/电影评审、现场测量、AI image key BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED"
   ],
   "open_decision_ids": [
     "H-01",
@@ -785,15 +818,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Professional Design Alpha03 已交付并 HARNESS_REPORTED（fixed 1a60fcb、publication f020f224）。L2客户提案级自评质量门 FAIL：32 required 中7PASS、18硬门失败。等待 ChatGPT/Human 评审；专业独立评审/工程/真实Agent 仍BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION。",
+  "next_action": "Professional Studio Alpha04 已交付自审：design L2 FAIL / walkthrough W2 FAIL / promo P2 FAIL / crossmedia XM FAIL；已有两条可播放的独立视频、v2.0标准与真实原创音轨。等待ChatGPT/Human评审。独立专业/工程评审、真实外部Agent、AI图像路线外部依赖；下一阶段BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED。",
   "last_change": {
-    "at": "2026-12-21T02:13:45.010Z",
+    "at": "2026-12-21T03:10:41.925107Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03 @ f020f224; 262/262 verified; HARNESS_REPORTED",
+    "source": "Alpha04 dual video production, PDS v2.0 and self-assessment (all quality targets fail)",
     "evidence_refs": [
-      "state/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03.json",
-      "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/publication.json",
-      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/REPORT.md"
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md",
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-output.json"
     ]
   }
 }

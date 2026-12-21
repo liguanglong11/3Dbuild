@@ -1,0 +1,1299 @@
+{
+  "schema": "maibuild/professional-studio-production-standard/2.0",
+  "id": "MAIBUILD-PSP-STANDARD-v2.0",
+  "date": "2026-12-21",
+  "version": "2.0.0",
+  "parent": "MAIBUILD-PDS-v1.0",
+  "title": "Professional Studio Production Standard v2.0",
+  "status": "proposed; self-review only; not externally validated or certified",
+  "note": "Inherits all PDS v1.0 design quality criteria verbatim (33 criteria/22 hard gates) and adds video/cross-media criteria. Video gates are independent: walkthrough and promo cannot substitute for each other; hard gates cannot be averaged.",
+  "definitions": {
+    "L1": "Concept presentation: intent/spatial relationships understood, not client-pitch ready",
+    "L2": "Client proposal: mature studio discussion level: complete architecture+interior, convincing visuals, sufficiently informative professional drawings. Target of Alpha 03.",
+    "L3": "Professional development: details/materials/junctions/equipment/disciplines coordinated to stage requirements.",
+    "L4": "Construction documentation: complete, reviewed by qualified professionals, with responsibility/permits. NEVER claimed without real signoff.",
+    "Walkthrough": "Professional design walkthrough: accurate, legible, spatial-order client presentation; target W2 (client presentation).",
+    "Promo": "Commercial project film: cinematic narrative for external communication; target P2 (professional studio external film).",
+    "W2/P2": "Not externally certified; self-assess only. Evidence includes all shot-level truthfulness and production checks."
+  },
+  "sources": [
+    {
+      "id": "RIBA-POW",
+      "title": "RIBA Plan of Work 2020",
+      "url": "https://www.architecture.com/knowledge-and-resources/resources-landing-page/riba-plan-of-work",
+      "note": "reference framework, UK process; not China legal standard"
+    },
+    {
+      "id": "AIA-FDE",
+      "title": "AIA Framework for Design Excellence",
+      "url": "https://www.aia.org/resources/6077668-framework-for-design-excellence",
+      "note": "10 principles, aspirational/assessment, not a code"
+    },
+    {
+      "id": "NCIDQ",
+      "title": "NCIDQ examination / CIDQ exam blueprints 2026 FAQ",
+      "url": "https://www.cidq.org/wp-content/uploads/2025/10/FAQs-with-Links-for-New-Exam-Blueprints_FINAL.pdf",
+      "note": "practice/tasks + health-safety-welfare areas; credential exam, not project approval"
+    },
+    {
+      "id": "ISO19650",
+      "title": "ISO 19650 information management",
+      "url": "https://www.iso.org/standard/68078.html",
+      "note": "BIM information management principles; not a design-quality scorecard"
+    },
+    {
+      "id": "GB50352",
+      "title": "民用建筑设计统一标准 GB 50352-2019",
+      "url": "https://www.mohurd.gov.cn/",
+      "note": "China mainland reference; verify current edition/project applicability"
+    },
+    {
+      "id": "GB50016",
+      "title": "建筑设计防火规范 GB 50016-2014 (2018局部修订)",
+      "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_235971.html",
+      "note": "China mainland; local amendments and current status require check"
+    },
+    {
+      "id": "GB50763",
+      "title": "无障碍设计规范 GB 50763-2012",
+      "url": "https://www.mohurd.gov.cn/",
+      "note": "China mainland access reference; verify current/project applicability"
+    },
+    {
+      "id": "GB50222",
+      "title": "建筑内部装修设计防火规范 GB 50222-2017",
+      "url": "https://www.mohurd.gov.cn/",
+      "note": "China mainland interiors fire reference; not legal advice"
+    },
+    {
+      "id": "studio-study",
+      "title": "G1 eight-studio/project public review (RESEARCH.md)",
+      "url": "RESEARCH.md",
+      "note": "official institution pages, self-report/not independent; used for method insight only"
+    },
+    {
+      "id": "video-standard",
+      "title": "MAIBuild Alpha04 proposed video production criteria (this file)",
+      "url": "RESEARCH_ALPHA04.md",
+      "note": "developed for this round; not an external standard"
+    },
+    {
+      "id": "AI-AUTODESK",
+      "title": "Autodesk University 2026 — From Revit Stills to Stories: AI Video Workflows for Architectural Communication",
+      "url": "https://www.autodesk.com/autodesk-university/de/class/From-Revit-Stills-to-Stories-AI-Video-Workflows-for-Architectural-Communication-2026",
+      "note": "industry teaching session: AI-assisted motion strong for atmosphere but less reliable for exact geometry/path; modeling animation better when fidelity matters. Not quality certification."
+    },
+    {
+      "id": "DEZEEN-2025",
+      "title": "Dezeen top 10 architecture and design videos of 2025",
+      "url": "https://www.dezeen.com/2025/12/31/top-architecture-design-videos-2025-review-videos/",
+      "note": "examples of varied narrative/format in architecture film; editorial list, not a standard"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "DQ-01",
+      "category": "design-quality",
+      "name": "Design concept coherence",
+      "applicableLevels": "L1+",
+      "checkType": "manual+evidence",
+      "hardGate": false,
+      "scope": "proposal set",
+      "checkMethod": "compare intent, spatial strategy, material, lighting, graphics",
+      "passCondition": "one clear concept supported by >=5 dated decisions across plan/section/material/light/visual",
+      "failCondition": "concept cannot be stated or visible objects conflict with it",
+      "evidenceRequired": [
+        "diagram",
+        "design narrative",
+        "traceable decisions"
+      ],
+      "sourceRefs": [
+        "AIA-FDE",
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DQ-02",
+      "category": "design-quality",
+      "name": "Completeness of architecture + interior scope",
+      "applicableLevels": "L2",
+      "checkType": "checklist",
+      "hardGate": true,
+      "scope": "proposal set",
+      "checkMethod": "check completed program scope",
+      "passCondition": "all declared spaces, envelope, interior surfaces, furniture, lighting, materials, signage exist in model/plans",
+      "failCondition": "major scope absent or left blank",
+      "evidenceRequired": [
+        "model manifest",
+        "drawing list",
+        "room schedule"
+      ],
+      "sourceRefs": [
+        "RIBA-POW",
+        "NCIDQ"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DQ-03",
+      "category": "design-quality",
+      "name": "Site / existing context response",
+      "applicableLevels": "L2",
+      "checkType": "manual+evidence",
+      "hardGate": true,
+      "scope": "site narrative",
+      "checkMethod": "compare site constraints and design response",
+      "passCondition": "explicit constraints and response; unknowns flagged",
+      "failCondition": "generic design that could fit anywhere or ignores constraints",
+      "evidenceRequired": [
+        "site analysis",
+        "constraint ledger"
+      ],
+      "sourceRefs": [
+        "RIBA-POW",
+        "GB50352"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DQ-04",
+      "category": "design-quality",
+      "name": "Functional + commercial fit",
+      "applicableLevels": "L2",
+      "checkType": "rubric",
+      "hardGate": true,
+      "scope": "use case",
+      "checkMethod": "demand/positioning/area/capacity/adjacency test",
+      "passCondition": "all must-have functions served; trade-offs explicit; assumptions labeled",
+      "failCondition": "critical missing function or unsupported revenue claim",
+      "evidenceRequired": [
+        "program schedule",
+        "journey",
+        "market assumptions"
+      ],
+      "sourceRefs": [
+        "studio-study",
+        "NCIDQ"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DQ-05",
+      "category": "design-quality",
+      "name": "Innovation + identity",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "design idea",
+      "checkMethod": "panel review of design specificity",
+      "passCondition": "at least 2 non-generic spatial/detail moves tied to concept",
+      "failCondition": "only standard palette/copy-paste or colour change",
+      "evidenceRequired": [
+        "concept boards",
+        "detail photos"
+      ],
+      "sourceRefs": [
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DQ-06",
+      "category": "design-quality",
+      "name": "Buildability/systems plausibility",
+      "applicableLevels": "L2",
+      "checkType": "manual+engineering",
+      "hardGate": true,
+      "scope": "technical narrative",
+      "checkMethod": "check structure/envelope/MEP/egress critical issues; mark unknowns",
+      "passCondition": "no silent contradictions; unresolved issues flagged for professional review",
+      "failCondition": "fabricates approvals or hides conflicts",
+      "evidenceRequired": [
+        "issue register",
+        "section",
+        "review log"
+      ],
+      "sourceRefs": [
+        "RIBA-POW",
+        "GB50016"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "SP-01",
+      "category": "space",
+      "name": "Area program + allocation",
+      "applicableLevels": "L2",
+      "checkType": "automatic",
+      "hardGate": true,
+      "scope": "plan",
+      "checkMethod": "sum area by zone; compare target ranges",
+      "passCondition": "sum equals usable envelope; all zones reachable; deviations explained",
+      "failCondition": "unaccounted >5% area or hidden program",
+      "evidenceRequired": [
+        "geometry JSON",
+        "area table"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "SP-02",
+      "category": "space",
+      "name": "Separated circulation systems",
+      "applicableLevels": "L2",
+      "checkType": "manual+geometry",
+      "hardGate": true,
+      "scope": "plan",
+      "checkMethod": "trace customer/staff/goods/egress paths; width checks where evidence",
+      "passCondition": "distinct routes, no forbidden crossings, clear widths if measured; unknowns flagged",
+      "failCondition": "single generic arrow or blocked path; no service route",
+      "evidenceRequired": [
+        "circulation diagram",
+        "path geometry"
+      ],
+      "sourceRefs": [
+        "NCIDQ",
+        "GB50016"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "SP-03",
+      "category": "space",
+      "name": "Entrance, arrival and focal hierarchy",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "plan/sections",
+      "checkMethod": "observe arrival sequence and focal points",
+      "passCondition": "clear hierarchy and sightlines in render/plan",
+      "failCondition": "entry unreadable or focus absent",
+      "evidenceRequired": [
+        "entry render",
+        "section",
+        "annotated plan"
+      ],
+      "sourceRefs": [
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "SP-04",
+      "category": "space",
+      "name": "Ergonomics, capacities, furniture clearances",
+      "applicableLevels": "L2",
+      "checkType": "automatic+manual",
+      "hardGate": true,
+      "scope": "plan/model",
+      "checkMethod": "measure key clearances and seats/counts from model",
+      "passCondition": "program counts and circulation clearances declared and checked; unknown flagged",
+      "failCondition": "only counts with no clearance or unrealistic density",
+      "evidenceRequired": [
+        "furniture schedule",
+        "clearance tests"
+      ],
+      "sourceRefs": [
+        "NCIDQ",
+        "GB50763"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "SP-05",
+      "category": "space",
+      "name": "Privacy / openness / acoustic zoning",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "plan",
+      "checkMethod": "test placement of quiet/loud zones",
+      "passCondition": "zoning supports intended use; acoustic assumptions are labeled",
+      "failCondition": "mix conflicting uses w/o mitigation",
+      "evidenceRequired": [
+        "zoning diagram"
+      ],
+      "sourceRefs": [
+        "NCIDQ"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "SP-06",
+      "category": "space",
+      "name": "Operations & service efficiency",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "back-of-house",
+      "checkMethod": "back-of-house, deliveries, staff flow, storage",
+      "passCondition": "declared operations assumptions and a coherent BOH strategy",
+      "failCondition": "no BOH/storage or circulation impossible",
+      "evidenceRequired": [
+        "service plan"
+      ],
+      "sourceRefs": [
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DT-01",
+      "category": "detail",
+      "name": "Wall/floor/ceiling design",
+      "applicableLevels": "L2",
+      "checkType": "manual+model",
+      "hardGate": true,
+      "scope": "interior",
+      "checkMethod": "inspect RCP, floor finish, wall treatment",
+      "passCondition": "all three surfaces designed with materials/levels",
+      "failCondition": "empty surfaces/grey default",
+      "evidenceRequired": [
+        "RCP",
+        "finish plan",
+        "render"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DT-02",
+      "category": "detail",
+      "name": "Doors/windows/facades/interfaces",
+      "applicableLevels": "L2",
+      "checkType": "manual+model",
+      "hardGate": true,
+      "scope": "building",
+      "checkMethod": "check openings, glazing, frames and junctions",
+      "passCondition": "openings scheduled and match plan/elevation/model",
+      "failCondition": "generic blank wall or mismatch",
+      "evidenceRequired": [
+        "door/window schedule",
+        "elevation"
+      ],
+      "sourceRefs": [
+        "GB50352"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DT-03",
+      "category": "detail",
+      "name": "Lighting design + fixture schedule",
+      "applicableLevels": "L2",
+      "checkType": "manual+model",
+      "hardGate": true,
+      "scope": "interior+exterior",
+      "checkMethod": "inspect fixture types/placement/schedules and rendered effect",
+      "passCondition": "lighting layers (ambient,task,accent) specified; schedule + model match",
+      "failCondition": "no fixture schedule or uniform \"sunlight only\"",
+      "evidenceRequired": [
+        "lighting plan",
+        "schedule",
+        "render"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DT-04",
+      "category": "detail",
+      "name": "Furniture, equipment & display system",
+      "applicableLevels": "L2",
+      "checkType": "manual+model",
+      "hardGate": true,
+      "scope": "interior",
+      "checkMethod": "check dimensions, counts, layouts, joinery display",
+      "passCondition": "at least key pieces designed/dimensioned; relationship to circulation",
+      "failCondition": "blocky placeholder furniture only",
+      "evidenceRequired": [
+        "FFE schedule",
+        "plan"
+      ],
+      "sourceRefs": [
+        "NCIDQ",
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DT-05",
+      "category": "detail",
+      "name": "Material palette/joints/detail logic",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "detail sheets",
+      "checkMethod": "material board and 1-2 enlarged junctions",
+      "passCondition": "palette with intent/cost/durability/context; detail logic visible",
+      "failCondition": "no material rationale or no junction logic",
+      "evidenceRequired": [
+        "material board",
+        "details"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DT-06",
+      "category": "detail",
+      "name": "Signage, graphic and accessory layers",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "interior",
+      "checkMethod": "check wayfinding, branding, decor",
+      "passCondition": "consistent identity system visible in plan/render",
+      "failCondition": "blank walls, no signage/identity",
+      "evidenceRequired": [
+        "signage elevation",
+        "render"
+      ],
+      "sourceRefs": [
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "VQ-01",
+      "category": "visual",
+      "name": "Material realism + detail",
+      "applicableLevels": "L2",
+      "checkType": "visual",
+      "hardGate": true,
+      "scope": "render",
+      "checkMethod": "panel check against model material map",
+      "passCondition": "recognizable PBR/lighting; material transitions plausible; no missing textures",
+      "failCondition": "flat gray blocks / fake unrelated image",
+      "evidenceRequired": [
+        "renders",
+        "material map"
+      ],
+      "sourceRefs": [
+        "AIA-FDE"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "VQ-02",
+      "category": "visual",
+      "name": "Lighting, shadow, reflected/transparent behavior",
+      "applicableLevels": "L2",
+      "checkType": "visual",
+      "hardGate": true,
+      "scope": "render",
+      "checkMethod": "inspect render for contact shadows/specular/glass",
+      "passCondition": "light design visible; shadows plausible; no overexposed/black ceilings",
+      "failCondition": "no lighting model/uncontrolled glare/black voids",
+      "evidenceRequired": [
+        "render settings",
+        "lookdev notes"
+      ],
+      "sourceRefs": [
+        "AIA-FDE"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "VQ-03",
+      "category": "visual",
+      "name": "Composition / camera / image coherence",
+      "applicableLevels": "L2",
+      "checkType": "visual",
+      "hardGate": false,
+      "scope": "render",
+      "checkMethod": "review at least exterior, entrance, key interior, detail",
+      "passCondition": "each image has focal point, appropriate lens, level horizon, legible scale",
+      "failCondition": "camera clips or empty frame",
+      "evidenceRequired": [
+        "shot list",
+        "renders"
+      ],
+      "sourceRefs": [
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "VQ-04",
+      "category": "visual",
+      "name": "Atmosphere + human/plant/context presence",
+      "applicableLevels": "L2",
+      "checkType": "visual",
+      "hardGate": false,
+      "scope": "render",
+      "checkMethod": "check appropriate occupants/landscape without faking evidence",
+      "passCondition": "atmosphere present; people/plants marked illustrative",
+      "failCondition": "lifeless/dollhouse or unrelated stock city",
+      "evidenceRequired": [
+        "renders"
+      ],
+      "sourceRefs": [
+        "studio-study"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "VQ-05",
+      "category": "visual",
+      "name": "Visual consistency across all media",
+      "applicableLevels": "L2",
+      "checkType": "automatic+visual",
+      "hardGate": true,
+      "scope": "proposal set",
+      "checkMethod": "hash/version link + visual compare plan/render/video",
+      "passCondition": "same geometry/material/camera version; no contradictions",
+      "failCondition": "different layouts/colours between media",
+      "evidenceRequired": [
+        "version manifest",
+        "render checks"
+      ],
+      "sourceRefs": [
+        "AIA-FDE"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DR-01",
+      "category": "drawings",
+      "name": "GA plans + FFE + dimensions",
+      "applicableLevels": "L2",
+      "checkType": "drawing-check+manual",
+      "hardGate": true,
+      "scope": "plan",
+      "checkMethod": "check scale bar, north, dimensions, room names/areas, furniture",
+      "passCondition": "clear title block, scale, legend, dimensions, FFE, issue/status",
+      "failCondition": "unscaled collage or labels missing",
+      "evidenceRequired": [
+        "plan sheets"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DR-02",
+      "category": "drawings",
+      "name": "RCP/lighting/floor/reflect plan",
+      "applicableLevels": "L2",
+      "checkType": "drawing-check",
+      "hardGate": true,
+      "scope": "drawing set",
+      "checkMethod": "check surfaces + fixtures/levels",
+      "passCondition": "RCP/lighting/floor plans included or explicitly marked as next phase",
+      "failCondition": "missing from claimed level",
+      "evidenceRequired": [
+        "RCP",
+        "L-plan"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DR-03",
+      "category": "drawings",
+      "name": "Elevations, sections, key details",
+      "applicableLevels": "L2",
+      "checkType": "drawing-check",
+      "hardGate": true,
+      "scope": "drawing set",
+      "checkMethod": "check 2+ elevations + sections +1 detail",
+      "passCondition": "consistent with plan/model; levels and materials annotated",
+      "failCondition": "only diagrams or no details",
+      "evidenceRequired": [
+        "sheets"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "DR-04",
+      "category": "drawings",
+      "name": "Schedules/titleblocks/revision control",
+      "applicableLevels": "L2",
+      "checkType": "automatic+manual",
+      "hardGate": true,
+      "scope": "drawing set",
+      "checkMethod": "check rev table, date, author, file name, sheet index",
+      "passCondition": "every sheet has status/rev/scale; material/FFE schedules exist",
+      "failCondition": "no version identity or missing schedule",
+      "evidenceRequired": [
+        "metadata",
+        "sheet index"
+      ],
+      "sourceRefs": [
+        "ISO19650"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "TE-01",
+      "category": "technical",
+      "name": "Structural feasibility / unknowns",
+      "applicableLevels": "L2",
+      "checkType": "engineering-review",
+      "hardGate": true,
+      "scope": "building",
+      "checkMethod": "check load path, spans; not engineer-of-record",
+      "passCondition": "engineer review or explicit NOT_VERIFIED + no false approval",
+      "failCondition": "claims structural certification without signoff",
+      "evidenceRequired": [
+        "structure note",
+        "review log"
+      ],
+      "sourceRefs": [
+        "GB50352"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "TE-02",
+      "category": "technical",
+      "name": "Fire/egress/life safety",
+      "applicableLevels": "L2",
+      "checkType": "code-review",
+      "hardGate": true,
+      "scope": "building",
+      "checkMethod": "check exits, travel distances, materials",
+      "passCondition": "licensed review or explicit NOT_VERIFIED for this concept",
+      "failCondition": "no evidence but claims compliant",
+      "evidenceRequired": [
+        "egress sheet",
+        "review"
+      ],
+      "sourceRefs": [
+        "GB50016",
+        "GB50222"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "TE-03",
+      "category": "technical",
+      "name": "Accessibility / universal design",
+      "applicableLevels": "L2",
+      "checkType": "rubric",
+      "hardGate": true,
+      "scope": "building",
+      "checkMethod": "step-free paths, doors, restrooms, tactile/signage as applicable",
+      "passCondition": "issues flagged; no claim of compliance w/o review",
+      "failCondition": "ignores access",
+      "evidenceRequired": [
+        "access note"
+      ],
+      "sourceRefs": [
+        "GB50763",
+        "NCIDQ"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "TE-04",
+      "category": "technical",
+      "name": "MEP/lighting/acoustic/ventilation/energy",
+      "applicableLevels": "L3",
+      "checkType": "engineering",
+      "hardGate": false,
+      "scope": "building",
+      "checkMethod": "system coordination and simulation",
+      "passCondition": "L3 requires engineer coordination; L2 only identify unknowns",
+      "failCondition": "claims performance without model",
+      "evidenceRequired": [
+        "systems report"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "TE-05",
+      "category": "technical",
+      "name": "Cost/quantity coverage + contingency",
+      "applicableLevels": "L2",
+      "checkType": "automatic+manual",
+      "hardGate": true,
+      "scope": "cost",
+      "checkMethod": "BOQ coverage; basis/unknown; no fake precision",
+      "passCondition": "coverage % and exclusions explicit; no construction cost claim without quotes",
+      "failCondition": "one furniture line called total project cost",
+      "evidenceRequired": [
+        "BOQ",
+        "coverage"
+      ],
+      "sourceRefs": [
+        "AIA-FDE"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "TE-06",
+      "category": "technical",
+      "name": "Fabrication/installation logic",
+      "applicableLevels": "L2",
+      "checkType": "manual",
+      "hardGate": false,
+      "scope": "details",
+      "checkMethod": "review reversible/demountable connections and tolerances",
+      "passCondition": "concept-level installation sequence plausible; flagged assumptions",
+      "failCondition": "magic cantilever or impossible joint",
+      "evidenceRequired": [
+        "detail",
+        "method note"
+      ],
+      "sourceRefs": [
+        "RIBA-POW"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "WV-01",
+      "category": "walkthrough",
+      "name": "Route covers exterior, entry and key interiors",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "design walkthrough",
+      "checkMethod": "shot list vs design zones + video viewing",
+      "passCondition": "clear sequence from exterior→entry→at least 3 key spaces; every required space appears",
+      "failCondition": "only one room/exterior or missing key spaces",
+      "evidenceRequired": "route list, video, timestamps",
+      "sourceRefs": "video-standard,RIBA-POW",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-02",
+      "category": "walkthrough",
+      "name": "Continuous 3D camera motion (not stills/KenBurns)",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "design walkthrough",
+      "checkMethod": "inspect frame sequence & scene provenance",
+      "passCondition": "major shots are rendered from animated 3D camera; label any stills/graphics",
+      "failCondition": "all movement is 2D image pan/zoom",
+      "evidenceRequired": "blender path log/frames, render script",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-03",
+      "category": "walkthrough",
+      "name": "Shot scale + detail variety",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": false,
+      "scope": "design walkthrough",
+      "checkMethod": "shot list & viewing",
+      "passCondition": "wide/medium/detail coverage; scale relationships readable",
+      "failCondition": "only one lens/distance; no details",
+      "evidenceRequired": "shot list frames",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-04",
+      "category": "walkthrough",
+      "name": "Human-scale camera heights, speed and timed spatial experience",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "design walkthrough",
+      "checkMethod": "inspect per-frame camera height/velocity, viewing",
+      "passCondition": "eye height about 1.5–1.75m for interior; plausible slow speed; no jumps through furniture",
+      "failCondition": "camera clips furniture/floor, frantic or illegible speed",
+      "evidenceRequired": "camera path data + video",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-05",
+      "category": "walkthrough",
+      "name": "Space labels, area/functional information",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": false,
+      "scope": "design walkthrough",
+      "checkMethod": "viewing + caption script",
+      "passCondition": "room names/areas/sequence legible without blocking view",
+      "failCondition": "no text or unreadable labels",
+      "evidenceRequired": "caption script, video",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-06",
+      "category": "walkthrough",
+      "name": "Edit continuity, transitions and pacing",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "design walkthrough",
+      "checkMethod": "viewing / edit decision list",
+      "passCondition": "intentional shot order; enough duration; no dead frames/abrupt jumps",
+      "failCondition": "random flicker/no continuity or abrupt cuts",
+      "evidenceRequired": "EDL, video",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-07",
+      "category": "walkthrough",
+      "name": "Model/media fidelity across all shots",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "design walkthrough",
+      "checkMethod": "compare shot stills to source .blend/geometry/material manifest",
+      "passCondition": "same layout/furniture/material/light design; disclosed stylization",
+      "failCondition": "different layouts/objects or unexplained color changes",
+      "evidenceRequired": "version manifest, comparison stills",
+      "sourceRefs": "video-standard,AI-AUTODESK",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "WV-08",
+      "category": "walkthrough",
+      "name": "Client-presentation finish (technical delivery)",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "design walkthrough",
+      "checkMethod": "inspect output specs + viewing",
+      "passCondition": ">=1080p, legible typography, clean audio/subtitles if any, consistent grade",
+      "failCondition": "low-res, cropped UI, no title/credits, broken playback",
+      "evidenceRequired": "video, ffprobe, captions",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-01",
+      "category": "promo",
+      "name": "Creative brief, audience and story",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "review pre-production documents",
+      "passCondition": "distinct creative proposition, audience, arc and call-to-action defined before edit",
+      "failCondition": "no brief/story; just walkthrough+music",
+      "evidenceRequired": "brief, storyboard, script",
+      "sourceRefs": "video-standard,DEZEEN-2025",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-02",
+      "category": "promo",
+      "name": "Storyboard/shot list produced before production",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "document timestamp/log",
+      "passCondition": "shot list with durations/motion/purpose exists before final edit",
+      "failCondition": "ad hoc footage no plan",
+      "evidenceRequired": "storyboard JSON/md, shot log",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-03",
+      "category": "promo",
+      "name": "Cinematic composition and intentional camera movement",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "viewing 12 frames/contact sheet",
+      "passCondition": "leading lines, depth, deliberate static/push/pan; more than same path as walkthrough",
+      "failCondition": "screen grabs/reused walkthrough only",
+      "evidenceRequired": "contact sheet, video",
+      "sourceRefs": "video-standard,DEZEEN-2025",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-04",
+      "category": "promo",
+      "name": "Shot variety, rhythm and editing",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "viewing/EDL",
+      "passCondition": "shot lengths vary; rhythm supports story; transitions intentional",
+      "failCondition": "monotonous pace, random cuts",
+      "evidenceRequired": "EDL, video",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-05",
+      "category": "promo",
+      "name": "Original/licensed music and sound design",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "inspect audio waveform/licence/original script",
+      "passCondition": "complete bed with at least dynamic music/sound, copyright-safe",
+      "failCondition": "silent, or unlicensed/mismatched stock music",
+      "evidenceRequired": "audio file, generation script, licence note",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-06",
+      "category": "promo",
+      "name": "Narration or on-screen narrative/subtitles",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": false,
+      "scope": "commercial promo",
+      "checkMethod": "read script+view",
+      "passCondition": "story comprehensible with captions or voice; spelling/grammar checked",
+      "failCondition": "title only or unreadable subtitles",
+      "evidenceRequired": "script, subtitle file",
+      "sourceRefs": "video-standard,DEZEEN-2025",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-07",
+      "category": "promo",
+      "name": "Color grade, titles and brand/end card",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "view frames & brand assets",
+      "passCondition": "consistent look across shots; custom title/end; clear project attribution",
+      "failCondition": "auto colours/no end card/or copied branding",
+      "evidenceRequired": "grade notes/title assets",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-08",
+      "category": "promo",
+      "name": "Design truthfulness and geometric consistency",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "compare shots with actual source model; AI disclosure",
+      "passCondition": "all depicted spaces/furniture correspond to model or clearly marked artistic imagery",
+      "failCondition": "invents building/space or implies approval",
+      "evidenceRequired": "shot-by-shot matching table, version lock",
+      "sourceRefs": "video-standard,AI-AUTODESK",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "PV-09",
+      "category": "promo",
+      "name": "Professional finish / deliverable robustness",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "commercial promo",
+      "checkMethod": "tech check + viewing",
+      "passCondition": "correct aspect/audio sync/no stutters; duration appropriate; designed first/last frame",
+      "failCondition": "black frames, mismatched audio, demo-only",
+      "evidenceRequired": "ffprobe, viewing sheet, file hashes",
+      "sourceRefs": "video-standard",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "XM-01",
+      "category": "cross-media",
+      "name": "Version lock across model, stills, drawings and both videos",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "all media",
+      "checkMethod": "compare manifest IDs/hashes/visible object sets",
+      "passCondition": "all media trace to same design version; any difference disclosed",
+      "failCondition": "contradictory layouts or unexplained versions",
+      "evidenceRequired": "version manifest, all media",
+      "sourceRefs": "video-standard,ISO19650",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "XM-02",
+      "category": "cross-media",
+      "name": "Design consistency: geometry/furniture/material/lighting",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "all media",
+      "checkMethod": "visual side-by-side + geometry data",
+      "passCondition": "differences limited to viewing/grade, not design",
+      "failCondition": "model vs video mismatch",
+      "evidenceRequired": "comparison sheet, manifest",
+      "sourceRefs": "video-standard,AI-AUTODESK",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "XM-03",
+      "category": "cross-media",
+      "name": "AI-generated media disclosure and fidelity control",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "all media",
+      "checkMethod": "review tool use logs and permission evidence",
+      "passCondition": "any AI image/video used is labelled, reference-controlled and checked; blocked tools disclosed",
+      "failCondition": "AI image used as if model render without disclosure",
+      "evidenceRequired": "tool logs, limitation section",
+      "sourceRefs": "AI-AUTODESK",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    },
+    {
+      "id": "XM-04",
+      "category": "cross-media",
+      "name": "Client package completeness/index/provenance",
+      "applicableLevels": [
+        "video"
+      ],
+      "checkType": "process+artifact+viewing",
+      "hardGate": true,
+      "scope": "all client deliverables",
+      "checkMethod": "index + file check",
+      "passCondition": "one clear entry (PDF/video/models) with limitations/evidence; all assets listed",
+      "failCondition": "unlinked files/claims without source",
+      "evidenceRequired": "README/index/manifest",
+      "sourceRefs": "video-standard,RIBA-POW",
+      "version": "2.0.0",
+      "status": "proposal; self-review only; external professional signoff NOT obtained"
+    }
+  ],
+  "assessmentGroups": {
+    "designPDSv1": {
+      "criterionIds": [
+        "DQ-01",
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-05",
+        "DQ-06",
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "DT-05",
+        "DT-06",
+        "VQ-01",
+        "VQ-02",
+        "VQ-03",
+        "VQ-04",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-04",
+        "TE-05",
+        "TE-06"
+      ],
+      "requiredAtL2": [
+        "DQ-01",
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-05",
+        "DQ-06",
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "DT-05",
+        "DT-06",
+        "VQ-01",
+        "VQ-02",
+        "VQ-03",
+        "VQ-04",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05",
+        "TE-06"
+      ],
+      "hardGateIds": [
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-06",
+        "SP-01",
+        "SP-02",
+        "SP-04",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "VQ-01",
+        "VQ-02",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05"
+      ]
+    },
+    "walkthrough": {
+      "criterionIds": [
+        "WV-01",
+        "WV-02",
+        "WV-03",
+        "WV-04",
+        "WV-05",
+        "WV-06",
+        "WV-07",
+        "WV-08"
+      ],
+      "hardGateIds": [
+        "WV-01",
+        "WV-02",
+        "WV-04",
+        "WV-06",
+        "WV-07",
+        "WV-08"
+      ]
+    },
+    "promo": {
+      "criterionIds": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-06",
+        "PV-07",
+        "PV-08",
+        "PV-09"
+      ],
+      "hardGateIds": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-07",
+        "PV-08",
+        "PV-09"
+      ]
+    },
+    "crossMedia": {
+      "criterionIds": [
+        "XM-01",
+        "XM-02",
+        "XM-03",
+        "XM-04"
+      ],
+      "hardGateIds": [
+        "XM-01",
+        "XM-02",
+        "XM-03",
+        "XM-04"
+      ]
+    }
+  },
+  "criteriaCount": 54,
+  "hardGateCount": 40
+}

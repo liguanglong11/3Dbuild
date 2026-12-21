@@ -1,0 +1,13 @@
+{
+  "schema": "maibuild/alpha04/ai-image-experiment/1",
+  "date": "2026-12-21",
+  "attempt": {
+    "tool": "edit_image (image generation toolkit)",
+    "input": "generated/experiments/ai-enhance-input-A-interior.png (Alpha03 Cycles interior)",
+    "promptSummary": "photoreal enhancement only, keep exact geometry/composition/furniture",
+    "result": "ERROR: edit_image requires Google Gemini API key; configure in Settings > Plugins > Image generation",
+    "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+  },
+  "usedInDeliverables": false,
+  "conclusion": "AI-generated/enhanced visual route cannot be evaluated this round; not claimed pass/fail on actual output. No AI image was substituted. Multi-route comparison uses Cycles vs Alpha02 three.js baseline (and planned Cycles vs Eevee/Workbench if run)."
+}

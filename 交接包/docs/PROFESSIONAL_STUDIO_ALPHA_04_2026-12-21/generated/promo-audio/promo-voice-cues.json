@@ -1,0 +1,85 @@
+{
+  "totalAudioSec": 36.0,
+  "lines": [
+    {
+      "index": 0,
+      "start": 2.15,
+      "end": 4.608,
+      "text": "A glass pavilion, held above the river.",
+      "duration": 2.458
+    },
+    {
+      "index": 1,
+      "start": 4.928,
+      "end": 8.52,
+      "text": "Mies van der Rohe built a single room, open to the landscape.",
+      "duration": 3.592
+    },
+    {
+      "index": 2,
+      "start": 8.84,
+      "end": 11.216,
+      "text": "Our proposal asks a simple question.",
+      "duration": 2.377
+    },
+    {
+      "index": 3,
+      "start": 11.536,
+      "end": 13.953,
+      "text": "What if this room could serve the public again?",
+      "duration": 2.417
+    },
+    {
+      "index": 4,
+      "start": 14.273,
+      "end": 15.551,
+      "text": "The River Reading Room.",
+      "duration": 1.278
+    },
+    {
+      "index": 5,
+      "start": 15.871,
+      "end": 19.064,
+      "text": "Books, tea, and a place to sit among the trees.",
+      "duration": 3.193
+    },
+    {
+      "index": 6,
+      "start": 19.384,
+      "end": 23.008,
+      "text": "Warm oak. Quiet light. A reversible timber porch.",
+      "duration": 3.625
+    },
+    {
+      "index": 7,
+      "start": 23.328,
+      "end": 24.507,
+      "text": "Not a new building.",
+      "duration": 1.179
+    },
+    {
+      "index": 8,
+      "start": 24.827,
+      "end": 26.473,
+      "text": "A new way to spend time.",
+      "duration": 1.645
+    },
+    {
+      "index": 9,
+      "start": 26.793,
+      "end": 30.213,
+      "text": "River Pavilion. A hypothetical adaptive-reuse study.",
+      "duration": 3.42
+    },
+    {
+      "index": 10,
+      "start": 30.533,
+      "end": 33.099,
+      "text": "Concept only. Not for construction.",
+      "duration": 2.566
+    }
+  ],
+  "startPadSec": 2.15,
+  "voice": "macOS say Samantha r155; synthesized local TTS",
+  "music": "promo-music-original.wav; original synthesized pad/bell/air, no sampled/licensed audio"
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "maibuild/alpha04/promo-storyboard/1",
+  "date": "2026-12-21",
+  "status": "pre-production plan created before video edit; authored by DeepSeek Harness",
+  "title": "RIVER PAVILION — A quiet room for the river",
+  "format": "16:9 film, 1920x1080 24fps, 36.0s; 2.39:1 letterbox bars; original ambient score; TTS narration; no licensed footage/music",
+  "audience": "design-literate public / clients / collaborators — concept portfolio film (not an advertisement of an approved project)",
+  "objective": "communicate a precise idea: the Mies pavilion becomes a public reading room through a quiet, reversible intervention — without claiming approval, measurement certainty, or L2 design pass",
+  "logline": "Most buildings ask you to look at them. This one asks you to look through.",
+  "narrative": {
+    "act1": "mystery/context: glass pavilion above the river",
+    "act2": "idea: public reading room inside the same single room",
+    "act3": "experience/materials: oak, light, books, tea",
+    "act4": "qualification: not a new building; concept study only"
+  },
+  "voice": {
+    "engine": "macOS say Samantha 155 wpm local TTS; original script",
+    "cues": [
+      {
+        "index": 0,
+        "start": 2.15,
+        "end": 4.608,
+        "text": "A glass pavilion, held above the river.",
+        "duration": 2.458
+      },
+      {
+        "index": 1,
+        "start": 4.928,
+        "end": 8.52,
+        "text": "Mies van der Rohe built a single room, open to the landscape.",
+        "duration": 3.592
+      },
+      {
+        "index": 2,
+        "start": 8.84,
+        "end": 11.216,
+        "text": "Our proposal asks a simple question.",
+        "duration": 2.377
+      },
+      {
+        "index": 3,
+        "start": 11.536,
+        "end": 13.953,
+        "text": "What if this room could serve the public again?",
+        "duration": 2.417
+      },
+      {
+        "index": 4,
+        "start": 14.273,
+        "end": 15.551,
+        "text": "The River Reading Room.",
+        "duration": 1.278
+      },
+      {
+        "index": 5,
+        "start": 15.871,
+        "end": 19.064,
+        "text": "Books, tea, and a place to sit among the trees.",
+        "duration": 3.193
+      },
+      {
+        "index": 6,
+        "start": 19.384,
+        "end": 23.008,
+        "text": "Warm oak. Quiet light. A reversible timber porch.",
+        "duration": 3.625
+      },
+      {
+        "index": 7,
+        "start": 23.328,
+        "end": 24.507,
+        "text": "Not a new building.",
+        "duration": 1.179
+      },
+      {
+        "index": 8,
+        "start": 24.827,
+        "end": 26.473,
+        "text": "A new way to spend time.",
+        "duration": 1.645
+      },
+      {
+        "index": 9,
+        "start": 26.793,
+        "end": 30.213,
+        "text": "River Pavilion. A hypothetical adaptive-reuse study.",
+        "duration": 3.42
+      },
+      {
+        "index": 10,
+        "start": 30.533,
+        "end": 33.099,
+        "text": "Concept only. Not for construction.",
+        "duration": 2.566
+      }
+    ]
+  },
+  "music": {
+    "source": "promo-music-original.wav synthesized pad/bell/air by numpy — original, no sample/licensed",
+    "mix": "music bed under voice, fades, local mix"
+  },
+  "editing": {
+    "montage": "stills/timeline from Alpha03 Blender renders; no reuse of walkthrough EDL or path",
+    "color": "warm highlights, restrained teal shadows; letterbox; title/caption layers",
+    "captions": "voice lines as subtitle text below frame; post only",
+    "truth": "all depicted spaces from Alpha03 A block unless S10 labeled alternative B; no AI-generated image/video used; no fake building photo"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 2.15,
+      "visual": "dusk exterior, slow push, title fade-in",
+      "source": "A-dusk-dusk.png",
+      "text": "RIVER PAVILION",
+      "purpose": "mood / question"
+    },
+    {
+      "id": "S02",
+      "start": 2.15,
+      "end": 4.92,
+      "visual": "dusk glass pavilion over river, slow push",
+      "source": "A-dusk-dusk.png",
+      "purpose": "establishing: glass pavilion above river"
+    },
+    {
+      "id": "S03",
+      "start": 4.92,
+      "end": 8.84,
+      "visual": "day exterior wide, slow lateral push",
+      "source": "A-final-exterior.png",
+      "purpose": "Mies one-room history / context"
+    },
+    {
+      "id": "S04",
+      "start": 8.84,
+      "end": 11.54,
+      "visual": "schematic plan, slow pan left→right",
+      "source": "plan-A.png",
+      "purpose": "problem statement: public life inside same room"
+    },
+    {
+      "id": "S05",
+      "start": 11.54,
+      "end": 14.27,
+      "visual": "existing-like exterior with glass reflections, push toward door",
+      "source": "A-final-exterior.png",
+      "purpose": "question + invitation"
+    },
+    {
+      "id": "S06",
+      "start": 14.27,
+      "end": 15.87,
+      "visual": "interior central aisle, title overlay",
+      "source": "A-final-interior.png",
+      "purpose": "name the idea: The River Reading Room"
+    },
+    {
+      "id": "S07",
+      "start": 15.87,
+      "end": 19.38,
+      "visual": "interior push toward books/tea, deeper crop",
+      "source": "A-final-interior.png",
+      "purpose": "books, tea, trees, staying"
+    },
+    {
+      "id": "S08",
+      "start": 19.38,
+      "end": 23.33,
+      "visual": "interior crop: timber/tea/light detail (pan up)",
+      "source": "A-final-interior.png",
+      "purpose": "material/light promise"
+    },
+    {
+      "id": "S09",
+      "start": 23.33,
+      "end": 24.83,
+      "visual": "dark slate with site plan ghost, tiny text",
+      "source": "site.png",
+      "purpose": "not a new building"
+    },
+    {
+      "id": "S10",
+      "start": 24.83,
+      "end": 26.79,
+      "visual": "B interior alternative, short stylised breath",
+      "source": "../PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/generated/blender/B-final-interior.png",
+      "purpose": "new way to spend time (alternative program) — clearly labelled alternative, not A"
+    },
+    {
+      "id": "S11",
+      "start": 26.79,
+      "end": 30.53,
+      "visual": "A exterior dusk, title lockup",
+      "source": "A-dusk-dusk.png",
+      "purpose": "River Pavilion name / qualification"
+    },
+    {
+      "id": "S12",
+      "start": 30.53,
+      "end": 33.1,
+      "visual": "near-black card, credits & qualifiers",
+      "source": null,
+      "purpose": "concept only — no false approval"
+    },
+    {
+      "id": "S13",
+      "start": 33.1,
+      "end": 36.0,
+      "visual": "end lockup: RIVER PAVILION / MAIBUILD ALPHA04",
+      "source": null,
+      "purpose": "brand/end card"
+    }
+  ],
+  "preProductionNarrative": [
+    "1. A glass pavilion, held above the river.",
+    "2. Mies built a single room, open to landscape.",
+    "3. What if that room could serve the public again?",
+    "4. The River Reading Room: books, tea, sitting among trees.",
+    "5. Warm oak, quiet light, a reversible porch. Not a new building—a new way to spend time.",
+    "6. Concept only, not for construction."
+  ],
+  "truthfulness": "All visual shots use the actual Alpha03 Blender models or derived plan; no invented spaces. The narration calls it proposal/study and the end card states L2 not achieved. The story is a creative interpretation, not evidence that the building exists in this use.",
+  "risks": [
+    "not a cinematic live-action film; stills pan/zoom with limited real footage",
+    "only S01/S02/S11 use dusk look, no new 3D camera path",
+    "no independent review of filmcraft; self-assessed below"
+  ]
+}

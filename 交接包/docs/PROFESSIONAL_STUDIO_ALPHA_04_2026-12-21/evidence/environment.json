@@ -1,0 +1,18 @@
+{
+  "schema": "maibuild/alpha04/environment/1",
+  "date": "2026-12-21",
+  "blender": "4.5.10 LTS mounted /Volumes/Blender (from prior round; official MD5 728049d0... verified)",
+  "python": "/tmp/a02_venv Python3.9 numpy, Pillow; /usr/bin/say local TTS Samantha155; ffmpeg 9.1.git local; Node v20.19.5 playwright available",
+  "ai_image_tools": "edit_image attempted -> no Google Gemini API key. No provider, no output. Not used.",
+  "paid_services": "none",
+  "new_render": {
+    "A dusk": 30.0,
+    "A aerial": 39.0,
+    "res": [
+      1400,
+      900
+    ],
+    "samples": 32
+  },
+  "notes": "No new Blender models were built in Alpha04; reused Alpha03 A/A/B .blend and stills; only two exploratory stills and video editing. Aerial composition failed."
+}

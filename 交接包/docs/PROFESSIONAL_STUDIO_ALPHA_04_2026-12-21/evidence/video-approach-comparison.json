@@ -1,0 +1,58 @@
+{
+  "schema": "maibuild/alpha04/video-approach-comparison/1",
+  "date": "2026-12-21",
+  "approaches": [
+    {
+      "id": "V-A",
+      "name": "DESIGN WALKTHROUGH (guided spatial tour)",
+      "basis": "Alpha03 120-frame real Cycles camera path + plan map inset + chapter cards + 2 detail cards, same Option A; no AI",
+      "deliverable": "generated/walkthrough/alpha04-design-walkthrough.mp4",
+      "duration": "23.600000",
+      "quality": "clearer than raw camera path; space sequence legible; captions; map inset. Low-res path upscaled; no audio; entrance passes through unmodelled glass. Self-gate FAIL (WV-04,WV-08).",
+      "fidelity": "same model; no generated imagery; no contradiction except path/glass and no actual door.",
+      "continuity": "one continuous 120-frame path + still detail cards; 1920x1080 15fps23.6s",
+      "effort": "reuses prior rendered frames + Python/Pillow editing (~minutes)",
+      "repeatability": "scripts + deterministic frames; reproducible",
+      "failure": "camera collision at unmodeled doorway/glass; upscaled path frames; no voice/sound."
+    },
+    {
+      "id": "V-B",
+      "name": "COMMERCIAL CONCEPT FILM (narrative brand film)",
+      "basis": "New story/brief/shot list authored before edit; 13 shots from Alpha03 model stills + Alpha04 dusk render; different EDL from walkthrough; local TTS narration + original synthesized ambient score + titles/letterbox/grade",
+      "deliverable": "generated/promo/alpha04-river-pavilion-promo-with-sound.mp4",
+      "duration": "36.000000",
+      "quality": "separate story arc, voiceover, original music, captions, titles/end card. Mostly 2D slow push on stills—no new 3D cinematic shot; likely below mature studio film standard. Self-gate FAIL (PV-03,PV-05).",
+      "fidelity": "all depicted spaces/furniture/materials from Alpha03 scene; alternative B explicitly labelled; AI image route blocked; no fake built photo.",
+      "continuity": "13 shots/36s, 24fps 1920x1080, audio mean -18.8dB/max -2.7dB; 864 frames",
+      "effort": "storyboard+audio synth+PIL edit (~few minutes compute excluding prior renders)",
+      "repeatability": "scripts/cues/storyboard deterministic except TTS platform; local original audio",
+      "failure": "not truly cinematic camera choreography; score basic synth; TTS voice generic; no film professional review."
+    },
+    {
+      "id": "V-C",
+      "name": "AI IMAGE / VIDEO (model-consistent)",
+      "basis": "edit_image with Alpha03 interior reference + strict preserve-geometry prompt",
+      "deliverable": null,
+      "duration": null,
+      "quality": "BLOCKED: edit_image requires Google Gemini API key; image generation provider not configured. No actual output.",
+      "fidelity": "not assessed; no AI image used as render.",
+      "continuity": "not run",
+      "effort": "attempt only",
+      "repeatability": "not possible in env",
+      "failure": "external dependency/credential"
+    },
+    {
+      "id": "V-D",
+      "name": "Alpha02 three.js KB (historical baseline)",
+      "basis": "three.js screenshot route; rejected",
+      "deliverable": "../AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/river-pavilion-concept-teaser.mp4",
+      "quality": "low fidelity primitive boxes, KenBurns stills; not acceptable.",
+      "fidelity": "same low-poly geometry but lacks detail",
+      "continuity": "not true camera path",
+      "effort": "earlier low",
+      "repeatability": "earlier",
+      "failure": "user rejection"
+    }
+  ],
+  "conclusion": "For spatial accuracy, animated 3D camera is stronger; for storytelling, a separate edited film is required. Actual Alpha04 films are concept-level; neither should be presented as mature studio-grade. AI generation unverified due missing credentials and not used."
+}
