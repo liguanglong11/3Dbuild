@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
+  "project_id": "3dbuild",
+  "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+  "base_commit": "635a8508a511167df2a25551d65198c4a29bf4eb",
+  "generated_at": "2026-12-21T05:48:12.773Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 635a8508a511167df2a25551d65198c4a29bf4eb..634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "file": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/evidence/diff.patch",
+      "bytes": 243477,
+      "lines": 6513,
+      "sha256": "85c77dd85dd56692fbfcde063b52db4f800dbfee56f04ac67a555e63074dc58d"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/evidence/git-log.txt",
+      "bytes": 112,
+      "lines": 1,
+      "sha256": "08c053494568f28cd0ff653af73305df7102e944586ed69a8e277369e6a37da3"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "mbp/examples/design-capability-transfer-alpha-06/assemble_alpha06_media.py",
+      "path": "mbp/examples/design-capability-transfer-alpha-06/assemble_alpha06_media.py",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 4823,
+      "lines": 59,
+      "sha256": "9ed3ff3a134ef43274d68e98d52d7f834ca47047d40602763ff7f44feedf0b22"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/examples/design-capability-transfer-alpha-06/schemes.py",
+      "path": "mbp/examples/design-capability-transfer-alpha-06/schemes.py",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 11997,
+      "lines": 119,
+      "sha256": "3cc63771c39bcb166c88029c06778214508240ac1b2db81e2b2c8188d30de973"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/examples/design-capability-transfer-alpha-06/sound_design.py",
+      "path": "mbp/examples/design-capability-transfer-alpha-06/sound_design.py",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 2002,
+      "lines": 30,
+      "sha256": "3f389686f23539b7a0a3c947543cb6193ae5853620f9b2ce4ce0b5532c3b6ed1"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "mbp/examples/design-capability-transfer-alpha-06/verify_transfer.py",
+      "path": "mbp/examples/design-capability-transfer-alpha-06/verify_transfer.py",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 6869,
+      "lines": 103,
+      "sha256": "d028bc9c4df2c054f199ad71547d0616902ada479d1a6f213302dbac2c22585a"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "mbp/examples/professional-design-capability-alpha-05/verify_design.py",
+      "path": "mbp/examples/professional-design-capability-alpha-05/verify_design.py",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 9141,
+      "lines": 143,
+      "sha256": "75b63fc5ef385b282767ce75bbbd9bac01d70bf6661e941661fa7ac79750214b"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "mbp/test/27_design_capability_transfer_alpha06.test.mjs",
+      "path": "mbp/test/27_design_capability_transfer_alpha06.test.mjs",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 2205,
+      "lines": 21,
+      "sha256": "d42b39f19769bc710c8a00859a76092eca61834d5e7f0d717f1e3b604aa89b75"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 44485,
+      "lines": 906,
+      "sha256": "c4b83fcb2542dc64cf2b8b0c40984c8f00e153a106576725d4126e3ca075da07"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 14572,
+      "lines": 34,
+      "sha256": "3d69b6a29265496bbcca1d4e8d7ad8d5b5b089218b0aae2af933c2b930d3c73f"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 68234,
+      "lines": 1868,
+      "sha256": "9d1ba0af04279e194e1dd0229db7c350a7f7615e10029199c851832531d22a9a"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/CT_GATE_STANDARD_v1.0.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/CT_GATE_STANDARD_v1.0.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 3377,
+      "lines": 71,
+      "sha256": "bc097e838284afe2f9b34478f6e9517838125aae6bcd494893418cfd35c8e2a7"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/README.md",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/README.md",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 1039,
+      "lines": 14,
+      "sha256": "8b70c588c9d9d9b6b5757dca6c0bf859f4fb219c7fa0f4a861320a7e9b744926"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 7789,
+      "lines": 67,
+      "sha256": "a101308ec5858fa6a3854d84f49932cde820458de0858814b6e68c20682f2e15"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 3304,
+      "lines": 185,
+      "sha256": "f659cc2831b02735bb79be36fb3eace8d123b25b811ee354cde5eaac3ff0bb0f"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/ai-visual-route.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/ai-visual-route.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 812,
+      "lines": 17,
+      "sha256": "78baf9013786200c2848467c7098e4fddffbb2b7f7ec527a30ceee161ab5240a"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/file-manifest.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/file-manifest.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5671,
+      "lines": 168,
+      "sha256": "0887d180d606c2bbade4291f9ea30b04dba8044f6ca4d65874d4f88c5b13326b"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 2740,
+      "lines": 147,
+      "sha256": "650cc466a257459d222326b09df4ea1f36defa1a2f1907d4df8eeffa98b24ecc"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-results.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-results.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 12559,
+      "lines": 362,
+      "sha256": "120103dbab608d397d5edb18f87685a6cee50e9fa2d3e15a252c827a82d591d5"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/media-checks.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/media-checks.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 2872,
+      "lines": 96,
+      "sha256": "0b1c57be1b7d507ccae6490d777dd463852bcffd2a4bd0eecf40057050342bdb"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/model-survey.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/model-survey.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 1481,
+      "lines": 41,
+      "sha256": "5d6a1b457b5090f89df14918ed641fb31e2023b1b74de82d68555a5439e15d16"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine-verification.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine-verification.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5080,
+      "lines": 138,
+      "sha256": "13bd306d16d6afc948d00efbdfa9acf3a539676cba37176b385df9c223edd505"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 15113,
+      "lines": 920,
+      "sha256": "604f26ea6f7b4f0b54a444380f2f085cc34c3c1d25a006607f7c624eb6541ba5"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table-verification.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table-verification.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5080,
+      "lines": 138,
+      "sha256": "ef89e1e3d1346d43c856e719434e9cf69e91a8a6b5281b69d85bace4f5742530"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 16007,
+      "lines": 950,
+      "sha256": "56e1234e4cb8d9ffe6a9f381b87d6d1e25d63b10578cd68a0ba7df1dd6b4b76e"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh-verification.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh-verification.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5081,
+      "lines": 138,
+      "sha256": "d9124b0740dcaab1c8e6c72e74a4a3a6a2cc2d11ca5537f121b6ec4453971e43"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 14841,
+      "lines": 892,
+      "sha256": "ceb8eb204436f5c310fba6584cac37aae16cad94e3a469b2a55d4251aecd0d66"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 27080,
+      "lines": 590,
+      "sha256": "f73898c64d659d1c12d904845514b15de2d77803760eea9a2c282efa47c6cb53"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-brief.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-brief.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 2770,
+      "lines": 42,
+      "sha256": "1fb06854b050592bc7dc0fa6debbd5f700ed03f1142d164a8c608be6570d42ee"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-schema.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-schema.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 2089,
+      "lines": 19,
+      "sha256": "6ffbe243157a7958e13d09979bbd48f7d6acccb3c1f00aaa2aca3becf3861671"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/capability-pack/capability-pack.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/capability-pack/capability-pack.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5583,
+      "lines": 70,
+      "sha256": "0d8df82f1b303b3425728869ac5624e02fded3d5a6fa90d0a8553364969566a5"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack-verification.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack-verification.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 3062,
+      "lines": 108,
+      "sha256": "3a708948a3fa42044d58fa7b61327d2ab8c9efa008d764e6d954e94158bcba8c"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 7962,
+      "lines": 73,
+      "sha256": "321e978956c78c7f922b1639ce43bcc9e16116bdf2dd777166108823f00176fb"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack-verification.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack-verification.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 3077,
+      "lines": 108,
+      "sha256": "2340b142de5ae39f625d901c652f772cbcf010a942f2f9d3c4fe7f4d789188fc"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 8611,
+      "lines": 74,
+      "sha256": "c357f2c6c87a68f5de90de1e4b4b1fca94b2a39ae4a4a14ef95dbe71898628d8"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/transfer-comparison.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/transfer-comparison.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 11318,
+      "lines": 122,
+      "sha256": "111e6d7364c97dfe9445410bc79aaf6cf711e722c631e5ee89ab96b9ccfb21eb"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/visual-routes.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/visual-routes.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 1030,
+      "lines": 35,
+      "sha256": "b7033b3aca676921c6019181548f584545fffdd4225124208157365738ce2b1f"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-cues.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-cues.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 776,
+      "lines": 53,
+      "sha256": "3487026d0fb39e85df095c43b2aa565fcc8f0f3d0b7e8643cf7101a28ba40b1b"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-design.wav",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-design.wav",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5222444,
+      "lines": 10335,
+      "sha256": "06bbd2bb270fbc4d0970ee8e37459d9331cb4652dd2a1d1f3779aa59baca1800"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-cues.json",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-cues.json",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 576,
+      "lines": 39,
+      "sha256": "cb8d168c8cece697c3bd116e5e2ec88ed91cf7ed0387f32e859a90d6bbbf251f"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-design.wav",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-design.wav",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 3667244,
+      "lines": 8062,
+      "sha256": "f7075d22900a903ada0c1d287c8d3a6197f51a2413e1077b8243830729bf1b11"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/promo/alpha06-ember-tide-promo-with-sound.mp4",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/promo/alpha06-ember-tide-promo-with-sound.mp4",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5325702,
+      "lines": 20335,
+      "sha256": "ce7bd7b87844df2286ae4efdbfb06daeac6d1fb9c43a82ef337012fd161dcb19"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/_walk_silent.mp4",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/_walk_silent.mp4",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 5669261,
+      "lines": 22169,
+      "sha256": "bc726e7eaa99b5962e9408f262fcbe1332eaf066ea5b4e6c82c68a5a9c9edd6a"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/alpha06-design-walkthrough.mp4",
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/alpha06-design-walkthrough.mp4",
+      "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+      "bytes": 6086567,
+      "lines": 23878,
+      "sha256": "b7ff697a868aceb9a37f2f1bc4473cf13ad08751b935c75dfd276b63f908261d"
+    },
+    {
+      "id": "EV-045",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/evidence/checks.txt",
+      "bytes": 953,
+      "lines": 1,
+      "sha256": "f6fa99ff9ea612c40bc3fb0c3b0ed7aed22824cfd2a5ee533364a718bdfce6ad"
+    },
+    {
+      "id": "A06-VERDICT",
+      "kind": "note",
+      "title": "Alpha06 real result",
+      "file": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/evidence/A06-VERDICT.txt",
+      "bytes": 312,
+      "lines": 1,
+      "sha256": "43ef3c81e9ff2e211f4f5f4c724465b1a78572af072aadc9d08b3d676c3a79b8",
+      "note": ""
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "round": "3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
-  "slug": "3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
-  "generated_at": "2026-12-21T04:48:13.404Z",
-  "commit": "36c8727902bfd532debacc38aea8c75ab37ca746",
-  "base": "17fc39adaacb67b66a9cd4e5258ecffac5094730",
+  "round": "3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
+  "slug": "3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
+  "generated_at": "2026-12-21T05:48:12.773Z",
+  "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+  "base": "635a8508a511167df2a25551d65198c4a29bf4eb",
   "repo": "liguanglong11/3Dbuild",
-  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/handoff.md",
-  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/manifest.json",
-  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/review-request.txt",
-  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：36c8727902bfd532debacc38aea8c75ab37ca746\n",
+  "page_path": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/handoff.md",
+  "manifest_path": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/manifest.json",
+  "request_path": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/review-request.txt",
+  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：634975ee2f4eef67fcfbbe5f9638aeca415c853e\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/handoff.md"
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/handoff.md"
 }

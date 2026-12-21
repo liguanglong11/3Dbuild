@@ -1,0 +1,1 @@
+Capability transfer CT-04 FAIL: arm A (no pack) and arm B (with pack) both pass 15/15 checks, so the pack produced no measurable improvement. Model comparison BLOCKED (only MiniMax M4 available). D-01 not resolved by any of three schemes. Design L2 FAIL, ED 8/8 PASS, visual/W2/P2/XM not achieved. 116/116 tests.
