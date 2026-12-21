@@ -1,0 +1,86 @@
+{
+  "schema": "maibuild/alpha02/model-manifest/1",
+  "date": "2026-12-21",
+  "units": "metres; glTF units by convention",
+  "coordinateNote": "local x east along long axis, y north, z up; not georeferenced; schematic/survey-limited",
+  "tool": "trimesh 4.12.2 GLB; PBR colors; transparent glass BLEND (not physically simulated)",
+  "models": [
+    {
+      "file": "existing.glb",
+      "bytes": 42684,
+      "sha256": "01fea8a29363a37aeebaa029506b31e327160f7b4594bdf70320a4415956c6c9",
+      "nodes": 32,
+      "bounds": [
+        [
+          -10.0,
+          -0.1,
+          -22.0
+        ],
+        [
+          36.0,
+          4.45,
+          25.0
+        ]
+      ],
+      "extents": [
+        46.0,
+        4.55,
+        47.0
+      ],
+      "option": "existing"
+    },
+    {
+      "file": "A.glb",
+      "bytes": 77824,
+      "sha256": "fccf947cf8b13cd7f7be70364e33359713b6aee7e22112c708e9202beb7c1583",
+      "nodes": 77,
+      "bounds": [
+        [
+          -10.0,
+          -0.1,
+          -22.0
+        ],
+        [
+          36.0,
+          4.45,
+          25.0
+        ]
+      ],
+      "extents": [
+        46.0,
+        4.55,
+        47.0
+      ],
+      "option": "A"
+    },
+    {
+      "file": "B.glb",
+      "bytes": 63204,
+      "sha256": "aef980e4f8621517e5d57bc92953ef5a6ced984e5b73df94a71535b58691cf74",
+      "nodes": 58,
+      "bounds": [
+        [
+          -10.0,
+          -0.1,
+          -22.0
+        ],
+        [
+          36.0,
+          4.45,
+          25.0
+        ]
+      ],
+      "extents": [
+        46.0,
+        4.55,
+        47.0
+      ],
+      "option": "B"
+    }
+  ],
+  "limitations": [
+    "Simplified pavilion reconstruction: rectangular slab/roof, 8 columns, schematic perimeter glass, one core block; no verified doors/mullions/structure details.",
+    "Interior zone mats/furniture are design hypotheses, not measured. Option external fins/screens are reversible-concept diagrams, not approved heritage changes.",
+    "No construction/flood/egress/structural semantics. GLB for design review only."
+  ]
+}

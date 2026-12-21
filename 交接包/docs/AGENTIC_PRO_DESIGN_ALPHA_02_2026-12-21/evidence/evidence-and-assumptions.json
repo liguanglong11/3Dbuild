@@ -1,0 +1,138 @@
+{
+  "schema": "maibuild/alpha02/evidence-and-assumption-ledger/1",
+  "date": "2026-12-21",
+  "case": "Edith Farnsworth House, 14520 River Road, Plano, IL (hypothetical adaptive reuse concept, no commission)",
+  "candidateScreen": [
+    {
+      "candidate": "Edith Farnsworth House (HABS IL-1105)",
+      "location": "Plano, Illinois, USA",
+      "known_data": "7 public-domain HABS measured drawings (site/plan/elevations/sections/details) + 31 public-domain photos in public repo; clear simple glass pavilion; strong online record",
+      "fit": "excellent for reconstruction test and commercial-reuse design experiment; constrained heritage/flood context makes it a critical test",
+      "selected": true
+    },
+    {
+      "candidate": "Schweikher-Langsdorf House & Studio Museum (HABS IL-340)",
+      "known_data": "HABS drawings incl. floor plan (LOC search result)",
+      "fit": "plausible alternative; not researched in depth; more complex multiple volumes less suitable for first geometry end-to-end",
+      "selected": false
+    },
+    {
+      "candidate": "Quarry Visitor Center (HABS UT-138)",
+      "known_data": "HABS visitor center drawings/caps data (LOC search result)",
+      "fit": "plausible alternative; not researched in depth; NPS facility / different typology",
+      "selected": false
+    }
+  ],
+  "candidateScreenLimit": "Desktop screen only; availability/complexity assessed from search snippets, not a site due-diligence. Selection was based on being able to actually retrieve public-domain measured drawings and reconstruct quickly. Not a claim of \"best commercial site\".",
+  "facts": [
+    {
+      "id": "F-01",
+      "claim": "House designed by Ludwig Mies van der Rohe, built 1945–1951 as one-room weekend retreat; now a house museum; located Plano, Kendall County, IL.",
+      "status": "PUBLIC_SECONDARY",
+      "source": "LOC HABS item il0323 + web search results (National Trust/Wikipedia/Houzz snippets), retrieved 2026-12-21"
+    },
+    {
+      "id": "F-02",
+      "claim": "Address 14520 River Road, Plano, IL; site on Fox River with Fox River Road to north and Plano Milbrook Road to west.",
+      "status": "PUBLIC_RECORD + HABS SITE PLAN",
+      "source": "LOC HABS record/site plan 01_Site Plan"
+    },
+    {
+      "id": "F-03",
+      "claim": "HABS annotated overall roof/terrace rectangle: 77′-4⅜″ × 28′-8″ = 23.57m × 8.74m.",
+      "status": "DRAWING_ANNOTATION",
+      "source": "HABS 02_General Arrangement Plan (local sources/habs); measured drawing by HABS, not our field measurement"
+    },
+    {
+      "id": "F-04",
+      "claim": "HABS section annotations: main floor EL 2′-4″ (0.71m), ceiling EL 11′-9″ (3.58m), top of cornice EL 13′-6″ (4.11m), lower terrace EL 0.",
+      "status": "DRAWING_ANNOTATION",
+      "source": "HABS 04_General Arrangement Sections (local copy)"
+    },
+    {
+      "id": "F-05",
+      "claim": "eight structural steel columns framing glass curtain wall; approx 22ft/6.7m center spacing; core about 24ft long (reported in HABS data pages snippet).",
+      "status": "PUBLIC_RECORD / APPROX",
+      "source": "HABS IL-1105 data pages search snippet + plan reading"
+    },
+    {
+      "id": "F-06",
+      "claim": "about 1,500 sq ft (about140m2) house; about 60-acre site; visitors describe 2 terraces.",
+      "status": "PUBLIC_SECONDARY",
+      "source": "published descriptions in web search results (Houzz/National Trust snippets); no survey validation"
+    },
+    {
+      "id": "F-07",
+      "claim": "Public-domain HABS drawings/photos accessed via public repo copying LOC material; repo README says public domain courtesy LOC; credited Highsmith/Schwartz.",
+      "status": "SOURCE_METADATA",
+      "source": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling ; https://www.loc.gov/pictures/item/il0323/"
+    }
+  ],
+  "derivedOrAssumed": [
+    {
+      "id": "A-01",
+      "assumption": "our simplified model uses a 23.57×8.74 rectangle, 0.15m slab and0.16m roof, 8 columns at x=1.0,7.7,14.4,21.1, floor0.71/ceiling3.58/cornice4.11",
+      "status": "DERIVED_FROM_DRAWING",
+      "confidence": "medium for overall datum; low for structural detail"
+    },
+    {
+      "id": "A-02",
+      "assumption": "west porch/upper terrace width≈4.99m; interior begins at x=4.99; core approx [11.0,5.8]–[18.4,8.74] (21.76m²)",
+      "status": "DERIVED_FROM_DRAWING_APPROX",
+      "confidence": "low–medium; core boundary read from plan image, not measured; actual plan dims may differ"
+    },
+    {
+      "id": "A-03",
+      "assumption": "remaining interior = 23.57×8.74 minus west terrace and core ≈140.63m², close to published ~1,500 sqft=139.4m²; this coincidence is not proof of exact geometry",
+      "status": "DERIVED / SANITY CHECK",
+      "confidence": "medium order-of-magnitude only"
+    },
+    {
+      "id": "A-04",
+      "assumption": "glass mullion layout, doors, operable sashes, exact column sections, kitchen/bath partitions, structural details are schematic and NOT VERIFIED",
+      "status": "UNKNOWN/SCHEMATIC",
+      "confidence": "low"
+    },
+    {
+      "id": "A-05",
+      "assumption": "all option zones/furniture/colors/exterior fins/screens are original design hypotheses, NOT existing conditions, NOT heritage-approved",
+      "status": "DESIGN_HYPOTHESIS",
+      "confidence": "not a factual claim"
+    },
+    {
+      "id": "A-06",
+      "assumption": "the 60-acre site boundary, parking counts, traffic, flood elevation, utilities, noise, accessibility, fire, structure/MEP and costs are NOT VERIFIED; no authoritative parcel boundary acquired",
+      "status": "UNKNOWN",
+      "confidence": "—"
+    },
+    {
+      "id": "A-07",
+      "assumption": "all interior area/path data is the alpha geometry simulation from our simplified rectangles; paths are BFS from entry to zone centroid, not measured egress or evacuation",
+      "status": "SIMULATION",
+      "confidence": "schematic only"
+    }
+  ],
+  "externalSources": [
+    {
+      "title": "Library of Congress / HABS Edith Farnsworth House (HABS IL-1105)",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "publisher": "Library of Congress",
+      "accessed": "2026-12-21",
+      "type": "record + public-domain images metadata",
+      "note": "direct page fetch returned 403, but item metadata appears in search results; actual drawings were obtained from public repo copy below"
+    },
+    {
+      "title": "Public repo copy of HABS drawings/photos",
+      "url": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "publisher": "GitHub / EduardoAndreu",
+      "accessed": "2026-12-21",
+      "licenseClaim": "repo README: drawings/images public domain courtesy US Library of Congress; photos credited Highsmith/Schwartz"
+    },
+    {
+      "title": "official Edith Farnsworth House site",
+      "url": "https://edithfarnsworthhouse.org/",
+      "accessed": "2026-12-21",
+      "type": "official background link; only search snippets consulted"
+    }
+  ]
+}

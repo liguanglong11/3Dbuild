@@ -1,0 +1,171 @@
+{
+  "schema": "maibuild/alpha02/preliminary-quantity-cost/1",
+  "date": "2026-12-21",
+  "currency": "CNY",
+  "basis": "reference unit low/high from current repo asset_registry.json price table; quantities are concept diagrams; NOT quote; NOT construction cost",
+  "options": {
+    "A": {
+      "rows": [
+        {
+          "kind": "info desk",
+          "quantity": 1,
+          "referenceType": "接待台",
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "priced": true
+        },
+        {
+          "kind": "book shelf",
+          "quantity": 3,
+          "referenceType": "书架",
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "priced": true
+        },
+        {
+          "kind": "lounge chair",
+          "quantity": 3,
+          "referenceType": "扶手椅",
+          "unitLow": 600,
+          "unitHigh": 1800,
+          "priced": true
+        },
+        {
+          "kind": "side table",
+          "quantity": 1,
+          "referenceType": "边几",
+          "unitLow": 300,
+          "unitHigh": 800,
+          "priced": true
+        },
+        {
+          "kind": "tea counter",
+          "quantity": 1,
+          "referenceType": null,
+          "unitLow": null,
+          "unitHigh": null,
+          "priced": false
+        },
+        {
+          "kind": "round table",
+          "quantity": 2,
+          "referenceType": "桌子",
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "priced": true
+        },
+        {
+          "kind": "display plinth",
+          "quantity": 2,
+          "referenceType": "展示柜",
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "priced": true
+        },
+        {
+          "kind": "workshop table",
+          "quantity": 2,
+          "referenceType": "桌子",
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "priced": true
+        }
+      ],
+      "quantityTotal": 15,
+      "pricedQty": 14,
+      "coveredShare": 0.933,
+      "furnitureReferenceLow": 16300,
+      "furnitureReferenceHigh": 41200,
+      "unpriced": [
+        "tea counter"
+      ],
+      "constructionFitout": "NOT_ESTIMATED: no reliable local quantities/rates; no contractor quotes; unspecified MEP, lighting, structural, fire, heritage, permitting, contingency excluded"
+    },
+    "B": {
+      "rows": [
+        {
+          "kind": "info counter",
+          "quantity": 1,
+          "referenceType": "接待台",
+          "unitLow": 2000,
+          "unitHigh": 5000,
+          "priced": true
+        },
+        {
+          "kind": "exhibit plinth",
+          "quantity": 2,
+          "referenceType": "展示柜",
+          "unitLow": 2500,
+          "unitHigh": 6000,
+          "priced": true
+        },
+        {
+          "kind": "movable panel",
+          "quantity": 2,
+          "referenceType": "屏风",
+          "unitLow": 800,
+          "unitHigh": 2500,
+          "priced": true
+        },
+        {
+          "kind": "book shelf",
+          "quantity": 2,
+          "referenceType": "书架",
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "priced": true
+        },
+        {
+          "kind": "work table",
+          "quantity": 2,
+          "referenceType": "桌子",
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "priced": true
+        },
+        {
+          "kind": "coffee cart",
+          "quantity": 1,
+          "referenceType": null,
+          "unitLow": null,
+          "unitHigh": null,
+          "priced": false
+        },
+        {
+          "kind": "shared table",
+          "quantity": 1,
+          "referenceType": "桌子",
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "priced": true
+        },
+        {
+          "kind": "meeting table",
+          "quantity": 1,
+          "referenceType": "桌子",
+          "unitLow": 1200,
+          "unitHigh": 3000,
+          "priced": true
+        },
+        {
+          "kind": "display screen",
+          "quantity": 1,
+          "referenceType": "电视柜",
+          "unitLow": 800,
+          "unitHigh": 2000,
+          "priced": true
+        }
+      ],
+      "quantityTotal": 13,
+      "pricedQty": 12,
+      "coveredShare": 0.923,
+      "furnitureReferenceLow": 15800,
+      "furnitureReferenceHigh": 40000,
+      "unpriced": [
+        "coffee cart"
+      ],
+      "constructionFitout": "NOT_ESTIMATED: no reliable local quantities/rates; no contractor quotes; unspecified MEP, lighting, structural, fire, heritage, permitting, contingency excluded"
+    }
+  },
+  "comparisonNote": "A/B furniture reference ranges nearly equal; differences are main areas/zones/furniture types not total. This is screening only. No capex/business-case claim."
+}

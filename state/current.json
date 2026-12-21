@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 35,
+  "revision": 36,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-20T21:50:39.544Z",
+  "updated_at": "2026-12-21T00:49:44.736155Z",
   "project_id": "3dbuild",
-  "current_phase": "COMMERCIAL-ALPHA-01",
-  "current_milestone": "AM-CA01",
+  "current_phase": "AGENTIC-ALPHA-02",
+  "current_milestone": "AM-AA02",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -144,7 +144,13 @@
     "CA-02": "completed",
     "CA-03": "completed",
     "CA-04": "completed",
-    "CA-05": "completed"
+    "CA-05": "completed",
+    "AA02-1": "completed",
+    "AA02-2": "completed",
+    "AA02-3": "completed",
+    "AA02-4": "completed",
+    "AA02-5": "completed",
+    "AA02-6": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -608,9 +614,33 @@
     "CA-05": [
       "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md",
       "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/tests.tap"
+    ],
+    "AA02-1": [
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/source_manifest.json"
+    ],
+    "AA02-2": [
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/evidence-and-assumptions.json",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/geometry.json"
+    ],
+    "AA02-3": [
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-A.svg",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-B.svg"
+    ],
+    "AA02-4": [
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/model-manifest.json",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/site-analysis.svg"
+    ],
+    "AA02-5": [
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/design-book.pdf",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/river-pavilion-concept-teaser.mp4"
+    ],
+    "AA02-6": [
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/tests.tap",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/media-checks.json"
     ]
   },
-  "technical_state": "COMMERCIAL-ALPHA-01 已发布：round 3DBUILD-COMMERCIAL-ALPHA-01；fixed 10fb9a28；publication 16e42280；240/240 verified；HARNESS_REPORTED。6 ACTIVE/5 DRAFT methods、AC-01 两方案、AR-01 limited、Shapely/CP-SAT/IFC、16维 overall NOT_VERIFIED、111/111 tests、真实 Agent/专业盲评 NOT RUN。等待Human验收。",
+  "technical_state": "COMMERCIAL-ALPHA-01 已发布：round 3DBUILD-COMMERCIAL-ALPHA-01；fixed 10fb9a28；publication 16e42280；240/240 verified；HARNESS_REPORTED。6 ACTIVE/5 DRAFT methods、AC-01 两方案、AR-01 limited、Shapely/CP-SAT/IFC、16维 overall NOT_VERIFIED、111/111 tests、真实 Agent/专业盲评 NOT RUN。等待Human验收。 | AGENTIC-ALPHA-02 (2026-12-21): 真实案例 Edith Farnsworth House (HABS IL-1105, public domain drawings). Simulation: 23.57×8.74m envelope; floor0.71/ceiling3.58/cornice4.11; simplified core; A/B concept zones and furniture. Shapely checks no overlap, inside; 3 GLBs (existing/A/B), offline three viewer, 12 WebGL captures, 28.4s MP4, 15-page PDF. 112/112 tests. Professional/survey/agent independent NOT VERIFIED.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -628,7 +658,8 @@
     "A3-4 plan r15/current r28：phase A3-4、milestone AM3-4、tasks A3-4-0..12 completed；docs/contracts only。",
     "A3-4-FR plan r16/current r30：新 phase A3-4-FR/AM3-4-FR/tasks0..6 completed；F-01/F-02/F-03 corrected; findings pending review。",
     "A0-A1 plan r17/current r32：新 phase A0-A1/AM-A0A1/tasks0..9 completed；实际实现Design Core A1、13新tests、110/110。",
-    "COMMERCIAL-ALPHA-01 plan r18/current r34: partial success, controlled alpha; professional overall NOT_VERIFIED."
+    "COMMERCIAL-ALPHA-01 plan r18/current r34: partial success, controlled alpha; professional overall NOT_VERIFIED.",
+    "AGENTIC-ALPHA-02 plan r19/current r36: real HABS case + simplified reconstruction + A/B concepts + models/drawings/video/PDF; limitations recorded."
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -697,10 +728,14 @@
     "CA01：AC-01/AR-01只是合成alpha，总体16维评价NOT_VERIFIED；专业/规范/消防/结构/流线/visibility/无障碍/真实经营未验证",
     "CA01：真实LLM Agent NOT RUN；只有程序化DesignCore客户端，不能称Agent native验证完成",
     "CA01：只有2个面积策略差异较大的布局;未做独立专业盲评；hideout/真实运营 NOT RUN",
-    "CA01：Shapely/CP-SAT/IFC仅在/tmp venv实验，未成生产依赖；CP-SAT只测单区找位子问题，未集成完整多区solver"
+    "CA01：Shapely/CP-SAT/IFC仅在/tmp venv实验，未成生产依赖；CP-SAT只测单区找位子问题，未集成完整多区solver",
+    "AA02：现状是基于HABS图纸的简化重建，不是测绘；core/露台/柱/玻璃/门为近似/未验证；无真实CAD/现场测量",
+    "AA02：A/B概念未经专业/遗产/结构/消防/无障碍/洪泛/运营验证；无独立专业盲评；非施工图",
+    "AA02：效果图为低保真WebGL截图非photoreal；无Blender/路径追踪；视频为模型静帧+Ken Burns非真正3D漫游；无音乐",
+    "AA02：真实外部LLM Agent独立验证 NOT RUN；Harness自身是LLM但无independent benchmark；住宅G6本轮未重跑；未新增DesignCore专业方法。"
   ],
   "blockers": [
-    "Commercial Alpha 专业设计质量/真实Agent/独立盲评 BLOCKED_BY_EXTERNAL_DEPENDENCY（未提供真实数据/专业人员/LLM接入）；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/未授权 NOT_AUTHORIZED"
+    "AA02 专业评审/测量/现场/独立LLM Agent BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED"
   ],
   "open_decision_ids": [
     "H-01",
@@ -713,15 +748,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Commercial Alpha round 3DBUILD-COMMERCIAL-ALPHA-01 已交付并 HARNESS_REPORTED（fixed 10fb9a28、publication 16e42280）。等待 ChatGPT/Human 评审；专业设计质量 overall NOT_VERIFIED，真实 LLM Agent/专业盲评 NOT RUN（外部依赖）；下一阶段 BLOCKED_BY_HUMAN_DECISION，不得自动开始。",
+  "next_action": "Alpha 02 受控概念成果包已交付自审，等待 Human 评审。专业质量/测量/合规 NOT_VERIFIED；独立专业评审/独立Agent/Blender等 BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；production NOT_AUTHORIZED。",
   "last_change": {
-    "at": "2026-12-20T21:50:39.544Z",
+    "at": "2026-12-21T00:49:44.736155Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-COMMERCIAL-ALPHA-01 @ 16e42280; 240/240 verified; HARNESS_REPORTED",
+    "source": "Alpha 02 controlled concept deliverables; HABS sources; self-review only",
     "evidence_refs": [
-      "state/rounds/3DBUILD-COMMERCIAL-ALPHA-01.json",
-      "handoff/rounds/3DBUILD-COMMERCIAL-ALPHA-01/publication.json",
-      "交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/COMMERCIAL_ALPHA_01_REPORT.md"
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/design-book.pdf"
     ]
   }
 }

@@ -1,16 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const script=fileURLToPath(new URL('../examples/commercial-alpha-01/run-alpha.mjs',import.meta.url))
 const evidence=fileURLToPath(new URL('../../交接包/docs/COMMERCIAL_ALPHA_01_2026-12-21/evidence/alpha-run.json',import.meta.url))
 
 test('Commercial Alpha: AC-01 and AR-01 run through DesignCore; honest conditional statuses; divergence; iteration rollback', () => {
+  const original=readFileSync(evidence)
   const r=spawnSync(process.execPath,[script],{encoding:'utf8'})
   assert.equal(r.status,0,r.stderr)
   const x=JSON.parse(readFileSync(evidence,'utf8'))
+  writeFileSync(evidence, original) // do not dirty a prior round's evidence by running this test
   for (const o of ['A','B']) {
     assert.equal(x.ac01[o].checks.area_range.outcome.evaluationStatus,'PASS')
     assert.equal(x.ac01[o].checks.capacity.outcome.evaluationStatus,'ASSUMPTION_BASED')

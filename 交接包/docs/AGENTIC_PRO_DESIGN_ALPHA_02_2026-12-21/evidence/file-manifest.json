@@ -1,0 +1,262 @@
+{
+  "schema": "maibuild/alpha02/file-manifest/1",
+  "date": "2026-12-21",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2788,
+      "sha256": "995f0efd1e0f194911587ed1b91dd9d115d1892ea731c978015537769e080aad"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 19575,
+      "sha256": "c362d81db4e2059d3ae99bbef110c8a007314f25f801f6fd2a810f47ff0e9910"
+    },
+    {
+      "path": "evidence/agent-trace.jsonl",
+      "bytes": 1522,
+      "sha256": "c9516d255a824e3cbe01ed1b79e1aad514596e7a7f52acf821afeeaf53a4645c"
+    },
+    {
+      "path": "evidence/cost-and-quantity.json",
+      "bytes": 4694,
+      "sha256": "006f0a33f9df7434873ca732e4ee22e6c73d095ab13cf30a296c8e6dd54c21f0"
+    },
+    {
+      "path": "evidence/evidence-and-assumptions.json",
+      "bytes": 7007,
+      "sha256": "622bf3be5c1be6879b93fc053c02d6ac4e236ea496f5355b7903cc84bb658bbb"
+    },
+    {
+      "path": "evidence/geometry.json",
+      "bytes": 93572,
+      "sha256": "0552d766dde5814207c02718dbb037ff2427a729c2088d5fb09dcf0b502f1329"
+    },
+    {
+      "path": "evidence/media-checks.json",
+      "bytes": 2622,
+      "sha256": "26dfcdbded5c9ff99d882e583a6b4cd1baf67ddb87d19d41a727c765f20d5ae6"
+    },
+    {
+      "path": "evidence/tests.tap",
+      "bytes": 26198,
+      "sha256": "57e8307c5c73a37e6a7a9e9e03fa19a043dab2dde093ae5f490ae35eee883a06"
+    },
+    {
+      "path": "generated/3d/A.glb",
+      "bytes": 77824,
+      "sha256": "fccf947cf8b13cd7f7be70364e33359713b6aee7e22112c708e9202beb7c1583"
+    },
+    {
+      "path": "generated/3d/B.glb",
+      "bytes": 63204,
+      "sha256": "aef980e4f8621517e5d57bc92953ef5a6ced984e5b73df94a71535b58691cf74"
+    },
+    {
+      "path": "generated/3d/existing.glb",
+      "bytes": 42684,
+      "sha256": "01fea8a29363a37aeebaa029506b31e327160f7b4594bdf70320a4415956c6c9"
+    },
+    {
+      "path": "generated/3d/model-manifest.json",
+      "bytes": 2046,
+      "sha256": "72f0ee5a03c1620741bfe9f902c27ef33be9089edbdb5b9be50f9ca317a40dca"
+    },
+    {
+      "path": "generated/3d/standalone-A.html",
+      "bytes": 1515623,
+      "sha256": "a4f521a43eb88154f0be860871bbfd1457890486c0d3e6dd8309346bcc3453fd"
+    },
+    {
+      "path": "generated/3d/standalone-B.html",
+      "bytes": 1496127,
+      "sha256": "27e5075cb7637ce0a597e726424bfffb16516a602ce205f9d152253237a892c5"
+    },
+    {
+      "path": "generated/3d/standalone-existing.html",
+      "bytes": 1468774,
+      "sha256": "c66c00fa20b458a59f43b88406c9bcbae2c7fb5453f93a4a436a68f5bb851480"
+    },
+    {
+      "path": "generated/3d/viewer.bundle.js",
+      "bytes": 1409548,
+      "sha256": "05d53a55b93d72a5b9abad42daf08a42e8e058fc5e00fb9f51e32e92084a9a99"
+    },
+    {
+      "path": "generated/3d/viewer.html",
+      "bytes": 2192,
+      "sha256": "49373be1c1dfb515d63ba1ea55e474994dc01a3948fe1be82240eadadc27e20b"
+    },
+    {
+      "path": "generated/design-book.pdf",
+      "bytes": 4217007,
+      "sha256": "f90304d6c3f16f975faf9afcffa3c4a190bd40568fa828f5bc41aa8ff6775c14"
+    },
+    {
+      "path": "generated/drawings/elevation-south.svg",
+      "bytes": 3666,
+      "sha256": "56d380d5fd10262ea78accc001dba938006e9cf6182955703498b580496ab229"
+    },
+    {
+      "path": "generated/drawings/plan-A.svg",
+      "bytes": 11223,
+      "sha256": "98477a4b0da3c41c4035ae903343a25ff826814173eb3b98b2cd5f96b595adb9"
+    },
+    {
+      "path": "generated/drawings/plan-B.svg",
+      "bytes": 12113,
+      "sha256": "3f507f0d6634a2d18eec8c95edb4f01c96649d23d6a0881132c5ed3986fce0d1"
+    },
+    {
+      "path": "generated/drawings/plan-existing.svg",
+      "bytes": 4495,
+      "sha256": "e867b87f8920f31fd6b73e09d395737006fad43f04487505bfcb79a9bc713189"
+    },
+    {
+      "path": "generated/drawings/section-long.svg",
+      "bytes": 4923,
+      "sha256": "9da875e644321c9712d342f46f4addc082ade87ea2bb0f88c16beab8b59e64bf"
+    },
+    {
+      "path": "generated/drawings/site-analysis.svg",
+      "bytes": 11107,
+      "sha256": "9fde4d0caedbb27b63c1337faf36ac03520662a7179200ba2c37ca3bb125d898"
+    },
+    {
+      "path": "generated/renders/A-aerial.png",
+      "bytes": 51114,
+      "sha256": "ac3db893f4c6a015ff34e61105c2437d1cc0b25423cfb611a71a6dc3da15e5a3"
+    },
+    {
+      "path": "generated/renders/A-exterior.png",
+      "bytes": 68058,
+      "sha256": "764000f020d4edea3e94dac25ce875f0221860216e610e674654f7e05d6abb2e"
+    },
+    {
+      "path": "generated/renders/A-interior.png",
+      "bytes": 79287,
+      "sha256": "b253aa72f330d729ed57f3cec139e90d8b3bd00d1d3a9e8d50ccd2eafc66e3e8"
+    },
+    {
+      "path": "generated/renders/A-reading.png",
+      "bytes": 47451,
+      "sha256": "e2624b2c80949a892c2002f37a2dc35a1bc9a23d54a5f92d39e51e14573845a7"
+    },
+    {
+      "path": "generated/renders/A-south.png",
+      "bytes": 50356,
+      "sha256": "a713f8926ff8f2e0e7931099fee8800f058b2d461d72e502bcd5d2114cd3a7af"
+    },
+    {
+      "path": "generated/renders/A-tea.png",
+      "bytes": 84012,
+      "sha256": "aebdabed72eb0019f25697b374eb31430c376c680bc0bf10ddc756fcc3e8d02e"
+    },
+    {
+      "path": "generated/renders/B-aerial.png",
+      "bytes": 51479,
+      "sha256": "fbb4771bd493b3d89c37d78597ac7a1e5fa667a5089201594dccd5d2586df3b6"
+    },
+    {
+      "path": "generated/renders/B-east.png",
+      "bytes": 91466,
+      "sha256": "052dd740fc8dc1668a83107ce126e02d4b4a4fe7b33580272a83bbf2fbe717c7"
+    },
+    {
+      "path": "generated/renders/B-exterior.png",
+      "bytes": 62527,
+      "sha256": "12dd2387e09443a7507f54f79580cde27f7cfb0296fe88d8814fa15db2b649a7"
+    },
+    {
+      "path": "generated/renders/B-interior.png",
+      "bytes": 73915,
+      "sha256": "48922f1c7de27e64143bed40d4cba938a72e04caa3f8b7cd946e6e7785729d63"
+    },
+    {
+      "path": "generated/renders/B-south.png",
+      "bytes": 47258,
+      "sha256": "eb1aca428809d0110be0d46594d877c48bff8ce9206fa4ba24866c12e54cf31f"
+    },
+    {
+      "path": "generated/renders/existing-exterior.png",
+      "bytes": 51025,
+      "sha256": "dc249a828a88e0b4a0c656c118eddd850687f68fe4c438797c17089439feb3ad"
+    },
+    {
+      "path": "generated/river-pavilion-concept-teaser.mp4",
+      "bytes": 994975,
+      "sha256": "e1dc89fc8eca72a4f5a7db33849499d895a163929b5bc4186fdae025bbc27232"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2118,
+      "sha256": "34a8ba68ea87c81c017c4b8250c28c4d9dd14457e75f0f84496082e75876f22a"
+    },
+    {
+      "path": "portfolio.html",
+      "bytes": 23903,
+      "sha256": "c114c65c1313a0fbba93f2e33dbe156c93e1a1d3938304301976602f20c1bdc1"
+    },
+    {
+      "path": "sources/habs/01_Site Plan.webp",
+      "bytes": 701456,
+      "sha256": "b72f8c8219773d99620378686445d8a79a637e5b115ba70321edb53236d5ba86"
+    },
+    {
+      "path": "sources/habs/02_General Arrangement Plan.webp",
+      "bytes": 91954,
+      "sha256": "2b078f5f2c25f33d1843e5468feef7b5da147ca7d1859def6ff388d4b7ddaa23"
+    },
+    {
+      "path": "sources/habs/03_General Arrangement Elevations.webp",
+      "bytes": 30766,
+      "sha256": "fe1d3fea0af245e95462da06eba411f4fb421f1cbb68aae6ff933f5462c58701"
+    },
+    {
+      "path": "sources/habs/04_General Arrangement Sections.webp",
+      "bytes": 55314,
+      "sha256": "8ebbcd630168bff6eb53b65b7dfaedb9e1b78b477319dc95dfad6bc7ec73b699"
+    },
+    {
+      "path": "sources/habs/05_Interior Elevations.webp",
+      "bytes": 69814,
+      "sha256": "d902f669a84e5b178dbb3b879a24793b028fed1a08343b0962fea637b47e7fbe"
+    },
+    {
+      "path": "sources/habs/06_Detail Sections and Elevations.webp",
+      "bytes": 80628,
+      "sha256": "260636e3f0f355cf1c5ae9045a27e1439574bdc03ef24b08a4f0d12c91f19ae3"
+    },
+    {
+      "path": "sources/habs/07_Construction Details.webp",
+      "bytes": 181384,
+      "sha256": "2dad5bcadfdff06d3e510a2a12fd28f738742e83f05478d28d917f3ca75f1c78"
+    },
+    {
+      "path": "sources/photos/02_colour_dining-area_looking-north-west.webp",
+      "bytes": 3448098,
+      "sha256": "2976fdc6d840bec8ee611c1b4d03e2dc365d03d0d1cd5d686c5db08eb363ae43"
+    },
+    {
+      "path": "sources/photos/03_colour_south-lawn_looking-north.webp",
+      "bytes": 3897812,
+      "sha256": "d05dfc9d5b84e4f5b40b970e3720431f96f507b999965f89736b54c3ba375cc9"
+    },
+    {
+      "path": "sources/photos/10_colour_detail_column-to-fascia.webp",
+      "bytes": 327906,
+      "sha256": "953face22b085699c35f189c0b643381c7458a6a2595e2e90b2c913c20baf8a5"
+    },
+    {
+      "path": "sources/photos/10_colour_sleeping-area_looking-north.webp",
+      "bytes": 3399902,
+      "sha256": "287d77044fb78a84084515032809d953e05fa9d8757b0847e809b57aa7f541d1"
+    },
+    {
+      "path": "sources/source_manifest.json",
+      "bytes": 11133,
+      "sha256": "19fe6f32ff6a551663306812453c3de9f4ddebc66ad5995f646b56acce3eac95"
+    }
+  ],
+  "count": 51
+}

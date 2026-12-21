@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 18,
-  "updated_at": "2026-12-20T21:43:36.090623Z",
+  "revision": 19,
+  "updated_at": "2026-12-21T00:49:44.736155Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -113,6 +113,11 @@
       "id": "COMMERCIAL-ALPHA-01",
       "title": "COMMERCIAL-ALPHA-01 · Commercial Design Intelligence Alpha（2026-12-21）",
       "detail": "在A0+A1 DesignCore上实现11个结构化方法(6 ACTIVE/5 DRAFT)、AC-01两方案、AR-01有限泛化、Shapely/CP-SAT/IFC实际实验、16维评价、111测试与限制报告。"
+    },
+    {
+      "id": "AGENTIC-ALPHA-02",
+      "title": "AGENTIC-ALPHA-02 · Agentic Professional Design Alpha 02（2026-12-21）",
+      "detail": "真实HABS案例→简化重建→A/B概念→图纸/GLB/模型截图/MP4/PDF；来源假设台账、失败记录与限制。"
     }
   ],
   "milestones": [
@@ -230,6 +235,11 @@
       "id": "AM-CA01",
       "title": "AM-CA01 · Commercial Design Intelligence Alpha 受控验收",
       "phase": "COMMERCIAL-ALPHA-01"
+    },
+    {
+      "id": "AM-AA02",
+      "title": "AM-AA02 · Farnsworth River Pavilion Alpha 02 自审交付",
+      "phase": "AGENTIC-ALPHA-02"
     }
   ],
   "tasks": [
@@ -1548,6 +1558,54 @@
       "milestone": "AM-CA01",
       "depends_on": [],
       "acceptance": "Report/README/evidence/tests111/111; no production/data change; external dependency flagged",
+      "status": "planned"
+    },
+    {
+      "id": "AA02-1",
+      "title": "AA02 案例与HABS来源",
+      "milestone": "AM-AA02",
+      "depends_on": [],
+      "acceptance": "Farnsworth House HABS 7图纸+照片来源公开领域，来源台账/候选筛选",
+      "status": "planned"
+    },
+    {
+      "id": "AA02-2",
+      "title": "AA02 简化重建/假设台账",
+      "milestone": "AM-AA02",
+      "depends_on": [],
+      "acceptance": "23.57×8.74, floor.71/ceiling3.58/cornice4.11; core/terrace approx; unknowns",
+      "status": "planned"
+    },
+    {
+      "id": "AA02-3",
+      "title": "AA02 A/B概念与几何",
+      "milestone": "AM-AA02",
+      "depends_on": [],
+      "acceptance": "A River Reading Room, B Community Atelier; zone areas inside/no-overlap; Shapely checks",
+      "status": "planned"
+    },
+    {
+      "id": "AA02-4",
+      "title": "AA02 3D/图纸/渲染",
+      "milestone": "AM-AA02",
+      "depends_on": [],
+      "acceptance": "3 GLBs + offline viewer + SVG site/plan/elev/section + 12 PNG from actual WebGL",
+      "status": "planned"
+    },
+    {
+      "id": "AA02-5",
+      "title": "AA02 视频/PDF成果",
+      "milestone": "AM-AA02",
+      "depends_on": [],
+      "acceptance": "28.4s MP4; 15-page PDF portfolio; HTML index",
+      "status": "planned"
+    },
+    {
+      "id": "AA02-6",
+      "title": "AA02 证据/测试/自审",
+      "milestone": "AM-AA02",
+      "depends_on": [],
+      "acceptance": "112/112 tests; media checks; assumptions; report; honest NOT_VERIFIED limits",
       "status": "planned"
     }
   ]

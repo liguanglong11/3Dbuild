@@ -1,0 +1,85 @@
+{
+  "schema": "maibuild/alpha02/media-checks/1",
+  "date": "2026-12-21",
+  "files": {
+    "generated/design-book.pdf": {
+      "bytes": 4217007,
+      "sha256": "f90304d6c3f16f975faf9afcffa3c4a190bd40568fa828f5bc41aa8ff6775c14"
+    },
+    "generated/river-pavilion-concept-teaser.mp4": {
+      "bytes": 994975,
+      "sha256": "e1dc89fc8eca72a4f5a7db33849499d895a163929b5bc4186fdae025bbc27232"
+    },
+    "generated/3d/existing.glb": {
+      "bytes": 42684,
+      "sha256": "01fea8a29363a37aeebaa029506b31e327160f7b4594bdf70320a4415956c6c9"
+    },
+    "generated/3d/A.glb": {
+      "bytes": 77824,
+      "sha256": "fccf947cf8b13cd7f7be70364e33359713b6aee7e22112c708e9202beb7c1583"
+    },
+    "generated/3d/B.glb": {
+      "bytes": 63204,
+      "sha256": "aef980e4f8621517e5d57bc92953ef5a6ced984e5b73df94a71535b58691cf74"
+    },
+    "generated/3d/standalone-A.html": {
+      "bytes": 1515623,
+      "sha256": "a4f521a43eb88154f0be860871bbfd1457890486c0d3e6dd8309346bcc3453fd"
+    },
+    "generated/3d/standalone-B.html": {
+      "bytes": 1496127,
+      "sha256": "27e5075cb7637ce0a597e726424bfffb16516a602ce205f9d152253237a892c5"
+    },
+    "generated/3d/standalone-existing.html": {
+      "bytes": 1468774,
+      "sha256": "c66c00fa20b458a59f43b88406c9bcbae2c7fb5453f93a4a436a68f5bb851480"
+    },
+    "generated/3d/viewer.bundle.js": {
+      "bytes": 1409548,
+      "sha256": "05d53a55b93d72a5b9abad42daf08a42e8e058fc5e00fb9f51e32e92084a9a99"
+    },
+    "portfolio.html": {
+      "bytes": 23903,
+      "sha256": "c114c65c1313a0fbba93f2e33dbe156c93e1a1d3938304301976602f20c1bdc1"
+    }
+  },
+  "video": {
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "nb_frames": "426"
+        }
+      ],
+      "format": {
+        "duration": "28.400000",
+        "size": "994975"
+      }
+    },
+    "duration": 28.4,
+    "size": 994975,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "nb_frames": "426"
+      }
+    ]
+  },
+  "pdf": {
+    "pages": 15,
+    "bytes": 4217007
+  },
+  "viewerChecks": {
+    "standaloneA_fileURL_ready": true,
+    "drag_and_zoom_screenshot_captured": "/tmp/a02_standalone_check2.png (transient)",
+    "normal_http_viewer_captures": "12 PNG at1600x900 from actual GLB/WebGL",
+    "note": "WebGL captured headless Chromium SwiftShader; low-fidelity schematic, not photoreal."
+  },
+  "renderNote": "Our own model-derived captures; no AI-generated architectural images. No music/sound included."
+}
