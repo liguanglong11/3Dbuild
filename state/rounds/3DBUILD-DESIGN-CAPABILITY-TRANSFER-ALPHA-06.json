@@ -326,8 +326,33 @@
     "L3": "0ebb56709f3c680edd289263efc0c79426b57a3da7c8f524ad222c8b4b28e56f"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T05:49:40.883Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:340b0be96ac20fbb9bad4a55cded58c0343fd29e",
+        "report_hash:2a1166a9fe936d518a7f33bcdb00c8493595ca0c6d441f8696bd45006d913c0a"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "340b0be96ac20fbb9bad4a55cded58c0343fd29e",
+    "published_at": "2026-12-21T05:49:40.883Z",
+    "verified": true,
+    "files_verified": 295,
+    "report_sha256": {
+      "L1": "9e3c17dba6039ebf6e23f9ac90057620b5ec2dba7bd54603acf19fb6af087e26",
+      "L2": "302666fd63cb62cf0e35f9702ae811d4cf833e565cd579388f07086f35463e61",
+      "L3": "0ebb56709f3c680edd289263efc0c79426b57a3da7c8f524ad222c8b4b28e56f"
+    },
+    "report_hash": "2a1166a9fe936d518a7f33bcdb00c8493595ca0c6d441f8696bd45006d913c0a",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "73f79b0219dd32512f4a084e45c6b211d7d3b0af6a4582fc2a5790b6568c8c31"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 44,
+  "revision": 45,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T05:47:43.017139Z",
+  "updated_at": "2026-12-21T06:00:39.334Z",
   "project_id": "3dbuild",
   "current_phase": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
   "current_milestone": "AM-DCT06",
@@ -763,7 +763,7 @@
       "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap"
     ]
   },
-  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05 已发布：fixed 36c8727；publication 3c46640；284/284 verified；HARNESS_REPORTED。新项目 EMBER & TIDE；验证器16PASS/1FAIL/1NOT_VERIFIED；13图纸 ED 8/8 PASS；Blender 642 objects + 6 静帧；漫游19.1s、宣传片27.2s；115/115 tests；design L2/visual/W2/P2/XM FAIL；模型对照 BLOCKED。 | DESIGN-CAPABILITY-TRANSFER-ALPHA-06 (2026-12-21): capability pack M1..M7; transfer arms A/B both 15/15 PASS → CT-04 FAIL; D-01 schemes S1/S2/S3 all 16 PASS with V-03 FAIL; walkthrough re-rendered 1280x720/4spp + sound design (WV-08 PASS); promo + sound design (PV-05 PASS); verifier generalised to program-based aggregation; 116/116 tests; model comparison BLOCKED.",
+  "technical_state": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 已发布：fixed 634975e；publication 340b0be；295/295 verified；HARNESS_REPORTED。能力包 M1..M7；arm A/B 均 15/15 PASS → CT-04 FAIL；D-01 三方案均 16 PASS 且 V-03 仍 FAIL；漫游重渲染 1280x720/4spp+声音设计（WV-08 PASS）；宣传片加声音设计（PV-05 PASS）；验证器泛化无回归；116/116 tests；模型对照 BLOCKED。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -893,14 +893,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Design Capability Transfer Alpha06 已交付自审：能力迁移 CT-04 FAIL（能力包未带来可测量提升），design L2 FAIL、ED 8/8 PASS、visual/W2/P2/XM 未达标。等待 ChatGPT/Human 评审；D-01 取舍与下一阶段 BLOCKED_BY_HUMAN_DECISION。",
+  "next_action": "Design Capability Transfer Alpha06 已交付并 HARNESS_REPORTED（fixed 634975e、publication 340b0be）。能力迁移 CT-04 FAIL（能力包未带来可测量提升）；design L2 FAIL、ED 8/8 PASS、visual/W2/P2/XM 未达标。等待 ChatGPT/Human 评审；D-01 取舍与下一阶段 BLOCKED_BY_HUMAN_DECISION。",
   "last_change": {
-    "at": "2026-12-21T05:47:43.017139Z",
+    "at": "2026-12-21T06:00:39.334Z",
     "by": "agent",
-    "source": "Alpha06 capability transfer experiment, D-01 scheme study, media improvements and self-assessment",
+    "source": "workbench_handoff_publish 3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06 @ 340b0be; 295/295 verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md",
-      "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json"
+      "state/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06.json",
+      "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/publication.json",
+      "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md"
     ]
   }
 }
