@@ -1,0 +1,1 @@
+MAIBuild · Professional Visual Realism & Authenticity Alpha 10 — 以 KILN & CO / Alpha09 D′ 为固定基线，实际测试 A 专业扫描人物、B 真实摄影人物合成、C 成熟绑定人物与动作库、D AI 人物生成/局部重绘、E CG+AI+真实内容混合、F 无人物环境真实感；要求远/中/近景、失败保留、设计保真、十维评价、动态样片及可查看 Workbench 媒体；不得付费/未授权调用；不得重做设计。

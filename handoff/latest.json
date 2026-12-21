@@ -1,23 +1,15 @@
 {
   "schema_version": 1,
-  "round": "3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09",
-  "slug": "3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09",
-  "generated_at": "2026-12-21T11:16:05.767Z",
-  "commit": "2e2f2214191bff7831f97ed8cd36d9782863441f",
-  "base": "ed67ae6a859619b0b4f514d6767d77f38875b040",
+  "round": "3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
+  "slug": "3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
+  "generated_at": "2026-12-21T12:41:18.646Z",
+  "commit": "01d9df8cb5e5e781343bf260a565d969972471cf",
+  "base": "b88b1971ec8325dd87656a928c476f77c450caa3",
   "repo": "liguanglong11/3Dbuild",
-  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/handoff.md",
-  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/manifest.json",
-  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/review-request.txt",
-  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：2e2f2214191bff7831f97ed8cd36d9782863441f\n",
+  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/handoff.md",
+  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/manifest.json",
+  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/review-request.txt",
+  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：01d9df8cb5e5e781343bf260a565d969972471cf\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/handoff.md",
-  "publication": {
-    "branch": "handoff",
-    "commit": "418ed78861b883a87327100395d4378c3fbde333",
-    "published_at": "2026-12-21T11:20:11.967Z",
-    "verified": true,
-    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/handoff.md"
-  }
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/handoff.md"
 }

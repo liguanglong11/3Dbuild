@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-21T12:41:18.646Z",
+  "task": {
+    "task_id": "3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
+    "title": "Alpha10 专业视觉真实感与真实性：以 Alpha09 D′ 为固定基线，实际测试 A 扫描人物、B 摄影人物合成、C 绑定人物+动作、D AI 人物、E 混合、F 无人物环境；做 far/mid/near 质量检查、失败修正/再实验、设计保真、十维自评与动态预览。",
+    "text_path": "state/tasks/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10.md",
+    "text_sha256": "163473e3244876f90d865c31cbbd68919120e23da4edb0915b26eeaadf49fd97"
+  },
+  "commit": "01d9df8cb5e5e781343bf260a565d969972471cf",
+  "base_commit": "b88b1971ec8325dd87656a928c476f77c450caa3",
+  "branch": "professional-visual-realism-alpha-10",
+  "changed_files": [
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/.gitignore",
+      "status": "added",
+      "lines": 3,
+      "bytes": 72,
+      "sha256": "56346d427195952e307a31425db4b530f2d332697ff3428d99025d986fdecdc6"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/README.md",
+      "status": "added",
+      "lines": 50,
+      "bytes": 4031,
+      "sha256": "fad3b35dff0ba84274d5e7d0dc6802312b735cd69febb4843e98334259d300e0"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/asset-licenses-alpha10.json",
+      "status": "added",
+      "lines": 134,
+      "bytes": 6256,
+      "sha256": "75635adf9e745c29219b6854a164b0c9b170176fb205f22e7d07c7120858895f"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/build_env_auth.py",
+      "status": "added",
+      "lines": 105,
+      "bytes": 5329,
+      "sha256": "37f957a798492fe7cbe53477582e1b99a2cdde1d17c4b5920b3ae3a60abd770d"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/build_rig_scene.py",
+      "status": "added",
+      "lines": 59,
+      "bytes": 2968,
+      "sha256": "e8fb5b40d840d300967419aef25580f3f748366e41417471737077931c62bb5d"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/build_scan_scene.py",
+      "status": "added",
+      "lines": 83,
+      "bytes": 4611,
+      "sha256": "d15f817fa4e0532ff88c4d1150df9b3c3dd60b77d8f045c81e4e0fe45c247c2f"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/make_alpha10_comparisons.py",
+      "status": "added",
+      "lines": 63,
+      "bytes": 5317,
+      "sha256": "eadff3a38adb7f6ed9d8021123ef2ee6f9fed698869070c2850d22e7e53aa090"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/make_alpha10_evidence.py",
+      "status": "added",
+      "lines": 48,
+      "bytes": 3804,
+      "sha256": "3b4285450f9ecb3342220dae573fbf2f221a4c463ae117d4e127dce54c9f575e"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/photo_composite_route_b.py",
+      "status": "added",
+      "lines": 63,
+      "bytes": 3358,
+      "sha256": "fa77a2006e5f93783ef184b84ff9619c70a4bbbc213b236385cb31b25c4ef7ba"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/photo_finish.py",
+      "status": "added",
+      "lines": 88,
+      "bytes": 3721,
+      "sha256": "fc95e64a40e232ae9cbc5f53909963ec4b49885553bb301254d90175a5e9c0fb"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/render_views.py",
+      "status": "added",
+      "lines": 25,
+      "bytes": 1533,
+      "sha256": "67ab70bdc520dd78a9b7d4963a76665b1e2188bc0f639a8f6b3a344fa4a59d4e"
+    },
+    {
+      "path": "mbp/examples/professional-visual-realism-alpha-10/render_walk_preview.py",
+      "status": "added",
+      "lines": 16,
+      "bytes": 1473,
+      "sha256": "a79d550e13cb1b556d5ce5a373e10e39dad7f06cf7ca71f8c84d6e5d44c2b42a"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 1053,
+      "bytes": 53992,
+      "sha256": "edafea6e50408cc9eb5691eeba79b13858e498daeb49d013528ba73746a2a075"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 2108,
+      "bytes": 77132,
+      "sha256": "123b46b67813ebe62940f8dcffdfe35216ff9a004f1704dae9d3995683de864a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/ALPHA10_REPORT.md",
+      "status": "added",
+      "lines": 126,
+      "bytes": 17026,
+      "sha256": "a0cc9be2dd946bef3463f257fe47a95392790e88b1b843906dcc5542bc0b5233"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/README.md",
+      "status": "added",
+      "lines": 52,
+      "bytes": 5211,
+      "sha256": "88fac5ca61ba2f0c0fa238d4ef03353f235be1f74921f13f8923676c000bbb8f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/ai-blocked.json",
+      "status": "added",
+      "lines": 15,
+      "bytes": 1023,
+      "sha256": "96b141f106d7df926241f03b4b3b995fcd12fd254c458b811e0199a71c6baa43"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/asset-licenses.json",
+      "status": "added",
+      "lines": 134,
+      "bytes": 6256,
+      "sha256": "75635adf9e745c29219b6854a164b0c9b170176fb205f22e7d07c7120858895f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/benchmark_frozen.json",
+      "status": "added",
+      "lines": 50,
+      "bytes": 3620,
+      "sha256": "b3b228e11ae0da8da1458b9721d3a4942d029dc9236d2e240d327bbe3ec6f832"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/design-fidelity.json",
+      "status": "added",
+      "lines": 32,
+      "bytes": 2510,
+      "sha256": "0996732b346e63ac6e6735f6dde94081710c289edb8e3198ff30c106cf01a1e0"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/design.json",
+      "status": "added",
+      "lines": 2170,
+      "bytes": 36938,
+      "sha256": "eb79a0115c652ca3233751b4cd4f368b8979e3e3faeb2b473c90e714beb3b75e"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/environment.json",
+      "status": "added",
+      "lines": 13,
+      "bytes": 1710,
+      "sha256": "6126707859c6750009050bde7b55c856dafc857a938e8715069695e728c04ecf"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/evaluation.json",
+      "status": "added",
+      "lines": 52,
+      "bytes": 6088,
+      "sha256": "71f0b90cf93774899de14fef72afd7ab6a9db1337a334eaf4809695c14f9de8f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/file-hashes.json",
+      "status": "added",
+      "lines": 370,
+      "bytes": 16950,
+      "sha256": "a1bdd57295ed98d52af7c75776fb19d2547983537989201d74b7f151baecfdd0"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/final-metrics.json",
+      "status": "added",
+      "lines": 306,
+      "bytes": 10578,
+      "sha256": "38f16742696a7fff3e2e5a02cb464b084b880649f609098f7505c8f11d994826"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/image-index.json",
+      "status": "added",
+      "lines": 168,
+      "bytes": 5897,
+      "sha256": "d17c443f30c1baa099ded23d734d42374542138d80d6fed042c6282047f4d8f6"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/inherited_architecture-invariance.json",
+      "status": "added",
+      "lines": 183,
+      "bytes": 2683,
+      "sha256": "8d4b53eb23c46da3dde4ad41370f54b93378d0f73052614438a774b0f74b64a1"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/inherited_furniture-invariance.json",
+      "status": "added",
+      "lines": 683,
+      "bytes": 13471,
+      "sha256": "df77b9336d040eb8a93c436fd80b250e018b9e2e78880e76dc019c0e5d31cf89"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/motion.json",
+      "status": "added",
+      "lines": 13,
+      "bytes": 1343,
+      "sha256": "9e612800137b07514e8b09676a35eed67009cbdce43ab30538f1dfe911635706"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/render-timings.json",
+      "status": "added",
+      "lines": 21,
+      "bytes": 421,
+      "sha256": "8f639f0cf76b9624d96d7ca102fae54bfc79f7bf1ebb6d88017bbaf683160b37"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/routes.json",
+      "status": "added",
+      "lines": 104,
+      "bytes": 12722,
+      "sha256": "521c20011b46b9dd65b6365a4c47f49cb667229ff77da482fed8c275dd39d920"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/baseline_alpha09_dprime/d-gallery.png",
+      "status": "added",
+      "lines": 9507,
+      "bytes": 2250812,
+      "sha256": "a812a3172cc99189f2b79bf0dae928a1497b9d02373b3d50bc67cd00ec3c106a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/baseline_alpha09_dprime/d-hero.png",
+      "status": "added",
+      "lines": 9289,
+      "bytes": 2267356,
+      "sha256": "fc907b7f3b97e2846824b1c0802dce83172d65b077edb4c4b8b0da4f4f285a80"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/baseline_alpha09_dprime/d-studio.png",
+      "status": "added",
+      "lines": 8841,
+      "bytes": 2249051,
+      "sha256": "c78dcaf79519828147fef42e0b4b1283f1c8c1b07a759bb738dc222a371e3f2b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/baseline_alpha09_dprime/d-tea.png",
+      "status": "added",
+      "lines": 9432,
+      "bytes": 2332012,
+      "sha256": "1d7a491c0e9ff0d56b13246f9dbda40092132ad17e9f494cbf63c23a75ffd769"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/all-views-alpha09-vs-alpha10-best.jpg",
+      "status": "added",
+      "lines": 2656,
+      "bytes": 795089,
+      "sha256": "244182b302f8c147500f979e55625dc81ddda0bb84de904cb9a0396daa5c4e56"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/failed-iterations-strip.jpg",
+      "status": "added",
+      "lines": 570,
+      "bytes": 161304,
+      "sha256": "0d6f9c9ee761cb3f89fdc99c0d6be9b0fde19cd7ec1ecc5b1c97e4f5cea9feff"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/gallery-alpha09-vs-alpha10-best.jpg",
+      "status": "added",
+      "lines": 660,
+      "bytes": 221426,
+      "sha256": "8022cca58965e372b72b1cac061aac5b630a5cc05c66b32b5b8da4e914043acd"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/hero-alpha09-vs-alpha10-best.jpg",
+      "status": "added",
+      "lines": 744,
+      "bytes": 209523,
+      "sha256": "915ba26bbc6899688de283fa1da6db55d53f764ed1e9fc2e1242cf14bd90a1ec"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/human-defect-zooms.jpg",
+      "status": "added",
+      "lines": 718,
+      "bytes": 180787,
+      "sha256": "07ac9dc62454ec6a9856e98a5ae09fb6069a91f68d29b63467bf3440236d85b4"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/humans-far-mid-near.jpg",
+      "status": "added",
+      "lines": 1901,
+      "bytes": 566585,
+      "sha256": "82131034d4d783c4ec6b0eae9bde12a373013b0254c6a6afe6565a497cd9afca"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/six-routes-hero-overview.jpg",
+      "status": "added",
+      "lines": 1464,
+      "bytes": 418337,
+      "sha256": "9de0a243618c168c82df4065b768903a9ef4b45543769c57b1433fe52d46db22"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/studio-alpha09-vs-alpha10-best.jpg",
+      "status": "added",
+      "lines": 734,
+      "bytes": 229557,
+      "sha256": "ff71b343727e4abcd381c0676a031e4d1ac0cc626eaf1704905042d29534b5b0"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/compare/tea-alpha09-vs-alpha10-best.jpg",
+      "status": "added",
+      "lines": 766,
+      "bytes": 233108,
+      "sha256": "2efa9929b92336414cb1880d9ff28e7cb5ac480da7600bfb03534d68551d2f03"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/iterations/A_scan_near_v1_failed.png",
+      "status": "added",
+      "lines": 4155,
+      "bytes": 999958,
+      "sha256": "345bbef53b0739a106927ced70bb9cd8b708ed2ec014e7873494788fa4a4f235"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/iterations/B_photo_far_v1_raw.png",
+      "status": "added",
+      "lines": 9118,
+      "bytes": 2272780,
+      "sha256": "1c4be5cacffd521fdcd359e7c7c61441ac4203bc2993adbe3b40e66dee163967"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/iterations/C_idle_retarget_attempt_failed.png",
+      "status": "added",
+      "lines": 5033,
+      "bytes": 1277907,
+      "sha256": "52057c944d2a00d7d56955fac7b714ffeb83ab1ee6c1e34313a6ca2dab658aaa"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/iterations/C_rig_near_v1_failed.png",
+      "status": "added",
+      "lines": 3556,
+      "bytes": 908768,
+      "sha256": "a5182b4e454e41642a5312ccd16a51ab58019cce5bece05a27026b081d0a2a1c"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/iterations/F_test_tea_too_dark.png",
+      "status": "added",
+      "lines": 1911,
+      "bytes": 432787,
+      "sha256": "986cd632ca0439654805781c3b9982b038febcb7b97363a773d7dd2afd127978"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_a/A_scan_far_hero.png",
+      "status": "added",
+      "lines": 5151,
+      "bytes": 1297362,
+      "sha256": "a1dbe8b0683487b2b39dd27dd16f517288c427689a53340a8aa9f9389ac82ab8"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_a/A_scan_mid.png",
+      "status": "added",
+      "lines": 4561,
+      "bytes": 1216753,
+      "sha256": "2c30275c1b03c27fef4099abbf00d3a98d4d92869625bdf7fbe8f7e2f3076289"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_a/A_scan_near.png",
+      "status": "added",
+      "lines": 4118,
+      "bytes": 1006101,
+      "sha256": "a877b49f32bb0287301c5e9fd53ccfa16920a24baeeb65b716def0b2c059c393"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_a/A_scan_near_v1_failed.png",
+      "status": "added",
+      "lines": 4155,
+      "bytes": 999958,
+      "sha256": "345bbef53b0739a106927ced70bb9cd8b708ed2ec014e7873494788fa4a4f235"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_b/B_photo_face_crop_zoom.jpg",
+      "status": "added",
+      "lines": 418,
+      "bytes": 131761,
+      "sha256": "f1ef59cf29e6c63fb4d283bf27a29e080512adf3faddd37836828e8b0b5b63e6"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_b/B_photo_far_hero.png",
+      "status": "added",
+      "lines": 9128,
+      "bytes": 2270034,
+      "sha256": "18bb222a9a0257ea30ea9e9efb155c18d595ab123b71cfbc0d126b69bb0e9c23"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_b/B_photo_far_v1_raw.png",
+      "status": "added",
+      "lines": 9118,
+      "bytes": 2272780,
+      "sha256": "1c4be5cacffd521fdcd359e7c7c61441ac4203bc2993adbe3b40e66dee163967"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_b/B_photo_mid.png",
+      "status": "added",
+      "lines": 9187,
+      "bytes": 2269157,
+      "sha256": "5724993436e99d3aa1c4560668bd860cabe3f71bc109a8d0173742474e68a399"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_b/B_photo_near.png",
+      "status": "added",
+      "lines": 9068,
+      "bytes": 2254424,
+      "sha256": "8724d9a4743f07692561a14cb49610294bdb593356de82119014b272da487fec"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_b/B_photo_no_person_bg.jpg",
+      "status": "added",
+      "lines": 1193,
+      "bytes": 370467,
+      "sha256": "4c48e30ca739a4ea84884aa3f46453e3b5a78ebcad49b7f23a2aea3ef36124a9"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_c/C_rig_far_hero.png",
+      "status": "added",
+      "lines": 5039,
+      "bytes": 1277868,
+      "sha256": "6c8bcf76f6dbebbe2de2dbcc811a92c4261bd22a9527dc394267129b79a38e88"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_c/C_rig_idle_attempt_still_walk.png",
+      "status": "added",
+      "lines": 5033,
+      "bytes": 1277907,
+      "sha256": "52057c944d2a00d7d56955fac7b714ffeb83ab1ee6c1e34313a6ca2dab658aaa"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_c/C_rig_mid.png",
+      "status": "added",
+      "lines": 4771,
+      "bytes": 1210567,
+      "sha256": "9c58f27574237afd0880721551f4290762c5b8f285b3e878a97551fa7523c18b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_c/C_rig_near.png",
+      "status": "added",
+      "lines": 3625,
+      "bytes": 908768,
+      "sha256": "b79a7a181e16fff144ef932a03298d6864012096397ce9e326454386f5d8b7dd"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_e/E_hybrid_scan_post_hero.png",
+      "status": "added",
+      "lines": 6533,
+      "bytes": 1665157,
+      "sha256": "02f8885468e86c12b8d1c37f8038b5bb95933253309dd8cc0ba394b58785deb7"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-gallery.png",
+      "status": "added",
+      "lines": 6831,
+      "bytes": 1761683,
+      "sha256": "57b01c4fc586768103759392301892319f8ba62a8cb49befcbf27b8155dc7366"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-hero.png",
+      "status": "added",
+      "lines": 7071,
+      "bytes": 1763929,
+      "sha256": "ac386574d82e2914bceb38f4f45ae57ab0bbbd74e8b63bb305a5f4c633d180f2"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-render-log.json",
+      "status": "added",
+      "lines": 32,
+      "bytes": 1365,
+      "sha256": "a256e4fbb0c38b9aa65362cf2d806c8c70454f13fd55a1de119cbec4b77e4f77"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-studio.png",
+      "status": "added",
+      "lines": 6709,
+      "bytes": 1747812,
+      "sha256": "e8828b6bbcc5d5a95261b9ea5ceb6cc5124eff63ef6ac1ed8215249b63c61fdb"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-tea.png",
+      "status": "added",
+      "lines": 7356,
+      "bytes": 1859039,
+      "sha256": "f0b89f2bf244ddd9490a1768b884acb97f925eaae56d0e2adf6cb2616e987211"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/fp-gallery.png",
+      "status": "added",
+      "lines": 9002,
+      "bytes": 2232363,
+      "sha256": "22a2c0f9ad6c663b1e34913d458557eaa48e501f880360c1d6252bd513e2293d"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/fp-hero.png",
+      "status": "added",
+      "lines": 9068,
+      "bytes": 2249189,
+      "sha256": "442a45fa97a3e9a5ffeac05a2e15268ffce3c06b6fddfc624d3ca394cb9d1b35"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/fp-studio.png",
+      "status": "added",
+      "lines": 8683,
+      "bytes": 2241211,
+      "sha256": "5c3cad2fe7ab2b0c79eb61e484ff5efa88a2dbcfa52e8ec2039544dbce29ff22"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/fp-tea.png",
+      "status": "added",
+      "lines": 9265,
+      "bytes": 2326643,
+      "sha256": "f273c4a70f159824cfc0ad12bdd628b087f79c73ef9711222caae7f7871f3989"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/video/alpha10-rig-walk-preview.mp4",
+      "status": "added",
+      "lines": 947,
+      "bytes": 235473,
+      "sha256": "db818d696e073315ac29ade745471507550af4263e1bd64d6b796f5c9dc86e11"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/video/walk-loop-contact-sheet.jpg",
+      "status": "added",
+      "lines": 1099,
+      "bytes": 313948,
+      "sha256": "af7c14d2912a982b7c705fbb86b27fd808973ace6be8ff049afa2b729e704086"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/video/walk-title-card.png",
+      "status": "added",
+      "lines": 54,
+      "bytes": 21484,
+      "sha256": "bb0544e6879e3bfaa2b7cc73d4e6b5b361206bc445020adf4047d3ba49c82638"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/media.html",
+      "status": "added",
+      "lines": 75,
+      "bytes": 11950,
+      "sha256": "0b51d2e9256a4d6b56bb1cb81c794704217d801a6ab6127a6bb04be064507bfb"
+    }
+  ],
+  "plan_changes": [
+    "新增阶段 PROFESSIONAL-VISUAL-REALISM-ALPHA-10、里程碑 AM-PVR10、任务 PVR10-1…8（基线/工具检查、A 扫描、B 摄影、C rig、D/E、F、评价与证据、报告发布）。"
+  ],
+  "question": "请做独立产品阶段评估，先直接看图/视频，不要只看报告。重点：1) 六条路线是否都实际执行并出图？D 是否诚实标为 BLOCKED，E 是否明确只是非 AI 混合？2) 人物远/中/近：A Ten24 扫描、B xoio cutout、C Quaternius walk，谁在哪个距离/用途可用？你是否同意“近景全部未过、没有客户级人物”？3) F′ 无人物环境是否是 Alpha10 最佳静态，还是被 A/B 的哪张超过？F′ 相对 Alpha09 D′ 的增量是否足以称成熟工作室摄影？4) 设计保真：继承 45/45 建筑哈希、69/69 家具锚点（A/B/C 仅临时测试/2D；F 加瓷砖/标签/水果）是否可信？5) 动态样片是否只是 previs，不能算 walkthrough/promo？6) 隐私/许可：xoio 无 model release、Ten24 要 credit、Quaternius CC0 是否被如实披露？7) 逐项给 findings，指出未解决问题和可执行下一步。请不用泛泛夸奖；如无证据支持请说 NOT_VERIFIED。",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/L1.md",
+    "L2": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/L2.md",
+    "L3": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/L3.json"
+  },
+  "report_sha256": {
+    "L1": "f807e1192893d0ec4e747381de45d7e4a03f93fe76639a749a94252adaf89779",
+    "L2": "e80078da6733508e54ff4286d508a057fbd4c43f18789a1b10d16aea98b0c531",
+    "L3": "f6989b406c6507ba5799992fc853ef68226a03a3c31e3b00caa7efb444d69c62"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "0d0a4240618a058b9f218bbbe353af3dffeafe7b1f15f4fc0df1a52e4e4a2379"
+}
