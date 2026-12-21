@@ -1,0 +1,138 @@
+{
+  "schema": "maibuild/alpha03/media-checks/1",
+  "date": "2026-12-21",
+  "files": {
+    "generated/alpha03-proposal.pdf": {
+      "bytes": 10176237,
+      "sha256": "43873594d16ab868b47b6c76fca3ec9fab6414bf6b1fc4c4f9b3295c0f44b26d"
+    },
+    "generated/walkthrough/alpha03-walkthrough.mp4": {
+      "bytes": 2514133,
+      "sha256": "2c8713544d0fa28dfad2fb5c0228792de4e9f33b430f4b3b55b04893ce0126b4"
+    },
+    "generated/blender/A.blend": {
+      "bytes": 6339039,
+      "sha256": "edcfdb2d23cc81498bb2c2203a1ef95d98d0734c89666e7bf0bcd38ff4e2e2fa"
+    },
+    "generated/blender/B.blend": {
+      "bytes": 6251373,
+      "sha256": "8c1d599cebd06434b3a76324a1cba576b3287597f95372b3de1f2429b54c9e35"
+    },
+    "generated/blender/A.glb": {
+      "bytes": 5722112,
+      "sha256": "26f4ef9ad677b5ff5384ca11d97fbc62aa0bd1b840b81cc9b9cf5b6947c6bb74"
+    },
+    "generated/blender/B.glb": {
+      "bytes": 5423696,
+      "sha256": "385b0bea45de67e514f94079683acd0646a1fb83d6f9866aff91db0f87505e4d"
+    },
+    "generated/blender/A-final-exterior.png": {
+      "bytes": 1358518,
+      "sha256": "c88846f10671c77b2c5e9967fdd925b0d4c928e9705ebe96cd03d179822c5bfe"
+    },
+    "generated/blender/A-final-interior.png": {
+      "bytes": 1492692,
+      "sha256": "d077147dc0e4938fe3dfcdbc28231d616c64589ea2cbd234474149d20496e2ea"
+    },
+    "generated/blender/A-final-detail.png": {
+      "bytes": 1378859,
+      "sha256": "a4283b7820977606033328a0ed893d4cd6a7f85bb2d8c9610e0c447f3391ce06"
+    },
+    "generated/blender/B-final-exterior.png": {
+      "bytes": 1358967,
+      "sha256": "da801068facfaa2f70ad8e3b26ccb446028586291b3308572e42270af45b8900"
+    },
+    "generated/blender/B-final-interior.png": {
+      "bytes": 1569259,
+      "sha256": "d42eb374568a14978d855fcb5c75fc7bf0c1b1ed3aa65188ead5978713447c4b"
+    },
+    "generated/blender/B-final-detail.png": {
+      "bytes": 1382185,
+      "sha256": "17216f783b4a835df60daa47794813113d0a42dabd5f6ba97036775e6c5991db"
+    },
+    "proposal.html": {
+      "bytes": 19296,
+      "sha256": "82d13f2cbc55fbe2ee6671de0b17fed99a186a8ce4e3f9c853c42229d5ae0013"
+    },
+    "README.md": {
+      "bytes": 2946,
+      "sha256": "08effda583b2d7f1f5d7bc6d340974f62ca10ce293c0ab75ebfdb9e694e445a5"
+    },
+    "REPORT.md": {
+      "bytes": 14705,
+      "sha256": "eb21588a0864f5d3dabbe3001ebf43f742a6d12e560d6f639cc72369b68be6c0"
+    },
+    "RESEARCH.md": {
+      "bytes": 11188,
+      "sha256": "dec9805f6f0bd9d0396219fab584d6d69b0474c29da095779fa4f72726811336"
+    },
+    "VISUAL.md": {
+      "bytes": 3910,
+      "sha256": "3cf9b655a301a52a395d8be2db4a27d20b9b2ccf4e26c1f2781baac29f845930"
+    },
+    "PROFESSIONAL_DESIGN_STANDARD_v1.0.json": {
+      "bytes": 24703,
+      "sha256": "cd6db9dc188fc72adcf6e2fab0cce873bdcec3e83e03c1f3371171dcc4073bf5"
+    },
+    "evidence/quality-gate-output.json": {
+      "bytes": 8560,
+      "sha256": "0d7552a776b2033b7750077c5eda5de7c12651f070a4af8a6f80e704024eda54"
+    },
+    "evidence/quality-gate-results.json": {
+      "bytes": 6540,
+      "sha256": "6bf8e7dc9841b73101fc9387e0c20cf1573374effa065dd6ef5af4c4591c341d"
+    },
+    "evidence/render-comparison.json": {
+      "bytes": 2767,
+      "sha256": "683b0e31ccd43e0ffcbdd464ca773db9ed05c89c16260b777c71b105d7814951"
+    }
+  },
+  "video": {
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "nb_frames": "186"
+        }
+      ],
+      "format": {
+        "duration": "12.400000",
+        "size": "2514133"
+      }
+    },
+    "duration": 12.4,
+    "frames_from_blender_camera_path": 120,
+    "title_outro_frames": 66,
+    "total_frames": 186,
+    "fps": 15,
+    "resolution": [
+      1280,
+      720
+    ],
+    "note": "continuous camera path rendered in Blender Cycles from A.blend; captions and title/outro added in post with PIL/ffmpeg; no KenBurns still image animation. No audio. Concept level."
+  },
+  "pdf": {
+    "pages": 12,
+    "bytes": 10176237
+  },
+  "renderStats": {
+    "A": {
+      "objects": 728,
+      "meshes": 708,
+      "materials": 27,
+      "lights": 10,
+      "cameras": 6
+    },
+    "B": {
+      "objects": 701,
+      "meshes": 680,
+      "materials": 28,
+      "lights": 11,
+      "cameras": 6
+    }
+  },
+  "verification": "Blender4.5.10 LTS MD5 728049d0ddada8e4c6bcc7183240567b matches official 4.5.10 listing; all final stills/render frames from .blend files; no AI images used; .blend/.glb existence and headless render verified. Professional quality NOT verified."
+}

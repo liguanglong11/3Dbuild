@@ -1,0 +1,184 @@
+{
+  "drawings": {
+    "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+    "url": "https://www.loc.gov/pictures/item/il0323/",
+    "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+    "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+    "retrieved": "2026-12-21",
+    "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+  },
+  "photos": {
+    "publisher": "Library of Congress / public-domain photos; credited in repo as Highsmith, Carol M. and Schwartz, Leslie",
+    "url": "https://www.loc.gov/pictures/item/il0323/",
+    "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+    "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+    "retrieved": "2026-12-21",
+    "use": "Existing building exterior/interior context; not design proposal render; no AI-generated fake."
+  },
+  "facts": [
+    {
+      "claim": "Edith Farnsworth House, 14520 River Road, Plano, Kendall County, IL; designed Ludwig Mies van der Rohe; built 1945-1951; one-room weekend retreat; now museum",
+      "source": "Library of Congress HABS item and National Trust/Edith Farnsworth House site search snippets; see report citations",
+      "trust": "secondary/public record"
+    },
+    {
+      "claim": "about 1,500 square feet (140 m2) structure / 60-acre site",
+      "source": "published descriptions in web search results (Houzz/National Trust pages)",
+      "trust": "secondary, not survey"
+    },
+    {
+      "claim": "main roofed/terrace rectangle 77-4 3/8 x 28-8 (23.57 x 8.74m); upper terrace part of rectangle",
+      "source": "HABS measured drawing 02_General Arrangement Plan (public domain local copy)",
+      "trust": "drawing annotation, legible; approximated perimeter interpretation"
+    },
+    {
+      "claim": "main floor EL.2-4; ceiling EL.11-9; top of cornice EL.13-6 in HABS drawing",
+      "source": "HABS 04_General Arrangement Sections",
+      "trust": "drawing annotation"
+    },
+    {
+      "claim": "eight steel columns at 22ft on center; core approx 24ft x?; per HABS data page search snippet",
+      "source": "HABS IL-1105 data pages (search snippet) + plan reading",
+      "trust": "secondary/public record; our core 7.4x2.94m approximated from drawing"
+    },
+    {
+      "claim": "site has Fox River to south, Fox River Road north, Plano Milbrook Road west; 60-acre landscape",
+      "source": "HABS site plan 01_Site Plan and published descriptions",
+      "trust": "drawing/general, not legal boundary survey"
+    }
+  ],
+  "files": [
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/01_Site Plan.webp",
+      "kind": "drawings",
+      "bytes": 701456,
+      "sha256": "b72f8c8219773d99620378686445d8a79a637e5b115ba70321edb53236d5ba86",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/02_General Arrangement Plan.webp",
+      "kind": "drawings",
+      "bytes": 91954,
+      "sha256": "2b078f5f2c25f33d1843e5468feef7b5da147ca7d1859def6ff388d4b7ddaa23",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/03_General Arrangement Elevations.webp",
+      "kind": "drawings",
+      "bytes": 30766,
+      "sha256": "fe1d3fea0af245e95462da06eba411f4fb421f1cbb68aae6ff933f5462c58701",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/04_General Arrangement Sections.webp",
+      "kind": "drawings",
+      "bytes": 55314,
+      "sha256": "8ebbcd630168bff6eb53b65b7dfaedb9e1b78b477319dc95dfad6bc7ec73b699",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/05_Interior Elevations.webp",
+      "kind": "drawings",
+      "bytes": 69814,
+      "sha256": "d902f669a84e5b178dbb3b879a24793b028fed1a08343b0962fea637b47e7fbe",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/06_Detail Sections and Elevations.webp",
+      "kind": "drawings",
+      "bytes": 80628,
+      "sha256": "260636e3f0f355cf1c5ae9045a27e1439574bdc03ef24b08a4f0d12c91f19ae3",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/07_Construction Details.webp",
+      "kind": "drawings",
+      "bytes": 181384,
+      "sha256": "2dad5bcadfdff06d3e510a2a12fd28f738742e83f05478d28d917f3ca75f1c78",
+      "publisher": "Historic American Buildings Survey (HABS), Library of Congress",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building measured drawings: site, plan, elevations, sections, details; reference only; our model is simplified/not survey."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/02_colour_dining-area_looking-north-west.webp",
+      "kind": "photos",
+      "bytes": 3448098,
+      "sha256": "2976fdc6d840bec8ee611c1b4d03e2dc365d03d0d1cd5d686c5db08eb363ae43",
+      "publisher": "Library of Congress / public-domain photos; credited in repo as Highsmith, Carol M. and Schwartz, Leslie",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building exterior/interior context; not design proposal render; no AI-generated fake."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/03_colour_south-lawn_looking-north.webp",
+      "kind": "photos",
+      "bytes": 3897812,
+      "sha256": "d05dfc9d5b84e4f5b40b970e3720431f96f507b999965f89736b54c3ba375cc9",
+      "publisher": "Library of Congress / public-domain photos; credited in repo as Highsmith, Carol M. and Schwartz, Leslie",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building exterior/interior context; not design proposal render; no AI-generated fake."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_detail_column-to-fascia.webp",
+      "kind": "photos",
+      "bytes": 327906,
+      "sha256": "953face22b085699c35f189c0b643381c7458a6a2595e2e90b2c913c20baf8a5",
+      "publisher": "Library of Congress / public-domain photos; credited in repo as Highsmith, Carol M. and Schwartz, Leslie",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building exterior/interior context; not design proposal render; no AI-generated fake."
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_sleeping-area_looking-north.webp",
+      "kind": "photos",
+      "bytes": 3399902,
+      "sha256": "287d77044fb78a84084515032809d953e05fa9d8757b0847e809b57aa7f541d1",
+      "publisher": "Library of Congress / public-domain photos; credited in repo as Highsmith, Carol M. and Schwartz, Leslie",
+      "url": "https://www.loc.gov/pictures/item/il0323/",
+      "local_copy_repo": "https://github.com/EduardoAndreu/ai_fundamentals_3D_modelling",
+      "license": "Public domain, courtesy U.S. Library of Congress (per repo README)",
+      "retrieved": "2026-12-21",
+      "use": "Existing building exterior/interior context; not design proposal render; no AI-generated fake."
+    }
+  ]
+}

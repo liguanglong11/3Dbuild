@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 37,
+  "revision": 38,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T00:59:09.645Z",
+  "updated_at": "2026-12-21T01:59:58.062141Z",
   "project_id": "3dbuild",
-  "current_phase": "AGENTIC-ALPHA-02",
-  "current_milestone": "AM-AA02",
+  "current_phase": "PROFESSIONAL-DESIGN-ALPHA-03",
+  "current_milestone": "AM-PDA03",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -150,7 +150,14 @@
     "AA02-3": "completed",
     "AA02-4": "completed",
     "AA02-5": "completed",
-    "AA02-6": "completed"
+    "AA02-6": "completed",
+    "PDA03-1": "completed",
+    "PDA03-2": "completed",
+    "PDA03-3": "completed",
+    "PDA03-4": "completed",
+    "PDA03-5": "completed",
+    "PDA03-6": "completed",
+    "PDA03-7": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -638,9 +645,34 @@
       "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md",
       "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/tests.tap",
       "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/media-checks.json"
+    ],
+    "PDA03-1": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/RESEARCH.md"
+    ],
+    "PDA03-2": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/PROFESSIONAL_DESIGN_STANDARD_v1.0.json",
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/quality-gate-output.json"
+    ],
+    "PDA03-3": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/gap-analysis.json"
+    ],
+    "PDA03-4": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/generated/blender/A.blend",
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/render-comparison.json"
+    ],
+    "PDA03-5": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/generated/walkthrough/alpha03-walkthrough.mp4"
+    ],
+    "PDA03-6": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/generated/alpha03-proposal.pdf",
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/tests.tap"
+    ],
+    "PDA03-7": [
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/REPORT.md",
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/quality-gate-output.json"
     ]
   },
-  "technical_state": "AGENTIC-ALPHA-02 已发布：fixed a575c27d；publication c2a6dea8；251/251 verified；HARNESS_REPORTED。Farnsworth HABS simplified concept, A/B, 3 GLBs, 6 SVG, 12 WebGL PNG, 28.4s MP4, 15-page PDF, 112/112 tests。等待Human验收；非专业可交付。",
+  "technical_state": "AGENTIC-ALPHA-02 已发布：fixed a575c27d；publication c2a6dea8；251/251 verified；HARNESS_REPORTED。Farnsworth HABS simplified concept, A/B, 3 GLBs, 6 SVG, 12 WebGL PNG, 28.4s MP4, 15-page PDF, 112/112 tests。等待Human验收；非专业可交付。 | PROFESSIONAL-DESIGN-ALPHA-03 (2026-12-21): 8 studios+RIBA/AIA/NCIDQ/ISO/China research; PDS v1.0 33 criteria/22 hard gates; Blender4.5.10 LTS Cycles CPU final A/B 1400x90032spp 6 stills, .blend6MB/GLB5.5/5.2MB, A728/B701 objects; 120-frame true camera path 12.4s MP4; 12-page proposal PDF; 113/113 tests; self L2 FAIL 7/32 PASS 18 hard gate fail; no professional review.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -659,7 +691,8 @@
     "A3-4-FR plan r16/current r30：新 phase A3-4-FR/AM3-4-FR/tasks0..6 completed；F-01/F-02/F-03 corrected; findings pending review。",
     "A0-A1 plan r17/current r32：新 phase A0-A1/AM-A0A1/tasks0..9 completed；实际实现Design Core A1、13新tests、110/110。",
     "COMMERCIAL-ALPHA-01 plan r18/current r34: partial success, controlled alpha; professional overall NOT_VERIFIED.",
-    "AGENTIC-ALPHA-02 plan r19/current r36: real HABS case + simplified reconstruction + A/B concepts + models/drawings/video/PDF; limitations recorded."
+    "AGENTIC-ALPHA-02 plan r19/current r36: real HABS case + simplified reconstruction + A/B concepts + models/drawings/video/PDF; limitations recorded.",
+    "PROFESSIONAL-DESIGN-ALPHA-03 plan r20/current r38: PDS v1.0, research, Blender renders, continuous camera path, 113/113 tests; self gate L2 FAIL."
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -732,10 +765,14 @@
     "AA02：现状是基于HABS图纸的简化重建，不是测绘；core/露台/柱/玻璃/门为近似/未验证；无真实CAD/现场测量",
     "AA02：A/B概念未经专业/遗产/结构/消防/无障碍/洪泛/运营验证；无独立专业盲评；非施工图",
     "AA02：效果图为低保真WebGL截图非photoreal；无Blender/路径追踪；视频为模型静帧+Ken Burns非真正3D漫游；无音乐",
-    "AA02：真实外部LLM Agent独立验证 NOT RUN；Harness自身是LLM但无independent benchmark；住宅G6本轮未重跑；未新增DesignCore专业方法。"
+    "AA02：真实外部LLM Agent独立验证 NOT RUN；Harness自身是LLM但无independent benchmark；住宅G6本轮未重跑；未新增DesignCore专业方法。",
+    "PDA03：L2客户提案级自评FAIL-32必需中7PASS,25非PASS,18硬门失败；无独立专业评审",
+    "PDA03：图纸仍缺RCP/照明/铺装/FFE/材料节点/图签；流线/净空/人体工学/结构/消防/无障碍/机电全未验证",
+    "PDA03：Blender Cycles渲染明显提升但仍stylized、非photoreal；细节镜头失败；无实景/HDRI/人物/校准灯光",
+    "PDA03：真实独立LLM Agent/外部基准/token成本未测；Harness自述仅self evidence；Alpha02失败不能翻案"
   ],
   "blockers": [
-    "AA02 专业评审/测量/现场/独立LLM Agent BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED"
+    "PDA03 L2未通过；专业审查/测量/工程/独立Agent BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED"
   ],
   "open_decision_ids": [
     "H-01",
@@ -748,15 +785,14 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Alpha 02 round 3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02 已交付并 HARNESS_REPORTED（fixed a575c27d、publication c2a6dea8）。等待 ChatGPT/Human 评审。专业质量/测量/合规 NOT_VERIFIED；独立评审/独立 Agent/Blender etc 外部依赖；下一阶段 BLOCKED_BY_HUMAN_DECISION。",
+  "next_action": "Professional Design Alpha03 已交付自审：目标 L2 客户提案级质量门 FAIL（7/32 PASS，18硬门失败）。等待 Human 评审/决定。专业独立审查/测量/工程/真实独立 Agent = BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工 NOT_AUTHORIZED。",
   "last_change": {
-    "at": "2026-12-21T00:59:09.645Z",
+    "at": "2026-12-21T01:59:58.062141Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02 @ c2a6dea8; 251/251 verified; HARNESS_REPORTED",
+    "source": "Professional Design Alpha03: research, PDS v1.0, Blender upgrade, self quality gate L2 FAIL",
     "evidence_refs": [
-      "state/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02.json",
-      "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/publication.json",
-      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md"
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/REPORT.md",
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/quality-gate-output.json"
     ]
   }
 }

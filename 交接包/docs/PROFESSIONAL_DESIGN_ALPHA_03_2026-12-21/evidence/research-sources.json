@@ -1,0 +1,115 @@
+{
+  "schema": "maibuild/pds/alpha03-research-sources/1",
+  "date": "2026-12-21",
+  "usageLimits": [
+    "Official design-firm pages are self-report/marketing, not independent evaluation",
+    "No images copied; only text facts cited",
+    "China standards require current-edition/applicability check by qualified professionals; not legal advice"
+  ],
+  "sources": [
+    {
+      "id": "G1",
+      "url": "https://www.gensler.com/projects/mosaic",
+      "publisher": "Gensler",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "G2",
+      "url": "https://www.fosterandpartners.com/insights/plus-journal/solar-power-photovoltaics-in-architectural-and-urban-planning",
+      "publisher": "Foster + Partners",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "ZHA",
+      "url": "https://www.zaha-hadid.com/architecture/city-of-dreams-hotel-tower-cotai-macau/",
+      "publisher": "Zaha Hadid Architects",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "HCT",
+      "url": "https://heatherwick.com/projects/buildings/coal-drops-yard/",
+      "publisher": "Heatherwick Studio",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "NH",
+      "url": "https://test.neriandhu.com/en/works/shanghai-edition-hotel",
+      "publisher": "Neri&Hu",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "SOM",
+      "url": "https://som.com/projects/bbva-global-interior-design-standards",
+      "publisher": "SOM",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "WB",
+      "url": "https://www.woodsbagot.com/projects/nike-rise-manchester/",
+      "publisher": "Woods Bagot",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "PW",
+      "url": "https://www.perkinswill.com/project/starbucks-reserve-roastery-chicago/",
+      "publisher": "Perkins&Will",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "RIBA",
+      "url": "https://www.architecture.com/knowledge-and-resources/resources-landing-page/riba-plan-of-work",
+      "publisher": "RIBA",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "AIA",
+      "url": "https://www.aia.org/resources/6077668-framework-for-design-excellence",
+      "publisher": "AIA",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "NCIDQ",
+      "url": "https://www.cidq.org/wp-content/uploads/2025/10/FAQs-with-Links-for-New-Exam-Blueprints_FINAL.pdf",
+      "publisher": "CIDQ",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "ISO",
+      "url": "https://www.iso.org/standard/68078.html",
+      "publisher": "ISO",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    },
+    {
+      "id": "GB50016",
+      "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_235971.html",
+      "publisher": "MOHURD",
+      "type": "official/professional web page",
+      "accessed": "2026-12-21",
+      "confidence": "institutional claim / reference"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 19,
-  "updated_at": "2026-12-21T00:49:44.736155Z",
+  "revision": 20,
+  "updated_at": "2026-12-21T01:59:58.062141Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -118,6 +118,11 @@
       "id": "AGENTIC-ALPHA-02",
       "title": "AGENTIC-ALPHA-02 · Agentic Professional Design Alpha 02（2026-12-21）",
       "detail": "真实HABS案例→简化重建→A/B概念→图纸/GLB/模型截图/MP4/PDF；来源假设台账、失败记录与限制。"
+    },
+    {
+      "id": "PROFESSIONAL-DESIGN-ALPHA-03",
+      "title": "PROFESSIONAL-DESIGN-ALPHA-03 · 专业设计标准与高品质商业空间验证（2026-12-21）",
+      "detail": "8机构/专业体系研究→PDS v1.0 33判据22硬门→Alpha02失败差距→Blender4.5 Cycles新模型与6渲染/连续镜头/12页PDF→self assessment L2 FAIL。"
     }
   ],
   "milestones": [
@@ -240,6 +245,11 @@
       "id": "AM-AA02",
       "title": "AM-AA02 · Farnsworth River Pavilion Alpha 02 自审交付",
       "phase": "AGENTIC-ALPHA-02"
+    },
+    {
+      "id": "AM-PDA03",
+      "title": "AM-PDA03 · Professional Design Alpha 03 自审（L2 FAIL）",
+      "phase": "PROFESSIONAL-DESIGN-ALPHA-03"
     }
   ],
   "tasks": [
@@ -1606,6 +1616,62 @@
       "milestone": "AM-AA02",
       "depends_on": [],
       "acceptance": "112/112 tests; media checks; assumptions; report; honest NOT_VERIFIED limits",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-1",
+      "title": "PDA03 研究与专业体系",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "8 firms/projects + RIBA/AIA/NCIDQ/ISO/China sources with limits",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-2",
+      "title": "PDA03 PDS v1.0与Quality Gate",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "33 criteria/22 hard gates + executable quality-gate.mjs + results",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-3",
+      "title": "PDA03 Alpha02失败/差距分析",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "user acceptance recorded; G3 gap matrix",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-4",
+      "title": "PDA03 Blender工具路线",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "Blender4.5.10 LTS md5 verified; Cycles CPU; new .blend/.glb; A728/B701 objects; 6 final stills",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-5",
+      "title": "PDA03 连续相机漫游",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "120 actual Blender camera frames+title/outro=186 frames 12.4s 1280x720 15fps; non-KenBurns",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-6",
+      "title": "PDA03 PDF/报告/视觉证据",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "12-page alpha03 proposal PDF; REPORT/RESEARCH/VISUAL/README; media checks; 113/113 tests",
+      "status": "planned"
+    },
+    {
+      "id": "PDA03-7",
+      "title": "PDA03 自评/限制/交付",
+      "milestone": "AM-PDA03",
+      "depends_on": [],
+      "acceptance": "self gate L2 FAIL: 7 PASS of 32,18 hard gate fail; professional/independent NOT_VERIFIED/BLOCKED; no false PASS",
       "status": "planned"
     }
   ]

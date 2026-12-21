@@ -1,0 +1,309 @@
+{
+  "schema": "maibuild/pds-quality-gate-result/1.0",
+  "date": "2026-12-21",
+  "standardId": "MAIBUILD-PDS-v1.0",
+  "selfAssessmentOnly": true,
+  "professionalSignoff": "NOT_OBTAINED",
+  "weightsNotUsed": true,
+  "counts": {
+    "PASS": 7,
+    "FAIL": 10,
+    "ASSUMPTION_BASED": 11,
+    "NOT_VERIFIED": 5
+  },
+  "overall": {
+    "targetLevel": "L2",
+    "achieved": false,
+    "requiredCount": 32,
+    "passCount": 7,
+    "missing": [],
+    "failsCount": 25,
+    "hardGateFails": [
+      "DQ-02",
+      "DQ-03",
+      "DQ-04",
+      "DQ-06",
+      "SP-02",
+      "SP-04",
+      "DT-01",
+      "DT-02",
+      "DT-03",
+      "DT-04",
+      "DR-01",
+      "DR-02",
+      "DR-03",
+      "DR-04",
+      "TE-01",
+      "TE-02",
+      "TE-03",
+      "TE-05"
+    ],
+    "anyHardGateFail": true
+  },
+  "details": [
+    {
+      "id": "DQ-01",
+      "status": "PASS",
+      "note": "A/B concepts are consistent across narrative, zones, furniture and lighting; self-assessment only.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "DQ-02",
+      "status": "FAIL",
+      "note": "No complete wall/floor/ceiling + service detail package; missing material/lighting schedules and many scope items.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DQ-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "HABS-based site/river context and flood risk noted, but no field survey/flood data; ASSUMPTION_BASED.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "A/B commercial logic and program studies, but no operator/market validation; assumptions.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DQ-05",
+      "status": "PASS",
+      "note": "Option-specific program + furniture + light/material narrative, self-judged non-generic.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "DQ-06",
+      "status": "NOT_VERIFIED",
+      "note": "No structure/MEP/egress engineer; NOT_VERIFIED.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "SP-01",
+      "status": "PASS",
+      "note": "Shapely verified zone sum/inside/no overlap; geometry is schematic.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "SP-02",
+      "status": "FAIL",
+      "note": "No measured door/clearance/egress/circulation model; BFS alpha02 paths not a validated egress study.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "SP-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Entry sequence and focal objects designed; sightline/focal hierarchy not rigorously verified.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "SP-04",
+      "status": "FAIL",
+      "note": "No dimensioned clearance/ergonomic/capacity verification.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "SP-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Acoustic/privacy intentions stated, no measurement/simulation.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "SP-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Service/BOH narrative limited; no operator validation.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "DT-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Procedural floor/wood/stone materials and ceiling lights exist in Blender scene; no complete finish/RCP drawing package.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DT-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Some glass/columns/frames, no verified door/window schedule or façade junction detail.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DT-03",
+      "status": "FAIL",
+      "note": "No lighting plan/fixture schedule; fixture geometry alone does not pass.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DT-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Bookshelves, tables, chairs, plinths etc built with dimensions; not full FFE schedule or ergonomic certification.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DT-05",
+      "status": "FAIL",
+      "note": "No material specification board/junction detail package.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "DT-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Signage text and plants/rugs present as concept; no designed wayfinding system.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "VQ-01",
+      "status": "PASS",
+      "note": "Blender Cycles procedural materials/warm wood/stone/glass; still stylised/no photoreal textures. self review.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "VQ-02",
+      "status": "PASS",
+      "note": "Path-traced lighting/shadows/glass reflections with Cycles+denoise; well-exposed test renders; no calibrated lighting analysis.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "VQ-03",
+      "status": "PASS",
+      "note": "Camera list has exterior/interior/detail/aerial; composition looks acceptable in low-res previews; self, not blind.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "VQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Plants/site context present; no people; anthropometric activity not depicted.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    },
+    {
+      "id": "VQ-05",
+      "status": "PASS",
+      "note": "Same scene/geometry/material version generates plan/Render/PDF/video; check manifest.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DR-01",
+      "status": "FAIL",
+      "note": "Had SVG plan with areas/furniture/labels but lacks complete dimensions/titleblock/standards and full FFE; FAIL.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DR-02",
+      "status": "FAIL",
+      "note": "No RCP/lighting/floor/reflected ceiling schedules generated.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DR-03",
+      "status": "FAIL",
+      "note": "Simple elevation/section exists, but lacks consistent full annotated model-linked set and details.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "DR-04",
+      "status": "FAIL",
+      "note": "No sheet titleblock/rev table/sheet index/schedule package.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "TE-01",
+      "status": "NOT_VERIFIED",
+      "note": "No structural engineer/record; NOT_VERIFIED.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "TE-02",
+      "status": "NOT_VERIFIED",
+      "note": "No fire/egress code review; NOT_VERIFIED.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "TE-03",
+      "status": "NOT_VERIFIED",
+      "note": "No accessibility review; NOT_VERIFIED.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "TE-04",
+      "status": "NOT_VERIFIED",
+      "note": "No MEP/acoustic/ventilation/energy design; NOT_VERIFIED.",
+      "evidence": [],
+      "requiredAtL2": false,
+      "hardGate": false
+    },
+    {
+      "id": "TE-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Furniture reference only; no construction quantity/cost basis; ASSUMPTION_BASED.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": true
+    },
+    {
+      "id": "TE-06",
+      "status": "FAIL",
+      "note": "No fabrication/installation detail package; FAIL.",
+      "evidence": [],
+      "requiredAtL2": true,
+      "hardGate": false
+    }
+  ]
+}

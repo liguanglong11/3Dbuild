@@ -1,0 +1,2 @@
+import { chromium } from 'playwright'
+const b=await chromium.launch({headless:true});const p=await b.newPage({viewport:{width:1600,height:1131}});await p.goto('http://127.0.0.1:8766/proposal.html',{waitUntil:'networkidle'});await p.pdf({path:'交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/generated/alpha03-proposal.pdf',format:'A4',landscape:true,printBackground:true,preferCSSPageSize:true});await p.screenshot({path:'/tmp/a03_proposal_cover.png'});await b.close()

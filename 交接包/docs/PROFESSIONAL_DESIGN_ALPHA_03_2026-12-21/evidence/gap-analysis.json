@@ -1,0 +1,119 @@
+{
+  "schema": "maibuild/pds/alpha03-gap-analysis/1",
+  "date": "2026-12-21",
+  "basis": "MAIBUILD-PDS-v1.0 + user Alpha02 visual acceptance",
+  "alpha02UserAcceptance": [
+    "视觉成果极其简陋",
+    "平面图和模型像毛坯",
+    "设计深度不足",
+    "效果图没有客户展示价值",
+    "视频不是完整空间漫游",
+    "整体不能作为正式客户交付成果"
+  ],
+  "rows": [
+    {
+      "id": "GAP-01",
+      "area": "Visual quality",
+      "current": "Alpha02 flat WebGL screenshots; not client-grade photoreal",
+      "target": "L2 VQ-01..02",
+      "gap": "No path tracing/HDRI/materials/light design",
+      "possiblePath": "Blender Cycles CPU PBR scene + real lights/HDRI-like world; compare with baseline",
+      "costResources": "Blender ~308MB; CPU 2–5min/view",
+      "risk": "May fail time; cannot fake quality",
+      "thisRound": "Attempt now",
+      "verification": "Harness visual self-check only; no independent judgement",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-02",
+      "area": "Interior depth",
+      "current": "Alpha02 boxes/flat mats; no wall/ceiling/light details",
+      "target": "L2 DT-01..04",
+      "gap": "No design-level geometry system, FFE, lighting, detail",
+      "possiblePath": "Blender script: interior built-ins, furnishings, pendant lights, shelves, plants, rugs, display; richer 3D",
+      "costResources": "Hours of modeling; coherence risk",
+      "risk": "Partial; do not claim L2 without result",
+      "thisRound": "Attempt now",
+      "verification": "Self checklist; independent professional review NOT RUN",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-03",
+      "area": "Drawings",
+      "current": "Alpha02 simple SVG diagrams, no RCP/FFE/lighting/reflected ceiling, thin dimension set",
+      "target": "L2 DR-01..04",
+      "gap": "No dedicated professional drawing data/output",
+      "possiblePath": "Upgrade generator: plans, RCP, lighting/floor/FFE schedules, titleblock/rev/legend; keep consistent with model",
+      "costResources": "Dev time; font legibility risk",
+      "risk": "Partial; not a stamped drawing set",
+      "thisRound": "Attempt now",
+      "verification": "Sheet content checks only; professional drawing review NOT RUN",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-04",
+      "area": "Continuous walkthrough",
+      "current": "Alpha02 video is still-image Ken Burns",
+      "target": "G7.5",
+      "gap": "No 3D animation pipeline",
+      "possiblePath": "Blender camera path exterior→entrance→interior; low-res frames; ffmpeg encode; compare to baseline",
+      "costResources": "CPU frame time; might exceed budget",
+      "risk": "Attempt short real camera path; else NOT completed",
+      "thisRound": "Attempt now",
+      "verification": "Does not meet professional motion/vfx review",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-05",
+      "area": "Executable standards",
+      "current": "None before; design quality not measurable",
+      "target": "G2/G8",
+      "gap": "No criteria types/hard gates/evaluator",
+      "possiblePath": "Create PDS v1.0 JSON with 33 criteria, 22 hard gates; implement gate evaluator; results per criterion",
+      "costResources": "Moderate",
+      "risk": "Could not get professional sign-off; leave NOT_VERIFIED",
+      "thisRound": "Will do; not all professional items pass",
+      "verification": "Automated gate for structure, acceptance requires evidence/independent signoff",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-06",
+      "area": "Agent autonomy evidence",
+      "current": "Alpha02 Harness self-trace only, no independent model API or blind benchmark",
+      "target": "G5",
+      "gap": "No external Agent/token measurement; no formal plan/reflection log",
+      "possiblePath": "Record LLM decisions, rejected alternatives, tool failure/iteration; do NOT call self-authored code an independent agent test",
+      "costResources": "N/A",
+      "risk": "Cannot independently validate",
+      "thisRound": "Partial; honest self trace",
+      "verification": "No independent benchmark",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-07",
+      "area": "Professional/legal review",
+      "current": "No engineer/architect/site survey; heritage/flood flagged only",
+      "target": "L2 TE-01..06 / L3",
+      "gap": "No licensed reviewer, measurements, permits",
+      "possiblePath": "Keep HABS baseline, assumptions/unknowns, issue register; mark NOT_VERIFIED; do not fabricate approval",
+      "costResources": "External professionals not available",
+      "risk": "Cannot finish by code",
+      "thisRound": "Blocked external; not fixed",
+      "verification": "User/Professional final review required",
+      "status": "OPEN"
+    },
+    {
+      "id": "GAP-08",
+      "area": "Data/tool architecture",
+      "current": "Alpha02 JSON/GLB/SVG/MP4 but no new DesignCore methods; no Blender/IFC roundtrip",
+      "target": "G2/G3/G4",
+      "gap": "No integration of visual pipeline with core; no format benchmark",
+      "possiblePath": "Use JSON for assumptions+geometry; Blender .blend as editable master; GLB export/reimport; record provenance; no rev history yet",
+      "costResources": "Moderate; IFC not tested this time",
+      "risk": "No ISO19650 compliance",
+      "thisRound": "Attempt Blender roundtrip and GLB check",
+      "verification": "Hash/manifest and reimport only",
+      "status": "OPEN"
+    }
+  ]
+}

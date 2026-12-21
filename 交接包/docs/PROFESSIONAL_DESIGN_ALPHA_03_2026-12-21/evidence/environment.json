@@ -1,0 +1,29 @@
+{
+  "schema": "maibuild/alpha03/environment/1",
+  "date": "2026-12-21",
+  "os": "macOS arm64 (Darwin)",
+  "pythonVenvo": "/tmp/a02_venv Python3.9 (Pillow, ReportLab, Shapely etc from prior experiments)",
+  "blender": {
+    "version": "4.5.10 LTS",
+    "build_date": "2026-05-19",
+    "mount": "/Volumes/Blender/Blender.app via downloadable dmg",
+    "dmg": "blender-4.5.10-macos-arm64.dmg",
+    "dmgMD5": "728049d0ddada8e4c6bcc7183240567b",
+    "source": "https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.5/blender-4.5.10-macos-arm64.dmg (mirror of official release; MD5 matches official md5 listing)",
+    "installScope": "/tmp only; not vendored in repo"
+  },
+  "node": "v20.19.5",
+  "renderEngine": "BLENDER_EEVEE? no — CYCLES CPU; 32 samples; OIDN denoise; 1400x900 stills",
+  "video": "ffmpeg 9.1.git H.264 yuv420p; 120 actual camera frames 720x405 4spp; post title/outro to 186 frames 1280x720 15fps",
+  "otherTools": [
+    "Python Pillow",
+    "Playwright Chromium for PDF print",
+    "previous /tmp/a02_venv dependencies"
+  ],
+  "notUsed": [
+    "no paid API",
+    "no AI image generation",
+    "no GPU rendering",
+    "no cloud"
+  ]
+}

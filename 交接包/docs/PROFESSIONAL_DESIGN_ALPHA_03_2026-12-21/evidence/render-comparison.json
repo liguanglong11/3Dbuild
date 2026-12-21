@@ -1,0 +1,78 @@
+{
+  "schema": "maibuild/alpha03/render-comparison/1",
+  "date": "2026-12-21",
+  "question": "Does Blender Cycles materially improve visual quality over Alpha02 three.js/trimesh path?",
+  "alpha02Baseline": {
+    "renderer": "three.js 0.186 PBR, WebGL headless screenshot",
+    "resolution": [
+      1600,
+      900
+    ],
+    "GLB": "A.glb 77844 B 63616 bytes",
+    "screenshots": "12 stills; low detail flat-colour box geometry",
+    "video": "28.4s 1280x720 15fps still-image Ken Burns, not continuous camera",
+    "userFeedback": "极其简陋/像毛坯/不够客户展示"
+  },
+  "alpha03Candidate": {
+    "renderer": "Blender 4.5.10 LTS Cycles CPU, procedural materials, area/point/sun/sky, 32spp OIDN denoise",
+    "stillResolution": [
+      1400,
+      900
+    ],
+    "stillCount": 6,
+    "sceneStats": {
+      "A": {
+        "objects": 728,
+        "meshes": 708,
+        "materials": 27,
+        "lights": 10,
+        "cameras": 6
+      },
+      "B": {
+        "objects": 701,
+        "meshes": 680,
+        "materials": 28,
+        "lights": 11,
+        "cameras": 6
+      }
+    },
+    "files": {
+      "A.blend": {
+        "bytes": 6339039,
+        "sha256": "edcfdb2d23cc81498bb2c2203a1ef95d98d0734c89666e7bf0bcd38ff4e2e2fa"
+      },
+      "B.blend": {
+        "bytes": 6251373,
+        "sha256": "8c1d599cebd06434b3a76324a1cba576b3287597f95372b3de1f2429b54c9e35"
+      },
+      "A.glb": {
+        "bytes": 5722112,
+        "sha256": "26f4ef9ad677b5ff5384ca11d97fbc62aa0bd1b840b81cc9b9cf5b6947c6bb74"
+      },
+      "B.glb": {
+        "bytes": 5423696,
+        "sha256": "385b0bea45de67e514f94079683acd0646a1fb83d6f9866aff91db0f87505e4d"
+      }
+    },
+    "renderTimesSecondsApprox": {
+      "A exterior": 60.3,
+      "A interior": 75.7,
+      "A detail": 58.9,
+      "B exterior": 32.8,
+      "B interior": 60.6,
+      "B detail": 59.7
+    },
+    "lighting": "Sun + Nishita sky + area fill/ambient + warm pendants; transparent thin glass",
+    "limitations": [
+      "Still stylised, no scanned HDRI or photoreal textures, no people, no calibrated lighting/acoustics",
+      "Geometry still procedural box/cylinder furniture from concept assumptions, not manufacturing models",
+      "No professional review. PDS L2 self-gate FAIL."
+    ]
+  },
+  "otherRoutes": {
+    "AI generated images": "NOT USED; cannot substitute for model-based render",
+    "EEVEE realtime": "not selected for final stills; Cycles chosen for physical light transport",
+    "CAD/IFC integration": "NOT RUN"
+  },
+  "verdict": "Blender route clearly improves render credibility and editability over Alpha02 baseline; still insufficient for L2 client-proposal grade on full PDS criteria. Choose Blender .blend as editable master; keep three.js GLB as lightweight review fallback."
+}
