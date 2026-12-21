@@ -1,0 +1,217 @@
+{
+  "schema": "maibuild/alpha05/studio-gate-output/1.0",
+  "date": "2026-12-21",
+  "standardId": "MAIBUILD-STUDIO-GATE-v1.1",
+  "selfAssessmentOnly": true,
+  "weightsNotUsed": true,
+  "groups": {
+    "designL2": {
+      "criterionCount": 32,
+      "passCount": 4,
+      "nonPassCount": 28,
+      "counts": {
+        "ASSUMPTION_BASED": 13,
+        "FAIL": 11,
+        "PASS": 4,
+        "NOT_VERIFIED": 4
+      },
+      "hardGateFails": [
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "VQ-01",
+        "VQ-02",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "DQ-01",
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-06",
+        "SP-03",
+        "SP-05",
+        "SP-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "DT-05",
+        "DT-06",
+        "VQ-01",
+        "VQ-02",
+        "VQ-03",
+        "VQ-04",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05",
+        "TE-06"
+      ]
+    },
+    "engineeringDrawing": {
+      "criterionCount": 8,
+      "passCount": 0,
+      "nonPassCount": 8,
+      "counts": {
+        "ASSUMPTION_BASED": 8
+      },
+      "hardGateFails": [
+        "ED-01",
+        "ED-02",
+        "ED-04",
+        "ED-05",
+        "ED-06",
+        "ED-07",
+        "ED-08"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "ED-01",
+        "ED-02",
+        "ED-03",
+        "ED-04",
+        "ED-05",
+        "ED-06",
+        "ED-07",
+        "ED-08"
+      ]
+    },
+    "visualQuality": {
+      "criterionCount": 5,
+      "passCount": 0,
+      "nonPassCount": 5,
+      "counts": {
+        "FAIL": 5
+      },
+      "hardGateFails": [
+        "VQ-01",
+        "VQ-02",
+        "VQ-05"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "VQ-01",
+        "VQ-02",
+        "VQ-03",
+        "VQ-04",
+        "VQ-05"
+      ]
+    },
+    "walkthroughW2": {
+      "criterionCount": 8,
+      "passCount": 0,
+      "nonPassCount": 8,
+      "counts": {
+        "FAIL": 8
+      },
+      "hardGateFails": [
+        "WV-01",
+        "WV-02",
+        "WV-04",
+        "WV-06",
+        "WV-07",
+        "WV-08"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "WV-01",
+        "WV-02",
+        "WV-03",
+        "WV-04",
+        "WV-05",
+        "WV-06",
+        "WV-07",
+        "WV-08"
+      ]
+    },
+    "promoP2": {
+      "criterionCount": 9,
+      "passCount": 0,
+      "nonPassCount": 9,
+      "counts": {
+        "FAIL": 9
+      },
+      "hardGateFails": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-07",
+        "PV-08",
+        "PV-09"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-06",
+        "PV-07",
+        "PV-08",
+        "PV-09"
+      ]
+    },
+    "crossMediaXM": {
+      "criterionCount": 4,
+      "passCount": 1,
+      "nonPassCount": 3,
+      "counts": {
+        "ASSUMPTION_BASED": 1,
+        "FAIL": 2,
+        "PASS": 1
+      },
+      "hardGateFails": [
+        "XM-01",
+        "XM-02",
+        "XM-04"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "XM-01",
+        "XM-02",
+        "XM-04"
+      ]
+    },
+    "capabilityTransfer": {
+      "criterionCount": 7,
+      "passCount": 5,
+      "nonPassCount": 2,
+      "counts": {
+        "PASS": 5,
+        "FAIL": 2
+      },
+      "hardGateFails": [
+        "CT-02",
+        "CT-04"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "CT-02",
+        "CT-04"
+      ]
+    }
+  }
+}

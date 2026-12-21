@@ -1,0 +1,108 @@
+{
+  "schema": "maibuild/alpha06/transfer-verification/1",
+  "date": "2026-12-21",
+  "brief": "KILN & CO — ceramics studio, gallery and tea bar (SYNTHETIC STUDY PROJECT, no real client)",
+  "checks": [
+    {
+      "id": "T-01",
+      "name": "Zones lie inside the shell",
+      "status": "PASS",
+      "detail": "shell 20.0x12.0"
+    },
+    {
+      "id": "T-02",
+      "name": "Floor fully tiled",
+      "status": "FAIL",
+      "detail": "sum 232.00 vs 240.00"
+    },
+    {
+      "id": "T-03",
+      "name": "No overlapping zones",
+      "status": "PASS",
+      "detail": "overlaps []"
+    },
+    {
+      "id": "T-04",
+      "name": "Program areas within the brief",
+      "status": "FAIL",
+      "detail": "entry_greeting 12.0 (brief 8-12) OK; gallery 40.0 (brief 45-60) OUT; studio_class 30.0 (brief 45-60) OUT; wheel_room 18.0 (brief 25-35) OUT; kiln_room 16.0 (brief 18-24) OUT; glaze_lab 12.0 (brief 12-18) OK; tea_bar 48.0 (brief 26-34) OUT; stockroom 16.0 (brief 16-22) OK; staff 24.0 (brief 10-14) OUT; accessible_wc 16.0 (brief 4-6) OUT"
+    },
+    {
+      "id": "T-05",
+      "name": "Every required space is present",
+      "status": "PASS",
+      "detail": "missing []"
+    },
+    {
+      "id": "T-06",
+      "name": "No zone boundary on a column",
+      "status": "PASS",
+      "detail": "4 column positions checked"
+    },
+    {
+      "id": "T-07",
+      "name": "Openings sit on a shared zone edge",
+      "status": "FAIL",
+      "detail": "bad openings ['O-02', 'O-09']"
+    },
+    {
+      "id": "T-08",
+      "name": "No opening narrower than 0.90 m",
+      "status": "PASS",
+      "detail": "min 1.00 m"
+    },
+    {
+      "id": "T-09",
+      "name": "Customer zones reachable without passing staff/goods zones",
+      "status": "FAIL",
+      "detail": "entrance zone entry; unreachable ['wheel_room', 'tea_bar', 'studio_class']"
+    },
+    {
+      "id": "T-10",
+      "name": "Staff/goods zones reachable without passing customer zones",
+      "status": "FAIL",
+      "detail": "service door zone glaze_lab; unreachable ['staff']"
+    },
+    {
+      "id": "T-11",
+      "name": "Capacity matches the brief",
+      "status": "PASS",
+      "detail": "declared {'classSeats': 12, 'wheels': 8, 'teaSeats': 10, 'arithmetic': '12 class seats at 1.2 m bench pitch; 8 wheels at 1.5 m centres; 10 tea seats at 0.75 m pitch'} vs required {'classSeats': 12, 'wheels': 8, 'teaSeats': 10}"
+    },
+    {
+      "id": "T-12",
+      "name": "Accessible WC can hold a 1.5 m turning circle",
+      "status": "PASS",
+      "detail": "checked from the accessible_wc zone dimensions"
+    },
+    {
+      "id": "T-13",
+      "name": "Two egress routes declared",
+      "status": "FAIL",
+      "detail": "1 egress routes"
+    },
+    {
+      "id": "T-14",
+      "name": "Five route families declared",
+      "status": "PASS",
+      "detail": "['accessible', 'customer', 'egress', 'egress2', 'goods', 'staff']"
+    },
+    {
+      "id": "T-15",
+      "name": "Risks and reasoning recorded",
+      "status": "PASS",
+      "detail": "3 risks, 4 reasoning entries"
+    },
+    {
+      "id": "T-16",
+      "name": "Licensed review items",
+      "status": "NOT_VERIFIED",
+      "detail": "structure, fire, accessibility, MEP, acoustics, energy and cost are not checked by this tool"
+    }
+  ],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 6,
+    "NOT_VERIFIED": 1
+  }
+}

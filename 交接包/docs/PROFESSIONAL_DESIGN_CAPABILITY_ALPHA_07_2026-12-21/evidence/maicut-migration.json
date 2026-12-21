@@ -1,0 +1,56 @@
+{
+  "schema": "maibuild/alpha07/maicut-migration/1",
+  "date": "2026-12-21",
+  "source": {
+    "repo": "liguanglong11/MAICut",
+    "localPath": "/Users/wang/projects/maicut",
+    "head": "c2bb3ff",
+    "files": [
+      "src/ai/image-to-video.ts",
+      "src/ai/videoretalk.ts",
+      "src/render/browser.ts"
+    ]
+  },
+  "whatExists": {
+    "imageToVideo": "DashScope wan2.6-i2v-flash: local file -> temp OSS upload -> async submit -> poll -> download -> sha1 cache -> cost ceiling",
+    "upload": "OSS policy upload via /api/v1/uploads?action=getPolicy",
+    "fallback": "ffmpeg still -> static clip",
+    "browser": "src/render/browser.ts is only a Chrome path resolver for Remotion; MAICut has NO browser automation, login or reference-image upload through a browser"
+  },
+  "whatDoesNotExist": [
+    "browser automation for external sites",
+    "computer-use driven upload",
+    "reference-image upload through a logged-in web session",
+    "any architectural or interior video generation"
+  ],
+  "knownNegativeEvidence": {
+    "promptPurpose": "the MAICut default prompt targets a portrait talking head (keep face and clothing, slight nod, blink, breathing) and is followed by VideoRetalk lip-sync; it is not an architectural camera move",
+    "qualityEvidence": "no MAICut report or audit evaluates image-to-video quality for architecture or interiors; no i2v finding exists in state/findings.jsonl",
+    "implication": "the tool as configured is unsuitable for design walkthroughs; using it would risk changing geometry and layout"
+  },
+  "migration": {
+    "target": "mbp/src/video-gen/dashscope-i2v.mjs",
+    "reused": [
+      "temp upload",
+      "async submit and poll",
+      "download",
+      "sha1 cache",
+      "cost estimate",
+      "ffmpeg fallback"
+    ],
+    "changedForMAIBuild": [
+      "architectural prompt and negative prompt that forbid layout change, new furniture, people and cuts",
+      "design-fidelity contract: a reference frame is mandatory and the result is labelled artistic unless a fidelity check has been run",
+      "cost ceiling defaults to 0 so the adapter refuses to spend without explicit human authorisation",
+      "no key is read from a project .env file; the caller must supply the key"
+    ]
+  },
+  "availability": {
+    "keyFilePresent": true,
+    "keyFile": "/Users/wang/projects/maicut/.env.local",
+    "envVarPresent": false,
+    "used": false,
+    "reason": "using the key would consume paid quota; no cost authorisation was given for this round"
+  },
+  "status": "ADAPTER MIGRATED AND SYNTAX-CHECKED; ROUTES 2 AND 3 NOT EXECUTED (cost authorisation missing)"
+}

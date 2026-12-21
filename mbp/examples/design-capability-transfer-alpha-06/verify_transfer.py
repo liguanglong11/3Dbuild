@@ -61,8 +61,9 @@ def reach(start,blocked):
             if m2 in seen or m2 in blocked: continue
             seen.add(m2);q.append(m2)
     return seen
-cust={k for k,z in Z.items() if z["program"] not in ("stockroom","staff","circulation","assumption")}
-boh={k for k,z in Z.items() if z["program"] in ("stockroom","staff")}
+SVC=set(B.get("servicePrograms",["stockroom","staff"]))
+cust={k for k,z in Z.items() if z["program"] not in SVC and z["program"] not in ("circulation","assumption")}
+boh={k for k,z in Z.items() if z["program"] in SVC}
 E1=[e for e in B["shell"]["entrances"] if e["type"].startswith("customer")][0]; E2=[e for e in B["shell"]["entrances"] if not e["type"].startswith("customer")][0]
 def zone_at(x,y):
     for k,z in Z.items():
@@ -85,8 +86,9 @@ g=reach_multi(starts_cust,boh); b2=reach_multi(starts_boh,cust)
 mg=[k for k in cust if k not in g]; mb=[k for k in boh if k not in b2]
 add("T-09","Customer zones reachable without passing staff/goods zones","PASS" if not mg else "FAIL",f"entrance zone {s1}; unreachable {mg}" if mg else f"entrance zone {s1}; {len(cust)} customer zones reachable")
 add("T-10","Staff/goods zones reachable without passing customer zones","PASS" if not mb else "FAIL",f"service door zone {s2}; unreachable {mb}" if mb else f"service door zone {s2}; {len(boh)} back-of-house zones reachable")
-cap=P.get("capacity",{})
-add("T-11","Capacity matches the brief","PASS" if cap.get("discoverySeats")==8 and cap.get("workshopSeats")==8 else "FAIL",f"discovery {cap.get('discoverySeats')} (8), workshop {cap.get('workshopSeats')} (8)")
+cap=P.get("capacity",{}); want=B.get("capacityTargets",{})
+okc=all(cap.get(k)==v for k,v in want.items())
+add("T-11","Capacity matches the brief","PASS" if okc else "FAIL",f"declared {cap} vs required {want}")
 awc=[z for z in Z.values() if z["program"]=="accessible_wc"]
 ok=bool(awc) and min(awc[0]["rect"][2]-awc[0]["rect"][0],awc[0]["rect"][3]-awc[0]["rect"][1])>=1.5
 add("T-12","Accessible WC can hold a 1.5 m turning circle","PASS" if ok else "FAIL","checked from the accessible_wc zone dimensions")

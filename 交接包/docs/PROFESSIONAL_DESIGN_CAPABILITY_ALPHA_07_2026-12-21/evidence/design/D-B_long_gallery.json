@@ -1,0 +1,399 @@
+{
+  "concept": {
+    "title": "Long gallery",
+    "statement": "A 20 m gallery runs along the street glazing; all making and firing happens in a back band.",
+    "whyItFits": "best retail frontage and the clearest customer route, but the kiln is at the far back and the service door opens into the kiln room"
+  },
+  "zones": [
+    {
+      "id": "tea_bar",
+      "name": "Tea bar",
+      "rect": [
+        0.0,
+        5.0,
+        6.0,
+        9.0
+      ],
+      "program": "tea_bar"
+    },
+    {
+      "id": "studio_class",
+      "name": "Class studio",
+      "rect": [
+        6.0,
+        5.0,
+        14.0,
+        9.0
+      ],
+      "program": "studio_class"
+    },
+    {
+      "id": "wheel_room",
+      "name": "Wheel room",
+      "rect": [
+        14.0,
+        5.0,
+        20.0,
+        9.0
+      ],
+      "program": "wheel_room"
+    },
+    {
+      "id": "kiln_room",
+      "name": "Kiln room",
+      "rect": [
+        14.0,
+        9.0,
+        18.0,
+        12.0
+      ],
+      "program": "kiln_room"
+    },
+    {
+      "id": "glaze_lab",
+      "name": "Glaze lab",
+      "rect": [
+        10.0,
+        9.0,
+        14.0,
+        12.0
+      ],
+      "program": "glaze_lab"
+    },
+    {
+      "id": "stockroom",
+      "name": "Stockroom",
+      "rect": [
+        18.0,
+        9.0,
+        20.0,
+        12.0
+      ],
+      "program": "stockroom"
+    },
+    {
+      "id": "staff",
+      "name": "Staff room",
+      "rect": [
+        6.0,
+        9.0,
+        10.0,
+        12.0
+      ],
+      "program": "staff"
+    },
+    {
+      "id": "accessible_wc",
+      "name": "Accessible WC",
+      "rect": [
+        0.0,
+        9.0,
+        6.0,
+        12.0
+      ],
+      "program": "accessible_wc"
+    },
+    {
+      "id": "entry",
+      "name": "Entry + greeting",
+      "rect": [
+        8.0,
+        0.0,
+        11.0,
+        2.0
+      ],
+      "program": "entry_greeting"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "rect": [
+        0.0,
+        2.0,
+        20.0,
+        5.0
+      ],
+      "program": "gallery"
+    },
+    {
+      "id": "gallery2",
+      "name": "Gallery front",
+      "rect": [
+        0.0,
+        0.0,
+        8.0,
+        2.0
+      ],
+      "program": "gallery"
+    },
+    {
+      "id": "gallery3",
+      "name": "Gallery front east",
+      "rect": [
+        11.0,
+        0.0,
+        20.0,
+        2.0
+      ],
+      "program": "gallery"
+    }
+  ],
+  "openings": [
+    {
+      "id": "O-E1",
+      "name": "E1",
+      "segment": [
+        9.0,
+        0.0,
+        11.0,
+        0.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "EXTERIOR",
+        "entry"
+      ]
+    },
+    {
+      "id": "O-E2",
+      "name": "E2",
+      "segment": [
+        17.0,
+        12.0,
+        18.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "EXTERIOR",
+        "kiln_room"
+      ]
+    },
+    {
+      "id": "O-01",
+      "name": "entry-gallery",
+      "segment": [
+        8.0,
+        2.0,
+        11.0,
+        2.0
+      ],
+      "clearM": 3.0,
+      "connects": [
+        "entry",
+        "gallery"
+      ]
+    },
+    {
+      "id": "O-02",
+      "name": "gallery-tea",
+      "segment": [
+        0.0,
+        5.0,
+        6.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "tea_bar"
+      ]
+    },
+    {
+      "id": "O-03",
+      "name": "gallery-studio",
+      "segment": [
+        6.0,
+        5.0,
+        14.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "studio_class"
+      ]
+    },
+    {
+      "id": "O-04",
+      "name": "gallery-wheel",
+      "segment": [
+        14.0,
+        5.0,
+        20.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "wheel_room"
+      ]
+    },
+    {
+      "id": "O-05",
+      "name": "gallery-wc",
+      "segment": [
+        0.0,
+        5.0,
+        0.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "accessible_wc"
+      ]
+    },
+    {
+      "id": "O-06",
+      "name": "studio-glaze",
+      "segment": [
+        10.0,
+        9.0,
+        14.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "glaze_lab"
+      ]
+    },
+    {
+      "id": "O-07",
+      "name": "wheel-kiln",
+      "segment": [
+        14.0,
+        9.0,
+        18.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "wheel_room",
+        "kiln_room"
+      ]
+    },
+    {
+      "id": "O-08",
+      "name": "kiln-stock",
+      "segment": [
+        18.0,
+        9.0,
+        18.0,
+        12.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "kiln_room",
+        "stockroom"
+      ]
+    },
+    {
+      "id": "O-09",
+      "name": "tea-staff",
+      "segment": [
+        6.0,
+        9.0,
+        6.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "tea_bar",
+        "staff"
+      ]
+    },
+    {
+      "id": "O-10",
+      "name": "staff-glaze",
+      "segment": [
+        10.0,
+        9.0,
+        10.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "staff",
+        "glaze_lab"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "type": "customer",
+      "zones": [
+        "entry",
+        "gallery",
+        "tea_bar",
+        "studio_class",
+        "wheel_room"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "staff",
+      "zones": [
+        "kiln_room",
+        "glaze_lab",
+        "stockroom",
+        "staff"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "goods",
+      "zones": [
+        "kiln_room",
+        "stockroom",
+        "glaze_lab"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "egress",
+      "zones": [
+        "gallery",
+        "entry"
+      ],
+      "clearM": 2.0
+    },
+    {
+      "type": "egress2",
+      "zones": [
+        "gallery",
+        "wheel_room",
+        "kiln_room"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "accessible",
+      "zones": [
+        "entry",
+        "gallery",
+        "tea_bar",
+        "accessible_wc"
+      ],
+      "clearM": 1.2
+    }
+  ],
+  "capacity": {
+    "classSeats": 12,
+    "wheels": 8,
+    "teaSeats": 10,
+    "arithmetic": "12 class seats at 1.2 m bench pitch; 8 wheels at 1.5 m centres; 10 tea seats at 0.75 m pitch"
+  },
+  "risks": [
+    "synthetic project",
+    "no licensed review",
+    "kiln ventilation and heat not designed"
+  ],
+  "reasoningLog": [
+    "zone set chosen from the shell proportions",
+    "enter into a long bright room, drift east, then step back into the studio band",
+    "one alternative rejected: best retail frontage and the clearest customer route, but the kiln is at the far back and the service door opens into th",
+    "self-check: tiling, columns, openings and route families re-derived from coordinates"
+  ]
+}

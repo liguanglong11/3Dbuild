@@ -1,0 +1,377 @@
+{
+  "concept": {
+    "title": "Tea bar as the social centre",
+    "statement": "The tea bar is the hub; the gallery, studio and wheel room all open onto it.",
+    "whyItFits": "strongest social hub and the shortest way between making and drinking, but the stockroom sits between entry and gallery and blocks the frontage"
+  },
+  "zones": [
+    {
+      "id": "entry",
+      "name": "Entry + greeting",
+      "rect": [
+        8.0,
+        0.0,
+        12.0,
+        3.0
+      ],
+      "program": "entry_greeting"
+    },
+    {
+      "id": "tea_bar",
+      "name": "Tea bar",
+      "rect": [
+        0.0,
+        3.0,
+        8.0,
+        9.0
+      ],
+      "program": "tea_bar"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "rect": [
+        12.0,
+        0.0,
+        20.0,
+        5.0
+      ],
+      "program": "gallery"
+    },
+    {
+      "id": "studio_class",
+      "name": "Class studio",
+      "rect": [
+        0.0,
+        9.0,
+        10.0,
+        12.0
+      ],
+      "program": "studio_class"
+    },
+    {
+      "id": "wheel_room",
+      "name": "Wheel room",
+      "rect": [
+        10.0,
+        9.0,
+        16.0,
+        12.0
+      ],
+      "program": "wheel_room"
+    },
+    {
+      "id": "kiln_room",
+      "name": "Kiln room",
+      "rect": [
+        16.0,
+        5.0,
+        20.0,
+        9.0
+      ],
+      "program": "kiln_room"
+    },
+    {
+      "id": "glaze_lab",
+      "name": "Glaze lab",
+      "rect": [
+        16.0,
+        9.0,
+        20.0,
+        12.0
+      ],
+      "program": "glaze_lab"
+    },
+    {
+      "id": "stockroom",
+      "name": "Stockroom",
+      "rect": [
+        8.0,
+        5.0,
+        12.0,
+        9.0
+      ],
+      "program": "stockroom"
+    },
+    {
+      "id": "staff",
+      "name": "Staff room",
+      "rect": [
+        0.0,
+        0.0,
+        8.0,
+        3.0
+      ],
+      "program": "staff"
+    },
+    {
+      "id": "accessible_wc",
+      "name": "Accessible WC",
+      "rect": [
+        12.0,
+        5.0,
+        16.0,
+        9.0
+      ],
+      "program": "accessible_wc"
+    }
+  ],
+  "openings": [
+    {
+      "id": "O-E1",
+      "name": "E1",
+      "segment": [
+        9.0,
+        0.0,
+        11.0,
+        0.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "EXTERIOR",
+        "entry"
+      ]
+    },
+    {
+      "id": "O-E2",
+      "name": "E2",
+      "segment": [
+        17.0,
+        12.0,
+        18.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "EXTERIOR",
+        "glaze_lab"
+      ]
+    },
+    {
+      "id": "O-01",
+      "name": "entry-gallery",
+      "segment": [
+        12.0,
+        0.0,
+        12.0,
+        3.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "entry",
+        "gallery"
+      ]
+    },
+    {
+      "id": "O-02",
+      "name": "entry-stock",
+      "segment": [
+        8.0,
+        3.0,
+        12.0,
+        3.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "entry",
+        "stockroom"
+      ]
+    },
+    {
+      "id": "O-03",
+      "name": "tea-studio",
+      "segment": [
+        0.0,
+        9.0,
+        8.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "tea_bar",
+        "studio_class"
+      ]
+    },
+    {
+      "id": "O-04",
+      "name": "gallery-wc",
+      "segment": [
+        12.0,
+        5.0,
+        16.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "accessible_wc"
+      ]
+    },
+    {
+      "id": "O-05",
+      "name": "gallery-kiln",
+      "segment": [
+        16.0,
+        5.0,
+        20.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "kiln_room"
+      ]
+    },
+    {
+      "id": "O-06",
+      "name": "studio-wheel",
+      "segment": [
+        10.0,
+        9.0,
+        10.0,
+        12.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "wheel_room"
+      ]
+    },
+    {
+      "id": "O-07",
+      "name": "wheel-glaze",
+      "segment": [
+        16.0,
+        9.0,
+        16.0,
+        12.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "wheel_room",
+        "glaze_lab"
+      ]
+    },
+    {
+      "id": "O-08",
+      "name": "kiln-glaze",
+      "segment": [
+        16.0,
+        9.0,
+        20.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "kiln_room",
+        "glaze_lab"
+      ]
+    },
+    {
+      "id": "O-09",
+      "name": "stock-kiln",
+      "segment": [
+        12.0,
+        5.0,
+        12.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "stockroom",
+        "kiln_room"
+      ]
+    },
+    {
+      "id": "O-10",
+      "name": "staff-tea",
+      "segment": [
+        0.0,
+        3.0,
+        8.0,
+        3.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "staff",
+        "tea_bar"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "type": "customer",
+      "zones": [
+        "entry",
+        "gallery",
+        "tea_bar",
+        "studio_class",
+        "wheel_room"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "staff",
+      "zones": [
+        "kiln_room",
+        "glaze_lab",
+        "stockroom",
+        "staff"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "goods",
+      "zones": [
+        "glaze_lab",
+        "kiln_room",
+        "stockroom"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "egress",
+      "zones": [
+        "gallery",
+        "entry"
+      ],
+      "clearM": 2.0
+    },
+    {
+      "type": "egress2",
+      "zones": [
+        "gallery",
+        "kiln_room",
+        "glaze_lab"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "accessible",
+      "zones": [
+        "entry",
+        "gallery",
+        "tea_bar",
+        "accessible_wc"
+      ],
+      "clearM": 1.2
+    }
+  ],
+  "capacity": {
+    "classSeats": 12,
+    "wheels": 8,
+    "teaSeats": 10,
+    "arithmetic": "12 class seats at 1.2 m bench pitch; 8 wheels at 1.5 m centres; 10 tea seats at 0.75 m pitch"
+  },
+  "risks": [
+    "synthetic project",
+    "no licensed review",
+    "kiln ventilation and heat not designed"
+  ],
+  "reasoningLog": [
+    "zone set chosen from the shell proportions",
+    "enter, sit at the tea bar, and choose between watching, making and buying",
+    "one alternative rejected: strongest social hub and the shortest way between making and drinking, but the stockroom sits between entry and gallery ",
+    "self-check: tiling, columns, openings and route families re-derived from coordinates"
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 45,
+  "revision": 46,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T06:00:39.334Z",
+  "updated_at": "2026-12-21T06:47:57.587383Z",
   "project_id": "3dbuild",
-  "current_phase": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
-  "current_milestone": "AM-DCT06",
+  "current_phase": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07",
+  "current_milestone": "AM-PDC07",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -177,7 +177,12 @@
     "DCT06-4": "completed",
     "DCT06-5": "completed",
     "DCT06-6": "completed",
-    "DCT06-7": "completed"
+    "DCT06-7": "completed",
+    "PDC07-1": "completed",
+    "PDC07-2": "completed",
+    "PDC07-3": "completed",
+    "PDC07-4": "completed",
+    "PDC07-5": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -761,9 +766,24 @@
       "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md",
       "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json",
       "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap"
+    ],
+    "PDC07-1": [
+      "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_07_2026-12-21/evidence/maicut-migration.json"
+    ],
+    "PDC07-2": [
+      "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_07_2026-12-21/evidence/design"
+    ],
+    "PDC07-3": [
+      "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_07_2026-12-21/generated/drawings"
+    ],
+    "PDC07-4": [
+      "mbp/src/video-gen/dashscope-i2v.mjs"
+    ],
+    "PDC07-5": [
+      "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_07_2026-12-21/evidence/gate-output.json"
     ]
   },
-  "technical_state": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 已发布：fixed 634975e；publication 340b0be；295/295 verified；HARNESS_REPORTED。能力包 M1..M7；arm A/B 均 15/15 PASS → CT-04 FAIL；D-01 三方案均 16 PASS 且 V-03 仍 FAIL；漫游重渲染 1280x720/4spp+声音设计（WV-08 PASS）；宣传片加声音设计（PV-05 PASS）；验证器泛化无回归；116/116 tests；模型对照 BLOCKED。",
+  "technical_state": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 已发布：fixed 634975e；publication 340b0be；295/295 verified；HARNESS_REPORTED。能力包 M1..M7；arm A/B 均 15/15 PASS → CT-04 FAIL；D-01 三方案均 16 PASS 且 V-03 仍 FAIL；漫游重渲染 1280x720/4spp+声音设计（WV-08 PASS）；宣传片加声音设计（PV-05 PASS）；验证器泛化无回归；116/116 tests；模型对照 BLOCKED。 | PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 (2026-12-21): MAICut DashScope i2v adapter migrated to mbp/src/video-gen (not executed, cost not authorised); KILN & CO synthetic project with 3 directions, D-A 15/15 PASS after 3 iterations, 13 drawing sheets generated but not visually verified; no 3D/renders/videos for the new project; gates: design FAIL, ED assumption, visual/W2/P2/XM FAIL, CT FAIL.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -786,7 +806,8 @@
     "PROFESSIONAL-DESIGN-ALPHA-03 plan r20/current r38: PDS v1.0, research, Blender renders, continuous camera path, 113/113 tests; self gate L2 FAIL.",
     "PROFESSIONAL-STUDIO-ALPHA-04 plan r21/current r40: PDS v2.0, dual videos, all quality gates FAIL, 114/114 tests.",
     "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05 plan r22/current r42: 新项目 EMBER & TIDE，图纸组首次全通过，其余质量组仍 FAIL；115/115 tests。",
-    "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 plan r23/current r44: 能力包与迁移实验（负面结果）、D-01 三方案、漫游/宣传片改进；116/116 tests。"
+    "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 plan r23/current r44: 能力包与迁移实验（负面结果）、D-01 三方案、漫游/宣传片改进；116/116 tests。",
+    "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 plan r24/current r46: MAICut 迁移、三方向、图纸；多项质量组 FAIL。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -877,10 +898,14 @@
     "DCT06：无强模型基线（arm C BLOCKED），无法判断模型强弱影响",
     "DCT06：D-01 三方案均未解决面积冲突，需 Human 取舍",
     "DCT06：design L2 仍 FAIL，工程类全未验证，无独立专业评审",
-    "DCT06：AI 图像/视频路线不可用，未使用"
+    "DCT06：AI 图像/视频路线不可用，未使用",
+    "PDC07：新项目三维/效果图/漫游/宣传片未交付，Visual/W2/P2/XM 全部 FAIL",
+    "PDC07：AI 视频路线未执行（缺付费授权），无结论",
+    "PDC07：新图纸未做视觉核验，ED 组为 ASSUMPTION_BASED",
+    "PDC07：仅 MiniMax M4 可用，无跨模型对照"
   ],
   "blockers": [
-    "DCT06 CT-04 FAIL 且 design L2/visual/W2/P2/XM 未达标；模型对照与独立评审 BLOCKED_BY_EXTERNAL_DEPENDENCY；D-01 与下一阶段 BLOCKED_BY_HUMAN_DECISION"
+    "PDC07 多数质量组 FAIL；AI 视频付费授权与 D-01 BLOCKED_BY_HUMAN_DECISION；模型与 AI 工具 BLOCKED_BY_EXTERNAL_DEPENDENCY"
   ],
   "open_decision_ids": [
     "H-01",
@@ -893,15 +918,13 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Design Capability Transfer Alpha06 已交付并 HARNESS_REPORTED（fixed 634975e、publication 340b0be）。能力迁移 CT-04 FAIL（能力包未带来可测量提升）；design L2 FAIL、ED 8/8 PASS、visual/W2/P2/XM 未达标。等待 ChatGPT/Human 评审；D-01 取舍与下一阶段 BLOCKED_BY_HUMAN_DECISION。",
+  "next_action": "Alpha07 已交付自审：MAICut 适配器已迁移（未执行，缺付费授权）；新项目 KILN & CO 三方向+图纸完成，D-A 15/15 PASS；新项目三维/效果图/视频未交付，Visual/W2/P2/XM FAIL。等待 ChatGPT/Human 评审。",
   "last_change": {
-    "at": "2026-12-21T06:00:39.334Z",
+    "at": "2026-12-21T06:47:57.587383Z",
     "by": "agent",
-    "source": "workbench_handoff_publish 3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06 @ 340b0be; 295/295 verified; HARNESS_REPORTED",
+    "source": "Alpha07 MAICut migration, original design directions, drawings and self-assessment",
     "evidence_refs": [
-      "state/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06.json",
-      "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/publication.json",
-      "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md"
+      "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_07_2026-12-21/REPORT.md"
     ]
   }
 }

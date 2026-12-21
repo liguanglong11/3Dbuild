@@ -1,0 +1,422 @@
+{
+  "schema": "maibuild/alpha07/gate-results/1",
+  "date": "2026-12-21",
+  "assessor": "DeepSeek Harness self-assessment only",
+  "independentReview": "NOT RUN — BLOCKED_BY_EXTERNAL_DEPENDENCY",
+  "results": [
+    {
+      "id": "DQ-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "One concept (kiln at the heart) carried through zones, routes and openings; no detail or material development.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-02",
+      "status": "FAIL",
+      "note": "No joinery, no ceiling build-up, no equipment specification, no 3D model and no detail package for the new project.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Shell constraints are respected but the shell is a synthetic assumption.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Functional fit argued and verified for routes and capacity; no operator, no market data.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-05",
+      "status": "PASS",
+      "note": "Two non-generic moves: the kiln as the heart and the split between street front and making band.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-06",
+      "status": "NOT_VERIFIED",
+      "note": "No structural, MEP, fire or acoustic review.",
+      "evidence": []
+    },
+    {
+      "id": "SP-01",
+      "status": "PASS",
+      "note": "Verifier T-01/T-02/T-03/T-04/T-05: 240 m2 tiled exactly, no overlaps, every required space present and within range after three iterations.",
+      "evidence": []
+    },
+    {
+      "id": "SP-02",
+      "status": "PASS",
+      "note": "Verifier T-09/T-10: customer zones reachable without passing service zones and vice versa.",
+      "evidence": []
+    },
+    {
+      "id": "SP-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Arrival sequence described; sightlines not measured.",
+      "evidence": []
+    },
+    {
+      "id": "SP-04",
+      "status": "PASS",
+      "note": "Verifier T-11/T-12: capacity 12/8/10 matches the brief and the accessible WC holds a 1.5 m circle.",
+      "evidence": []
+    },
+    {
+      "id": "SP-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Quiet and loud zones separated by the kiln and studio band; no acoustic calculation.",
+      "evidence": []
+    },
+    {
+      "id": "SP-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Goods and staff routes verified by graph; no operator validation.",
+      "evidence": []
+    },
+    {
+      "id": "DT-01",
+      "status": "FAIL",
+      "note": "No wall, floor or ceiling build-up for the new project.",
+      "evidence": []
+    },
+    {
+      "id": "DT-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Openings are tagged with clear widths; no door leaves or ironmongery.",
+      "evidence": []
+    },
+    {
+      "id": "DT-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Lighting strategy and lux targets are listed; no layout calculation.",
+      "evidence": []
+    },
+    {
+      "id": "DT-04",
+      "status": "FAIL",
+      "note": "Furniture is scheduled but not modelled or detailed.",
+      "evidence": []
+    },
+    {
+      "id": "DT-05",
+      "status": "FAIL",
+      "note": "No material board and no junction details for the new project.",
+      "evidence": []
+    },
+    {
+      "id": "DT-06",
+      "status": "FAIL",
+      "note": "No signage or wayfinding package.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-01",
+      "status": "FAIL",
+      "note": "No render was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-02",
+      "status": "FAIL",
+      "note": "No render was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-03",
+      "status": "FAIL",
+      "note": "No render was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-04",
+      "status": "FAIL",
+      "note": "No render was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-05",
+      "status": "FAIL",
+      "note": "No visual media exists for the new project, so consistency cannot be judged.",
+      "evidence": []
+    },
+    {
+      "id": "DR-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-02 generated with dimensions, areas and opening tags; not visually verified this round.",
+      "evidence": []
+    },
+    {
+      "id": "DR-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-04 and A-05 generated; not visually verified this round.",
+      "evidence": []
+    },
+    {
+      "id": "DR-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-07, A-08 and A-11 generated; not visually verified this round.",
+      "evidence": []
+    },
+    {
+      "id": "DR-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-00 register, A-12 revision record and status blocks generated; not visually verified this round.",
+      "evidence": []
+    },
+    {
+      "id": "TE-01",
+      "status": "NOT_VERIFIED",
+      "note": "No structural review.",
+      "evidence": []
+    },
+    {
+      "id": "TE-02",
+      "status": "NOT_VERIFIED",
+      "note": "No fire or egress review.",
+      "evidence": []
+    },
+    {
+      "id": "TE-03",
+      "status": "NOT_VERIFIED",
+      "note": "No accessibility review.",
+      "evidence": []
+    },
+    {
+      "id": "TE-04",
+      "status": "NOT_VERIFIED",
+      "note": "No MEP, acoustic, ventilation or energy design.",
+      "evidence": []
+    },
+    {
+      "id": "TE-05",
+      "status": "FAIL",
+      "note": "No cost basis.",
+      "evidence": []
+    },
+    {
+      "id": "TE-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "No installation method statement.",
+      "evidence": []
+    },
+    {
+      "id": "ED-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-07",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "ED-08",
+      "status": "ASSUMPTION_BASED",
+      "note": "The sheet was generated from the design data for the new project but was not visually verified in this round; the Alpha05 set remains the verified reference.",
+      "evidence": []
+    },
+    {
+      "id": "WV-01",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-02",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-03",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-04",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-05",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-06",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-07",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-08",
+      "status": "FAIL",
+      "note": "No walkthrough was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-01",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-02",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-03",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-04",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-05",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-06",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-07",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-08",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "PV-09",
+      "status": "FAIL",
+      "note": "No promo was produced for the new project this round.",
+      "evidence": []
+    },
+    {
+      "id": "XM-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Only design data and drawings exist for the new project; there is no model, render or video to compare.",
+      "evidence": []
+    },
+    {
+      "id": "XM-02",
+      "status": "FAIL",
+      "note": "No cross-media comparison is possible without model, renders and videos.",
+      "evidence": []
+    },
+    {
+      "id": "XM-03",
+      "status": "PASS",
+      "note": "No AI imagery was used in any deliverable; the i2v adapter was migrated but never executed.",
+      "evidence": []
+    },
+    {
+      "id": "XM-04",
+      "status": "FAIL",
+      "note": "The package is not a client delivery.",
+      "evidence": []
+    },
+    {
+      "id": "CT-01",
+      "status": "PASS",
+      "note": "The Alpha06 capability pack was applied to a new project and a new brief.",
+      "evidence": []
+    },
+    {
+      "id": "CT-02",
+      "status": "FAIL",
+      "note": "No independent reproduction arm was run this round; the directions were produced by the session model.",
+      "evidence": []
+    },
+    {
+      "id": "CT-03",
+      "status": "PASS",
+      "note": "No answer leakage: the pack contains no coordinates and the three directions are different layouts.",
+      "evidence": []
+    },
+    {
+      "id": "CT-04",
+      "status": "FAIL",
+      "note": "Not re-tested this round; the Alpha06 result stands as a negative result.",
+      "evidence": []
+    },
+    {
+      "id": "CT-05",
+      "status": "PASS",
+      "note": "Brief, directions, verifier and drawings are files that can be re-run.",
+      "evidence": []
+    },
+    {
+      "id": "CT-06",
+      "status": "PASS",
+      "note": "Non-transferable capabilities are listed in the pack and in this report.",
+      "evidence": []
+    },
+    {
+      "id": "CT-07",
+      "status": "PASS",
+      "note": "Rejected directions, failed checks and blocked routes are retained with causes.",
+      "evidence": []
+    }
+  ]
+}

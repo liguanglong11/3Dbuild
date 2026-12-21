@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 23,
-  "updated_at": "2026-12-21T05:47:43.017139Z",
+  "revision": 24,
+  "updated_at": "2026-12-21T06:47:57.587383Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -138,6 +138,11 @@
       "id": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
       "title": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 · 能力迁移与工作室能力推进（2026-12-21）",
       "detail": "能力包M1..M7；arm A/B 迁移实验（CT-04 FAIL）；D-01 三方案研究；漫游重渲染1280x720+声音设计；宣传片叠加声音设计；116/116 tests。"
+    },
+    {
+      "id": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07",
+      "title": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 · 原创设计、视觉与 MAICut 视频能力迁移（2026-12-21）",
+      "detail": "MAICut i2v 适配器迁移+负面证据；KILN & CO 三方向与图纸；D-A 15/15 PASS；新项目三维/效果图/视频未交付，相应质量组 FAIL。"
     }
   ],
   "milestones": [
@@ -280,6 +285,11 @@
       "id": "AM-DCT06",
       "title": "AM-DCT06 · Design Capability Transfer Alpha06 自审（CT-04 FAIL）",
       "phase": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06"
+    },
+    {
+      "id": "AM-PDC07",
+      "title": "AM-PDC07 · Alpha07 自审（多项 FAIL）",
+      "phase": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07"
     }
   ],
   "tasks": [
@@ -1862,6 +1872,46 @@
       "milestone": "AM-DCT06",
       "depends_on": [],
       "acceptance": "七组判定；116/116 tests",
+      "status": "planned"
+    },
+    {
+      "id": "PDC07-1",
+      "title": "PDC07 MAICut 迁移",
+      "milestone": "AM-PDC07",
+      "depends_on": [],
+      "acceptance": "适配器迁移+无浏览器自动化+人像提示词负面证据+未使用 key",
+      "status": "planned"
+    },
+    {
+      "id": "PDC07-2",
+      "title": "PDC07 原创设计三方向",
+      "milestone": "AM-PDC07",
+      "depends_on": [],
+      "acceptance": "D-A/B/C；D-A 三轮迭代至 15 PASS",
+      "status": "planned"
+    },
+    {
+      "id": "PDC07-3",
+      "title": "PDC07 图纸",
+      "milestone": "AM-PDC07",
+      "depends_on": [],
+      "acceptance": "13 张生成，未视觉核验",
+      "status": "planned"
+    },
+    {
+      "id": "PDC07-4",
+      "title": "PDC07 视频路线",
+      "milestone": "AM-PDC07",
+      "depends_on": [],
+      "acceptance": "路线1已验证；路线2/3 BLOCKED（付费授权）",
+      "status": "planned"
+    },
+    {
+      "id": "PDC07-5",
+      "title": "PDC07 质量门与交付",
+      "milestone": "AM-PDC07",
+      "depends_on": [],
+      "acceptance": "七组判定；Visual/W2/P2/XM FAIL",
       "status": "planned"
     }
   ]

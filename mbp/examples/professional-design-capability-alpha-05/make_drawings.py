@@ -20,7 +20,7 @@ def sheet(no,title,body,note="",scale="1:100"):
     w,h=1600,1130
     s=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="100%" height="100%" fill="{PAPER}"/>'
     s+=f'<rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{INK}" stroke-width="1.5"/>'
-    s+=t(60,78,f"EMBER & TIDE — fine-dining restaurant and bar (SYNTHETIC STUDY PROJECT)",12,MUT)
+    s+=t(60,78,D.get("project",{}).get("name","PROJECT"),12,MUT)
     s+=t(60,112,f"{no}  {title}",24,INK,"start","600")
     s+=body
     s+=f'<rect x="40" y="{h-150}" width="{w-80}" height="110" fill="#f1eee2" stroke="{INK}" stroke-width="1"/>'
@@ -164,7 +164,7 @@ sheets["A-01"]=sheet("A-01","Existing shell and site constraints",
   "All shell data is a synthetic test assumption taken from the brief; nothing here is measured.")
 sheets["A-02"]=sheet("A-02","General arrangement plan",plan_base()+zone_labels()+north()+
   dim(0,-0.6,L,-0.6,"28.00")+dim(-0.6,0,-0.6,DD,"15.00")+
-  "".join(dim(r[0],r[3]+0.35,r[2],r[3]+0.35,f"{r[2]-r[0]:.2f}") for r in [Z[k]["rect"] for k in ("bar","entry_host","main_dining_b")]) ,
+  "".join(dim(r[0],r[3]+0.35,r[2],r[3]+0.35,f"{r[2]-r[0]:.2f}") for r in [Z[k]["rect"] for k in list(Z)[:3]]) ,
   "Zones are design proposals; areas are net of partitions. Program deviations are listed on A-12.")
 sheets["A-03"]=sheet("A-03","Furniture and equipment layout",plan_base()+furniture_draw()+zone_labels(areas=False)+north(),
   "Furniture is shown to scale. Clearances are checked in evidence/verification.json (V-10, V-11).")

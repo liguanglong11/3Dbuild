@@ -1,0 +1,434 @@
+{
+  "concept": {
+    "title": "Kiln at the heart",
+    "statement": "The kiln room sits in the middle of the plan; the class studio wraps it, the gallery and tea bar face the street.",
+    "whyItFits": "strong idea and short goods route, but the kiln is far from the service door and the studio is split from the gallery"
+  },
+  "zones": [
+    {
+      "id": "tea_bar",
+      "name": "Tea bar",
+      "rect": [
+        0.0,
+        0.0,
+        6.5,
+        5.0
+      ],
+      "program": "tea_bar"
+    },
+    {
+      "id": "entry",
+      "name": "Entry + greeting",
+      "rect": [
+        8.0,
+        0.0,
+        11.0,
+        3.0
+      ],
+      "program": "entry_greeting"
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery",
+      "rect": [
+        11.0,
+        0.0,
+        20.0,
+        5.0
+      ],
+      "program": "gallery"
+    },
+    {
+      "id": "accessible_wc",
+      "name": "Accessible WC",
+      "rect": [
+        8.0,
+        3.0,
+        11.0,
+        5.0
+      ],
+      "program": "accessible_wc"
+    },
+    {
+      "id": "studio_class",
+      "name": "Class studio",
+      "rect": [
+        0.0,
+        5.0,
+        8.0,
+        12.0
+      ],
+      "program": "studio_class"
+    },
+    {
+      "id": "kiln_room",
+      "name": "Kiln room",
+      "rect": [
+        8.0,
+        5.0,
+        12.5,
+        9.0
+      ],
+      "program": "kiln_room"
+    },
+    {
+      "id": "glaze_lab",
+      "name": "Glaze lab",
+      "rect": [
+        12.5,
+        5.0,
+        16.0,
+        9.0
+      ],
+      "program": "glaze_lab"
+    },
+    {
+      "id": "stockroom",
+      "name": "Stockroom",
+      "rect": [
+        16.0,
+        5.0,
+        20.0,
+        9.0
+      ],
+      "program": "stockroom"
+    },
+    {
+      "id": "wheel_room",
+      "name": "Wheel room",
+      "rect": [
+        8.0,
+        9.0,
+        16.5,
+        12.0
+      ],
+      "program": "wheel_room"
+    },
+    {
+      "id": "staff",
+      "name": "Staff room",
+      "rect": [
+        16.5,
+        9.0,
+        20.0,
+        12.0
+      ],
+      "program": "staff"
+    },
+    {
+      "id": "circulation_front",
+      "name": "Front circulation",
+      "rect": [
+        6.5,
+        0.0,
+        8.0,
+        5.0
+      ],
+      "program": "circulation"
+    }
+  ],
+  "openings": [
+    {
+      "id": "O-E1",
+      "name": "E1",
+      "segment": [
+        9.0,
+        0.0,
+        11.0,
+        0.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "EXTERIOR",
+        "entry"
+      ]
+    },
+    {
+      "id": "O-E2",
+      "name": "E2",
+      "segment": [
+        17.0,
+        12.0,
+        18.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "EXTERIOR",
+        "stockroom"
+      ]
+    },
+    {
+      "id": "O-01",
+      "name": "entry-gallery",
+      "segment": [
+        11.0,
+        0.0,
+        11.0,
+        3.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "entry",
+        "gallery"
+      ]
+    },
+    {
+      "id": "O-03",
+      "name": "entry-wc",
+      "segment": [
+        8.0,
+        3.0,
+        11.0,
+        3.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "entry",
+        "accessible_wc"
+      ]
+    },
+    {
+      "id": "O-04",
+      "name": "gallery-glaze",
+      "segment": [
+        12.0,
+        5.0,
+        16.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "glaze_lab"
+      ]
+    },
+    {
+      "id": "O-06",
+      "name": "studio-kiln",
+      "segment": [
+        8.0,
+        5.0,
+        8.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "kiln_room"
+      ]
+    },
+    {
+      "id": "O-07",
+      "name": "kiln-wheel",
+      "segment": [
+        8.0,
+        9.0,
+        12.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "kiln_room",
+        "wheel_room"
+      ]
+    },
+    {
+      "id": "O-09",
+      "name": "wheel-staff",
+      "segment": [
+        16.0,
+        9.0,
+        16.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "wheel_room",
+        "staff"
+      ]
+    },
+    {
+      "id": "O-10",
+      "name": "studio-tea",
+      "segment": [
+        0.0,
+        5.0,
+        8.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "tea_bar"
+      ]
+    },
+    {
+      "id": "O-05b",
+      "name": "kiln-glaze",
+      "segment": [
+        12.5,
+        5.0,
+        12.5,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "kiln_room",
+        "glaze_lab"
+      ]
+    },
+    {
+      "id": "O-08b",
+      "name": "glaze-stock",
+      "segment": [
+        16.0,
+        5.0,
+        16.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "glaze_lab",
+        "stockroom"
+      ]
+    },
+    {
+      "id": "O-11",
+      "name": "studio-wheel",
+      "segment": [
+        8.0,
+        9.0,
+        8.0,
+        12.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "wheel_room"
+      ]
+    },
+    {
+      "id": "O-12",
+      "name": "staff-stock",
+      "segment": [
+        16.5,
+        9.0,
+        20.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "staff",
+        "stockroom"
+      ]
+    },
+    {
+      "id": "O-02a",
+      "name": "entry-front circulation",
+      "segment": [
+        8.0,
+        0.0,
+        8.0,
+        3.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "entry",
+        "circulation_front"
+      ]
+    },
+    {
+      "id": "O-02b",
+      "name": "front circulation to tea bar",
+      "segment": [
+        6.5,
+        0.0,
+        6.5,
+        5.0
+      ],
+      "clearM": 1.5,
+      "connects": [
+        "circulation_front",
+        "tea_bar"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "type": "staff",
+      "zones": [
+        "stockroom",
+        "glaze_lab",
+        "kiln_room",
+        "wheel_room",
+        "staff"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "goods",
+      "zones": [
+        "stockroom",
+        "glaze_lab",
+        "kiln_room"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "egress",
+      "zones": [
+        "gallery",
+        "entry"
+      ],
+      "clearM": 2.0
+    },
+    {
+      "type": "egress",
+      "zones": [
+        "gallery",
+        "glaze_lab",
+        "stockroom"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "accessible",
+      "zones": [
+        "entry",
+        "gallery",
+        "tea_bar",
+        "accessible_wc"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "customer",
+      "zones": [
+        "entry",
+        "circulation_front",
+        "tea_bar"
+      ],
+      "clearM": 1.2
+    }
+  ],
+  "capacity": {
+    "classSeats": 12,
+    "wheels": 8,
+    "teaSeats": 10,
+    "arithmetic": "12 class seats at 1.2 m bench pitch; 8 wheels at 1.5 m centres; 10 tea seats at 0.75 m pitch"
+  },
+  "risks": [
+    "synthetic project",
+    "no licensed review",
+    "kiln ventilation and heat not designed"
+  ],
+  "reasoningLog": [
+    "zone set chosen from the shell proportions",
+    "enter between tea bar and gallery, see the kiln glow through the studio wall, then move to the back to make",
+    "one alternative rejected: strong idea and short goods route, but the kiln is far from the service door and the studio is split from the gallery",
+    "self-check: tiling, columns, openings and route families re-derived from coordinates",
+    "iteration 2: tea bar reduced to 32.5 m2 with a front circulation zone, kiln widened to 18 m2, wheel room to 25.5 m2, staff to 10.5 m2; studio-wheel and staff-stock openings added; both egress routes declared with the same type",
+    "iteration 3: the tea bar is no longer adjacent to the entry, so the opening was re-routed through the new front circulation zone"
+  ]
+}

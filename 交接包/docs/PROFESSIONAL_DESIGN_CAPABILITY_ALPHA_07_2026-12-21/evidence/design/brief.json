@@ -1,0 +1,156 @@
+{
+  "schema": "maibuild/alpha07/brief/1",
+  "project": "KILN & CO — ceramics studio, gallery and tea bar (SYNTHETIC STUDY PROJECT, no real client)",
+  "date": "2026-12-21",
+  "status": "SYNTHETIC test assumptions only",
+  "shell": {
+    "interiorClearM": [
+      20.0,
+      12.0
+    ],
+    "clearHeightM": 3.8,
+    "columns": "4 interior columns 0.4x0.4 m at x=6.0 and x=14.0, y=4.0 and y=8.0",
+    "entrances": [
+      {
+        "id": "E1",
+        "type": "customer entrance from the street",
+        "wall": "south",
+        "x0": 9.0,
+        "x1": 11.0,
+        "clearWidthM": 2.0
+      },
+      {
+        "id": "E2",
+        "type": "service door",
+        "wall": "north",
+        "x0": 17.0,
+        "x1": 18.0,
+        "clearWidthM": 1.0
+      }
+    ],
+    "glazing": "existing street glazing on the south wall (full width) and the east wall (full depth); must stay visually open",
+    "unknown": [
+      "measured dimensions",
+      "slab loading",
+      "MEP capacity",
+      "fire compartmentation",
+      "sprinklers",
+      "acoustics",
+      "budget",
+      "brand guidelines"
+    ]
+  },
+  "program": {
+    "concept": "a working ceramics studio where people make, learn, buy and drink tea",
+    "requiredSpaces": [
+      {
+        "id": "entry_greeting",
+        "name": "Entry + greeting",
+        "targetM2": [
+          8,
+          12
+        ]
+      },
+      {
+        "id": "gallery",
+        "name": "Gallery (retail)",
+        "targetM2": [
+          45,
+          60
+        ]
+      },
+      {
+        "id": "studio_class",
+        "name": "Class studio (12 seats)",
+        "targetM2": [
+          45,
+          60
+        ]
+      },
+      {
+        "id": "wheel_room",
+        "name": "Wheel room (8 wheels)",
+        "targetM2": [
+          25,
+          35
+        ]
+      },
+      {
+        "id": "kiln_room",
+        "name": "Kiln room",
+        "targetM2": [
+          18,
+          24
+        ]
+      },
+      {
+        "id": "glaze_lab",
+        "name": "Glaze lab",
+        "targetM2": [
+          12,
+          18
+        ]
+      },
+      {
+        "id": "tea_bar",
+        "name": "Tea bar (10 seats)",
+        "targetM2": [
+          26,
+          34
+        ]
+      },
+      {
+        "id": "stockroom",
+        "name": "Stockroom",
+        "targetM2": [
+          16,
+          22
+        ]
+      },
+      {
+        "id": "staff",
+        "name": "Staff room",
+        "targetM2": [
+          10,
+          14
+        ]
+      },
+      {
+        "id": "accessible_wc",
+        "name": "Accessible WC",
+        "targetM2": [
+          4,
+          6
+        ]
+      }
+    ],
+    "circulation": [
+      "customer",
+      "staff",
+      "goods",
+      "egress",
+      "accessible"
+    ]
+  },
+  "servicePrograms": [
+    "kiln_room",
+    "glaze_lab",
+    "stockroom",
+    "staff"
+  ],
+  "capacityTargets": {
+    "classSeats": 12,
+    "wheels": 8,
+    "teaSeats": 10
+  },
+  "hardConstraints": [
+    "step-free access to every customer space; accessible WC with a 1.5 m turning circle",
+    "customer and staff/goods routes must not cross in the gallery",
+    "goods must not pass through customer areas",
+    "primary customer aisle at least 1.2 m; at least 0.9 m clear between display units",
+    "two egress routes from the gallery; travel distance to the nearest exit not more than 30 m (test assumption)",
+    "kiln room must be adjacent to the service door and to the glaze lab",
+    "south and east glazing must stay visually open",
+    "no structural change"
+  ]
+}

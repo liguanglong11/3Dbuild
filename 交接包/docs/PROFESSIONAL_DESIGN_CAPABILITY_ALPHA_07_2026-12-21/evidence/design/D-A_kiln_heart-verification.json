@@ -1,0 +1,108 @@
+{
+  "schema": "maibuild/alpha06/transfer-verification/1",
+  "date": "2026-12-21",
+  "brief": "KILN & CO — ceramics studio, gallery and tea bar (SYNTHETIC STUDY PROJECT, no real client)",
+  "checks": [
+    {
+      "id": "T-01",
+      "name": "Zones lie inside the shell",
+      "status": "PASS",
+      "detail": "shell 20.0x12.0"
+    },
+    {
+      "id": "T-02",
+      "name": "Floor fully tiled",
+      "status": "PASS",
+      "detail": "sum 240.00 vs 240.00"
+    },
+    {
+      "id": "T-03",
+      "name": "No overlapping zones",
+      "status": "PASS",
+      "detail": "overlaps []"
+    },
+    {
+      "id": "T-04",
+      "name": "Program areas within the brief",
+      "status": "PASS",
+      "detail": "entry_greeting 9.0 (brief 8-12) OK; gallery 45.0 (brief 45-60) OK; studio_class 56.0 (brief 45-60) OK; wheel_room 25.5 (brief 25-35) OK; kiln_room 18.0 (brief 18-24) OK; glaze_lab 14.0 (brief 12-18) OK; tea_bar 32.5 (brief 26-34) OK; stockroom 16.0 (brief 16-22) OK; staff 10.5 (brief 10-14) OK; accessible_wc 6.0 (brief 4-6) OK"
+    },
+    {
+      "id": "T-05",
+      "name": "Every required space is present",
+      "status": "PASS",
+      "detail": "missing []"
+    },
+    {
+      "id": "T-06",
+      "name": "No zone boundary on a column",
+      "status": "PASS",
+      "detail": "4 column positions checked"
+    },
+    {
+      "id": "T-07",
+      "name": "Openings sit on a shared zone edge",
+      "status": "PASS",
+      "detail": "15 openings checked"
+    },
+    {
+      "id": "T-08",
+      "name": "No opening narrower than 0.90 m",
+      "status": "PASS",
+      "detail": "min 1.00 m"
+    },
+    {
+      "id": "T-09",
+      "name": "Customer zones reachable without passing staff/goods zones",
+      "status": "PASS",
+      "detail": "entrance zone entry; 6 customer zones reachable"
+    },
+    {
+      "id": "T-10",
+      "name": "Staff/goods zones reachable without passing customer zones",
+      "status": "PASS",
+      "detail": "service door zone staff; 4 back-of-house zones reachable"
+    },
+    {
+      "id": "T-11",
+      "name": "Capacity matches the brief",
+      "status": "PASS",
+      "detail": "declared {'classSeats': 12, 'wheels': 8, 'teaSeats': 10, 'arithmetic': '12 class seats at 1.2 m bench pitch; 8 wheels at 1.5 m centres; 10 tea seats at 0.75 m pitch'} vs required {'classSeats': 12, 'wheels': 8, 'teaSeats': 10}"
+    },
+    {
+      "id": "T-12",
+      "name": "Accessible WC can hold a 1.5 m turning circle",
+      "status": "PASS",
+      "detail": "checked from the accessible_wc zone dimensions"
+    },
+    {
+      "id": "T-13",
+      "name": "Two egress routes declared",
+      "status": "PASS",
+      "detail": "2 egress routes"
+    },
+    {
+      "id": "T-14",
+      "name": "Five route families declared",
+      "status": "PASS",
+      "detail": "['accessible', 'customer', 'egress', 'goods', 'staff']"
+    },
+    {
+      "id": "T-15",
+      "name": "Risks and reasoning recorded",
+      "status": "PASS",
+      "detail": "3 risks, 6 reasoning entries"
+    },
+    {
+      "id": "T-16",
+      "name": "Licensed review items",
+      "status": "NOT_VERIFIED",
+      "detail": "structure, fire, accessibility, MEP, acoustics, energy and cost are not checked by this tool"
+    }
+  ],
+  "summary": {
+    "PASS": 15,
+    "FAIL": 0,
+    "NOT_VERIFIED": 1
+  }
+}
