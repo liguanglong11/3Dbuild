@@ -520,8 +520,33 @@
     "L3": "2f9780dbd31144b8e941f54c5fdfa912362143f2731d811a85ce671efe43ed65"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T14:50:47.039Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:7807f7bcc828b6dead6c59ca9a19dbfd3206de8f",
+        "report_hash:20df8d201b421bdb5795761b43894cbc319cb094eb09b4cc0b3ddd6ab38f257c"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "7807f7bcc828b6dead6c59ca9a19dbfd3206de8f",
+    "published_at": "2026-12-21T14:50:47.039Z",
+    "verified": true,
+    "files_verified": 349,
+    "report_sha256": {
+      "L1": "29bc863b8537767f539c5519dc9d725ff477b31af700370bb06630ff16dfe52c",
+      "L2": "1c1bc6d4831526a1d73dceb71e364f20226688cb3956d52f152f714f9e146307",
+      "L3": "2f9780dbd31144b8e941f54c5fdfa912362143f2731d811a85ce671efe43ed65"
+    },
+    "report_hash": "20df8d201b421bdb5795761b43894cbc319cb094eb09b4cc0b3ddd6ab38f257c",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "b7ed966ad1df22b801b722b72119a8eb823c56a4babe3617b3aab6a6cdfa735d"

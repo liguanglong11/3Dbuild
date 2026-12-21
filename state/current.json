@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 54,
+  "revision": 55,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T13:43:27.117Z",
+  "updated_at": "2026-12-21T15:11:46.470Z",
   "project_id": "3dbuild",
   "current_phase": "EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11",
   "current_milestone": "AM-EVI11",
@@ -208,7 +208,7 @@
     "EVI11-4": "completed",
     "EVI11-5": "completed",
     "EVI11-6": "completed",
-    "EVI11-7": "in_progress"
+    "EVI11-7": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -928,7 +928,7 @@
       "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/file-hashes.json"
     ]
   },
-  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 已发布：fixed 4c32784；publication df32f77；306/306 verified。MAICut DashScope i2v 适配器迁移（未执行）；KILN & CO 三方向，D-A 三轮迭代 15/15 PASS；13 图纸生成未视觉核验；新项目无三维/效果图/视频；七组门多数 FAIL。 | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 (2026-12-21): KILN & CO complete work: kiln-co.blend 608 objects, 7 Cycles stills, 13 drawings, walkthrough 16.5s, promo 24.4s with TTS+music+sfx; all seven quality groups not achieved. | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 已发布：fixed 97fdc4d；publication 59144a7；317/317 verified。 | 2026-12-21 PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09: KILN & CO same design: 4 frozen views, A/B/C2/D′ executed; PBR+CC0 assets+new lights; self visual 8-dim 2.38→7.30/10, clipped 19.9%→0.64%; architecture 45/45 hashes, 69/69 anchors pass; blind same-model review visual 7.25, photo 6/10, image-only fidelity 3/10; still high-end CG; AI image BLOCKED (Gemini key), paid i2v NOT_AUTHORIZED; no independent review. Round published and HARNESS_REPORTED (see state/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09.json). | 2026-12-21 PROFESSIONAL-VISUAL-REALISM-ALPHA-10: Six routes actually tested on KILN & CO baseline D′. A Ten24 scan stylized A-pose/uncanny; B xoio 2D cutout natural far but no release/lighting; C Quaternius Walk_Loop stylized, UAL2 idle retarget failed; D AI BLOCKED (Google key absent), no AI image; E non-AI partial; F′ best human-free but modest CG. No paid API. 45/45 architecture hashes & 69/69 furniture anchors inherited unchanged. Round published and HARNESS_REPORTED (3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10). | 2026-12-21 EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11: BlendLuxCore 2.10.2 + LuxCore 2.10.1 installed and actually ran 4x1400x900 32spp; material node incompatibility/grain/exposure make it worse than Cycles; not adopted. FSRCNN x4 (OpenCV 4.10) actually ran on all 4 F′ views; slight sharpness only, SSIM .961–.971, still CG. Cloud edit_image blocked by missing Google Gemini key; Real-ESRGAN downloaded binary but weights failed; Unreal/D5/Twinmotion/V-Ray/Corona research-only. No paid API/deploy. 45/45 architecture hashes, 69/69 furniture anchors and 4 cameras inherited; LuxCore visual material equivalence FAIL.",
+  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 已发布：fixed 4c32784；publication df32f77；306/306 verified。MAICut DashScope i2v 适配器迁移（未执行）；KILN & CO 三方向，D-A 三轮迭代 15/15 PASS；13 图纸生成未视觉核验；新项目无三维/效果图/视频；七组门多数 FAIL。 | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 (2026-12-21): KILN & CO complete work: kiln-co.blend 608 objects, 7 Cycles stills, 13 drawings, walkthrough 16.5s, promo 24.4s with TTS+music+sfx; all seven quality groups not achieved. | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 已发布：fixed 97fdc4d；publication 59144a7；317/317 verified。 | 2026-12-21 PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09: KILN & CO same design: 4 frozen views, A/B/C2/D′ executed; PBR+CC0 assets+new lights; self visual 8-dim 2.38→7.30/10, clipped 19.9%→0.64%; architecture 45/45 hashes, 69/69 anchors pass; blind same-model review visual 7.25, photo 6/10, image-only fidelity 3/10; still high-end CG; AI image BLOCKED (Gemini key), paid i2v NOT_AUTHORIZED; no independent review. Round published and HARNESS_REPORTED (see state/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09.json). | 2026-12-21 PROFESSIONAL-VISUAL-REALISM-ALPHA-10: Six routes actually tested on KILN & CO baseline D′. A Ten24 scan stylized A-pose/uncanny; B xoio 2D cutout natural far but no release/lighting; C Quaternius Walk_Loop stylized, UAL2 idle retarget failed; D AI BLOCKED (Google key absent), no AI image; E non-AI partial; F′ best human-free but modest CG. No paid API. 45/45 architecture hashes & 69/69 furniture anchors inherited unchanged. Round published and HARNESS_REPORTED (3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10). | 2026-12-21 EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11: BlendLuxCore 2.10.2 + LuxCore 2.10.1 installed and actually ran 4x1400x900 32spp; material node incompatibility/grain/exposure make it worse than Cycles; not adopted. FSRCNN x4 (OpenCV 4.10) actually ran on all 4 F′ views; slight sharpness only, SSIM .961–.971, still CG. Cloud edit_image blocked by missing Google Gemini key; Real-ESRGAN downloaded binary but weights failed; Unreal/D5/Twinmotion/V-Ray/Corona research-only. No paid API/deploy. 45/45 architecture hashes, 69/69 furniture anchors and 4 cameras inherited; LuxCore visual material equivalence FAIL. Alpha11 published and HARNESS_REPORTED (3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11).",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -1083,9 +1083,9 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Alpha11 等待 Workbench round 发布与最终校验。",
+  "next_action": "Alpha11 已发布（HARNESS_REPORTED）；等待 ChatGPT/Human 独立评估。外部 LuxCore 无优势；FSRCNN 有限；云 AI 阻塞；客户级未达。",
   "last_change": {
-    "at": "2026-12-21T13:43:27.117Z",
+    "at": "2026-12-21T15:11:46.470Z",
     "by": "agent",
     "source": "Alpha11 experiment execution",
     "evidence_refs": [
