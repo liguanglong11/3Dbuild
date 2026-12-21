@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 40,
+  "revision": 41,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T03:10:41.925107Z",
+  "updated_at": "2026-12-21T03:20:55.544Z",
   "project_id": "3dbuild",
   "current_phase": "PROFESSIONAL-STUDIO-ALPHA-04",
   "current_milestone": "AM-PS04",
@@ -700,7 +700,7 @@
       "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/tests.tap"
     ]
   },
-  "technical_state": "PROFESSIONAL-DESIGN-ALPHA-03 已发布：round 3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03，fixed 1a60fcb，publication f020f224，262/262 verified，HARNESS_REPORTED。PDS v1.0 33 criteria/22 hard gates，self L2 gate FAIL 7 PASS/32 required/18 hard fails。Blender4.5.10 Cycles、6 stills、.blend/GLB、120帧真实相机路径12.4s视频、12页PDF、113/113 tests。等待Human验收；非专业可交付。 | PROFESSIONAL-STUDIO-ALPHA-04 (2026-12-21): PDS v2.0 54criteria/40hard gates; walkthrough 23.6s 1080p15 120 actual Blender path frames + plan-map; promo 36s 1080p24 864frames 13shots TTS Samantha + original synth score; 2 new stills (dusk usable, aerial failed); AI image route blocked no key; all four gates FAIL; 114/114 tests.",
+  "technical_state": "PROFESSIONAL-STUDIO-ALPHA-04 已发布：fixed a746b46；publication 0c8ab3e；273/273 verified；HARNESS_REPORTED。PDS v2.0 54判据/40硬门；design L2未见改善仍FAIL，walkthrough W2 FAIL，promo P2 FAIL，XM FAIL。两条视频1080p：walk23.6s、promo36s带TTS/原创配乐。114/114 tests；AI图像编辑缺key BLOCKED未用。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -818,14 +818,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Professional Studio Alpha04 已交付自审：design L2 FAIL / walkthrough W2 FAIL / promo P2 FAIL / crossmedia XM FAIL；已有两条可播放的独立视频、v2.0标准与真实原创音轨。等待ChatGPT/Human评审。独立专业/工程评审、真实外部Agent、AI图像路线外部依赖；下一阶段BLOCKED_BY_HUMAN_DECISION；生产/施工/付费 NOT_AUTHORIZED。",
+  "next_action": "Professional Studio Alpha04 已交付并 HARNESS_REPORTED（fixed a746b46、publication 0c8ab3e）。设计 L2 FAIL / walkthrough W2 FAIL / promo P2 FAIL / crossmedia XM FAIL。等待 ChatGPT/Human 评审；独立专业/电影评审、真实外部 Agent、AI 图像 key 外部依赖；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工 NOT_AUTHORIZED。",
   "last_change": {
-    "at": "2026-12-21T03:10:41.925107Z",
+    "at": "2026-12-21T03:20:55.544Z",
     "by": "agent",
-    "source": "Alpha04 dual video production, PDS v2.0 and self-assessment (all quality targets fail)",
+    "source": "workbench_handoff_publish 3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04 @ 0c8ab3e; 273/273 verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md",
-      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-output.json"
+      "state/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04.json",
+      "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/publication.json",
+      "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md"
     ]
   }
 }
