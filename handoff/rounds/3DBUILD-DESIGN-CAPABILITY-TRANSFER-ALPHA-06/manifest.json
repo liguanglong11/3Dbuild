@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T05:48:12.773Z",
+  "round": "3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
+  "slug": "3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
+  "project": {
+    "name": "维纳乐园陈设工具链（MAIBuild）",
+    "id": "3dbuild"
+  },
+  "repo": "liguanglong11/3Dbuild",
+  "mode": "delivery",
+  "branch": "design-capability-transfer-alpha-06",
+  "commit": "634975ee2f4eef67fcfbbe5f9638aeca415c853e",
+  "base": "635a8508a511167df2a25551d65198c4a29bf4eb",
+  "question": "请评估 Design Capability Transfer Alpha06。关键判断：1) 模型对照是否如实 BLOCKED？本 Harness 只有 minimax-m4/MiniMax-M4，Qwen4-Max/GLM-5.4/Kimi K3.1 Pro/DeepSeek V4 Pro/V4.1 Max·Flash 全部不可用，因此 arm C（强模型基线）BLOCKED，执行的是同模型 arm A（无能力包）vs arm B（有能力包）。2) 能力迁移核心结果是否为负面且诚实？两臂均 15/15 PASS，CT-04 FAIL（能力包未带来可测量提升）；报告是否区分了三种可能原因（任务过易/验证器过粗/方法已隐含）并说明无法区分？3) 能力包是否真正可执行（M1..M7 各含规则、检查、失败案例）且无答案泄漏（无坐标、两臂方案不同）？4) D-01 三方案是否实质不同且都经同一验证器检查（均 16 PASS，唯一 FAIL 仍 V-03），是否明确不替 Human 决定经营/产品取舍？5) 视觉/AI 路线是否再次确认不可用且未使用任何 AI 图？6) 漫游与宣传片改进是否真实（漫游重渲染 1280x720/4spp + 声音设计 → WV-08 PASS；宣传片叠加声音设计 → PV-05 PASS），但 W2/P2 是否仍未达标（WV-03 ASSUMPTION、PV-03 硬门）？7) 验证器泛化为按 program 聚合是否对 Alpha05 基线无回归？8) 七组质量门是否独立判定、硬门不可平均？9) 116/116 测试是否只验证产物与门禁？10) 是否越界（生产/Vena/dirty/A3-2/付费）？11) 最终标签建议。",
+  "declared_change_count": 42,
+  "cumulative_change_count": 42,
+  "files": [
+    {
+      "path": "mbp/examples/design-capability-transfer-alpha-06/assemble_alpha06_media.py",
+      "status": "added",
+      "lines": 59,
+      "bytes": 4823,
+      "sha256": "9ed3ff3a134ef43274d68e98d52d7f834ca47047d40602763ff7f44feedf0b22",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/assemble_alpha06_media.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/assemble_alpha06_media.py"
+    },
+    {
+      "path": "mbp/examples/design-capability-transfer-alpha-06/schemes.py",
+      "status": "added",
+      "lines": 119,
+      "bytes": 11997,
+      "sha256": "3cc63771c39bcb166c88029c06778214508240ac1b2db81e2b2c8188d30de973",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/schemes.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/schemes.py"
+    },
+    {
+      "path": "mbp/examples/design-capability-transfer-alpha-06/sound_design.py",
+      "status": "added",
+      "lines": 30,
+      "bytes": 2002,
+      "sha256": "3f389686f23539b7a0a3c947543cb6193ae5853620f9b2ce4ce0b5532c3b6ed1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/sound_design.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/sound_design.py"
+    },
+    {
+      "path": "mbp/examples/design-capability-transfer-alpha-06/verify_transfer.py",
+      "status": "added",
+      "lines": 103,
+      "bytes": 6869,
+      "sha256": "d028bc9c4df2c054f199ad71547d0616902ada479d1a6f213302dbac2c22585a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/verify_transfer.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/design-capability-transfer-alpha-06/verify_transfer.py"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/verify_design.py",
+      "status": "modified",
+      "lines": 143,
+      "bytes": 9141,
+      "sha256": "75b63fc5ef385b282767ce75bbbd9bac01d70bf6661e941661fa7ac79750214b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/professional-design-capability-alpha-05/verify_design.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/examples/professional-design-capability-alpha-05/verify_design.py"
+    },
+    {
+      "path": "mbp/test/27_design_capability_transfer_alpha06.test.mjs",
+      "status": "added",
+      "lines": 21,
+      "bytes": 2205,
+      "sha256": "d42b39f19769bc710c8a00859a76092eca61834d5e7f0d717f1e3b604aa89b75",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/test/27_design_capability_transfer_alpha06.test.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/mbp/test/27_design_capability_transfer_alpha06.test.mjs"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 906,
+      "bytes": 44485,
+      "sha256": "c4b83fcb2542dc64cf2b8b0c40984c8f00e153a106576725d4126e3ca075da07",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 34,
+      "bytes": 14572,
+      "sha256": "3d69b6a29265496bbcca1d4e8d7ad8d5b5b089218b0aae2af933c2b930d3c73f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/state/decisions.jsonl"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1868,
+      "bytes": 68234,
+      "sha256": "9d1ba0af04279e194e1dd0229db7c350a7f7615e10029199c851832531d22a9a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/state/plan.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/state/plan.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/CT_GATE_STANDARD_v1.0.json",
+      "status": "added",
+      "lines": 71,
+      "bytes": 3377,
+      "sha256": "bc097e838284afe2f9b34478f6e9517838125aae6bcd494893418cfd35c8e2a7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/CT_GATE_STANDARD_v1.0.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/CT_GATE_STANDARD_v1.0.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/README.md",
+      "status": "added",
+      "lines": 14,
+      "bytes": 1039,
+      "sha256": "8b70c588c9d9d9b6b5757dca6c0bf859f4fb219c7fa0f4a861320a7e9b744926",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/README.md"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md",
+      "status": "added",
+      "lines": 67,
+      "bytes": 7789,
+      "sha256": "a101308ec5858fa6a3854d84f49932cde820458de0858814b6e68c20682f2e15",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/REPORT.md"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json",
+      "status": "added",
+      "lines": 185,
+      "bytes": 3304,
+      "sha256": "f659cc2831b02735bb79be36fb3eace8d123b25b811ee354cde5eaac3ff0bb0f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/ai-visual-route.json",
+      "status": "added",
+      "lines": 17,
+      "bytes": 812,
+      "sha256": "78baf9013786200c2848467c7098e4fddffbb2b7f7ec527a30ceee161ab5240a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/ai-visual-route.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/ai-visual-route.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/file-manifest.json",
+      "status": "added",
+      "lines": 168,
+      "bytes": 5671,
+      "sha256": "0887d180d606c2bbade4291f9ea30b04dba8044f6ca4d65874d4f88c5b13326b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/file-manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/file-manifest.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json",
+      "status": "added",
+      "lines": 147,
+      "bytes": 2740,
+      "sha256": "650cc466a257459d222326b09df4ea1f36defa1a2f1907d4df8eeffa98b24ecc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-output.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-results.json",
+      "status": "added",
+      "lines": 362,
+      "bytes": 12559,
+      "sha256": "120103dbab608d397d5edb18f87685a6cee50e9fa2d3e15a252c827a82d591d5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-results.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/gate-results.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/media-checks.json",
+      "status": "added",
+      "lines": 96,
+      "bytes": 2872,
+      "sha256": "0b1c57be1b7d507ccae6490d777dd463852bcffd2a4bd0eecf40057050342bdb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/media-checks.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/media-checks.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/model-survey.json",
+      "status": "added",
+      "lines": 41,
+      "bytes": 1481,
+      "sha256": "5d6a1b457b5090f89df14918ed641fb31e2023b1b74de82d68555a5439e15d16",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/model-survey.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/model-survey.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine-verification.json",
+      "status": "added",
+      "lines": 138,
+      "bytes": 5080,
+      "sha256": "13bd306d16d6afc948d00efbdfa9acf3a539676cba37176b385df9c223edd505",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine-verification.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine-verification.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine.json",
+      "status": "added",
+      "lines": 920,
+      "bytes": 15113,
+      "sha256": "604f26ea6f7b4f0b54a444380f2f085cc34c3c1d25a006607f7c624eb6541ba5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S1_counter_spine.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table-verification.json",
+      "status": "added",
+      "lines": 138,
+      "bytes": 5080,
+      "sha256": "ef89e1e3d1346d43c856e719434e9cf69e91a8a6b5281b69d85bace4f5742530",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table-verification.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table-verification.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table.json",
+      "status": "added",
+      "lines": 950,
+      "bytes": 16007,
+      "sha256": "56e1234e4cb8d9ffe6a9f381b87d6d1e25d63b10578cd68a0ba7df1dd6b4b76e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S2_chefs_table.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh-verification.json",
+      "status": "added",
+      "lines": 138,
+      "bytes": 5081,
+      "sha256": "d9124b0740dcaab1c8e6c72e74a4a3a6a2cc2d11ca5537f121b6ec4453971e43",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh-verification.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh-verification.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh.json",
+      "status": "added",
+      "lines": 892,
+      "bytes": 14841,
+      "sha256": "ceb8eb204436f5c310fba6584cac37aae16cad94e3a469b2a55d4251aecd0d66",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/schemes/S3_compact_boh.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap",
+      "status": "added",
+      "lines": 590,
+      "bytes": 27080,
+      "sha256": "f73898c64d659d1c12d904845514b15de2d77803760eea9a2c282efa47c6cb53",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/tests.tap"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-brief.json",
+      "status": "added",
+      "lines": 42,
+      "bytes": 2770,
+      "sha256": "1fb06854b050592bc7dc0fa6debbd5f700ed03f1142d164a8c608be6570d42ee",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-brief.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-brief.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-schema.json",
+      "status": "added",
+      "lines": 19,
+      "bytes": 2089,
+      "sha256": "6ffbe243157a7958e13d09979bbd48f7d6acccb3c1f00aaa2aca3becf3861671",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-schema.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/brief/transfer-schema.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/capability-pack/capability-pack.json",
+      "status": "added",
+      "lines": 70,
+      "bytes": 5583,
+      "sha256": "0d8df82f1b303b3425728869ac5624e02fded3d5a6fa90d0a8553364969566a5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/capability-pack/capability-pack.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/capability-pack/capability-pack.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack-verification.json",
+      "status": "added",
+      "lines": 108,
+      "bytes": 3062,
+      "sha256": "3a708948a3fa42044d58fa7b61327d2ab8c9efa008d764e6d954e94158bcba8c",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack-verification.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack-verification.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack.json",
+      "status": "added",
+      "lines": 73,
+      "bytes": 7962,
+      "sha256": "321e978956c78c7f922b1639ce43bcc9e16116bdf2dd777166108823f00176fb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-A-no-pack.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack-verification.json",
+      "status": "added",
+      "lines": 108,
+      "bytes": 3077,
+      "sha256": "2340b142de5ae39f625d901c652f772cbcf010a942f2f9d3c4fe7f4d789188fc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack-verification.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack-verification.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack.json",
+      "status": "added",
+      "lines": 74,
+      "bytes": 8611,
+      "sha256": "c357f2c6c87a68f5de90de1e4b4b1fca94b2a39ae4a4a14ef95dbe71898628d8",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/arm-B-with-pack.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/transfer-comparison.json",
+      "status": "added",
+      "lines": 122,
+      "bytes": 11318,
+      "sha256": "111e6d7364c97dfe9445410bc79aaf6cf711e722c631e5ee89ab96b9ccfb21eb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/transfer-comparison.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/transfer/results/transfer-comparison.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/visual-routes.json",
+      "status": "added",
+      "lines": 35,
+      "bytes": 1030,
+      "sha256": "b7033b3aca676921c6019181548f584545fffdd4225124208157365738ce2b1f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/visual-routes.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/evidence/visual-routes.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-cues.json",
+      "status": "added",
+      "lines": 53,
+      "bytes": 776,
+      "sha256": "3487026d0fb39e85df095c43b2aa565fcc8f0f3d0b7e8643cf7101a28ba40b1b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-cues.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-cues.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-design.wav",
+      "status": "added",
+      "lines": 10335,
+      "bytes": 5222444,
+      "sha256": "06bbd2bb270fbc4d0970ee8e37459d9331cb4652dd2a1d1f3779aa59baca1800",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-design.wav",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/promo-sound-design.wav"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-cues.json",
+      "status": "added",
+      "lines": 39,
+      "bytes": 576,
+      "sha256": "cb8d168c8cece697c3bd116e5e2ec88ed91cf7ed0387f32e859a90d6bbbf251f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-cues.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-cues.json"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-design.wav",
+      "status": "added",
+      "lines": 8062,
+      "bytes": 3667244,
+      "sha256": "f7075d22900a903ada0c1d287c8d3a6197f51a2413e1077b8243830729bf1b11",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-design.wav",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/audio/walk-sound-design.wav"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/promo/alpha06-ember-tide-promo-with-sound.mp4",
+      "status": "added",
+      "lines": 20335,
+      "bytes": 5325702,
+      "sha256": "ce7bd7b87844df2286ae4efdbfb06daeac6d1fb9c43a82ef337012fd161dcb19",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/promo/alpha06-ember-tide-promo-with-sound.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/promo/alpha06-ember-tide-promo-with-sound.mp4"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/_walk_silent.mp4",
+      "status": "added",
+      "lines": 22169,
+      "bytes": 5669261,
+      "sha256": "bc726e7eaa99b5962e9408f262fcbe1332eaf066ea5b4e6c82c68a5a9c9edd6a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/_walk_silent.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/_walk_silent.mp4"
+    },
+    {
+      "path": "交接包/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/alpha06-design-walkthrough.mp4",
+      "status": "added",
+      "lines": 23878,
+      "bytes": 6086567,
+      "sha256": "b7ff697a868aceb9a37f2f1bc4473cf13ad08751b935c75dfd276b63f908261d",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/alpha06-design-walkthrough.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/634975ee2f4eef67fcfbbe5f9638aeca415c853e/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/DESIGN_CAPABILITY_TRANSFER_ALPHA_06_2026-12-21/generated/walkthrough/alpha06-design-walkthrough.mp4"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/L1.md",
+    "L2": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/L2.md",
+    "L3": "handoff/rounds/3DBUILD-DESIGN-CAPABILITY-TRANSFER-ALPHA-06/L3.json"
+  },
+  "report_sha256": {
+    "L1": "9e3c17dba6039ebf6e23f9ac90057620b5ec2dba7bd54603acf19fb6af087e26",
+    "L2": "302666fd63cb62cf0e35f9702ae811d4cf833e565cd579388f07086f35463e61",
+    "L3": "0ebb56709f3c680edd289263efc0c79426b57a3da7c8f524ad222c8b4b28e56f"
+  }
+}
