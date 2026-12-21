@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08",
+  "project_id": "3dbuild",
+  "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+  "base_commit": "efb041e1c421f58a8731f7dd3a9657ddfa270ab0",
+  "generated_at": "2026-12-21T08:37:58.407Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff efb041e1c421f58a8731f7dd3a9657ddfa270ab0..97fdc4dcffa680693db40f467212446f62b138b0",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08/evidence/diff.patch",
+      "bytes": 322861,
+      "lines": 4012,
+      "sha256": "0ed3061d60d48997b36e2b4863b33384e5f24056a3047828a577c954b2d210fd"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08/evidence/git-log.txt",
+      "bytes": 110,
+      "lines": 1,
+      "sha256": "e9c42eced4a3205e51db58176e0301ac227397002c528941937fa45cf037b777"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "mbp/examples/professional-design-execution-alpha-08/assemble_kiln.py",
+      "path": "mbp/examples/professional-design-execution-alpha-08/assemble_kiln.py",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 7830,
+      "lines": 97,
+      "sha256": "e67f48987280df5761adf69aaca6d7853516127d22506d7650f6c42e51d973f5"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/examples/professional-design-execution-alpha-08/build_kiln.py",
+      "path": "mbp/examples/professional-design-execution-alpha-08/build_kiln.py",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 10909,
+      "lines": 145,
+      "sha256": "35c6f4874e0f21129181abfa8a1f7b1726cfefa00247801472bb4f23b80af0ab"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/examples/professional-design-execution-alpha-08/kiln_design.py",
+      "path": "mbp/examples/professional-design-execution-alpha-08/kiln_design.py",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 9008,
+      "lines": 109,
+      "sha256": "7102f3eac994183b4352c8d2d992a0c165cd822dabb634ad623a05f4d44f330c"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "mbp/examples/professional-design-execution-alpha-08/render_kiln.py",
+      "path": "mbp/examples/professional-design-execution-alpha-08/render_kiln.py",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 746,
+      "lines": 10,
+      "sha256": "d9d98dac354326015a2e74684b1c459bdac61ab32e702473c8fe6931ce810894"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "mbp/examples/professional-design-execution-alpha-08/render_moves_kiln.py",
+      "path": "mbp/examples/professional-design-execution-alpha-08/render_moves_kiln.py",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 2494,
+      "lines": 35,
+      "sha256": "49e4e0ab48d316fdd9907b447adce78b5dbbee913fa70258bff1ac89b2007c20"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 46416,
+      "lines": 955,
+      "sha256": "e21067e2f6dff96d041cf710f4840dfed7b41da02c65fe9defbc778631111699"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 15256,
+      "lines": 36,
+      "sha256": "8fe6e56a22e0a1749e44ef18b185b37493f17ac0501c6c891bedd46c464a09e6"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 71522,
+      "lines": 1968,
+      "sha256": "5df49e0a2931c352e691ddb3a92691b20accc2a57d1098eb1e7eee94df89cf9e"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/REPORT.md",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/REPORT.md",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 3008,
+      "lines": 31,
+      "sha256": "d0a9703600b0719ba41c87afa076df29d85cd62da61105dfab8d8190f73cd851"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/STUDIO_GATE_STANDARD_v1.1.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 3304,
+      "lines": 185,
+      "sha256": "f659cc2831b02735bb79be36fb3eace8d123b25b811ee354cde5eaac3ff0bb0f"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/design.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/design.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 36938,
+      "lines": 2170,
+      "sha256": "eb79a0115c652ca3233751b4cd4f368b8979e3e3faeb2b473c90e714beb3b75e"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/furniture-check.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/furniture-check.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 351,
+      "lines": 8,
+      "sha256": "93156dd0b65a7cb6a754537ede35a80038381c7c46ab20fc5955990ee2c3fde6"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/gate-output.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/gate-output.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 3296,
+      "lines": 181,
+      "sha256": "ad3ce2d1282f693f39c943eeb7955101d8b01020b99fbf294a9a49034c59231c"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/gate-results.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/gate-results.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 11870,
+      "lines": 422,
+      "sha256": "5b25837ddeabeb1e34edcdcb2ea0537053fdfe1dcca7d956bb338c4f4da06d9f"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/audio/promo-sound-cues.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/audio/promo-sound-cues.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 776,
+      "lines": 53,
+      "sha256": "0522de347ccd36d2870680dd497b8980b4dc925927b9097e2caa37fd1280797d"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/audio/promo-sound-design.wav",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/audio/promo-sound-design.wav",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 4684844,
+      "lines": 9277,
+      "sha256": "ca82ba8eafe96f9b636c20007b22ca51ad9ffcac7f7daaaf2b355e2577b99293"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/audio/promo-voice.wav",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/audio/promo-voice.wav",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 2342444,
+      "lines": 6667,
+      "sha256": "16395790abaa5c7c028753a5f7058779389590b5d9be29cc062036723d9d1864"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-axon.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-axon.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1042318,
+      "lines": 2768,
+      "sha256": "e7e09ddb8f6a4e6f2fc25aa863325b73a2ee6383b872ec62c6e8e17c69c97402"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-detail.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-detail.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1243239,
+      "lines": 3095,
+      "sha256": "5474d8eacf2108a7452b914668a5c21c4dcacac13a403a05273e8a2b6baae19f"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-entry.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-entry.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1262373,
+      "lines": 2953,
+      "sha256": "e314c38c4d37e09858489bd7ecdf462bd9ef9e6d2e618d474ab64b6ba61d2bb4"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-gallery.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-gallery.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1369066,
+      "lines": 3224,
+      "sha256": "7b14a3b488c7edb61e21c732a4e54ccaaa90435f5b806f107e081bde06bd123a"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-hero.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-hero.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1323550,
+      "lines": 3050,
+      "sha256": "b28c1708c98401aaa0c5c0e8922898c98f13a8eab395c27bece733ae6feafaee"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-studio.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-studio.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1299297,
+      "lines": 3007,
+      "sha256": "69e187ae0e79a5e86099250a4e51f92f99235983b81fde35d0fb2da8df1fc759"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-tea.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/k-tea.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 1360626,
+      "lines": 3254,
+      "sha256": "6653d49cb66de36025220b216105fcbfa264363d9b553e4d2f74a01d49dc7592"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/kiln-co.blend",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/kiln-co.blend",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 9494671,
+      "lines": 17910,
+      "sha256": "938f842655c6c22fc89b363a9964782742b4c85295397a0570d94e995877c630"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/kiln-co.glb",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/kiln-co.glb",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 3768944,
+      "lines": 21180,
+      "sha256": "44e751e6a4e552f774d3aa3d9fb38e85a69995b80118d459b2556d639ef5d601"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-00.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-00.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 118080,
+      "lines": 322,
+      "sha256": "d0b26afbc58cb1f1723b3bffa0c6547f15e1bc1ee0134f0c7af225389a6ce723"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-00.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-00.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 6860,
+      "lines": 1,
+      "sha256": "f0f2eb3193b5e2b760e81c44517a2cce39cfcc9252cd5e1ec9f85f00c7da2ce0"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-01.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-01.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 79141,
+      "lines": 246,
+      "sha256": "d7d9cff5320d49308e52d99f43d99da25c40ca98ce079339be3d094765893380"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-01.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-01.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 6648,
+      "lines": 1,
+      "sha256": "a36751da9390a044df7284c6f20ef7ddb185ee4e84677524eb4f594c3d373d34"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-02.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-02.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 72739,
+      "lines": 161,
+      "sha256": "53c5c7ecb064f71d5635190ebc94fd18b1c6c92a246637296bfce7d8f65d9401"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-02.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-02.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 15892,
+      "lines": 1,
+      "sha256": "62db05cb96528fc4f853e88b8e9c96d26820660f139fdfbf2cc5febc7e840233"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-03.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-03.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 69982,
+      "lines": 161,
+      "sha256": "359a6e28ebe03251c109817507e3042b2345128dc0de7f912389e6b243022902"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-03.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-03.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 14409,
+      "lines": 1,
+      "sha256": "fabd9857a361bc66cdbe0e48c056516e7dc2549d60c251a84af7da96fd0d771a"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-04.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-04.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 83472,
+      "lines": 224,
+      "sha256": "e887295ebe49896d1ba2c40ecc2beb11bee17080bb6eac57f82c898b0b18c15b"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-04.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-04.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 18027,
+      "lines": 1,
+      "sha256": "e4fcd63ab41ba62f35ba43630ce2e3ac2dc1724c99dd7215d45834ccd7302688"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-05.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-05.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 100608,
+      "lines": 300,
+      "sha256": "96393551a774d6050d316f4690f74767cd4d10ab5aa8ce4d57c5b4a5d65feae6"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-05.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-05.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 25081,
+      "lines": 1,
+      "sha256": "c2b385a051fe4f23eba7129fb740ff93ba5db60c1dd34ac8b49ebb3df647cdfa"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-06.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-06.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 79308,
+      "lines": 253,
+      "sha256": "7062a85330ff10824a9846df9db70c68c66fed18bac434a34a9d78f4767fac0d"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-06.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-06.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 11333,
+      "lines": 1,
+      "sha256": "f028895d77a4b98852953279677638c3c9af8c4ec81f5bc013c0d31325781175"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-07.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-07.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 57949,
+      "lines": 140,
+      "sha256": "9ccce2a01a4243dd4220690578f2d34bb291d529075ee4ff72f67fc30b16a1de"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-07.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-07.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 11131,
+      "lines": 1,
+      "sha256": "6a3d8ebe079e52d126cce87ab3f335c5160777f0f171f3edf6fb850e3d257bc7"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-08.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-08.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 59338,
+      "lines": 141,
+      "sha256": "707cd037b30050c42587217f0aa9756b3f0c4579d1f3440579b2c1e8fdcdc484"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-08.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-08.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 6808,
+      "lines": 1,
+      "sha256": "8de2c5ce43eab2919142cf502ea59339ccabe8da7e36336d87d40a81b1e810c9"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-09.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-09.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 72053,
+      "lines": 165,
+      "sha256": "eeba7f5ef4658a09337e210a200c4c5a7a293aeebe4f74624d09dd884acc3239"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-09.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-09.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 9539,
+      "lines": 1,
+      "sha256": "e21f93dd83098815abc0f60a7fb593dc5d10eb6be698bf202347caa12d55be78"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-10.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-10.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 123922,
+      "lines": 417,
+      "sha256": "b7f43d3686202d3a7d2d61d32572bea7c805155a19288bc98779c96bdf177886"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-10.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-10.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 57942,
+      "lines": 1,
+      "sha256": "248908476f62dacc69c6f334aeb0dee4b40784fa33322bd8ef69c0f643ca7161"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-11.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-11.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 70062,
+      "lines": 152,
+      "sha256": "01f5909e61910a667b4752c3e8f95dd506ea68418725b3b6f204a0e09937700b"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-11.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-11.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 5342,
+      "lines": 1,
+      "sha256": "fcdf49f814a5a1da420aa5cbd583db0e7e47b7b50c44cea486e86f31c3dde95c"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-12.png",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-12.png",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 102699,
+      "lines": 209,
+      "sha256": "b99d4a1ada594feec3b419a5a37798735d98f4a00c188068686de6d3d79a66d7"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-12.svg",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings/A-12.svg",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 7467,
+      "lines": 1,
+      "sha256": "ccab178d1062b7a6272cedb2437a50b1e0e9c6c6617be0a3bc65e275ee0ff7b4"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/promo/alpha08-kiln-promo-with-sound.mp4",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/promo/alpha08-kiln-promo-with-sound.mp4",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 4626223,
+      "lines": 17766,
+      "sha256": "29f0ce6ff30f5e16ef054980a9a9f7025c5c374591d2b4546798f187af23b35c"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/promo/alpha08-kiln-promo.mp4",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/promo/alpha08-kiln-promo.mp4",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 4029448,
+      "lines": 15926,
+      "sha256": "2612fb97e4fdc005bb183032dfb025635d09374ff23ffbd2e2a460c383c56b34"
+    },
+    {
+      "id": "EV-057",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/walkthrough/_sil.mp4",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/walkthrough/_sil.mp4",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 4037351,
+      "lines": 15870,
+      "sha256": "f49de42fc405fec6e96940caf3fe8706f5e22ef8128f0a41829fa5f0b89422b1"
+    },
+    {
+      "id": "EV-058",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/walkthrough/alpha08-design-walkthrough.mp4",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/walkthrough/alpha08-design-walkthrough.mp4",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 4440154,
+      "lines": 17630,
+      "sha256": "61e8a2fff7a317cf7bf33778264b33d7a69a0da0b8b8ed8a39d7fcbb2e8f3bc3"
+    },
+    {
+      "id": "EV-059",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/promo-storyboard.json",
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/promo-storyboard.json",
+      "commit": "97fdc4dcffa680693db40f467212446f62b138b0",
+      "bytes": 2369,
+      "lines": 96,
+      "sha256": "f515f48469df768786b8340a6170dd600615a156a21fc1c1902b1ea94f08fb7a"
+    },
+    {
+      "id": "EV-060",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08/evidence/checks.txt",
+      "bytes": 769,
+      "lines": 1,
+      "sha256": "70e2218d2843d2716ccae0650c6dce60574d9658611757bf46aded60095f8399"
+    },
+    {
+      "id": "A08-VERDICT",
+      "kind": "note",
+      "title": "Alpha08 real result",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08/evidence/A08-VERDICT.txt",
+      "bytes": 349,
+      "lines": 1,
+      "sha256": "57573ca17f71e8d9b603ae2dcda829fbdecb5f8c8ad953fe5873ac0f969cb121",
+      "note": ""
+    }
+  ]
+}
