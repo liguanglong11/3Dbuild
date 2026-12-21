@@ -1,0 +1,33 @@
+{
+  "note": "Comparison: Alpha10 F\u2032 1400x900 vs Alpha11 FSRCNN x4 downscaled to 1400x900. SSIM on grayscale; Canny 60/160 with 1px tolerance. SSIM measures structural agreement, not design/quality proof.",
+  "views": {
+    "hero": {
+      "mae_255": 1.83,
+      "psnr_db": 38.19,
+      "ssim": 0.9676,
+      "edge_recall_1px": 0.748,
+      "edge_precision_1px": 0.971
+    },
+    "studio": {
+      "mae_255": 1.83,
+      "psnr_db": 38.0,
+      "ssim": 0.9703,
+      "edge_recall_1px": 0.887,
+      "edge_precision_1px": 0.973
+    },
+    "gallery": {
+      "mae_255": 1.76,
+      "psnr_db": 38.56,
+      "ssim": 0.9706,
+      "edge_recall_1px": 0.807,
+      "edge_precision_1px": 0.977
+    },
+    "tea": {
+      "mae_255": 2.02,
+      "psnr_db": 37.87,
+      "ssim": 0.9608,
+      "edge_recall_1px": 0.742,
+      "edge_precision_1px": 0.979
+    }
+  }
+}

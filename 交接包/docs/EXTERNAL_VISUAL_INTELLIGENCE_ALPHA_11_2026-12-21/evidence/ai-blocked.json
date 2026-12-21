@@ -1,0 +1,14 @@
+{
+  "schema": "maibuild/alpha11/ai-blocked/1.0",
+  "attempted": true,
+  "date": "2026-12-21",
+  "tool": "edit_image",
+  "input": "generated/baseline_alpha10_fprime/fp-hero.png",
+  "prompt": "Use this exact 3D render of KILN & CO as a strict reference. Enhance only photographic realism: natural material micro-detail, physically plausible window light, subtle glass reflections, true-to-life wood and ceramics. Preserve every wall, column, opening, shelf, furniture anchor, artwork, ceramic object, camera viewpoint and composition exactly. No new people. Return the same view.",
+  "result": "Error: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+  "no_image_output": true,
+  "no_paid_call": true,
+  "configured_image_providers": "none",
+  "canvas": "not connected",
+  "interpretation": "Image-to-image / inpainting / direct generation / depth-or-normal reference control: NOT EXECUTED because cloud image service blocked. Local FSRCNN image-only super-resolution WAS executed and is reported separately (ai-route.json)."
+}

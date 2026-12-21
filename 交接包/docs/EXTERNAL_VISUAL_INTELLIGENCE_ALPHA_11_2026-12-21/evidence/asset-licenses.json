@@ -1,0 +1,15 @@
+{
+  "schema": "maibuild/alpha11/asset-licenses/1.0",
+  "date": "2026-12-21",
+  "new_scene_assets_added_this_round": "none — no new design furniture/products imported. The same Alpha10 F′ scene assets are used (Poly Haven CC0 environment/fruit; original text/procedural details).",
+  "inherited_asset_register": "evidence/inherited_asset-licenses-alpha10.json includes Ten24 credit requirement, xoio no-model-release / no-redistribution warning, Quaternius CC0, Poly Haven CC0. Those Alpha10 human tests were NOT used in Alpha11 outputs.",
+  "tools_and_models": [
+    {"name":"BlendLuxCore 2.10.2 + LuxCore 2.10.1","use":"external renderer experiment only","license":"BlendLuxCore manifest SPDX:GPL-3.0-or-later; LuxCore project listed Apache-2.0 by distributor (not legal advice)","account_or_payment":"none","bundled_third_party":"pyluxcore 2.10.1 wheel installed automatically from PyPI"},
+    {"name":"FSRCNN_x4.pb — Saafke/FSRCNN_Tensorflow","use":"AI super-resolution outputs","license":"Apache-2.0 per repository LICENSE","account_or_payment":"none","redistribution_note":"model weights can be redistributed under Apache-2.0; delivered output images not a copy of model"},
+    {"name":"OpenCV contrib headless 4.10.0.84","use":"DNN super-resolution runtime","license":"Apache-2.0","account_or_payment":"none"},
+    {"name":"Real-ESRGAN ncnn Vulkan v0.2.0 binary","use":"candidate super-resolution (not run; weights blocked)","license":"MIT per included LICENSE","account_or_payment":"none","note":"binary in /tmp only, not committed"},
+    {"name":"scikit-image","use":"SSIM verification only","license":"BSD-3-Clause","account_or_payment":"none"}
+  ],
+  "no_commercial_license_claim_for_researched_tools": "Unreal Engine, D5 Render, Twinmotion, V-Ray, Corona were not installed or used; licences were not purchased or accepted. Nothing here claims commercial-use clearance for those products.",
+  "model_release_reminder": "No new people were added. If later AI generation introduces humans, model release, consent, false-person implication and platform terms must be cleared before client use."
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "maibuild/alpha11/image-index/1.0",
+  "images": [
+    {
+      "path": "generated/ai_esrgan/Alpha11_best-gallery.png",
+      "bytes": 5984092,
+      "sha256": "122b233aaf4f80eaedbc39ad0b6765d372eb461aff5742f303e1b06cb298bdf9"
+    },
+    {
+      "path": "generated/ai_esrgan/Alpha11_best-hero.png",
+      "bytes": 5992515,
+      "sha256": "44b50ed3b05d3504d2ec7af27b0ac75e0d9b3f5c638e62eb4f51886ca0387b70"
+    },
+    {
+      "path": "generated/ai_esrgan/Alpha11_best-studio.png",
+      "bytes": 6044272,
+      "sha256": "60d9aa138aa4518792ca0a75d47ae3badbabdd93e1000d0984f868c228d28a7d"
+    },
+    {
+      "path": "generated/ai_esrgan/Alpha11_best-tea.png",
+      "bytes": 6274937,
+      "sha256": "c84fb3673c708122d18b6b41f23d1c3df3a65df3cc0433ee48ad2ffb24d7ca26"
+    },
+    {
+      "path": "generated/ai_esrgan/fsrcnn_x4-hero.png",
+      "bytes": 20494765,
+      "sha256": "5bf30bb4fc4fb88be5ec8b722c8668e1e8953ded9ba8505137c12c56713c286c"
+    },
+    {
+      "path": "generated/baseline_alpha09_dprime/d-gallery.png",
+      "bytes": 2250812,
+      "sha256": "a812a3172cc99189f2b79bf0dae928a1497b9d02373b3d50bc67cd00ec3c106a"
+    },
+    {
+      "path": "generated/baseline_alpha09_dprime/d-hero.png",
+      "bytes": 2267356,
+      "sha256": "fc907b7f3b97e2846824b1c0802dce83172d65b077edb4c4b8b0da4f4f285a80"
+    },
+    {
+      "path": "generated/baseline_alpha09_dprime/d-studio.png",
+      "bytes": 2249051,
+      "sha256": "c78dcaf79519828147fef42e0b4b1283f1c8c1b07a759bb738dc222a371e3f2b"
+    },
+    {
+      "path": "generated/baseline_alpha09_dprime/d-tea.png",
+      "bytes": 2332012,
+      "sha256": "1d7a491c0e9ff0d56b13246f9dbda40092132ad17e9f494cbf63c23a75ffd769"
+    },
+    {
+      "path": "generated/baseline_alpha10_fprime/fp-gallery.png",
+      "bytes": 2232363,
+      "sha256": "22a2c0f9ad6c663b1e34913d458557eaa48e501f880360c1d6252bd513e2293d"
+    },
+    {
+      "path": "generated/baseline_alpha10_fprime/fp-hero.png",
+      "bytes": 2249189,
+      "sha256": "442a45fa97a3e9a5ffeac05a2e15268ffce3c06b6fddfc624d3ca394cb9d1b35"
+    },
+    {
+      "path": "generated/baseline_alpha10_fprime/fp-studio.png",
+      "bytes": 2241211,
+      "sha256": "5c3cad2fe7ab2b0c79eb61e484ff5efa88a2dbcfa52e8ec2039544dbce29ff22"
+    },
+    {
+      "path": "generated/baseline_alpha10_fprime/fp-tea.png",
+      "bytes": 2326643,
+      "sha256": "f273c4a70f159824cfc0ad12bdd628b087f79c73ef9711222caae7f7871f3989"
+    },
+    {
+      "path": "generated/external_lux/luxcore-gallery.png",
+      "bytes": 2924242,
+      "sha256": "94606c9399d93183bcf30d939746eb5a5ea4f04ec5d8a88615da6a061dc957c0"
+    },
+    {
+      "path": "generated/external_lux/luxcore-hero.png",
+      "bytes": 2780731,
+      "sha256": "4b34a20d442f83d462d66c2e677313e45a20873ab5e5de1f84fb1dc8bb2011c0"
+    },
+    {
+      "path": "generated/external_lux/luxcore-studio.png",
+      "bytes": 3341509,
+      "sha256": "92450185046d0b31cb5049795504b38046c857a2729d88222a99d209923474ef"
+    },
+    {
+      "path": "generated/external_lux/luxcore-tea.png",
+      "bytes": 3043389,
+      "sha256": "cc5865bdaac20481d502045ce26fa2e46f8bf45add9d48e581e7ca136a7c53ec"
+    },
+    {
+      "path": "generated/hybrid/H1_cycles_fprime_fsrcnn_hero.png",
+      "bytes": 5992515,
+      "sha256": "44b50ed3b05d3504d2ec7af27b0ac75e0d9b3f5c638e62eb4f51886ca0387b70"
+    },
+    {
+      "path": "generated/hybrid/H2_luxcore_hero_fsrcnn_preview.png",
+      "bytes": 2503730,
+      "sha256": "6411e66cd10a174b18e77ddb3d9d1beedf0883cf11566a2809272b4c1219a485"
+    },
+    {
+      "path": "generated/iterations/luxcore-studio_v1_underexposed.png",
+      "bytes": 1891856,
+      "sha256": "8c005160c591fc06837807584773469f16697ccaae77940285e945bf558787d9"
+    },
+    {
+      "path": "generated/iterations/luxcore_v1_clay_fallback_hero.png",
+      "bytes": 423084,
+      "sha256": "4f7d7c55a50ea40d980e10c6d14a386573f28981dd485369410fbe0ba6fa6b15"
+    },
+    {
+      "path": "generated/iterations/luxcore_v2_cycles_nodes_8spp_hero.png",
+      "bytes": 766994,
+      "sha256": "da5a5efa77b14f046134c409d759a7847e3f2d7d0169f2f50bff366cfa657238"
+    },
+    {
+      "path": "generated/iterations/luxcore_v3_exposure1_16spp_hero.png",
+      "bytes": 763314,
+      "sha256": "c5098495ea2539ba0430139529c3ad77c6a203b0b7e19460a5820172cd899a0b"
+    },
+    {
+      "path": "generated/iterations/luxcore_v4_studio_exposure2_preview.png",
+      "bytes": 527165,
+      "sha256": "207bfb479b81d252e53fc2a80b34da4e6e3206b85a0e3bcda6f9026cb04bfcf0"
+    },
+    {
+      "path": "generated/iterations/luxcore_v5_studio_exposure5.6_preview.png",
+      "bytes": 731042,
+      "sha256": "4c0c7ca31543b5e42d94d4eba4754b013feaf54b332b86a3a1875470fda6dfdf"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "Alpha09_baseline_4views": "inherited Alpha09 D′ 1400x900 read-only copies; not re-rendered",
+  "Alpha10_baseline_4views": "inherited Alpha10 F′ 1400x900 read-only copies; not re-rendered",
+  "X1_luxcore_full4_1400x900_32spp": {
+    "hero": 39.2,
+    "studio": 47.5,
+    "gallery": 39.7,
+    "tea": 43.7,
+    "studio_v2_after_exposure": 48.4,
+    "note": "times from render logs; exposure .4 except studio v2 5.6; OIDN on; CPU PATH/ Sobol; no paid"
+  },
+  "X1_previews": "clay 8spp 4.1s; cycles-node 8spp 5.4s; exp1 16spp 8.4s; studio exp2 10.1s; exp4 10.0s; exp5.6 9.9s (700x450)",
+  "A1_fsrcnn_x4": {
+    "hero": 1.6,
+    "studio": 1.9,
+    "gallery": 1.1,
+    "tea": 1.1,
+    "note": "1400x900 → 5600x3600; then Lanczos 2800x1800"
+  },
+  "A2_real_esrgan": "no time; blocked after partial 33.4MB weight download (~3.3MB) via multiple single/parallel retries",
+  "A3_cloud_edit": "0s; immediate API key error; no paid call",
+  "H2_luxcore_then_fsrcnn": "1.6s FSRCNN after LuxCore hero; 1400x900 preview; failed to solve material/noise",
+  "overall_wall_time": "short local CPU session ~20 min; no paid services"
+}

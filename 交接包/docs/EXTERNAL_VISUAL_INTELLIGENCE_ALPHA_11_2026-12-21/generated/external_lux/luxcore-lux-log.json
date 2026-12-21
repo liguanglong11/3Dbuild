@@ -1,0 +1,19 @@
+{
+  "external_renderer": "LuxCore 2.10.1 via BlendLuxCore 2.10.2",
+  "views": [
+    {
+      "view": "studio",
+      "seconds": 48.4,
+      "file": "/Users/wang/projects/3D\u5efa\u6a21/.agents/worktrees/external-visual-intelligence-alpha-11/\u4ea4\u63a5\u5305/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/luxcore-studio.png"
+    }
+  ],
+  "resolution": [
+    1400,
+    900
+  ],
+  "samples": 32,
+  "engine": "PATH",
+  "device": "CPU",
+  "exposure": 5.6,
+  "ok": true
+}

@@ -1,0 +1,271 @@
+{
+  "note": "sRGB proxy diagnostics only; includes compare sheets and baselines; not photometric calibration",
+  "images": {
+    "generated/ai_esrgan/Alpha11_best-gallery.png": {
+      "width": 2800,
+      "height": 1800,
+      "mean_luma": 0.4242,
+      "clipped_fraction": 0.0051,
+      "sha256": "122b233aaf4f80eaedbc39ad0b6765d372eb461aff5742f303e1b06cb298bdf9"
+    },
+    "generated/ai_esrgan/Alpha11_best-hero.png": {
+      "width": 2800,
+      "height": 1800,
+      "mean_luma": 0.4144,
+      "clipped_fraction": 0.0036,
+      "sha256": "44b50ed3b05d3504d2ec7af27b0ac75e0d9b3f5c638e62eb4f51886ca0387b70"
+    },
+    "generated/ai_esrgan/Alpha11_best-studio.png": {
+      "width": 2800,
+      "height": 1800,
+      "mean_luma": 0.4099,
+      "clipped_fraction": 0.0051,
+      "sha256": "60d9aa138aa4518792ca0a75d47ae3badbabdd93e1000d0984f868c228d28a7d"
+    },
+    "generated/ai_esrgan/Alpha11_best-tea.png": {
+      "width": 2800,
+      "height": 1800,
+      "mean_luma": 0.4289,
+      "clipped_fraction": 0.0066,
+      "sha256": "c84fb3673c708122d18b6b41f23d1c3df3a65df3cc0433ee48ad2ffb24d7ca26"
+    },
+    "generated/ai_esrgan/fsrcnn_x4-hero.png": {
+      "width": 5600,
+      "height": 3600,
+      "mean_luma": 0.4144,
+      "clipped_fraction": 0.0039,
+      "sha256": "5bf30bb4fc4fb88be5ec8b722c8668e1e8953ded9ba8505137c12c56713c286c"
+    },
+    "generated/baseline_alpha09_dprime/d-gallery.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4258,
+      "clipped_fraction": 0.0065,
+      "sha256": "a812a3172cc99189f2b79bf0dae928a1497b9d02373b3d50bc67cd00ec3c106a"
+    },
+    "generated/baseline_alpha09_dprime/d-hero.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4159,
+      "clipped_fraction": 0.0048,
+      "sha256": "fc907b7f3b97e2846824b1c0802dce83172d65b077edb4c4b8b0da4f4f285a80"
+    },
+    "generated/baseline_alpha09_dprime/d-studio.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4116,
+      "clipped_fraction": 0.0068,
+      "sha256": "c78dcaf79519828147fef42e0b4b1283f1c8c1b07a759bb738dc222a371e3f2b"
+    },
+    "generated/baseline_alpha09_dprime/d-tea.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4316,
+      "clipped_fraction": 0.0075,
+      "sha256": "1d7a491c0e9ff0d56b13246f9dbda40092132ad17e9f494cbf63c23a75ffd769"
+    },
+    "generated/baseline_alpha10_fprime/fp-gallery.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4259,
+      "clipped_fraction": 0.0064,
+      "sha256": "22a2c0f9ad6c663b1e34913d458557eaa48e501f880360c1d6252bd513e2293d"
+    },
+    "generated/baseline_alpha10_fprime/fp-hero.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4161,
+      "clipped_fraction": 0.0047,
+      "sha256": "442a45fa97a3e9a5ffeac05a2e15268ffce3c06b6fddfc624d3ca394cb9d1b35"
+    },
+    "generated/baseline_alpha10_fprime/fp-studio.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4118,
+      "clipped_fraction": 0.0067,
+      "sha256": "5c3cad2fe7ab2b0c79eb61e484ff5efa88a2dbcfa52e8ec2039544dbce29ff22"
+    },
+    "generated/baseline_alpha10_fprime/fp-tea.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4309,
+      "clipped_fraction": 0.0075,
+      "sha256": "f273c4a70f159824cfc0ad12bdd628b087f79c73ef9711222caae7f7871f3989"
+    },
+    "generated/compare/all-views-cycles-vs-luxcore.jpg": {
+      "width": 1400,
+      "height": 2056,
+      "mean_luma": 0.3867,
+      "clipped_fraction": 0.0059,
+      "sha256": "a8ac2872be714a82f385349b6eef3ac19d20efba39935c00f894ba9da579728f"
+    },
+    "generated/compare/all-views-three-way.jpg": {
+      "width": 2100,
+      "height": 2040,
+      "mean_luma": 0.3837,
+      "clipped_fraction": 0.0047,
+      "sha256": "52a40dd465952d24d574a8d61114b81e4b0393e54e4859ffdea829aeadea19cc"
+    },
+    "generated/compare/fsrcnn-before-after-detail.jpg": {
+      "width": 2000,
+      "height": 650,
+      "mean_luma": 0.3326,
+      "clipped_fraction": 0.0131,
+      "sha256": "f5a07a7123ac5af45ce5b7349dac2f031d35c853758d25659ea2de4fdf901d0b"
+    },
+    "generated/compare/fsrcnn-before-after-hero.jpg": {
+      "width": 2800,
+      "height": 950,
+      "mean_luma": 0.3992,
+      "clipped_fraction": 0.0034,
+      "sha256": "4022bde7661b5109db55696c0dcdf9ca74b5c781f9114523644c29b9fe1bc413"
+    },
+    "generated/compare/fsrcnn-detail-crop.jpg": {
+      "width": 1400,
+      "height": 580,
+      "mean_luma": 0.2937,
+      "clipped_fraction": 0.0158,
+      "sha256": "e670397683cae56e8b504198d530bf305f0b5ca321897848b01f58ceefe7c3c8"
+    },
+    "generated/compare/gallery-cyclvs-luxcore.jpg": {
+      "width": 1400,
+      "height": 514,
+      "mean_luma": 0.4091,
+      "clipped_fraction": 0.0031,
+      "sha256": "e1241d84968278a37e7878e79cdb99863870fb99c15fb67d9169d8d9a36bf00f"
+    },
+    "generated/compare/gallery-three-way-Dprime-Fprime-Alpha11best.jpg": {
+      "width": 2100,
+      "height": 510,
+      "mean_luma": 0.3914,
+      "clipped_fraction": 0.0053,
+      "sha256": "d61f04adedf4a7a72819516f565b30c0dca2af082e2f65e0a653cb0da66c83f5"
+    },
+    "generated/compare/hero-cyclvs-luxcore.jpg": {
+      "width": 1400,
+      "height": 514,
+      "mean_luma": 0.4071,
+      "clipped_fraction": 0.0014,
+      "sha256": "60ff8133ba13fd6037d2a6ac66de9570206edb82e76b4b1cefece0ccde0fb25a"
+    },
+    "generated/compare/hero-three-way-Dprime-Fprime-Alpha11best.jpg": {
+      "width": 2100,
+      "height": 510,
+      "mean_luma": 0.3829,
+      "clipped_fraction": 0.0026,
+      "sha256": "ed5d2cf422793ca07c35a6f237d4592ebff6afc71c4d12fc9c2b7e0f2f6f83ac"
+    },
+    "generated/compare/studio-cyclvs-luxcore.jpg": {
+      "width": 1400,
+      "height": 514,
+      "mean_luma": 0.357,
+      "clipped_fraction": 0.0147,
+      "sha256": "55d60f6bd49d6719757185353d0d9118d23d3d392132f6f81d916eae74761a14"
+    },
+    "generated/compare/studio-three-way-Dprime-Fprime-Alpha11best.jpg": {
+      "width": 2100,
+      "height": 510,
+      "mean_luma": 0.379,
+      "clipped_fraction": 0.0042,
+      "sha256": "3ae63f653dc48903a5bd671a925643b9a19f9e0aa4dbefe32bd644872ad09331"
+    },
+    "generated/compare/tea-cyclvs-luxcore.jpg": {
+      "width": 1400,
+      "height": 514,
+      "mean_luma": 0.3883,
+      "clipped_fraction": 0.0044,
+      "sha256": "5d111974878a311ac0d24727b978359d61b0c65f0daae14b8072fe7af489d28f"
+    },
+    "generated/compare/tea-three-way-Dprime-Fprime-Alpha11best.jpg": {
+      "width": 2100,
+      "height": 510,
+      "mean_luma": 0.396,
+      "clipped_fraction": 0.0064,
+      "sha256": "7deaf5ef631a0f3c9a2412a8198afff86231c3f935b1db651618cafc03f96b25"
+    },
+    "generated/external_lux/luxcore-gallery.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4712,
+      "clipped_fraction": 0.0008,
+      "sha256": "94606c9399d93183bcf30d939746eb5a5ea4f04ec5d8a88615da6a061dc957c0"
+    },
+    "generated/external_lux/luxcore-hero.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4765,
+      "clipped_fraction": 0.0003,
+      "sha256": "4b34a20d442f83d462d66c2e677313e45a20873ab5e5de1f84fb1dc8bb2011c0"
+    },
+    "generated/external_lux/luxcore-studio.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.3647,
+      "clipped_fraction": 0.044,
+      "sha256": "92450185046d0b31cb5049795504b38046c857a2729d88222a99d209923474ef"
+    },
+    "generated/external_lux/luxcore-tea.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4187,
+      "clipped_fraction": 0.0023,
+      "sha256": "cc5865bdaac20481d502045ce26fa2e46f8bf45add9d48e581e7ca136a7c53ec"
+    },
+    "generated/hybrid/H1_cycles_fprime_fsrcnn_hero.png": {
+      "width": 2800,
+      "height": 1800,
+      "mean_luma": 0.4144,
+      "clipped_fraction": 0.0036,
+      "sha256": "44b50ed3b05d3504d2ec7af27b0ac75e0d9b3f5c638e62eb4f51886ca0387b70"
+    },
+    "generated/hybrid/H2_luxcore_hero_fsrcnn_preview.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.4753,
+      "clipped_fraction": 0.0004,
+      "sha256": "6411e66cd10a174b18e77ddb3d9d1beedf0883cf11566a2809272b4c1219a485"
+    },
+    "generated/iterations/luxcore-studio_v1_underexposed.png": {
+      "width": 1400,
+      "height": 900,
+      "mean_luma": 0.0629,
+      "clipped_fraction": 0.0002,
+      "sha256": "8c005160c591fc06837807584773469f16697ccaae77940285e945bf558787d9"
+    },
+    "generated/iterations/luxcore_v1_clay_fallback_hero.png": {
+      "width": 700,
+      "height": 450,
+      "mean_luma": 0.6343,
+      "clipped_fraction": 0.0001,
+      "sha256": "4f7d7c55a50ea40d980e10c6d14a386573f28981dd485369410fbe0ba6fa6b15"
+    },
+    "generated/iterations/luxcore_v2_cycles_nodes_8spp_hero.png": {
+      "width": 700,
+      "height": 450,
+      "mean_luma": 0.6025,
+      "clipped_fraction": 0.0088,
+      "sha256": "da5a5efa77b14f046134c409d759a7847e3f2d7d0169f2f50bff366cfa657238"
+    },
+    "generated/iterations/luxcore_v3_exposure1_16spp_hero.png": {
+      "width": 700,
+      "height": 450,
+      "mean_luma": 0.5326,
+      "clipped_fraction": 0.0006,
+      "sha256": "c5098495ea2539ba0430139529c3ad77c6a203b0b7e19460a5820172cd899a0b"
+    },
+    "generated/iterations/luxcore_v4_studio_exposure2_preview.png": {
+      "width": 700,
+      "height": 450,
+      "mean_luma": 0.1095,
+      "clipped_fraction": 0.0031,
+      "sha256": "207bfb479b81d252e53fc2a80b34da4e6e3206b85a0e3bcda6f9026cb04bfcf0"
+    },
+    "generated/iterations/luxcore_v5_studio_exposure5.6_preview.png": {
+      "width": 700,
+      "height": 450,
+      "mean_luma": 0.3142,
+      "clipped_fraction": 0.0511,
+      "sha256": "4c0c7ca31543b5e42d94d4eba4754b013feaf54b332b86a3a1875470fda6dfdf"
+    }
+  }
+}

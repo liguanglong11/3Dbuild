@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 53,
+  "revision": 54,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T13:03:28.965Z",
+  "updated_at": "2026-12-21T13:43:27.117Z",
   "project_id": "3dbuild",
-  "current_phase": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
-  "current_milestone": "AM-PVR10",
+  "current_phase": "EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11",
+  "current_milestone": "AM-EVI11",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -201,7 +201,14 @@
     "PVR10-5": "completed",
     "PVR10-6": "completed",
     "PVR10-7": "completed",
-    "PVR10-8": "completed"
+    "PVR10-8": "completed",
+    "EVI11-1": "completed",
+    "EVI11-2": "completed",
+    "EVI11-3": "completed",
+    "EVI11-4": "completed",
+    "EVI11-5": "completed",
+    "EVI11-6": "completed",
+    "EVI11-7": "in_progress"
   },
   "task_evidence": {
     "R0-1": [
@@ -888,9 +895,40 @@
       "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/media.html",
       "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/file-hashes.json",
       "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/environment.json"
+    ],
+    "EVI11-1": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/tools-availability.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/tool-research-matrix.json"
+    ],
+    "EVI11-2": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/external-luxcore.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/"
+    ],
+    "EVI11-3": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/ai-route.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/ai-blocked.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/ai-structure-metrics.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/ai_esrgan/"
+    ],
+    "EVI11-4": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/hybrid/",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/experiment-jobs.json"
+    ],
+    "EVI11-5": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/evaluation.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/design-fidelity.json",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/asset-licenses.json"
+    ],
+    "EVI11-6": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/VISUAL_INTELLIGENCE_LAYER.md"
+    ],
+    "EVI11-7": [
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/ALPHA11_REPORT.md",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/media.html",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/file-hashes.json"
     ]
   },
-  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 已发布：fixed 4c32784；publication df32f77；306/306 verified。MAICut DashScope i2v 适配器迁移（未执行）；KILN & CO 三方向，D-A 三轮迭代 15/15 PASS；13 图纸生成未视觉核验；新项目无三维/效果图/视频；七组门多数 FAIL。 | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 (2026-12-21): KILN & CO complete work: kiln-co.blend 608 objects, 7 Cycles stills, 13 drawings, walkthrough 16.5s, promo 24.4s with TTS+music+sfx; all seven quality groups not achieved. | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 已发布：fixed 97fdc4d；publication 59144a7；317/317 verified。 | 2026-12-21 PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09: KILN & CO same design: 4 frozen views, A/B/C2/D′ executed; PBR+CC0 assets+new lights; self visual 8-dim 2.38→7.30/10, clipped 19.9%→0.64%; architecture 45/45 hashes, 69/69 anchors pass; blind same-model review visual 7.25, photo 6/10, image-only fidelity 3/10; still high-end CG; AI image BLOCKED (Gemini key), paid i2v NOT_AUTHORIZED; no independent review. Round published and HARNESS_REPORTED (see state/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09.json). | 2026-12-21 PROFESSIONAL-VISUAL-REALISM-ALPHA-10: Six routes actually tested on KILN & CO baseline D′. A Ten24 scan stylized A-pose/uncanny; B xoio 2D cutout natural far but no release/lighting; C Quaternius Walk_Loop stylized, UAL2 idle retarget failed; D AI BLOCKED (Google key absent), no AI image; E non-AI partial; F′ best human-free but modest CG. No paid API. 45/45 architecture hashes & 69/69 furniture anchors inherited unchanged. Round published and HARNESS_REPORTED (3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10).",
+  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 已发布：fixed 4c32784；publication df32f77；306/306 verified。MAICut DashScope i2v 适配器迁移（未执行）；KILN & CO 三方向，D-A 三轮迭代 15/15 PASS；13 图纸生成未视觉核验；新项目无三维/效果图/视频；七组门多数 FAIL。 | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 (2026-12-21): KILN & CO complete work: kiln-co.blend 608 objects, 7 Cycles stills, 13 drawings, walkthrough 16.5s, promo 24.4s with TTS+music+sfx; all seven quality groups not achieved. | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 已发布：fixed 97fdc4d；publication 59144a7；317/317 verified。 | 2026-12-21 PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09: KILN & CO same design: 4 frozen views, A/B/C2/D′ executed; PBR+CC0 assets+new lights; self visual 8-dim 2.38→7.30/10, clipped 19.9%→0.64%; architecture 45/45 hashes, 69/69 anchors pass; blind same-model review visual 7.25, photo 6/10, image-only fidelity 3/10; still high-end CG; AI image BLOCKED (Gemini key), paid i2v NOT_AUTHORIZED; no independent review. Round published and HARNESS_REPORTED (see state/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09.json). | 2026-12-21 PROFESSIONAL-VISUAL-REALISM-ALPHA-10: Six routes actually tested on KILN & CO baseline D′. A Ten24 scan stylized A-pose/uncanny; B xoio 2D cutout natural far but no release/lighting; C Quaternius Walk_Loop stylized, UAL2 idle retarget failed; D AI BLOCKED (Google key absent), no AI image; E non-AI partial; F′ best human-free but modest CG. No paid API. 45/45 architecture hashes & 69/69 furniture anchors inherited unchanged. Round published and HARNESS_REPORTED (3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10). | 2026-12-21 EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11: BlendLuxCore 2.10.2 + LuxCore 2.10.1 installed and actually ran 4x1400x900 32spp; material node incompatibility/grain/exposure make it worse than Cycles; not adopted. FSRCNN x4 (OpenCV 4.10) actually ran on all 4 F′ views; slight sharpness only, SSIM .961–.971, still CG. Cloud edit_image blocked by missing Google Gemini key; Real-ESRGAN downloaded binary but weights failed; Unreal/D5/Twinmotion/V-Ray/Corona research-only. No paid API/deploy. 45/45 architecture hashes, 69/69 furniture anchors and 4 cameras inherited; LuxCore visual material equivalence FAIL.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -916,7 +954,8 @@
     "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 plan r23/current r44: 能力包与迁移实验（负面结果）、D-01 三方案、漫游/宣传片改进；116/116 tests。",
     "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 plan r24/current r46: MAICut 迁移、三方向、图纸；多项质量组 FAIL。",
     "2026-12-21 Alpha09：新增 PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09 / AM-PVB09 与 PVB09-1…6 六任务（实际媒体审计、固定基准、A/B/C2/D′、评估与复现、媒体包、发布）。",
-    "2026-12-21 Alpha10：新增 PROFESSIONAL-VISUAL-REALISM-ALPHA-10 / AM-PVR10 与 PVR10-1…8 八任务（六路线、媒体/评价、设计保真与发布）。"
+    "2026-12-21 Alpha10：新增 PROFESSIONAL-VISUAL-REALISM-ALPHA-10 / AM-PVR10 与 PVR10-1…8 八任务（六路线、媒体/评价、设计保真与发布）。",
+    "2026-12-21 Alpha11：新增 EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11 / AM-EVI11 与 EVI11-1…7 七任务（外部渲染、AI超分/阻塞、混合、评价保真、架构、发布）。"
   ],
   "risks": [
     "无 CI / 无 tag（P1-1）",
@@ -1021,12 +1060,17 @@
     "Alpha09 AI 图像路线缺 Google Gemini key（BLOCKED）；付费 AI 视频 NOT_AUTHORIZED",
     "Alpha10 路线 D AI 人物 BLOCKED（缺 Google Gemini API key）；E 无 AI 腿",
     "Alpha10 人物近景未过；A 扫描 A-pose/uncanny；B xoio 无 model release 且 2D；C 风格化/重定向失败",
-    "Alpha10 F′ 仍 CG，增量为渐进；无独立专业评审/动态定量验证"
+    "Alpha10 F′ 仍 CG，增量为渐进；无独立专业评审/动态定量验证",
+    "Alpha11 未达客户级：F′+FSRCNN 仅轻微清晰度；无新物理光照；仍CG；无独立评审",
+    "Alpha11 LuxCore 外部渲染更差：材质节点不支持+颗粒+曝光失配；不可替换 Cycles",
+    "Alpha11 云 AI / img2img / inpaint / depth-normal 参考控制未执行（缺 key）；FSRCNN 仅本地CNN超分，非生成式",
+    "Alpha11 FSRCNN 结构仅大致保留（SSIM .961-.971），不是全量设计证明；LuxCore 视觉材质等价FAIL"
   ],
   "blockers": [
     "PDC07 多数质量组 FAIL；AI 视频付费授权与 D-01 BLOCKED_BY_HUMAN_DECISION；模型与 AI 工具 BLOCKED_BY_EXTERNAL_DEPENDENCY",
     "Alpha09：独立专业评审 BLOCKED_BY_EXTERNAL_DEPENDENCY（仅同模型盲审辅助）；AI 图像 BLOCKED_BY_EXTERNAL_DEPENDENCY（缺 key）；付费 AI 视频 NOT_AUTHORIZED。D′ 仍为 CG，照片级/客户级 gate 未过。",
-    "Alpha10：AI 人物未执行（缺 Google key）；独立专业评审未做；人物近景、完整 walkthrough/promo、付费 AI 视频未完成/未授权。"
+    "Alpha10：AI 人物未执行（缺 Google key）；独立专业评审未做；人物近景、完整 walkthrough/promo、付费 AI 视频未完成/未授权。",
+    "Alpha11：云 AI 编辑缺 Google Gemini key；未授权付费 provider；Real-ESRGAN 权重下载失败；独立专业评审/真人/完整动态未做；无生产部署或 core 变更。"
   ],
   "open_decision_ids": [
     "H-01",
@@ -1039,15 +1083,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Alpha10 已发布（HARNESS_REPORTED）；等待 ChatGPT/Human 独立评估。六路线已实测；D AI BLOCKED；客户级/近景人物/独立评审未达。",
+  "next_action": "Alpha11 等待 Workbench round 发布与最终校验。",
   "last_change": {
-    "at": "2026-12-21T13:03:28.965Z",
+    "at": "2026-12-21T13:43:27.117Z",
     "by": "agent",
-    "source": "Alpha10 user brief execution; auto-complete from files unless --final before publish",
+    "source": "Alpha11 experiment execution",
     "evidence_refs": [
-      "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/ALPHA10_REPORT.md",
-      "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/media.html",
-      "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/evidence/evaluation.json"
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/ALPHA11_REPORT.md",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/media.html",
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/evaluation.json"
     ]
   }
 }

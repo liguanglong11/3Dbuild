@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 29,
-  "updated_at": "2026-12-21T13:03:28.965Z",
+  "revision": 30,
+  "updated_at": "2026-12-21T13:43:27.117Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -158,6 +158,11 @@
       "id": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
       "title": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10 · KILN & CO 视觉真实感（2026-12-21）",
       "detail": "以 Alpha09 D′ 为基线实际测试 A 扫描人物、B 摄影合成、C 绑定动作、D AI（缺 key BLOCKED）、E 非AI混合、F 无人物环境强化；仍为高端 CG，无独立评审。"
+    },
+    {
+      "id": "EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11",
+      "title": "EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11 · 外部视觉智能与照片真实感（2026-12-21）",
+      "detail": "在 D′/F′ 固定基线上实测 BlendLuxCore 与本地 FSRCNN；云 AI 阻塞；给出 Visual Intelligence Layer 架构建议；未达客户级。"
     }
   ],
   "milestones": [
@@ -320,6 +325,11 @@
       "id": "AM-PVR10",
       "title": "AM-PVR10 · Alpha10 视觉真实感自审（未达客户级）",
       "phase": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10"
+    },
+    {
+      "id": "AM-EVI11",
+      "title": "AM-EVI11 · Alpha11 外部视觉智能自审（非客户级）",
+      "phase": "EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11"
     }
   ],
   "tasks": [
@@ -2095,14 +2105,70 @@
       "depends_on": [],
       "acceptance": "报告/README/media/证据；round build/publish；原仓 470 dirty/Vena sha 保护",
       "status": "planned"
+    },
+    {
+      "id": "EVI11-1",
+      "title": "EVI11 基线、工具可用性与资料研究",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "核对 D′/F′/46 保真证据、四固定相机；实查 apps/PATH/provider；区分实测与资料研究。",
+      "status": "planned"
+    },
+    {
+      "id": "EVI11-2",
+      "title": "EVI11 X1 外部 LuxCore 渲染对照",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "安装 BlendLuxCore 2.10.2；修复 use_cycles_nodes；4 视图 32spp 出图 + 曝光/材质失败迭代。",
+      "status": "planned"
+    },
+    {
+      "id": "EVI11-3",
+      "title": "EVI11 A1/A2/A3 AI 超分与阻塞",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "FSRCNN×4 四视图 + 结构指标；云 edit_image 缺 key 阻塞；Real-ESRGAN 权重下载失败。",
+      "status": "planned"
+    },
+    {
+      "id": "EVI11-4",
+      "title": "EVI11 H2 混合与失败再尝试",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "LuxCore hero→FSRCNN 后仍噪；H1 F′→FSRCNN 有限增益；失败样本保留。",
+      "status": "planned"
+    },
+    {
+      "id": "EVI11-5",
+      "title": "EVI11 评价、设计保真、许可和工具矩阵",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "12 维自评、继承 45/69、AI SSIM、LuxCore 视觉等价失败、工具/模型许可与成本。",
+      "status": "planned"
+    },
+    {
+      "id": "EVI11-6",
+      "title": "EVI11 Visual Intelligence Layer 初步架构",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "adapter contract、Job/Attempt、Design Guard、评分、重试、多视角、资产登记、优先级。",
+      "status": "planned"
+    },
+    {
+      "id": "EVI11-7",
+      "title": "EVI11 报告/媒体/Workbench 发布与保护",
+      "milestone": "AM-EVI11",
+      "depends_on": [],
+      "acceptance": "README/REPORT/media.html/hashes/证据；commit/build/publish；主仓 470 dirty/Vena sha 保护。",
+      "status": "planned"
     }
   ],
   "last_change": {
-    "at": "2026-12-21T13:03:28.965Z",
+    "at": "2026-12-21T13:43:27.117Z",
     "by": "agent",
-    "source": "Alpha10 user brief: six-route visual realism experiment",
+    "source": "Alpha11 user brief: external visual intelligence & photorealism",
     "evidence_refs": [
-      "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/ALPHA10_REPORT.md"
+      "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/ALPHA11_REPORT.md"
     ]
   }
 }

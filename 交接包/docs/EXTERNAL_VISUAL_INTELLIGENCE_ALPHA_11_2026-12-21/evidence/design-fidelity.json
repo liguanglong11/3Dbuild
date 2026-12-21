@@ -1,0 +1,20 @@
+{
+  "schema": "maibuild/alpha11/design-fidelity/1.0",
+  "date": "2026-12-21",
+  "fixed_design": "KILN & CO — same 20×12m shell, 3.8m clear height, 4 columns, 11 zones, 13 openings, 69 design furniture anchors, 4 fixed cameras",
+  "baselines_preserved_readonly": {"Alpha09 D′": "generated/baseline_alpha09_dprime/d-{hero,studio,gallery,tea}.png", "Alpha10 F′": "generated/baseline_alpha10_fprime/fp-{hero,studio,gallery,tea}.png"},
+  "inherited_checks": {"architecture_mesh_bounds_hash": "45/45 identical (Alpha09 and inherited in Alpha10; scene copy is route_f_base.blend)", "furniture_anchors": "69/69 within 0.01m", "document": "evidence/inherited_architecture-invariance.json + inherited_furniture-invariance.json; design.json/frozen benchmark copied unchanged"},
+  "alpha11_operations": [
+    {"route": "X1 LuxCore", "operation": "opened independent copy renders/route_f_base.blend; set renderer to LUXCORE, use_cycles_nodes runtime flag, exposure; did not save blend; no geometry/animation edits", "camera_change": "none (four named cam.* unchanged)", "design_effect": "geometry structurally unchanged, BUT materials render differently because Noise Texture and Separate Color are unsupported and because of exposure; visual equivalence failed"},
+    {"route": "A1 FSRCNN", "operation": "image-only 4× super-resolution of F′ views; no geometry/camera manipulation possible", "camera_change": "none", "design_effect": "composition and obvious object count preserved; pixel edge positions changed slightly (downsampled SSIM .961–.971); no new objects observed in inspected hero/detail"},
+    {"route": "H2 LuxCore→FSRCNN", "operation": "downstream AI on failed LuxCore hero; one 1400px preview", "design_effect": "cannot repair materials/noise; not used as design reference"}
+  ],
+  "ai_structural_verification": {"metric_file": "evidence/ai-structure-metrics.json", "method": "Alpha10 F′ 1400×900 vs Alpha11 FSRCNN ×4 downscaled to 1400×900; MAE 1.76–2.02/255, PSNR 37.87–38.56dB, grayscale SSIM .9608–.9706; Canny 60/160 ±1px edge precision .971–.979 / recall .742–.887", "interpretation": "evidence of broadly preserved structure, NOT proof that every fixture or material is unchanged. Design fidelity is still source-check-dependent."},
+  "verdicts": {
+    "source_geometry_layout": "UNCHANGED — no edits; inherited source checks apply to the copied base scene.",
+    "external_render_visual_equivalence": "FAIL — LuxCore output differs visibly in material/light response (not due to moving design).",
+    "ai_image_structure": "PARTIAL_PASS / LIMIT — no visible composition/object changes in examined before/after; small pixel-level changes; cannot guarantee no subtle regeneration or text hallucination.",
+    "independent_review": "NOT PERFORMED",
+    "note": "A prettier image cannot compensate for changed design; conversely identical geometry does not make the visual quality professional. These are reported separately."
+  }
+}

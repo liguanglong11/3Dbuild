@@ -1,0 +1,37 @@
+{
+  "schema": "maibuild/alpha11/ai-route/1.0",
+  "routes_executed": [
+    {
+      "id": "A1", "name": "FSRCNN x4 local CNN super-resolution", "status": "EXECUTED",
+      "input": "Alpha10 F′ four 1400x900 views (not modified)",
+      "pipeline": "OpenCV contrib 4.10.0.84 dnn_superres + Saafke FSRCNN_x4.pb (Apache-2.0), scale 4x; output 5600x3600; display/final set downscaled to 2800x1800 with Lanczos",
+      "outputs": {"best_2800_4views": ["generated/ai_esrgan/Alpha11_best-hero.png","generated/ai_esrgan/Alpha11_best-studio.png","generated/ai_esrgan/Alpha11_best-gallery.png","generated/ai_esrgan/Alpha11_best-tea.png"], "full_4x_hero": "generated/ai_esrgan/fsrcnn_x4-hero.png", "comparisons": "generated/compare/fsrcnn-before-after-hero.jpg; generated/compare/fsrcnn-detail-crop.jpg; generated/compare/hero-three-way-Dprime-Fprime-Alpha11best.jpg"},
+      "runtimes_s": {"hero":1.6,"studio":1.9,"gallery":1.1,"tea":1.1},
+      "actual_observations": {"full_view": "vision bridge reports slightly sharper/more clarity but not a fundamental photorealism jump; first overclaim of 'client-grade' is rejected by this self-review", "detail": "right panel smoother/sharper with reduced edge aliasing; no obvious new object/hallucinated geometry in inspected crop", "material_evidence": "not new physically-based lighting; only resolution/sharpness change"},
+      "structural_metrics_vs_Fprime_downsampled_to_1400": "evidence/ai-structure-metrics.json (MAE 1.76–2.02/255, PSNR 37.87–38.56dB, SSIM 0.9608–0.9706 grayscale, Canny 1px precision .971–.979 recall .742–.887)",
+      "design_fidelity_verdict": "GEOMETRY/COMPOSITION PRESERVED IN SOURCE AND VISUAL CHECK; no new design elements observed. This is not a formal structural guarantee for all pixels and is not a design-change license.",
+      "limits": ["FSRCNN is a small 2016 CNN super-resolution network, not a diffusion/photo-realistic refiner", "it cannot add correct specular complexity, GI, model release, or new photographic lighting", "perceptual gain mostly edge sharpening; can amplify noise/artifacts in noisy inputs (see H2)", "no depth/normal reference control used"],
+      "verdict": "Executed AI enhancement route. Modest resolution/detail gain only — NOT a substantive leap to client-grade photorealism."
+    },
+    {
+      "id": "A2", "name": "Real-ESRGAN ncnn Vulkan x4plus", "status": "BLOCKED_BY_DOWNLOAD",
+      "attempt": "Downloaded the official universal macOS binary (MIT) and planned x4plus; GitHub raw weights repeated timeouts; only partial ~3.3MB of 33.4MB .bin after multiple single/parallel attempts. No image output.",
+      "honesty": "Not counted as tested; not a negative quality result. FSRCNN was the executed fallback.",
+      "download_urls": ["https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/releases/tag/v0.2.0","https://github.com/genie-design/ESRGAN-ncnn-models"]},
+    {
+      "id": "A3", "name": "Cloud image-to-image / inpainting / reference/depth control", "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY",
+      "attempt": "edit_image actual call on F′ hero; prompt asked strict reference: enhance realism only, preserve all walls/columns/openings/furniture/objects/camera, no people.",
+      "result": "ERROR: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+      "no_output": true, "no_paid_call": true,
+      "not_executed": ["direct AI generation", "img2img", "regional inpainting", "ControlNet/depth/normal reference control", "AI material/lighting enhancement"]
+    },
+    {
+      "id": "H2", "name": "Hybrid external render→AI", "status": "EXECUTED_FAILED_TO_RESCUE",
+      "pipeline": "LuxCore hero (noise/material-conversion issues) → FSRCNN x4 → 1400 preview",
+      "output": "generated/hybrid/H2_luxcore_hero_fsrcnn_preview.png",
+      "observation": "vision bridge: still significant grain/noise, concrete-like surfaces and exposure artefacts; AI does not fix material/renderer problems."
+    }
+  ],
+  "reference_control_findings": "No executed depth/normal/material-conditioned diffusion or ControlNet was possible (no provider, no local generative diffusion model weights). FSRCNN only receives the RGB image; it cannot access geometry/depth/camera reference. For MAIBuild, RGB-only upscaling must never be represented as reference-controlled generation.",
+  "limits": ["Only one actual neural model family (FSRCNN) was executed; no conclusion that 'all AI fails'.", "Cloud AI route remains blocked, not concluded negative.", "No independent evaluation; no client-grade claim."]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "maibuild/alpha11/evaluation/1.0",
+  "date": "2026-12-21",
+  "scale": "0–10 self-assessment, not a calibrated industry score; ~7 professional visual communication, ~9 independently verified client/publication grade",
+  "assessor": "Alpha11 agent self-assessment using modlens_read_image, structural metrics and source inspection. There is no independent human/external review.",
+  "dimensions": ["material_realism","lighting_shadow","photographic_expression","spatial_scale","product_display_detail","environment_life","human_realism","photorealism","original_design_fidelity","multi_view_consistency","automation","reproducibility"],
+  "rows": {
+    "Alpha09_Dprime": [7.2,7.0,7.2,8.0,7.5,7.0,null,5.8,8.5,8.5,6.0,7.0],
+    "Alpha10_Fprime": [7.5,7.2,7.2,8.0,8.0,7.4,null,6.0,8.5,8.5,6.0,7.0],
+    "Alpha11_best_Fprime_FSRCNN": [7.6,7.2,7.3,8.0,8.1,7.4,null,6.1,8.5,8.5,8.0,8.0],
+    "LuxCore_external": [5.2,4.8,4.0,7.6,5.4,4.8,null,3.5,8.5,4.0,6.5,4.5],
+    "H2_LuxCore_FSRCNN": null
+  },
+  "row_notes": {
+    "Alpha11_best_Fprime_FSRCNN": "Best candidate = Alpha10 F′ passed through FSRCNN ×4, delivered at 2800×1800 + full 5600×3600 hero. Only slight edge/detail sharpening; no new lighting/GI; no people. SSIM .961–.971 after downscale. Vision bridge overclaimed 'client-grade' in one pass — rejected: still CG, no independent review.",
+    "LuxCore_external": "Actual external renderer test. Structural design same but material conversion (unsupported Noise Texture/Separate Color) and exposure break visual equivalence. Grain/noise visible at 32spp OIDN. Not better than Cycles in this setup.",
+    "H2_LuxCore_FSRCNN": "Executed one hero: AI cannot rescue LuxCore material/noise; no quality score because it is a failed hybrid demonstration.",
+    "design_fidelity_note": "The original-design-fidelity score is for design/geometry preservation, not for whether the render is pretty. LuxCore stays 8.5 structurally but its visual material equivalence FAILS. See design-fidelity.json.",
+    "automation_reproducibility_note": "These are capability ratings, not visual quality. FSRCNN is easy to batch; LuxCore required compatibility flag + per-view exposure trial; no full clean-room permutation test. No automated production pipeline yet."
+  },
+  "status": {
+    "SELF_REVIEW_PASS": "Process/evidence/media deliverable self-review; not a claim of client quality.",
+    "HARNESS_REPORTED": "set by Workbench fixed-commit publication",
+    "professional_visual_quality": "NOT_ACHIEVED — no client-grade photorealism; best external/AI result only marginal gain; still CG; no independent review.",
+    "design_fidelity": "SOURCE PASS — inherited 45/45 architecture hashes and 69/69 furniture anchors; external-renderer VISUAL EQUIVALENCE FAIL; AI structure broadly preserved but not formal whole-image proof.",
+    "ai_route": "FSRCNN (local CNN super-resolution) EXECUTED; cloud image-edit/direct generation/inpainting/reference control BLOCKED (missing Google Gemini key); Real-ESRGAN BLOCKED by weights download.",
+    "tools": "BlendLuxCore 2.10.2 + LuxCore 2.10.1 ACTUALLY RUN; FSRCNN/OpenCV ACTUALLY RUN. Unreal/D5/Twinmotion/V-Ray/Corona = documentation research only; not installed/run. Photoshop folder incomplete.",
+    "productization": "PROTOTYPE ONLY — adapter scripts plus registry proposal; not production, not merged into core.",
+    "paid": "none; no paid API, subscription or quota used."
+  },
+  "visual_evidence": [
+    "generated/compare/all-views-three-way.jpg — D′ | F′ | Alpha11 best (F′+FSRCNN)",
+    "generated/compare/all-views-cycles-vs-luxcore.jpg — Cycles F′ vs actual external LuxCore",
+    "generated/compare/fsrcnn-before-after-hero.jpg and fsrcnn-detail-crop.jpg",
+    "generated/compare/all-views-three-way.jpg is the main static comparison; modlens says Alpha11 slightly sharper but still high-end CG; geometry/asset layout same across three",
+    "generated/external_lux/*.png + iterations/luxcore_*.png — renderer artifacts and failed retries"
+  ],
+  "answers": {
+    "q1_blender_core": "Yes. Blender remains the best available editable 3D core for MAIBuild: it owns geometry, materials, cameras, fixed baseline and can run headless. This round finds no reason to replace it; it is not by itself enough for client-grade photoreal output.",
+    "q2_external_render_advantage": "None demonstrated. LuxCore was actually installed and run and was worse here (unsupported nodes, exposure inconsistency, grain). Unreal/D5/Twinmotion/V-Ray/Corona are not installed and were only documented, not tested; cannot claim their advantage. The only real advantage seen is optional external post (AI super-resolution) adding minor clarity.",
+    "q3_ai_enhancement": "Not shown to produce a substantive photorealism jump without changing design. FSRCNN yields only slight sharpening/detail recovery; cloud edit/image-to-image blocked. Structure metrics are encouraging but not client-grade proof.",
+    "q4_direct_generation_vs_3d_reference": "No measured comparison: direct generation/control was blocked. Architecture-wise, only 3D-reference/geometry-conditioned editing can plausibly protect layout for MAIBuild; text-only generation should not be trusted without masks and structural QA. This is a recommendation, not an Alpha11 result.",
+    "q5_work_division": "Blender: design/source of truth, exact geometry/material authoring, cameras/layout, depth/normal/mask references, baseline renders. External: an independent renderer after verified USD/material transport, licensed assets, optional AI super-resolution/local edits, final color mastering and independent review. Do not outsource design intent.",
+    "q6_stable_reproducible_workflow": "Can be architected, but not stable yet. Prototype adapter scripts and registry exist; LuxCore's material compatibility and per-view exposure break reproducibility. Need an adapter contract, material smoke tests, golden images, source hashes and independent acceptance.",
+    "q7_missing_for_client_grade": "Photoreal material/light model, high-end art direction/lighting, real photographic lens/composition polish, high-quality license-cleared assets including people (when appropriate), high-fidelity AO/glass/texture detail, reliable reference-conditioned AI, robust design-diff QA, multi-view consistency, color mastering, external human review, and legal/model-release clearance.",
+    "q8_next_most_valuable": "Priority P0: depth/normal/material-mask-conditioned local AI refinement of Cycles renders with strict per-object structural QA (potential photorealism without losing layout). P1: verify one external real-time renderer (D5/Unreal) via USD/material compatibility only when a licensed install/GPU/account is approved. P2: acquire licensed people/assets and professional post. Do not spend more on another blind LuxCore exposure tweak."
+  }
+}

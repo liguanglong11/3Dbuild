@@ -1,0 +1,183 @@
+{
+  "original_arch_count": 45,
+  "route_a_arch_matches": true,
+  "route_b_arch_matches": true,
+  "route_a_mesh_set_matches_original": true,
+  "route_a_mesh_count": 581,
+  "route_b_mesh_count": 1074,
+  "camera_original": {
+    "cam.axon": {
+      "loc": [
+        24.0,
+        -9.0,
+        17.0
+      ],
+      "lens": 30.0
+    },
+    "cam.detail": {
+      "loc": [
+        12.6,
+        1.9,
+        1.25
+      ],
+      "lens": 50.0
+    },
+    "cam.entry": {
+      "loc": [
+        9.8,
+        0.3,
+        1.55
+      ],
+      "lens": 24.0
+    },
+    "cam.gallery": {
+      "loc": [
+        19.4,
+        0.8,
+        1.5
+      ],
+      "lens": 24.0
+    },
+    "cam.hero": {
+      "loc": [
+        9.6,
+        0.6,
+        1.55
+      ],
+      "lens": 22.0
+    },
+    "cam.studio": {
+      "loc": [
+        1.0,
+        5.6,
+        1.55
+      ],
+      "lens": 22.0
+    },
+    "cam.tea": {
+      "loc": [
+        6.2,
+        1.0,
+        1.45
+      ],
+      "lens": 26.0
+    }
+  },
+  "camera_route_a": {
+    "cam.axon": {
+      "loc": [
+        24.0,
+        -9.0,
+        17.0
+      ],
+      "lens": 30.0
+    },
+    "cam.detail": {
+      "loc": [
+        12.6,
+        1.9,
+        1.25
+      ],
+      "lens": 50.0
+    },
+    "cam.entry": {
+      "loc": [
+        9.8,
+        0.3,
+        1.55
+      ],
+      "lens": 24.0
+    },
+    "cam.gallery": {
+      "loc": [
+        19.2,
+        1.7,
+        1.55
+      ],
+      "lens": 24.0
+    },
+    "cam.hero": {
+      "loc": [
+        9.6,
+        0.6,
+        1.55
+      ],
+      "lens": 22.0
+    },
+    "cam.studio": {
+      "loc": [
+        1.0,
+        5.6,
+        1.55
+      ],
+      "lens": 22.0
+    },
+    "cam.tea": {
+      "loc": [
+        6.05,
+        1.7,
+        1.55
+      ],
+      "lens": 24.0
+    }
+  },
+  "camera_route_b": {
+    "cam.axon": {
+      "loc": [
+        24.0,
+        -9.0,
+        17.0
+      ],
+      "lens": 30.0
+    },
+    "cam.detail": {
+      "loc": [
+        12.6,
+        1.9,
+        1.25
+      ],
+      "lens": 50.0
+    },
+    "cam.entry": {
+      "loc": [
+        9.8,
+        0.3,
+        1.55
+      ],
+      "lens": 24.0
+    },
+    "cam.gallery": {
+      "loc": [
+        19.2,
+        1.7,
+        1.55
+      ],
+      "lens": 24.0
+    },
+    "cam.hero": {
+      "loc": [
+        9.6,
+        0.6,
+        1.55
+      ],
+      "lens": 22.0
+    },
+    "cam.studio": {
+      "loc": [
+        1.0,
+        5.6,
+        1.55
+      ],
+      "lens": 22.0
+    },
+    "cam.tea": {
+      "loc": [
+        6.05,
+        1.7,
+        1.55
+      ],
+      "lens": 24.0
+    }
+  },
+  "note": "geometry hash = sha256 prefix over vertex count/polygon count and 5-decimal vertex coords in mesh local space"
+}

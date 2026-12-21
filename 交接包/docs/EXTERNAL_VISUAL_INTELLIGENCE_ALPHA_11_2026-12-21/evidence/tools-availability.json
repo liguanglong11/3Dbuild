@@ -1,0 +1,42 @@
+{
+  "schema": "maibuild/alpha11/tools-availability/1.0",
+  "checked_at": "2026-12-21T21:17:25+08:00",
+  "machine": "Apple M1 macOS, Blender 4.5.10 LTS headless, network access",
+  "actual_initial_probe": {
+    "applications_listed_not_renderers": ["Adobe Photoshop CC 2018 directory found but it has no .app/executable and AppleScript could not resolve the application"],
+    "renderer_commands_found": "none (unreal, D5, luxcoreconsole, mitsuba, pbrt, magick, upscayl, vray, corona, twinmotion were not on PATH)",
+    "mdfind_for_named_apps": "no Unreal Engine / D5 / Twinmotion / V-Ray / Corona / Maya / Cinema / LuxCore application matches",
+    "only_available_3d_core": "Blender 4.5.10 LTS at /Volumes/Blender/Blender.app",
+    "image_provider_from_session": "none configured; workbench canvas not connected",
+    "image_provider_edit_attempt": "BLOCKED: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+    "subagent_model_routes": "one family available: deepseek-account/deepseek-flash (DeepSeek-V4.1-Flash)"
+  },
+  "installed_or_obtained_during_experiment": [
+    {"name": "BlendLuxCore 2.10.2 extension", "purpose": "external physically based renderer adapter inside Blender; LuxCore core 2.10.1", "obtained": "https://github.com/LuxCoreRender/BlendLuxCore/releases/download/v2.10.2/BlendLuxCore-2.10.2.zip", "install": "Blender --command extension install-file -r user_default -e <zip>; downloaded pyluxcore 2.10.1 + numpy 2.4.6 wheels automatically", "licence": "BlendLuxCore manifest SPDX:GPL-3.0-or-later; LuxCore project is separately described by its distributor as Apache-2.0 (research citation only)", "actual_run": true},
+    {"name": "Real-ESRGAN ncnn Vulkan portable v0.2.0 (macOS universal)", "purpose": "candidate neural super-resolution with large x4plus weights", "obtained": "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/releases/download/v0.2.0/realesrgan-ncnn-vulkan-v0.2.0-macos.zip", "licence": "MIT (LICENSE inside archive)", "actual_run": false, "blocker": "binary extracted (26.8MB) but x4plus .bin weights download stalled/failed repeatedly from GitHub raw (3.3MB of 33.4MB only); not enough to run. Not counted as a result."},
+    {"name": "OpenCV contrib headless 4.10.0.84", "purpose": "run FSRCNN TensorFlow super-resolution model", "licence": "Apache-2.0 (OpenCV)", "actual_run": true, "note": "initial OpenCV 5.1.0 lacked legacy TensorFlow .pb importer; downgraded to 4.10.0.84 and retried successfully"},
+    {"name": "FSRCNN_x4.pb (Saafke/FSRCNN_Tensorflow)", "purpose": "actual local neural super-resolution model (2016 FSRCNN CNN, not a generative diffusion model)", "source": "https://cdn.jsdelivr.net/gh/Saafke/FSRCNN_Tensorflow@master/models/FSRCNN_x4.pb", "source_repo": "https://github.com/Saafke/FSRCNN_Tensorflow", "size_bytes": 41661, "license": "Apache-2.0 per repository LICENSE", "actual_run": true},
+    {"name": "scikit-image", "purpose": "SSIM verification of AI output vs F′ baseline", "actual_run": true}
+  ],
+  "researched_not_installed_not_run": [
+    {"name": "Unreal Engine", "vendor": "Epic Games", "why_not_run": "not installed; requires Epic account/EULA and a large GPU-oriented setup; no user authorization for account/licensing actions", "evidence_type": "official documentation only"},
+    {"name": "D5 Render", "vendor": "D5", "why_not_run": "not installed; official system requirements page lists Windows 10 v1809+ and macOS; ray-tracing hardware expected; no account/licence action attempted", "evidence_type": "official documentation only"},
+    {"name": "Twinmotion", "vendor": "Epic Games", "why_not_run": "not installed; Epic account; licence changed to free under $1M revenue and $445/seat/year above (vendor page) — eligibility not confirmed", "evidence_type": "official documentation only"},
+    {"name": "V-Ray for Blender", "vendor": "Chaos", "why_not_run": "not installed; commercial subscription; no eligibility/account/license purchase", "evidence_type": "vendor documentation only"},
+    {"name": "Corona Renderer", "vendor": "Chaos / Maxon", "why_not_run": "not installed; subscription product; did not test Blender compatibility; no account/license action", "evidence_type": "vendor documentation only"},
+    {"name": "Adobe Photoshop CC 2018", "vendor": "Adobe", "why_not_run": "folder exists but no executable/.app inside; AppleScript to app failed", "evidence_type": "actual local probe failed"}
+  ],
+  "paid_calls": false,
+  "production_changes": false,
+  "external_sources": [
+    "https://luxcorerender.org/download/",
+    "https://github.com/LuxCoreRender/BlendLuxCore/releases/tag/v2.10.2",
+    "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan",
+    "https://github.com/Saafke/FSRCNN_Tensorflow",
+    "https://www.d5render.com/specs",
+    "https://www.unrealengine.com/eula",
+    "https://www.twinmotion.com/license",
+    "https://www.chaos.com/v-ray-for-blender",
+    "https://www.maxon.net/en/article/best-architectural-rendering-software"
+  ]
+}
