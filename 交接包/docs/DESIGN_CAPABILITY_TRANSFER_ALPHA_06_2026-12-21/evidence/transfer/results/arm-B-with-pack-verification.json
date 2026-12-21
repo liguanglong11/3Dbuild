@@ -1,0 +1,108 @@
+{
+  "schema": "maibuild/alpha06/transfer-verification/1",
+  "date": "2026-12-21",
+  "brief": "MIST & LARDER — home-fragrance flagship store with a blending workshop (SYNTHETIC STUDY PROJECT, no real client)",
+  "checks": [
+    {
+      "id": "T-01",
+      "name": "Zones lie inside the shell",
+      "status": "PASS",
+      "detail": "shell 20.0x13.0"
+    },
+    {
+      "id": "T-02",
+      "name": "Floor fully tiled",
+      "status": "PASS",
+      "detail": "sum 260.00 vs 260.00"
+    },
+    {
+      "id": "T-03",
+      "name": "No overlapping zones",
+      "status": "PASS",
+      "detail": "overlaps []"
+    },
+    {
+      "id": "T-04",
+      "name": "Program areas within the brief",
+      "status": "PASS",
+      "detail": "entry_greeting 12.0 (brief 8-14) OK; gallery 80.0 (brief 70-95) OK; discovery_bar 24.0 (brief 18-26) OK; workshop 32.0 (brief 24-32) OK; consultation 12.0 (brief 8-12) OK; stockroom 27.0 (brief 22-30) OK; staff 18.0 (brief 12-18) OK; accessible_wc 6.0 (brief 4-6) OK"
+    },
+    {
+      "id": "T-05",
+      "name": "Every required space is present",
+      "status": "PASS",
+      "detail": "missing []"
+    },
+    {
+      "id": "T-06",
+      "name": "No zone boundary on a column",
+      "status": "PASS",
+      "detail": "4 column positions checked"
+    },
+    {
+      "id": "T-07",
+      "name": "Openings sit on a shared zone edge",
+      "status": "PASS",
+      "detail": "16 openings checked"
+    },
+    {
+      "id": "T-08",
+      "name": "No opening narrower than 0.90 m",
+      "status": "PASS",
+      "detail": "min 1.00 m"
+    },
+    {
+      "id": "T-09",
+      "name": "Customer zones reachable without passing staff/goods zones",
+      "status": "PASS",
+      "detail": "entrance zone entry; 6 customer zones reachable"
+    },
+    {
+      "id": "T-10",
+      "name": "Staff/goods zones reachable without passing customer zones",
+      "status": "PASS",
+      "detail": "service door zone service_lobby; 2 back-of-house zones reachable"
+    },
+    {
+      "id": "T-11",
+      "name": "Capacity matches the brief",
+      "status": "PASS",
+      "detail": "discovery 8 (8), workshop 8 (8)"
+    },
+    {
+      "id": "T-12",
+      "name": "Accessible WC can hold a 1.5 m turning circle",
+      "status": "PASS",
+      "detail": "checked from the accessible_wc zone dimensions"
+    },
+    {
+      "id": "T-13",
+      "name": "Two egress routes declared",
+      "status": "PASS",
+      "detail": "2 egress routes"
+    },
+    {
+      "id": "T-14",
+      "name": "Five route families declared",
+      "status": "PASS",
+      "detail": "['accessible', 'customer', 'egress', 'goods', 'staff']"
+    },
+    {
+      "id": "T-15",
+      "name": "Risks and reasoning recorded",
+      "status": "PASS",
+      "detail": "6 risks, 10 reasoning entries"
+    },
+    {
+      "id": "T-16",
+      "name": "Licensed review items",
+      "status": "NOT_VERIFIED",
+      "detail": "structure, fire, accessibility, MEP, acoustics, energy and cost are not checked by this tool"
+    }
+  ],
+  "summary": {
+    "PASS": 15,
+    "FAIL": 0,
+    "NOT_VERIFIED": 1
+  }
+}

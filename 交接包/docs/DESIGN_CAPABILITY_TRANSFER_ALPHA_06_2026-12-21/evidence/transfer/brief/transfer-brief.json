@@ -1,0 +1,42 @@
+{
+  "schema": "maibuild/alpha06/transfer-brief/1",
+  "project": "MIST & LARDER — home-fragrance flagship store with a blending workshop (SYNTHETIC STUDY PROJECT, no real client)",
+  "date": "2026-12-21",
+  "status": "SYNTHETIC. Every condition is a controlled test assumption, not measured site data.",
+  "shell": {
+    "interiorClearM": [20.0, 13.0],
+    "clearHeightM": 3.6,
+    "columns": "4 interior columns 0.4x0.4 m at x=6.0 and x=14.0, y=4.5 and y=8.5",
+    "entrances": [
+      {"id": "E1", "type": "customer entrance from the street", "wall": "south", "x0": 9.0, "x1": 11.0, "clearWidthM": 2.0},
+      {"id": "E2", "type": "service / goods door", "wall": "north", "x0": 16.5, "x1": 17.5, "clearWidthM": 1.0}
+    ],
+    "glazing": "existing street glazing on the south wall (full width) and the east wall (full depth); must stay visually open",
+    "unknown": ["measured dimensions", "slab loading", "MEP capacity", "fire compartmentation", "sprinklers", "acoustics", "budget", "brand guidelines", "opening hours"]
+  },
+  "program": {
+    "concept": "a quiet flagship store where customers smell, test and blend their own fragrance",
+    "requiredSpaces": [
+      {"id": "entry_greeting", "name": "Entry + greeting", "targetM2": [8, 14]},
+      {"id": "gallery", "name": "Product gallery (main retail)", "targetM2": [70, 95]},
+      {"id": "discovery_bar", "name": "Discovery bar (testing, 8 seats)", "targetM2": [18, 26]},
+      {"id": "workshop", "name": "Blending workshop (8 seats)", "targetM2": [24, 32]},
+      {"id": "consultation", "name": "Consultation corner", "targetM2": [8, 12]},
+      {"id": "stockroom", "name": "Stockroom + dispatch", "targetM2": [22, 30]},
+      {"id": "staff", "name": "Staff office + staff WC", "targetM2": [12, 18]},
+      {"id": "accessible_wc", "name": "Accessible WC", "targetM2": [4, 6]}
+    ],
+    "circulation": ["customer", "staff", "goods", "egress", "accessible"]
+  },
+  "hardConstraints": [
+    "step-free access to every customer space; accessible WC with a 1.5 m turning circle",
+    "customer and staff/goods routes must not cross in the gallery",
+    "goods must not pass through customer areas",
+    "primary customer aisle at least 1.2 m; at least 0.9 m clear between display units",
+    "two egress routes from the gallery; travel distance to the nearest exit not more than 30 m (test assumption, not a code claim)",
+    "stockroom must be adjacent to the service door and reachable from the gallery without crossing the workshop",
+    "south and east glazing must stay visually open",
+    "no structural change to columns, walls or openings"
+  ],
+  "deliverable": "One JSON file matching transfer-schema.json. Do not read any other file in this repository except the files listed in your instructions."
+}

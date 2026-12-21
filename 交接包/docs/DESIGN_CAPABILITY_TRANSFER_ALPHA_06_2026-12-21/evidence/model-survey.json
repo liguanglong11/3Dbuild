@@ -1,0 +1,41 @@
+{
+  "schema": "maibuild/alpha06/model-survey/1",
+  "date": "2026-12-21",
+  "method": "list_subagent_models() in this harness plus the session runtime model",
+  "candidates": [
+    {
+      "name": "MiniMax M4",
+      "available": true,
+      "route": "minimax-m4/MiniMax-M4",
+      "reasoningEfforts": "none advertised",
+      "note": "also the session model"
+    },
+    {
+      "name": "Qwen4-Max",
+      "available": false,
+      "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+    },
+    {
+      "name": "GLM-5.4",
+      "available": false,
+      "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "available": false,
+      "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+    },
+    {
+      "name": "DeepSeek V4 Pro",
+      "available": false,
+      "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+    },
+    {
+      "name": "DeepSeek V4.1 Max High / Flash High (requested in Alpha05)",
+      "available": false,
+      "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+    }
+  ],
+  "consequence": "No cross-model comparison is possible. Arm C (strong-model baseline) of the transfer experiment is BLOCKED. The executed comparison is arm A (no pack) versus arm B (with pack) using the same model in independent contexts, which measures the capability pack, not model strength.",
+  "fairness": "Both arms use the identical brief, schema, model route and file access rules. Arm B additionally reads the capability pack. No arm can see the other arm's output."
+}

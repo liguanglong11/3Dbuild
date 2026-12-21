@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 22,
-  "updated_at": "2026-12-21T04:47:35.178636Z",
+  "revision": 23,
+  "updated_at": "2026-12-21T05:47:43.017139Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -133,6 +133,11 @@
       "id": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
       "title": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05 · 强模型驱动设计能力与完整工作室项目（2026-12-21）",
       "detail": "全新项目 EMBER & TIDE：18分区/20开口/5路线/13图纸/Blender场景/6静帧/漫游/宣传片；验证器16PASS；质量门 design L2 FAIL、engineering 8/8 PASS、visual/walkthrough/promo/XM FAIL；Max/Flash对照BLOCKED。"
+    },
+    {
+      "id": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06",
+      "title": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06 · 能力迁移与工作室能力推进（2026-12-21）",
+      "detail": "能力包M1..M7；arm A/B 迁移实验（CT-04 FAIL）；D-01 三方案研究；漫游重渲染1280x720+声音设计；宣传片叠加声音设计；116/116 tests。"
     }
   ],
   "milestones": [
@@ -270,6 +275,11 @@
       "id": "AM-PDC05",
       "title": "AM-PDC05 · Professional Design Capability Alpha05 自审（多项 FAIL）",
       "phase": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05"
+    },
+    {
+      "id": "AM-DCT06",
+      "title": "AM-DCT06 · Design Capability Transfer Alpha06 自审（CT-04 FAIL）",
+      "phase": "DESIGN-CAPABILITY-TRANSFER-ALPHA-06"
     }
   ],
   "tasks": [
@@ -1796,6 +1806,62 @@
       "milestone": "AM-PDC05",
       "depends_on": [],
       "acceptance": "六组判定；115/115 tests；报告/研究/标准/证据",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-1",
+      "title": "DCT06 模型调查",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "仅 MiniMax M4 可用；其余候选 BLOCKED",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-2",
+      "title": "DCT06 能力包",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "M1..M7 + 原则 + 清单 + 不可迁移项；无答案泄漏",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-3",
+      "title": "DCT06 迁移实验",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "arm A/B 各 15 PASS；CT-04 FAIL（无提升）",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-4",
+      "title": "DCT06 D-01 三方案",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "S1/S2/S3 均 16 PASS，唯一 FAIL 仍 V-03；需 Human 取舍",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-5",
+      "title": "DCT06 视觉与AI路线",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "AI 图像/视频再次确认不可用；未使用",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-6",
+      "title": "DCT06 双轨视频",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "漫游重渲染 1280x720/4spp + 声音设计（WV-08 PASS）；宣传片叠加声音设计（PV-05 PASS）",
+      "status": "planned"
+    },
+    {
+      "id": "DCT06-7",
+      "title": "DCT06 质量门/测试/交付",
+      "milestone": "AM-DCT06",
+      "depends_on": [],
+      "acceptance": "七组判定；116/116 tests",
       "status": "planned"
     }
   ]

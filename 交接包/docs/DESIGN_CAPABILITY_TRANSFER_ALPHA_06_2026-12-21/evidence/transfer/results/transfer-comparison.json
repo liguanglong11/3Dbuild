@@ -1,0 +1,122 @@
+{
+  "schema": "maibuild/alpha06/transfer-comparison/1",
+  "date": "2026-12-21",
+  "experiment": "Design Capability Transfer, arms A (no pack) and B (with pack); arm C (strong-model baseline) BLOCKED because no stronger model is available",
+  "arms": {
+    "arm-A-no-pack": {
+      "condition": "no capability pack",
+      "conceptTitle": "Mist & Larder — the scent pantry",
+      "conceptStatement": "A 2.4 m mist aisle runs from the street door to a scent wall at the back, flanked by two gallery bays. The workshop and its WC lobby close the west side, the discovery bar and the consultation corner line the street glazing, and the larder — stockroom, staff office, accessible WC — fills the north band.",
+      "whyItFits": "All back-of-house sits on the north wall beside the service door, so goods never cross customer space. The south and east glazing stay visually open: only a 0.9 m back bar and a 2.0 m window walk stand against glass. Every customer space is step-free and within about 20 m of the street door.",
+      "zoneCount": 14,
+      "openingCount": 15,
+      "routeCount": 7,
+      "capacity": {
+        "discoverySeats": 8,
+        "workshopSeats": 8,
+        "arithmetic": "Discovery bar: 4.8 m counter / 0.60 m per seat = 8 seats. Workshop: 3.2 m table / 0.80 m per seat x 2 sides = 8 seats. Total 16 seats; both counters leave 0.9 m or more clear behind."
+      },
+      "riskCount": 6,
+      "risks": [
+        "Second egress to the service door E2 runs through the stockroom via a 1.0 m door; fire compartmentation and whether E2 counts as an exit are unknown. Needs a fire-strategy review; no compliance claimed.",
+        "Columns at (6.0, 8.5) and (14.0, 8.5) pinch two openings to 1.4 m; these are the narrowest points on the customer and accessible routes.",
+        "Staff replenishment uses the stockroom door onto the east cross aisle, so the last staff step shares about 3.7 m of customer circulation. The goods route itself never leaves the stockroom.",
+        "All areas come from the brief's synthetic shell. Measured dimensions, slab loading, MEP, sprinklers, acoustics, budget, brand guidelines and opening hours are unknown.",
+        "Gallery is 92.8 m2 against a 95 m2 cap and the discovery bar 25.7 m2 against 26 m2, so there is little slack if the targets tighten.",
+        "The mist aisle ends at a blank stockroom wall 10.1 m from the street door and needs a feature display, or it reads as a dead end."
+      ],
+      "reasoningEntries": 9,
+      "reasoningLog": [
+        "Grid: partitions sit on the column faces x=5.8 and x=14.2, so all four columns stand inside the two gallery bays, flush to walls, and no column stands in a door or an aisle.",
+        "Rejected alternative A: stockroom in the north-west and workshop in the middle east. Rejected because E2 is on the north wall at x=16.5-17.5, so a north-west stockroom would force goods through customer space.",
+        "Rejected alternative B: accessible WC on the entry axis at x 9.0-11.0. Rejected because it would split the staff office from the stockroom and push the staff route through the gallery.",
+        "Rejected alternative C: a 1.5 m staff corridor along the west wall. Rejected because it costs about 15 m2 and the staff link is already solved by the stockroom-to-office door.",
+        "Goods: E2 opens straight into the stockroom, so the goods route is a single zone and never enters customer space; replenishment uses one 1.0 m door onto the east cross aisle.",
+        "Glazing: only a 0.9 m back bar at the south glass and the 2.0 m window walk at the east glass stand in front of glazing; the stockroom is held 2.0 m back from the east wall.",
+        "Zones tile 20 x 13 = 260.0 m2 exactly; the 42.0 m2 left over is three circulation zones (west lobby, mist aisle, east cross aisle) that also carry the accessible and egress routes.",
+        "Column coordinates are read as column centres with a 0.4 x 0.4 m footprint. If they are faces instead, the partitions at x=5.8 and x=14.2 shift by 0.4 m and the two 1.4 m pinch points change.",
+        "E1 and E2 are on the exterior wall, not on a shared zone edge, so they are not listed as openings; E1 is reached from Z02 and E2 from Z14. The entry is open to the whole south band."
+      ],
+      "verifier": {
+        "PASS": 15,
+        "FAIL": 0,
+        "NOT_VERIFIED": 1
+      },
+      "failedChecks": [],
+      "programAreas": {
+        "gallery": 92.8,
+        "entry_greeting": 9.9,
+        "discovery_bar": 25.7,
+        "workshop": 27.8,
+        "circulation": 42.0,
+        "consultation": 9.5,
+        "accessible_wc": 5.8,
+        "staff": 17.4,
+        "stockroom": 29.0
+      }
+    },
+    "arm-B-with-pack": {
+      "condition": "with capability pack",
+      "conceptTitle": "The Larder Wall",
+      "conceptStatement": "A 3 m deep service wall along the north side holds the staff office, stockroom and service lobby. Customers enter on a central hall: the gallery fills the glazed east side, the discovery bar and workshop the west, a quiet lobby with the WC behind. The two worlds touch at one service threshold on the gallery's north wall: a pass and a service door side by side.",
+      "whyItFits": "The north wall is the only solid wall and holds the service door, so service sits there and the south and east glazing stay open. The hall (x 8..12) is the hinge between selling and making and ends at the stockroom wall for services. Programme 211 m2 plus 49 m2 circulation tiles the 260 m2 shell exactly, every room inside its brief range.",
+      "zoneCount": 12,
+      "openingCount": 16,
+      "routeCount": 8,
+      "capacity": {
+        "discoverySeats": 8,
+        "workshopSeats": 8,
+        "arithmetic": "Discovery bar: 4.8 m counter / 0.6 m = 8 seats; 0.95 m behind chairs and on the staff side. Workshop: 2.4 m table x 2 sides / 0.6 m = 8 seats; 1.0 m chair-back clearance. Gallery 8.0 m = 1.3 + 1.2 + 1.4 + 1.2 + 1.9 + 1.0. WC and entry each hold a 1.5 m circle."
+      },
+      "riskCount": 6,
+      "risks": [
+        "Service lobby is the only shared zone: the gallery's second egress crosses the goods-in route at E2 because the shell has only two doors. Rule: customers use it for egress only. Needs a fire-strategy review by a licensed engineer; no code compliance is claimed.",
+        "Stockroom is next to the service door's lobby, not to the door itself, and the workshop sits at its 32 m2 maximum. Both are decisions for the client to confirm; the alternative is E2 opening straight into the stockroom with egress through it.",
+        "Column (6.0, 8.5) stands in the quiet lobby with 1.3 m clear on each side across its 3 m depth (1.1 m to the north if the column coordinate is its corner, not its centre). Built-in joinery must keep this clear.",
+        "Staff office has no daylight or window in the brief's data (glazing only on south and east). Staff welfare and ventilation need review.",
+        "All dimensions, column positions and door widths are synthetic test assumptions. Slab loading, MEP capacity, sprinklers, acoustics, budget and brand guidelines are unknown and unverified.",
+        "Discovery bar is a cul-de-sac off the entry and the gallery's north cross-aisle is 1.0 m: both are at the tight end of the brief's clearances; check against the operator's service and trolley model."
+      ],
+      "reasoningEntries": 10,
+      "reasoningLog": [
+        "M2 feasibility: brief minima sum to 166 m2 against a 260 m2 shell, leaving 94 m2. The network needed is about 44 m2 (20 m primary aisle x 1.2 m, service lobby 7.5, WC lobby, two egress routes on the aisles). The brief fits. Chosen: programme 211 m2, circulation 49 m2.",
+        "Decision for client confirmation: E2 opens into a 7.5 m2 service lobby, not into the stockroom, so the gallery's second egress does not run through the goods store. The stockroom shares the lobby's west wall with a 1.5 m opening.",
+        "Rejected alternative: E2 directly inside the stockroom with the second egress through it. Rejected because customer egress would cross the goods route inside the store room; the lobby keeps that crossing to one small empty zone with a rule.",
+        "Rejected alternative: workshop as a central pavilion on the entry axis (x 8..12, y 3..10). Rejected because the gallery would split into two rectangles and the columns at x=14 would stand on a zone boundary.",
+        "M3 graph search: from the entry with staff, stockroom and service lobby blocked, all nine customer zones are reached. From E2 with customer zones blocked, service lobby, stockroom and staff are reached. The families meet only at the pass and the service door on y=10.",
+        "M6 self-check of the first layout found: the hall zone missing (tiling 244 m2); the consultation reachable only through the bar and workshop; a customer route through a 1.0 m opening; a door forcing customers behind the bar; no goods pass; a column on the workshop door axis.",
+        "M6 fixes: hall added; west lobby and north hall merged into one quiet lobby with the WC moved east; bar made a cul-de-sac; pass added; workshop door and lobby opening shifted off the column axes; accessible route added; route widths restated including E2.",
+        "M6 re-run on the final file: tiling 260.0 m2, no overlaps, no boundary on a column, 16 openings all at least 1.0 m, customer and accessible routes at least 1.2 m, longest customer travel to the nearest exit 20.5 m (limit 30 m, test assumption).",
+        "M5: columns are assumed centred on the given grid points. (6.0, 4.5) is inside the workshop, (14.0, 4.5) and (14.0, 8.5) inside the gallery, (6.0, 8.5) inside the quiet lobby with 1.3 m clear each side across the short axis.",
+        "M7: synthetic study, no measured site data. No claim of code, structural, fire, accessibility, MEP, acoustic or cost compliance; these need licensed professionals. Step-free access assumes one level floor and level thresholds, which is unverified."
+      ],
+      "verifier": {
+        "PASS": 15,
+        "FAIL": 0,
+        "NOT_VERIFIED": 1
+      },
+      "failedChecks": [],
+      "programAreas": {
+        "gallery": 80,
+        "entry_greeting": 12,
+        "discovery_bar": 24,
+        "workshop": 32,
+        "circulation": 49.0,
+        "consultation": 12,
+        "accessible_wc": 6,
+        "staff": 18,
+        "stockroom": 27
+      }
+    }
+  },
+  "comparison": {
+    "verifierOutcome": "Both arms pass all 15 executable checks and the 16th is NOT_VERIFIED by design. The capability pack produced NO measurable improvement on this brief.",
+    "structuralDifferences": {
+      "zones": "A 14 zones vs B 12 zones",
+      "openings": "A 15 vs B 16",
+      "routes": "A 7 vs B 8"
+    },
+    "qualitativeNote": "Both arms independently satisfied tiling, program ranges, column discipline, opening placement, route separation and capacity. The pack did not change the outcome on this task, which was within the model's unaided competence.",
+    "honestReading": "This is a negative result for CT-04. Possible causes: the brief is solvable without the pack, the verifier is too coarse to detect design quality, or the pack's methods are already implicit in the model's behaviour. The experiment cannot distinguish between these without a harder brief and a stronger model baseline."
+  }
+}

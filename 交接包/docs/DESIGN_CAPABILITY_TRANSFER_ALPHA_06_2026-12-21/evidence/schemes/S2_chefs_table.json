@@ -1,0 +1,950 @@
+{
+  "schema": "maibuild/alpha06/scheme/1",
+  "date": "2026-12-21",
+  "project": "EMBER & TIDE (synthetic study)",
+  "scheme": "S2_chefs_table",
+  "title": "Chef's table on the pass line",
+  "strategy": "Replace the closed private room with a 12-seat chef's table on the pass line; the freed room becomes dining.",
+  "trade": "Dining reaches the brief range, but the private dining product changes from a closed room to an open chef's table; acoustic privacy is lost. Needs an operator decision.",
+  "shell": {
+    "L": 28.0,
+    "D": 15.0,
+    "H": 4.2,
+    "columns": [
+      [
+        7,
+        5
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        21,
+        10
+      ]
+    ],
+    "colSize": 0.5,
+    "shaft": [
+      0,
+      0,
+      1.5,
+      1.5
+    ],
+    "E1": {
+      "wall": "north",
+      "x0": 6.0,
+      "x1": 8.0,
+      "clear": 2.0
+    },
+    "E2": {
+      "wall": "south",
+      "x0": 24.0,
+      "x1": 25.2,
+      "clear": 1.2
+    },
+    "eastGlazing": {
+      "x": 28.0,
+      "y0": 0,
+      "y1": 15,
+      "mullion": 2.5
+    }
+  },
+  "concept": {
+    "title": "Chef's table on the pass line",
+    "statement": "Replace the closed private room with a 12-seat chef's table on the pass line; the freed room becomes dining.",
+    "whyItFits": "Dining reaches the brief range, but the private dining product changes from a closed room to an open chef's table; acoustic privacy is lost. Needs an operator decision.",
+    "experienceSequence": []
+  },
+  "zones": {
+    "shaft_existing": {
+      "name": "Existing service shaft",
+      "rect": [
+        0,
+        0,
+        1.5,
+        1.5
+      ],
+      "program": "obstacle",
+      "kind": "obstacle"
+    },
+    "boh_plant": {
+      "name": "Plant room",
+      "rect": [
+        0,
+        1.5,
+        1.5,
+        5.3
+      ],
+      "program": "assumption",
+      "kind": "boh"
+    },
+    "staff": {
+      "name": "Staff area",
+      "rect": [
+        1.5,
+        0,
+        5.6,
+        5.3
+      ],
+      "program": "staff",
+      "kind": "boh"
+    },
+    "back_kitchen": {
+      "name": "Back kitchen",
+      "rect": [
+        5.6,
+        0,
+        14.6,
+        5.3
+      ],
+      "program": "back_kitchen",
+      "kind": "boh"
+    },
+    "storage": {
+      "name": "Storage",
+      "rect": [
+        14.6,
+        0,
+        18.2,
+        5.3
+      ],
+      "program": "storage",
+      "kind": "boh"
+    },
+    "dishwash": {
+      "name": "Dish wash",
+      "rect": [
+        18.2,
+        0,
+        20.7,
+        5.3
+      ],
+      "program": "dishwash",
+      "kind": "boh"
+    },
+    "goods_in": {
+      "name": "Goods in",
+      "rect": [
+        20.7,
+        0,
+        25.6,
+        5.3
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "waste_yard": {
+      "name": "Waste yard",
+      "rect": [
+        25.6,
+        0,
+        28,
+        5.3
+      ],
+      "program": "assumption",
+      "kind": "boh"
+    },
+    "restrooms": {
+      "name": "Guest restrooms",
+      "rect": [
+        0,
+        5.3,
+        5.0,
+        9.75
+      ],
+      "program": "restrooms",
+      "kind": "guest"
+    },
+    "service_corridor": {
+      "name": "Service corridor",
+      "rect": [
+        5.0,
+        5.3,
+        16.8,
+        6.5
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "show_kitchen": {
+      "name": "Show kitchen / pass",
+      "rect": [
+        5.0,
+        6.5,
+        16.8,
+        8.55
+      ],
+      "program": "show_kitchen",
+      "kind": "boh"
+    },
+    "service_aisle": {
+      "name": "Service aisle",
+      "rect": [
+        5.0,
+        8.55,
+        16.8,
+        9.75
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "bar": {
+      "name": "Bar",
+      "rect": [
+        0,
+        9.75,
+        9.5,
+        12.4
+      ],
+      "program": "bar",
+      "kind": "guest"
+    },
+    "waiting_lounge": {
+      "name": "Waiting lounge",
+      "rect": [
+        0,
+        12.4,
+        4.8,
+        15.0
+      ],
+      "program": "waiting_lounge",
+      "kind": "guest"
+    },
+    "entry_host": {
+      "name": "Entry + host",
+      "rect": [
+        4.8,
+        12.4,
+        9.5,
+        15.0
+      ],
+      "program": "entry_host",
+      "kind": "guest"
+    },
+    "main_dining_b": {
+      "name": "Main dining north",
+      "rect": [
+        9.5,
+        9.75,
+        28.0,
+        15.0
+      ],
+      "program": "main_dining",
+      "kind": "guest"
+    },
+    "chef_table": {
+      "name": "Chef's table (12 seats) on the pass line",
+      "rect": [
+        16.8,
+        5.3,
+        22.0,
+        9.75
+      ],
+      "program": "private_dining",
+      "kind": "guest"
+    },
+    "main_dining_e": {
+      "name": "Main dining east (former private room)",
+      "rect": [
+        22.0,
+        5.3,
+        28.0,
+        9.75
+      ],
+      "program": "main_dining",
+      "kind": "guest"
+    }
+  },
+  "openings": [
+    {
+      "id": "O-E1",
+      "name": "E1",
+      "segment": [
+        6.0,
+        15.0,
+        8.0,
+        15.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "EXTERIOR",
+        "entry_host"
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": "O-E2",
+      "name": "E2",
+      "segment": [
+        24.0,
+        0.0,
+        25.2,
+        0.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "EXTERIOR",
+        "goods_in"
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": "O-01",
+      "name": "host-dining",
+      "segment": [
+        9.5,
+        12.4,
+        9.5,
+        15.0
+      ],
+      "clearM": 2.6,
+      "connects": [
+        "entry_host",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-02",
+      "name": "lounge-entry",
+      "segment": [
+        4.8,
+        12.4,
+        4.8,
+        15.0
+      ],
+      "clearM": 2.6,
+      "connects": [
+        "waiting_lounge",
+        "entry_host"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-03",
+      "name": "bar-entry",
+      "segment": [
+        4.8,
+        12.4,
+        9.5,
+        12.4
+      ],
+      "clearM": 4.7,
+      "connects": [
+        "bar",
+        "entry_host"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-04",
+      "name": "bar-dining",
+      "segment": [
+        9.5,
+        9.75,
+        9.5,
+        12.4
+      ],
+      "clearM": 2.65,
+      "connects": [
+        "bar",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-05",
+      "name": "wc-bar",
+      "segment": [
+        0,
+        9.75,
+        5.0,
+        9.75
+      ],
+      "clearM": 1.6,
+      "connects": [
+        "restrooms",
+        "bar"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-06",
+      "name": "diningA-diningB",
+      "segment": [
+        16.8,
+        9.75,
+        22.0,
+        9.75
+      ],
+      "clearM": 5.2,
+      "connects": [
+        "main_dining_a",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-08",
+      "name": "aisle-diningB",
+      "segment": [
+        9.5,
+        9.75,
+        16.8,
+        9.75
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "service_aisle",
+        "main_dining_b"
+      ],
+      "type": "opening"
+    },
+    {
+      "id": "O-10",
+      "name": "pass-aisle",
+      "segment": [
+        5.0,
+        8.55,
+        16.8,
+        8.55
+      ],
+      "clearM": 11.8,
+      "connects": [
+        "show_kitchen",
+        "service_aisle"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-11",
+      "name": "corridor-pass",
+      "segment": [
+        5.0,
+        6.5,
+        16.8,
+        6.5
+      ],
+      "clearM": 11.8,
+      "connects": [
+        "service_corridor",
+        "show_kitchen"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-12",
+      "name": "kitchen-corridor",
+      "segment": [
+        5.6,
+        5.3,
+        14.6,
+        5.3
+      ],
+      "clearM": 1.4,
+      "connects": [
+        "back_kitchen",
+        "service_corridor"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-14",
+      "name": "storage-kitchen",
+      "segment": [
+        14.6,
+        0,
+        14.6,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "storage",
+        "back_kitchen"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-15",
+      "name": "storage-dishwash",
+      "segment": [
+        18.2,
+        0,
+        18.2,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "storage",
+        "dishwash"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-16",
+      "name": "dishwash-goods",
+      "segment": [
+        20.7,
+        0,
+        20.7,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "dishwash",
+        "goods_in"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-17",
+      "name": "staff-kitchen",
+      "segment": [
+        5.6,
+        0,
+        5.6,
+        5.3
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "staff",
+        "back_kitchen"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-18",
+      "name": "waste-goods",
+      "segment": [
+        25.6,
+        0,
+        25.6,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "waste_yard",
+        "goods_in"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-19",
+      "name": "staff-plant",
+      "segment": [
+        1.5,
+        1.5,
+        1.5,
+        5.3
+      ],
+      "clearM": 0.9,
+      "connects": [
+        "staff",
+        "boh_plant"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-07b",
+      "name": "chef table to dining",
+      "segment": [
+        22.0,
+        5.3,
+        22.0,
+        9.75
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "chef_table",
+        "main_dining_e"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-09b",
+      "name": "aisle to chef table",
+      "segment": [
+        16.8,
+        8.55,
+        16.8,
+        9.75
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "service_aisle",
+        "chef_table"
+      ],
+      "type": "opening"
+    },
+    {
+      "id": "O-06b",
+      "name": "chef table to dining B",
+      "segment": [
+        16.8,
+        9.75,
+        22.0,
+        9.75
+      ],
+      "clearM": 5.2,
+      "connects": [
+        "chef_table",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-06c",
+      "name": "dining E to dining B",
+      "segment": [
+        22.0,
+        9.75,
+        28.0,
+        9.75
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "main_dining_e",
+        "main_dining_b"
+      ],
+      "type": "open"
+    }
+  ],
+  "routes": [
+    {
+      "type": "guest",
+      "zones": [
+        "entry_host",
+        "main_dining_b",
+        "main_dining_e",
+        "chef_table"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "guest_wc",
+      "zones": [
+        "entry_host",
+        "bar",
+        "restrooms"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "service",
+      "zones": [
+        "back_kitchen",
+        "service_corridor",
+        "show_kitchen",
+        "service_aisle",
+        "main_dining_b"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "service_east",
+      "zones": [
+        "service_aisle",
+        "chef_table"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "goods",
+      "zones": [
+        "goods_in",
+        "dishwash",
+        "storage",
+        "back_kitchen"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "egress_1",
+      "zones": [
+        "main_dining_b",
+        "entry_host"
+      ],
+      "clearM": 2.0
+    },
+    {
+      "type": "egress_2",
+      "zones": [
+        "main_dining_b",
+        "service_aisle",
+        "service_corridor",
+        "back_kitchen",
+        "storage",
+        "dishwash",
+        "goods_in"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "accessible",
+      "zones": [
+        "entry_host",
+        "main_dining_b",
+        "bar",
+        "restrooms"
+      ],
+      "clearM": 1.2
+    }
+  ],
+  "seating": {
+    "main_dining_b": {
+      "tables": [
+        [
+          11.0,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          13.5,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          16.0,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          18.5,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          11.0,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          13.5,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          16.0,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          18.5,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          21.5,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          24.0,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          26.3,
+          11.45,
+          2,
+          "two"
+        ],
+        [
+          21.5,
+          13.35,
+          4,
+          "square"
+        ],
+        [
+          24.0,
+          13.35,
+          4,
+          "square"
+        ],
+        [
+          26.3,
+          13.35,
+          2,
+          "two"
+        ]
+      ]
+    },
+    "main_dining_a": {
+      "tables": [],
+      "note": "replaced by main_dining_e in this scheme"
+    },
+    "main_dining_e": {
+      "tables": [
+        [
+          23.6,
+          6.6,
+          4,
+          "square"
+        ],
+        [
+          25.8,
+          6.6,
+          4,
+          "square"
+        ],
+        [
+          24.7,
+          8.5,
+          4,
+          "square"
+        ]
+      ]
+    },
+    "chef_table": {
+      "tables": [
+        [
+          19.4,
+          7.45,
+          12,
+          "long"
+        ]
+      ]
+    },
+    "bar": {
+      "tables": [
+        [
+          0.9,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          1.65,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          2.4,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          3.15,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          3.9,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          4.65,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          5.4,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          6.15,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          6.9,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          7.65,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          8.4,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          9.15,
+          11.45,
+          1,
+          "stool"
+        ]
+      ]
+    }
+  },
+  "materials": [
+    {
+      "element": "floor_guest",
+      "material": "basalt",
+      "rationale": "durable",
+      "risk": "slip rating unverified"
+    }
+  ],
+  "lighting": [
+    {
+      "zone": "dining",
+      "strategy": "pendants",
+      "fixture": "pendant",
+      "targetLux": "180"
+    }
+  ],
+  "ffe": [
+    {
+      "item": "table",
+      "zone": "main_dining_b",
+      "sizeM": "0.9x0.9",
+      "quantity": 10
+    }
+  ],
+  "risks": [
+    "synthetic project",
+    "no licensed review",
+    "program conflict D-01"
+  ],
+  "decisions": [
+    {
+      "id": "D-01",
+      "title": "Program rebalancing",
+      "status": "PROPOSED — needs Human confirmation",
+      "detail": "Dining reaches the brief range, but the private dining product changes from a closed room to an open chef's table; acoustic privacy is lost. Needs an operator decision.",
+      "alternatives": [
+        "reduce covers",
+        "enlarge shell",
+        "accept a crossing"
+      ]
+    }
+  ]
+}

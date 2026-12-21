@@ -1,0 +1,70 @@
+{
+  "schema": "maibuild/alpha06/capability-pack/1",
+  "version": "1.0",
+  "date": "2026-12-21",
+  "purpose": "Executable design capability extracted from the Alpha05 strong-model work. It contains METHODS, RULES, CHECKS and FAILURE CASES. It deliberately contains no answer, no zone layout and no coordinates for any project.",
+  "howToUse": [
+    "Read the brief and the schema first.",
+    "Run M1..M7 in order. Do not skip the self-check in M6.",
+    "Write your output file EARLY with a minimal valid version, then refine once. Never hold the whole answer in your head until the end.",
+    "If a rule cannot be satisfied, do not silently break it: record it as a decision with alternatives."
+  ],
+  "M1_tiling": {
+    "rule": "Partition the shell into axis-aligned rectangles that exactly tile the floor. The sum of zone areas must equal the shell area. No two zones may overlap. Leftover area must be declared as circulation zones, not left unassigned.",
+    "why": "Unassigned area hides missing circulation; overlaps hide double-counted area.",
+    "check": "sum(zone areas) == shell area, and pairwise intersection area == 0"
+  },
+  "M2_program_feasibility": {
+    "rule": "Before designing, test whether the brief can fit. Compute: sum of the minimum area of every required space + fixed obstacles. Subtract from the shell area. Compare the remainder with the circulation network you will actually need (primary aisle length x 1.2 m, service corridor, WC lobby, two egress routes, turning circles). If the remainder is smaller than that network, the brief is over-constrained.",
+    "action": "Do not silently shrink areas. Record a decision: which requirement is relaxed, by how much, what the alternatives are, and that it needs client confirmation.",
+    "typical_trap": "Meeting every minimum area leaves no width for aisles, so the plan looks full but cannot be walked."
+  },
+  "M3_adjacency_and_routes": {
+    "rule": "Model openings as a graph. Customer zones must be reachable from the customer entrance without passing through staff or goods zones. Staff and goods zones must be reachable from the service door without passing through customer zones. The two families may meet only at a declared interface (for example a pass, a counter or a service door).",
+    "check": "breadth-first search over the opening graph with the other family blocked",
+    "why": "Most retail and restaurant failures are crossing flows, not missing rooms."
+  },
+  "M4_capacity_and_ergonomics": {
+    "rule": "State the numbers you used. Seat or capacity counts must be shown as arithmetic. Chair-back clearance at least 0.9 m. Primary customer aisle at least 1.2 m. At least 0.9 m clear between display units. Accessible WC and the entrance must each contain a 1.5 m turning circle. Every opening at least 0.9 m clear.",
+    "check": "recompute each number from the coordinates you wrote, not from memory"
+  },
+  "M5_column_discipline": {
+    "rule": "Never place a zone boundary on a column. Put the column inside a room, or leave at least the route width clear on one side of it measured across the short axis of a circulation zone.",
+    "failure_case": "A column on a zone boundary reduced the clear passage to -0.10 m in an earlier project and was only caught by the checker."
+  },
+  "M6_self_check_loop": {
+    "rule": "After the first layout, re-derive every check from the coordinates: tiling, overlap, column clearance, reachability for each route family, capacity arithmetic, clearances, opening widths, egress distance. List every failure. Fix them. Re-run. Record the defects you found and what you changed.",
+    "why": "The first layout of every project so far contained at least one real defect.",
+    "failure_cases": ["column on a boundary", "a room with no door", "routes sharing a zone without a rule", "aisle 1.00 m against a 1.20 m requirement", "areas below the brief minimum"]
+  },
+  "M7_boundary_honesty": {
+    "rule": "Label synthetic conditions, assumptions and unknowns. Never claim code compliance, structural adequacy, fire safety, accessibility compliance or cost. List what must be reviewed by licensed professionals.",
+    "why": "Design credibility comes from what is not claimed."
+  },
+  "design_principles": [
+    "Let the shell's proportions organise the plan: use its length, its column grid and its glazing instead of fighting them.",
+    "One strong organising idea is better than many small ones; it must be visible in the plan, the routes and the materials.",
+    "Separate the customer world from the service world, and let them touch at exactly one designed place.",
+    "Design the thresholds and openings; they are the design, not a later patch.",
+    "Every area number must be traceable to a rectangle you can point at."
+  ],
+  "quality_checklist": [
+    "floor fully tiled and non-overlapping",
+    "program feasibility tested and any deviation recorded as a decision",
+    "customer and staff/goods route families separated and verified by graph search",
+    "capacity arithmetic shown",
+    "clearances and opening widths stated and recomputed",
+    "columns not blocking circulation",
+    "two egress routes with a stated travel distance",
+    "glazing kept open",
+    "no structural change",
+    "risks and unknowns listed",
+    "reasoning log includes at least one rejected alternative"
+  ],
+  "not_transferable_by_this_pack": [
+    "licensed structural, fire, accessibility, MEP, acoustic, lighting and cost verification",
+    "measured site data",
+    "client and operator decisions",
+    "independent professional review"
+  ]
+}

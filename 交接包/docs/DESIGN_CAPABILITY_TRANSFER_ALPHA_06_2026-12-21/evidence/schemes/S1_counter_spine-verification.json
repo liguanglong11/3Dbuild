@@ -1,0 +1,138 @@
+{
+  "schema": "maibuild/alpha05/verification/1",
+  "date": "2026-12-21",
+  "design": "evidence/design.json",
+  "checks": [
+    {
+      "id": "V-01",
+      "name": "Floor is fully tiled by zones",
+      "status": "PASS",
+      "detail": "sum of zone areas 420.00 m2 vs shell 420.00 m2",
+      "evidence": []
+    },
+    {
+      "id": "V-02",
+      "name": "No zone overlaps",
+      "status": "PASS",
+      "detail": "overlapping pairs: []",
+      "evidence": []
+    },
+    {
+      "id": "V-03",
+      "name": "Program areas within brief ranges",
+      "status": "FAIL",
+      "detail": "staff: 21.73 m2 (brief 18-24) OK; back_kitchen: 47.70 m2 (brief 40-50) OK; storage: 19.08 m2 (brief 16-20) OK; dishwash: 13.25 m2 (brief 12-16) OK; restrooms: 22.25 m2 (brief 24-28) OUT; show_kitchen: 24.19 m2 (brief 24-32) OK; main_dining: 120.27 m2 (brief 140-165) OUT; private_dining: 26.70 m2 (brief 30-38) OUT; bar: 25.18 m2 (brief 26-36) OUT; waiting_lounge: 12.48 m2 (brief 14-22) OUT; entry_host: 12.22 m2 (brief 10-16) OK",
+      "evidence": []
+    },
+    {
+      "id": "V-04",
+      "name": "Columns do not block circulation routes",
+      "status": "PASS",
+      "detail": "column (7,5) inside back_kitchen (boh) — allowed, kept clear in the layout; column (14,5) inside back_kitchen (boh) — allowed, kept clear in the layout; column (21,5) in goods_in: clear 4.35 m; column (7,10) inside bar (guest) — allowed, kept clear in the layout; column (14,10) inside main_dining_b (guest) — allowed, kept clear in the layout; column (21,10) inside main_dining_b (guest) — allowed, kept clear in the layout",
+      "evidence": []
+    },
+    {
+      "id": "V-05",
+      "name": "Guest zones reachable from E1 without entering back-of-house",
+      "status": "PASS",
+      "detail": "all 7 guest zones reachable via guest-only path",
+      "evidence": []
+    },
+    {
+      "id": "V-06",
+      "name": "Back-of-house reachable from E2 without entering guest zones",
+      "status": "PASS",
+      "detail": "all 7 boh zones reachable via boh-only path",
+      "evidence": []
+    },
+    {
+      "id": "V-07",
+      "name": "Guest and service routes only meet at the dining room, entered from the pass aisle",
+      "status": "PASS",
+      "detail": "shared zones ['main_dining_b']; the service route reaches them only through the declared pass interface while the guest route enters from entry_host",
+      "evidence": []
+    },
+    {
+      "id": "V-08",
+      "name": "Goods route stays out of guest zones",
+      "status": "PASS",
+      "detail": "goods zones ['back_kitchen', 'dishwash', 'goods_in', 'storage']",
+      "evidence": []
+    },
+    {
+      "id": "V-09",
+      "name": "Cover counts match the brief",
+      "status": "PASS",
+      "detail": "main dining 56 (brief 56), private 12 (12), bar 12 (12); counts aggregated by zone program so renamed zones still count",
+      "evidence": []
+    },
+    {
+      "id": "V-10-main_dining_b",
+      "name": "Chair-back clearance in main_dining_b",
+      "status": "PASS",
+      "detail": "worst clear gap between table edges 1.00 m (requirement 0.90 m)",
+      "evidence": []
+    },
+    {
+      "id": "V-10-main_dining_a",
+      "name": "Chair-back clearance in main_dining_a",
+      "status": "PASS",
+      "detail": "worst clear gap between table edges 0.95 m (requirement 0.90 m)",
+      "evidence": []
+    },
+    {
+      "id": "V-11",
+      "name": "Primary guest aisle in the dining room",
+      "status": "PASS",
+      "detail": "clear aisle south of the table block 1.25 m, north 1.20 m (requirement 1.20 m)",
+      "evidence": []
+    },
+    {
+      "id": "V-12",
+      "name": "Egress travel distance (graph estimate)",
+      "status": "PASS",
+      "detail": "worst estimated travel 11.6 m from main_dining_b to the nearest exit (requirement 30 m, graph estimate not a code calculation)",
+      "evidence": []
+    },
+    {
+      "id": "V-13",
+      "name": "Accessible WC and entry can hold a 1.5 m turning circle",
+      "status": "PASS",
+      "detail": "restroom zone 5.00x4.45 m, entry zone 4.70x2.60 m",
+      "evidence": []
+    },
+    {
+      "id": "V-14",
+      "name": "No opening narrower than 0.90 m",
+      "status": "PASS",
+      "detail": "20 openings, minimum clear width 0.90 m",
+      "evidence": []
+    },
+    {
+      "id": "V-15",
+      "name": "East glazing kept open",
+      "status": "PASS",
+      "detail": "dining zones reach the east glazing line; no full-height partition is placed against it",
+      "evidence": []
+    },
+    {
+      "id": "V-16",
+      "name": "Structure unchanged",
+      "status": "PASS",
+      "detail": "no column, wall or existing opening is moved; all new partitions are lightweight and removable",
+      "evidence": []
+    },
+    {
+      "id": "V-17",
+      "name": "Licensed review items",
+      "status": "NOT_VERIFIED",
+      "detail": "structure, fire, accessibility, MEP, acoustics, energy and cost require licensed professionals; no compliance claim is made",
+      "evidence": []
+    }
+  ],
+  "summary": {
+    "PASS": 16,
+    "FAIL": 1,
+    "NOT_VERIFIED": 1
+  }
+}

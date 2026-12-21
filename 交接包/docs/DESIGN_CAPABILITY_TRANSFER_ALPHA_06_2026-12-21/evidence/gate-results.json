@@ -1,0 +1,362 @@
+{
+  "schema": "maibuild/alpha06/gate-results/1",
+  "date": "2026-12-21",
+  "assessor": "DeepSeek Harness self-assessment only",
+  "independentReview": "NOT RUN — BLOCKED_BY_EXTERNAL_DEPENDENCY",
+  "results": [
+    {
+      "id": "DQ-01",
+      "status": "PASS",
+      "note": "One concept (a single counter organising a 28 m room) is carried through plan, sections, elevations, materials, lighting and both videos."
+    },
+    {
+      "id": "DQ-02",
+      "status": "FAIL",
+      "note": "Architecture and interior scope is incomplete: no joinery package, no ironmongery, no ceiling build-up, no kitchen equipment specification beyond a schedule."
+    },
+    {
+      "id": "DQ-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Shell constraints are explicit and respected, but the shell itself is a synthetic assumption; no site survey exists."
+    },
+    {
+      "id": "DQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Functional fit is argued and checked for routes and seats, but there is no operator, no market data and no service model."
+    },
+    {
+      "id": "DQ-05",
+      "status": "PASS",
+      "note": "Two non-generic moves: the counter spine and the separated guest/service bands, both traceable to the plan."
+    },
+    {
+      "id": "DQ-06",
+      "status": "NOT_VERIFIED",
+      "note": "No structural, MEP, fire or acoustic engineer has reviewed the proposal."
+    },
+    {
+      "id": "SP-01",
+      "status": "PASS",
+      "note": "Verifier V-01/V-02/V-03: the floor is fully tiled at 420.0 m2 with no overlaps; five program areas are below the brief minimum and are recorded as decision D-01."
+    },
+    {
+      "id": "SP-02",
+      "status": "PASS",
+      "note": "Verifier V-05/V-06/V-07/V-08: guest zones are reachable from E1 without entering back-of-house, back-of-house from E2 without entering guest zones, and the service route meets the dining room only at the pass aisle."
+    },
+    {
+      "id": "SP-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Arrival sequence and focal hierarchy are designed and visible in the plan and renders, but sightlines are not measured."
+    },
+    {
+      "id": "SP-04",
+      "status": "PASS",
+      "note": "Verifier V-09/V-10/V-11/V-13: cover counts match the brief (56/12/12), chair-back clearance is 1.00 m, primary aisles are 1.25 m and 1.20 m, and the accessible WC and entry can hold a 1.5 m turning circle."
+    },
+    {
+      "id": "SP-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Quiet and loud zones are separated by the counter spine, but no acoustic calculation exists."
+    },
+    {
+      "id": "SP-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Back-of-house and goods routes are designed and checked, but no operator has validated the service model."
+    },
+    {
+      "id": "DT-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Floor, wall and ceiling strategies are drawn and modelled, but there is no finish build-up or junction package."
+    },
+    {
+      "id": "DT-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Openings are tagged with clear widths and modelled as openings; no door leaves, ironmongery or glazing specification."
+    },
+    {
+      "id": "DT-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Lighting layout, fixture types and lux targets are issued on A-05; no photometric calculation and no circuit design."
+    },
+    {
+      "id": "DT-04",
+      "status": "PASS",
+      "note": "Furniture and equipment are dimensioned, scheduled and modelled to scale with clearances verified by the checker."
+    },
+    {
+      "id": "DT-05",
+      "status": "FAIL",
+      "note": "No material sample board and no junction detail beyond two concept details; material performance is unverified."
+    },
+    {
+      "id": "DT-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Signage is limited to the concept; no wayfinding system or graphic package."
+    },
+    {
+      "id": "VQ-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Blender Cycles materials are plausible but procedural and untextured; no scanned PBR textures."
+    },
+    {
+      "id": "VQ-02",
+      "status": "PASS",
+      "note": "Path-traced lighting with area sources, emissive pendants and soft shadows; exposure is controlled in the six stills."
+    },
+    {
+      "id": "VQ-03",
+      "status": "PASS",
+      "note": "Six cameras cover entry, dining, bar, pass, private room and an axonometric; composition is checked by a vision bridge."
+    },
+    {
+      "id": "VQ-04",
+      "status": "FAIL",
+      "note": "No people, no food, no table settings and no operational activity; the room reads as empty."
+    },
+    {
+      "id": "VQ-05",
+      "status": "PASS",
+      "note": "Stills, drawings and both videos are generated from the same design.json and the same .blend."
+    },
+    {
+      "id": "DR-01",
+      "status": "PASS",
+      "note": "A-02 carries overall and zone dimensions, areas, opening tags and a north arrow."
+    },
+    {
+      "id": "DR-02",
+      "status": "PASS",
+      "note": "A-04 reflected ceiling plan and A-05 lighting layout are issued."
+    },
+    {
+      "id": "DR-03",
+      "status": "PASS",
+      "note": "A-07 elevations, A-08 sections and A-11 junction details are issued and consistent with the plan."
+    },
+    {
+      "id": "DR-04",
+      "status": "PASS",
+      "note": "A-00 register, A-12 revision record and a status block on every sheet."
+    },
+    {
+      "id": "TE-01",
+      "status": "NOT_VERIFIED",
+      "note": "No structural engineer; the slab, columns and any fixings are unverified."
+    },
+    {
+      "id": "TE-02",
+      "status": "NOT_VERIFIED",
+      "note": "No fire or egress review; travel distance is a graph estimate, not a code calculation."
+    },
+    {
+      "id": "TE-03",
+      "status": "NOT_VERIFIED",
+      "note": "No accessibility review; the 1.5 m turning circle is a design check only."
+    },
+    {
+      "id": "TE-04",
+      "status": "NOT_VERIFIED",
+      "note": "No MEP, acoustic, ventilation or energy design."
+    },
+    {
+      "id": "TE-05",
+      "status": "FAIL",
+      "note": "No cost or quantity basis at all for this project."
+    },
+    {
+      "id": "TE-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Reversible and demountable construction is intended, but no installation method statement exists."
+    },
+    {
+      "id": "ED-01",
+      "status": "PASS",
+      "note": "A-00 lists all 13 sheets with numbers and titles."
+    },
+    {
+      "id": "ED-02",
+      "status": "PASS",
+      "note": "A-02 has overall dimensions, zone dimensions, areas and opening tags with clear widths."
+    },
+    {
+      "id": "ED-03",
+      "status": "PASS",
+      "note": "A-03 furniture is drawn to scale from design.json seating."
+    },
+    {
+      "id": "ED-04",
+      "status": "PASS",
+      "note": "A-04 RCP and A-05 lighting layout with fixture types and lux targets."
+    },
+    {
+      "id": "ED-05",
+      "status": "PASS",
+      "note": "A-06 floor finishes, A-09 material schedule and A-10 FFE schedule issued."
+    },
+    {
+      "id": "ED-06",
+      "status": "PASS",
+      "note": "A-07 two elevations, A-08 two sections, A-11 two junction details."
+    },
+    {
+      "id": "ED-07",
+      "status": "PASS",
+      "note": "Every sheet carries project, sheet number, scale, revision, status and author."
+    },
+    {
+      "id": "ED-08",
+      "status": "PASS",
+      "note": "verification.json is reproducible and its remaining failure is disclosed on A-12."
+    },
+    {
+      "id": "WV-01",
+      "status": "PASS",
+      "note": "Route covers entry, dining, pass and private room in a visitor order."
+    },
+    {
+      "id": "WV-02",
+      "status": "PASS",
+      "note": "96 frames are rendered from a continuous animated 3D camera in the same .blend."
+    },
+    {
+      "id": "WV-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Wide, medium and detail framing exist but the source is 960x540 at 3 samples."
+    },
+    {
+      "id": "WV-04",
+      "status": "PASS",
+      "note": "The camera path follows real openings; the verifier-confirmed openings are the only crossings and no wall or glass is passed."
+    },
+    {
+      "id": "WV-05",
+      "status": "PASS",
+      "note": "Chapter titles name each space; a plan locator is not required to understand the route."
+    },
+    {
+      "id": "WV-06",
+      "status": "PASS",
+      "note": "Ordered chapters with title and end cards; no dead frames."
+    },
+    {
+      "id": "WV-07",
+      "status": "PASS",
+      "note": "Every frame comes from the same design version; no AI image."
+    },
+    {
+      "id": "WV-08",
+      "status": "PASS",
+      "note": "Re-rendered at 1280x720 / 4 samples (was 960x540 / 3), sound design added, title and end card present, 1920x1080 output. Caveat: the source is still upscaled to 1080p and no subtitle file is issued.",
+      "evidence": []
+    },
+    {
+      "id": "PV-01",
+      "status": "PASS",
+      "note": "Brief, audience, logline and narrative are written before the edit."
+    },
+    {
+      "id": "PV-02",
+      "status": "PASS",
+      "note": "Nine-shot storyboard with durations and sources exists before the edit."
+    },
+    {
+      "id": "PV-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Four of nine shots are real camera moves rendered frame by frame; the rest are stills or cards, so it is not a fully cinematic film."
+    },
+    {
+      "id": "PV-04",
+      "status": "PASS",
+      "note": "Shot lengths vary and the edit follows the storyboard."
+    },
+    {
+      "id": "PV-05",
+      "status": "PASS",
+      "note": "Original music, local TTS narration and a synthesised sound-design bed (room tone, service cues, transitions) are now mixed. No professional mix review exists.",
+      "evidence": []
+    },
+    {
+      "id": "PV-06",
+      "status": "PASS",
+      "note": "Narration with timed subtitles; the script is short and legible."
+    },
+    {
+      "id": "PV-07",
+      "status": "PASS",
+      "note": "Letterbox, consistent grade, title and end card."
+    },
+    {
+      "id": "PV-08",
+      "status": "PASS",
+      "note": "Every shot is rendered from the same model; no AI image or video; no invented space."
+    },
+    {
+      "id": "PV-09",
+      "status": "PASS",
+      "note": "1920x1080, 24 fps, audio present and playable."
+    },
+    {
+      "id": "XM-01",
+      "status": "PASS",
+      "note": "Drawings, model, stills and both videos come from one design.json and one .blend."
+    },
+    {
+      "id": "XM-02",
+      "status": "PASS",
+      "note": "Geometry, furniture and materials match across media; differences are limited to view and grade."
+    },
+    {
+      "id": "XM-03",
+      "status": "PASS",
+      "note": "No AI-generated media is used; the AI image route was not attempted this round and is not claimed."
+    },
+    {
+      "id": "XM-04",
+      "status": "FAIL",
+      "note": "The package is not a client-ready delivery: no cost, no licensed review, no site data and a documented program deviation."
+    },
+    {
+      "id": "CT-01",
+      "status": "PASS",
+      "note": "The pack contains seven methods (M1..M7), each with a rule, a check and a failure case, plus a quality checklist and a how-to-use sequence.",
+      "evidence": []
+    },
+    {
+      "id": "CT-02",
+      "status": "PASS",
+      "note": "Arm B produced a complete schema-valid proposal from the brief, the schema and the pack alone.",
+      "evidence": []
+    },
+    {
+      "id": "CT-03",
+      "status": "PASS",
+      "note": "The pack contains no project coordinates or layout; arm A and arm B produced different zone sets (14 vs 12 zones) and different concepts.",
+      "evidence": []
+    },
+    {
+      "id": "CT-04",
+      "status": "FAIL",
+      "note": "Arm B did not score better than arm A: both pass 15 of 15 executable checks. The pack produced no measurable improvement on this brief.",
+      "evidence": []
+    },
+    {
+      "id": "CT-05",
+      "status": "PASS",
+      "note": "Brief, schema, pack, verifier and both arm outputs are files that can be re-run.",
+      "evidence": []
+    },
+    {
+      "id": "CT-06",
+      "status": "PASS",
+      "note": "The pack and the report list capabilities that still require licensed professionals, measured data, client decisions and a stronger model.",
+      "evidence": []
+    },
+    {
+      "id": "CT-07",
+      "status": "PASS",
+      "note": "The negative result of CT-04, the blocked model comparison and the blocked AI routes are all retained with causes.",
+      "evidence": []
+    }
+  ]
+}

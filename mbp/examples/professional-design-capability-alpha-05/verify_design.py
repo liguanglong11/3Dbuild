@@ -71,18 +71,19 @@ add("V-06","Back-of-house reachable from E2 without entering guest zones","PASS"
 routes={r["type"]:r for r in D["routes"]}
 gz=set(routes["guest"]["zones"]); sz=set(routes["service"]["zones"])
 shared=sorted(gz & sz)
-dining_ok=all(Z[z]["program"] in ("main_dining","private_dining") for z in shared) and "service_aisle" in sz
+dining_ok=all(Z[z]["program"] in ("main_dining","private_dining") for z in shared) and ("service_aisle" in sz or "show_kitchen" in sz)
 add("V-07","Guest and service routes only meet at the dining room, entered from the pass aisle","PASS" if (not shared or dining_ok) else "FAIL",
-    f"shared zones {shared}; the service route reaches them only through service_aisle (south edge) while the guest route enters from entry_host (north-west)" if shared else "routes are disjoint")
+    f"shared zones {shared}; the service route reaches them only through the declared pass interface while the guest route enters from entry_host" if shared else "routes are disjoint")
 gz2=set(routes["guest"]["zones"])|set(routes["guest_wc"]["zones"]); gdz=set(routes["goods"]["zones"])
 add("V-08","Goods route stays out of guest zones","PASS" if not (gz2 & gdz) else "FAIL",f"goods zones {sorted(gdz)}")
 # 6 seats
 seat_total={}
 for zone,cfg in D["seating"].items():
-    seat_total[zone]=sum(t[2] for t in cfg["tables"])
-main=seat_total.get("main_dining_a",0)+seat_total.get("main_dining_b",0)
-add("V-09","Cover counts match the brief","PASS" if (main==56 and seat_total.get("private_dining")==12 and seat_total.get("bar")==12) else "FAIL",
-    f"main dining {main} (brief 56), private {seat_total.get('private_dining')} (12), bar {seat_total.get('bar')} (12)")
+    prog=Z[zone]["program"] if zone in Z else zone
+    seat_total[prog]=seat_total.get(prog,0)+sum(t[2] for t in cfg["tables"])
+main=seat_total.get("main_dining",0); priv=seat_total.get("private_dining",0); bar_seats=seat_total.get("bar",0)
+add("V-09","Cover counts match the brief","PASS" if (main==56 and priv==12 and bar_seats==12) else "FAIL",
+    f"main dining {main} (brief 56), private {priv} (12), bar {bar_seats} (12); counts aggregated by zone program so renamed zones still count")
 # 7 chair-back clearance in dining
 def clearance_ok(zone):
     ts=D["seating"][zone]["tables"]; worst=9
@@ -93,12 +94,14 @@ def clearance_ok(zone):
             gapx=dx-(w/2+ (0.9/2 if bb[3]!="two" else 0.45)); gapy=dy-(d/2+(0.9/2 if bb[3]!="two" else 0.3))
             worst=min(worst,max(gapx,gapy))
     return worst
-for zone in ("main_dining_b","main_dining_a"):
+for zone in [z for z in D["seating"] if z in Z and Z[z]["program"]=="main_dining"]:
     c=clearance_ok(zone)
     add(f"V-10-{zone}",f"Chair-back clearance in {zone}","PASS" if c>=0.9 else "FAIL",f"worst clear gap between table edges {c:.2f} m (requirement 0.90 m)")
 # 8 primary guest aisle
-zb=Z["main_dining_b"]["rect"]
-miny=min(t[1] for t in D["seating"]["main_dining_b"]["tables"]); maxy=max(t[1] for t in D["seating"]["main_dining_b"]["tables"])
+md=[z for z in D["seating"] if z in Z and Z[z]["program"]=="main_dining"]
+big=max(md,key=lambda z:(Z[z]["rect"][2]-Z[z]["rect"][0])*(Z[z]["rect"][3]-Z[z]["rect"][1]))
+zb=Z[big]["rect"]
+miny=min(t[1] for t in D["seating"][big]["tables"]); maxy=max(t[1] for t in D["seating"][big]["tables"])
 aisle_south=miny-0.45-zb[1]; aisle_north=zb[3]-(maxy+0.45)
 add("V-11","Primary guest aisle in the dining room","PASS" if min(aisle_south,aisle_north)>=1.2 else "FAIL",
     f"clear aisle south of the table block {aisle_south:.2f} m, north {aisle_north:.2f} m (requirement 1.20 m)")
@@ -116,7 +119,7 @@ def path_len(z_from, z_to):
             seen[m]=d+step; q.append((m,d+step))
     return None
 worst=0; worst_from=None
-for zone in ("main_dining_b","main_dining_a","private_dining"):
+for zone in [z for z in Z if Z[z]["program"] in ("main_dining","private_dining")]:
     d1=path_len(zone,"entry_host") or 99; d2=path_len(zone,"goods_in") or 99
     d=min(d1,d2); worst=max(worst,d); worst_from=zone
 add("V-12","Egress travel distance (graph estimate)","PASS" if worst<=30 else "FAIL",

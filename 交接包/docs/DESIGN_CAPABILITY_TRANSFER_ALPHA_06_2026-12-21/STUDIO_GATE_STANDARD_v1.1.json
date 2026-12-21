@@ -1,0 +1,185 @@
+{
+  "schema": "maibuild/alpha05/studio-standard/1.0",
+  "id": "MAIBUILD-STUDIO-GATE-v1.1",
+  "date": "2026-12-21",
+  "parents": [
+    "MAIBUILD-PDS-v1.0",
+    "MAIBUILD-PSP-STANDARD-v2.0"
+  ],
+  "note": "PDS v1.0 and PSP v2.0 criteria are inherited unchanged; ED-01..08 are added for this round's drawing set. Hard gates cannot be averaged. Alpha06 adds the capability-transfer group CT-01..CT-07.",
+  "assessmentGroups": {
+    "designL2": {
+      "criterionIds": [
+        "DQ-01",
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-05",
+        "DQ-06",
+        "SP-01",
+        "SP-02",
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "DT-05",
+        "DT-06",
+        "VQ-01",
+        "VQ-02",
+        "VQ-03",
+        "VQ-04",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05",
+        "TE-06"
+      ],
+      "hardGateIds": [
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-06",
+        "SP-01",
+        "SP-02",
+        "SP-04",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-04",
+        "VQ-01",
+        "VQ-02",
+        "VQ-05",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05"
+      ]
+    },
+    "engineeringDrawing": {
+      "criterionIds": [
+        "ED-01",
+        "ED-02",
+        "ED-03",
+        "ED-04",
+        "ED-05",
+        "ED-06",
+        "ED-07",
+        "ED-08"
+      ],
+      "hardGateIds": [
+        "ED-01",
+        "ED-02",
+        "ED-04",
+        "ED-05",
+        "ED-06",
+        "ED-07",
+        "ED-08"
+      ]
+    },
+    "visualQuality": {
+      "criterionIds": [
+        "VQ-01",
+        "VQ-02",
+        "VQ-03",
+        "VQ-04",
+        "VQ-05"
+      ],
+      "hardGateIds": [
+        "VQ-01",
+        "VQ-02",
+        "VQ-05"
+      ]
+    },
+    "walkthroughW2": {
+      "criterionIds": [
+        "WV-01",
+        "WV-02",
+        "WV-03",
+        "WV-04",
+        "WV-05",
+        "WV-06",
+        "WV-07",
+        "WV-08"
+      ],
+      "hardGateIds": [
+        "WV-01",
+        "WV-02",
+        "WV-04",
+        "WV-06",
+        "WV-07",
+        "WV-08"
+      ]
+    },
+    "promoP2": {
+      "criterionIds": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-06",
+        "PV-07",
+        "PV-08",
+        "PV-09"
+      ],
+      "hardGateIds": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05",
+        "PV-07",
+        "PV-08",
+        "PV-09"
+      ]
+    },
+    "crossMediaXM": {
+      "criterionIds": [
+        "XM-01",
+        "XM-02",
+        "XM-03",
+        "XM-04"
+      ],
+      "hardGateIds": [
+        "XM-01",
+        "XM-02",
+        "XM-03",
+        "XM-04"
+      ]
+    },
+    "capabilityTransfer": {
+      "criterionIds": [
+        "CT-01",
+        "CT-02",
+        "CT-03",
+        "CT-04",
+        "CT-05",
+        "CT-06",
+        "CT-07"
+      ],
+      "hardGateIds": [
+        "CT-01",
+        "CT-02",
+        "CT-03",
+        "CT-04",
+        "CT-05",
+        "CT-06",
+        "CT-07"
+      ]
+    }
+  },
+  "criteriaCount": 62
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "maibuild/alpha06/ai-visual-route/1",
+  "date": "2026-12-21",
+  "attempt": {
+    "tool": "edit_image",
+    "source": "Alpha05 Cycles still et-dining.png",
+    "prompt": "photoreal enhancement, keep geometry, camera and furniture",
+    "result": "ERROR: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation",
+    "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY"
+  },
+  "videoGeneration": {
+    "seedance25": "not available in this session; no video generation tool is configured",
+    "otherModels": "none reachable"
+  },
+  "usedInDeliverables": false,
+  "conclusion": "No AI image or video route could be executed or evaluated this round. No AI imagery is used in any deliverable. The comparison of AI versus 3D rendering remains unproven, not decided."
+}

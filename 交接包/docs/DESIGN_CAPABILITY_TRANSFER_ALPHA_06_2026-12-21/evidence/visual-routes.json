@@ -1,0 +1,35 @@
+{
+  "schema": "maibuild/alpha06/visual-routes/1",
+  "date": "2026-12-21",
+  "routes": [
+    {
+      "id": "R1",
+      "name": "Blender 4.5.10 Cycles CPU",
+      "status": "USED",
+      "evidence": [
+        "Alpha05 stills and scene reused",
+        "Alpha06 walkthrough re-rendered at 1280x720 4 samples"
+      ],
+      "limits": "procedural materials, no people or food, no scanned textures"
+    },
+    {
+      "id": "R2",
+      "name": "AI image enhancement with reference control",
+      "status": "BLOCKED",
+      "reason": "no provider credential"
+    },
+    {
+      "id": "R3",
+      "name": "AI reference-driven image and video generation",
+      "status": "BLOCKED",
+      "reason": "no provider credential; Seedance 2.5 not available"
+    },
+    {
+      "id": "R4",
+      "name": "Hybrid 3D geometry plus AI visual enhancement",
+      "status": "NOT ATTEMPTED",
+      "reason": "depends on R2/R3"
+    }
+  ],
+  "judgement": "Only R1 is executable in this session. No route is declared better than another on evidence."
+}

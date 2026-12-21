@@ -1,0 +1,147 @@
+{
+  "schema": "maibuild/alpha05/studio-gate-output/1.0",
+  "date": "2026-12-21",
+  "standardId": "MAIBUILD-STUDIO-GATE-v1.1",
+  "selfAssessmentOnly": true,
+  "weightsNotUsed": true,
+  "groups": {
+    "designL2": {
+      "criterionCount": 32,
+      "passCount": 13,
+      "nonPassCount": 19,
+      "counts": {
+        "PASS": 13,
+        "FAIL": 4,
+        "ASSUMPTION_BASED": 11,
+        "NOT_VERIFIED": 4
+      },
+      "hardGateFails": [
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "VQ-01",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "DQ-02",
+        "DQ-03",
+        "DQ-04",
+        "DQ-06",
+        "SP-03",
+        "SP-05",
+        "SP-06",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-05",
+        "DT-06",
+        "VQ-01",
+        "VQ-04",
+        "TE-01",
+        "TE-02",
+        "TE-03",
+        "TE-05",
+        "TE-06"
+      ]
+    },
+    "engineeringDrawing": {
+      "criterionCount": 8,
+      "passCount": 8,
+      "nonPassCount": 0,
+      "counts": {
+        "PASS": 8
+      },
+      "hardGateFails": [],
+      "achieved": true,
+      "nonPass": []
+    },
+    "visualQuality": {
+      "criterionCount": 5,
+      "passCount": 3,
+      "nonPassCount": 2,
+      "counts": {
+        "ASSUMPTION_BASED": 1,
+        "PASS": 3,
+        "FAIL": 1
+      },
+      "hardGateFails": [
+        "VQ-01"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "VQ-01",
+        "VQ-04"
+      ]
+    },
+    "walkthroughW2": {
+      "criterionCount": 8,
+      "passCount": 7,
+      "nonPassCount": 1,
+      "counts": {
+        "PASS": 7,
+        "ASSUMPTION_BASED": 1
+      },
+      "hardGateFails": [],
+      "achieved": false,
+      "nonPass": [
+        "WV-03"
+      ]
+    },
+    "promoP2": {
+      "criterionCount": 9,
+      "passCount": 8,
+      "nonPassCount": 1,
+      "counts": {
+        "PASS": 8,
+        "ASSUMPTION_BASED": 1
+      },
+      "hardGateFails": [
+        "PV-03"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "PV-03"
+      ]
+    },
+    "crossMediaXM": {
+      "criterionCount": 4,
+      "passCount": 3,
+      "nonPassCount": 1,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 1
+      },
+      "hardGateFails": [
+        "XM-04"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "XM-04"
+      ]
+    },
+    "capabilityTransfer": {
+      "criterionCount": 7,
+      "passCount": 6,
+      "nonPassCount": 1,
+      "counts": {
+        "PASS": 6,
+        "FAIL": 1
+      },
+      "hardGateFails": [
+        "CT-04"
+      ],
+      "achieved": false,
+      "nonPass": [
+        "CT-04"
+      ]
+    }
+  }
+}

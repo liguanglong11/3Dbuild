@@ -1,0 +1,96 @@
+{
+  "schema": "maibuild/alpha06/media-checks/1",
+  "date": "2026-12-21",
+  "files": {
+    "generated/walkthrough/alpha06-design-walkthrough.mp4": {
+      "bytes": 6086567,
+      "sha256": "b7ff697a868aceb9a37f2f1bc4473cf13ad08751b935c75dfd276b63f908261d"
+    },
+    "generated/promo/alpha06-ember-tide-promo-with-sound.mp4": {
+      "bytes": 5325702,
+      "sha256": "ce7bd7b87844df2286ae4efdbfb06daeac6d1fb9c43a82ef337012fd161dcb19"
+    },
+    "generated/audio/walk-sound-design.wav": {
+      "bytes": 3667244,
+      "sha256": "f7075d22900a903ada0c1d287c8d3a6197f51a2413e1077b8243830729bf1b11"
+    },
+    "generated/audio/promo-sound-design.wav": {
+      "bytes": 5222444,
+      "sha256": "06bbd2bb270fbc4d0970ee8e37459d9331cb4652dd2a1d1f3779aa59baca1800"
+    },
+    "evidence/transfer/capability-pack/capability-pack.json": {
+      "bytes": 5583,
+      "sha256": "0d8df82f1b303b3425728869ac5624e02fded3d5a6fa90d0a8553364969566a5"
+    },
+    "evidence/transfer/results/transfer-comparison.json": {
+      "bytes": 11318,
+      "sha256": "111e6d7364c97dfe9445410bc79aaf6cf711e722c631e5ee89ab96b9ccfb21eb"
+    }
+  },
+  "walkthrough": {
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "10/1",
+          "nb_frames": "171"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "802"
+        }
+      ],
+      "format": {
+        "duration": "17.100000",
+        "size": "6086567"
+      }
+    },
+    "realCameraFrames": 96,
+    "sourceResolution": [
+      1280,
+      720
+    ],
+    "sourceSamples": 4,
+    "playbackFps": 10,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "audio": true,
+    "audioSource": "synthesised room tone, service cues and transitions (numpy), no samples",
+    "improvementVsAlpha05": "source resolution 960x540 -> 1280x720, samples 3 -> 4, audio added"
+  },
+  "promo": {
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_frames": "648"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "1274"
+        }
+      ],
+      "format": {
+        "duration": "27.157333",
+        "size": "5325702"
+      }
+    },
+    "reusedFrom": "Alpha05 promo video (9 shots, 4 real camera moves, TTS narration, original music)",
+    "addedThisRound": "synthesised sound-design bed mixed under the existing narration and music",
+    "audio": true
+  },
+  "note": "No AI image or video is used anywhere. Visual inspection is tool-assisted (vision bridge), not a professional review."
+}

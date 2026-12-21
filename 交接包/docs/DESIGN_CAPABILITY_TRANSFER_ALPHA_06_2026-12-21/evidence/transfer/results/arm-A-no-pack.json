@@ -1,0 +1,73 @@
+{
+  "concept": {
+    "title": "Mist & Larder — the scent pantry",
+    "statement": "A 2.4 m mist aisle runs from the street door to a scent wall at the back, flanked by two gallery bays. The workshop and its WC lobby close the west side, the discovery bar and the consultation corner line the street glazing, and the larder — stockroom, staff office, accessible WC — fills the north band.",
+    "whyItFits": "All back-of-house sits on the north wall beside the service door, so goods never cross customer space. The south and east glazing stay visually open: only a 0.9 m back bar and a 2.0 m window walk stand against glass. Every customer space is step-free and within about 20 m of the street door."
+  },
+  "zones": [
+    {"id": "Z01", "name": "West window gallery", "rect": [0, 0, 8.4, 3.3], "program": "gallery"},
+    {"id": "Z02", "name": "Entry + greeting", "rect": [8.4, 0, 11.4, 3.3], "program": "entry_greeting"},
+    {"id": "Z03", "name": "Discovery bar", "rect": [11.4, 0, 18.0, 3.9], "program": "discovery_bar", "description": "8 seats on a 4.8 m counter; 0.9 m back bar at the glazing, 1.3 m customer aisle"},
+    {"id": "Z04", "name": "Blending workshop", "rect": [0, 3.3, 5.8, 8.1], "program": "workshop", "description": "8 seats at a 3.2 m table; glazed screen to the south, doors east and north"},
+    {"id": "Z05", "name": "West lobby", "rect": [0, 8.1, 5.8, 10.1], "program": "circulation", "description": "step-free lobby to the accessible WC and the workshop north door"},
+    {"id": "Z06", "name": "West gallery bay", "rect": [5.8, 3.3, 9.0, 10.1], "program": "gallery"},
+    {"id": "Z07", "name": "Mist aisle", "rect": [9.0, 3.3, 11.4, 10.1], "program": "circulation", "description": "2.4 m entry axis; ends at a scent wall on the stockroom"},
+    {"id": "Z08", "name": "East gallery bay", "rect": [11.4, 3.9, 14.2, 10.1], "program": "gallery"},
+    {"id": "Z09", "name": "Consultation corner", "rect": [14.2, 3.9, 18.0, 6.4], "program": "consultation", "description": "screened from hall and bar; one 1.5 m opening to the window walk"},
+    {"id": "Z10", "name": "East cross aisle", "rect": [14.2, 6.4, 18.0, 10.1], "program": "circulation", "description": "links hall, window walk and the stockroom floor door"},
+    {"id": "Z11", "name": "East window walk", "rect": [18.0, 0, 20.0, 13.0], "program": "gallery", "description": "2.0 m deep walk along the east glazing; displays on the stockroom wall"},
+    {"id": "Z12", "name": "Accessible WC", "rect": [0, 10.1, 2.0, 13.0], "program": "accessible_wc", "description": "2.0 x 2.9 m; 1.5 m turning circle fits; 1.0 m door to the lobby"},
+    {"id": "Z13", "name": "Staff office + staff WC", "rect": [2.0, 10.1, 8.0, 13.0], "program": "staff"},
+    {"id": "Z14", "name": "Stockroom + dispatch", "rect": [8.0, 10.1, 18.0, 13.0], "program": "stockroom", "description": "E2 opens directly into this zone; one 1.0 m door to the cross aisle"}
+  ],
+  "openings": [
+    {"id": "O1", "segment": [9.0, 3.3, 11.4, 3.3], "clearM": 2.4, "connects": ["Z02", "Z07"]},
+    {"id": "O2", "segment": [5.8, 3.3, 8.4, 3.3], "clearM": 2.6, "connects": ["Z01", "Z06"]},
+    {"id": "O3", "segment": [11.4, 3.9, 14.2, 3.9], "clearM": 2.8, "connects": ["Z03", "Z08"]},
+    {"id": "O4", "segment": [18.0, 2.6, 18.0, 3.9], "clearM": 1.3, "connects": ["Z03", "Z11"]},
+    {"id": "O5", "segment": [9.0, 3.3, 9.0, 10.1], "clearM": 6.8, "connects": ["Z06", "Z07"]},
+    {"id": "O6", "segment": [11.4, 3.9, 11.4, 10.1], "clearM": 6.2, "connects": ["Z07", "Z08"]},
+    {"id": "O7", "segment": [14.2, 6.4, 14.2, 10.1], "clearM": 1.9, "connects": ["Z08", "Z10"]},
+    {"id": "O8", "segment": [18.0, 6.4, 18.0, 10.1], "clearM": 3.7, "connects": ["Z10", "Z11"]},
+    {"id": "O9", "segment": [18.0, 4.2, 18.0, 5.7], "clearM": 1.5, "connects": ["Z09", "Z11"]},
+    {"id": "O10", "segment": [5.8, 5.2, 5.8, 6.4], "clearM": 1.2, "connects": ["Z04", "Z06"]},
+    {"id": "O11", "segment": [1.0, 8.1, 2.2, 8.1], "clearM": 1.2, "connects": ["Z04", "Z05"]},
+    {"id": "O12", "segment": [5.8, 8.7, 5.8, 10.1], "clearM": 1.4, "connects": ["Z05", "Z06"]},
+    {"id": "O13", "segment": [0.5, 10.1, 1.5, 10.1], "clearM": 1.0, "connects": ["Z05", "Z12"]},
+    {"id": "O14", "segment": [15.2, 10.1, 16.2, 10.1], "clearM": 1.0, "connects": ["Z10", "Z14"]},
+    {"id": "O15", "segment": [8.0, 11.0, 8.0, 12.0], "clearM": 1.0, "connects": ["Z13", "Z14"]}
+  ],
+  "routes": [
+    {"type": "customer", "zones": ["Z02", "Z07", "Z08", "Z10", "Z11", "Z03"], "clearM": 1.3},
+    {"type": "customer", "zones": ["Z02", "Z07", "Z06", "Z04"], "clearM": 1.2},
+    {"type": "accessible", "zones": ["Z02", "Z07", "Z06", "Z05", "Z12"], "clearM": 1.0},
+    {"type": "staff", "zones": ["Z13", "Z14", "Z10"], "clearM": 1.0},
+    {"type": "goods", "zones": ["Z14"], "clearM": 1.0},
+    {"type": "egress", "zones": ["Z08", "Z07", "Z02"], "clearM": 2.4},
+    {"type": "egress", "zones": ["Z08", "Z10", "Z14"], "clearM": 1.0}
+  ],
+  "capacity": {
+    "discoverySeats": 8,
+    "workshopSeats": 8,
+    "arithmetic": "Discovery bar: 4.8 m counter / 0.60 m per seat = 8 seats. Workshop: 3.2 m table / 0.80 m per seat x 2 sides = 8 seats. Total 16 seats; both counters leave 0.9 m or more clear behind."
+  },
+  "risks": [
+    "Second egress to the service door E2 runs through the stockroom via a 1.0 m door; fire compartmentation and whether E2 counts as an exit are unknown. Needs a fire-strategy review; no compliance claimed.",
+    "Columns at (6.0, 8.5) and (14.0, 8.5) pinch two openings to 1.4 m; these are the narrowest points on the customer and accessible routes.",
+    "Staff replenishment uses the stockroom door onto the east cross aisle, so the last staff step shares about 3.7 m of customer circulation. The goods route itself never leaves the stockroom.",
+    "All areas come from the brief's synthetic shell. Measured dimensions, slab loading, MEP, sprinklers, acoustics, budget, brand guidelines and opening hours are unknown.",
+    "Gallery is 92.8 m2 against a 95 m2 cap and the discovery bar 25.7 m2 against 26 m2, so there is little slack if the targets tighten.",
+    "The mist aisle ends at a blank stockroom wall 10.1 m from the street door and needs a feature display, or it reads as a dead end."
+  ],
+  "reasoningLog": [
+    "Grid: partitions sit on the column faces x=5.8 and x=14.2, so all four columns stand inside the two gallery bays, flush to walls, and no column stands in a door or an aisle.",
+    "Rejected alternative A: stockroom in the north-west and workshop in the middle east. Rejected because E2 is on the north wall at x=16.5-17.5, so a north-west stockroom would force goods through customer space.",
+    "Rejected alternative B: accessible WC on the entry axis at x 9.0-11.0. Rejected because it would split the staff office from the stockroom and push the staff route through the gallery.",
+    "Rejected alternative C: a 1.5 m staff corridor along the west wall. Rejected because it costs about 15 m2 and the staff link is already solved by the stockroom-to-office door.",
+    "Goods: E2 opens straight into the stockroom, so the goods route is a single zone and never enters customer space; replenishment uses one 1.0 m door onto the east cross aisle.",
+    "Glazing: only a 0.9 m back bar at the south glass and the 2.0 m window walk at the east glass stand in front of glazing; the stockroom is held 2.0 m back from the east wall.",
+    "Zones tile 20 x 13 = 260.0 m2 exactly; the 42.0 m2 left over is three circulation zones (west lobby, mist aisle, east cross aisle) that also carry the accessible and egress routes.",
+    "Column coordinates are read as column centres with a 0.4 x 0.4 m footprint. If they are faces instead, the partitions at x=5.8 and x=14.2 shift by 0.4 m and the two 1.4 m pinch points change.",
+    "E1 and E2 are on the exterior wall, not on a shared zone edge, so they are not listed as openings; E1 is reached from Z02 and E2 from Z14. The entry is open to the whole south band."
+  ]
+}

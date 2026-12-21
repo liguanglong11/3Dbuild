@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["concept", "zones", "openings", "routes", "capacity", "risks", "reasoningLog"],
+  "properties": {
+    "concept": {"type": "object", "required": ["title", "statement", "whyItFits"],
+      "properties": {"title": {"type": "string"}, "statement": {"type": "string", "maxLength": 400}, "whyItFits": {"type": "string", "maxLength": 400}}},
+    "zones": {"type": "array", "minItems": 8, "maxItems": 14, "items": {"type": "object", "required": ["id", "name", "rect", "program"],
+      "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "rect": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}, "description": "x0,y0,x1,y1 in metres; origin at the south-west interior corner; x east 0..20, y north 0..13"},
+        "program": {"type": "string", "description": "one of the requiredSpaces ids, or circulation, or assumption"}}}},
+    "openings": {"type": "array", "minItems": 6, "items": {"type": "object", "required": ["id", "segment", "clearM", "connects"],
+      "properties": {"id": {"type": "string"}, "segment": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}, "clearM": {"type": "number"}, "connects": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}}}},
+    "routes": {"type": "array", "minItems": 5, "items": {"type": "object", "required": ["type", "zones", "clearM"],
+      "properties": {"type": {"type": "string", "enum": ["customer", "staff", "goods", "egress", "accessible"]}, "zones": {"type": "array", "items": {"type": "string"}}, "clearM": {"type": "number"}}}},
+    "capacity": {"type": "object", "required": ["discoverySeats", "workshopSeats", "arithmetic"],
+      "properties": {"discoverySeats": {"type": "number"}, "workshopSeats": {"type": "number"}, "arithmetic": {"type": "string", "maxLength": 300}}},
+    "risks": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "string", "maxLength": 220}},
+    "reasoningLog": {"type": "array", "minItems": 4, "maxItems": 10, "items": {"type": "string", "maxLength": 300}}
+  }
+}

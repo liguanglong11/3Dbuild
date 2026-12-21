@@ -1,0 +1,71 @@
+{
+  "schema": "maibuild/alpha06/transfer-gate/1.0",
+  "id": "MAIBUILD-CT-GATE-v1.0",
+  "date": "2026-12-21",
+  "note": "Independent group for Design Capability Transfer. Hard gates cannot be averaged and cannot be offset by other groups.",
+  "criteria": [
+    {
+      "id": "CT-01",
+      "name": "Capability pack contains executable methods",
+      "hardGate": "Yes",
+      "scope": "the pack must contain rules, checks, workflow steps and failure cases that can be executed, not only prose or a prompt",
+      "passCondition": "PASS if at least five methods with a rule, a check and a failure case exist and are referenced by the reproduction instructions",
+      "failCondition": "FAIL if the pack is only a prompt or a summary of an answer",
+      "version": "1.0"
+    },
+    {
+      "id": "CT-02",
+      "name": "Weaker model completes the task independently",
+      "hardGate": "Yes",
+      "scope": "the reproduction arm must produce a complete proposal from the pack and the brief alone",
+      "passCondition": "PASS if the arm produced a schema-valid proposal without asking for the strong model's answer",
+      "failCondition": "FAIL if the arm needed the answer, or produced nothing",
+      "version": "1.0"
+    },
+    {
+      "id": "CT-03",
+      "name": "No leakage of the strong model's final answer",
+      "hardGate": "Yes",
+      "scope": "the pack and the reproduction prompt must not contain the target project's zones, coordinates or final layout",
+      "passCondition": "PASS if the pack contains no project-specific coordinates and the arm's output is not a copy of the strong model's design",
+      "failCondition": "FAIL if any answer content is present",
+      "version": "1.0"
+    },
+    {
+      "id": "CT-04",
+      "name": "The pack significantly improves reproduction quality",
+      "hardGate": "Yes",
+      "scope": "arm B (with pack) must score materially better than arm A (without pack) on the same verifier",
+      "passCondition": "PASS if arm B passes at least three more checks than arm A",
+      "failCondition": "FAIL if the difference is smaller, or if arm B is worse",
+      "version": "1.0"
+    },
+    {
+      "id": "CT-05",
+      "name": "The reproduction is repeatable",
+      "hardGate": "No",
+      "scope": "the same pack and brief must be runnable again with the same instructions",
+      "passCondition": "PASS if the brief, schema, pack and verifier are all files that can be re-run",
+      "failCondition": "FAIL if the result depends on an unrecorded session state",
+      "version": "1.0"
+    },
+    {
+      "id": "CT-06",
+      "name": "Non-transferable capabilities are explicitly marked",
+      "hardGate": "Yes",
+      "scope": "the pack and the report must state what cannot transfer",
+      "passCondition": "PASS if the pack lists capabilities that still require licensed professionals or a stronger model",
+      "failCondition": "FAIL if everything is claimed transferable",
+      "version": "1.0"
+    },
+    {
+      "id": "CT-07",
+      "name": "Failure evidence and boundaries are retained",
+      "hardGate": "Yes",
+      "scope": "failed arms, blocked routes and negative results must be kept",
+      "passCondition": "PASS if failures are recorded with their cause and the conditions under which they apply",
+      "failCondition": "FAIL if only successes are reported",
+      "version": "1.0"
+    }
+  ]
+}
