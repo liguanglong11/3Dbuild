@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 38,
+  "revision": 39,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T01:59:58.062141Z",
+  "updated_at": "2026-12-21T02:13:45.010Z",
   "project_id": "3dbuild",
   "current_phase": "PROFESSIONAL-DESIGN-ALPHA-03",
   "current_milestone": "AM-PDA03",
@@ -672,7 +672,7 @@
       "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/quality-gate-output.json"
     ]
   },
-  "technical_state": "AGENTIC-ALPHA-02 已发布：fixed a575c27d；publication c2a6dea8；251/251 verified；HARNESS_REPORTED。Farnsworth HABS simplified concept, A/B, 3 GLBs, 6 SVG, 12 WebGL PNG, 28.4s MP4, 15-page PDF, 112/112 tests。等待Human验收；非专业可交付。 | PROFESSIONAL-DESIGN-ALPHA-03 (2026-12-21): 8 studios+RIBA/AIA/NCIDQ/ISO/China research; PDS v1.0 33 criteria/22 hard gates; Blender4.5.10 LTS Cycles CPU final A/B 1400x90032spp 6 stills, .blend6MB/GLB5.5/5.2MB, A728/B701 objects; 120-frame true camera path 12.4s MP4; 12-page proposal PDF; 113/113 tests; self L2 FAIL 7/32 PASS 18 hard gate fail; no professional review.",
+  "technical_state": "PROFESSIONAL-DESIGN-ALPHA-03 已发布：round 3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03，fixed 1a60fcb，publication f020f224，262/262 verified，HARNESS_REPORTED。PDS v1.0 33 criteria/22 hard gates，self L2 gate FAIL 7 PASS/32 required/18 hard fails。Blender4.5.10 Cycles、6 stills、.blend/GLB、120帧真实相机路径12.4s视频、12页PDF、113/113 tests。等待Human验收；非专业可交付。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -785,14 +785,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Professional Design Alpha03 已交付自审：目标 L2 客户提案级质量门 FAIL（7/32 PASS，18硬门失败）。等待 Human 评审/决定。专业独立审查/测量/工程/真实独立 Agent = BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；生产/施工 NOT_AUTHORIZED。",
+  "next_action": "Professional Design Alpha03 已交付并 HARNESS_REPORTED（fixed 1a60fcb、publication f020f224）。L2客户提案级自评质量门 FAIL：32 required 中7PASS、18硬门失败。等待 ChatGPT/Human 评审；专业独立评审/工程/真实Agent 仍BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION。",
   "last_change": {
-    "at": "2026-12-21T01:59:58.062141Z",
+    "at": "2026-12-21T02:13:45.010Z",
     "by": "agent",
-    "source": "Professional Design Alpha03: research, PDS v1.0, Blender upgrade, self quality gate L2 FAIL",
+    "source": "workbench_handoff_publish 3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03 @ f020f224; 262/262 verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/REPORT.md",
-      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/evidence/quality-gate-output.json"
+      "state/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03.json",
+      "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/publication.json",
+      "交接包/docs/PROFESSIONAL_DESIGN_ALPHA_03_2026-12-21/REPORT.md"
     ]
   }
 }
