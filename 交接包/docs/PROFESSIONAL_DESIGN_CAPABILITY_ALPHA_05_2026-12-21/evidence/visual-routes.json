@@ -1,0 +1,33 @@
+{
+  "schema": "maibuild/alpha05/visual-routes/1",
+  "date": "2026-12-21",
+  "routes": [
+    {
+      "id": "R1",
+      "name": "Blender 4.5.10 LTS Cycles CPU",
+      "status": "USED",
+      "evidence": [
+        "generated/blender/et-*.png (6 stills, 1400x900, 24 samples)",
+        "generated/blender/ember-tide.blend",
+        "generated/walkthrough",
+        "generated/promo"
+      ],
+      "quality": "path-traced light, soft shadows, emissive pendants; procedural materials without textures",
+      "limits": "no people, no food, no table settings, no scanned PBR, CPU only"
+    },
+    {
+      "id": "R2",
+      "name": "AI image / video generation",
+      "status": "NOT RUN",
+      "reason": "no provider credential in this session (Alpha04 recorded the missing Google Gemini API key)",
+      "conclusion": "no evidence either way; not used in any deliverable"
+    },
+    {
+      "id": "R3",
+      "name": "Blender Eevee / Workbench realtime",
+      "status": "NOT RUN",
+      "reason": "Cycles was sufficient for the stills and the CPU budget was spent on the camera moves"
+    }
+  ],
+  "judgement": "Route R1 is the only executed route. Quality is judged from the rendered result and the vision-bridge inspection, not from object or sample counts."
+}

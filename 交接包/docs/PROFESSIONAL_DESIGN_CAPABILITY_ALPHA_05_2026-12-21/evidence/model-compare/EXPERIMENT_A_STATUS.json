@@ -1,0 +1,30 @@
+{
+  "schema": "maibuild/alpha05/experiment-a-status/1",
+  "date": "2026-12-21",
+  "experiment": "A — two independent design agents on the same brief, then blind evaluation",
+  "requestedModels": [
+    "DeepSeek V4.1 Max High",
+    "DeepSeek V4.1 Flash High"
+  ],
+  "modelAvailability": "both unavailable in this harness; only minimax-m4/MiniMax-M4 is authorised (evidence/model-availability.json)",
+  "agentsLaunched": [
+    {
+      "name": "design-a",
+      "model": "minimax-m4/MiniMax-M4",
+      "brief": "evidence/brief/design-brief.json",
+      "output": "evidence/model-compare/proposal-A.json",
+      "result": "NO OUTPUT — the agent ran out of context before finishing and left no closing message"
+    },
+    {
+      "name": "design-b",
+      "model": "minimax-m4/MiniMax-M4",
+      "brief": "evidence/brief/design-brief.json",
+      "output": "evidence/model-compare/proposal-B.json",
+      "result": "NO OUTPUT — the agent ran out of context before finishing and left no closing message"
+    }
+  ],
+  "filesWritten": 0,
+  "status": "BLOCKED — no proposal was produced, so no blind comparison and no Max/Flash conclusion can be drawn",
+  "whatWasStillDone": "The same brief, schema and verifier were used for the main design (EMBER & TIDE) by the session model. The comparison infrastructure (brief, schema, blind-evaluation rubric) exists and can be re-run when the agents can complete.",
+  "noFakeClaim": "This round does not claim any model comparison result."
+}

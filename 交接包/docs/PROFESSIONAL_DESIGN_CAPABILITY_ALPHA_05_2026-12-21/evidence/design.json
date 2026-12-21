@@ -1,0 +1,1198 @@
+{
+  "schema": "maibuild/alpha05/design/1",
+  "date": "2026-12-21",
+  "project": "EMBER & TIDE (synthetic study)",
+  "shell": {
+    "L": 28.0,
+    "D": 15.0,
+    "H": 4.2,
+    "columns": [
+      [
+        7.0,
+        5.0
+      ],
+      [
+        14.0,
+        5.0
+      ],
+      [
+        21.0,
+        5.0
+      ],
+      [
+        7.0,
+        10.0
+      ],
+      [
+        14.0,
+        10.0
+      ],
+      [
+        21.0,
+        10.0
+      ]
+    ],
+    "colSize": 0.5,
+    "shaft": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+    ],
+    "E1": {
+      "wall": "north",
+      "x0": 6.0,
+      "x1": 8.0,
+      "clear": 2.0
+    },
+    "E2": {
+      "wall": "south",
+      "x0": 24.0,
+      "x1": 25.2,
+      "clear": 1.2
+    },
+    "eastGlazing": {
+      "x": 28.0,
+      "y0": 0.0,
+      "y1": 15.0,
+      "mullion": 2.5
+    }
+  },
+  "concept": {
+    "title": "Ember & Tide — one long room, one long counter",
+    "statement": "A single 28 m room is organised by one continuous east-west counter: the bar at the west end, the open pass in the middle, and the private room at the east end. Guests enter at the north-west and move east along the glazing; staff move west-east along the south spine. The counter is the only place the two worlds touch.",
+    "whyItFits": "The shell is a long, narrow, column-free-in-the-middle room with one guest door and one service door at opposite ends. The parti uses that length instead of fighting it, keeps the east glazing for the dining room, and puts every back-of-house function on the service door side.",
+    "experienceSequence": [
+      "arrive at the host desk under a low warm pendant",
+      "wait in the lounge with a view of the bar",
+      "move east along the glazing into the dining room",
+      "the open pass is visible across the room but never crossed",
+      "the private room closes the east end"
+    ]
+  },
+  "zones": {
+    "shaft_existing": {
+      "name": "Existing service shaft",
+      "rect": [
+        0.0,
+        0.0,
+        1.5,
+        1.5
+      ],
+      "program": "obstacle",
+      "kind": "obstacle"
+    },
+    "boh_plant": {
+      "name": "Plant / electrical room (assumption)",
+      "rect": [
+        0.0,
+        1.5,
+        1.5,
+        5.3
+      ],
+      "program": "assumption",
+      "kind": "boh"
+    },
+    "staff": {
+      "name": "Staff corridor + staff WC + lockers",
+      "rect": [
+        1.5,
+        0.0,
+        5.6,
+        5.3
+      ],
+      "program": "staff",
+      "kind": "boh"
+    },
+    "back_kitchen": {
+      "name": "Back kitchen (hot line + prep)",
+      "rect": [
+        5.6,
+        0.0,
+        14.6,
+        5.3
+      ],
+      "program": "back_kitchen",
+      "kind": "boh"
+    },
+    "storage": {
+      "name": "Cold + dry storage",
+      "rect": [
+        14.6,
+        0.0,
+        18.2,
+        5.3
+      ],
+      "program": "storage",
+      "kind": "boh"
+    },
+    "dishwash": {
+      "name": "Dish / pot wash",
+      "rect": [
+        18.2,
+        0.0,
+        20.7,
+        5.3
+      ],
+      "program": "dishwash",
+      "kind": "boh"
+    },
+    "goods_in": {
+      "name": "Goods in / receiving",
+      "rect": [
+        20.7,
+        0.0,
+        25.6,
+        5.3
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "waste_yard": {
+      "name": "Waste + crate yard (assumption)",
+      "rect": [
+        25.6,
+        0.0,
+        28.0,
+        5.3
+      ],
+      "program": "assumption",
+      "kind": "boh"
+    },
+    "restrooms": {
+      "name": "Guest restrooms incl. accessible WC",
+      "rect": [
+        0.0,
+        5.3,
+        5.0,
+        9.75
+      ],
+      "program": "restrooms",
+      "kind": "guest"
+    },
+    "service_corridor": {
+      "name": "Service corridor",
+      "rect": [
+        5.0,
+        5.3,
+        16.8,
+        6.5
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "show_kitchen": {
+      "name": "Open show kitchen / pass",
+      "rect": [
+        5.0,
+        6.5,
+        16.8,
+        8.55
+      ],
+      "program": "show_kitchen",
+      "kind": "boh"
+    },
+    "service_aisle": {
+      "name": "Service aisle at the pass",
+      "rect": [
+        5.0,
+        8.55,
+        16.8,
+        9.75
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "main_dining_a": {
+      "name": "Main dining (east bay)",
+      "rect": [
+        16.8,
+        5.3,
+        22.0,
+        9.75
+      ],
+      "program": "main_dining",
+      "kind": "guest"
+    },
+    "private_dining": {
+      "name": "Private dining room",
+      "rect": [
+        22.0,
+        5.3,
+        28.0,
+        9.75
+      ],
+      "program": "private_dining",
+      "kind": "guest"
+    },
+    "bar": {
+      "name": "Bar (12 seats)",
+      "rect": [
+        0.0,
+        9.75,
+        9.5,
+        12.4
+      ],
+      "program": "bar",
+      "kind": "guest"
+    },
+    "waiting_lounge": {
+      "name": "Waiting lounge",
+      "rect": [
+        0.0,
+        12.4,
+        4.8,
+        15.0
+      ],
+      "program": "waiting_lounge",
+      "kind": "guest"
+    },
+    "entry_host": {
+      "name": "Entry + host",
+      "rect": [
+        4.8,
+        12.4,
+        9.5,
+        15.0
+      ],
+      "program": "entry_host",
+      "kind": "guest"
+    },
+    "main_dining_b": {
+      "name": "Main dining (north bay)",
+      "rect": [
+        9.5,
+        9.75,
+        28.0,
+        15.0
+      ],
+      "program": "main_dining",
+      "kind": "guest"
+    }
+  },
+  "openings": [
+    {
+      "id": "O-E1",
+      "name": "E1 guest entrance",
+      "segment": [
+        6.0,
+        15.0,
+        8.0,
+        15.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "EXTERIOR",
+        "entry_host"
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": "O-E2",
+      "name": "E2 service entrance",
+      "segment": [
+        24.0,
+        0.0,
+        25.2,
+        0.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "EXTERIOR",
+        "goods_in"
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": "O-01",
+      "name": "host to dining",
+      "segment": [
+        9.5,
+        12.4,
+        9.5,
+        15.0
+      ],
+      "clearM": 2.6,
+      "connects": [
+        "entry_host",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-02",
+      "name": "lounge to entry",
+      "segment": [
+        4.8,
+        12.4,
+        4.8,
+        15.0
+      ],
+      "clearM": 2.6,
+      "connects": [
+        "waiting_lounge",
+        "entry_host"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-03",
+      "name": "bar to entry",
+      "segment": [
+        4.8,
+        12.4,
+        9.5,
+        12.4
+      ],
+      "clearM": 4.7,
+      "connects": [
+        "bar",
+        "entry_host"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-04",
+      "name": "bar to dining",
+      "segment": [
+        9.5,
+        9.75,
+        9.5,
+        12.4
+      ],
+      "clearM": 2.65,
+      "connects": [
+        "bar",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-05",
+      "name": "WC lobby to bar",
+      "segment": [
+        0.0,
+        9.75,
+        5.0,
+        9.75
+      ],
+      "clearM": 1.6,
+      "connects": [
+        "restrooms",
+        "bar"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-06",
+      "name": "dining A to dining B",
+      "segment": [
+        16.8,
+        9.75,
+        22.0,
+        9.75
+      ],
+      "clearM": 5.2,
+      "connects": [
+        "main_dining_a",
+        "main_dining_b"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-07",
+      "name": "private to dining B",
+      "segment": [
+        22.0,
+        9.75,
+        28.0,
+        9.75
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "private_dining",
+        "main_dining_b"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-08",
+      "name": "service aisle to dining B",
+      "segment": [
+        9.5,
+        9.75,
+        16.8,
+        9.75
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "service_aisle",
+        "main_dining_b"
+      ],
+      "type": "opening"
+    },
+    {
+      "id": "O-09",
+      "name": "service aisle to dining A",
+      "segment": [
+        16.8,
+        8.55,
+        16.8,
+        9.75
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "service_aisle",
+        "main_dining_a"
+      ],
+      "type": "opening"
+    },
+    {
+      "id": "O-10",
+      "name": "pass to service aisle",
+      "segment": [
+        5.0,
+        8.55,
+        16.8,
+        8.55
+      ],
+      "clearM": 11.8,
+      "connects": [
+        "show_kitchen",
+        "service_aisle"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-11",
+      "name": "corridor to pass",
+      "segment": [
+        5.0,
+        6.5,
+        16.8,
+        6.5
+      ],
+      "clearM": 11.8,
+      "connects": [
+        "service_corridor",
+        "show_kitchen"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-12",
+      "name": "kitchen to corridor",
+      "segment": [
+        5.6,
+        5.3,
+        14.6,
+        5.3
+      ],
+      "clearM": 1.4,
+      "connects": [
+        "back_kitchen",
+        "service_corridor"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-14",
+      "name": "storage to kitchen",
+      "segment": [
+        14.6,
+        0.0,
+        14.6,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "storage",
+        "back_kitchen"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-15",
+      "name": "storage to dishwash",
+      "segment": [
+        18.2,
+        0.0,
+        18.2,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "storage",
+        "dishwash"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-16",
+      "name": "dishwash to goods",
+      "segment": [
+        20.7,
+        0.0,
+        20.7,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "dishwash",
+        "goods_in"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-17",
+      "name": "staff to kitchen",
+      "segment": [
+        5.6,
+        0.0,
+        5.6,
+        5.3
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "staff",
+        "back_kitchen"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-18",
+      "name": "waste to goods",
+      "segment": [
+        25.6,
+        0.0,
+        25.6,
+        5.3
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "waste_yard",
+        "goods_in"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-19",
+      "name": "staff to plant room",
+      "segment": [
+        1.5,
+        1.5,
+        1.5,
+        5.3
+      ],
+      "clearM": 0.9,
+      "connects": [
+        "staff",
+        "boh_plant"
+      ],
+      "type": "door"
+    }
+  ],
+  "routes": [
+    {
+      "type": "guest",
+      "zones": [
+        "entry_host",
+        "main_dining_b",
+        "main_dining_a",
+        "private_dining"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "guest_wc",
+      "zones": [
+        "entry_host",
+        "bar",
+        "restrooms"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "service",
+      "zones": [
+        "back_kitchen",
+        "service_corridor",
+        "show_kitchen",
+        "service_aisle",
+        "main_dining_b"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "service_east",
+      "zones": [
+        "service_aisle",
+        "main_dining_a"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "goods",
+      "zones": [
+        "goods_in",
+        "dishwash",
+        "storage",
+        "back_kitchen"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "egress_1",
+      "zones": [
+        "main_dining_b",
+        "entry_host"
+      ],
+      "clearM": 2.0
+    },
+    {
+      "type": "egress_2",
+      "zones": [
+        "main_dining_b",
+        "service_aisle",
+        "service_corridor",
+        "back_kitchen",
+        "storage",
+        "dishwash",
+        "goods_in"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "accessible",
+      "zones": [
+        "entry_host",
+        "main_dining_b",
+        "bar",
+        "restrooms"
+      ],
+      "clearM": 1.2
+    }
+  ],
+  "seating": {
+    "main_dining_b": {
+      "tables": [
+        [
+          11.0,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          13.5,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          16.0,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          18.5,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          11.0,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          13.5,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          16.0,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          18.5,
+          13.35,
+          2,
+          "two"
+        ],
+        [
+          21.5,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          24.0,
+          11.45,
+          4,
+          "square"
+        ],
+        [
+          26.3,
+          11.45,
+          2,
+          "two"
+        ],
+        [
+          21.5,
+          13.35,
+          4,
+          "square"
+        ],
+        [
+          24.0,
+          13.35,
+          4,
+          "square"
+        ],
+        [
+          26.3,
+          13.35,
+          2,
+          "two"
+        ]
+      ],
+      "note": "4-seat tables 0.9x0.9 m, 2-seat 0.9x0.6 m; rows 1.9 m apart centre to centre"
+    },
+    "main_dining_a": {
+      "tables": [
+        [
+          18.5,
+          7.2,
+          4,
+          "square"
+        ],
+        [
+          20.5,
+          7.2,
+          4,
+          "square"
+        ],
+        [
+          18.5,
+          8.9,
+          2,
+          "two"
+        ],
+        [
+          20.5,
+          8.9,
+          2,
+          "two"
+        ]
+      ],
+      "note": "east bay, window side; service opening O-09 on the west edge"
+    },
+    "private_dining": {
+      "tables": [
+        [
+          24.2,
+          7.45,
+          12,
+          "long"
+        ]
+      ],
+      "note": "single 4.2x1.1 m table, 12 seats"
+    },
+    "bar": {
+      "tables": [
+        [
+          0.9,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          1.65,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          2.4,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          3.15,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          3.9,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          4.65,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          5.4,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          6.15,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          6.9,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          7.65,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          8.4,
+          11.45,
+          1,
+          "stool"
+        ],
+        [
+          9.15,
+          11.45,
+          1,
+          "stool"
+        ]
+      ],
+      "note": "counter 8.6 m x 0.6 m at 1.05 m height, 0.75 m stool pitch, back bar 0.4 m deep"
+    }
+  },
+  "materials": [
+    {
+      "element": "floor_guest",
+      "material": "Honed basalt stone 600x600",
+      "rationale": "durable, slip-resistant, dark to ground the room",
+      "risk": "slip rating must be verified (R10+ assumed)"
+    },
+    {
+      "element": "floor_boh",
+      "material": "Epoxy resin, coved",
+      "rationale": "hygienic, washable",
+      "risk": "coving detail at walls"
+    },
+    {
+      "element": "floor_dining_inlay",
+      "material": "Reclaimed oak boards, 120 mm",
+      "rationale": "warmth under the dining tables",
+      "risk": "acclimatisation and finish schedule"
+    },
+    {
+      "element": "wall_guest",
+      "material": "Lime plaster, warm white",
+      "rationale": "soft bounce light, repairable",
+      "risk": "substrate condition unknown"
+    },
+    {
+      "element": "wall_boh",
+      "material": "Hygienic PVC sheet",
+      "rationale": "washable",
+      "risk": "joints and coving"
+    },
+    {
+      "element": "ceiling_guest",
+      "material": "Acoustic plasterboard with 40 mm mineral wool",
+      "rationale": "speech privacy in a 4.2 m room",
+      "risk": "acoustic performance not modelled"
+    },
+    {
+      "element": "ceiling_boh",
+      "material": "Exposed services, painted",
+      "rationale": "service access",
+      "risk": "MEP coordination not done"
+    },
+    {
+      "element": "bar_front",
+      "material": "Charred oak slats on black MDF",
+      "rationale": "tactile, hides the counter build-up",
+      "risk": "fire rating of the MDF must be confirmed"
+    },
+    {
+      "element": "bar_top",
+      "material": "Honed stone 40 mm",
+      "rationale": "drink service",
+      "risk": "stain resistance"
+    },
+    {
+      "element": "pass_front",
+      "material": "Blackened steel + glazed tile",
+      "rationale": "heat and wipe-down",
+      "risk": "heat build-up at the pass"
+    },
+    {
+      "element": "table_top",
+      "material": "Solid oak 40 mm, oiled",
+      "rationale": "warm, repairable",
+      "risk": "maintenance regime"
+    },
+    {
+      "element": "seating",
+      "material": "Upholstered banquette + loose chairs",
+      "rationale": "comfort for 2-hour dining",
+      "risk": "fire rating of the upholstery (assumed B1)"
+    },
+    {
+      "element": "lighting",
+      "material": "Warm 2700K LED, CRI 90",
+      "rationale": "food colour rendering",
+      "risk": "driver locations and dimming protocol"
+    }
+  ],
+  "lighting": [
+    {
+      "zone": "entry_host",
+      "strategy": "Pendants 2x, 2700K, 300 lux at desk",
+      "fixture": "pendant 300 mm, 12 W",
+      "targetLux": "300"
+    },
+    {
+      "zone": "waiting_lounge",
+      "strategy": "Floor lamp + wall wash",
+      "fixture": "floor lamp 8 W, wall washer",
+      "targetLux": "150"
+    },
+    {
+      "zone": "bar",
+      "strategy": "Linear LED under counter + 6 pendants",
+      "fixture": "pendant 250 mm, 9 W each",
+      "targetLux": "200"
+    },
+    {
+      "zone": "main_dining_b",
+      "strategy": "Pendant per table, dimmable",
+      "fixture": "pendant 350 mm, 14 W each",
+      "targetLux": "180"
+    },
+    {
+      "zone": "main_dining_a",
+      "strategy": "Pendant per table",
+      "fixture": "pendant 350 mm, 14 W",
+      "targetLux": "180"
+    },
+    {
+      "zone": "private_dining",
+      "strategy": "Linear pendant over the long table",
+      "fixture": "linear 2.4 m, 36 W",
+      "targetLux": "220"
+    },
+    {
+      "zone": "show_kitchen",
+      "strategy": "Task LED 4000K at the pass",
+      "fixture": "linear 1.2 m, 30 W x4",
+      "targetLux": "500"
+    },
+    {
+      "zone": "back_kitchen",
+      "strategy": "Task LED 4000K",
+      "fixture": "linear 1.2 m, 30 W x8",
+      "targetLux": "500"
+    },
+    {
+      "zone": "service_corridor",
+      "strategy": "Bulkhead lights",
+      "fixture": "bulkhead 12 W x4",
+      "targetLux": "150"
+    },
+    {
+      "zone": "restrooms",
+      "strategy": "Downlights + mirror light",
+      "fixture": "downlight 10 W x6",
+      "targetLux": "200"
+    }
+  ],
+  "ffe": [
+    {
+      "item": "Dining table 4-seat",
+      "zone": "main_dining_b",
+      "sizeM": "0.90 x 0.90 x 0.75",
+      "quantity": 10
+    },
+    {
+      "item": "Dining table 2-seat",
+      "zone": "main_dining_b",
+      "sizeM": "0.90 x 0.60 x 0.75",
+      "quantity": 8
+    },
+    {
+      "item": "Dining chair",
+      "zone": "main_dining_b",
+      "sizeM": "0.48 x 0.50 x 0.82",
+      "quantity": 52
+    },
+    {
+      "item": "Dining table 4-seat",
+      "zone": "main_dining_a",
+      "sizeM": "0.90 x 0.90 x 0.75",
+      "quantity": 2
+    },
+    {
+      "item": "Dining table 2-seat",
+      "zone": "main_dining_a",
+      "sizeM": "0.90 x 0.60 x 0.75",
+      "quantity": 2
+    },
+    {
+      "item": "Dining chair",
+      "zone": "main_dining_a",
+      "sizeM": "0.48 x 0.50 x 0.82",
+      "quantity": 12
+    },
+    {
+      "item": "Long table 12-seat",
+      "zone": "private_dining",
+      "sizeM": "4.20 x 1.10 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "Dining chair",
+      "zone": "private_dining",
+      "sizeM": "0.48 x 0.50 x 0.82",
+      "quantity": 12
+    },
+    {
+      "item": "Bar stool",
+      "zone": "bar",
+      "sizeM": "0.40 x 0.40 x 0.75 seat",
+      "quantity": 12
+    },
+    {
+      "item": "Bar counter",
+      "zone": "bar",
+      "sizeM": "7.60 x 0.60 x 1.05",
+      "quantity": 1
+    },
+    {
+      "item": "Lounge sofa",
+      "zone": "waiting_lounge",
+      "sizeM": "2.20 x 0.90 x 0.72",
+      "quantity": 1
+    },
+    {
+      "item": "Lounge chair",
+      "zone": "waiting_lounge",
+      "sizeM": "0.80 x 0.80 x 0.72",
+      "quantity": 2
+    },
+    {
+      "item": "Coffee table",
+      "zone": "waiting_lounge",
+      "sizeM": "0.90 x 0.60 x 0.40",
+      "quantity": 1
+    },
+    {
+      "item": "Host desk",
+      "zone": "entry_host",
+      "sizeM": "1.60 x 0.60 x 1.10",
+      "quantity": 1
+    },
+    {
+      "item": "Pass counter",
+      "zone": "show_kitchen",
+      "sizeM": "11.80 x 0.90 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "Cooking range 6-burner",
+      "zone": "back_kitchen",
+      "sizeM": "1.20 x 0.90 x 0.90",
+      "quantity": 2
+    },
+    {
+      "item": "Combi oven",
+      "zone": "back_kitchen",
+      "sizeM": "0.90 x 0.85 x 1.80",
+      "quantity": 1
+    },
+    {
+      "item": "Prep bench",
+      "zone": "back_kitchen",
+      "sizeM": "2.40 x 0.75 x 0.90",
+      "quantity": 3
+    },
+    {
+      "item": "Dishwasher hood type",
+      "zone": "dishwash",
+      "sizeM": "1.20 x 0.80 x 1.50",
+      "quantity": 1
+    },
+    {
+      "item": "Pot wash sink",
+      "zone": "dishwash",
+      "sizeM": "1.80 x 0.70 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "Cold room",
+      "zone": "storage",
+      "sizeM": "2.40 x 2.00 x 2.20",
+      "quantity": 1
+    },
+    {
+      "item": "Dry shelving",
+      "zone": "storage",
+      "sizeM": "2.00 x 0.50 x 2.00",
+      "quantity": 3
+    },
+    {
+      "item": "Staff locker",
+      "zone": "staff",
+      "sizeM": "1.80 x 0.50 x 1.80",
+      "quantity": 2
+    },
+    {
+      "item": "Accessible WC pan + basin",
+      "zone": "restrooms",
+      "sizeM": "2.20 x 1.50 clear",
+      "quantity": 1
+    },
+    {
+      "item": "WC cubicle",
+      "zone": "restrooms",
+      "sizeM": "0.95 x 1.50",
+      "quantity": 2
+    }
+  ],
+  "risks": [
+    "Program rebalancing D-01: five spaces are below the brief's minimum area because the brief's simultaneous minimums leave under 64 m2 for all circulation; needs client confirmation.",
+    "East glazing is existing and unverified: solar gain, glare and heat loss are not modelled; a blind or film strategy is assumed but not designed.",
+    "Kitchen exhaust, make-up air and grease trap routes are unknown; the shaft is assumed usable but not verified.",
+    "Acoustic separation between the dining room and the open pass is not designed; a 4.2 m room with an open pass will be loud.",
+    "All structure, fire, accessibility and MEP items are unverified and need licensed professionals."
+  ],
+  "decisions": [
+    {
+      "id": "D-01",
+      "title": "Program rebalancing",
+      "status": "PROPOSED — needs Human confirmation",
+      "detail": "Brief minimums (guest 244 + BOH 110 + shaft 2.25 = 356.25 m2) leave 63.75 m2 for all circulation. A compliant network (1.2 m guest spine, 1.2 m service corridor, 1.2 m pass aisle, WC lobby, two egress routes) needs about 55-60 m2 in this shell, so the brief cannot be met without zero slack. This design keeps dining at the brief minimum of the seat density (2.21 m2/seat) and accepts five spaces 4-14% below the brief minimum.",
+      "alternatives": [
+        "reduce main dining covers from 56 to 48 and keep every area at the brief minimum",
+        "enlarge the shell",
+        "accept a shared guest/service crossing at the pass (rejected: breaks a hard constraint)"
+      ]
+    }
+  ]
+}

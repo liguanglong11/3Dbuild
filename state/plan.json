@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 21,
-  "updated_at": "2026-12-21T03:10:41.925107Z",
+  "revision": 22,
+  "updated_at": "2026-12-21T04:47:35.178636Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -128,6 +128,11 @@
       "id": "PROFESSIONAL-STUDIO-ALPHA-04",
       "title": "PROFESSIONAL-STUDIO-ALPHA-04 · 专业设计、视觉表现与双轨视频（2026-12-21）",
       "detail": "PDS v2.0 54判据40硬门；设计漫游与商业概念片独立成片；原创配乐/TTS/字幕；质量门 design L2、W2、P2、XM均FAIL。"
+    },
+    {
+      "id": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
+      "title": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05 · 强模型驱动设计能力与完整工作室项目（2026-12-21）",
+      "detail": "全新项目 EMBER & TIDE：18分区/20开口/5路线/13图纸/Blender场景/6静帧/漫游/宣传片；验证器16PASS；质量门 design L2 FAIL、engineering 8/8 PASS、visual/walkthrough/promo/XM FAIL；Max/Flash对照BLOCKED。"
     }
   ],
   "milestones": [
@@ -260,6 +265,11 @@
       "id": "AM-PS04",
       "title": "AM-PS04 · Professional Studio Alpha04 自审（设计/双视频目标未通过）",
       "phase": "PROFESSIONAL-STUDIO-ALPHA-04"
+    },
+    {
+      "id": "AM-PDC05",
+      "title": "AM-PDC05 · Professional Design Capability Alpha05 自审（多项 FAIL）",
+      "phase": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05"
     }
   ],
   "tasks": [
@@ -1730,6 +1740,62 @@
       "milestone": "AM-PS04",
       "depends_on": [],
       "acceptance": "gate all groups FAIL; 114/114 tests; REPORT/README/RESEARCH/VISUAL/index/media/tool comparison",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-1",
+      "title": "PDC05 模型可用性与对照",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "Max/Flash 不可用；两个同模型独立设计代理均未产出提案 → BLOCKED",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-2",
+      "title": "PDC05 新商业空间设计",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "EMBER & TIDE：420.0 m2 满铺、20 开口、5 路线、56/12/12 座",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-3",
+      "title": "PDC05 验证器与自主迭代",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "18 项检查；第1轮5缺陷→修复后16 PASS/1 FAIL/1 NOT_VERIFIED",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-4",
+      "title": "PDC05 图纸与工程",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "13 张图纸成册；ED 8/8 PASS；工程类全未验证",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-5",
+      "title": "PDC05 三维与视觉",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "Blender 642 objects；6 张 1400x900 Cycles 静帧；visual 3/5",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-6",
+      "title": "PDC05 双轨视频",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "漫游19.1s 96真实相机帧；宣传片27.2s 4个真实相机移动+TTS+原创配乐",
+      "status": "planned"
+    },
+    {
+      "id": "PDC05-7",
+      "title": "PDC05 质量门/测试/交付",
+      "milestone": "AM-PDC05",
+      "depends_on": [],
+      "acceptance": "六组判定；115/115 tests；报告/研究/标准/证据",
       "status": "planned"
     }
   ]

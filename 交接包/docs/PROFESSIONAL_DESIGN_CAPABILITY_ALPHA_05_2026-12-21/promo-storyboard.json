@@ -1,0 +1,121 @@
+{
+  "schema": "maibuild/alpha05/promo-storyboard/1",
+  "date": "2026-12-21",
+  "status": "pre-production authored before the edit",
+  "title": "EMBER & TIDE — one long room, one long counter",
+  "audience": "design-literate clients, operators and collaborators; a concept film for a synthetic study project, not an advertisement for a built restaurant",
+  "objective": "explain the parti in 30 seconds: a single 28 m room organised by one counter, guests along the glazing, staff along the spine",
+  "logline": "Most restaurants hide the kitchen. This one puts it on the same line as the bar.",
+  "narrative": [
+    "the counter (bar)",
+    "the pass (kitchen)",
+    "the room (dining)",
+    "the whole (axon)",
+    "arrival and the east end",
+    "qualification"
+  ],
+  "shots": [
+    {
+      "id": "P01",
+      "dur": 3.0,
+      "visual": "dolly along the bar counter, low angle",
+      "source": "promo move: bar",
+      "purpose": "establish the counter as the spine of the room"
+    },
+    {
+      "id": "P02",
+      "dur": 3.0,
+      "visual": "push along the pass toward the plating line",
+      "source": "promo move: pass",
+      "purpose": "the open kitchen as theatre, not a hidden room"
+    },
+    {
+      "id": "P03",
+      "dur": 3.5,
+      "visual": "slow push into the dining room toward the glazing",
+      "source": "promo move: dining",
+      "purpose": "the guest room and the light"
+    },
+    {
+      "id": "P04",
+      "dur": 3.0,
+      "visual": "axonometric orbit over the whole plan",
+      "source": "promo move: axon",
+      "purpose": "show the whole organisation in one image"
+    },
+    {
+      "id": "P05",
+      "dur": 2.6,
+      "visual": "still: entry view",
+      "source": "still et-entry",
+      "purpose": "arrival"
+    },
+    {
+      "id": "P06",
+      "dur": 2.6,
+      "visual": "still: private dining room",
+      "source": "still et-private",
+      "purpose": "the east end closes the room"
+    },
+    {
+      "id": "P07",
+      "dur": 3.0,
+      "visual": "still: dining wide",
+      "source": "still et-dining",
+      "purpose": "the room at rest"
+    },
+    {
+      "id": "P08",
+      "dur": 3.5,
+      "visual": "black card with the qualification",
+      "source": "card",
+      "purpose": "concept only, not for construction"
+    },
+    {
+      "id": "P09",
+      "dur": 3.0,
+      "visual": "end lockup",
+      "source": "card",
+      "purpose": "brand end"
+    }
+  ],
+  "totalSeconds": 27.2,
+  "narration": [
+    {
+      "t": 1.2,
+      "text": "A room twenty-eight metres long."
+    },
+    {
+      "t": 4.6,
+      "text": "One counter runs the whole way."
+    },
+    {
+      "t": 8.0,
+      "text": "The bar at one end. The kitchen at the other."
+    },
+    {
+      "t": 12.0,
+      "text": "Guests walk the glass. Staff walk the spine."
+    },
+    {
+      "t": 16.2,
+      "text": "They meet at the pass, and nowhere else."
+    },
+    {
+      "t": 20.4,
+      "text": "Ember and Tide. A concept study."
+    },
+    {
+      "t": 23.6,
+      "text": "Not for construction."
+    }
+  ],
+  "music": "original numpy-synthesised ambient bed, no samples, no licensed material",
+  "sfx": "synthesised soft transitions only",
+  "truthfulness": "every shot is rendered from the same ember-tide.blend; four shots are real camera moves rendered frame by frame; stills are labelled as stills; no AI image or video is used",
+  "risks": [
+    "four of nine shots are real 3D camera moves, five are stills or cards",
+    "no people, no food, no operational footage",
+    "self-produced, no film professional review"
+  ]
+}

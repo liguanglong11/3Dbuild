@@ -1,0 +1,50 @@
+{
+  "totalSec": 27.2,
+  "lines": [
+    {
+      "index": 0,
+      "start": 1.2,
+      "end": 2.996,
+      "text": "A room twenty-eight metres long."
+    },
+    {
+      "index": 1,
+      "start": 4.6,
+      "end": 6.518,
+      "text": "One counter runs the whole way."
+    },
+    {
+      "index": 2,
+      "start": 8.0,
+      "end": 10.543,
+      "text": "The bar at one end. The kitchen at the other."
+    },
+    {
+      "index": 3,
+      "start": 12.0,
+      "end": 14.871,
+      "text": "Guests walk the glass. Staff walk the spine."
+    },
+    {
+      "index": 4,
+      "start": 16.2,
+      "end": 18.66,
+      "text": "They meet at the pass, and nowhere else."
+    },
+    {
+      "index": 5,
+      "start": 20.4,
+      "end": 22.823,
+      "text": "Ember and Tide. A concept study."
+    },
+    {
+      "index": 6,
+      "start": 23.6,
+      "end": 24.977,
+      "text": "Not for construction."
+    }
+  ],
+  "voice": "macOS say Samantha 158 wpm (local TTS)",
+  "music": "original numpy synthesis, no samples",
+  "sfx": "synthesised transitions"
+}

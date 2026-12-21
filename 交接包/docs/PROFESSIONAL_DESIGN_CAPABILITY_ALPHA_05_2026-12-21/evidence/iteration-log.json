@@ -1,0 +1,63 @@
+{
+  "schema": "maibuild/alpha05/iteration-log/1",
+  "date": "2026-12-21",
+  "experiment": "C — agent self-iteration with evidence",
+  "iterations": [
+    {
+      "round": 1,
+      "action": "first design layout written (three rows: BOH south, service spine middle, guest north)",
+      "verifierResult": {
+        "PASS": 12,
+        "FAIL": 5,
+        "NOT_VERIFIED": 1
+      },
+      "defectsFound": [
+        {
+          "check": "V-04",
+          "defect": "column at (21,5) sat on the boundary between dishwash and goods_in and reduced the clear passage to -0.10 m",
+          "evidence": "verifier output: 'column (21.0,5.0) in goods_in: clear -0.10 m'"
+        },
+        {
+          "check": "V-06",
+          "defect": "boh_plant had no door and was unreachable from the back-of-house",
+          "evidence": "verifier output: unreachable boh zones: ['boh_plant']"
+        },
+        {
+          "check": "V-07",
+          "defect": "guest and service routes shared main_dining_b without a rule that the service route may only enter from the pass aisle",
+          "evidence": "verifier output: shared zones: ['main_dining_b']"
+        },
+        {
+          "check": "V-11",
+          "defect": "dining room aisles were 1.00 m south and 1.15 m north against a 1.20 m requirement",
+          "evidence": "verifier output: 'clear aisle south of the table block 1.00 m, north 1.15 m'"
+        },
+        {
+          "check": "V-03",
+          "defect": "five program areas below the brief minimum",
+          "evidence": "restrooms 23.00, main_dining 123.67, private_dining 27.60, bar 24.75, waiting_lounge 12.00"
+        }
+      ],
+      "decision": "fix all four fixable defects; keep the program deviation as an explicit decision D-01 with arithmetic proof"
+    },
+    {
+      "round": 2,
+      "action": "row boundary moved from y=5.15 to y=5.30 so the y=5 column row sits fully inside the back-of-house band; dishwash/goods boundary moved to x=20.7 so column (21,5) is fully inside goods_in; plant room door O-19 added; guest/service route rule rewritten to require the service route to enter the dining room only from service_aisle; dining tables moved from y=11.2/13.4 to y=11.45/13.35",
+      "verifierResult": {
+        "PASS": 16,
+        "FAIL": 1,
+        "NOT_VERIFIED": 1
+      },
+      "remainingFailure": {
+        "check": "V-03",
+        "reason": "program rebalancing D-01: the brief's simultaneous minimums leave under 64 m2 for all circulation, so five spaces cannot reach the brief minimum in this shell. Documented, not hidden; needs Human confirmation."
+      },
+      "rejectedAlternatives": [
+        "reducing main dining covers from 56 to 48 (changes the client brief)",
+        "enlarging the shell (not a design decision)",
+        "allowing a guest/service crossing at the pass (breaks a hard constraint)"
+      ]
+    }
+  ],
+  "note": "The verifier is the evidence source for every change. No change was made for cosmetic reasons."
+}

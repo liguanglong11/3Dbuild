@@ -1,0 +1,24 @@
+{
+  "schema": "maibuild/alpha05/model-availability/1",
+  "date": "2026-12-21",
+  "requested": [
+    {
+      "model": "DeepSeek V4.1 Max High",
+      "available": false
+    },
+    {
+      "model": "DeepSeek V4.1 Flash High",
+      "available": false
+    }
+  ],
+  "actual": {
+    "sessionModel": "MiniMax-M4 (reported by the session runtime)",
+    "subagentRoutes": [
+      "minimax-m4/MiniMax-M4"
+    ],
+    "reasoningEfforts": "none advertised",
+    "query": "list_subagent_models() -> single provider 'minimax-m4' with model 'MiniMax-M4'; explicit route minimax-m4/minimax-m4 rejected; minimax-m4/MiniMax-M4 accepted"
+  },
+  "consequence": "Experiment A (Max vs Flash) is BLOCKED_BY_EXTERNAL_DEPENDENCY. The executed comparison is two independent contexts of the same model, which measures independence and self-consistency, not model strength.",
+  "noFakeClaim": "No report in this round claims that a Max or Flash model was used."
+}

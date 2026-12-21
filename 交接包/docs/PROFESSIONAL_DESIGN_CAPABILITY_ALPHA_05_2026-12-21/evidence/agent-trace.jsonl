@@ -1,0 +1,9 @@
+{"seq": 1, "actor": "DeepSeek Harness (MiniMax-M4)", "action": "checked model availability; Max/Flash unavailable; recorded BLOCKED instead of claiming use"}
+{"seq": 2, "actor": "DeepSeek Harness", "action": "wrote the synthetic brief and schema; launched two independent design agents on the same brief"}
+{"seq": 3, "actor": "DeepSeek Harness", "action": "designed EMBER & TIDE (18 zones tiling 420 m2, 19 openings, 5 routes, 56/12/12 seats)"}
+{"seq": 4, "actor": "DeepSeek Harness", "action": "wrote the verifier; first run found 5 defects; fixed them and re-ran (16 PASS / 1 FAIL / 1 NOT_VERIFIED)"}
+{"seq": 5, "actor": "DeepSeek Harness", "action": "generated 13 drawing sheets from the design data with title blocks, revision record and assumptions"}
+{"seq": 6, "actor": "DeepSeek Harness", "action": "built the Blender scene (642 objects) and rendered six stills, a 96-frame camera path and four promo camera moves"}
+{"seq": 7, "actor": "DeepSeek Harness", "action": "authored the promo storyboard, narration, original music and assembled both videos"}
+{"seq": 8, "actor": "DeepSeek Harness", "action": "self-assessed six quality groups; L2/W2/P2/XM FAIL, engineering & drawing PASS"}
+{"seq": 9, "actor": "DeepSeek Harness", "action": "did not use any AI image or video; did not claim a stronger model; no independent professional review obtained"}

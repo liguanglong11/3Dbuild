@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["concept", "zones", "circulation", "materials", "lighting", "ffe", "risks", "reasoningLog"],
+  "properties": {
+    "concept": {"type": "object", "required": ["title", "statement", "whyItFits", "experienceSequence"],
+      "properties": {"title": {"type": "string"}, "statement": {"type": "string"}, "whyItFits": {"type": "string"}, "experienceSequence": {"type": "array", "items": {"type": "string"}}}},
+    "zones": {"type": "array", "minItems": 11, "items": {"type": "object", "required": ["id", "name", "rect", "function", "capacity"],
+      "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "rect": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}, "description": "x0,y0,x1,y1 in metres; origin at south-west interior corner; x east, y north"},
+        "function": {"type": "string"}, "capacity": {"type": "string"}, "notes": {"type": "string"}}}},
+    "circulation": {"type": "array", "minItems": 5, "items": {"type": "object", "required": ["type", "path", "widthM", "conflicts"],
+      "properties": {"type": {"type": "string", "enum": ["guest", "service", "goods", "egress", "accessible"]}, "path": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}, "widthM": {"type": "number"}, "conflicts": {"type": "string"}}}},
+    "materials": {"type": "array", "minItems": 6, "items": {"type": "object", "required": ["element", "material", "rationale"],
+      "properties": {"element": {"type": "string"}, "material": {"type": "string"}, "rationale": {"type": "string"}, "risk": {"type": "string"}}}},
+    "lighting": {"type": "array", "minItems": 4, "items": {"type": "object", "required": ["zone", "strategy", "fixture"],
+      "properties": {"zone": {"type": "string"}, "strategy": {"type": "string"}, "fixture": {"type": "string"}, "targetLux": {"type": "string"}}}},
+    "ffe": {"type": "array", "minItems": 12, "items": {"type": "object", "required": ["item", "zone", "sizeM", "quantity"],
+      "properties": {"item": {"type": "string"}, "zone": {"type": "string"}, "sizeM": {"type": "string"}, "quantity": {"type": "number"}, "note": {"type": "string"}}}},
+    "risks": {"type": "array", "minItems": 3, "items": {"type": "string"}},
+    "reasoningLog": {"type": "array", "minItems": 5, "items": {"type": "string"}}
+  }
+}

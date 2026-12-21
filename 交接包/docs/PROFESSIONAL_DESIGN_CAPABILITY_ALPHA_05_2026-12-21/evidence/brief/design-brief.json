@@ -1,0 +1,54 @@
+{
+  "schema": "maibuild/alpha05/design-brief/1",
+  "project": "EMBER & TIDE — fine-dining restaurant and bar (SYNTHETIC STUDY PROJECT, no real client)",
+  "date": "2026-12-21",
+  "status": "SYNTHETIC. Every condition below is a controlled test assumption, not measured site data and not a real client requirement.",
+  "shell": {
+    "interiorClearM": [28.0, 15.0],
+    "clearHeightM": 4.2,
+    "structure": "reinforced concrete frame; interior columns 0.5x0.5 m at x=7,14,21 on y=5.0 and y=10.0 (6 columns); perimeter walls 0.2 m",
+    "entrances": [
+      {"id": "E1", "type": "main guest entrance from mall corridor", "wall": "north", "x0": 6.0, "x1": 8.0, "clearWidthM": 2.0, "note": "existing opening; door leaf design is ours"},
+      {"id": "E2", "type": "service / goods entrance", "wall": "south", "x0": 24.0, "x1": 25.2, "clearWidthM": 1.2}
+    ],
+    "eastFacade": "existing street glazing 15.0 m wide x 4.2 m high with mullions at 2.5 m; must remain visually open (no full-height blocking)",
+    "services": "existing vertical shaft 1.5x1.5 m in the south-west corner; kitchen exhaust route not verified; floor drain positions unknown",
+    "unknown": ["measured dimensions", "slab loading", "existing MEP capacity", "fire compartmentation", "sprinkler coverage", "acoustic separation to neighbours", "heritage or landlord constraints", "budget", "opening hours", "actual operator brand"]
+  },
+  "program": {
+    "concept": "contemporary fine-dining restaurant with a bar and an open show kitchen",
+    "covers": {"mainDining": 56, "privateDining": 12, "bar": 12},
+    "requiredSpaces": [
+      {"id": "entry_host", "name": "Entry + host/reception", "targetM2": [10, 16]},
+      {"id": "waiting_lounge", "name": "Waiting lounge", "targetM2": [14, 22]},
+      {"id": "bar", "name": "Bar (12 seats)", "targetM2": [26, 36]},
+      {"id": "main_dining", "name": "Main dining (56 seats)", "targetM2": [140, 165]},
+      {"id": "private_dining", "name": "Private dining room (12 seats)", "targetM2": [30, 38]},
+      {"id": "show_kitchen", "name": "Open show kitchen / pass", "targetM2": [24, 32]},
+      {"id": "back_kitchen", "name": "Back kitchen (hot line + prep)", "targetM2": [40, 50]},
+      {"id": "dishwash", "name": "Dish / pot wash", "targetM2": [12, 16]},
+      {"id": "storage", "name": "Cold + dry storage", "targetM2": [16, 20]},
+      {"id": "staff", "name": "Staff corridor + staff WC/locker", "targetM2": [18, 24]},
+      {"id": "restrooms", "name": "Guest restrooms incl. one accessible WC", "targetM2": [24, 28]}
+    ],
+    "circulation": ["guest", "service (kitchen to dining)", "goods (service entrance to storage to kitchen)", "egress", "accessible route"]
+  },
+  "hardConstraints": [
+    "step-free access to every guest space; accessible WC with 1.5 m turning circle",
+    "guest and service routes must not cross in the dining room",
+    "goods must not pass through guest areas",
+    "main dining must keep a clear aisle of at least 1.2 m on the primary route and at least 0.9 m between chair backs",
+    "two egress routes from the dining area; travel distance to the nearest exit not more than 30 m (test assumption, not a code claim)",
+    "kitchen must be adjacent to the service entrance and to the dining pass",
+    "east glazing must stay visually open",
+    "no structural change to columns, walls or openings"
+  ],
+  "designQuestions": [
+    "What is the design concept and why does it fit this operator and site?",
+    "How are guest, service, goods, egress and accessible routes organised without conflict?",
+    "How are seats, aisles, bar and kitchen ergonomics dimensioned?",
+    "What material, lighting and furniture system supports the concept and can be built?",
+    "What are the three biggest risks or unknowns in your own proposal?"
+  ],
+  "deliverable": "A design proposal as JSON matching the schema in design-proposal.schema.json, plus a short reasoning log. No files outside your own output path may be written. Do not read any other file in this repository except this brief and the schema."
+}

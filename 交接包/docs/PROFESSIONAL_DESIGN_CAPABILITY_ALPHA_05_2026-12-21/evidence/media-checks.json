@@ -1,0 +1,158 @@
+{
+  "schema": "maibuild/alpha05/media-checks/1",
+  "date": "2026-12-21",
+  "files": {
+    "generated/blender/ember-tide.blend": {
+      "bytes": 5600482,
+      "sha256": "bb47ca44805eb91c30cebf39aee06ed31f607aa4165f076facbf93fddfe3150b"
+    },
+    "generated/blender/ember-tide.glb": {
+      "bytes": 2533500,
+      "sha256": "3315afb5671fb4f9e62145f6d03f69410abe8a4f3fcdf5a54ce0666e4a8fe5df"
+    },
+    "generated/blender/et-entry.png": {
+      "bytes": 1521235,
+      "sha256": "3ba52648a361c9abdc58bc3184dabea029626dca0f28a932a80da386df8967d1"
+    },
+    "generated/blender/et-dining.png": {
+      "bytes": 1456077,
+      "sha256": "350b082b6bcea1c20a6e5aece70138843970d2546629d95cf43c61df49c35efc"
+    },
+    "generated/blender/et-bar.png": {
+      "bytes": 1370408,
+      "sha256": "90178378b845e198a0ca213da3b1255924fa2b62ead588fb3d183ff1e57ee881"
+    },
+    "generated/blender/et-pass.png": {
+      "bytes": 1259163,
+      "sha256": "743f5f563444ec759a67a54038d7ce03309676b15202c0c91e950cc86029c97a"
+    },
+    "generated/blender/et-private.png": {
+      "bytes": 1439547,
+      "sha256": "d5395f799e05fa44914e3b8385902470387c46f29313b6c10465cde5ab24ce58"
+    },
+    "generated/blender/et-axon.png": {
+      "bytes": 1432542,
+      "sha256": "22e514cf95fa9b77e391a90fbcb718541a574e10162057536ae5d4121e52cd7c"
+    },
+    "generated/walkthrough/alpha05-design-walkthrough.mp4": {
+      "bytes": 5943498,
+      "sha256": "63c66995c48cd805660296c44bdf726d61700fce976620024a4f62504c12a66e"
+    },
+    "generated/promo/alpha05-ember-tide-promo-with-sound.mp4": {
+      "bytes": 5324007,
+      "sha256": "268b7a9308de00bc160917324982275510e98132e33addedf74a5c73321dbdac"
+    },
+    "generated/promo-audio/promo-music-original.wav": {
+      "bytes": 5222444,
+      "sha256": "78e2b7c416caee0ed2c377565010195ebf729d6fd778d7d6f1035b1c3c49b722"
+    },
+    "generated/promo-audio/promo-voice.wav": {
+      "bytes": 2611244,
+      "sha256": "2bb3d5c3c5bc64aa0605c977db4d3bf198a78c30f88ba3024e45c2e81c304435"
+    },
+    "REPORT.md": {
+      "bytes": 9180,
+      "sha256": "eb75a86cae1fb82b368eee33e96d8f6fe8b79a048e592bcf5f59bce9eb9dae79"
+    },
+    "README.md": {
+      "bytes": 2144,
+      "sha256": "fccec7e6511ef26df7194e5b28bf5749329bf2a410ce28ba3307bf60137b4d81"
+    },
+    "RESEARCH_ALPHA05.md": {
+      "bytes": 3982,
+      "sha256": "e47d63a93bd2f14842a7b629fee449dbdd240885f6e93064d080cc4b4ce52f07"
+    },
+    "STUDIO_GATE_STANDARD_v1.0.json": {
+      "bytes": 2912,
+      "sha256": "9772f3fbcbd851ff05e879cc6d3ee4a74647c27e76fde75d506ef39dd3659508"
+    },
+    "evidence/design.json": {
+      "bytes": 24206,
+      "sha256": "57bc2dd0e98f9beba65dc07e5e86bdb92e864ca3d3493f6eef2e1ac8155c7991"
+    },
+    "evidence/verification.json": {
+      "bytes": 5053,
+      "sha256": "c3c4f6643c7c965bf2d8d49ad84e2cc14700760935192d32722c9092d683ed1f"
+    },
+    "evidence/studio-gate-output.json": {
+      "bytes": 2542,
+      "sha256": "0376c026df3bda7925f538dfaed0725fae1cba31a648ff509a6879be637a59eb"
+    },
+    "promo-storyboard.json": {
+      "bytes": 3559,
+      "sha256": "c2b4e8b11d3c7957d3416ac50e8a69a58b9d93ba8a85397589735270a93faf80"
+    }
+  },
+  "walkthrough": {
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "10/1",
+          "nb_frames": "191"
+        }
+      ],
+      "format": {
+        "duration": "19.100000",
+        "size": "5943498"
+      }
+    },
+    "realCameraFrames": 96,
+    "sourceResolution": [
+      960,
+      540
+    ],
+    "sourceSamples": 3,
+    "playbackFps": 10,
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "audio": false,
+    "note": "96 real frames from a continuous animated camera in ember-tide.blend, played at 10 fps; the 1920x1080 output upscales the 960x540 source. Chapters and an end card are added in post."
+  },
+  "promo": {
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_frames": "652"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "1274"
+        }
+      ],
+      "format": {
+        "duration": "27.166667",
+        "size": "5324007"
+      }
+    },
+    "shots": 9,
+    "realCameraMoveShots": 4,
+    "framesPerMove": 24,
+    "sourceResolution": [
+      960,
+      540
+    ],
+    "outputResolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "hasAudio": true,
+    "note": "four shots are real camera moves rendered frame by frame; three are stills and two are cards. Narration is local macOS TTS; music is original numpy synthesis."
+  },
+  "drawingSheets": 13,
+  "modelObjects": 642,
+  "verification": "All media decoded with ffprobe. Visual inspection of the drawings and one still was done through the modlens vision bridge because the session model cannot read images directly; this is tool-assisted, not a professional review."
+}
