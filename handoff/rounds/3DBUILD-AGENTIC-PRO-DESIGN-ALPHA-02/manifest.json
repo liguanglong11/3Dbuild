@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T00:50:39.073Z",
+  "round": "3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02",
+  "slug": "3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02",
+  "project": {
+    "name": "维纳乐园陈设工具链（MAIBuild）",
+    "id": "3dbuild"
+  },
+  "repo": "liguanglong11/3Dbuild",
+  "mode": "delivery",
+  "branch": "agentic-pro-design-alpha-02",
+  "commit": "a575c27dab5983d41dc0dd9ac8f39d5c1d430d43",
+  "base": "a4a8bb4b42e13a2343613f17d45f63b106d13d84",
+  "question": "请评估 Alpha 02 的真实成果与诚实边界。重点：1) 真实建筑是否来源充分——Farnsworth House HABS IL-1105，7张public-domain HABS图纸+4照片，来源台账/许可；2) 现状重建是否把HABS标注与推算区分：23.57×8.74 envelope、0.71/3.58/4.11标高来自图纸，core/西露台/门/玻璃等近似/未验证；是否没有冒充调查/测绘；3) A/B是否真的不同程序策略，非颜色/家具小改；4) 几何验证范围（inside/no-overlap面积）与未验证项（动线/门宽/碰撞/结构/消防/无障碍/洪泛）是否诚实；5) GLB是否真实可重载、离线viewer可旋转缩放（file://验证）；6) 渲染图是否确实来自同一GLB而非AI生成图；是否诚实称低保真非photoreal；7) 视频是否来自这些模型截图，28.4s MP4字幕/剪辑，是否承认不是完整3D漫游；8) PDF15页图册质量/内容/链接完整；9) 112/112测试是否只验证产物存在/部分数学，不冒充专业质量；10) G1真实LLM Agent：本Harness自身做了搜索/选择/设计，但没有独立agent/外部API对照，不能称独立验证；G4没有新增可执行DesignMethods、G6住宅未重跑、G5 Blender NOT RUN；11) 未授权/生产/Vena/469 dirty保护；12) 最终是否应判部分成功/概念级，而非专业可交付。请特别检查ROI/宣传用语是否过度。",
+  "declared_change_count": 65,
+  "cumulative_change_count": 65,
+  "files": [
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/build_geometry.py",
+      "status": "added",
+      "lines": 131,
+      "bytes": 10675,
+      "sha256": "f5592df6cacba8a11d7a3665ded1f75a95ccda06ebddd2ad5be4f19f8d99103f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/build_geometry.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/build_geometry.py"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/build_models.py",
+      "status": "added",
+      "lines": 82,
+      "bytes": 7086,
+      "sha256": "f4d1e28e26de8577a4b6dcf9328962fce408b485d8e864ad5e9892904efbe6d1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/build_models.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/build_models.py"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/capture_renders.mjs",
+      "status": "added",
+      "lines": 26,
+      "bytes": 1512,
+      "sha256": "7ffa213c59cf7130c160997db0d67613f3c6ca4268f02150dc5c4316c5da0b11",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/capture_renders.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/capture_renders.mjs"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/make_drawings.py",
+      "status": "added",
+      "lines": 120,
+      "bytes": 13925,
+      "sha256": "4bb0aae5d15949a32a249ec1fdc418b5918eb0bbf988103346e320d73ba727cb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_drawings.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_drawings.py"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/make_pdf.mjs",
+      "status": "added",
+      "lines": 7,
+      "bytes": 502,
+      "sha256": "4b38c6970dcb282b9549d420a27f2580f9469517359faf9ee2c6aafed73173dd",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_pdf.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_pdf.mjs"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/make_portfolio.py",
+      "status": "added",
+      "lines": 58,
+      "bytes": 23409,
+      "sha256": "ea19d4f5096760bbd3b1491054d71fbdb901adce73f50aaf0480d35548f769bb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_portfolio.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_portfolio.py"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/make_video.py",
+      "status": "added",
+      "lines": 71,
+      "bytes": 5005,
+      "sha256": "27ff4267f7d743d1c5856331201f8eea258b0b7bdf396654514862b5cba4162e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_video.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/make_video.py"
+    },
+    {
+      "path": "mbp/examples/agentic-pro-design-alpha-02/viewer-src.js",
+      "status": "added",
+      "lines": 59,
+      "bytes": 4781,
+      "sha256": "56d53a3a1a95e6fe9dbaa1003241c8e1fcded0435d346d3475f4487e04994849",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/viewer-src.js",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/examples/agentic-pro-design-alpha-02/viewer-src.js"
+    },
+    {
+      "path": "mbp/test/22_commercial_alpha_01.test.mjs",
+      "status": "modified",
+      "lines": 37,
+      "bytes": 2278,
+      "sha256": "68f782312c039d942d95aa7e5319e869577ce8069aeb95bbeb5af62db570b5cc",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/test/22_commercial_alpha_01.test.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/test/22_commercial_alpha_01.test.mjs"
+    },
+    {
+      "path": "mbp/test/23_agentic_pro_design_alpha02.test.mjs",
+      "status": "added",
+      "lines": 17,
+      "bytes": 1815,
+      "sha256": "c910a5f119da9cef75067718d3be2e5ba3b80f1ed6aca69dba54fbbf1f9a5ee6",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/test/23_agentic_pro_design_alpha02.test.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/mbp/test/23_agentic_pro_design_alpha02.test.mjs"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 761,
+      "bytes": 36248,
+      "sha256": "0234743cec1232d4c5c9cc30e13e2e58da0df8459c1da272eb37a5a8c358a6ff",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 30,
+      "bytes": 12688,
+      "sha256": "acde27aa2f7d6d0249366fb90bd777581b02cea13c658ee2f67a09723a981212",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/state/decisions.jsonl"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1612,
+      "bytes": 59047,
+      "sha256": "d118905820abcec12bf6a9ca282c9752d10f7729a26a5b9c299b0eed49eb0d72",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/state/plan.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/state/plan.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/README.md",
+      "status": "added",
+      "lines": 33,
+      "bytes": 2788,
+      "sha256": "995f0efd1e0f194911587ed1b91dd9d115d1892ea731c978015537769e080aad",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/README.md"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md",
+      "status": "added",
+      "lines": 159,
+      "bytes": 19575,
+      "sha256": "c362d81db4e2059d3ae99bbef110c8a007314f25f801f6fd2a810f47ff0e9910",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/agent-trace.jsonl",
+      "status": "added",
+      "lines": 6,
+      "bytes": 1522,
+      "sha256": "c9516d255a824e3cbe01ed1b79e1aad514596e7a7f52acf821afeeaf53a4645c",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/agent-trace.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/agent-trace.jsonl"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/cost-and-quantity.json",
+      "status": "added",
+      "lines": 171,
+      "bytes": 4694,
+      "sha256": "006f0a33f9df7434873ca732e4ee22e6c73d095ab13cf30a296c8e6dd54c21f0",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/cost-and-quantity.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/cost-and-quantity.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/evidence-and-assumptions.json",
+      "status": "added",
+      "lines": 138,
+      "bytes": 7007,
+      "sha256": "622bf3be5c1be6879b93fc053c02d6ac4e236ea496f5355b7903cc84bb658bbb",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/evidence-and-assumptions.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/evidence-and-assumptions.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/file-manifest.json",
+      "status": "added",
+      "lines": 262,
+      "bytes": 8699,
+      "sha256": "e7ebbcb8d3f76cfd901ec7eb113fbddfbb997ac907fc808dd5e21aa7f7e0504b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/file-manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/file-manifest.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/geometry.json",
+      "status": "added",
+      "lines": 5912,
+      "bytes": 93572,
+      "sha256": "0552d766dde5814207c02718dbb037ff2427a729c2088d5fb09dcf0b502f1329",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/geometry.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/geometry.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/media-checks.json",
+      "status": "added",
+      "lines": 85,
+      "bytes": 2622,
+      "sha256": "26dfcdbded5c9ff99d882e583a6b4cd1baf67ddb87d19d41a727c765f20d5ae6",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/media-checks.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/media-checks.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/tests.tap",
+      "status": "added",
+      "lines": 570,
+      "bytes": 26198,
+      "sha256": "57e8307c5c73a37e6a7a9e9e03fa19a043dab2dde093ae5f490ae35eee883a06",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/tests.tap",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/tests.tap"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/A.glb",
+      "status": "added",
+      "lines": 171,
+      "bytes": 77824,
+      "sha256": "fccf947cf8b13cd7f7be70364e33359713b6aee7e22112c708e9202beb7c1583",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/A.glb",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/A.glb"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/B.glb",
+      "status": "added",
+      "lines": 155,
+      "bytes": 63204,
+      "sha256": "aef980e4f8621517e5d57bc92953ef5a6ced984e5b73df94a71535b58691cf74",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/B.glb",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/B.glb"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/existing.glb",
+      "status": "added",
+      "lines": 131,
+      "bytes": 42684,
+      "sha256": "01fea8a29363a37aeebaa029506b31e327160f7b4594bdf70320a4415956c6c9",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/existing.glb",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/existing.glb"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/model-manifest.json",
+      "status": "added",
+      "lines": 86,
+      "bytes": 2046,
+      "sha256": "72f0ee5a03c1620741bfe9f902c27ef33be9089edbdb5b9be50f9ca317a40dca",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/model-manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/model-manifest.json"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-A.html",
+      "status": "added",
+      "lines": 33090,
+      "bytes": 1515623,
+      "sha256": "a4f521a43eb88154f0be860871bbfd1457890486c0d3e6dd8309346bcc3453fd",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-A.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-A.html"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-B.html",
+      "status": "added",
+      "lines": 33090,
+      "bytes": 1496127,
+      "sha256": "27e5075cb7637ce0a597e726424bfffb16516a602ce205f9d152253237a892c5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-B.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-B.html"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-existing.html",
+      "status": "added",
+      "lines": 33090,
+      "bytes": 1468774,
+      "sha256": "c66c00fa20b458a59f43b88406c9bcbae2c7fb5453f93a4a436a68f5bb851480",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-existing.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/standalone-existing.html"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/viewer.bundle.js",
+      "status": "added",
+      "lines": 33083,
+      "bytes": 1409548,
+      "sha256": "05d53a55b93d72a5b9abad42daf08a42e8e058fc5e00fb9f51e32e92084a9a99",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/viewer.bundle.js",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/viewer.bundle.js"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/viewer.html",
+      "status": "added",
+      "lines": 7,
+      "bytes": 2192,
+      "sha256": "49373be1c1dfb515d63ba1ea55e474994dc01a3948fe1be82240eadadc27e20b",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/viewer.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/3d/viewer.html"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/design-book.pdf",
+      "status": "added",
+      "lines": 36281,
+      "bytes": 4217007,
+      "sha256": "f90304d6c3f16f975faf9afcffa3c4a190bd40568fa828f5bc41aa8ff6775c14",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/design-book.pdf",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/design-book.pdf"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/elevation-south.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 3666,
+      "sha256": "56d380d5fd10262ea78accc001dba938006e9cf6182955703498b580496ab229",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/elevation-south.svg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/elevation-south.svg"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-A.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 11223,
+      "sha256": "98477a4b0da3c41c4035ae903343a25ff826814173eb3b98b2cd5f96b595adb9",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-A.svg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-A.svg"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-B.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 12113,
+      "sha256": "3f507f0d6634a2d18eec8c95edb4f01c96649d23d6a0881132c5ed3986fce0d1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-B.svg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-B.svg"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-existing.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 4495,
+      "sha256": "e867b87f8920f31fd6b73e09d395737006fad43f04487505bfcb79a9bc713189",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-existing.svg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/plan-existing.svg"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/section-long.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 4923,
+      "sha256": "9da875e644321c9712d342f46f4addc082ade87ea2bb0f88c16beab8b59e64bf",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/section-long.svg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/section-long.svg"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/site-analysis.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 11107,
+      "sha256": "9fde4d0caedbb27b63c1337faf36ac03520662a7179200ba2c37ca3bb125d898",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/site-analysis.svg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/drawings/site-analysis.svg"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-aerial.png",
+      "status": "added",
+      "lines": 177,
+      "bytes": 51114,
+      "sha256": "ac3db893f4c6a015ff34e61105c2437d1cc0b25423cfb611a71a6dc3da15e5a3",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-aerial.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-aerial.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-exterior.png",
+      "status": "added",
+      "lines": 231,
+      "bytes": 68058,
+      "sha256": "764000f020d4edea3e94dac25ce875f0221860216e610e674654f7e05d6abb2e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-exterior.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-exterior.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-interior.png",
+      "status": "added",
+      "lines": 296,
+      "bytes": 79287,
+      "sha256": "b253aa72f330d729ed57f3cec139e90d8b3bd00d1d3a9e8d50ccd2eafc66e3e8",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-interior.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-interior.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-reading.png",
+      "status": "added",
+      "lines": 223,
+      "bytes": 47451,
+      "sha256": "e2624b2c80949a892c2002f37a2dc35a1bc9a23d54a5f92d39e51e14573845a7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-reading.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-reading.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-south.png",
+      "status": "added",
+      "lines": 179,
+      "bytes": 50356,
+      "sha256": "a713f8926ff8f2e0e7931099fee8800f058b2d461d72e502bcd5d2114cd3a7af",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-south.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-south.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-tea.png",
+      "status": "added",
+      "lines": 387,
+      "bytes": 84012,
+      "sha256": "aebdabed72eb0019f25697b374eb31430c376c680bc0bf10ddc756fcc3e8d02e",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-tea.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/A-tea.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-aerial.png",
+      "status": "added",
+      "lines": 191,
+      "bytes": 51479,
+      "sha256": "fbb4771bd493b3d89c37d78597ac7a1e5fa667a5089201594dccd5d2586df3b6",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-aerial.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-aerial.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-east.png",
+      "status": "added",
+      "lines": 370,
+      "bytes": 91466,
+      "sha256": "052dd740fc8dc1668a83107ce126e02d4b4a4fe7b33580272a83bbf2fbe717c7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-east.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-east.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-exterior.png",
+      "status": "added",
+      "lines": 222,
+      "bytes": 62527,
+      "sha256": "12dd2387e09443a7507f54f79580cde27f7cfb0296fe88d8814fa15db2b649a7",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-exterior.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-exterior.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-interior.png",
+      "status": "added",
+      "lines": 288,
+      "bytes": 73915,
+      "sha256": "48922f1c7de27e64143bed40d4cba938a72e04caa3f8b7cd946e6e7785729d63",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-interior.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-interior.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-south.png",
+      "status": "added",
+      "lines": 124,
+      "bytes": 47258,
+      "sha256": "eb1aca428809d0110be0d46594d877c48bff8ce9206fa4ba24866c12e54cf31f",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-south.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/B-south.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/existing-exterior.png",
+      "status": "added",
+      "lines": 168,
+      "bytes": 51025,
+      "sha256": "dc249a828a88e0b4a0c656c118eddd850687f68fe4c438797c17089439feb3ad",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/existing-exterior.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/renders/existing-exterior.png"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/river-pavilion-concept-teaser.mp4",
+      "status": "added",
+      "lines": 3933,
+      "bytes": 994975,
+      "sha256": "e1dc89fc8eca72a4f5a7db33849499d895a163929b5bc4186fdae025bbc27232",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/river-pavilion-concept-teaser.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/river-pavilion-concept-teaser.mp4"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/index.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 2118,
+      "sha256": "34a8ba68ea87c81c017c4b8250c28c4d9dd14457e75f0f84496082e75876f22a",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/index.html"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/portfolio.html",
+      "status": "added",
+      "lines": 12,
+      "bytes": 23903,
+      "sha256": "c114c65c1313a0fbba93f2e33dbe156c93e1a1d3938304301976602f20c1bdc1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/portfolio.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/portfolio.html"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/01_Site Plan.webp",
+      "status": "added",
+      "lines": 2888,
+      "bytes": 701456,
+      "sha256": "b72f8c8219773d99620378686445d8a79a637e5b115ba70321edb53236d5ba86",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/01_Site%20Plan.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/01_Site%20Plan.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/02_General Arrangement Plan.webp",
+      "status": "added",
+      "lines": 324,
+      "bytes": 91954,
+      "sha256": "2b078f5f2c25f33d1843e5468feef7b5da147ca7d1859def6ff388d4b7ddaa23",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/02_General%20Arrangement%20Plan.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/02_General%20Arrangement%20Plan.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/03_General Arrangement Elevations.webp",
+      "status": "added",
+      "lines": 127,
+      "bytes": 30766,
+      "sha256": "fe1d3fea0af245e95462da06eba411f4fb421f1cbb68aae6ff933f5462c58701",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/03_General%20Arrangement%20Elevations.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/03_General%20Arrangement%20Elevations.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/04_General Arrangement Sections.webp",
+      "status": "added",
+      "lines": 203,
+      "bytes": 55314,
+      "sha256": "8ebbcd630168bff6eb53b65b7dfaedb9e1b78b477319dc95dfad6bc7ec73b699",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/04_General%20Arrangement%20Sections.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/04_General%20Arrangement%20Sections.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/05_Interior Elevations.webp",
+      "status": "added",
+      "lines": 335,
+      "bytes": 69814,
+      "sha256": "d902f669a84e5b178dbb3b879a24793b028fed1a08343b0962fea637b47e7fbe",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/05_Interior%20Elevations.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/05_Interior%20Elevations.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/06_Detail Sections and Elevations.webp",
+      "status": "added",
+      "lines": 421,
+      "bytes": 80628,
+      "sha256": "260636e3f0f355cf1c5ae9045a27e1439574bdc03ef24b08a4f0d12c91f19ae3",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/06_Detail%20Sections%20and%20Elevations.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/06_Detail%20Sections%20and%20Elevations.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/07_Construction Details.webp",
+      "status": "added",
+      "lines": 692,
+      "bytes": 181384,
+      "sha256": "2dad5bcadfdff06d3e510a2a12fd28f738742e83f05478d28d917f3ca75f1c78",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/07_Construction%20Details.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/habs/07_Construction%20Details.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/02_colour_dining-area_looking-north-west.webp",
+      "status": "added",
+      "lines": 13648,
+      "bytes": 3448098,
+      "sha256": "2976fdc6d840bec8ee611c1b4d03e2dc365d03d0d1cd5d686c5db08eb363ae43",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/02_colour_dining-area_looking-north-west.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/02_colour_dining-area_looking-north-west.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/03_colour_south-lawn_looking-north.webp",
+      "status": "added",
+      "lines": 15292,
+      "bytes": 3897812,
+      "sha256": "d05dfc9d5b84e4f5b40b970e3720431f96f507b999965f89736b54c3ba375cc9",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/03_colour_south-lawn_looking-north.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/03_colour_south-lawn_looking-north.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_detail_column-to-fascia.webp",
+      "status": "added",
+      "lines": 1248,
+      "bytes": 327906,
+      "sha256": "953face22b085699c35f189c0b643381c7458a6a2595e2e90b2c913c20baf8a5",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_detail_column-to-fascia.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_detail_column-to-fascia.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_sleeping-area_looking-north.webp",
+      "status": "added",
+      "lines": 13198,
+      "bytes": 3399902,
+      "sha256": "287d77044fb78a84084515032809d953e05fa9d8757b0847e809b57aa7f541d1",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_sleeping-area_looking-north.webp",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/photos/10_colour_sleeping-area_looking-north.webp"
+    },
+    {
+      "path": "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/source_manifest.json",
+      "status": "added",
+      "lines": 184,
+      "bytes": 11133,
+      "sha256": "19fe6f32ff6a551663306812453c3de9f4ddebc66ad5995f646b56acce3eac95",
+      "blobUrl": "https://github.com/liguanglong11/3Dbuild/blob/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/source_manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/3Dbuild/a575c27dab5983d41dc0dd9ac8f39d5c1d430d43/%E4%BA%A4%E6%8E%A5%E5%8C%85/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/sources/source_manifest.json"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/L1.md",
+    "L2": "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/L2.md",
+    "L3": "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/L3.json"
+  },
+  "report_sha256": {
+    "L1": "66227eaf56fc337cf196155707ca21423417ac31b73b925681581c004dc526ad",
+    "L2": "e96ab42891b3732555ad0478176c2e2fc0ca1a81e1d32571cd4e356a39e1b2f0",
+    "L3": "f1f1281612750b18ca704a23b07dbace473b8ebbded1ce2dfb183cffe964b0f2"
+  }
+}
