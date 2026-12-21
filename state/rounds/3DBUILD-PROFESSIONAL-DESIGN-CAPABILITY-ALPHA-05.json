@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-21T04:48:13.404Z",
+  "task": {
+    "task_id": "3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
+    "title": "MAIBuild Professional Design Capability Alpha 05：引入更强模型（若可用）并做双模型独立对照；完成一个全新商业空间项目的完整设计、验证、图纸、三维、视觉与双轨视频；用 PDS v1.0 / PSP v2.0 及本轮新增的工程图纸组做六组独立质量门；诚实报告 L2/W2/P2 结果，不降低标准、不伪造模型或专业证据。",
+    "text_path": "state/tasks/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05.md",
+    "text_sha256": "35a797207e9460635c53fc454f8888baad4867b427ad21b7aee0512dd9b70127"
+  },
+  "commit": "36c8727902bfd532debacc38aea8c75ab37ca746",
+  "base_commit": "17fc39adaacb67b66a9cd4e5258ecffac5094730",
+  "branch": "professional-design-capability-alpha-05",
+  "changed_files": [
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/assemble_videos.py",
+      "status": "added",
+      "lines": 100,
+      "bytes": 7363,
+      "sha256": "782d174186b4133d4cc5e8c1af8cd3011cd6770ace06c4765f882f56a76ebd45"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/build_scene.py",
+      "status": "added",
+      "lines": 171,
+      "bytes": 11205,
+      "sha256": "bde001bfe088fc7c7391d4e71cb5f91b317f85a2d07cd54c5e9700795989d4c5"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/design.py",
+      "status": "added",
+      "lines": 173,
+      "bytes": 13443,
+      "sha256": "6e96ca1fbbb3ea4d64d900e19616ae9074a43aed2d975193b54fdb38e911824f"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/make_audio.py",
+      "status": "added",
+      "lines": 47,
+      "bytes": 3214,
+      "sha256": "16b09cd8d31f1727df29ba548dfda84d2b881889e74e6393ae04225df5667858"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/make_drawings.py",
+      "status": "added",
+      "lines": 307,
+      "bytes": 22734,
+      "sha256": "a329bfc245d354b6887c57e95d907c7c3feaf665050e7aa1e695fe52be53e592"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/render_moves.py",
+      "status": "added",
+      "lines": 36,
+      "bytes": 2422,
+      "sha256": "eefba23eecc28207332e31e02c3dc377e1196a111330a8342796a186addb2ee0"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/render_views.py",
+      "status": "added",
+      "lines": 10,
+      "bytes": 792,
+      "sha256": "a856964df6dedb2467854845e33b7a942456f0fb43bf0062006817d16dc384eb"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/studio_gate.mjs",
+      "status": "added",
+      "lines": 11,
+      "bytes": 919,
+      "sha256": "0641cb1811e8fd8b43c2901ceded51650b5c4f738982f13ec2b8f101093fc42c"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/svg_to_png.mjs",
+      "status": "added",
+      "lines": 12,
+      "bytes": 541,
+      "sha256": "1fdd2b129c9a1683b65e51532ba09492e6faa4bdecb2990cd8ae746e69c2104c"
+    },
+    {
+      "path": "mbp/examples/professional-design-capability-alpha-05/verify_design.py",
+      "status": "added",
+      "lines": 140,
+      "bytes": 8842,
+      "sha256": "457f6ec2a7c61f53ef8337146ab2efc907306e29e8f479d5dffb129312261a39"
+    },
+    {
+      "path": "mbp/test/26_professional_design_capability_alpha05.test.mjs",
+      "status": "added",
+      "lines": 23,
+      "bytes": 2101,
+      "sha256": "ad71b0ffeb9892f9b7180a71132bdb08a1bf4bf7d6e3038c6030228c4ed8f3e7"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 870,
+      "bytes": 42818,
+      "sha256": "62c9927c16128d74d410aff498ec198463b7d1b4ce3f96327cc3748868798c1a"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 33,
+      "bytes": 14147,
+      "sha256": "72e78271d5688193086102d0c53f030f259a15b478631ffc3283623654eac75d"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1802,
+      "bytes": 66041,
+      "sha256": "2bcbf7f28b10b8e2e6d4829d5feefd14ed8bab46f3af5f68750a4ecf714865f6"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/README.md",
+      "status": "added",
+      "lines": 34,
+      "bytes": 2144,
+      "sha256": "7e86ab2f358063685572d3c16334e0210517890936a9d43a0cc494c8e1c4f5f6"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/REPORT.md",
+      "status": "added",
+      "lines": 94,
+      "bytes": 9610,
+      "sha256": "77f2ebc70794ce2d7be42f36a056d682daf4634fbf41d6db723aba946df47d3d"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/RESEARCH_ALPHA05.md",
+      "status": "added",
+      "lines": 33,
+      "bytes": 3982,
+      "sha256": "e47d63a93bd2f14842a7b629fee449dbdd240885f6e93064d080cc4b4ce52f07"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/STUDIO_GATE_STANDARD_v1.0.json",
+      "status": "added",
+      "lines": 165,
+      "bytes": 2912,
+      "sha256": "9772f3fbcbd851ff05e879cc6d3ee4a74647c27e76fde75d506ef39dd3659508"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/agent-trace.jsonl",
+      "status": "added",
+      "lines": 9,
+      "bytes": 1355,
+      "sha256": "d4259f96770d3eefa8cb921ad37c606d0cb35e17cd337176b23350fc4b001183"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/brief/design-brief.json",
+      "status": "added",
+      "lines": 54,
+      "bytes": 4054,
+      "sha256": "f12399456cc0ccb2610fa8a0a00e8ad88c628493145537114d56d36d3974d04d"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/brief/design-proposal.schema.json",
+      "status": "added",
+      "lines": 21,
+      "bytes": 2334,
+      "sha256": "c1202d12036b8611e94f594cf50d7e93006f5ebc0ca481e5cb556b48d18d1fde"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/design.json",
+      "status": "added",
+      "lines": 1198,
+      "bytes": 24206,
+      "sha256": "57bc2dd0e98f9beba65dc07e5e86bdb92e864ca3d3493f6eef2e1ac8155c7991"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/file-manifest.json",
+      "status": "added",
+      "lines": 308,
+      "bytes": 10048,
+      "sha256": "da00ffa00a85071b605d419e98c68bc663de5721c8a53803fdf1b906b9aed6bc"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/iteration-log.json",
+      "status": "added",
+      "lines": 63,
+      "bytes": 2974,
+      "sha256": "469dab62019ded075d09e3feeea43a07d5649bcaf0de28ecc21506d1ddf739d0"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/media-checks.json",
+      "status": "added",
+      "lines": 158,
+      "bytes": 5098,
+      "sha256": "e897fa148b20973b195b638a15397686e2dab27a182ce40ed0e0a7920c133d23"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/model-availability.json",
+      "status": "added",
+      "lines": 24,
+      "bytes": 936,
+      "sha256": "4274bdfb8a1ab59e6571a840a1740b5f3f272fe870f5a70b906db1dad3866b8f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/model-compare/EXPERIMENT_A_STATUS.json",
+      "status": "added",
+      "lines": 30,
+      "bytes": 1483,
+      "sha256": "2e3a24351b5495e5799767b91fd3c246c8e5c18510f162a630f0a890f7cf2c20"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/studio-gate-output.json",
+      "status": "added",
+      "lines": 137,
+      "bytes": 2542,
+      "sha256": "0376c026df3bda7925f538dfaed0725fae1cba31a648ff509a6879be637a59eb"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/studio-gate-results.json",
+      "status": "added",
+      "lines": 319,
+      "bytes": 10924,
+      "sha256": "7f8887d4292145813e2e4caff67d1504c1337599163474f97ddc6be693135fb5"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/tests.tap",
+      "status": "added",
+      "lines": 585,
+      "bytes": 26829,
+      "sha256": "da6edc3601026412569452317c6d813c4d56895c7b7b1e0269ca1226bfff820c"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/verification.json",
+      "status": "added",
+      "lines": 138,
+      "bytes": 5053,
+      "sha256": "c3c4f6643c7c965bf2d8d49ad84e2cc14700760935192d32722c9092d683ed1f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/evidence/visual-routes.json",
+      "status": "added",
+      "lines": 33,
+      "bytes": 1260,
+      "sha256": "a3a57b03a72b7fdbbc583f93d974ca822e4fb823288c74692f9410a278821ad4"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/ember-tide.blend",
+      "status": "added",
+      "lines": 8083,
+      "bytes": 5600482,
+      "sha256": "bb47ca44805eb91c30cebf39aee06ed31f607aa4165f076facbf93fddfe3150b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/ember-tide.blend1",
+      "status": "added",
+      "lines": 8059,
+      "bytes": 5650826,
+      "sha256": "af49448bfd4d16be24e7b379af97e1d2dd00596135b491733d567bab58e7993b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/ember-tide.glb",
+      "status": "added",
+      "lines": 13142,
+      "bytes": 2533500,
+      "sha256": "3315afb5671fb4f9e62145f6d03f69410abe8a4f3fcdf5a54ce0666e4a8fe5df"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/et-axon.png",
+      "status": "added",
+      "lines": 3420,
+      "bytes": 1432542,
+      "sha256": "22e514cf95fa9b77e391a90fbcb718541a574e10162057536ae5d4121e52cd7c"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/et-bar.png",
+      "status": "added",
+      "lines": 3321,
+      "bytes": 1370408,
+      "sha256": "90178378b845e198a0ca213da3b1255924fa2b62ead588fb3d183ff1e57ee881"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/et-dining.png",
+      "status": "added",
+      "lines": 3515,
+      "bytes": 1456077,
+      "sha256": "350b082b6bcea1c20a6e5aece70138843970d2546629d95cf43c61df49c35efc"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/et-entry.png",
+      "status": "added",
+      "lines": 3793,
+      "bytes": 1521235,
+      "sha256": "3ba52648a361c9abdc58bc3184dabea029626dca0f28a932a80da386df8967d1"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/et-pass.png",
+      "status": "added",
+      "lines": 3275,
+      "bytes": 1259163,
+      "sha256": "743f5f563444ec759a67a54038d7ce03309676b15202c0c91e950cc86029c97a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/blender/et-private.png",
+      "status": "added",
+      "lines": 3395,
+      "bytes": 1439547,
+      "sha256": "d5395f799e05fa44914e3b8385902470387c46f29313b6c10465cde5ab24ce58"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-00.png",
+      "status": "added",
+      "lines": 314,
+      "bytes": 117966,
+      "sha256": "aab1ba9d346845ced20afc6a34db6bcfd63e9efc36b7bdb26d3495e8b06060c7"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-00.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 6865,
+      "sha256": "5f17f38071f58c3aa51bbb5f23911211e3f67bdbdd15cbe0a6483499a5fda097"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-01.png",
+      "status": "added",
+      "lines": 254,
+      "bytes": 77967,
+      "sha256": "41bfc267c7c2ef17e2195c37831655faebd25a9984173be669cee7767509af5d"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-01.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 6904,
+      "sha256": "52ae19fb42bb1098cd51ded200900dcc77ec97bb669126506da820f54ede8bf5"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-02.png",
+      "status": "added",
+      "lines": 260,
+      "bytes": 95393,
+      "sha256": "4bbd3188de74082805023af86a4c16288856c57fe6fe2e0b3a5f601e53c74b2a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-02.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 22097,
+      "sha256": "2da2b0af75f667ead665416fbdc6e7ef178c563da4669896e554251fbe250d10"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-03.png",
+      "status": "added",
+      "lines": 231,
+      "bytes": 87564,
+      "sha256": "e86e80903ecc04035b6c6f4e6f9308ed59bcf2082946aeb805a338d1fe3bcf16"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-03.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 20353,
+      "sha256": "bda6afeb2693cf0774b622effd02fe8e6b02150ebe7a8d6a76778353f9a52c63"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-04.png",
+      "status": "added",
+      "lines": 247,
+      "bytes": 96710,
+      "sha256": "25c62c303dafcbd481b49d3128376c2defd18dd33884725b95748f2d0c4d19cd"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-04.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 20921,
+      "sha256": "424e2993b70061411cafb85c1612dcb8c4395028f38cff5a54e2896a6e238968"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-05.png",
+      "status": "added",
+      "lines": 352,
+      "bytes": 126031,
+      "sha256": "8f86183a6e97a1aa7dd037a0edec13cbf5cf89f27eaf3a5b983eb027e637dce4"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-05.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 28163,
+      "sha256": "b058a4991524456f1d943e3057aacd61e3ddb78ea80a40346cd14e23323bbb62"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-06.png",
+      "status": "added",
+      "lines": 267,
+      "bytes": 96719,
+      "sha256": "a15ba2408dc4ee20f2a5ce2ac1675256348e43ab57ab65b99bb5c48b9570aa9f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-06.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 15683,
+      "sha256": "0c57346d3af0097a84d2eb7b311d53cee9f2c22be9bc86d0aa7996b268677180"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-07.png",
+      "status": "added",
+      "lines": 122,
+      "bytes": 57808,
+      "sha256": "c93d365c88c680418dc265e748c1a11cc18613940560fffa0d79d25be1922a44"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-07.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 11136,
+      "sha256": "9dcaf6bca403bb12e8f3ac2a65eb6e3750dd4ff448de25d98eaad529f5c59990"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-08.png",
+      "status": "added",
+      "lines": 135,
+      "bytes": 59205,
+      "sha256": "b2a395328676da5e226458340dccdbd73d4616409c5b7362a84023e48fe63033"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-08.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 6813,
+      "sha256": "bcb47460da92a27a0ab156768fbc5009faeae9947dfc25bdb5b1eda1eaf1958a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-09.png",
+      "status": "added",
+      "lines": 270,
+      "bytes": 109399,
+      "sha256": "87207a1edeaeef49bfce8c8bd18421841700661d3985b4cef66ba37c00f88f3e"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-09.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 14062,
+      "sha256": "ed8ecdb7602aa44ac9af4a478462f3f52fcc2a7e85f4e44dacbf6dbcd555d22c"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-10.png",
+      "status": "added",
+      "lines": 407,
+      "bytes": 127370,
+      "sha256": "b51ff50b47bddc9d49786f57e63a7cb4b2a34d750bf23748465e89afdf1e668e"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-10.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 23118,
+      "sha256": "f91ca18bba58f149acdfcf776b42262e36ceffce7976e1519fe11c7711ff467f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-11.png",
+      "status": "added",
+      "lines": 119,
+      "bytes": 69960,
+      "sha256": "242979728a0838cc159fb1af800be2aba3f90454f0bb7327606129a852a9116c"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-11.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 5347,
+      "sha256": "35a2915ab508208f3ee3d3250e8f412df6bebade724fae97e06c11bb5fe40dd3"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-12.png",
+      "status": "added",
+      "lines": 425,
+      "bytes": 139102,
+      "sha256": "12747f571a6e21f5732eee196f2ab81d38b822fe8ac3179df777e4358470f986"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/drawings/A-12.svg",
+      "status": "added",
+      "lines": 1,
+      "bytes": 9029,
+      "sha256": "c83764a0525c133df1fb52ef06de5423319682560f0f33c597aa39f1f65dcc18"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/promo-audio/promo-music-original.wav",
+      "status": "added",
+      "lines": 65718,
+      "bytes": 5222444,
+      "sha256": "78e2b7c416caee0ed2c377565010195ebf729d6fd778d7d6f1035b1c3c49b722"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/promo-audio/promo-voice-cues.json",
+      "status": "added",
+      "lines": 50,
+      "bytes": 1049,
+      "sha256": "f117f17a2774ee90ddd0e4d0b5b5161fb57195f3db08b8c076d2a6eb901024bd"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/promo-audio/promo-voice.wav",
+      "status": "added",
+      "lines": 7961,
+      "bytes": 2611244,
+      "sha256": "2bb3d5c3c5bc64aa0605c977db4d3bf198a78c30f88ba3024e45c2e81c304435"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/promo/alpha05-ember-tide-promo-with-sound.mp4",
+      "status": "added",
+      "lines": 20228,
+      "bytes": 5324007,
+      "sha256": "268b7a9308de00bc160917324982275510e98132e33addedf74a5c73321dbdac"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/promo/alpha05-ember-tide-promo.mp4",
+      "status": "added",
+      "lines": 18199,
+      "bytes": 4662022,
+      "sha256": "57eb33da7a3937692db9c08edc4e2f7499cf6f521e0474b3ade0227f158f33f0"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/generated/walkthrough/alpha05-design-walkthrough.mp4",
+      "status": "added",
+      "lines": 23371,
+      "bytes": 5943498,
+      "sha256": "63c66995c48cd805660296c44bdf726d61700fce976620024a4f62504c12a66e"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/index.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 3090,
+      "sha256": "b082033c5702bad8d0417a210532ffaf1bc908ac66d455ab20452bc626e5d60f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_05_2026-12-21/promo-storyboard.json",
+      "status": "added",
+      "lines": 121,
+      "bytes": 3559,
+      "sha256": "c2b4e8b11d3c7957d3416ac50e8a69a58b9d93ba8a85397589735270a93faf80"
+    }
+  ],
+  "plan_changes": [
+    "plan r22/current r42: phase PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05, milestone AM-PDC05, PDC05-1..7 completed.",
+    "H-23: Human authorised model comparison, new project, verification, drawings, model, dual videos and self-review with no standard lowering.",
+    "next action waits Human; D-01 program rebalancing needs confirmation; independent review and model comparison are external dependencies."
+  ],
+  "question": "请评估 Professional Design Capability Alpha05。关键判断：1) 是否使用了全新商业空间项目（EMBER & TIDE），而非修补 Alpha03/04 的 River Pavilion？2) Max vs Flash 模型对照是否真实执行？本轮请求的 DeepSeek V4.1 Max/Flash 在本 Harness 不可用（唯一授权 minimax-m4/MiniMax-M4，无推理等级），且两个同模型独立设计代理均耗尽上下文未产出提案——是否被如实标记为 BLOCKED 而非伪造结果？3) 设计是否真正完成：18 分区铺满 420.0 m2、20 开口、5 路线、56/12/12 座；验证器 18 项 16 PASS/1 FAIL/1 NOT_VERIFIED；唯一 FAIL 是 V-03（5 个空间低于 brief 最小值）并以决策 D-01 与算术说明呈现，是否诚实？4) 自主迭代是否有证据：第 1 轮验证发现 5 个真实缺陷（柱压边界净宽 -0.10 m、plant room 不可达、客/服路线规则缺失、通道 1.00/1.15 m、面积不足），修复后 16 PASS？5) 图纸与工程：13 张图纸成册且 ED 8/8 PASS（相对 Alpha03 的 DR 全 FAIL 是实质进步），但工程类（结构/消防/无障碍/机电/声/光/造价）是否仍全部未验证？6) 视觉：6 张 Cycles 静帧、642 objects，但无人物/食物/陈设、材质未贴图，VQ-01 是否被如实判为未过？主模型不能直接读图，靠 modlens 视觉桥接核验，是否已披露？7) 两套视频：漫游 19.1s（96 帧真实相机路径，WV-04 穿玻璃已修复为 PASS，但 WV-08 低清/无音轨 FAIL）；宣传片 27.2s（4 个真实相机移动+TTS+原创配乐，PV-03/PV-05 FAIL）——是否避免了 Alpha04 静帧慢推冒充电影镜头的问题？8) 质量门六组独立判定、硬门不可平均是否保持？9) 115/115 测试是否只验证产物与门禁而非设计质量？10) 是否越界（生产/Vena/dirty/A3-2/付费/AI 图）？11) 最终标签：SELF_REVIEW_PASS 仅过程；design L2 FAIL、engineering PASS、visual/W2/P2/XM FAIL；模型对照与独立评审外部依赖；下一阶段 Human。",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/L1.md",
+    "L2": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/L2.md",
+    "L3": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/L3.json"
+  },
+  "report_sha256": {
+    "L1": "1126ee849d9121a26d03e1107c82911a5bafb0a7e31db8f120cfafc71aecfedc",
+    "L2": "ceff3299e2dbbc2cfac788f7cfc0a65e1e66577e7b8b51ba7d29a999a523bd59",
+    "L3": "3b28c6a7e19804af85cf598cc36a9146b93a54080692fbb634864cf5b9182afd"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "79773c9cf5c80df8ba83a4a8dc664498747ee97c641df1cd9d3d80ebae73db79"
+}

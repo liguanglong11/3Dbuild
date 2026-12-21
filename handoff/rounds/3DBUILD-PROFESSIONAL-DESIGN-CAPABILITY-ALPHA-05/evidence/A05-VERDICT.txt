@@ -1,0 +1,1 @@
+New project EMBER & TIDE. Design L2 FAIL (13/32, 12 hard gates). Engineering & drawing 8/8 PASS (first time). Visual FAIL, walkthrough W2 FAIL, promo P2 FAIL, cross-media XM FAIL. Model comparison BLOCKED (Max/Flash unavailable; both independent agents produced nothing). Verifier 16 PASS / 1 FAIL (documented D-01) / 1 NOT_VERIFIED. 115/115 tests.
