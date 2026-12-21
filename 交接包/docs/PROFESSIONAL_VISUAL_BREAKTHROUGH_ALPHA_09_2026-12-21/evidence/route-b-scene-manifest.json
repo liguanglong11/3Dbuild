@@ -1,0 +1,510 @@
+{
+  "route": "B",
+  "base_route_a_blend": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_a/route-a.blend",
+  "out_blend": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_b.scene.blend",
+  "geometry_policy": "architecture kept from Alpha 08/Route A; all 69 design furniture footprints/positions retained; rebuilt presentation geometry stays inside original furniture footprints where applicable",
+  "design_furniture_count": 69,
+  "lots_built": 69,
+  "counts": {
+    "all_objects": 1110,
+    "mesh_objects": 1074,
+    "lights": 22,
+    "text_objects": 5,
+    "asset_instances": 24,
+    "props": 500
+  },
+  "asset_instances": [
+    {
+      "name": "A09.plant.1",
+      "asset": "potted_plant_01",
+      "x": 6.2,
+      "y": 0.6,
+      "z": 0.0,
+      "scale": 1.1851851851851851,
+      "rot": 0.6,
+      "height_m": 1.6
+    },
+    {
+      "name": "A09.plant.2",
+      "asset": "potted_plant_01",
+      "x": 19.4,
+      "y": 0.6,
+      "z": 0.0,
+      "scale": 1.1851851851851851,
+      "rot": 2.2,
+      "height_m": 1.6
+    },
+    {
+      "name": "A09.plant.3",
+      "asset": "potted_plant_02",
+      "x": 19.4,
+      "y": 4.4,
+      "z": 0.0,
+      "scale": 1.902497027348395,
+      "rot": 3.5,
+      "height_m": 1.6
+    },
+    {
+      "name": "A09.plant.4",
+      "asset": "potted_plant_01",
+      "x": 0.6,
+      "y": 4.6,
+      "z": 0.0,
+      "scale": 1.1851851851851851,
+      "rot": 5.0,
+      "height_m": 1.6
+    },
+    {
+      "name": "A09.plant.5",
+      "asset": "potted_plant_01",
+      "x": 7.6,
+      "y": 4.6,
+      "z": 0.0,
+      "scale": 1.1851851851851851,
+      "rot": 1.4,
+      "height_m": 1.6
+    },
+    {
+      "name": "A09.plinth_hero.1",
+      "asset": "ceramic_vase_01",
+      "x": 12.0,
+      "y": 1.2,
+      "z": 0.901,
+      "scale": 1.15,
+      "rot": 0.3,
+      "height_m": 0.46
+    },
+    {
+      "name": "A09.plinth_hero.2",
+      "asset": "ceramic_vase_02",
+      "x": 13.9,
+      "y": 1.2,
+      "z": 0.901,
+      "scale": 1.0,
+      "rot": 0.6,
+      "height_m": 0.309
+    },
+    {
+      "name": "A09.plinth_hero.3",
+      "asset": "ceramic_vase_03",
+      "x": 15.8,
+      "y": 1.2,
+      "z": 0.901,
+      "scale": 1.15,
+      "rot": 0.8999999999999999,
+      "height_m": 0.477
+    },
+    {
+      "name": "A09.plinth_hero.4",
+      "asset": "ceramic_vase_04",
+      "x": 17.7,
+      "y": 1.2,
+      "z": 0.901,
+      "scale": 1.1,
+      "rot": 1.2,
+      "height_m": 0.376
+    },
+    {
+      "name": "A09.plinth_hero.5",
+      "asset": "brass_vase_01",
+      "x": 12.6,
+      "y": 3.6,
+      "z": 1.101,
+      "scale": 0.75,
+      "rot": 1.5,
+      "height_m": 0.519
+    },
+    {
+      "name": "A09.plinth_hero.6",
+      "asset": "ceramic_pot",
+      "x": 15.0,
+      "y": 3.6,
+      "z": 1.101,
+      "scale": 0.85,
+      "rot": 1.7999999999999998,
+      "height_m": 0.316
+    },
+    {
+      "name": "A09.plinth_hero.7",
+      "asset": "ceramic_vase_01",
+      "x": 17.4,
+      "y": 3.6,
+      "z": 1.101,
+      "scale": 0.9,
+      "rot": 2.1,
+      "height_m": 0.36
+    },
+    {
+      "name": "A09.table.gallery.teaset",
+      "asset": "tea_set_01",
+      "x": 16.92,
+      "y": 2.4,
+      "z": 0.762,
+      "scale": 0.79,
+      "rot": 0.0,
+      "height_m": 0.13
+    },
+    {
+      "name": "A09.table.gallery.plate1",
+      "asset": "carved_wooden_plate",
+      "x": 17.55,
+      "y": 2.41,
+      "z": 0.758,
+      "scale": 1.3,
+      "rot": 0.3,
+      "height_m": 0.05
+    },
+    {
+      "name": "A09.table.gallery.cake",
+      "asset": "carrot_cake",
+      "x": 17.55,
+      "y": 2.41,
+      "z": 0.8074,
+      "scale": 0.98,
+      "rot": 0.2,
+      "height_m": 0.096
+    },
+    {
+      "name": "A09.table.gallery.bowl",
+      "asset": "wooden_bowl_01",
+      "x": 18.07,
+      "y": 2.2,
+      "z": 0.758,
+      "scale": 1.0,
+      "rot": 0.5,
+      "height_m": 0.094
+    },
+    {
+      "name": "A09.table.gallery.vase",
+      "asset": "brass_vase_01",
+      "x": 18.34,
+      "y": 2.57,
+      "z": 0.758,
+      "scale": 0.58,
+      "rot": 0.3,
+      "height_m": 0.402
+    },
+    {
+      "name": "A09.table.gallery.book",
+      "asset": "binder_notebook",
+      "x": 17.02,
+      "y": 2.69,
+      "z": 0.759,
+      "scale": 0.63,
+      "rot": 0.42,
+      "height_m": 0.016
+    },
+    {
+      "name": "A09.counter.cake",
+      "asset": "carrot_cake",
+      "x": 1.55,
+      "y": 3.61,
+      "z": 1.1660000000000001,
+      "scale": 1.03,
+      "rot": 0.4,
+      "height_m": 0.101
+    },
+    {
+      "name": "A09.counter.teaset",
+      "asset": "tea_set_01",
+      "x": 4.35,
+      "y": 3.6,
+      "z": 1.051,
+      "scale": 0.72,
+      "rot": -0.08,
+      "height_m": 0.119
+    },
+    {
+      "name": "A09.table.tea1.teaset",
+      "asset": "tea_set_01",
+      "x": 1.6,
+      "y": 1.28,
+      "z": 0.754,
+      "scale": 0.63,
+      "rot": 0.15,
+      "height_m": 0.104
+    },
+    {
+      "name": "A09.table.tea2.teaset",
+      "asset": "tea_set_01",
+      "x": 4.4,
+      "y": 1.28,
+      "z": 0.754,
+      "scale": 0.63,
+      "rot": 0.3,
+      "height_m": 0.104
+    },
+    {
+      "name": "A09.studio.book1",
+      "asset": "binder_notebook",
+      "x": 2.32,
+      "y": 7.4,
+      "z": 0.902,
+      "scale": 0.45,
+      "rot": 0.55,
+      "height_m": 0.011
+    },
+    {
+      "name": "A09.studio.book2",
+      "asset": "binder_notebook",
+      "x": 5.720000000000001,
+      "y": 7.4,
+      "z": 0.902,
+      "scale": 0.45,
+      "rot": 0.85,
+      "height_m": 0.011
+    }
+  ],
+  "text": [
+    {
+      "name": "sign.tea.kiln",
+      "text": "KILN & CO."
+    },
+    {
+      "name": "sign.gallery.kiln",
+      "text": "KILN & CO."
+    },
+    {
+      "name": "sign.gallery.sub",
+      "text": "GALLERY   /   FIRED BY HAND"
+    },
+    {
+      "name": "sign.studio.kiln",
+      "text": "KILN & CO."
+    },
+    {
+      "name": "sign.studio.sub",
+      "text": "STUDIO   /   MAKING"
+    }
+  ],
+  "lights": [
+    {
+      "name": "A09.track.0.light",
+      "type": "SPOT",
+      "energy": 120.0
+    },
+    {
+      "name": "A09.track.1.light",
+      "type": "SPOT",
+      "energy": 120.0
+    },
+    {
+      "name": "A09.track.2.light",
+      "type": "SPOT",
+      "energy": 120.0
+    },
+    {
+      "name": "A09.track.3.light",
+      "type": "SPOT",
+      "energy": 120.0
+    },
+    {
+      "name": "A09.linear.0.light",
+      "type": "AREA",
+      "energy": 36.0
+    },
+    {
+      "name": "A09.linear.1.light",
+      "type": "AREA",
+      "energy": 36.0
+    },
+    {
+      "name": "A09.linear.0.light",
+      "type": "AREA",
+      "energy": 36.0
+    },
+    {
+      "name": "A09.linear.1.light",
+      "type": "AREA",
+      "energy": 36.0
+    },
+    {
+      "name": "A09.pendant.0.light",
+      "type": "POINT",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.pendant.1.light",
+      "type": "POINT",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.pendant.2.light",
+      "type": "POINT",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.pendant.3.light",
+      "type": "POINT",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.pendant.4.light",
+      "type": "POINT",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.downlight.0.light",
+      "type": "AREA",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.linear.0.light",
+      "type": "AREA",
+      "energy": 36.0
+    },
+    {
+      "name": "A09.pendant.0.light",
+      "type": "POINT",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.downlight.0.light",
+      "type": "AREA",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.linear.0.light",
+      "type": "AREA",
+      "energy": 36.0
+    },
+    {
+      "name": "A09.downlight.0.light",
+      "type": "AREA",
+      "energy": 20.0
+    },
+    {
+      "name": "A09.fill.gallery",
+      "type": "AREA",
+      "energy": 35.2
+    },
+    {
+      "name": "A09.fill.tea",
+      "type": "AREA",
+      "energy": 52.8
+    },
+    {
+      "name": "A09.fill.entry",
+      "type": "AREA",
+      "energy": 7.7
+    }
+  ],
+  "camera": {
+    "hero": {
+      "title": "入口 + 核心展廊",
+      "loc": [
+        9.6,
+        0.6,
+        1.55
+      ],
+      "target": [
+        16.5,
+        4.2,
+        1.25
+      ],
+      "lens_mm": 22.0,
+      "alpha08_camera": "unchanged",
+      "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-hero.png"
+    },
+    "studio": {
+      "title": "制陶教学区",
+      "loc": [
+        1.0,
+        5.6,
+        1.55
+      ],
+      "target": [
+        6.5,
+        9.5,
+        1.1
+      ],
+      "lens_mm": 22.0,
+      "alpha08_camera": "unchanged",
+      "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-studio.png"
+    },
+    "gallery": {
+      "title": "展廊 + 作品陈列",
+      "loc": [
+        19.2,
+        1.7,
+        1.55
+      ],
+      "target": [
+        13.5,
+        3.1,
+        1.2
+      ],
+      "lens_mm": 24.0,
+      "alpha08_camera": "reframed (original at 19.4,0.8,1.5 -> 13,3.4,1.1, 24mm was blocked by the plant at 19.4,0.6)",
+      "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-gallery.png"
+    },
+    "tea": {
+      "title": "茶吧 + 展廊连接",
+      "loc": [
+        6.05,
+        1.7,
+        1.55
+      ],
+      "target": [
+        1.9,
+        3.3,
+        1.3
+      ],
+      "lens_mm": 24.0,
+      "alpha08_camera": "reframed (original at 6.2,1,1.45 -> 1.5,3.8,1.1, 26mm was blocked by the plant at 6.2,0.6)",
+      "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-tea.png"
+    }
+  },
+  "materials_used": [
+    "binder_notebook",
+    "brass",
+    "brass_vase_001",
+    "bronze",
+    "card",
+    "carrot_cake",
+    "carved_wooden_plate",
+    "ceramic_pot",
+    "ceramic_vase_01",
+    "ceramic_vase_02",
+    "ceramic_vase_03",
+    "ceramic_vase_04",
+    "charcoal",
+    "clay",
+    "concrete",
+    "concrete_wet",
+    "fabric",
+    "fireboard",
+    "glass",
+    "glass_jar",
+    "glaze_amber",
+    "glaze_blue",
+    "glaze_charcoal",
+    "glaze_cream",
+    "glaze_mist",
+    "glaze_rust",
+    "glaze_sage",
+    "glaze_white",
+    "kiln_body",
+    "kiln_glow",
+    "marble",
+    "oak",
+    "plaster",
+    "ply",
+    "poster_poster.gallery.glaze",
+    "poster_poster.studio.fired",
+    "potted_plant_01_leaves",
+    "potted_plant_01_pot",
+    "potted_plant_02_leaves",
+    "potted_plant_02_pot",
+    "rug_linen",
+    "steel",
+    "tea_set_01",
+    "terrazzo",
+    "warm_led",
+    "wooden_bowl_01"
+  ]
+}

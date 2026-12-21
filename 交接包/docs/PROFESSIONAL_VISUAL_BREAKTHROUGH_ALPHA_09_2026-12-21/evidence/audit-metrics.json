@@ -1,0 +1,86 @@
+{
+  "hero": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.8539,
+    "p50": 0.857,
+    "p90": 0.9992,
+    "p99": 1.0,
+    "clipped_pixel_fraction": 0.1864,
+    "sha256": "b28c1708c98401aaa0c5c0e8922898c98f13a8eab395c27bece733ae6feafaee"
+  },
+  "entry": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.8871,
+    "p50": 0.8799,
+    "p90": 0.9997,
+    "p99": 1.0,
+    "clipped_pixel_fraction": 0.2739,
+    "sha256": "e314c38c4d37e09858489bd7ecdf462bd9ef9e6d2e618d474ab64b6ba61d2bb4"
+  },
+  "studio": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.8204,
+    "p50": 0.8886,
+    "p90": 1.0,
+    "p99": 1.0,
+    "clipped_pixel_fraction": 0.2951,
+    "sha256": "69e187ae0e79a5e86099250a4e51f92f99235983b81fde35d0fb2da8df1fc759"
+  },
+  "gallery": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.7636,
+    "p50": 0.8329,
+    "p90": 0.9845,
+    "p99": 1.0,
+    "clipped_pixel_fraction": 0.1186,
+    "sha256": "7b14a3b488c7edb61e21c732a4e54ccaaa90435f5b806f107e081bde06bd123a"
+  },
+  "tea": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.7723,
+    "p50": 0.8248,
+    "p90": 0.991,
+    "p99": 1.0,
+    "clipped_pixel_fraction": 0.1957,
+    "sha256": "6653d49cb66de36025220b216105fcbfa264363d9b553e4d2f74a01d49dc7592"
+  },
+  "detail": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.7642,
+    "p50": 0.9058,
+    "p90": 0.9319,
+    "p99": 0.9408,
+    "clipped_pixel_fraction": 0.0007,
+    "sha256": "5474d8eacf2108a7452b914668a5c21c4dcacac13a403a05273e8a2b6baae19f"
+  },
+  "axon": {
+    "size": [
+      1400,
+      900
+    ],
+    "mean_luma": 0.3291,
+    "p50": 0.0039,
+    "p90": 0.9812,
+    "p99": 1.0,
+    "clipped_pixel_fraction": 0.1198,
+    "sha256": "e7e09ddb8f6a4e6f2fc25aa863325b73a2ee6383b872ec62c6e8e17c69c97402"
+  }
+}

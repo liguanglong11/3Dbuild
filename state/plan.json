@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 25,
-  "updated_at": "2026-12-21T08:37:34.156601Z",
+  "revision": 26,
+  "updated_at": "2026-12-21T11:08:53.780Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -148,6 +148,11 @@
       "id": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08",
       "title": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 · KILN & CO 完整设计执行（2026-12-21）",
       "detail": "三维模型608对象、7张效果图、13张图纸、设计漫游16.5s、宣传片24.4s；七组质量门全部未达标。"
+    },
+    {
+      "id": "PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09",
+      "title": "PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09 · KILN & CO 专业视觉突破（2026-12-21）",
+      "detail": "在同一 KILN & CO 设计、冻结 4 机位与 69 项布局下，执行 A/B/C2/D′ 四个真实比较臂；自评视觉 8 维 2.38→7.30，高光裁剪 19.9%→0.64%；AI 图像 BLOCKED，无独立评审，仍为高质量 CG。"
     }
   ],
   "milestones": [
@@ -300,6 +305,11 @@
       "id": "AM-PDE08",
       "title": "AM-PDE08 · Alpha08 自审（作品已交付，质量门未达标）",
       "phase": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08"
+    },
+    {
+      "id": "AM-PVB09",
+      "title": "AM-PVB09 · Alpha09 视觉突破自审（相对提升；照片级/独立验收未过）",
+      "phase": "PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09"
     }
   ],
   "tasks": [
@@ -1963,6 +1973,62 @@
       "depends_on": [],
       "acceptance": "七组判定全部未达标",
       "status": "planned"
+    },
+    {
+      "id": "PVB09-1",
+      "title": "PVB09 实际媒体审计与归因",
+      "milestone": "AM-PVB09",
+      "depends_on": [],
+      "acceptance": "直读 Alpha08 7 静帧/8 视频帧/源码，区分几何、材质、灯光、机位、内容与后期原因",
+      "status": "planned"
+    },
+    {
+      "id": "PVB09-2",
+      "title": "PVB09 冻结 4 视图视觉基准",
+      "milestone": "AM-PVB09",
+      "depends_on": [],
+      "acceptance": "Alpha08 原图只读副本；hero/studio 同机位；gallery/tea 重取景避开近景植物；control 同新机位",
+      "status": "planned"
+    },
+    {
+      "id": "PVB09-3",
+      "title": "PVB09 真实比较臂 A/B/C2/D′",
+      "milestone": "AM-PVB09",
+      "depends_on": [],
+      "acceptance": "A 材质灯光；B 真实资产/内容；C2 纯2D对照；D′ 非生成式3D+2D；每臂 4 视图并保留失败迭代",
+      "status": "planned"
+    },
+    {
+      "id": "PVB09-4",
+      "title": "PVB09 设计保真、十维评估与复现检查",
+      "milestone": "AM-PVB09",
+      "depends_on": [],
+      "acceptance": "建筑 45/45 哈希、家具 69/69 锚点；自评/盲审分开；技术复现与 Alpha08 基线异常记录",
+      "status": "planned"
+    },
+    {
+      "id": "PVB09-5",
+      "title": "PVB09 可检查媒体包与 motion study",
+      "milestone": "AM-PVB09",
+      "depends_on": [],
+      "acceptance": "并排图、六路线矩阵、逐图映射、media.html 与 4 视图 motion study（非 walkthrough/promo）",
+      "status": "planned"
+    },
+    {
+      "id": "PVB09-6",
+      "title": "PVB09 报告、门禁、记忆与 Workbench 发布",
+      "milestone": "AM-PVB09",
+      "depends_on": [],
+      "acceptance": "报告/证据定稿；Workbench round 发布验证；原仓 470 脏项与 Vena JSON 保护",
+      "status": "planned"
     }
-  ]
+  ],
+  "last_change": {
+    "at": "2026-12-21T11:08:53.780Z",
+    "by": "agent",
+    "source": "Alpha09 user brief: execute visual breakthrough benchmark and evidence",
+    "evidence_refs": [
+      "交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/ALPHA09_REPORT.md"
+    ]
+  }
 }

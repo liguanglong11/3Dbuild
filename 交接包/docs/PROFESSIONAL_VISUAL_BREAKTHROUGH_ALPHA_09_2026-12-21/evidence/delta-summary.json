@@ -1,0 +1,39 @@
+{
+  "note": "Luminance is a relative sRGB proxy computed on 8-bit PNGs; not photometric calibration. Use clipping fraction only as a defect indicator.",
+  "views": {
+    "hero": {
+      "alpha08_mean_luma": 0.8539,
+      "D_mean_luma": 0.4159,
+      "alpha08_clipped_fraction": 0.1864,
+      "D_clipped_fraction": 0.0048,
+      "clip_reduction_x": 38.8
+    },
+    "studio": {
+      "alpha08_mean_luma": 0.8204,
+      "D_mean_luma": 0.4116,
+      "alpha08_clipped_fraction": 0.2951,
+      "D_clipped_fraction": 0.0068,
+      "clip_reduction_x": 43.4
+    },
+    "gallery": {
+      "alpha08_mean_luma": 0.7636,
+      "D_mean_luma": 0.4258,
+      "alpha08_clipped_fraction": 0.1186,
+      "D_clipped_fraction": 0.0065,
+      "clip_reduction_x": 18.2
+    },
+    "tea": {
+      "alpha08_mean_luma": 0.7723,
+      "D_mean_luma": 0.4316,
+      "alpha08_clipped_fraction": 0.1957,
+      "D_clipped_fraction": 0.0075,
+      "clip_reduction_x": 26.1
+    }
+  },
+  "overall": {
+    "mean_clipped_alpha08": 0.19895,
+    "mean_clipped_D": 0.0064,
+    "mean_luma_alpha08": 0.8025,
+    "mean_luma_D": 0.4212
+  }
+}

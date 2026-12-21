@@ -1,0 +1,32 @@
+{
+  "scene": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_b.scene.blend",
+  "output_dir": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/generated/route_b",
+  "views": [
+    {
+      "view": "hero",
+      "file": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/generated/route_b/b-hero.png",
+      "seconds": 98.6
+    },
+    {
+      "view": "studio",
+      "file": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/generated/route_b/b-studio.png",
+      "seconds": 105.3
+    },
+    {
+      "view": "gallery",
+      "file": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/generated/route_b/b-gallery.png",
+      "seconds": 100.1
+    },
+    {
+      "view": "tea",
+      "file": "/Users/wang/projects/3D建模/.agents/worktrees/design-capability-transfer-alpha-06/交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/generated/route_b/b-tea.png",
+      "seconds": 93.5
+    }
+  ],
+  "resolution": [
+    1400,
+    900
+  ],
+  "spp": 64,
+  "exposure": 2.0
+}

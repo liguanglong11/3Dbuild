@@ -1,0 +1,105 @@
+{
+  "note": "curated intermediate test stills, kept as failure/iteration evidence; not final deliverables. 700x450 or 1100x707 test renders.",
+  "iterations": [
+    {
+      "file": "A00_too_dark_exposure_-0.35_hero.png",
+      "source_file": "testA-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.124,
+      "clipped_fraction": 0.0
+    },
+    {
+      "file": "A01_still_dark_exposure_0.9_hero.png",
+      "source_file": "testA2-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.224,
+      "clipped_fraction": 0.0011
+    },
+    {
+      "file": "A02_brighter_materials_test_hero.png",
+      "source_file": "testA3-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.324,
+      "clipped_fraction": 0.0012
+    },
+    {
+      "file": "A03_final_light_test_hero.png",
+      "source_file": "testA4-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.364,
+      "clipped_fraction": 0.0012
+    },
+    {
+      "file": "B00_content_dark_exposure1.5_hero.png",
+      "source_file": "testB-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.286,
+      "clipped_fraction": 0.0026
+    },
+    {
+      "file": "B01_exposure2_hero.png",
+      "source_file": "testB2-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.338,
+      "clipped_fraction": 0.0032
+    },
+    {
+      "file": "B02_fill_overbright_hero.png",
+      "source_file": "testB3-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.609,
+      "clipped_fraction": 0.0031
+    },
+    {
+      "file": "B03_balanced_fill_hero.png",
+      "source_file": "testB4-hero.png",
+      "size": [
+        700,
+        450
+      ],
+      "mean_luma": 0.439,
+      "clipped_fraction": 0.0031
+    },
+    {
+      "file": "B04_tea_sign_occluded_test.png",
+      "source_file": "testB5-tea.png",
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.456,
+      "clipped_fraction": 0.0077
+    },
+    {
+      "file": "B05_tea_reframed_sign_visible_test.png",
+      "source_file": "testB6-tea.png",
+      "size": [
+        1100,
+        707
+      ],
+      "mean_luma": 0.45,
+      "clipped_fraction": 0.008
+    }
+  ]
+}

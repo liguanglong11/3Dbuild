@@ -1,0 +1,21 @@
+{
+  "schema": "maibuild/alpha09/blind-same-model-review/1.0",
+  "reviewer": "subagent blind-visual-review (fresh context, same DeepSeek-V4.1-Flash model family, read-only)",
+  "not_independent_human": true,
+  "inputs": "4 Alpha08 originals + 4 D′ images, read with modlens_read_image; no reports, evidence JSON or scoring rubric from the author",
+  "candidate_scores_0_10": {
+    "material_realism": 7, "lighting": 7, "scale_perspective": 7, "furniture_product_detail": 8,
+    "scene_completeness": 8, "composition": 7, "color_atmosphere": 8, "photorealism": 6,
+    "design_fidelity": 3, "cross_view_consistency": 7
+  },
+  "visual_8dim_average": 7.25,
+  "view_notes": {
+    "hero": {"improvement": "schematic pastel blocks and chalk-white pedestals become textured concrete, timber shelving and individually glazed vessels with credible contact shadows, shelf lighting and a bright window wall", "defect": "concrete uniformly clean/smooth; isolated wall '0.' plus illegible framed grid look like CG/text artifacts"},
+    "studio": {"improvement": "white counters/stools become a fully equipped pottery studio with textured concrete, warm wood worktables, metal stools, kilns and densely varied ceramics with apparent branded signage", "defect": "small poster lettering soft; bright far-end opening washes out/flattens background"},
+    "gallery": {"improvement": "pastel blockout and black occlusion artifact give way to a coherent naturally lit pottery gallery with concrete columns, timber displays, readable ceramics and a tea table", "defect": "subtitle wording unclear/garbled; smooth floor material ambiguous"},
+    "tea": {"improvement": "generic pastel cafe becomes a coherent branded tea room with slatted timber bar, lit tiered pottery, dome pendants, tea settings and blue textiles under plausible daylight/contact shading", "defect": "cushions/chairs read plasticky; repeated vessels and pendants overly regular and CG-smooth"}
+  },
+  "preservation_verification": "From the pixels alone, NO: walls, openings, furniture layout and camera geometry are not verifiably preserved; material palettes, furniture types, display arrangement and framing visibly differ, starkest in gallery/tea whose baseline views contain foreground masking/crops. Redesign and camera change cannot be separated in image-only comparison.",
+  "verdict": "Yes, substantial visual improvement from schematic concept renderings to polished professional visualization. No, not photoreal enough to call a client-grade photograph (still high-end CG, photorealism 6/10); design/camera preservation cannot be established from these pairs.",
+  "reconciliation": "The source-scene checks (45/45 architecture hashes, 69/69 anchors) prove layout/geometry was not moved; the blind reviewer correctly states that images alone cannot prove it because styling, furniture detail, materials and gallery/tea framing were intentionally changed. Both results are reported; the blind review is same-model auxiliary, not independent human/professional acceptance."
+}

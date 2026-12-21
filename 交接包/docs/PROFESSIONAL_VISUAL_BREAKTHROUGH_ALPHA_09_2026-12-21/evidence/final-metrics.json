@@ -1,0 +1,350 @@
+{
+  "baseline_original": {
+    "hero": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.8539,
+      "std_luma": 0.1109,
+      "p10": 0.7404,
+      "p50": 0.857,
+      "p90": 0.9992,
+      "clipped_fraction": 0.1864,
+      "sha256": "b28c1708c98401aaa0c5c0e8922898c98f13a8eab395c27bece733ae6feafaee",
+      "bytes": 1323550
+    },
+    "studio": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.8204,
+      "std_luma": 0.2296,
+      "p10": 0.3891,
+      "p50": 0.8886,
+      "p90": 1.0,
+      "clipped_fraction": 0.2951,
+      "sha256": "69e187ae0e79a5e86099250a4e51f92f99235983b81fde35d0fb2da8df1fc759",
+      "bytes": 1299297
+    },
+    "gallery": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.7636,
+      "std_luma": 0.2398,
+      "p10": 0.527,
+      "p50": 0.8329,
+      "p90": 0.9845,
+      "clipped_fraction": 0.1186,
+      "sha256": "7b14a3b488c7edb61e21c732a4e54ccaaa90435f5b806f107e081bde06bd123a",
+      "bytes": 1369066
+    },
+    "tea": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.7723,
+      "std_luma": 0.1904,
+      "p10": 0.5295,
+      "p50": 0.8248,
+      "p90": 0.991,
+      "clipped_fraction": 0.1957,
+      "sha256": "6653d49cb66de36025220b216105fcbfa264363d9b553e4d2f74a01d49dc7592",
+      "bytes": 1360626
+    }
+  },
+  "control": {
+    "hero": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.7572,
+      "std_luma": 0.1046,
+      "p10": 0.6583,
+      "p50": 0.7682,
+      "p90": 0.8638,
+      "clipped_fraction": 0.0012,
+      "sha256": "68d2b1cc384f3ec5f68ffb1782e508708c499f71dcd1465c664ebef90cea5d7b",
+      "bytes": 1161359
+    },
+    "studio": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.6884,
+      "std_luma": 0.2141,
+      "p10": 0.2613,
+      "p50": 0.7391,
+      "p90": 0.8702,
+      "clipped_fraction": 0.0059,
+      "sha256": "1b57507c1f0e3d17c791572a403e4dac8cf8af654c3f069b44120b4b7be482f2",
+      "bytes": 1175275
+    },
+    "gallery": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.7402,
+      "std_luma": 0.1271,
+      "p10": 0.598,
+      "p50": 0.7666,
+      "p90": 0.8572,
+      "clipped_fraction": 0.0023,
+      "sha256": "8785efafe5f72ec08d0e8098d45b32f2bd9e0d3d7b9b76737b4b7f7e64d6918b",
+      "bytes": 1214973
+    },
+    "tea": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.6609,
+      "std_luma": 0.1413,
+      "p10": 0.4951,
+      "p50": 0.6946,
+      "p90": 0.8073,
+      "clipped_fraction": 0.0018,
+      "sha256": "a99e0dbd26d97a43104ceaed858a3f85ead8e2c6c5f451102cf637aabed5c873",
+      "bytes": 1156525
+    }
+  },
+  "route_a": {
+    "hero": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.3978,
+      "std_luma": 0.1911,
+      "p10": 0.1771,
+      "p50": 0.3549,
+      "p90": 0.7502,
+      "clipped_fraction": 0.0014,
+      "sha256": "1ad9c06d1bd5a75b45aa1f0c361c06c3c3dc9819f533d3e2680cff5f65ae372b",
+      "bytes": 1679688
+    },
+    "studio": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4076,
+      "std_luma": 0.1914,
+      "p10": 0.18,
+      "p50": 0.3725,
+      "p90": 0.6836,
+      "clipped_fraction": 0.0036,
+      "sha256": "78cbb73d04421f253fd8aaa5acd6512d5601c1e0d6929f55d294a2a7f2e70d8e",
+      "bytes": 1601806
+    },
+    "gallery": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.419,
+      "std_luma": 0.2183,
+      "p10": 0.1926,
+      "p50": 0.3805,
+      "p90": 0.8706,
+      "clipped_fraction": 0.0026,
+      "sha256": "db71a0cadc7ca76e98ad2842ebdfe17ea2c965c60c54b841a925e24a283683e7",
+      "bytes": 1665291
+    },
+    "tea": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.3479,
+      "std_luma": 0.1959,
+      "p10": 0.0939,
+      "p50": 0.3204,
+      "p90": 0.6312,
+      "clipped_fraction": 0.0008,
+      "sha256": "9a60b7a7b4528098ba933c8924cf73b6d8d353651514ebcad9b88773e0f51698",
+      "bytes": 1737288
+    }
+  },
+  "route_b": {
+    "hero": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4377,
+      "std_luma": 0.2132,
+      "p10": 0.1861,
+      "p50": 0.4044,
+      "p90": 0.8099,
+      "clipped_fraction": 0.0023,
+      "sha256": "6120ad05470feb8ac24ced3545bae5d89e5177bdb87977e5793b58c6b646609a",
+      "bytes": 1775975
+    },
+    "studio": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4327,
+      "std_luma": 0.1979,
+      "p10": 0.1972,
+      "p50": 0.3937,
+      "p90": 0.6967,
+      "clipped_fraction": 0.0036,
+      "sha256": "fd26e36c701de4b74741c593bf324d3934c59c8fbac14313c7b7a7da1d3059ec",
+      "bytes": 1762505
+    },
+    "gallery": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4488,
+      "std_luma": 0.2373,
+      "p10": 0.1934,
+      "p50": 0.3948,
+      "p90": 0.9104,
+      "clipped_fraction": 0.0029,
+      "sha256": "e1749cb2dbb5c15ee495eefbaa06f2cf4253a6f3918eead98dca5ccf60adcca4",
+      "bytes": 1782424
+    },
+    "tea": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4503,
+      "std_luma": 0.1943,
+      "p10": 0.1863,
+      "p50": 0.4815,
+      "p90": 0.6737,
+      "clipped_fraction": 0.0077,
+      "sha256": "eabb92e376fe55d45547a6d640a156ffc1b21b51efbc2ccd33173f4fef7cbfd9",
+      "bytes": 1866145
+    }
+  },
+  "route_c2": {
+    "hero": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.8478,
+      "std_luma": 0.122,
+      "p10": 0.7232,
+      "p50": 0.8604,
+      "p90": 0.9944,
+      "clipped_fraction": 0.1319,
+      "sha256": "6565f1fdb6815e1c9ce7e4f060063395dd5c5c27d17ac6c8b5597be9d946ad4f",
+      "bytes": 1471257
+    },
+    "studio": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.8064,
+      "std_luma": 0.2398,
+      "p10": 0.3694,
+      "p50": 0.874,
+      "p90": 0.9994,
+      "clipped_fraction": 0.2671,
+      "sha256": "3595846a38bc512b59024340dd94bf02e1873ed0cc8e767cc3c6e31f06c871a4",
+      "bytes": 1440031
+    },
+    "gallery": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.7595,
+      "std_luma": 0.2458,
+      "p10": 0.5025,
+      "p50": 0.8312,
+      "p90": 0.9529,
+      "clipped_fraction": 0.0993,
+      "sha256": "3b52e28b7054f729320908ddab71312916aa54ba587995b25249317eadea3d86",
+      "bytes": 1513279
+    },
+    "tea": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.7628,
+      "std_luma": 0.1958,
+      "p10": 0.5098,
+      "p50": 0.8164,
+      "p90": 0.9652,
+      "clipped_fraction": 0.0889,
+      "sha256": "30822cf0376104081203e97338c095fe024214e10f4b98e0a79fe02112b2c770",
+      "bytes": 1599261
+    }
+  },
+  "route_d": {
+    "hero": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4159,
+      "std_luma": 0.2348,
+      "p10": 0.1435,
+      "p50": 0.3741,
+      "p90": 0.8216,
+      "clipped_fraction": 0.0048,
+      "sha256": "fc907b7f3b97e2846824b1c0802dce83172d65b077edb4c4b8b0da4f4f285a80",
+      "bytes": 2267356
+    },
+    "studio": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4116,
+      "std_luma": 0.2233,
+      "p10": 0.1505,
+      "p50": 0.3675,
+      "p90": 0.7249,
+      "clipped_fraction": 0.0068,
+      "sha256": "c78dcaf79519828147fef42e0b4b1283f1c8c1b07a759bb738dc222a371e3f2b",
+      "bytes": 2249051
+    },
+    "gallery": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4258,
+      "std_luma": 0.2515,
+      "p10": 0.1494,
+      "p50": 0.3747,
+      "p90": 0.8902,
+      "clipped_fraction": 0.0065,
+      "sha256": "a812a3172cc99189f2b79bf0dae928a1497b9d02373b3d50bc67cd00ec3c106a",
+      "bytes": 2250812
+    },
+    "tea": {
+      "size": [
+        1400,
+        900
+      ],
+      "mean_luma": 0.4316,
+      "std_luma": 0.2135,
+      "p10": 0.1434,
+      "p50": 0.4558,
+      "p90": 0.6773,
+      "clipped_fraction": 0.0075,
+      "sha256": "1d7a491c0e9ff0d56b13246f9dbda40092132ad17e9f494cbf63c23a75ffd769",
+      "bytes": 2332012
+    }
+  }
+}

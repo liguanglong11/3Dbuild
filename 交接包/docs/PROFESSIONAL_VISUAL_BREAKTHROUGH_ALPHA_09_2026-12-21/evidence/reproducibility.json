@@ -1,0 +1,40 @@
+{
+  "schema": "maibuild/alpha09/reproducibility/1.0",
+  "status": "PASS_WITH_LIMITS",
+  "passed_checks": [
+    "Design data byte-identical to Alpha08 evidence/design.json (same sha256).",
+    "All 45 architecture mesh objects (floors/walls/ceiling/glazing/mullions/columns/door frame) have identical names, bounds and 5-decimal geometry hashes in original, Route A and Route B.",
+    "Route A has the same 581 mesh-object name set as the original scene (material/light-only change).",
+    "Route B has 69/69 furniture anchor checks within 0.021 m of design x/y; main horizontal surfaces for benches, shelves, tables, plinths and racks match design w/d within 0.021 m. See furniture-invariance.json.",
+    "All 4 views are 1400x900 and derived from named cameras; route A/B render logs contain per-view wall-clock times.",
+    "Route B scene manifest records 69 design furniture lots built, 24 CC0 asset instances, 22 lights and 5 text objects.",
+    "CC0 provenance records 20 texture maps, 1 HDRI and 14 models with source URLs, local sha256 and bytes.",
+    "All deliverable images and scripts are listed with sha256 in file-hashes.json."
+  ],
+  "failed_or_unverified_checks": [
+    "The delivered Alpha08 stills are not reproduced by re-running the original render_kiln.py on the saved Alpha08 kiln-co.blend. For hero at 1400x900 24 spp, the original delivered PNG vs the fresh original-script render has MAE 26.56/255 and mean 216.8 vs 190.3 (RGB mean). A fresh render equals the Alpha09 control render (200.5/192.4/178.0 channel means), so the discrepancy is in the delivered still vs saved blend, not the control camera code. Cause unknown; possible undocumented grade or an earlier scene state. This is an Alpha08 reproducibility defect and is recorded, not fixed retroactively.",
+    "No second independent full-resolution rerun of the new Route A/B renders was executed, so byte-identical determinism of the new PNGs is not proven. Paths, seeds, scripts, input hashes and timings are recorded for a reviewer to repeat.",
+    "The 63 MB texture/model/HDRI source files are intentionally not committed; fetch_cc0_assets.py downloads the pinned URLs and asset-provenance.json records sha256. Reproduction therefore needs network access to Poly Haven.",
+    "Route A/B .blend files (67 MB for B) and hidden library templates remain in the worktree under mbp/examples/professional-visual-breakthrough-alpha-09/renders/ and are not committed; their sha256 and build scripts are recorded.",
+    "No pixel-perfect lighting calibration or lux measurement was performed; brightness metrics are sRGB-proxy diagnostics only.",
+    "No independent reviewer, real site, construction review, acoustic/thermal calculation or procurement validation was done."
+  ],
+  "original_still_reproduction_check": {
+    "input_blend": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/kiln-co.blend",
+    "script": "mbp/examples/professional-design-execution-alpha-08/render_kiln.py",
+    "command": "Blender -b ORIGINAL.blend --python original/render_kiln.py -- /tmp/a09/origcheck hero 1400 900 24 orig",
+    "delivered_hero_mean_rgb": 216.8,
+    "fresh_original_script_hero_mean_rgb": 190.3,
+    "control_hero_mean_rgb": 190.3,
+    "mae_delivered_vs_fresh": 26.56,
+    "fresh_original_script_vs_control_mae": 0.0,
+    "fresh_original_script_saved_to": "generated/control/origcheck-hero.png (pixel-identical to generated/control/control-hero.png)",
+    "finding": "Alpha08 claims a 24spp re-render from the saved blend but its delivered hero is visibly brighter. This limits trust in Alpha08's technical reproducibility; Alpha09 records it and uses the delivered PNG as the historical visual reference plus the freshly rendered control as the same-camera old-look comparator."
+  },
+  "commands_location": "mbp/examples/professional-visual-breakthrough-alpha-09/README.md",
+  "script_chain": ["fetch_cc0_assets.py", "make_graphics.py", "upgrade_route_a.py", "build_route_b.py", "render_views.py", "render_control.py", "photo_finish.py", "make_comparisons.py", "make_evidence.py"],
+  "blender": "4.5.10 LTS hash 6dc0b208d1b5, Cycles CPU (Apple M1), ",
+  "background_jobs": {"final_route_a": "89.8-119.9 s per 1400x900 64spp view", "final_route_b": "93.5-105.3 s per 1400x900 64spp view", "control": "37.9-50.9 s per 1400x900 24spp view"},
+  "recorded_seeds": {"route_a": 0, "route_b": 7, "control": 0, "route_d": "reuses route_b pixels + deterministic grade"},
+  "lighting_recorded": {"route_a": {"hdri": "kloofendal_43d_clear_puresky_2k", "world_strength": 0.78, "sun_energy": 2.0, "exposure": 1.5}, "route_b": {"world_strength": 0.78, "sun_energy": 2.0, "exposure": 2.0, "fills_energy_W": {"gallery": 35.2, "tea": 52.8, "entry": 7.7}}}
+}

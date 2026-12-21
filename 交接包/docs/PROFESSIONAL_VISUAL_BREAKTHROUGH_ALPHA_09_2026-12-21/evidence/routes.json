@@ -1,0 +1,268 @@
+{
+  "schema": "maibuild/alpha09/routes/1.0",
+  "round": "3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09",
+  "date": "2026-12-21",
+  "source_design": {
+    "path": "evidence/design.json",
+    "sha256": "eb79a0115c652ca3233751b4cd4f368b8979e3e3faeb2b473c90e714beb3b75e",
+    "equals_alpha08_source": true,
+    "furniture_count": 69
+  },
+  "benchmark": "evidence/benchmark.json",
+  "arms": [
+    {
+      "id": "baseline_original",
+      "kind": "delivered reference",
+      "executed": true,
+      "camera": "Alpha08 delivered camera settings",
+      "geometry": "Alpha08 delivered .blend (see reproducibility note)",
+      "materials": "19 procedural Principled colours; 6 simple Noise bump; 0 image maps",
+      "light": "Alpha08 sun+sky+10 high-power fixture groups",
+      "outputs": {
+        "hero": "generated/baseline_original/k-hero.png",
+        "studio": "generated/baseline_original/k-studio.png",
+        "gallery": "generated/baseline_original/k-gallery.png",
+        "tea": "generated/baseline_original/k-tea.png"
+      },
+      "timings_s": null,
+      "decision": "baseline only; known overexposure/occlusion",
+      "notes": "Read-only copies; hashes match Alpha08 originals."
+    },
+    {
+      "id": "control",
+      "kind": "controlled old-look baseline",
+      "executed": true,
+      "camera": "Alpha09 frozen benchmark (hero/studio same as Alpha08, gallery/tea reframed)",
+      "geometry": "Alpha08 saved .blend",
+      "materials": "Alpha08 procedural",
+      "light": "Alpha08 procedural",
+      "render": "Cycles CPU 24 spp, 1400x900, denoise, Alpha08 AgX",
+      "outputs": {
+        "hero": "generated/control/control-hero.png",
+        "studio": "generated/control/control-studio.png",
+        "gallery": "generated/control/control-gallery.png",
+        "tea": "generated/control/control-tea.png"
+      },
+      "timings_s": {
+        "hero": 38.0,
+        "studio": 37.9,
+        "gallery": 40.9,
+        "tea": 50.9
+      },
+      "decision": "comparator only; isolates camera/reframing",
+      "notes": "Re-render differs from Alpha08 delivered stills in tone; see evidence/reproducibility.json. It is the faithful controllable old-look at the frozen camera."
+    },
+    {
+      "id": "A",
+      "kind": "3D render upgrade: PBR + HDRI + light/exposure",
+      "executed": true,
+      "camera": "frozen benchmark",
+      "geometry": "Alpha08 geometry unchanged (581 mesh objects in both)",
+      "materials": "Poly Haven CC0 texture maps (colour, OpenGL normal, roughness, displacement-as-bump) on concrete, plaster, veneer, terrazzo, marble, linen; principled glass/ceramic retune",
+      "light": "HDRI kloofendal_43d_clear_puresky 2k, sun 2.0, rescaled original fixture energies, window portals",
+      "render": "Cycles CPU 64 spp adaptive denoise, 1400x900, AgX exposure 1.5, DoF f/6.3",
+      "outputs": {
+        "hero": "generated/route_a/a-hero.png",
+        "studio": "generated/route_a/a-studio.png",
+        "gallery": "generated/route_a/a-gallery.png",
+        "tea": "generated/route_a/a-tea.png"
+      },
+      "timings_s": {
+        "hero": 89.8,
+        "studio": 98.5,
+        "gallery": 119.9,
+        "tea": 88.9
+      },
+      "decision": "continue; material/light baseline improved but geometry/content still blockout",
+      "new_problems": [
+        "furniture and ceramics remain visibly blocky",
+        "no products, signs, tools, tea service or lived-in detail",
+        "some textures repeat or read uniformly",
+        "windows still clip mildly"
+      ]
+    },
+    {
+      "id": "B",
+      "kind": "high-quality assets + real scene content",
+      "executed": true,
+      "camera": "frozen benchmark",
+      "geometry": "architecture identical (45/45 hashes); all 69 furniture anchor positions verified; presentation geometry rebuilt/refined",
+      "materials": "A PBR sets + 14 Poly Haven scanned CC0 models + lathed ceramics/soft goods + vector/Poster graphics",
+      "light": "rebuilt pendant/linear/track fixtures + HDRI + 3 camera-invisible fills; exposure 2.0",
+      "render": "Cycles CPU 64 spp adaptive denoise, 1400x900, AgX",
+      "outputs": {
+        "hero": "generated/route_b/b-hero.png",
+        "studio": "generated/route_b/b-studio.png",
+        "gallery": "generated/route_b/b-gallery.png",
+        "tea": "generated/route_b/b-tea.png"
+      },
+      "timings_s": {
+        "hero": 98.6,
+        "studio": 105.3,
+        "gallery": 100.1,
+        "tea": 93.5
+      },
+      "decision": "accepted as base of D′; still not photoreal/independently reviewed",
+      "new_problems": [
+        "some repeated ceramic shapes; perfect geometry remains synthetic",
+        "small subtitle copy hard to read at 1400px",
+        "no people/live activity",
+        "some objects are props, not validated commercial products"
+      ]
+    },
+    {
+      "id": "C_AI",
+      "kind": "AI image enhancement / inpainting",
+      "executed": false,
+      "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY",
+      "outputs": {},
+      "error": "edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+      "decision": "not counted; no image produced; no paid provider used",
+      "evidence": "evidence/ai-attempt.json"
+    },
+    {
+      "id": "C2",
+      "kind": "2D-only photographic finish (non-AI control)",
+      "executed": true,
+      "camera": "Alpha08 delivered camera",
+      "geometry": "Alpha08 delivered stills; no changes",
+      "materials": "n/a",
+      "light": "n/a",
+      "render": "deterministic Pillow/numpy grade: S-curve, split tone, clarity, modest bloom, grain, vignette, sharpening",
+      "outputs": {
+        "hero": "generated/route_c2/c2-hero.png",
+        "studio": "generated/route_c2/c2-studio.png",
+        "gallery": "generated/route_c2/c2-gallery.png",
+        "tea": "generated/route_c2/c2-tea.png"
+      },
+      "decision": "reject as a path by itself; cannot recover clipped highlights or build content",
+      "new_problems": [
+        "original 11.86–29.51% clipped pixels remain 8.89–26.71% clipped",
+        "background content and geometry remain unchanged and clearly synthetic"
+      ]
+    },
+    {
+      "id": "D_prime",
+      "kind": "manual hybrid: B + non-generative photographic finish",
+      "executed": true,
+      "camera": "frozen benchmark",
+      "geometry": "same B geometry",
+      "materials": "same B materials",
+      "light": "same B lights",
+      "render": "B 64 spp render + deterministic photo_finish.py",
+      "outputs": {
+        "hero": "generated/route_d/d-hero.png",
+        "studio": "generated/route_d/d-studio.png",
+        "gallery": "generated/route_d/d-gallery.png",
+        "tea": "generated/route_d/d-tea.png"
+      },
+      "decision": "best executed arm; relative visual breakthrough, not a claim of independent professional/photoreal acceptance",
+      "new_problems": [
+        "still reads as high-quality CG on close viewing",
+        "no people/operational evidence",
+        "no independent visual review",
+        "small wall captions remain illegible"
+      ]
+    }
+  ],
+  "render_versions": {
+    "route_a_blend": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_a/route-a.blend",
+      "bytes": 10027499,
+      "sha256": "067892a6cb1a6163496807804c9f4d6f2530e60d50a4c89af7aaf0c81b791ffd"
+    },
+    "route_b_blend": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_b.scene.blend",
+      "bytes": 70636918,
+      "sha256": "a5264185ee1b5340b0e790ee5116413d791321f616b2d668c8dc8631b917a436"
+    },
+    "route_b_manifest": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_b.scene.manifest.json",
+      "bytes": 10657,
+      "sha256": "1c0e4d8809ecbd1f216346f763787a6b700c888422accdca1778eced4f48bf79"
+    },
+    "build_route_a_script": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/upgrade_route_a.py",
+      "bytes": 12839,
+      "sha256": "b717dec58648a981950709fbf3bcca2f6c595f36736583996e8e154d10ebafc8"
+    },
+    "build_route_b_script": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/build_route_b.py",
+      "bytes": 46113,
+      "sha256": "b32ddf3e7b857949aa2743ac30aa605074148c2be8d3f637c2065cbc0a8ec27e"
+    },
+    "render_views_script": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/render_views.py",
+      "bytes": 1569,
+      "sha256": "c6ed962e10d77b96a43a0137efd8b173f4a0d00dc4b69d80567a312c49528f97"
+    },
+    "photo_finish_script": {
+      "path": "mbp/examples/professional-visual-breakthrough-alpha-09/photo_finish.py",
+      "bytes": 3721,
+      "sha256": "fc95e64a40e232ae9cbc5f53909963ec4b49885553bb301254d90175a5e9c0fb"
+    },
+    "frozen_benchmark": {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/evidence/benchmark.json",
+      "bytes": 3620,
+      "sha256": "b3b228e11ae0da8da1458b9721d3a4942d029dc9236d2e240d327bbe3ec6f832"
+    },
+    "design_data": {
+      "path": "交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/evidence/design.json",
+      "bytes": 36938,
+      "sha256": "eb79a0115c652ca3233751b4cd4f368b8979e3e3faeb2b473c90e714beb3b75e"
+    }
+  },
+  "asset_provenance": {
+    "file": "evidence/asset-provenance.json",
+    "license": "CC0 1.0 Universal (public domain dedication)",
+    "provider": "Poly Haven",
+    "texture_maps": 20,
+    "hdri": 1,
+    "models": 14
+  },
+  "route_b_manifest": {
+    "file": "evidence/route-b-scene-manifest.json",
+    "lots_built": 69,
+    "counts": {
+      "all_objects": 1110,
+      "mesh_objects": 1074,
+      "lights": 22,
+      "text_objects": 5,
+      "asset_instances": 24,
+      "props": 500
+    }
+  },
+  "metric_file": "evidence/final-metrics.json",
+  "evaluation_file": "evidence/visual-evaluation.json",
+  "blind_same_model_review_file": "evidence/blind-review.json",
+  "media_page": "media.html",
+  "motion_study": {
+    "schema": "maibuild/alpha09/motion-study/1.0",
+    "kind": "non-narrative 3D motion study preview",
+    "not_a_walkthrough": true,
+    "not_a_promo": true,
+    "not_ai": true,
+    "source_scene": "mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_b.scene.blend",
+    "views": [
+      "hero",
+      "studio",
+      "gallery",
+      "tea"
+    ],
+    "frames_per_view": 14,
+    "motion_frames": 56,
+    "fps": 12,
+    "source_resolution": [
+      1280,
+      720
+    ],
+    "spp": 6,
+    "duration_s": 7.667,
+    "bytes": 3124397,
+    "codec": "h264",
+    "audio": "none",
+    "file": "generated/video/alpha09-motion-study.mp4",
+    "note": "This is a short motion glimpse of the improved stills, not a completed walkthrough/promo and not a quality-gated deliverable; full walkthroughW2/promoP2 were not evaluated this round."
+  },
+  "reproducibility": "evidence/reproducibility.json"
+}

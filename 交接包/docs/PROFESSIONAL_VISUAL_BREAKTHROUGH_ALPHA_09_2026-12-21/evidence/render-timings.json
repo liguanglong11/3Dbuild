@@ -1,0 +1,22 @@
+{
+  "route_a_from_log_s": {
+    "hero": 89.8,
+    "studio": 98.5,
+    "gallery": 119.9,
+    "tea": 88.9
+  },
+  "route_b_from_log_s": {
+    "hero": 98.6,
+    "studio": 105.3,
+    "gallery": 100.1,
+    "tea": 93.5
+  },
+  "control_from_run_s": {
+    "hero": 38.0,
+    "studio": 37.9,
+    "gallery": 40.9,
+    "tea": 50.9
+  },
+  "photo_finish_seconds": "not timed (under a few seconds per 1400x900 image)",
+  "note": "Wall-clock seconds on Apple M1 CPU, Blender 4.5.10 LTS; not a benchmark comparison across machines."
+}

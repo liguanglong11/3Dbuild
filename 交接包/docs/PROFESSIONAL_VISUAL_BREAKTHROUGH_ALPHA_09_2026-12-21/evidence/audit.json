@@ -1,0 +1,54 @@
+{
+  "audit_id": "A09-ALPHA08-MEDIA-AUDIT",
+  "performed_on": "2026-12-21",
+  "object": "3DBUILD-PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 actual media",
+  "method": [
+    "modlens_read_image inspected all 7 Alpha08 stills at 1400x900 (4 from read-only baseline copies, 3 from the original Alpha08 path)",
+    "extracted 4 walkthrough frames (1,5,10,14s) and 4 promo frames (2,8,14,20s); inspected their contact sheet with modlens_read_image",
+    "Pillow measured RGB luminance and highlight clipping fractions for all 7 stills",
+    "ffprobe read video codec, size, frame count, frame rate and duration",
+    "read mbp/examples/professional-design-execution-alpha-08/build_kiln.py and render_kiln.py, and inspected design.json camera/light/furniture data",
+    "recorded sha256 before/after; Alpha08 originals were never overwritten"
+  ],
+  "limitations": [
+    "Tool-assisted self-audit via a vision bridge, not an independent professional or human visual review",
+    "Only 8 video frames were inspected; audio and full-motion continuity were not evaluated",
+    "The gallery black jagged foreground shape was not conclusively traced to a source object; source inspection shows a plant 0.2m from the camera and steel mullions/glass in the foreground"
+  ],
+  "still_observations": {
+    "hero": {"bridge": "bright minimalist interior; pedestals with pastel geometric objects; stylized plant; upper-left overexposure; textures unnaturally smooth; floor material ambiguous", "audit": "blockout-level geometry, no commercial content, heavily clipped highlights"},
+    "entry": {"bridge": "clean abstract room; white pedestals, pastel objects, large wall shadow, beige shelving, glass partition; function ambiguous", "audit": "duplicates hero content; no entry branding; high-key clipping"},
+    "studio": {"bridge": "long dark work tables, round stools, blocky machines/kilns, overexposure left; equipment function ambiguous", "audit": "no tools, clay, work-in-progress, shelves of ware or teaching traces; objects read as blockouts"},
+    "gallery": {"bridge": "large blurred light-green foreground shape and jagged black shape on the right; pedestals and pastel objects; soft diffuse light", "audit": "camera at (19.4,0.8,1.5) and plant at (19.4,0.6): ~0.2m apart; clear composition obstruction"},
+    "tea": {"bridge": "long light-wood counter, identical stool row, pendant lights, foreground amorphous green object, black shape top-right", "audit": "camera at (6.2,1,1.45) and plant at (6.2,0.6): ~0.4m apart; no tea service, menu, brand or food"},
+    "detail": {"bridge": "white cylinder on a white pedestal against a split grey wall; material could be wax, plastic or ceramic", "audit": "close-up fails to establish ceramic glaze, clay body or hand-made variation"},
+    "axon": {"bridge": "isometric white cutaway on black; small contents indistinct; function ambiguous", "audit": "geometry key exists but cannot substitute for perspective material/content quality"}
+  },
+  "video_observations": {
+    "walkthrough": {"file": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/walkthrough/alpha08-design-walkthrough.mp4", "width": 1920, "height": 1080, "fps": 10.0, "frames": 165, "duration_s": 16.5, "samples_s": [1, 5, 10, 14], "finding": "large titles/overlay consume much of several sampled frames; interior is the same simplified render; no indication that motion improved material/content fidelity"},
+    "promo": {"file": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/promo/alpha08-kiln-promo-with-sound.mp4", "width": 1920, "height": 1080, "fps": 24.0, "frames": 585, "duration_s": 24.4, "samples_s": [2, 8, 14, 20], "finding": "dark overlays/title treatments dominate sampled frames; cutaway/white-background shot is not photoreal; audio not evaluated"}
+  },
+  "source_root_causes": {
+    "materials": {"material_count": 19, "all_constant_color_principled": true, "noise_bump_only_count": 6, "image_texture_maps": 0, "normal_maps": 0, "roughness_maps": 0, "displacement_maps": 0},
+    "geometry": {"technique": "box / cylinder / sphere primitives; no detailed furniture topology, no wheels/legs, no lathed ceramics, no leaf/plant morphology", "objects_in_blend": 608},
+    "lighting": {"sky": "Nishita sky strength 0.5", "sun_energy": 3.5, "artificial": "10 light groups using 45/120/140/220 W point/area lights, no exposure compensation", "hdri_environment": false, "portals": false},
+    "render": {"engine": "Cycles CPU", "samples": 24, "denoise": true, "view_transform": "AgX Medium High Contrast", "exposure_adjustment": false, "dof": false, "compositor": false},
+    "glass": {"note": "one tinted transmission material, roughness 0.06; little reflection/micro-detail"}
+  },
+  "findings": [
+    {"id": "A09-F01", "severity": "high", "category": "lighting/exposure", "finding": "Five of seven stills have >11% clipped pixels (hero 18.64%, entry 27.39%, studio 29.51%, gallery 11.86%, tea 19.57%); hero mean luma 0.854.", "fixable_without_geometry_change": true},
+    {"id": "A09-F02", "severity": "high", "category": "materials", "finding": "19 constant-color procedural materials; only six have a single Noise-Bump; zero image textures, normal/roughness/displacement maps; ceramic reads as wax/plastic."},
+    {"id": "A09-F03", "severity": "high", "category": "geometry", "finding": "Furniture, kiln, wheels, stools, plants and ceramics are primitive blockouts; object count 608 is not visual detail."},
+    {"id": "A09-F04", "severity": "high", "category": "content", "finding": "No tea set/food/menu/brand/books/tools/clay/work-in-progress; no lived-in commercial atmosphere."},
+    {"id": "A09-F05", "severity": "high", "category": "camera/composition", "finding": "gallery and tea cameras sit 0.2m and 0.4m from the plant at (19.4,0.6) and (6.2,0.6); the vision bridge reports blurred green foreground obstruction in both. gallery also has an unresolved black foreground polygon."},
+    {"id": "A09-F06", "severity": "medium", "category": "photography", "finding": "22–26mm camera at 1.5m with no DoF grading/consistent exposure; wide edges and flat lighting weaken focal hierarchy."},
+    {"id": "A09-F07", "severity": "medium", "category": "post/sampling", "finding": "24 spp denoise only; no highlight recovery from clipping, no compositor, grain, lens character or warmth control."},
+    {"id": "A09-F08", "severity": "medium", "category": "motion", "finding": "Sampled video frames keep the same simplified render; title overlays dominate; not evidence of a visual-quality breakthrough."}
+  ],
+  "ai_assessment": {
+    "what_ai_could_assist": ["2D color/atmosphere finishing", "non-generative sharpening/denoise suggestions", "mask-free color grading"],
+    "what_ai_must_not_be_used_for_here": ["erase/move the foreground plant or any designed object", "invent walls, openings, furniture or commercial products", "claim a changed design as the same design"],
+    "availability_in_this_run": "BLOCKED_BY_EXTERNAL_DEPENDENCY: edit_image returned 'edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.'; image-gen canvas not connected; paid keys not authorised and unused"
+  },
+  "conclusion": "Alpha08 is a credible scheme-level 3D blockout with drawings/video packaging, not a professional photoreal commercial interior. Alpha09 must preserve its design structure while replacing the blockout materials, lighting and empty scene content, and must fix the gallery/tea camera obstruction. Object counts are not accepted as evidence of visual quality."
+}

@@ -1,0 +1,683 @@
+{
+  "design_furniture_count": 69,
+  "checked": 69,
+  "all_anchor_checks_pass": true,
+  "max_center_error_m": 0.01,
+  "plants_checked": 5,
+  "rows": [
+    {
+      "idx": 1,
+      "kind": "bench",
+      "zone": "studio_class",
+      "obj": "A09.bench.1.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        0.0,
+        -0.848
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 2,
+      "kind": "bench",
+      "zone": "studio_class",
+      "obj": "A09.bench.2.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        0.0,
+        -0.848
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 3,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.3.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 4,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.4.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 5,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.5.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 6,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.6.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 7,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.7.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 8,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.8.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 9,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.9.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 10,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.10.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 11,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.11.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 12,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.12.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 13,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.13.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 14,
+      "kind": "stool",
+      "zone": "studio_class",
+      "obj": "A09.stool.14.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 15,
+      "kind": "shelf",
+      "zone": "studio_class",
+      "obj": "A09.shelf.15.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -1.965
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 16,
+      "kind": "sink",
+      "zone": "studio_class",
+      "obj": "A09.sink.16.cabinet",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 17,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.17.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 18,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.18.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 19,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.19.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 20,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.20.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 21,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.21.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 22,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.22.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 23,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.23.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 24,
+      "kind": "wheel",
+      "zone": "wheel_room",
+      "obj": "A09.wheel.24.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 25,
+      "kind": "kiln",
+      "zone": "kiln_room",
+      "obj": "A09.kiln.25.body",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 26,
+      "kind": "kiln",
+      "zone": "kiln_room",
+      "obj": "A09.kiln.26.body",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 27,
+      "kind": "shelf",
+      "zone": "kiln_room",
+      "obj": "A09.shelf.27.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -1.965
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 28,
+      "kind": "bench",
+      "zone": "glaze_lab",
+      "obj": "A09.bench.28.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        -0.0,
+        0.0,
+        -0.848
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 29,
+      "kind": "shelf",
+      "zone": "glaze_lab",
+      "obj": "A09.shelf.29.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        -0.0,
+        -0.0,
+        -1.965
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 30,
+      "kind": "rack",
+      "zone": "stockroom",
+      "obj": "A09.rack.30.level0",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        0.0,
+        -1.975
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 31,
+      "kind": "rack",
+      "zone": "stockroom",
+      "obj": "A09.rack.31.level0",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        0.0,
+        -1.975
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 32,
+      "kind": "rack",
+      "zone": "stockroom",
+      "obj": "A09.rack.32.level0",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        0.0,
+        -1.975
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 33,
+      "kind": "table",
+      "zone": "staff",
+      "obj": "A09.table.33.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -0.7
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 34,
+      "kind": "chair",
+      "zone": "staff",
+      "obj": "A09.chair.34.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 35,
+      "kind": "chair",
+      "zone": "staff",
+      "obj": "A09.chair.35.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 36,
+      "kind": "locker",
+      "zone": "staff",
+      "obj": "A09.locker.36.body",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 37,
+      "kind": "wc",
+      "zone": "accessible_wc",
+      "obj": "A09.wc.37.base",
+      "center_error_xy": 0.01,
+      "ok": true
+    },
+    {
+      "idx": 38,
+      "kind": "basin",
+      "zone": "accessible_wc",
+      "obj": "A09.basin.38.top",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 39,
+      "kind": "counter",
+      "zone": "tea_bar",
+      "obj": "A09.counter.39.top",
+      "center_error_xy": 0.005,
+      "ok": true
+    },
+    {
+      "idx": 40,
+      "kind": "backbar",
+      "zone": "tea_bar",
+      "obj": "A09.backbar.40.base",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 41,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.41.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 42,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.42.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 43,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.43.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 44,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.44.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 45,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.45.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 46,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.46.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 47,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.47.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 48,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.48.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 49,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.49.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 50,
+      "kind": "stool",
+      "zone": "tea_bar",
+      "obj": "A09.stool.50.cushion",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 51,
+      "kind": "table",
+      "zone": "tea_bar",
+      "obj": "A09.table.51.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        -0.0,
+        0.0,
+        -0.7
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 52,
+      "kind": "table",
+      "zone": "tea_bar",
+      "obj": "A09.table.52.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        -0.0,
+        0.0,
+        -0.7
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 53,
+      "kind": "chair",
+      "zone": "tea_bar",
+      "obj": "A09.chair.53.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 54,
+      "kind": "chair",
+      "zone": "tea_bar",
+      "obj": "A09.chair.54.seat",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 55,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.55.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 56,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.56.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 57,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.57.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 58,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.58.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        -0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 59,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.59.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 60,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.60.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 61,
+      "kind": "plinth",
+      "zone": "gallery",
+      "obj": "A09.plinth.61.body",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        -0.0,
+        -0.0,
+        -0.07
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 62,
+      "kind": "table",
+      "zone": "gallery",
+      "obj": "A09.table.62.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        0.0,
+        -0.7
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 63,
+      "kind": "shelf",
+      "zone": "gallery",
+      "obj": "A09.shelf.63.top",
+      "center_error_xy": 0.0,
+      "ok": true,
+      "size_diff": [
+        0.0,
+        -0.0,
+        -2.165
+      ],
+      "size_ok": true
+    },
+    {
+      "idx": 64,
+      "kind": "desk",
+      "zone": "entry",
+      "obj": "A09.desk.64.top",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 65,
+      "kind": "plant",
+      "obj": "A09.plant.1",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 66,
+      "kind": "plant",
+      "obj": "A09.plant.2",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 67,
+      "kind": "plant",
+      "obj": "A09.plant.3",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 68,
+      "kind": "plant",
+      "obj": "A09.plant.4",
+      "center_error_xy": 0.0,
+      "ok": true
+    },
+    {
+      "idx": 69,
+      "kind": "plant",
+      "obj": "A09.plant.5",
+      "center_error_xy": 0.0,
+      "ok": true
+    }
+  ],
+  "method": "design.json x/y compared with route_b mesh bounding-box centre for the named top-level component (or plant location); tolerance 0.021 m; main horizontal surfaces for bench/shelf/table/plinth/rack must also match w/d within 0.021 m. Does not prove absence of every possible prop/style change; architecture is separately checked bit-for-bit in architecture-invariance.json."
+}

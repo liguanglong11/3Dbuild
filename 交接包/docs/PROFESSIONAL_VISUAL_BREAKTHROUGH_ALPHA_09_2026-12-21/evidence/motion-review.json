@@ -1,0 +1,13 @@
+{
+  "schema": "maibuild/alpha09/motion-review/1.0",
+  "file": "generated/video/alpha09-motion-study.mp4",
+  "kind": "non-narrative 3D motion study preview",
+  "not_a_walkthrough": true,
+  "not_a_promo": true,
+  "not_ai": true,
+  "specs": {"codec": "h264", "resolution": [1280, 720], "fps": 12, "duration_s": 7.667, "frames": 92, "motion_frames": 56, "frames_per_view": 14, "spp": 6, "audio": "none"},
+  "method": "4 gentle push-ins on Route B scene, 0.015–0.395m along each frozen camera axis + 0.035m rise, same targets/lenses; title/end cards; ffmpeg libx264 crf18",
+  "tool_assisted_review": "modlens_read_image on the 8-frame motion-contact-sheet: views hero/studio/gallery/tea each show a start and end frame with a gentle forward move; visible low-spp noise as expected for preview; no missing/duplicated view observed. This was not a full temporal or audio review.",
+  "verdict": "usable as a playable preview only; NOT evaluated under walkthroughW2/promoP2, not client-grade motion, no audio. All stills were delivered before motion was attempted.",
+  "walkthroughW2": "NOT_EVALUATED_THIS_ROUND", "promoP2": "NOT_EVALUATED_THIS_ROUND"
+}

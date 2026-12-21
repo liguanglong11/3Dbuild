@@ -1,0 +1,53 @@
+{
+  "schema": "maibuild/alpha09/design-fidelity/1.0",
+  "check": "Alpha 09 design-fidelity verification of the four frozen views",
+  "design_input": "evidence/design.json",
+  "design_sha_equals_alpha08": true,
+  "layout_checks": {
+    "architecture_mesh_objects_checked": 45,
+    "route_a_architectural_mesh_bounds_hashes_identical": true,
+    "route_b_architectural_mesh_bounds_hashes_identical": true,
+    "route_a_mesh_name_set_identical_to_original": true,
+    "route_a_mesh_objects": 581,
+    "route_b_mesh_objects": 1074,
+    "design_furniture_count": 69,
+    "route_b_furniture_anchor_checks_passed": 69,
+    "max_anchor_center_error_m": 0.01,
+    "main_surface_dimension_checks": "benches, shelves, tables, plinths and racks: route B main top surfaces match design w/d within 0.021m (all checked pass).",
+    "evidence": ["evidence/architecture-invariance.json", "evidence/furniture-invariance.json"]
+  },
+  "camera_check": {
+    "hero": "loc/target/lens identical to Alpha08 (22mm)",
+    "studio": "loc/target/lens identical to Alpha08 (22mm)",
+    "gallery": "reframed from Alpha08 to avoid a plant 0.2m from the original camera; same room, same geometry, 24mm frozen for all A/B/D arms",
+    "tea": "reframed from Alpha08 to avoid a plant 0.4m from the original camera; target raised to include the wall brand sign; same room/geometry, 24mm frozen for all A/B/D arms",
+    "controlled_same_camera_baseline": "evidence/benchmark.json and generated/control/*"
+  },
+  "preserved": [
+    "20 x 12m shell, 3.8m clear height, 4 columns and all existing openings retained exactly; 45/45 architecture objects match original bounds and geometry hashes.",
+    "11 zones / 240m2 and the zone adjacency, partitions, glazed kiln walls and 13 openings are not rebuilt or moved.",
+    "All 69 design furniture records and their x/y anchors retained: 69/69 anchor check pass (max error 0.01m); 5 plants sit at the original coordinates.",
+    "Programme retained: tea bar 10 stools + counter/backbar, 2 tea tables, gallery 7 plinths + gallery table + long shelf, studio 2 benches + 12 stools + shelf + sink, wheel room 8 wheels, kiln room 2 kilns + shelf, glaze lab, stockroom racks, staff/WC/basin/locker.",
+    "Material intent retained/upgraded: plaster, concrete, oak/timber, steel/bronze, ceramic, glass and textile families; no new architecture invented by AI."
+  ],
+  "additive_presentation_changes": [
+    "Route B replaces blockout presentation geometry with detailed furniture/wares/lights at the same design anchors; dimensions of top surfaces for the listed furniture types pass the design check.",
+    "Adds decorative props on existing tables/shelves/counters/benches: tea service, cakes/plates, books, ceramic wares, clay, tools, towels, menus/labels, three original posters, brand lettering, and 5 CC0 potted plants replacing the 5 abstract plants.",
+    "Adds two light fills (camera-invisible), window portals, shelf LED strips, ceramic shade pendants and a woven rug within the tea seating area. None is a wall/opening/furniture move.",
+    "Stone/wood finish choices on counter/desk tops were upgraded (terrazzo/marble) as a presentation material decision; not a change to the furniture footprint."
+  ],
+  "deviations_and_limits": [
+    "Design fidelity is not construction documentation: no survey, structural, fire, accessibility or dimensioned FF&E approval is claimed.",
+    "Countertop overhang is up to 0.02m; other finish geometry may differ by a few centimetres as presentation refinement. The design w/d/h values are not construction dimensions.",
+    "Props are synthetic placements, not a validated procurement specification; CC0 assets are a visual stand-in, not client products.",
+    "No people or verified operating staff were added; no operational, food-safety or capacity verification.",
+    "Strict per-pixel consistency between Alpha08 delivered stills and its saved blend is limited (see reproducibility.json); the architecture geometry check is exact because the same mesh datablocks are retained."
+  ],
+  "per_view": {
+    "hero": {"layout_effect": "no move; shelf/7 plinths/gallery table/glass and columns at design positions; add wares/table settings/plants", "verdict": "FIDELITY_PASS_WITH_NOTES"},
+    "studio": {"layout_effect": "2 benches, 12 stools, long shelf, sink and classroom function at design positions; add tools/clay/ware/books", "verdict": "FIDELITY_PASS_WITH_NOTES"},
+    "gallery": {"layout_effect": "row of 7 plinths, gallery table, shelf retained; camera only is reframed; props add life", "verdict": "FIDELITY_PASS_WITH_NOTES"},
+    "tea": {"layout_effect": "counter/backbar, 10 tea stools, 2 tables, 2 chairs and 5 pendant positions retained; camera is reframed; new tea service/cake/runner/rug/sign", "verdict": "FIDELITY_PASS_WITH_NOTES"}
+  },
+  "verdict": "Layout/geometry design fidelity is supported by programmatic checks (architecture exact, 69/69 anchors, main surfaces match) and visual comparison; presentation styling and scene content were intentionally enhanced. This is not independent design approval and does not certify construction compliance."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "maibuild/alpha09/motion-study/1.0",
+  "kind": "non-narrative 3D motion study preview",
+  "not_a_walkthrough": true,
+  "not_a_promo": true,
+  "not_ai": true,
+  "source_scene": "mbp/examples/professional-visual-breakthrough-alpha-09/renders/route_b.scene.blend",
+  "views": [
+    "hero",
+    "studio",
+    "gallery",
+    "tea"
+  ],
+  "frames_per_view": 14,
+  "motion_frames": 56,
+  "fps": 12,
+  "source_resolution": [
+    1280,
+    720
+  ],
+  "spp": 6,
+  "duration_s": 7.667,
+  "bytes": 3124397,
+  "codec": "h264",
+  "audio": "none",
+  "file": "generated/video/alpha09-motion-study.mp4",
+  "note": "This is a short motion glimpse of the improved stills, not a completed walkthrough/promo and not a quality-gated deliverable; full walkthroughW2/promoP2 were not evaluated this round."
+}

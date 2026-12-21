@@ -1,0 +1,20 @@
+{
+  "schema": "maibuild/alpha09/visual-review-gate/1.0",
+  "date": "2026-12-21",
+  "scope": "Alpha 09 visual breakthrough work only; not a re-issue of the Alpha08 seven-group Studio Gate",
+  "selfAssessmentOnly": true,
+  "results": [
+    {"id": "VA-01", "status": "PASS", "note": "Directly inspected Alpha08 actual 7 stills and 8 video frames, plus source; audit separates model/material/light/camera/content causes.", "evidence": "ALPHA09_VISUAL_AUDIT.md, evidence/audit.json, evidence/audit-metrics.json"},
+    {"id": "VA-02", "status": "PASS", "note": "Fixed benchmark has 4 representative views (entry+core, studio, gallery, tea) with frozen cameras for A/B/D′; Alpha08 originals kept read-only.", "evidence": "evidence/benchmark.json, generated/baseline_original/"},
+    {"id": "VA-03", "status": "PASS", "note": "Four executed comparison arms A, B, C2, D′ plus blocked C_AI attempt and same-camera control; outputs exist for every executed arm.", "evidence": "evidence/routes.json, generated/route_*", "limits": "C_AI is BLOCKED, not executed; D′ is non-generative, not the requested AI hybrid."},
+    {"id": "VA-04", "status": "PASS_WITH_NOTES", "note": "Design fidelity: architecture exact and 69/69 furniture anchors pass; additive styling/content allowed. A blind pixel-only same-model reviewer could not confirm preservation and scored design fidelity 3/10 because furniture types/material palettes/framing visibly changed; layout preservation relies on source-scene checks, not image similarity. Not independent design approval or construction documentation.", "evidence": "evidence/design-fidelity.json, evidence/architecture-invariance.json, evidence/furniture-invariance.json"},
+    {"id": "VA-05", "status": "PASS_WITH_NOTES", "note": "Technical reproducibility: scripts, pinned CC0 sources, hashes, render logs and build manifest exist; one Alpha08 delivered still failed exact re-render; no second full rerender of new images.", "evidence": "evidence/reproducibility.json, evidence/routes.json, mbp/examples/professional-visual-breakthrough-alpha-09/README.md"},
+    {"id": "VA-06", "status": "SELF_ASSESSED_ONLY", "note": "Ten-dimension visual assessment, vision-bridge notes and luminance/clipping stats are self-assessment plus a fresh-context blind same-model subagent (visual average 7.25, photorealism 6/10, image-only design fidelity 3/10). No independent human/external professional reviewer or cross-model/cross-lab review.", "evidence": "evidence/visual-evaluation.json, evidence/final-metrics.json"},
+    {"id": "VA-07", "status": "NOT_ACHIEVED", "note": "Self-assessed visual dimension average improves 2.38→7.30/10 and clipped pixels 19.9%→0.64%, but the best candidate still reads as a high-quality CG render, has no people/live operation evidence, and lacks independent review. Not a client-grade photograph or publication-grade photoreal claim.", "evidence": "evidence/visual-evaluation.json, generated/route_d/"},
+    {"id": "VA-08", "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY", "note": "AI image generation/inpainting unavailable (missing Google Gemini key, no configured provider); no paid video/API was used (NOT_AUTHORIZED).", "evidence": "evidence/ai-attempt.json, evidence/environment.json"}
+  ],
+  "relative_visual_breakthrough_self_assessed": true,
+  "independent_quality_gate_achieved": false,
+  "overall_achieved": false,
+  "verdict": "Self-review PASS for research/experiment/media package. Substantial relative visual improvement, but not independently validated photoreal/client-grade; AI routes blocked and paid video not authorised."
+}

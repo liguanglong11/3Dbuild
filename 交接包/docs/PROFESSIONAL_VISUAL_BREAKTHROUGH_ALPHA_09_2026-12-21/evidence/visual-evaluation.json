@@ -1,0 +1,66 @@
+{
+  "schema": "maibuild/alpha09/visual-evaluation/1.0",
+  "date": "2026-12-21",
+  "assessor": "Alpha09 agent self-assessment, using modlens vision-bridge reads + Pillow statistics",
+  "self_assessment_only": true,
+  "independent_review": {
+    "status": "FRESH_CONTEXT_BLIND_SUBAGENT_REVIEW_PERFORMED_BUT_NOT_INDEPENDENT_HUMAN",
+    "reason": "A fresh-context subagent inspected baseline and D′ images using modlens without reading the author's evaluation. It uses the same DeepSeek-V4.1-Flash model family, so it is an auxiliary blind review, not independent human/external professional acceptance. A second unavailable model family/human reviewer was not available."
+  },
+  "blind_same_model_review": {
+    "reviewer": "subagent blind-visual-review (fresh context, read-only, same model family)",
+    "input": "8 pixels only: four Alpha08 originals + four D′ images; no existing reports or programmatic evidence",
+    "candidate_scores_0_10": {"material_realism": 7, "lighting": 7, "scale_perspective": 7, "furniture_product_detail": 8, "scene_completeness": 8, "composition": 7, "color_atmosphere": 8, "photorealism": 6, "design_fidelity": 3, "cross_view_consistency": 7},
+    "visual_8dim_average": 7.25,
+    "summary": "Substantial visual improvement from schematic concept renderings to polished professional visualization. Still high-end CG, not a client-grade photograph (photorealism 6/10). From pixels alone it could NOT verify wall/opening/furniture-layout/camera preservation; it explicitly noted gallery/tea baseline framing/crops may use an older camera and that furniture types/material palettes/display arrangement changed, so image-only design fidelity scored 3/10.",
+    "reconciliation": "This design-fidelity score is an epistemic judgement from eight images and contrasts with the programmatic evidence (45/45 architecture hashes, 69/69 anchor checks). Both are retained: layout/architecture preservation is supported by source-scene checks; visual styling and FF&E detail were intentionally enhanced, so a pixel-only reviewer cannot certify 'same design'. This is not a hidden change to walls or furniture positions, but it is also not a claim of independent design approval."
+  },
+  "rubric": {
+    "scale": "0-10 self-assessment; NOT a calibrated industry score",
+    "anchors": {"2": "failed/draft blockout", "5": "acceptable concept visualisation", "7": "professional visual communication", "9": "convincingly photoreal/publication-level, independently reviewed"},
+    "weights": "none; average shown only as a transparent summary, not as a gate override"
+  },
+  "dimensions": ["material_realism", "lighting", "scale_perspective", "furniture_product_detail", "scene_completeness", "composition", "color_atmosphere", "photorealism", "design_fidelity", "cross_view_consistency"],
+  "scores": {
+    "baseline_original": [2.2, 2.0, 5.0, 1.8, 1.0, 3.0, 3.0, 1.0, 9.0, 8.2],
+    "control": [2.2, 2.8, 5.5, 2.0, 1.5, 5.0, 3.0, 1.1, 9.0, 8.4],
+    "A": [5.0, 5.5, 5.5, 2.3, 1.5, 4.9, 4.8, 2.5, 9.0, 8.5],
+    "B": [7.1, 6.6, 8.0, 7.5, 8.0, 7.2, 7.4, 5.4, 8.5, 8.5],
+    "C2": [2.2, 2.4, 5.0, 1.8, 1.0, 3.4, 4.0, 1.2, 9.0, 8.2],
+    "D_prime": [7.2, 7.0, 8.0, 7.5, 8.0, 7.2, 7.7, 5.8, 8.5, 8.5]
+  },
+  "averages": {
+    "baseline_original": {"visual_8dim": 2.38, "all_10dim": 3.62},
+    "control": {"visual_8dim": 2.89, "all_10dim": 4.05},
+    "A": {"visual_8dim": 4.0, "all_10dim": 4.95},
+    "B": {"visual_8dim": 7.15, "all_10dim": 7.42},
+    "C2": {"visual_8dim": 2.62, "all_10dim": 3.82},
+    "D_prime": {"visual_8dim": 7.3, "all_10dim": 7.54}
+  },
+  "separate_judgments": {
+    "visual": {
+      "status": "SUBSTANTIAL_IMPROVEMENT_SELF_ASSESSED",
+      "summary": "D′ vs Alpha08 delivered stills: visual-only 8-dimension average moves 2.38→7.30 (same rubric); a fresh-context blind same-model subagent independently averaged 7.25 and called it a substantial improvement, while scoring photorealism 6/10. D′ vs same-camera old-look control: 2.89→7.30, isolating the material/content upgrade beyond the reframe. Still a high-quality CG render, not a client-grade photograph; not an independent human/professional judgement.",
+      "measured_support": "Mean clipped-pixel fraction 19.9%→0.64%; mean luma 0.8025→0.4212; all 4 views now 0.416–0.432 mean luma (no blown-out image). These are sRGB proxies, not photometric measurements."
+    },
+    "design_fidelity": {
+      "status": "PASS_WITH_NOTES",
+      "score": 8.5,
+      "summary": "45/45 architecture mesh hashes identical; 69/69 furniture anchor checks within 0.01m; main horizontal surface dimensions match within 0.021m; camera set frozen; content additions only on host surfaces/within seating area/walls. However, the blind pixel-only reviewer could not verify preservation from image pairs and gave design fidelity 3/10 because furniture types/material palettes/framing visibly changed; layout preservation rests on programmatic checks, not on image similarity. Not a construction or independent design approval."
+    },
+    "technical_reproducibility": {
+      "status": "PASS_WITH_LIMITS",
+      "summary": "Pinned CC0 URLs+sha, scripts, seeds, logs, blend hashes and build manifest exist. Alpha08 delivered hero does not reproduce from its saved .blend under its own script (MAE 26.56/255); report records the defect. A second full-resolution rerun of the new renders was not done."
+    }
+  },
+  "evidence_notes": {
+    "hero": "Final D′: high-quality 3D architectural visualization; strong concrete/wood and ceramic shelf richness; still reads as a render because surfaces/geometry are uniformly perfect. Some wall graphics tiny.",
+    "studio": "Final D′: readable KILN & CO. / STUDIO / MAKING; long worktables, stool rows, tools, clay, ware shelves, kilns and plants read as a making space. Still perfect/digital; no people/process evidence.",
+    "gallery": "Final D′: clear gallery aisle, plinth ceramics, shelf and tea-set foreground. Vision bridge misread the small subtitle as 'GALLERY / FIRED BY DAVID' (actual graphic 'FIRED BY HAND'), showing small-copy legibility limit. No foreground plant obstruction in the reframed view.",
+    "tea": "Final D′: warm shelves/pendants and cool window light; chairs/tables set with tea service; counter/cake. Vision bridge says left seating side is dimmer/flatter and the large left wall still bare. Sign crop confirms full 'KILN & CO.' visible.",
+    "route_a": "Final A hero/studio: concrete/wood readable and exposure controlled, but simple cylinders/boxes and sterile empty room still dominate; material upgrade alone is not enough.",
+    "route_c2": "2D grade only: slight colour/depth change, residual clipping 8.9–26.7%, original blockout geometry and missing content fully visible; not a solution.",
+    "control": "Old-look render at frozen cameras: reframing removes the foreground plant obstruction, but materials/content remain procedural and empty; control isn't a candidate."
+  },
+  "quality_gate_statement": "This is a self-assessed relative visual breakthrough, not an independently validated PHOTOREAL/PUBLICATION_PASS. The previous all-fail quality gates are not retroactively changed. No independent professional review or client acceptance is claimed."
+}

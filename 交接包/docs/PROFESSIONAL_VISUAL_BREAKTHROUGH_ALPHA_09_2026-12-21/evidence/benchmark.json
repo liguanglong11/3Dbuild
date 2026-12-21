@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "KILN-CO-A09-FIXED-4VIEW",
+  "source_design": "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/design.json",
+  "alpha08_originals_copied_to": "generated/baseline_original/",
+  "alpha08_originals_are_read_only_and_never_overwritten": true,
+  "geometry_policy": "设计数据中的 20x12m 壳体、11 个分区、13 个洞口、69 件家具的位置/尺寸/朝向均不变；仅做材质、表现、道具与模型精度升级。",
+  "camera_policy": "四个机位在 Alpha 09 实验前一次性冻结，路线间完全相同；hero/studio 与 Alpha08 原机位一致，gallery/tea 为避免原图被近景绿植大面积遮挡而重新选位。为公平同机位对比，另用 Alpha08 原材质/原灯光在新机位重渲 control 基线。",
+  "views": {
+    "hero": {
+      "title": "入口 + 核心展廊",
+      "loc": [9.6, 0.6, 1.55], "target": [16.5, 4.2, 1.25], "lens_mm": 22.0,
+      "alpha08_camera": "unchanged", "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-hero.png"
+    },
+    "studio": {
+      "title": "制陶教学区",
+      "loc": [1.0, 5.6, 1.55], "target": [6.5, 9.5, 1.1], "lens_mm": 22.0,
+      "alpha08_camera": "unchanged", "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-studio.png"
+    },
+    "gallery": {
+      "title": "展廊 + 作品陈列",
+      "loc": [19.2, 1.7, 1.55], "target": [13.5, 3.1, 1.2], "lens_mm": 24.0,
+      "alpha08_camera": "reframed (original at 19.4,0.8,1.5 -> 13,3.4,1.1, 24mm was blocked by the plant at 19.4,0.6)",
+      "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-gallery.png"
+    },
+    "tea": {
+      "title": "茶吧 + 展廊连接",
+      "loc": [6.05, 1.7, 1.55], "target": [1.9, 3.3, 1.30], "lens_mm": 24.0,
+      "alpha08_camera": "reframed (original at 6.2,1,1.45 -> 1.5,3.8,1.1, 26mm was blocked by the plant at 6.2,0.6)",
+      "fov_rule": "sensor 36mm, horizontal fit",
+      "alpha08_original": "generated/baseline_original/k-tea.png"
+    }
+  },
+  "controlled_arms": {
+    "control": "Alpha08 原几何、原程序化材质、原灯光；仅换为新冻结机位，1400x900 / 24spp / denoise。用来隔离机位选择的影响。",
+    "A": "Alpha08 原几何、原物体；PBR 贴图（颜色/法线/粗糙度/置换驱动凹凸）、HDRI 世界、重调灯光、AgX 曝光、DoF、64spp。",
+    "B": "在 A 基础上重建表现级几何与陈设：真实 CC0 扫描资产、更精细的陶器/家具/灯具/植物、商业道具与生活痕迹；布局和 69 件家具坐标不变。",
+    "C": "AI 图像增强 / inpainting：工具不可用，见阻塞证据；未执行，不计入有效结果。",
+    "C2": "纯 2D 摄影后期（对 Alpha08 原图直接调色/反差/伽马/颗粒/暗角/高光晕），用来说明仅靠滤镜提升的边界。",
+    "D": "非生成式混合：B 的 3D 渲染 + 2D 摄影后期（色调曲线、局部反差、柔光、颗粒、暗角）；不使用 AI、不发明内容。"
+  },
+  "render_policy": {
+    "engine": "Blender 4.5.10 LTS Cycles CPU", "resolution": [1400, 900],
+    "color_management": "AgX / Medium High Contrast", "reference_spp": 64,
+    "seed_policy": "A 沿用 Alpha08 场景 seed=0；B 在 build_route_b.py 中设 seed=7；D′ 复用 B；control 沿用原场景 seed=0。种子按实际 blend 记录；未做第二次全分辨率像素级重复验证。"
+  },
+  "licenses": {"assets": "Poly Haven CC0 1.0 (textures, HDRI, scanned props)", "evidence": "asset-provenance.json"}
+}

@@ -1,0 +1,3 @@
+# Large reproducible working inputs/outputs. Fetch via fetch_cc0_assets.py and rebuild with README.md.
+assets/
+renders/

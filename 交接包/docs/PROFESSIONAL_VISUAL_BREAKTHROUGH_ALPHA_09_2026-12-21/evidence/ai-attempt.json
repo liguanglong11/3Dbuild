@@ -1,0 +1,13 @@
+{
+  "attempted_at": "2026-12-21T18:29:00+08:00",
+  "route": "C (AI enhancement / inpainting)",
+  "tool_called": "edit_image",
+  "input": "mbp/examples/professional-visual-breakthrough-alpha-09/renders/test/testB6-tea.png (a Route B view; representative image for feasibility check)",
+  "prompt": "Photoreal interior polish of this exact fixed view: improve microtexture and natural light, do not move or add walls, doors, windows, furniture or structural elements, do not change the layout or camera framing. Return a design-fidelity-preserving enhancement.",
+  "result": "ERROR / no image produced",
+  "error": "edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+  "provider_state": "configured image providers: none; image-gen workbench canvas not connected",
+  "decision": "BLOCKED_BY_EXTERNAL_DEPENDENCY. No paid provider was selected or called. This is not a visual result and must not be counted as an executed AI route.",
+  "route_D_note": "D in this round is a non-generative hybrid: Route B 3D render + deterministic photographic finishing. It is not an AI hybrid and must not be described as one.",
+  "paid_video": {"used": false, "note": "No DashScope or other paid i2v call; no key consumed; separate explicit cost authorisation still required."}
+}
