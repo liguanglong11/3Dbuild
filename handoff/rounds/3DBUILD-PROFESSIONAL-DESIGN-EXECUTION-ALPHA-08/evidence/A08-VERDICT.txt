@@ -1,0 +1,1 @@
+A complete new work was delivered (3D model 608 objects, 7 renders, 13 drawings, 16.5 s walkthrough, 24.4 s promo), but none of the seven quality groups achieved its gate. Visual is a clean but simplified model render, not photoreal; drawings were not visually verified; walkthrough collision was not auto-checked; AI video routes were not executed.
