@@ -557,8 +557,33 @@
     "L3": "3b28c6a7e19804af85cf598cc36a9146b93a54080692fbb634864cf5b9182afd"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T04:50:45.235Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:3c46640057b28d4df689a4461cbd74633132ae2c",
+        "report_hash:6442c79dd16ae491382155550dd4aaee975707faac89c627956f859e04b4ce1f"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "3c46640057b28d4df689a4461cbd74633132ae2c",
+    "published_at": "2026-12-21T04:50:45.235Z",
+    "verified": true,
+    "files_verified": 284,
+    "report_sha256": {
+      "L1": "1126ee849d9121a26d03e1107c82911a5bafb0a7e31db8f120cfafc71aecfedc",
+      "L2": "ceff3299e2dbbc2cfac788f7cfc0a65e1e66577e7b8b51ba7d29a999a523bd59",
+      "L3": "3b28c6a7e19804af85cf598cc36a9146b93a54080692fbb634864cf5b9182afd"
+    },
+    "report_hash": "6442c79dd16ae491382155550dd4aaee975707faac89c627956f859e04b4ce1f",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "79773c9cf5c80df8ba83a4a8dc664498747ee97c641df1cd9d3d80ebae73db79"
