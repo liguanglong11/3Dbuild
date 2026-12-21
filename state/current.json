@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 36,
+  "revision": 37,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T00:49:44.736155Z",
+  "updated_at": "2026-12-21T00:59:09.645Z",
   "project_id": "3dbuild",
   "current_phase": "AGENTIC-ALPHA-02",
   "current_milestone": "AM-AA02",
@@ -640,7 +640,7 @@
       "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/evidence/media-checks.json"
     ]
   },
-  "technical_state": "COMMERCIAL-ALPHA-01 已发布：round 3DBUILD-COMMERCIAL-ALPHA-01；fixed 10fb9a28；publication 16e42280；240/240 verified；HARNESS_REPORTED。6 ACTIVE/5 DRAFT methods、AC-01 两方案、AR-01 limited、Shapely/CP-SAT/IFC、16维 overall NOT_VERIFIED、111/111 tests、真实 Agent/专业盲评 NOT RUN。等待Human验收。 | AGENTIC-ALPHA-02 (2026-12-21): 真实案例 Edith Farnsworth House (HABS IL-1105, public domain drawings). Simulation: 23.57×8.74m envelope; floor0.71/ceiling3.58/cornice4.11; simplified core; A/B concept zones and furniture. Shapely checks no overlap, inside; 3 GLBs (existing/A/B), offline three viewer, 12 WebGL captures, 28.4s MP4, 15-page PDF. 112/112 tests. Professional/survey/agent independent NOT VERIFIED.",
+  "technical_state": "AGENTIC-ALPHA-02 已发布：fixed a575c27d；publication c2a6dea8；251/251 verified；HARNESS_REPORTED。Farnsworth HABS simplified concept, A/B, 3 GLBs, 6 SVG, 12 WebGL PNG, 28.4s MP4, 15-page PDF, 112/112 tests。等待Human验收；非专业可交付。",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -748,14 +748,15 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Alpha 02 受控概念成果包已交付自审，等待 Human 评审。专业质量/测量/合规 NOT_VERIFIED；独立专业评审/独立Agent/Blender等 BLOCKED_BY_EXTERNAL_DEPENDENCY；下一阶段 BLOCKED_BY_HUMAN_DECISION；production NOT_AUTHORIZED。",
+  "next_action": "Alpha 02 round 3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02 已交付并 HARNESS_REPORTED（fixed a575c27d、publication c2a6dea8）。等待 ChatGPT/Human 评审。专业质量/测量/合规 NOT_VERIFIED；独立评审/独立 Agent/Blender etc 外部依赖；下一阶段 BLOCKED_BY_HUMAN_DECISION。",
   "last_change": {
-    "at": "2026-12-21T00:49:44.736155Z",
+    "at": "2026-12-21T00:59:09.645Z",
     "by": "agent",
-    "source": "Alpha 02 controlled concept deliverables; HABS sources; self-review only",
+    "source": "workbench_handoff_publish 3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02 @ c2a6dea8; 251/251 verified; HARNESS_REPORTED",
     "evidence_refs": [
-      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md",
-      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/generated/design-book.pdf"
+      "state/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02.json",
+      "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/publication.json",
+      "交接包/docs/AGENTIC_PRO_DESIGN_ALPHA_02_2026-12-21/REPORT.md"
     ]
   }
 }

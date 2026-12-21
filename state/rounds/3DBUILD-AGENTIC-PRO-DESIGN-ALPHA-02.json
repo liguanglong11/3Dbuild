@@ -487,8 +487,33 @@
     "L3": "f1f1281612750b18ca704a23b07dbace473b8ebbded1ce2dfb183cffe964b0f2"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T00:53:10.786Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:c2a6dea86afdc545db9030b5799d424665e7c5e8",
+        "report_hash:7fe047d1336011b04632108b20f9f8d18c442532eee2a6d82867291caca7ce4d"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "c2a6dea86afdc545db9030b5799d424665e7c5e8",
+    "published_at": "2026-12-21T00:53:10.786Z",
+    "verified": true,
+    "files_verified": 251,
+    "report_sha256": {
+      "L1": "66227eaf56fc337cf196155707ca21423417ac31b73b925681581c004dc526ad",
+      "L2": "e96ab42891b3732555ad0478176c2e2fc0ca1a81e1d32571cd4e356a39e1b2f0",
+      "L3": "f1f1281612750b18ca704a23b07dbace473b8ebbded1ce2dfb183cffe964b0f2"
+    },
+    "report_hash": "7fe047d1336011b04632108b20f9f8d18c442532eee2a6d82867291caca7ce4d",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "baff9b794c2ec129e48eef053a467e23a9ac9fc47b4255eac7aad67dd0c2b9cb"

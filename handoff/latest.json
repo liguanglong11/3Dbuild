@@ -11,5 +11,13 @@
   "request_path": "handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/review-request.txt",
   "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：a575c27dab5983d41dc0dd9ac8f39d5c1d430d43\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/handoff.md"
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/handoff.md",
+  "publication": {
+    "branch": "handoff",
+    "commit": "c2a6dea86afdc545db9030b5799d424665e7c5e8",
+    "published_at": "2026-12-21T00:53:10.786Z",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-AGENTIC-PRO-DESIGN-ALPHA-02/handoff.md"
+  }
 }
