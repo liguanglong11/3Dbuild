@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "round": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
-  "slug": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
-  "generated_at": "2026-12-21T03:11:08.589Z",
-  "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
-  "base": "e58906ed743abba9eadb518fce07777c38d0392a",
+  "round": "3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
+  "slug": "3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05",
+  "generated_at": "2026-12-21T04:48:13.404Z",
+  "commit": "36c8727902bfd532debacc38aea8c75ab37ca746",
+  "base": "17fc39adaacb67b66a9cd4e5258ecffac5094730",
   "repo": "liguanglong11/3Dbuild",
-  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/handoff.md",
-  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/manifest.json",
-  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/review-request.txt",
-  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee\n",
+  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/handoff.md",
+  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/manifest.json",
+  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/review-request.txt",
+  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：36c8727902bfd532debacc38aea8c75ab37ca746\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/handoff.md"
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-05/handoff.md"
 }
