@@ -1,0 +1,53 @@
+{
+  "durationSec": 24.4,
+  "cues": [
+    {
+      "t": 2.0,
+      "type": "clink",
+      "freq": 1760
+    },
+    {
+      "t": 5.4,
+      "type": "clink",
+      "freq": 2093
+    },
+    {
+      "t": 8.8,
+      "type": "clink",
+      "freq": 2637
+    },
+    {
+      "t": 12.2,
+      "type": "clink",
+      "freq": 1760
+    },
+    {
+      "t": 15.6,
+      "type": "clink",
+      "freq": 2093
+    },
+    {
+      "t": 19.0,
+      "type": "clink",
+      "freq": 2637
+    },
+    {
+      "t": 22.4,
+      "type": "clink",
+      "freq": 1760
+    },
+    {
+      "t": 6.0,
+      "type": "pass bell"
+    },
+    {
+      "t": 13.5,
+      "type": "pass bell"
+    },
+    {
+      "t": 21.0,
+      "type": "pass bell"
+    }
+  ],
+  "source": "synthesised by numpy; no samples or licensed audio"
+}

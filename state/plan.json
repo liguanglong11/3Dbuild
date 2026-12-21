@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 24,
-  "updated_at": "2026-12-21T06:47:57.587383Z",
+  "revision": 25,
+  "updated_at": "2026-12-21T08:37:34.156601Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -143,6 +143,11 @@
       "id": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07",
       "title": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 · 原创设计、视觉与 MAICut 视频能力迁移（2026-12-21）",
       "detail": "MAICut i2v 适配器迁移+负面证据；KILN & CO 三方向与图纸；D-A 15/15 PASS；新项目三维/效果图/视频未交付，相应质量组 FAIL。"
+    },
+    {
+      "id": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08",
+      "title": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 · KILN & CO 完整设计执行（2026-12-21）",
+      "detail": "三维模型608对象、7张效果图、13张图纸、设计漫游16.5s、宣传片24.4s；七组质量门全部未达标。"
     }
   ],
   "milestones": [
@@ -290,6 +295,11 @@
       "id": "AM-PDC07",
       "title": "AM-PDC07 · Alpha07 自审（多项 FAIL）",
       "phase": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07"
+    },
+    {
+      "id": "AM-PDE08",
+      "title": "AM-PDE08 · Alpha08 自审（作品已交付，质量门未达标）",
+      "phase": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08"
     }
   ],
   "tasks": [
@@ -1912,6 +1922,46 @@
       "milestone": "AM-PDC07",
       "depends_on": [],
       "acceptance": "七组判定；Visual/W2/P2/XM FAIL",
+      "status": "planned"
+    },
+    {
+      "id": "PDE08-1",
+      "title": "PDE08 设计深化",
+      "milestone": "AM-PDE08",
+      "depends_on": [],
+      "acceptance": "D-A 深化：玻璃窑墙、69 件家具/设备、13 开口、7 路线",
+      "status": "planned"
+    },
+    {
+      "id": "PDE08-2",
+      "title": "PDE08 三维与效果图",
+      "milestone": "AM-PDE08",
+      "depends_on": [],
+      "acceptance": "kiln-co.blend 608 objects；7 张 1400x900 Cycles 静帧",
+      "status": "planned"
+    },
+    {
+      "id": "PDE08-3",
+      "title": "PDE08 图纸",
+      "milestone": "AM-PDE08",
+      "depends_on": [],
+      "acceptance": "13 张；未逐张视觉核验",
+      "status": "planned"
+    },
+    {
+      "id": "PDE08-4",
+      "title": "PDE08 双轨视频",
+      "milestone": "AM-PDE08",
+      "depends_on": [],
+      "acceptance": "漫游 16.5s；宣传片 24.4s；AI 路线未执行",
+      "status": "planned"
+    },
+    {
+      "id": "PDE08-5",
+      "title": "PDE08 质量门与交付",
+      "milestone": "AM-PDE08",
+      "depends_on": [],
+      "acceptance": "七组判定全部未达标",
       "status": "planned"
     }
   ]

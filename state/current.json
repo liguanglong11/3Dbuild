@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 47,
+  "revision": 48,
   "as_of": "2026-12-21",
-  "updated_at": "2026-12-21T07:03:14.093Z",
+  "updated_at": "2026-12-21T08:37:34.156601Z",
   "project_id": "3dbuild",
-  "current_phase": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07",
-  "current_milestone": "AM-PDC07",
+  "current_phase": "PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08",
+  "current_milestone": "AM-PDE08",
   "task_status": {
     "R0-1": "completed",
     "R0-2": "completed",
@@ -182,7 +182,12 @@
     "PDC07-2": "completed",
     "PDC07-3": "completed",
     "PDC07-4": "completed",
-    "PDC07-5": "completed"
+    "PDC07-5": "completed",
+    "PDE08-1": "completed",
+    "PDE08-2": "completed",
+    "PDE08-3": "completed",
+    "PDE08-4": "completed",
+    "PDE08-5": "completed"
   },
   "task_evidence": {
     "R0-1": [
@@ -781,9 +786,24 @@
     ],
     "PDC07-5": [
       "交接包/docs/PROFESSIONAL_DESIGN_CAPABILITY_ALPHA_07_2026-12-21/evidence/gate-output.json"
+    ],
+    "PDE08-1": [
+      "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/design.json"
+    ],
+    "PDE08-2": [
+      "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/blender/kiln-co.blend"
+    ],
+    "PDE08-3": [
+      "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/drawings"
+    ],
+    "PDE08-4": [
+      "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/generated/walkthrough/alpha08-design-walkthrough.mp4"
+    ],
+    "PDE08-5": [
+      "交接包/docs/PROFESSIONAL_DESIGN_EXECUTION_ALPHA_08_2026-12-21/evidence/gate-output.json"
     ]
   },
-  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 已发布：fixed 4c32784；publication df32f77；306/306 verified。MAICut DashScope i2v 适配器迁移（未执行）；KILN & CO 三方向，D-A 三轮迭代 15/15 PASS；13 图纸生成未视觉核验；新项目无三维/效果图/视频；七组门多数 FAIL。",
+  "technical_state": "PROFESSIONAL-DESIGN-CAPABILITY-ALPHA-07 已发布：fixed 4c32784；publication df32f77；306/306 verified。MAICut DashScope i2v 适配器迁移（未执行）；KILN & CO 三方向，D-A 三轮迭代 15/15 PASS；13 图纸生成未视觉核验；新项目无三维/效果图/视频；七组门多数 FAIL。 | PROFESSIONAL-DESIGN-EXECUTION-ALPHA-08 (2026-12-21): KILN & CO complete work: kiln-co.blend 608 objects, 7 Cycles stills, 13 drawings, walkthrough 16.5s, promo 24.4s with TTS+music+sfx; all seven quality groups not achieved.",
   "plan_changes": [
     "2026-12-20 下午 A0：新增 A0–A5 阶段/AM0–AM5 里程碑/20 个新任务；旧 P1–P4 任务保留并标 superseded_by。见 docs/下一代架构_2026-12-20/08_ROADMAP.md。",
     "2026-12-20 晚 A1（F-02）：A1-1…A1-5 重命名为正式任务（MBP Schema/Validator、Legacy Read Adapter、Revision/Change Set/Ops、L0/Query、F-Bench），依赖/验收写进 plan；旧 A1-5 工程基座门不属 A1，已由 F-02/F-03 移除；08_ROADMAP 同步。",
@@ -902,7 +922,11 @@
     "PDC07：新项目三维/效果图/漫游/宣传片未交付，Visual/W2/P2/XM 全部 FAIL",
     "PDC07：AI 视频路线未执行（缺付费授权），无结论",
     "PDC07：新图纸未做视觉核验，ED 组为 ASSUMPTION_BASED",
-    "PDC07：仅 MiniMax M4 可用，无跨模型对照"
+    "PDC07：仅 MiniMax M4 可用，无跨模型对照",
+    "PDE08：视觉仍为程序化材质与简化几何，未达照片级；无人物与食物",
+    "PDE08：图纸未逐张视觉核验，ED 组为 ASSUMPTION_BASED",
+    "PDE08：漫游未运行自动碰撞检查，源帧 720p 放大",
+    "PDE08：全部工程类未验证，无造价，无独立专业评审"
   ],
   "blockers": [
     "PDC07 多数质量组 FAIL；AI 视频付费授权与 D-01 BLOCKED_BY_HUMAN_DECISION；模型与 AI 工具 BLOCKED_BY_EXTERNAL_DEPENDENCY"
@@ -918,7 +942,7 @@
     "Q-03",
     "Q-04"
   ],
-  "next_action": "Alpha07 已交付并 HARNESS_REPORTED（fixed 4c32784、publication df32f77）。MAICut 适配器已迁移但未执行（缺付费授权）；新项目 KILN & CO 三方向+图纸完成，D-A 15/15 PASS；新项目三维/效果图/视频未交付，Visual/W2/P2/XM FAIL。等待 ChatGPT/Human 评审。",
+  "next_action": "Alpha08 已交付完整新作品（三维/7效果图/13图纸/漫游/宣传片），但七组质量门全部未达标。等待 ChatGPT/Human 评审；AI 视频付费授权与 D-01 待决。",
   "last_change": {
     "at": "2026-12-21T07:03:14.093Z",
     "by": "agent",

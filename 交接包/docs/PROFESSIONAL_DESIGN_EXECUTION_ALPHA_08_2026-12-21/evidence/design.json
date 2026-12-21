@@ -1,0 +1,2170 @@
+{
+  "schema": "maibuild/alpha08/design/1",
+  "date": "2026-12-21",
+  "project": {
+    "name": "KILN & CO — ceramics studio, gallery and tea bar (SYNTHETIC STUDY)"
+  },
+  "shell": {
+    "L": 20.0,
+    "D": 12.0,
+    "H": 3.8,
+    "columns": [
+      [
+        6.0,
+        4.0
+      ],
+      [
+        14.0,
+        4.0
+      ],
+      [
+        6.0,
+        8.0
+      ],
+      [
+        14.0,
+        8.0
+      ]
+    ],
+    "colSize": 0.4,
+    "shaft": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E1": {
+      "wall": "south",
+      "x0": 9.0,
+      "x1": 11.0,
+      "clear": 2.0
+    },
+    "E2": {
+      "wall": "north",
+      "x0": 17.0,
+      "x1": 18.0,
+      "clear": 1.0
+    },
+    "eastGlazing": {
+      "x": 20.0,
+      "y0": 0,
+      "y1": 12,
+      "mullion": 2.5
+    }
+  },
+  "concept": {
+    "title": "Kiln at the heart",
+    "statement": "The kiln room sits at the centre of the plan and glows through a glazed wall; the class studio wraps it, the gallery and tea bar face the street.",
+    "whyItFits": "A 20 m shell with one street front and one service door is organised by the kiln as the thermal and visual heart: customers see the firing before they see the shop.",
+    "experienceSequence": [
+      "arrive between the tea bar and the gallery",
+      "see the kiln glow through the studio wall",
+      "move back to the class studio and wheel room",
+      "return to the gallery to buy"
+    ]
+  },
+  "zones": {
+    "tea_bar": {
+      "name": "Tea bar",
+      "rect": [
+        0.0,
+        0.0,
+        6.5,
+        5.0
+      ],
+      "program": "tea_bar",
+      "kind": "guest"
+    },
+    "circulation_front": {
+      "name": "Front circulation",
+      "rect": [
+        6.5,
+        0.0,
+        8.0,
+        5.0
+      ],
+      "program": "circulation",
+      "kind": "circulation"
+    },
+    "entry": {
+      "name": "Entry + greeting",
+      "rect": [
+        8.0,
+        0.0,
+        11.0,
+        3.0
+      ],
+      "program": "entry_greeting",
+      "kind": "guest"
+    },
+    "accessible_wc": {
+      "name": "Accessible WC",
+      "rect": [
+        8.0,
+        3.0,
+        11.0,
+        5.0
+      ],
+      "program": "accessible_wc",
+      "kind": "guest"
+    },
+    "gallery": {
+      "name": "Gallery",
+      "rect": [
+        11.0,
+        0.0,
+        20.0,
+        5.0
+      ],
+      "program": "gallery",
+      "kind": "guest"
+    },
+    "studio_class": {
+      "name": "Class studio",
+      "rect": [
+        0.0,
+        5.0,
+        8.0,
+        12.0
+      ],
+      "program": "studio_class",
+      "kind": "guest"
+    },
+    "kiln_room": {
+      "name": "Kiln room",
+      "rect": [
+        8.0,
+        5.0,
+        12.5,
+        9.0
+      ],
+      "program": "kiln_room",
+      "kind": "boh"
+    },
+    "glaze_lab": {
+      "name": "Glaze lab",
+      "rect": [
+        12.5,
+        5.0,
+        16.0,
+        9.0
+      ],
+      "program": "glaze_lab",
+      "kind": "boh"
+    },
+    "stockroom": {
+      "name": "Stockroom",
+      "rect": [
+        16.0,
+        5.0,
+        20.0,
+        9.0
+      ],
+      "program": "stockroom",
+      "kind": "boh"
+    },
+    "wheel_room": {
+      "name": "Wheel room",
+      "rect": [
+        8.0,
+        9.0,
+        16.5,
+        12.0
+      ],
+      "program": "wheel_room",
+      "kind": "guest"
+    },
+    "staff": {
+      "name": "Staff room",
+      "rect": [
+        16.5,
+        9.0,
+        20.0,
+        12.0
+      ],
+      "program": "staff",
+      "kind": "boh"
+    }
+  },
+  "openings": [
+    {
+      "id": "O-E1",
+      "name": "E1",
+      "segment": [
+        9.0,
+        0.0,
+        11.0,
+        0.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "EXTERIOR",
+        "entry"
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": "O-E2",
+      "name": "E2",
+      "segment": [
+        17.0,
+        12.0,
+        18.0,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "EXTERIOR",
+        "stockroom"
+      ],
+      "type": "entrance"
+    },
+    {
+      "id": "O-01",
+      "name": "entry-gallery",
+      "segment": [
+        11.0,
+        0.0,
+        11.0,
+        3.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "entry",
+        "gallery"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-02a",
+      "name": "entry-front",
+      "segment": [
+        8.0,
+        0.0,
+        8.0,
+        3.0
+      ],
+      "clearM": 2.0,
+      "connects": [
+        "entry",
+        "circulation_front"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-02b",
+      "name": "front-tea",
+      "segment": [
+        6.5,
+        0.0,
+        6.5,
+        5.0
+      ],
+      "clearM": 1.5,
+      "connects": [
+        "circulation_front",
+        "tea_bar"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-03",
+      "name": "entry-wc",
+      "segment": [
+        8.0,
+        3.0,
+        11.0,
+        3.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "entry",
+        "accessible_wc"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-04",
+      "name": "gallery-glaze",
+      "segment": [
+        12.5,
+        5.0,
+        16.0,
+        5.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "gallery",
+        "glaze_lab"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-05b",
+      "name": "kiln-glaze",
+      "segment": [
+        12.5,
+        5.0,
+        12.5,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "kiln_room",
+        "glaze_lab"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-06",
+      "name": "studio-kiln",
+      "segment": [
+        8.0,
+        5.0,
+        8.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "kiln_room"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-07",
+      "name": "kiln-wheel",
+      "segment": [
+        8.0,
+        9.0,
+        12.5,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "kiln_room",
+        "wheel_room"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-08b",
+      "name": "glaze-stock",
+      "segment": [
+        16.0,
+        5.0,
+        16.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "glaze_lab",
+        "stockroom"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-09",
+      "name": "wheel-staff",
+      "segment": [
+        16.5,
+        9.0,
+        16.5,
+        12.0
+      ],
+      "clearM": 1.0,
+      "connects": [
+        "wheel_room",
+        "staff"
+      ],
+      "type": "door"
+    },
+    {
+      "id": "O-11",
+      "name": "studio-wheel",
+      "segment": [
+        8.0,
+        9.0,
+        8.0,
+        12.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "studio_class",
+        "wheel_room"
+      ],
+      "type": "open"
+    },
+    {
+      "id": "O-12",
+      "name": "staff-stock",
+      "segment": [
+        16.5,
+        9.0,
+        20.0,
+        9.0
+      ],
+      "clearM": 1.2,
+      "connects": [
+        "staff",
+        "stockroom"
+      ],
+      "type": "door"
+    }
+  ],
+  "routes": [
+    {
+      "type": "customer",
+      "zones": [
+        "entry",
+        "gallery",
+        "circulation_front",
+        "tea_bar"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "customer2",
+      "zones": [
+        "entry",
+        "gallery",
+        "studio_class",
+        "wheel_room"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "staff",
+      "zones": [
+        "stockroom",
+        "glaze_lab",
+        "kiln_room",
+        "staff"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "goods",
+      "zones": [
+        "stockroom",
+        "glaze_lab",
+        "kiln_room"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "egress",
+      "zones": [
+        "gallery",
+        "entry"
+      ],
+      "clearM": 2.0
+    },
+    {
+      "type": "egress",
+      "zones": [
+        "studio_class",
+        "wheel_room",
+        "kiln_room",
+        "glaze_lab",
+        "stockroom"
+      ],
+      "clearM": 1.2
+    },
+    {
+      "type": "accessible",
+      "zones": [
+        "entry",
+        "gallery",
+        "tea_bar",
+        "accessible_wc"
+      ],
+      "clearM": 1.2
+    }
+  ],
+  "furniture": [
+    {
+      "zone": "studio_class",
+      "kind": "bench",
+      "x": 2.5,
+      "y": 7.2,
+      "w": 3.0,
+      "d": 0.75,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "bench",
+      "x": 5.9,
+      "y": 7.2,
+      "w": 3.0,
+      "d": 0.75,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 1.35,
+      "y": 6.5,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 1.9000000000000001,
+      "y": 6.5,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 2.45,
+      "y": 6.5,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 3.0,
+      "y": 6.5,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 3.5500000000000003,
+      "y": 6.5,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 4.1,
+      "y": 6.5,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 1.35,
+      "y": 7.9,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 1.9000000000000001,
+      "y": 7.9,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 2.45,
+      "y": 7.9,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 3.0,
+      "y": 7.9,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 3.5500000000000003,
+      "y": 7.9,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "stool",
+      "x": 4.1,
+      "y": 7.9,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.5,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "shelf",
+      "x": 3.0,
+      "y": 11.6,
+      "w": 5.6,
+      "d": 0.4,
+      "h": 2.0,
+      "rot": 0
+    },
+    {
+      "zone": "studio_class",
+      "kind": "sink",
+      "x": 0.9,
+      "y": 5.6,
+      "w": 1.2,
+      "d": 0.6,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 9.2,
+      "y": 10.3,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 10.7,
+      "y": 10.3,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 12.2,
+      "y": 10.3,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 13.7,
+      "y": 10.3,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 15.2,
+      "y": 10.3,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 9.2,
+      "y": 11.5,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 10.7,
+      "y": 11.5,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "wheel_room",
+      "kind": "wheel",
+      "x": 12.2,
+      "y": 11.5,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 0.6,
+      "rot": 0
+    },
+    {
+      "zone": "kiln_room",
+      "kind": "kiln",
+      "x": 9.0,
+      "y": 7.6,
+      "w": 1.2,
+      "d": 1.0,
+      "h": 1.8,
+      "rot": 0
+    },
+    {
+      "zone": "kiln_room",
+      "kind": "kiln",
+      "x": 10.8,
+      "y": 7.6,
+      "w": 1.2,
+      "d": 1.0,
+      "h": 1.8,
+      "rot": 0
+    },
+    {
+      "zone": "kiln_room",
+      "kind": "shelf",
+      "x": 10.1,
+      "y": 8.7,
+      "w": 3.6,
+      "d": 0.4,
+      "h": 2.0,
+      "rot": 0
+    },
+    {
+      "zone": "glaze_lab",
+      "kind": "bench",
+      "x": 14.2,
+      "y": 7.2,
+      "w": 2.4,
+      "d": 0.75,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "glaze_lab",
+      "kind": "shelf",
+      "x": 14.2,
+      "y": 8.7,
+      "w": 2.8,
+      "d": 0.4,
+      "h": 2.0,
+      "rot": 0
+    },
+    {
+      "zone": "stockroom",
+      "kind": "rack",
+      "x": 17.9,
+      "y": 5.6,
+      "w": 3.2,
+      "d": 0.5,
+      "h": 2.0,
+      "rot": 0
+    },
+    {
+      "zone": "stockroom",
+      "kind": "rack",
+      "x": 17.9,
+      "y": 6.699999999999999,
+      "w": 3.2,
+      "d": 0.5,
+      "h": 2.0,
+      "rot": 0
+    },
+    {
+      "zone": "stockroom",
+      "kind": "rack",
+      "x": 17.9,
+      "y": 7.8,
+      "w": 3.2,
+      "d": 0.5,
+      "h": 2.0,
+      "rot": 0
+    },
+    {
+      "zone": "staff",
+      "kind": "table",
+      "x": 18.2,
+      "y": 10.8,
+      "w": 1.4,
+      "d": 0.8,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "staff",
+      "kind": "chair",
+      "x": 17.6,
+      "y": 10.8,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 0.85,
+      "rot": 0
+    },
+    {
+      "zone": "staff",
+      "kind": "chair",
+      "x": 18.8,
+      "y": 10.8,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 0.85,
+      "rot": 0
+    },
+    {
+      "zone": "staff",
+      "kind": "locker",
+      "x": 19.8,
+      "y": 11.1,
+      "w": 0.4,
+      "d": 1.6,
+      "h": 1.9,
+      "rot": 0
+    },
+    {
+      "zone": "accessible_wc",
+      "kind": "wc",
+      "x": 8.6,
+      "y": 4.4,
+      "w": 0.7,
+      "d": 0.5,
+      "h": 0.45,
+      "rot": 0
+    },
+    {
+      "zone": "accessible_wc",
+      "kind": "basin",
+      "x": 10.3,
+      "y": 4.6,
+      "w": 0.5,
+      "d": 0.4,
+      "h": 0.85,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "counter",
+      "x": 3.25,
+      "y": 3.6,
+      "w": 5.3,
+      "d": 0.6,
+      "h": 1.05,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "backbar",
+      "x": 3.25,
+      "y": 4.4,
+      "w": 5.3,
+      "d": 0.4,
+      "h": 2.1,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 0.95,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 1.45,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 1.95,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 2.45,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 2.95,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 3.45,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 3.95,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 4.45,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 4.95,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "stool",
+      "x": 5.45,
+      "y": 3.0,
+      "w": 0.36,
+      "d": 0.36,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "table",
+      "x": 1.6,
+      "y": 1.2,
+      "w": 0.9,
+      "d": 0.9,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "table",
+      "x": 4.4,
+      "y": 1.2,
+      "w": 0.9,
+      "d": 0.9,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "chair",
+      "x": 1.6,
+      "y": 0.5,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 0.85,
+      "rot": 0
+    },
+    {
+      "zone": "tea_bar",
+      "kind": "chair",
+      "x": 4.4,
+      "y": 0.5,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 0.85,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 12.0,
+      "y": 1.2,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 13.9,
+      "y": 1.2,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 15.8,
+      "y": 1.2,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 17.7,
+      "y": 1.2,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 0.9,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 12.6,
+      "y": 3.6,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 1.1,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 15.0,
+      "y": 3.6,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 1.1,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "plinth",
+      "x": 17.4,
+      "y": 3.6,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 1.1,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "table",
+      "x": 17.5,
+      "y": 2.4,
+      "w": 2.4,
+      "d": 0.9,
+      "h": 0.75,
+      "rot": 0
+    },
+    {
+      "zone": "gallery",
+      "kind": "shelf",
+      "x": 15.4,
+      "y": 4.6,
+      "w": 8.0,
+      "d": 0.4,
+      "h": 2.2,
+      "rot": 0
+    },
+    {
+      "zone": "entry",
+      "kind": "desk",
+      "x": 8.6,
+      "y": 2.4,
+      "w": 1.2,
+      "d": 0.6,
+      "h": 1.1,
+      "rot": 0
+    },
+    {
+      "zone": "plant",
+      "kind": "plant",
+      "x": 6.2,
+      "y": 0.6,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 1.6,
+      "rot": 0
+    },
+    {
+      "zone": "plant",
+      "kind": "plant",
+      "x": 19.4,
+      "y": 0.6,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 1.6,
+      "rot": 0
+    },
+    {
+      "zone": "plant",
+      "kind": "plant",
+      "x": 19.4,
+      "y": 4.4,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 1.6,
+      "rot": 0
+    },
+    {
+      "zone": "plant",
+      "kind": "plant",
+      "x": 0.6,
+      "y": 4.6,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 1.6,
+      "rot": 0
+    },
+    {
+      "zone": "plant",
+      "kind": "plant",
+      "x": 7.6,
+      "y": 4.6,
+      "w": 0.45,
+      "d": 0.45,
+      "h": 1.6,
+      "rot": 0
+    }
+  ],
+  "lights": [
+    {
+      "zone": "gallery",
+      "type": "track",
+      "points": [
+        [
+          12.0,
+          2.4
+        ],
+        [
+          14.0,
+          2.4
+        ],
+        [
+          16.0,
+          2.4
+        ],
+        [
+          18.0,
+          2.4
+        ]
+      ],
+      "kelvin": 3000,
+      "lux": 300
+    },
+    {
+      "zone": "studio_class",
+      "type": "linear",
+      "points": [
+        [
+          2.5,
+          7.2
+        ],
+        [
+          5.5,
+          7.2
+        ]
+      ],
+      "kelvin": 4000,
+      "lux": 500
+    },
+    {
+      "zone": "wheel_room",
+      "type": "linear",
+      "points": [
+        [
+          10.0,
+          10.6
+        ],
+        [
+          14.0,
+          10.6
+        ]
+      ],
+      "kelvin": 4000,
+      "lux": 500
+    },
+    {
+      "zone": "tea_bar",
+      "type": "pendant",
+      "points": [
+        [
+          1.2,
+          3.6
+        ],
+        [
+          2.2,
+          3.6
+        ],
+        [
+          3.2,
+          3.6
+        ],
+        [
+          4.2,
+          3.6
+        ],
+        [
+          5.2,
+          3.6
+        ]
+      ],
+      "kelvin": 2700,
+      "lux": 200
+    },
+    {
+      "zone": "kiln_room",
+      "type": "bulkhead",
+      "points": [
+        [
+          10.0,
+          7.0
+        ]
+      ],
+      "kelvin": 4000,
+      "lux": 200
+    },
+    {
+      "zone": "glaze_lab",
+      "type": "linear",
+      "points": [
+        [
+          14.2,
+          7.2
+        ]
+      ],
+      "kelvin": 4000,
+      "lux": 400
+    },
+    {
+      "zone": "entry",
+      "type": "pendant",
+      "points": [
+        [
+          9.5,
+          1.5
+        ]
+      ],
+      "kelvin": 2700,
+      "lux": 250
+    },
+    {
+      "zone": "accessible_wc",
+      "type": "downlight",
+      "points": [
+        [
+          9.5,
+          4.0
+        ]
+      ],
+      "kelvin": 3000,
+      "lux": 200
+    },
+    {
+      "zone": "staff",
+      "type": "linear",
+      "points": [
+        [
+          18.2,
+          10.8
+        ]
+      ],
+      "kelvin": 3000,
+      "lux": 300
+    },
+    {
+      "zone": "stockroom",
+      "type": "bulkhead",
+      "points": [
+        [
+          18.0,
+          7.0
+        ]
+      ],
+      "kelvin": 4000,
+      "lux": 150
+    }
+  ],
+  "cameras": {
+    "hero": {
+      "loc": [
+        9.6,
+        0.6,
+        1.55
+      ],
+      "target": [
+        16.5,
+        4.2,
+        1.25
+      ],
+      "lens": 22
+    },
+    "entry": {
+      "loc": [
+        9.8,
+        0.3,
+        1.55
+      ],
+      "target": [
+        13.5,
+        3.6,
+        1.3
+      ],
+      "lens": 24
+    },
+    "studio": {
+      "loc": [
+        1.0,
+        5.6,
+        1.55
+      ],
+      "target": [
+        6.5,
+        9.5,
+        1.1
+      ],
+      "lens": 22
+    },
+    "gallery": {
+      "loc": [
+        19.4,
+        0.8,
+        1.5
+      ],
+      "target": [
+        13.0,
+        3.4,
+        1.1
+      ],
+      "lens": 24
+    },
+    "tea": {
+      "loc": [
+        6.2,
+        1.0,
+        1.45
+      ],
+      "target": [
+        1.5,
+        3.8,
+        1.1
+      ],
+      "lens": 26
+    },
+    "detail": {
+      "loc": [
+        12.6,
+        1.9,
+        1.25
+      ],
+      "target": [
+        12.0,
+        1.2,
+        0.95
+      ],
+      "lens": 50
+    },
+    "axon": {
+      "loc": [
+        24.0,
+        -9.0,
+        17.0
+      ],
+      "target": [
+        10.0,
+        6.0,
+        0.5
+      ],
+      "lens": 30
+    }
+  },
+  "seating": {
+    "studio_class": {
+      "tables": [
+        [
+          1.35,
+          6.5,
+          1,
+          "stool"
+        ],
+        [
+          1.9000000000000001,
+          6.5,
+          1,
+          "stool"
+        ],
+        [
+          2.45,
+          6.5,
+          1,
+          "stool"
+        ],
+        [
+          3.0,
+          6.5,
+          1,
+          "stool"
+        ],
+        [
+          3.5500000000000003,
+          6.5,
+          1,
+          "stool"
+        ],
+        [
+          4.1,
+          6.5,
+          1,
+          "stool"
+        ],
+        [
+          1.35,
+          7.9,
+          1,
+          "stool"
+        ],
+        [
+          1.9000000000000001,
+          7.9,
+          1,
+          "stool"
+        ],
+        [
+          2.45,
+          7.9,
+          1,
+          "stool"
+        ],
+        [
+          3.0,
+          7.9,
+          1,
+          "stool"
+        ],
+        [
+          3.5500000000000003,
+          7.9,
+          1,
+          "stool"
+        ],
+        [
+          4.1,
+          7.9,
+          1,
+          "stool"
+        ]
+      ],
+      "note": "12 class seats"
+    },
+    "wheel_room": {
+      "tables": [
+        [
+          9.2,
+          10.3,
+          1,
+          "stool"
+        ],
+        [
+          10.7,
+          10.3,
+          1,
+          "stool"
+        ],
+        [
+          12.2,
+          10.3,
+          1,
+          "stool"
+        ],
+        [
+          13.7,
+          10.3,
+          1,
+          "stool"
+        ],
+        [
+          15.2,
+          10.3,
+          1,
+          "stool"
+        ],
+        [
+          9.2,
+          11.5,
+          1,
+          "stool"
+        ],
+        [
+          10.7,
+          11.5,
+          1,
+          "stool"
+        ],
+        [
+          12.2,
+          11.5,
+          1,
+          "stool"
+        ]
+      ],
+      "note": "8 wheels"
+    },
+    "tea_bar": {
+      "tables": [
+        [
+          0.95,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          1.45,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          1.95,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          2.45,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          2.95,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          3.45,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          3.95,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          4.45,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          4.95,
+          3.0,
+          1,
+          "stool"
+        ],
+        [
+          5.45,
+          3.0,
+          1,
+          "stool"
+        ]
+      ],
+      "note": "10 tea seats"
+    }
+  },
+  "materials": [
+    {
+      "element": "floor_gallery",
+      "material": "Polished concrete, sealed",
+      "rationale": "hard-wearing, reflective",
+      "risk": "slip rating unverified"
+    },
+    {
+      "element": "floor_studio",
+      "material": "Sealed concrete with wet-area falls",
+      "rationale": "washable",
+      "risk": "drain positions unknown"
+    },
+    {
+      "element": "wall",
+      "material": "Lime plaster, warm white",
+      "rationale": "light bounce",
+      "risk": "substrate unknown"
+    },
+    {
+      "element": "wall_kiln",
+      "material": "Fire-rated board",
+      "rationale": "heat",
+      "risk": "fire rating not designed"
+    },
+    {
+      "element": "bench",
+      "material": "Birch ply on steel frame",
+      "rationale": "work surface",
+      "risk": "load capacity"
+    },
+    {
+      "element": "tea_counter",
+      "material": "Solid oak 40 mm",
+      "rationale": "warmth",
+      "risk": "maintenance"
+    },
+    {
+      "element": "ceramic",
+      "material": "Glazed stoneware",
+      "rationale": "product",
+      "risk": "food safety"
+    },
+    {
+      "element": "plant",
+      "material": "Foliage",
+      "rationale": "life",
+      "risk": "maintenance"
+    }
+  ],
+  "lighting": [
+    {
+      "zone": "gallery",
+      "strategy": "track 3000K",
+      "fixture": "track",
+      "targetLux": "300"
+    },
+    {
+      "zone": "studio_class",
+      "strategy": "linear 4000K",
+      "fixture": "linear",
+      "targetLux": "500"
+    },
+    {
+      "zone": "wheel_room",
+      "strategy": "linear 4000K",
+      "fixture": "linear",
+      "targetLux": "500"
+    },
+    {
+      "zone": "tea_bar",
+      "strategy": "pendant 2700K",
+      "fixture": "pendant",
+      "targetLux": "200"
+    },
+    {
+      "zone": "kiln_room",
+      "strategy": "bulkhead 4000K",
+      "fixture": "bulkhead",
+      "targetLux": "200"
+    },
+    {
+      "zone": "glaze_lab",
+      "strategy": "linear 4000K",
+      "fixture": "linear",
+      "targetLux": "400"
+    },
+    {
+      "zone": "entry",
+      "strategy": "pendant 2700K",
+      "fixture": "pendant",
+      "targetLux": "250"
+    },
+    {
+      "zone": "accessible_wc",
+      "strategy": "downlight 3000K",
+      "fixture": "downlight",
+      "targetLux": "200"
+    },
+    {
+      "zone": "staff",
+      "strategy": "linear 3000K",
+      "fixture": "linear",
+      "targetLux": "300"
+    },
+    {
+      "zone": "stockroom",
+      "strategy": "bulkhead 4000K",
+      "fixture": "bulkhead",
+      "targetLux": "150"
+    }
+  ],
+  "ffe": [
+    {
+      "item": "bench",
+      "zone": "studio_class",
+      "sizeM": "3.00 x 0.75 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "bench",
+      "zone": "studio_class",
+      "sizeM": "3.00 x 0.75 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "studio_class",
+      "sizeM": "0.36 x 0.36 x 0.50",
+      "quantity": 1
+    },
+    {
+      "item": "shelf",
+      "zone": "studio_class",
+      "sizeM": "5.60 x 0.40 x 2.00",
+      "quantity": 1
+    },
+    {
+      "item": "sink",
+      "zone": "studio_class",
+      "sizeM": "1.20 x 0.60 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "wheel",
+      "zone": "wheel_room",
+      "sizeM": "0.60 x 0.80 x 0.60",
+      "quantity": 1
+    },
+    {
+      "item": "kiln",
+      "zone": "kiln_room",
+      "sizeM": "1.20 x 1.00 x 1.80",
+      "quantity": 1
+    },
+    {
+      "item": "kiln",
+      "zone": "kiln_room",
+      "sizeM": "1.20 x 1.00 x 1.80",
+      "quantity": 1
+    },
+    {
+      "item": "shelf",
+      "zone": "kiln_room",
+      "sizeM": "3.60 x 0.40 x 2.00",
+      "quantity": 1
+    },
+    {
+      "item": "bench",
+      "zone": "glaze_lab",
+      "sizeM": "2.40 x 0.75 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "shelf",
+      "zone": "glaze_lab",
+      "sizeM": "2.80 x 0.40 x 2.00",
+      "quantity": 1
+    },
+    {
+      "item": "rack",
+      "zone": "stockroom",
+      "sizeM": "3.20 x 0.50 x 2.00",
+      "quantity": 1
+    },
+    {
+      "item": "rack",
+      "zone": "stockroom",
+      "sizeM": "3.20 x 0.50 x 2.00",
+      "quantity": 1
+    },
+    {
+      "item": "rack",
+      "zone": "stockroom",
+      "sizeM": "3.20 x 0.50 x 2.00",
+      "quantity": 1
+    },
+    {
+      "item": "table",
+      "zone": "staff",
+      "sizeM": "1.40 x 0.80 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "chair",
+      "zone": "staff",
+      "sizeM": "0.45 x 0.45 x 0.85",
+      "quantity": 1
+    },
+    {
+      "item": "chair",
+      "zone": "staff",
+      "sizeM": "0.45 x 0.45 x 0.85",
+      "quantity": 1
+    },
+    {
+      "item": "locker",
+      "zone": "staff",
+      "sizeM": "0.40 x 1.60 x 1.90",
+      "quantity": 1
+    },
+    {
+      "item": "wc",
+      "zone": "accessible_wc",
+      "sizeM": "0.70 x 0.50 x 0.45",
+      "quantity": 1
+    },
+    {
+      "item": "basin",
+      "zone": "accessible_wc",
+      "sizeM": "0.50 x 0.40 x 0.85",
+      "quantity": 1
+    },
+    {
+      "item": "counter",
+      "zone": "tea_bar",
+      "sizeM": "5.30 x 0.60 x 1.05",
+      "quantity": 1
+    },
+    {
+      "item": "backbar",
+      "zone": "tea_bar",
+      "sizeM": "5.30 x 0.40 x 2.10",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "stool",
+      "zone": "tea_bar",
+      "sizeM": "0.36 x 0.36 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "table",
+      "zone": "tea_bar",
+      "sizeM": "0.90 x 0.90 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "table",
+      "zone": "tea_bar",
+      "sizeM": "0.90 x 0.90 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "chair",
+      "zone": "tea_bar",
+      "sizeM": "0.45 x 0.45 x 0.85",
+      "quantity": 1
+    },
+    {
+      "item": "chair",
+      "zone": "tea_bar",
+      "sizeM": "0.45 x 0.45 x 0.85",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 0.90",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 1.10",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 1.10",
+      "quantity": 1
+    },
+    {
+      "item": "plinth",
+      "zone": "gallery",
+      "sizeM": "0.60 x 0.60 x 1.10",
+      "quantity": 1
+    },
+    {
+      "item": "table",
+      "zone": "gallery",
+      "sizeM": "2.40 x 0.90 x 0.75",
+      "quantity": 1
+    },
+    {
+      "item": "shelf",
+      "zone": "gallery",
+      "sizeM": "8.00 x 0.40 x 2.20",
+      "quantity": 1
+    },
+    {
+      "item": "desk",
+      "zone": "entry",
+      "sizeM": "1.20 x 0.60 x 1.10",
+      "quantity": 1
+    },
+    {
+      "item": "plant",
+      "zone": "plant",
+      "sizeM": "0.45 x 0.45 x 1.60",
+      "quantity": 1
+    },
+    {
+      "item": "plant",
+      "zone": "plant",
+      "sizeM": "0.45 x 0.45 x 1.60",
+      "quantity": 1
+    },
+    {
+      "item": "plant",
+      "zone": "plant",
+      "sizeM": "0.45 x 0.45 x 1.60",
+      "quantity": 1
+    },
+    {
+      "item": "plant",
+      "zone": "plant",
+      "sizeM": "0.45 x 0.45 x 1.60",
+      "quantity": 1
+    },
+    {
+      "item": "plant",
+      "zone": "plant",
+      "sizeM": "0.45 x 0.45 x 1.60",
+      "quantity": 1
+    }
+  ],
+  "risks": [
+    "synthetic project; no client, no survey, no budget",
+    "kiln ventilation, heat and fire separation not designed",
+    "no licensed review of any kind"
+  ],
+  "decisions": [
+    {
+      "id": "D-08",
+      "title": "Direction A deepened",
+      "status": "DECIDED by the agent",
+      "detail": "Kiln-at-the-heart direction from Alpha07 was deepened rather than replaced: the kiln wall is glazed so the firing is visible from the studio and the gallery.",
+      "alternatives": [
+        "long gallery",
+        "tea bar centre"
+      ]
+    }
+  ]
+}

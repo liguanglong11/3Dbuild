@@ -1,0 +1,8 @@
+{
+  "schema": "maibuild/alpha08/furniture-check/1",
+  "date": "2026-12-21",
+  "layoutVerification": "inherited from Alpha07 direction A (15 PASS / 0 FAIL / 1 NOT_VERIFIED): the zone rectangles and openings are unchanged in this round; only furniture, lighting and cameras were added",
+  "furnitureItems": 69,
+  "outsideZone": [],
+  "status": "PASS"
+}

@@ -1,0 +1,422 @@
+{
+  "schema": "maibuild/alpha08/gate-results/1",
+  "date": "2026-12-21",
+  "assessor": "DeepSeek Harness self-assessment only",
+  "independentReview": "NOT RUN — BLOCKED_BY_EXTERNAL_DEPENDENCY",
+  "results": [
+    {
+      "id": "DQ-01",
+      "status": "PASS",
+      "note": "The kiln-at-the-heart concept is carried through plan, model, materials, lighting, drawings and both videos.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Architecture and interior scope is modelled, but there is no joinery, ironmongery or ceiling build-up package.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Shell constraints respected; the shell is a synthetic assumption.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Functional fit argued and verified; no operator or market data.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-05",
+      "status": "PASS",
+      "note": "The kiln as a glazed heart visible from the studio and gallery is a specific, non-generic move.",
+      "evidence": []
+    },
+    {
+      "id": "DQ-06",
+      "status": "NOT_VERIFIED",
+      "note": "No structural, MEP, fire or acoustic review.",
+      "evidence": []
+    },
+    {
+      "id": "SP-01",
+      "status": "PASS",
+      "note": "Alpha07 verifier 15 PASS on the same zones and openings, plus the furniture containment check PASS for all 69 items.",
+      "evidence": []
+    },
+    {
+      "id": "SP-02",
+      "status": "PASS",
+      "note": "Customer and staff/goods route families verified by graph search.",
+      "evidence": []
+    },
+    {
+      "id": "SP-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Arrival sequence and focal points are designed; sightlines not measured.",
+      "evidence": []
+    },
+    {
+      "id": "SP-04",
+      "status": "PASS",
+      "note": "Capacity 12/8/10 matches the brief; furniture is dimensioned and contained in its zones.",
+      "evidence": []
+    },
+    {
+      "id": "SP-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Acoustic zoning argued; no calculation.",
+      "evidence": []
+    },
+    {
+      "id": "SP-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Goods and staff routes verified; no operator validation.",
+      "evidence": []
+    },
+    {
+      "id": "DT-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Floors, walls and ceiling are modelled with materials; no build-up or junction package.",
+      "evidence": []
+    },
+    {
+      "id": "DT-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Openings modelled and tagged; no door leaves or ironmongery.",
+      "evidence": []
+    },
+    {
+      "id": "DT-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Lighting modelled with fixtures and colour temperature; no photometric calculation.",
+      "evidence": []
+    },
+    {
+      "id": "DT-04",
+      "status": "PASS",
+      "note": "Benches, wheels, kilns, counters, plinths, shelves, ceramics and plants are modelled and scheduled.",
+      "evidence": []
+    },
+    {
+      "id": "DT-05",
+      "status": "FAIL",
+      "note": "No material sample board and no junction details.",
+      "evidence": []
+    },
+    {
+      "id": "DT-06",
+      "status": "FAIL",
+      "note": "No signage or wayfinding package.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Procedural materials with bump; the vision bridge describes the render as a clean but simplified 3D model, not photoreal.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-02",
+      "status": "PASS",
+      "note": "Path-traced daylight plus artificial light with visible shadows and glazing.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-03",
+      "status": "PASS",
+      "note": "Seven cameras with distinct purposes: hero, entry, studio, gallery, tea bar, detail and axonometric.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-04",
+      "status": "FAIL",
+      "note": "No people, no food, no operational activity.",
+      "evidence": []
+    },
+    {
+      "id": "VQ-05",
+      "status": "PASS",
+      "note": "Stills, drawings and both videos come from the same design data and the same .blend.",
+      "evidence": []
+    },
+    {
+      "id": "DR-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-02 generated with dimensions, areas and opening tags; not visually verified this round.",
+      "evidence": []
+    },
+    {
+      "id": "DR-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-04 and A-05 generated; not visually verified.",
+      "evidence": []
+    },
+    {
+      "id": "DR-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-07, A-08 and A-11 generated; not visually verified.",
+      "evidence": []
+    },
+    {
+      "id": "DR-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "A-00 and A-12 generated; not visually verified.",
+      "evidence": []
+    },
+    {
+      "id": "TE-01",
+      "status": "NOT_VERIFIED",
+      "note": "No structural review.",
+      "evidence": []
+    },
+    {
+      "id": "TE-02",
+      "status": "NOT_VERIFIED",
+      "note": "No fire or egress review.",
+      "evidence": []
+    },
+    {
+      "id": "TE-03",
+      "status": "NOT_VERIFIED",
+      "note": "No accessibility review.",
+      "evidence": []
+    },
+    {
+      "id": "TE-04",
+      "status": "NOT_VERIFIED",
+      "note": "No MEP, acoustic, ventilation or energy design.",
+      "evidence": []
+    },
+    {
+      "id": "TE-05",
+      "status": "FAIL",
+      "note": "No cost basis.",
+      "evidence": []
+    },
+    {
+      "id": "TE-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "No installation method statement.",
+      "evidence": []
+    },
+    {
+      "id": "ED-01",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-02",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-06",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-07",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "ED-08",
+      "status": "ASSUMPTION_BASED",
+      "note": "Sheet generated from the final design data but not visually verified in this round.",
+      "evidence": []
+    },
+    {
+      "id": "WV-01",
+      "status": "PASS",
+      "note": "The route covers arrival, gallery, tea bar, studio and wheel room.",
+      "evidence": []
+    },
+    {
+      "id": "WV-02",
+      "status": "PASS",
+      "note": "90 frames are rendered from a continuous animated camera in the same .blend.",
+      "evidence": []
+    },
+    {
+      "id": "WV-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Wide, medium and detail framing exist; the source is 1280x720 at 3 samples.",
+      "evidence": []
+    },
+    {
+      "id": "WV-04",
+      "status": "ASSUMPTION_BASED",
+      "note": "The path was authored through the declared openings; no automated collision check was run against walls and furniture.",
+      "evidence": []
+    },
+    {
+      "id": "WV-05",
+      "status": "PASS",
+      "note": "Chapter titles name each space.",
+      "evidence": []
+    },
+    {
+      "id": "WV-06",
+      "status": "PASS",
+      "note": "Ordered chapters with title and end card.",
+      "evidence": []
+    },
+    {
+      "id": "WV-07",
+      "status": "PASS",
+      "note": "Every frame comes from the same design version; no AI image.",
+      "evidence": []
+    },
+    {
+      "id": "WV-08",
+      "status": "ASSUMPTION_BASED",
+      "note": "Audio, title and end card exist and the source is 1280x720 upscaled to 1080p; no subtitle file is issued.",
+      "evidence": []
+    },
+    {
+      "id": "PV-01",
+      "status": "PASS",
+      "note": "Creative brief, audience, logline and narrative are written before the edit.",
+      "evidence": []
+    },
+    {
+      "id": "PV-02",
+      "status": "PASS",
+      "note": "Eight-shot storyboard with durations and sources exists before the edit.",
+      "evidence": []
+    },
+    {
+      "id": "PV-03",
+      "status": "ASSUMPTION_BASED",
+      "note": "Four of eight shots are real camera moves; the rest are stills or cards.",
+      "evidence": []
+    },
+    {
+      "id": "PV-04",
+      "status": "PASS",
+      "note": "Shot lengths vary and follow the storyboard.",
+      "evidence": []
+    },
+    {
+      "id": "PV-05",
+      "status": "ASSUMPTION_BASED",
+      "note": "Original music, TTS narration and synthesised sound design are mixed; no professional mix review.",
+      "evidence": []
+    },
+    {
+      "id": "PV-06",
+      "status": "PASS",
+      "note": "Narration with timed subtitles.",
+      "evidence": []
+    },
+    {
+      "id": "PV-07",
+      "status": "PASS",
+      "note": "Letterbox, consistent grade, title and end card.",
+      "evidence": []
+    },
+    {
+      "id": "PV-08",
+      "status": "PASS",
+      "note": "Every shot is rendered from the same model; no AI image or video.",
+      "evidence": []
+    },
+    {
+      "id": "PV-09",
+      "status": "PASS",
+      "note": "1920x1080, 24 fps, audio present and playable.",
+      "evidence": []
+    },
+    {
+      "id": "XM-01",
+      "status": "PASS",
+      "note": "Drawings, model, stills and both videos come from one design.json and one .blend.",
+      "evidence": []
+    },
+    {
+      "id": "XM-02",
+      "status": "PASS",
+      "note": "Geometry, furniture and materials match across media.",
+      "evidence": []
+    },
+    {
+      "id": "XM-03",
+      "status": "PASS",
+      "note": "No AI imagery is used; the migrated i2v adapter was not executed.",
+      "evidence": []
+    },
+    {
+      "id": "XM-04",
+      "status": "FAIL",
+      "note": "The package is not a client delivery: no cost, no licensed review, no site data.",
+      "evidence": []
+    },
+    {
+      "id": "CT-01",
+      "status": "PASS",
+      "note": "The Alpha06 capability pack and the project-agnostic verifier were applied to this project.",
+      "evidence": []
+    },
+    {
+      "id": "CT-02",
+      "status": "FAIL",
+      "note": "No independent reproduction arm was run this round.",
+      "evidence": []
+    },
+    {
+      "id": "CT-03",
+      "status": "PASS",
+      "note": "No answer leakage.",
+      "evidence": []
+    },
+    {
+      "id": "CT-04",
+      "status": "FAIL",
+      "note": "Not re-tested; the Alpha06 negative result stands.",
+      "evidence": []
+    },
+    {
+      "id": "CT-05",
+      "status": "PASS",
+      "note": "Brief, design, verifier, drawings and render scripts are re-runnable.",
+      "evidence": []
+    },
+    {
+      "id": "CT-06",
+      "status": "PASS",
+      "note": "Non-transferable capabilities are listed.",
+      "evidence": []
+    },
+    {
+      "id": "CT-07",
+      "status": "PASS",
+      "note": "Failures and blocked routes are retained.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "maibuild/alpha08/promo-storyboard/1",
+  "date": "2026-12-21",
+  "status": "pre-production authored before the edit",
+  "title": "KILN & CO — the fire in the middle of the room",
+  "audience": "people who make things with their hands, and the neighbours who want to watch",
+  "objective": "sell the experience: you can watch the firing, learn to throw, and drink tea while you wait",
+  "logline": "Most shops hide the work. This one puts the fire in the middle of the room.",
+  "narrative": [
+    "arrival: tea and street",
+    "the gallery: objects made here",
+    "the kiln: the heart",
+    "the studio: your turn",
+    "the wheel: your hands",
+    "return: take it home"
+  ],
+  "shots": [
+    {
+      "id": "P01",
+      "dur": 3.0,
+      "src": "move:tea",
+      "purpose": "arrival and warmth"
+    },
+    {
+      "id": "P02",
+      "dur": 3.0,
+      "src": "move:gallery",
+      "purpose": "objects made on site"
+    },
+    {
+      "id": "P03",
+      "dur": 3.2,
+      "src": "move:studio",
+      "purpose": "the kiln wall and the class"
+    },
+    {
+      "id": "P04",
+      "dur": 3.0,
+      "src": "still:detail",
+      "purpose": "the detail of a finished piece"
+    },
+    {
+      "id": "P05",
+      "dur": 3.2,
+      "src": "move:axon",
+      "purpose": "the whole room in one image"
+    },
+    {
+      "id": "P06",
+      "dur": 3.0,
+      "src": "still:hero",
+      "purpose": "the brand image"
+    },
+    {
+      "id": "P07",
+      "dur": 3.0,
+      "src": "card",
+      "purpose": "qualification"
+    },
+    {
+      "id": "P08",
+      "dur": 3.0,
+      "src": "end",
+      "purpose": "brand end"
+    }
+  ],
+  "narration": [
+    {
+      "t": 1.0,
+      "text": "A fire burns in the middle of the room."
+    },
+    {
+      "t": 4.6,
+      "text": "Everything on these shelves was made here."
+    },
+    {
+      "t": 8.0,
+      "text": "You can watch it, or you can learn to do it yourself."
+    },
+    {
+      "t": 12.4,
+      "text": "Throw a bowl. Glaze it. Wait for the kiln."
+    },
+    {
+      "t": 16.6,
+      "text": "Then take it home."
+    },
+    {
+      "t": 20.4,
+      "text": "Kiln and Co. A concept study."
+    }
+  ],
+  "music": "original numpy synthesis",
+  "sfx": "synthesised room tone and transitions",
+  "truth": "every shot is rendered from kiln-co.blend; four shots are real camera moves; no AI image or video is used"
+}
