@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-21T03:11:08.589Z",
+  "task": {
+    "task_id": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
+    "title": "MAIBuild Professional Studio Alpha04：在Alpha03 PDS v1.0与L2 FAIL基础上，深化工作室研究与专业设计方法；探索视觉/AI增强路线；建立PDS/Production Standard v2.0含设计漫游与商业宣传两套独立质量门；实际制作两个定位不同的完整视频、原创音乐、旁白、字幕/分镜；与同一Alpha03设计模型保持真实性；诚实评估设计、walkthrough、promo、crossmedia结果；不降低标准、不造假。",
+    "text_path": "state/tasks/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04.md",
+    "text_sha256": "1355aa6c48814642f4707c36d26cd3ee124b66e5ff70aeb408f02d5cba902c27"
+  },
+  "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+  "base_commit": "e58906ed743abba9eadb518fce07777c38d0392a",
+  "branch": "professional-studio-alpha-04",
+  "changed_files": [
+    {
+      "path": "mbp/examples/professional-studio-alpha-04/make_promo_audio.py",
+      "status": "added",
+      "lines": 53,
+      "bytes": 3616,
+      "sha256": "b23c5fdd1efd586402e6ed07b3572156fee494e6026698723a2fdfa8dd9a049e"
+    },
+    {
+      "path": "mbp/examples/professional-studio-alpha-04/make_promo_video.py",
+      "status": "added",
+      "lines": 105,
+      "bytes": 7729,
+      "sha256": "af9daae101b11ad7e2f50f53e23f0e2d440d825652aea7c54925b90bc98defb7"
+    },
+    {
+      "path": "mbp/examples/professional-studio-alpha-04/make_walkthrough_v2.py",
+      "status": "added",
+      "lines": 77,
+      "bytes": 7639,
+      "sha256": "11e49ab9f476699a522de8e606bcaaa1e32df6995eae59dc17d815fcea6b9691"
+    },
+    {
+      "path": "mbp/examples/professional-studio-alpha-04/production-gate.mjs",
+      "status": "added",
+      "lines": 7,
+      "bytes": 997,
+      "sha256": "533be853096580ed7a4d9c0a9869d8807afccfea57d440f7e187f3c546939675"
+    },
+    {
+      "path": "mbp/examples/professional-studio-alpha-04/svg_to_png.mjs",
+      "status": "added",
+      "lines": 8,
+      "bytes": 606,
+      "sha256": "fa0339e6fccd8d881362752b7c0f97d7e0a18112cb31c47e0c83f5133ccfefe6"
+    },
+    {
+      "path": "mbp/test/25_professional_studio_alpha04.test.mjs",
+      "status": "added",
+      "lines": 15,
+      "bytes": 2292,
+      "sha256": "49dcfa2616c5e2eb257a05369b69ffe6cf8a57c05ac39c8bc0e6a6d9baa0c62d"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 831,
+      "bytes": 40431,
+      "sha256": "0704071925b00dd7e143469fc5628d0d7971ec11427c0fb0de1acf68593b188c"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 32,
+      "bytes": 13651,
+      "sha256": "33ab901c6fc864693ca6809c178774278f9d2b2b242d9919b808c69804a0a02b"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 1736,
+      "bytes": 63624,
+      "sha256": "d9c8e0ed40235e5e352796dffee5a63fedc474858167a4afac21fa139426bcb4"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.json",
+      "status": "added",
+      "lines": 1299,
+      "bytes": 43369,
+      "sha256": "7c90802b83bd769b454776ecea0a26d76d3f06432a0c5f45156b5ec246c63d4b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.md",
+      "status": "added",
+      "lines": 37,
+      "bytes": 3562,
+      "sha256": "1158bb2127b1988dff3699d1bdf3ef0d9a28b1527e02df73006e942fd9d6431b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/README.md",
+      "status": "added",
+      "lines": 28,
+      "bytes": 2778,
+      "sha256": "3d378aa3516ac29c100f65bcb2bc950ae509ca384f2c7f1694a9902a60caed68"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md",
+      "status": "added",
+      "lines": 100,
+      "bytes": 13934,
+      "sha256": "1313840eedbabda8cd1c0ee7f7582e6e0af3eebf96a434519070173a80c8791d"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/RESEARCH_ALPHA04.md",
+      "status": "added",
+      "lines": 44,
+      "bytes": 6547,
+      "sha256": "f04b510b58be24c34d1dff7ec211fce63711368d14e90657f5897456c3af1899"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/VISUAL_ALPHA04.md",
+      "status": "added",
+      "lines": 33,
+      "bytes": 2926,
+      "sha256": "8f9768cab2772658dfcf2b09dee1172454e563fb26e1409ee13baeecd032ccfc"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/agent-trace.jsonl",
+      "status": "added",
+      "lines": 8,
+      "bytes": 1567,
+      "sha256": "dbd79766f62b92a7274310213f63a76d41f7efb73c539674fd0e5c67dc5d8d06"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/ai-image-experiment.json",
+      "status": "added",
+      "lines": 13,
+      "bytes": 807,
+      "sha256": "ef7a796c9d945fa545bd2e1468eee80a1c2a886cba0d1b1eae3452427cbaa25b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/environment.json",
+      "status": "added",
+      "lines": 18,
+      "bytes": 758,
+      "sha256": "571f5d5f6dfcbb767f75a4235c792a726352b31492c5a5518bf6baebac7f5b2a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/file-manifest.json",
+      "status": "added",
+      "lines": 228,
+      "bytes": 7677,
+      "sha256": "d682297223d3fcdfcbd45faf9b23d768b1f1b3717c4fece6dfb88c3559b50870"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/media-checks.json",
+      "status": "added",
+      "lines": 85,
+      "bytes": 1958,
+      "sha256": "c34724bb22fcf2074696a159d087a06719b991e1531cc5cee99f5bec86f04e87"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/pds-v1.0-inherited.json",
+      "status": "added",
+      "lines": 806,
+      "bytes": 24944,
+      "sha256": "e900adb215abedc09727d1071bbcfd25cdd45674b26cef3b9a082160c0f042e5"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-output.json",
+      "status": "added",
+      "lines": 154,
+      "bytes": 2736,
+      "sha256": "60488914b487df0acb85822fb580ab07efff185c3739a5555708b2ae5ae56062"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-results.json",
+      "status": "added",
+      "lines": 334,
+      "bytes": 10892,
+      "sha256": "b076e252c3973350c8c51471def4a0c75599c213066b9791ad5c5c10ac21e2f5"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/tests.tap",
+      "status": "added",
+      "lines": 580,
+      "bytes": 26642,
+      "sha256": "2bac3b97216885d4753c869f3b034252ebeb68d45abc8c334f61fd70b34138d0"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/video-approach-comparison.json",
+      "status": "added",
+      "lines": 58,
+      "bytes": 3771,
+      "sha256": "5e07b62c0ddcde4427f2dbb5ed9ea95d1d0e1524c7c78b33dffea67d61fce0c5"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/A-aerial-aerial.png",
+      "status": "added",
+      "lines": 3495,
+      "bytes": 1330136,
+      "sha256": "24f49c01e6ce6a2d6dd0eb7b1329ac324bf2fe2ad9e67a2ac54e05a1f7f87432"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/A-dusk-dusk.png",
+      "status": "added",
+      "lines": 3604,
+      "bytes": 1347035,
+      "sha256": "6187cbddff35fa5d04edf3e39d978fbc965141f6bb683e1ab72f8d658114a18f"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/ai-enhance-input-A-interior.png",
+      "status": "added",
+      "lines": 3634,
+      "bytes": 1492692,
+      "sha256": "d077147dc0e4938fe3dfcdbc28231d616c64589ea2cbd234474149d20496e2ea"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/plan-A.png",
+      "status": "added",
+      "lines": 272,
+      "bytes": 88793,
+      "sha256": "c95590c6087b455a719c4a74d45401809ab150ddc962b8f8bffd154fba97c0a3"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/plan-B.png",
+      "status": "added",
+      "lines": 236,
+      "bytes": 93028,
+      "sha256": "4ec7fc9e5e772853b0ea9a869ae1f0e0206d8ae36bc17b7935b3075e53c4f78e"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/section.png",
+      "status": "added",
+      "lines": 134,
+      "bytes": 55853,
+      "sha256": "ed2b90d1be690629fc09a7b38ee2e37ac5e665c08e71cf5fbbc2f4a00f1eb3c6"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/site.png",
+      "status": "added",
+      "lines": 172,
+      "bytes": 74882,
+      "sha256": "f7ac2dd766469c5b3a8830514317740087e3687d0ffdb4ace1d822d7ff6c845a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-music-original.wav",
+      "status": "added",
+      "lines": 1,
+      "bytes": 6912044,
+      "sha256": "458e422905767199bce50979ebc3c58e81f6c2a9d6062906d0cfaa69e3b62a78"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-voice-cues.json",
+      "status": "added",
+      "lines": 85,
+      "bytes": 1941,
+      "sha256": "0f7032a5a3a06110e3353d07e03aa678a8ac517c96275be3602c9b1f0df6c2ec"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-voice.wav",
+      "status": "added",
+      "lines": 14583,
+      "bytes": 3456044,
+      "sha256": "5c51ea042bb2ac1fb7b12c8033f179d38a82d28970e0644c86c83409d570f63a"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo-with-sound.mp4",
+      "status": "added",
+      "lines": 22430,
+      "bytes": 5733447,
+      "sha256": "3d1538e2b245bcb416f066d6f4dacdd0ae3a9b6138354b4325c414c1134485c3"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo.mp4",
+      "status": "added",
+      "lines": 20248,
+      "bytes": 5046637,
+      "sha256": "d08246b369893e09edcef86d533af13e89a0bed560807e071fd5f397fd834f6b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-10s.png",
+      "status": "added",
+      "lines": 1371,
+      "bytes": 383429,
+      "sha256": "5433ed7d0b8d21633ca5b0cb9b00ea96a7d3c06836dbc8d7fec9e936085254f4"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-15s.png",
+      "status": "added",
+      "lines": 3444,
+      "bytes": 917189,
+      "sha256": "72e575f1de03c86cb4b0549bbaf818984cef64cc5c209b7a946d990cdd7c94ef"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-18s.png",
+      "status": "added",
+      "lines": 3465,
+      "bytes": 994220,
+      "sha256": "91f0da315e328400b0ab3a774e61a83dcc73ddeb1e38d99d0932b969d0487826"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-1s.png",
+      "status": "added",
+      "lines": 3055,
+      "bytes": 822540,
+      "sha256": "d8992cca394449a9d71bc81444e226746f90c6a0ab27b7a3ab1313546cddc109"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-21s.png",
+      "status": "added",
+      "lines": 3663,
+      "bytes": 1025814,
+      "sha256": "ab5bf864e77720527bb32670a62c1e6b0693c64fdf8555dd6115ae4f258e0037"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-25s.png",
+      "status": "added",
+      "lines": 3056,
+      "bytes": 817855,
+      "sha256": "3a762ce625ad14d4374bb38e2f9171cfc87ecdcd089d360270153c1724ff4a81"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-28s.png",
+      "status": "added",
+      "lines": 2914,
+      "bytes": 805058,
+      "sha256": "5325e4657935e0c10ab74cef5872f2f00068310b05227689c4b6aa54aeb38d75"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-31s.png",
+      "status": "added",
+      "lines": 567,
+      "bytes": 166251,
+      "sha256": "d90b5ad7100500559f062c4058629f7d535c71b44b927c4ae4d061d151a250d9"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-34s.png",
+      "status": "added",
+      "lines": 270,
+      "bytes": 99401,
+      "sha256": "d36a90c201e0f6198942464a2cbbe0839bb0fed2a908df7a8aa57cdcfce5cf73"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-6s.png",
+      "status": "added",
+      "lines": 3222,
+      "bytes": 858376,
+      "sha256": "1ec1a78d6afc1542c5d60a61f9a66544daa173ff44d63ecf091e9e34946b1386"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/alpha04-design-walkthrough.mp4",
+      "status": "added",
+      "lines": 25203,
+      "bytes": 6441888,
+      "sha256": "9037c47bf8efc31e61ce447cc8886fdc37b6e119002df1eb27a6ad56ceaf66e4"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-10s.png",
+      "status": "added",
+      "lines": 3864,
+      "bytes": 1016861,
+      "sha256": "4b3ecfb4031be62be7b86394c38a152548fbe6e4636493b3beaf66707a306cf9"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-16s.png",
+      "status": "added",
+      "lines": 3651,
+      "bytes": 999245,
+      "sha256": "84cf3cc98af9f7822076d35d3008b8155c6d0126bef06aaa7c7fc064c65c4820"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-1s.png",
+      "status": "added",
+      "lines": 1993,
+      "bytes": 587175,
+      "sha256": "de5374c2c85ebf23e05fa2c1de8f789f94649eee6e7e10d8ea54fd8026b36bff"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-5s.png",
+      "status": "added",
+      "lines": 820,
+      "bytes": 248477,
+      "sha256": "2d749bd5b8242ac642f38622432c4609228478981ed7118a90161792c430d33b"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/index.html",
+      "status": "added",
+      "lines": 1,
+      "bytes": 3489,
+      "sha256": "6bf387d4cbaa3690ee74989fb9fe255cebc5973839a40c36a017f2f2a96b9e1d"
+    },
+    {
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/promo-storyboard.json",
+      "status": "added",
+      "lines": 229,
+      "bytes": 7573,
+      "sha256": "f32c752200a03fda77a9b5580eb9877c9310d58fb5d54d1f11870cb70b09aa65"
+    }
+  ],
+  "plan_changes": [
+    "plan r21/current r40: phase PROFESSIONAL-STUDIO-ALPHA-04, AM-PS04, PS04-1..6 completed.",
+    "H-22: Human authorized Alpha04 design/visual/dual-video work with no production/payment or standard-lowering.",
+    "next action waits Human; all quality groups FAIL; independent external review blocked."
+  ],
+  "question": "请评估 Professional Studio Alpha04。重点：1) 是否诚实保留 Alpha03 的 design L2 FAIL，没有用视频/文件/测试重置或降低标准？2) PDS v2.0 是否继承 v1.0 33判据并新增21条视频/跨媒介（共54/40硬门），是否分组独立 gate 且非 PASS 不算 PASS。3) 两条视频是否真的不同定位：walkthrough（23.6s1080p15fps，120帧真实Blender路径+平面/章节，W2 FAIL WV04/WV08）；promo（36s1080p24fps，13-shot独立剧本与EDL、TTS旁白、原创合成配乐、字幕/letterbox/grade，P2 FAIL PV03/PV05）；有没有把静帧/慢推夸张成成熟商业片？4) 设计漫游相机是否穿越未建模玻璃/门洞（必须算失败而非忽略）？路径仅720×405→1080放大、无音轨的问题是否诚实。5) 商业片是否主要2D静帧移动，无新电影化3D镜头；是否明确不能称为成熟工作室级。6) AI image enhance路线是否真实尝试并因缺 Google API key BLOCKED，且未被用于交付？7) G1研究是否覆盖8机构和专业方法，区分机构自述/公开事实/推断，是否引用了 Autodesk AI video caution 与 Dezeen examples，未把宣传当独立评价。8) 本轮是否真的改善设计L2/专业图纸/工程/人体工学？如没有，报告是否明说？9) 测试114/114只验 artifacts/gate，不是质量；报告是否明确。10) 是否有未授权生产/Vena/dirty/A3-2改动。11) 最终标签建议：SELF_REVIEW_PASS仅过程；design L2 FAIL、walkthrough W2 FAIL、promo P2 FAIL、XM FAIL；独立专业/Agent/AI key外部依赖；下一阶段Human。",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/L1.md",
+    "L2": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/L2.md",
+    "L3": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/L3.json"
+  },
+  "report_sha256": {
+    "L1": "ad0c6a7062de0e1620ebe3bd638d72ef28b696ad901af649ab668a9486ef3fc3",
+    "L2": "9ecd9db5dc2e46bbbdfcf5d597777a31ea8345f5cf2a91e3662e9e88155e8b53",
+    "L3": "7d619f59b5f59f27132f9ac397451781793e0409fb7a1437391a8eefe49ab047"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "becde5f4d10ab6badaf184f52e2f2fa3e0f527b8478eaa263cf194679496ebf6"
+}

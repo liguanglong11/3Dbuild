@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
+  "project_id": "3dbuild",
+  "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+  "base_commit": "e58906ed743abba9eadb518fce07777c38d0392a",
+  "generated_at": "2026-12-21T03:11:08.589Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff e58906ed743abba9eadb518fce07777c38d0392a..a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/evidence/diff.patch",
+      "bytes": 227446,
+      "lines": 4877,
+      "sha256": "35f323de38941db79889515ac4848e72204841e399b0a9ce0d62216acfc1e2c1"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/evidence/git-log.txt",
+      "bytes": 116,
+      "lines": 1,
+      "sha256": "77a7cc156f4f9cbacbd48dad0c517fd84a18d226d016da69129a27cb8cad1bec"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "mbp/examples/professional-studio-alpha-04/make_promo_audio.py",
+      "path": "mbp/examples/professional-studio-alpha-04/make_promo_audio.py",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 3616,
+      "lines": 53,
+      "sha256": "b23c5fdd1efd586402e6ed07b3572156fee494e6026698723a2fdfa8dd9a049e"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "mbp/examples/professional-studio-alpha-04/make_promo_video.py",
+      "path": "mbp/examples/professional-studio-alpha-04/make_promo_video.py",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 7729,
+      "lines": 105,
+      "sha256": "af9daae101b11ad7e2f50f53e23f0e2d440d825652aea7c54925b90bc98defb7"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "mbp/examples/professional-studio-alpha-04/make_walkthrough_v2.py",
+      "path": "mbp/examples/professional-studio-alpha-04/make_walkthrough_v2.py",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 7639,
+      "lines": 77,
+      "sha256": "11e49ab9f476699a522de8e606bcaaa1e32df6995eae59dc17d815fcea6b9691"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "mbp/examples/professional-studio-alpha-04/production-gate.mjs",
+      "path": "mbp/examples/professional-studio-alpha-04/production-gate.mjs",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 997,
+      "lines": 7,
+      "sha256": "533be853096580ed7a4d9c0a9869d8807afccfea57d440f7e187f3c546939675"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "mbp/examples/professional-studio-alpha-04/svg_to_png.mjs",
+      "path": "mbp/examples/professional-studio-alpha-04/svg_to_png.mjs",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 606,
+      "lines": 8,
+      "sha256": "fa0339e6fccd8d881362752b7c0f97d7e0a18112cb31c47e0c83f5133ccfefe6"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "mbp/test/25_professional_studio_alpha04.test.mjs",
+      "path": "mbp/test/25_professional_studio_alpha04.test.mjs",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 2292,
+      "lines": 15,
+      "sha256": "49dcfa2616c5e2eb257a05369b69ffe6cf8a57c05ac39c8bc0e6a6d9baa0c62d"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 40431,
+      "lines": 831,
+      "sha256": "0704071925b00dd7e143469fc5628d0d7971ec11427c0fb0de1acf68593b188c"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 13651,
+      "lines": 32,
+      "sha256": "33ab901c6fc864693ca6809c178774278f9d2b2b242d9919b808c69804a0a02b"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 63624,
+      "lines": 1736,
+      "sha256": "d9c8e0ed40235e5e352796dffee5a63fedc474858167a4afac21fa139426bcb4"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 43369,
+      "lines": 1299,
+      "sha256": "7c90802b83bd769b454776ecea0a26d76d3f06432a0c5f45156b5ec246c63d4b"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.md",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/PROFESSIONAL_STUDIO_PRODUCTION_STANDARD_v2.0.md",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 3562,
+      "lines": 37,
+      "sha256": "1158bb2127b1988dff3699d1bdf3ef0d9a28b1527e02df73006e942fd9d6431b"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/README.md",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/README.md",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 2778,
+      "lines": 28,
+      "sha256": "3d378aa3516ac29c100f65bcb2bc950ae509ca384f2c7f1694a9902a60caed68"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/REPORT.md",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 13934,
+      "lines": 100,
+      "sha256": "1313840eedbabda8cd1c0ee7f7582e6e0af3eebf96a434519070173a80c8791d"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/RESEARCH_ALPHA04.md",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/RESEARCH_ALPHA04.md",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 6547,
+      "lines": 44,
+      "sha256": "f04b510b58be24c34d1dff7ec211fce63711368d14e90657f5897456c3af1899"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/VISUAL_ALPHA04.md",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/VISUAL_ALPHA04.md",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 2926,
+      "lines": 33,
+      "sha256": "8f9768cab2772658dfcf2b09dee1172454e563fb26e1409ee13baeecd032ccfc"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/agent-trace.jsonl",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/agent-trace.jsonl",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1567,
+      "lines": 8,
+      "sha256": "dbd79766f62b92a7274310213f63a76d41f7efb73c539674fd0e5c67dc5d8d06"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/ai-image-experiment.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/ai-image-experiment.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 807,
+      "lines": 13,
+      "sha256": "ef7a796c9d945fa545bd2e1468eee80a1c2a886cba0d1b1eae3452427cbaa25b"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/environment.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/environment.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 758,
+      "lines": 18,
+      "sha256": "571f5d5f6dfcbb767f75a4235c792a726352b31492c5a5518bf6baebac7f5b2a"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/file-manifest.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/file-manifest.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 7677,
+      "lines": 228,
+      "sha256": "d682297223d3fcdfcbd45faf9b23d768b1f1b3717c4fece6dfb88c3559b50870"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/media-checks.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/media-checks.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1958,
+      "lines": 85,
+      "sha256": "c34724bb22fcf2074696a159d087a06719b991e1531cc5cee99f5bec86f04e87"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/pds-v1.0-inherited.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/pds-v1.0-inherited.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 24944,
+      "lines": 806,
+      "sha256": "e900adb215abedc09727d1071bbcfd25cdd45674b26cef3b9a082160c0f042e5"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-output.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-output.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 2736,
+      "lines": 154,
+      "sha256": "60488914b487df0acb85822fb580ab07efff185c3739a5555708b2ae5ae56062"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-results.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/production-gate-results.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 10892,
+      "lines": 334,
+      "sha256": "b076e252c3973350c8c51471def4a0c75599c213066b9791ad5c5c10ac21e2f5"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/tests.tap",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/tests.tap",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 26642,
+      "lines": 580,
+      "sha256": "2bac3b97216885d4753c869f3b034252ebeb68d45abc8c334f61fd70b34138d0"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/video-approach-comparison.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/evidence/video-approach-comparison.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 3771,
+      "lines": 58,
+      "sha256": "5e07b62c0ddcde4427f2dbb5ed9ea95d1d0e1524c7c78b33dffea67d61fce0c5"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/A-aerial-aerial.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/A-aerial-aerial.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1330136,
+      "lines": 3495,
+      "sha256": "24f49c01e6ce6a2d6dd0eb7b1329ac324bf2fe2ad9e67a2ac54e05a1f7f87432"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/A-dusk-dusk.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/A-dusk-dusk.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1347035,
+      "lines": 3604,
+      "sha256": "6187cbddff35fa5d04edf3e39d978fbc965141f6bb683e1ab72f8d658114a18f"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/ai-enhance-input-A-interior.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/ai-enhance-input-A-interior.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1492692,
+      "lines": 3634,
+      "sha256": "d077147dc0e4938fe3dfcdbc28231d616c64589ea2cbd234474149d20496e2ea"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/plan-A.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/plan-A.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 88793,
+      "lines": 272,
+      "sha256": "c95590c6087b455a719c4a74d45401809ab150ddc962b8f8bffd154fba97c0a3"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/plan-B.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/plan-B.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 93028,
+      "lines": 236,
+      "sha256": "4ec7fc9e5e772853b0ea9a869ae1f0e0206d8ae36bc17b7935b3075e53c4f78e"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/section.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/section.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 55853,
+      "lines": 134,
+      "sha256": "ed2b90d1be690629fc09a7b38ee2e37ac5e665c08e71cf5fbbc2f4a00f1eb3c6"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/site.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/experiments/site.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 74882,
+      "lines": 172,
+      "sha256": "f7ac2dd766469c5b3a8830514317740087e3687d0ffdb4ace1d822d7ff6c845a"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-music-original.wav",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-music-original.wav",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 6912044,
+      "lines": 1,
+      "sha256": "458e422905767199bce50979ebc3c58e81f6c2a9d6062906d0cfaa69e3b62a78"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-voice-cues.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-voice-cues.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1941,
+      "lines": 85,
+      "sha256": "0f7032a5a3a06110e3353d07e03aa678a8ac517c96275be3602c9b1f0df6c2ec"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-voice.wav",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo-audio/promo-voice.wav",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 3456044,
+      "lines": 14583,
+      "sha256": "5c51ea042bb2ac1fb7b12c8033f179d38a82d28970e0644c86c83409d570f63a"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo-with-sound.mp4",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo-with-sound.mp4",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 5733447,
+      "lines": 22430,
+      "sha256": "3d1538e2b245bcb416f066d6f4dacdd0ae3a9b6138354b4325c414c1134485c3"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo.mp4",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/alpha04-river-pavilion-promo.mp4",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 5046637,
+      "lines": 20248,
+      "sha256": "d08246b369893e09edcef86d533af13e89a0bed560807e071fd5f397fd834f6b"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-10s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-10s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 383429,
+      "lines": 1371,
+      "sha256": "5433ed7d0b8d21633ca5b0cb9b00ea96a7d3c06836dbc8d7fec9e936085254f4"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-15s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-15s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 917189,
+      "lines": 3444,
+      "sha256": "72e575f1de03c86cb4b0549bbaf818984cef64cc5c209b7a946d990cdd7c94ef"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-18s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-18s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 994220,
+      "lines": 3465,
+      "sha256": "91f0da315e328400b0ab3a774e61a83dcc73ddeb1e38d99d0932b969d0487826"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-1s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-1s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 822540,
+      "lines": 3055,
+      "sha256": "d8992cca394449a9d71bc81444e226746f90c6a0ab27b7a3ab1313546cddc109"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-21s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-21s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1025814,
+      "lines": 3663,
+      "sha256": "ab5bf864e77720527bb32670a62c1e6b0693c64fdf8555dd6115ae4f258e0037"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-25s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-25s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 817855,
+      "lines": 3056,
+      "sha256": "3a762ce625ad14d4374bb38e2f9171cfc87ecdcd089d360270153c1724ff4a81"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-28s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-28s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 805058,
+      "lines": 2914,
+      "sha256": "5325e4657935e0c10ab74cef5872f2f00068310b05227689c4b6aa54aeb38d75"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-31s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-31s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 166251,
+      "lines": 567,
+      "sha256": "d90b5ad7100500559f062c4058629f7d535c71b44b927c4ae4d061d151a250d9"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-34s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-34s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 99401,
+      "lines": 270,
+      "sha256": "d36a90c201e0f6198942464a2cbbe0839bb0fed2a908df7a8aa57cdcfce5cf73"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-6s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/promo/stills/promo-6s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 858376,
+      "lines": 3222,
+      "sha256": "1ec1a78d6afc1542c5d60a61f9a66544daa173ff44d63ecf091e9e34946b1386"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/alpha04-design-walkthrough.mp4",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/alpha04-design-walkthrough.mp4",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 6441888,
+      "lines": 25203,
+      "sha256": "9037c47bf8efc31e61ce447cc8886fdc37b6e119002df1eb27a6ad56ceaf66e4"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-10s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-10s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 1016861,
+      "lines": 3864,
+      "sha256": "4b3ecfb4031be62be7b86394c38a152548fbe6e4636493b3beaf66707a306cf9"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-16s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-16s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 999245,
+      "lines": 3651,
+      "sha256": "84cf3cc98af9f7822076d35d3008b8155c6d0126bef06aaa7c7fc064c65c4820"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-1s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-1s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 587175,
+      "lines": 1993,
+      "sha256": "de5374c2c85ebf23e05fa2c1de8f789f94649eee6e7e10d8ea54fd8026b36bff"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-5s.png",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/generated/walkthrough/stills/walkthrough-5s.png",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 248477,
+      "lines": 820,
+      "sha256": "2d749bd5b8242ac642f38622432c4609228478981ed7118a90161792c430d33b"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/index.html",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/index.html",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 3489,
+      "lines": 1,
+      "sha256": "6bf387d4cbaa3690ee74989fb9fe255cebc5973839a40c36a017f2f2a96b9e1d"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/promo-storyboard.json",
+      "path": "交接包/docs/PROFESSIONAL_STUDIO_ALPHA_04_2026-12-21/promo-storyboard.json",
+      "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+      "bytes": 7573,
+      "lines": 229,
+      "sha256": "f32c752200a03fda77a9b5580eb9877c9310d58fb5d54d1f11870cb70b09aa65"
+    },
+    {
+      "id": "EV-057",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/evidence/checks.txt",
+      "bytes": 747,
+      "lines": 1,
+      "sha256": "9f3436bbb0458e4775396f305d6e88c968b866e3dcc7778f906d044bf56e672f"
+    },
+    {
+      "id": "A04-VERDICT",
+      "kind": "note",
+      "title": "Alpha04 all quality targets FAIL",
+      "file": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/evidence/A04-VERDICT.txt",
+      "bytes": 263,
+      "lines": 1,
+      "sha256": "ffa041b34699219f8c524827ed999d573a0274bea456396bb5fb245cf2c69962",
+      "note": ""
+    }
+  ]
+}

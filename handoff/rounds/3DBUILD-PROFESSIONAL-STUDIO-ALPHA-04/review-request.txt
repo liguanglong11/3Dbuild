@@ -1,0 +1,5 @@
+请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04）：
+https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md
+
+本轮固定 commit：a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee
+

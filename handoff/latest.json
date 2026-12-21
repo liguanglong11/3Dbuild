@@ -1,23 +1,15 @@
 {
   "schema_version": 1,
-  "round": "3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03",
-  "slug": "3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03",
-  "generated_at": "2026-12-21T02:00:38.775Z",
-  "commit": "1a60fcba1741dc8c6e3d57ad3ecb6d3435f8eef5",
-  "base": "5c292440e10cfdcf1720718685ab714dac4464ad",
+  "round": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
+  "slug": "3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04",
+  "generated_at": "2026-12-21T03:11:08.589Z",
+  "commit": "a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee",
+  "base": "e58906ed743abba9eadb518fce07777c38d0392a",
   "repo": "liguanglong11/3Dbuild",
-  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/handoff.md",
-  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/manifest.json",
-  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/review-request.txt",
-  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：1a60fcba1741dc8c6e3d57ad3ecb6d3435f8eef5\n",
+  "page_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/handoff.md",
+  "manifest_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/manifest.json",
+  "request_path": "handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/review-request.txt",
+  "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：a746b46dbf9ca7ebf1be798a2da14ce5e3b81aee\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/handoff.md",
-  "publication": {
-    "branch": "handoff",
-    "commit": "f020f224f73ea1818a455bd380f116bc94cf34d0",
-    "published_at": "2026-12-21T02:06:52.854Z",
-    "verified": true,
-    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-DESIGN-ALPHA-03/handoff.md"
-  }
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-STUDIO-ALPHA-04/handoff.md"
 }
