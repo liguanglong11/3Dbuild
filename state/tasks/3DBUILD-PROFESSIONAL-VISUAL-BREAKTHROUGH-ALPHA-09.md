@@ -1,0 +1,1 @@
+MAIBuild — Professional Visual Breakthrough — Alpha 09 (KILN & CO). 直接检查 Alpha 08 实际媒体并审计；以 Alpha08 原图为不覆盖基线，固定 ≥3 个代表性机位；探索 ≥4 路线（PBR 渲染升级、真实资产与内容、AI 增强/inpainting、3D+AI 混合）；做真实比较迭代、设计保真核验、10 维视觉评估；提供 Workbench 中可直接检查的预览/并排/可播放媒体与逐图映射；AI 图像/视频未授权付费不得使用；视频不能阻塞静帧主线；不含施工/法规声明。
