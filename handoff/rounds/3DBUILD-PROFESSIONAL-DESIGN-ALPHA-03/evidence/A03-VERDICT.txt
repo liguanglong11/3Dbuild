@@ -1,0 +1,1 @@
+L2 target FAIL: PDS v1.0 32 L2-required: 7 PASS,10 FAIL,11 ASSUMPTION_BASED,5 NOT_VERIFIED,18 hard-gate failures. SELF_REVIEW_PASS only process. Visual improved with Blender Cycles but still no client-grade full proposal; independent review and professional signoff NOT RUN.

@@ -1,0 +1,1 @@
+MAIBuild Professional Design Alpha 03：研究5–8家国际成熟建筑/室内设计机构与专业体系，形成可执行 Professional Design Standard v1.0；复盘 Alpha02 的视觉/设计失败并分析差距；实验升级工具/Agent能力并完成高品质商业空间作品（图纸、模型、渲染、连续漫游、PDF）；用硬质量门诚实判定 L2 目标是否达成。不得用文件数/测试数替代质量，不伪造专业/合规/独立Agent证据。
