@@ -11,5 +11,13 @@
   "request_path": "handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/review-request.txt",
   "message": "请读 维纳乐园陈设工具链（MAIBuild） 的交接页并独立审查（3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11）：\nhttps://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md\n\n本轮固定 commit：81a7bae8a44f03b2f742ff0378d260ee47b47520\n",
   "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/handoff.md"
+  "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/handoff.md",
+  "publication": {
+    "branch": "handoff",
+    "commit": "1e7048a927cae4b36566dd9c4c41c622f2d490a1",
+    "published_at": "2026-12-21T13:47:07.426Z",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/handoff.md"
+  }
 }
