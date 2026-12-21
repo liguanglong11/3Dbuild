@@ -1,0 +1,134 @@
+{
+  "schema": "maibuild/alpha10/asset-licenses/1.0",
+  "date": "2026-12-21",
+  "assets": [
+    {
+      "route": "A",
+      "name": "Ten24 free sample full-body scan (100k decimated OBJ + 8k colour map, local 2k derivative)",
+      "source_page": "https://ten24.info/sample-scan/",
+      "direct_package": "https://s3-us-west-2.amazonaws.com/samplescan/OBJ+Package.zip",
+      "license": "Free for personal and commercial use; credit Ten24 requested",
+      "model_release": "adult male actor, actor is Ten24 director James Busby per CG Channel 2016 article; no separate signed release document seen",
+      "redistribution": "raw asset not committed; local ignored assets/humans only",
+      "files": [
+        {
+          "path": "assets/humans/Ten24_Sample_100k.OBJ",
+          "bytes": 11348218,
+          "sha256": "8911bd66ffd353ccbf76bb72fa6d827bd9666e3365570b23ba81b9be6b998884"
+        },
+        {
+          "path": "assets/humans/Ten24_Colour_2k.jpg",
+          "bytes": 793151,
+          "sha256": "640adb9ef7df3359adb1b7c3fa093ac27bdb02a443fc25b432814953b3cd7e70"
+        }
+      ],
+      "limitations": "static neutral/A-pose scan; no skeleton; 2k local diffuse only; normal maps not downloaded"
+    },
+    {
+      "route": "B",
+      "name": "xoio 19 free cutout people (TIF RGBA), selected 09 Walking guy, 12 Walking man back (only 09 used in composites)",
+      "source_page": "https://xoio.de/2011/cutout-people-collection/",
+      "archive": "https://www.xoio.de/public/cutout_people_V1_xoio.zip",
+      "license": "Disclaimer in archive: free, no limitations on personal or commercial use; NO warranty; photographed without subjects' knowledge/explicit agreement; raw files may not be redistributed",
+      "model_release": "NO explicit model releases; commercial release risk requires legal review before client use",
+      "redistribution": "raw asset not committed; local ignored assets/people only",
+      "files": [
+        {
+          "path": "assets/people/09_Walking_guy_01_Front.png",
+          "bytes": 2780167,
+          "sha256": "2db3489a22279b804c07ae94c605bd182851ea39cbf38d88707d2874c5fbc467"
+        },
+        {
+          "path": "assets/people/12_Walking_man_02_Back.png",
+          "bytes": 1431394,
+          "sha256": "7a4fa4760c81784f430acc4d50e9daf97658e74ead38e8d2c8231a15701df84b"
+        }
+      ],
+      "limitations": "2011 Nikon D80 cutout, outdoor harsh sun, winter clothes for #09, unknown identity"
+    },
+    {
+      "route": "C",
+      "name": "Quaternius Universal Base Characters pedestrian female/male built by jherrodthomas/reBot-DevArm (65-bone rig, Walk_Loop; 1024 textures)",
+      "source_page": "https://github.com/jherrodthomas/reBot-DevArm/tree/main/assurance/sim/blender/library/people",
+      "license": "CC0 1.0 Universal per source README and Quaternius Licenses",
+      "files": [
+        {
+          "path": "assets/humans/pedestrian_female.glb",
+          "bytes": 1975552,
+          "sha256": "c9d384117e3f6e1e2807c7d95952cf0fe2239c0291e0dc1c9e632d1fd64a3ba9"
+        },
+        {
+          "path": "assets/humans/pedestrian_male.glb",
+          "bytes": 1473716,
+          "sha256": "3e02857c0a3532ac1899d743d94bfd8dad50c8d3b8709d29ac563429efa412f8"
+        }
+      ],
+      "limitations": "stylized low-poly (7.5k verts), not photoreal; male file not rendered; only Walk_Loop baked"
+    },
+    {
+      "route": "C",
+      "name": "Quaternius Universal Animation Library 2 Standard (UAL2_Standard.glb, 41 actions including Idle_No_Loop, Consume, Walk_Carry_Loop etc.)",
+      "source_page": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "archive": "https://opengameart.org/sites/default/files/universal_animation_library_2standard.zip",
+      "license": "CC0 1.0 Universal (License.txt)",
+      "files": [
+        {
+          "path": "assets/humans/UAL2_Standard.glb",
+          "bytes": 8061600,
+          "sha256": "0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43"
+        },
+        {
+          "path": "assets/humans/Quaternius_UAL2_License.txt",
+          "bytes": 541,
+          "sha256": "f9b1de4e8feff135555ac1c7d2eec65035a05fd74e4d632a3f826ac985c3f22c"
+        }
+      ],
+      "limitations": "separate mannequin; retarget to pedestrian tried but pose remained walking (C_rig_idle_hero failed); not validated"
+    },
+    {
+      "route": "F",
+      "name": "Poly Haven extra fruit scans (food_apple_01, food_pears_asian_01, food_lychee_01), 1k glTF",
+      "source_page": "https://polyhaven.com/models",
+      "license": "CC0 1.0",
+      "files": [
+        {
+          "path": "assets/models/food_apple_01/food_apple_01.bin",
+          "bytes": 170680,
+          "sha256": "f14ff9647fdd9f5a59ef325f94154e91f1f14cc2563cd3fb572c4fe9ce5756ca"
+        },
+        {
+          "path": "assets/models/food_apple_01/food_apple_01_1k.gltf",
+          "bytes": 2705,
+          "sha256": "6a7dc1cda1271c8b08e36e2b9fd44371b7149cca6262c71bc36d971cdac4325f"
+        },
+        {
+          "path": "assets/models/food_lychee_01/food_lychee_01.bin",
+          "bytes": 157852,
+          "sha256": "d083f18fab8430e7aa6ade350428a9b3eff31c81935a3a852781a3ee9b7c60bb"
+        },
+        {
+          "path": "assets/models/food_lychee_01/food_lychee_01_1k.gltf",
+          "bytes": 2715,
+          "sha256": "2defd06eccf002026e986023f75332ace25c7d22e80a32a28fd9aea639d488ef"
+        },
+        {
+          "path": "assets/models/food_pears_asian_01/food_pears_asian_01.bin",
+          "bytes": 300136,
+          "sha256": "a647edc202dbdeec6e4eb3c4d721f0acb91ddf5a82f26a3a751ec709cebdd77e"
+        },
+        {
+          "path": "assets/models/food_pears_asian_01/food_pears_asian_01_1k.gltf",
+          "bytes": 9955,
+          "sha256": "ff3373b91eef143a3921198f61a3b10aa87bcb870f905b2271ce3917b34ff300"
+        }
+      ],
+      "limitations": "styling only; not products with price/claim"
+    },
+    {
+      "route": "all",
+      "name": "Alpha09 environment assets (Poly Haven PBR/HDRI/models, CC0) and Alpha09 design scene",
+      "inherited": "Alpha09 asset-provenance.json (20 maps, 1 HDRI, 14 models); copied locally as ignored assets; base route_b scene from Alpha09 builder",
+      "license": "CC0 1.0 + original generated graphics"
+    }
+  ]
+}

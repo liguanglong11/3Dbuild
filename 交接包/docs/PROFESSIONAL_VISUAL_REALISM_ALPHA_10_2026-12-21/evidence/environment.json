@@ -1,0 +1,13 @@
+{
+  "schema": "maibuild/alpha10/environment/1.0",
+  "date": "2026-12-21",
+  "requested_model": "DeepSeek V4.1 Flash High",
+  "session_subagent_models_listed": ["deepseek-account/deepseek-flash — DeepSeek-V4.1-Flash"],
+  "no_expensive_model_fallback": true,
+  "image_generation": {"configured_providers": "none", "canvas": "not connected", "edit_image_result": "ERROR: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation."},
+  "tools": ["Blender 4.5.10 LTS (6dc0b208d1b5, 2026-05-19) Cycles CPU, macOS 27.0.1 Apple M1", "Python 3.9.6 / Pillow 11.3.0 / numpy 2.0.2", "remotezip for partial S3 zip access", "tifffile + imagecodecs for RGBA TIFF decode", "ffmpeg 9.1.git"],
+  "network_assets_used": ["ten24.info/sample-scan (S3: samplescan/OBJ+Package.zip, selective 100k OBJ + 8k colour, downscaled 2k)", "xoio.de 2011 cutout_people_V1_xoio.zip (selected 09/12)", "github reBot-DevArm Quaternius pedestrians (CC0)", "opengameart quaternius universal_animation_library_2standard.zip (CC0)", "Poly Haven food_apple_01, food_pears_asian_01, food_lychee_01 (CC0)"],
+  "blocked_external": ["Google Gemini image generation API key absent", "Renderpeople free download Turnstile check did not pass in Playwright (headless/headed); not bypassed", "no independent reviewer or cross-model family available"],
+  "costs": {"paid_api_used": false, "paid_video_used": false, "local_render_time": {"F_four_views_1400x900_64spp_s": [99.2, 103.9, 100.1, 99.7], "C_walk_preview": "16x800x450/6spp plus title card; 3.833s H.264", "A_three_views": "not instrumented; 1200x768/32spp"}},
+  "licenses": "see evidence/asset-licenses.json; local raw assets are ignored and not in git"
+}

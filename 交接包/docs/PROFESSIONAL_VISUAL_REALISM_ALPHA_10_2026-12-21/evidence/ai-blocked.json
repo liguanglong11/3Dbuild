@@ -1,0 +1,15 @@
+{
+  "schema": "maibuild/alpha10/ai-attempt/1.0",
+  "route": "D (AI human generation / inpainting)",
+  "attempted": true,
+  "tool": "edit_image",
+  "input": "generated/baseline_alpha09_dprime/d-hero.png",
+  "prompt": "Insert a photoreal adult visitor standing naturally in this exact interior, keep all walls, openings, furniture, camera and lighting identical. Do not change architecture or layout.",
+  "result": "ERROR: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+  "no_output": true,
+  "no_paid_call": true,
+  "configured_image_providers": "none",
+  "image_gen_canvas": "not connected",
+  "also_blocked": "Renderpeople free direct download presented a Turnstile human-verification challenge in headless and headed Playwright; not bypassed. Switched to openly downloadable Ten24 scan, xoio cutout, Quaternius CC0 rig/animation.",
+  "decision": "D = BLOCKED_BY_EXTERNAL_DEPENDENCY; E-AI leg unexecuted; E non-AI partial only; never count AI route as a result."
+}

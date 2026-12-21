@@ -1,0 +1,32 @@
+{
+  "scene": "/Users/wang/projects/3D\u5efa\u6a21/.agents/worktrees/professional-visual-realism-alpha-10/mbp/examples/professional-visual-realism-alpha-10/renders/route_f_scene.blend",
+  "views": [
+    {
+      "view": "hero",
+      "file": "/Users/wang/projects/3D\u5efa\u6a21/.agents/worktrees/professional-visual-realism-alpha-10/\u4ea4\u63a5\u5305/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-hero.png",
+      "seconds": 99.2
+    },
+    {
+      "view": "studio",
+      "file": "/Users/wang/projects/3D\u5efa\u6a21/.agents/worktrees/professional-visual-realism-alpha-10/\u4ea4\u63a5\u5305/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-studio.png",
+      "seconds": 103.9
+    },
+    {
+      "view": "gallery",
+      "file": "/Users/wang/projects/3D\u5efa\u6a21/.agents/worktrees/professional-visual-realism-alpha-10/\u4ea4\u63a5\u5305/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-gallery.png",
+      "seconds": 100.1
+    },
+    {
+      "view": "tea",
+      "file": "/Users/wang/projects/3D\u5efa\u6a21/.agents/worktrees/professional-visual-realism-alpha-10/\u4ea4\u63a5\u5305/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/generated/route_f/f-tea.png",
+      "seconds": 99.7
+    }
+  ],
+  "resolution": [
+    1400,
+    900
+  ],
+  "spp": 64,
+  "exposure": 2.0,
+  "seed": 105
+}

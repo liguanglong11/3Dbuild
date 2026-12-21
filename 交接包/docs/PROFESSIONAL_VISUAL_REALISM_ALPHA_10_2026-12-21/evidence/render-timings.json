@@ -1,0 +1,21 @@
+{
+  "F_1400x900_64spp_s": {
+    "hero": 99.2,
+    "studio": 103.9,
+    "gallery": 100.1,
+    "tea": 99.7
+  },
+  "C_walk_preview": {
+    "frames": 16,
+    "resolution": [
+      800,
+      450
+    ],
+    "spp": 6,
+    "video_duration_s": 3.833,
+    "note": "includes 1.2s title card; no audio"
+  },
+  "A_three_views": "1200x768/32spp; not individually timed",
+  "B_pillow": "seconds; no 3D render",
+  "E_post": "seconds"
+}

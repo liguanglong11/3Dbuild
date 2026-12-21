@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 27,
-  "updated_at": "2026-12-21T11:33:01.972Z",
+  "revision": 28,
+  "updated_at": "2026-12-21T12:40:47.327Z",
   "objective": "MAIBuild = AI-Native 建筑设计与工程执行平台。A0/A1/A2-0、A3 Assessment 已被 Human 接受；2026-12-20 Human 授权 **A3-1S：仅 B1 栋一层 146.01 m² 概念设计垂直切片**。A2-1/A2-2/A3 其他实施未授权。",
   "phases": [
     {
@@ -153,6 +153,11 @@
       "id": "PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09",
       "title": "PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09 · KILN & CO 专业视觉突破（2026-12-21）",
       "detail": "在同一 KILN & CO 设计、冻结 4 机位与 69 项布局下，执行 A/B/C2/D′ 四个真实比较臂；自评视觉 8 维 2.38→7.30，高光裁剪 19.9%→0.64%；AI 图像 BLOCKED，无独立评审，仍为高质量 CG。"
+    },
+    {
+      "id": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
+      "title": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10 · KILN & CO 视觉真实感（2026-12-21）",
+      "detail": "以 Alpha09 D′ 为基线实际测试 A 扫描人物、B 摄影合成、C 绑定动作、D AI（缺 key BLOCKED）、E 非AI混合、F 无人物环境强化；仍为高端 CG，无独立评审。"
     }
   ],
   "milestones": [
@@ -310,6 +315,11 @@
       "id": "AM-PVB09",
       "title": "AM-PVB09 · Alpha09 视觉突破自审（相对提升；照片级/独立验收未过）",
       "phase": "PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09"
+    },
+    {
+      "id": "AM-PVR10",
+      "title": "AM-PVR10 · Alpha10 视觉真实感自审（未达客户级）",
+      "phase": "PROFESSIONAL-VISUAL-REALISM-ALPHA-10"
     }
   ],
   "tasks": [
@@ -2021,14 +2031,78 @@
       "depends_on": [],
       "acceptance": "报告/证据定稿；Workbench round 发布验证；原仓 470 脏项与 Vena JSON 保护",
       "status": "planned"
+    },
+    {
+      "id": "PVR10-1",
+      "title": "PVR10 基线与工具/资产检查",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "读取 Alpha09 D′/矩阵/迭代；检查模型/Blender/图像 provider；冻结四视图基线（实际完成）",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-2",
+      "title": "PVR10 A：Ten24 扫描人物测试",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "导入 100k OBJ/8k→2k；far/mid/near 三图 + v1→v2 修正；记录 A-pose/uncanny 局限",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-3",
+      "title": "PVR10 B：xoio 真实摄影 cutout 合成",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "far/mid/near + raw 失败 + 阴影/调色；记录 2D、无 release 与近景限制",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-4",
+      "title": "PVR10 C：Quaternius 绑定步态与动态预览",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "三视图 + 16帧 walk loop；UAL2 idle 重定向失败；非专业动态",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-5",
+      "title": "PVR10 D/E：AI 阻塞与非AI混合",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "实际调用 edit_image 缺 key 记录 BLOCKED；E 做扫描+后期部分混合不冒充 AI",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-6",
+      "title": "PVR10 F：无人物环境真实感",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "瓷砖/标签/水果/DoF；四视图 64spp 出图；F′ 为最佳无人物静态；记录增量仍 CG",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-7",
+      "title": "PVR10 十维评价、保真与证据",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "自评逐项、距离分数、设计保真继承、许可/成本、hash/时间/媒体包",
+      "status": "planned"
+    },
+    {
+      "id": "PVR10-8",
+      "title": "PVR10 报告、Workbench 发布与保护核验",
+      "milestone": "AM-PVR10",
+      "depends_on": [],
+      "acceptance": "报告/README/media/证据；round build/publish；原仓 470 dirty/Vena sha 保护",
+      "status": "planned"
     }
   ],
   "last_change": {
-    "at": "2026-12-21T11:33:01.972Z",
+    "at": "2026-12-21T12:40:47.327Z",
     "by": "agent",
-    "source": "Alpha09 user brief: execute visual breakthrough benchmark and evidence",
+    "source": "Alpha10 user brief: six-route visual realism experiment",
     "evidence_refs": [
-      "交接包/docs/PROFESSIONAL_VISUAL_BREAKTHROUGH_ALPHA_09_2026-12-21/ALPHA09_REPORT.md"
+      "交接包/docs/PROFESSIONAL_VISUAL_REALISM_ALPHA_10_2026-12-21/ALPHA10_REPORT.md"
     ]
   }
 }

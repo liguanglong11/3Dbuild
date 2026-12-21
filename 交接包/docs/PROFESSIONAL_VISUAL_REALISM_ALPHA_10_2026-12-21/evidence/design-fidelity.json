@@ -1,0 +1,32 @@
+{
+  "schema": "maibuild/alpha10/design-fidelity/1.0",
+  "date": "2026-12-21",
+  "base_design": "Alpha09 D′ / KILN & CO design (same 20x12m shell, 3.8m clear height, 4 columns, 11 zones, 13 openings, 69 design furniture anchors)",
+  "inherited_verification": "Alpha09 evidence: 45/45 architecture mesh bounds+hash identical original/A/B; Alpha09 mesh-name set identical for A (581); 69/69 furniture anchor checks within 0.01m; main top surfaces match design w/d within 0.021m. Alpha10 base route_b_base.blend and route_b_base are copies of that verified Alpha09 scene.",
+  "alpha10_changes": [
+    "A adds one temporary Ten24 scan object (height normalized 1.78m) at x=13.35,y=2.48 in open gallery aisle; does not edit any design geometry.",
+    "B is a 2D composite on the untouched Alpha09 D′ hero; no 3D object/layout changes.",
+    "C adds temporary Quaternius pedestrian and bones at (13.5,2.42,0); no design geometry/layout changed; auxiliary cameras only for distance tests.",
+    "E applies deterministic 2D post to A render.",
+    "F adds 15 glaze tiles on studio wall above shelf, 36 shelf labels at shelf front, 3 apples + 2 pears + 1 lychee on existing gallery bowl/counter; DoF f/6.3→4.5; lights restored to D′ energies. No walls, openings, columns, furniture anchors moved."
+  ],
+  "checks": {
+    "alpha09_architecture_invariance_retained": true,
+    "alpha09_furniture_invariance_retained": true,
+    "design_json_identical_to_alpha09": true,
+    "four_fixed_camera_transforms_untouched": true,
+    "auxiliary_cameras_used_only_for_A_C_distance_tests": true,
+    "per-view_visual_check": {
+      "hero": "F′ same fixed camera as D′; new tiles/labels/fruit not in hero path except labels at shelf edges; no geometry relocated.",
+      "studio": "glaze-test board visible above studio shelf; shelf labels remain on existing shelf edges; no shelf moved.",
+      "gallery": "fruit in existing gallery bowl; no plinth or table moved.",
+      "tea": "pears on existing counter; no bar/stool/table moved."
+    }
+  },
+  "limits": [
+    "No independent design review, no blind pixel-only verification (Alpha09 blind review showed image-only layout proof is not possible).",
+    "Temporary human tests are not part of the design; no collision/clearance certification with 69 furniture items was run.",
+    "No construction, fire, accessibility, cost or procurement validation; presentation/visual experiments only."
+  ],
+  "verdict": "DESIGN_FIDELITY_RETAINED_WITH_TEMPORARY_TEST_ADDITIONS"
+}

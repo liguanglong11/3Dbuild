@@ -1,0 +1,168 @@
+{
+  "schema": "maibuild/alpha10/image-index/1.0",
+  "note": "Route outputs; A/B/C are human-distance tests (A/C actual 3D cameras; B crops/scales of one 2D composite); F/F′ are the four fixed Alpha09 views. Full metrics: final-metrics.json.",
+  "images": [
+    {
+      "route": "A",
+      "view_or_distance": "hero / far",
+      "camera": "hero fixed 22mm",
+      "file": "generated/route_a/A_scan_far_hero.png",
+      "path": "generated/route_a/A_scan_far_hero.png",
+      "bytes": 1297362,
+      "sha256": "a1dbe8b0683487b2b39dd27dd16f517288c427689a53340a8aa9f9389ac82ab8"
+    },
+    {
+      "route": "A",
+      "view_or_distance": "mid",
+      "camera": "aux 38mm",
+      "file": "generated/route_a/A_scan_mid.png",
+      "path": "generated/route_a/A_scan_mid.png",
+      "bytes": 1216753,
+      "sha256": "2c30275c1b03c27fef4099abbf00d3a98d4d92869625bdf7fbe8f7e2f3076289"
+    },
+    {
+      "route": "A",
+      "view_or_distance": "near",
+      "camera": "aux 60mm",
+      "file": "generated/route_a/A_scan_near.png",
+      "path": "generated/route_a/A_scan_near.png",
+      "bytes": 1006101,
+      "sha256": "a877b49f32bb0287301c5e9fd53ccfa16920a24baeeb65b716def0b2c059c393"
+    },
+    {
+      "route": "B",
+      "view_or_distance": "hero / far",
+      "camera": "hero fixed 22mm; 2D scale 351px",
+      "file": "generated/route_b/B_photo_far_hero.png",
+      "path": "generated/route_b/B_photo_far_hero.png",
+      "bytes": 2270034,
+      "sha256": "18bb222a9a0257ea30ea9e9efb155c18d595ab123b71cfbc0d126b69bb0e9c23"
+    },
+    {
+      "route": "B",
+      "view_or_distance": "mid",
+      "camera": "same bg; scale 431px",
+      "file": "generated/route_b/B_photo_mid.png",
+      "path": "generated/route_b/B_photo_mid.png",
+      "bytes": 2269157,
+      "sha256": "5724993436e99d3aa1c4560668bd860cabe3f71bc109a8d0173742474e68a399"
+    },
+    {
+      "route": "B",
+      "view_or_distance": "near",
+      "camera": "same bg; scale 831px",
+      "file": "generated/route_b/B_photo_near.png",
+      "path": "generated/route_b/B_photo_near.png",
+      "bytes": 2254424,
+      "sha256": "8724d9a4743f07692561a14cb49610294bdb593356de82119014b272da487fec"
+    },
+    {
+      "route": "C",
+      "view_or_distance": "hero / far",
+      "camera": "hero fixed 22mm",
+      "file": "generated/route_c/C_rig_far_hero.png",
+      "path": "generated/route_c/C_rig_far_hero.png",
+      "bytes": 1277868,
+      "sha256": "6c8bcf76f6dbebbe2de2dbcc811a92c4261bd22a9527dc394267129b79a38e88"
+    },
+    {
+      "route": "C",
+      "view_or_distance": "mid",
+      "camera": "aux 38mm",
+      "file": "generated/route_c/C_rig_mid.png",
+      "path": "generated/route_c/C_rig_mid.png",
+      "bytes": 1210567,
+      "sha256": "9c58f27574237afd0880721551f4290762c5b8f285b3e878a97551fa7523c18b"
+    },
+    {
+      "route": "C",
+      "view_or_distance": "near",
+      "camera": "aux 60mm",
+      "file": "generated/route_c/C_rig_near.png",
+      "path": "generated/route_c/C_rig_near.png",
+      "bytes": 908768,
+      "sha256": "b79a7a181e16fff144ef932a03298d6864012096397ce9e326454386f5d8b7dd"
+    },
+    {
+      "route": "E",
+      "view_or_distance": "hero",
+      "camera": "A scan render + deterministic finish",
+      "file": "generated/route_e/E_hybrid_scan_post_hero.png",
+      "path": "generated/route_e/E_hybrid_scan_post_hero.png",
+      "bytes": 1665157,
+      "sha256": "02f8885468e86c12b8d1c37f8038b5bb95933253309dd8cc0ba394b58785deb7"
+    },
+    {
+      "route": "F",
+      "view_or_distance": "gallery",
+      "camera": "fixed 24mm",
+      "file": "generated/route_f/f-gallery.png",
+      "path": "generated/route_f/f-gallery.png",
+      "bytes": 1761683,
+      "sha256": "57b01c4fc586768103759392301892319f8ba62a8cb49befcbf27b8155dc7366"
+    },
+    {
+      "route": "F",
+      "view_or_distance": "hero",
+      "camera": "fixed 22mm",
+      "file": "generated/route_f/f-hero.png",
+      "path": "generated/route_f/f-hero.png",
+      "bytes": 1763929,
+      "sha256": "ac386574d82e2914bceb38f4f45ae57ab0bbbd74e8b63bb305a5f4c633d180f2"
+    },
+    {
+      "route": "F",
+      "view_or_distance": "studio",
+      "camera": "fixed 22mm",
+      "file": "generated/route_f/f-studio.png",
+      "path": "generated/route_f/f-studio.png",
+      "bytes": 1747812,
+      "sha256": "e8828b6bbcc5d5a95261b9ea5ceb6cc5124eff63ef6ac1ed8215249b63c61fdb"
+    },
+    {
+      "route": "F",
+      "view_or_distance": "tea",
+      "camera": "fixed 24mm",
+      "file": "generated/route_f/f-tea.png",
+      "path": "generated/route_f/f-tea.png",
+      "bytes": 1859039,
+      "sha256": "f0b89f2bf244ddd9490a1768b884acb97f925eaae56d0e2adf6cb2616e987211"
+    },
+    {
+      "route": "F′",
+      "view_or_distance": "gallery",
+      "camera": "fixed 24mm + finish",
+      "file": "generated/route_f/fp-gallery.png",
+      "path": "generated/route_f/fp-gallery.png",
+      "bytes": 2232363,
+      "sha256": "22a2c0f9ad6c663b1e34913d458557eaa48e501f880360c1d6252bd513e2293d"
+    },
+    {
+      "route": "F′",
+      "view_or_distance": "hero",
+      "camera": "fixed 22mm + finish",
+      "file": "generated/route_f/fp-hero.png",
+      "path": "generated/route_f/fp-hero.png",
+      "bytes": 2249189,
+      "sha256": "442a45fa97a3e9a5ffeac05a2e15268ffce3c06b6fddfc624d3ca394cb9d1b35"
+    },
+    {
+      "route": "F′",
+      "view_or_distance": "studio",
+      "camera": "fixed 22mm + finish",
+      "file": "generated/route_f/fp-studio.png",
+      "path": "generated/route_f/fp-studio.png",
+      "bytes": 2241211,
+      "sha256": "5c3cad2fe7ab2b0c79eb61e484ff5efa88a2dbcfa52e8ec2039544dbce29ff22"
+    },
+    {
+      "route": "F′",
+      "view_or_distance": "tea",
+      "camera": "fixed 24mm + finish",
+      "file": "generated/route_f/fp-tea.png",
+      "path": "generated/route_f/fp-tea.png",
+      "bytes": 2326643,
+      "sha256": "f273c4a70f159824cfc0ad12bdd628b087f79c73ef9711222caae7f7871f3989"
+    }
+  ]
+}

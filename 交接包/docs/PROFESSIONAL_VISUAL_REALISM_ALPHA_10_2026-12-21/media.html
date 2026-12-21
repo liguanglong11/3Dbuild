@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha10 · KILN &amp; CO · Visual Realism</title>
+<style>
+:root{--bg:#101615;--panel:#17201e;--line:#34423e;--ink:#f0e9da;--muted:#aeb8ad;--gold:#c8975a;--teal:#81a79a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Helvetica,Arial,"PingFang SC",sans-serif}
+main{max-width:1180px;margin:auto;padding:44px 24px 90px}h1{font:500 clamp(34px,5vw,68px)/1.02 Georgia,serif;margin:.1em 0 .2em;letter-spacing:-.02em}
+h2{font:500 29px/1.2 Georgia,serif;border-top:1px solid var(--line);padding-top:22px;margin:52px 0 12px}.kicker{color:var(--gold);letter-spacing:.15em;font-size:12px;font-weight:700;text-transform:uppercase}
+.lead{font-size:19px;max-width:920px;color:#d9dacf}.note{border-left:4px solid var(--gold);background:#1d2a26;padding:12px 16px;max-width:950px}.red{border-left-color:#d07256}.good{border-left-color:var(--teal)}
+img,video{max-width:100%;display:block;height:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g4 img{aspect-ratio:14/9;object-fit:contain;background:#0b100f}
+figure{margin:0;background:var(--panel);border:1px solid var(--line)}figcaption{padding:9px 11px;color:var(--muted);font-size:13px}th,td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top;font-size:13px}th{color:var(--gold)}table{border-collapse:collapse;width:100%}
+a{color:var(--teal)}.small{color:var(--muted);font-size:13px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;margin:0 4px 4px 0;color:var(--muted)}video{width:100%;background:#000}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.mini img{width:100%;background:#000}
+@media(max-width:800px){.grid,.g4{grid-template-columns:1fr 1fr}.mini{grid-template-columns:1fr}}
+</style><main>
+<div class="kicker">MAIBuild · Alpha 10 · 2026-12-21 · KILN &amp; CO</div>
+<h1>Professional Visual<br>Realism &amp; Authenticity</h1>
+<p class="lead">六条路线实际测试的结论：<b>没有一条成为客户级照片。</b> 最佳无人物静态是 <b>F′</b>（小步细节强化 + finish，仍为 CG）；人物近景未过；动态只有风格化 walk preview；<b>AI 人物路线被缺 API key 阻塞</b>，没有生成任何 AI 图。没有付费 API。</p>
+<p class="note red"><b>禁止宣称：</b>客户级照片 · 独立专业评审通过 · AI 人物已生成/更优 · 专业漫游或商业宣传片 · 施工法规成本采购验证。<br><b>如实状态：</b>SELF_REVIEW_PASS（过程/证据） · HARNESS_REPORTED（发布后）；质量/人物/动态目标均未完全达成；设计保真 PASS_WITH_NOTES（源场景），AI BLOCKED_BY_EXTERNAL_DEPENDENCY。</p>
+
+<h2>Alpha 09 D′ → Alpha 10 F′ · 最佳静态对照</h2>
+<p class="small">四个固定机位，1400×900，无人物。F′ = Alpha09 环境 + 釉色测试瓷砖、货架标签、水果、DoF f/4.5 + 同一确定性 finish。增量可见但<b>温和</b>；它比 D′ 多细节，仍不是照片。</p>
+<img src="generated/compare/all-views-alpha09-vs-alpha10-best.jpg" alt="Alpha09 D′ vs Alpha10 F′ four views">
+<div class="g4">
+<figure><a href="generated/route_f/fp-hero.png"><img src="generated/route_f/fp-hero.png" alt="F′ hero"></a><figcaption>F′ hero · 入口+展廊</figcaption></figure>
+<figure><a href="generated/route_f/fp-studio.png"><img src="generated/route_f/fp-studio.png" alt="F′ studio"></a><figcaption>F′ studio · 制陶区</figcaption></figure>
+<figure><a href="generated/route_f/fp-gallery.png"><img src="generated/route_f/fp-gallery.png" alt="F′ gallery"></a><figcaption>F′ gallery · 展廊</figcaption></figure>
+<figure><a href="generated/route_f/fp-tea.png"><img src="generated/route_f/fp-tea.png" alt="F′ tea"></a><figcaption>F′ tea · 茶吧</figcaption></figure>
+</div>
+
+<h2>六条路线实际成果（hero）</h2>
+<img src="generated/compare/six-routes-hero-overview.jpg" alt="Six routes: A scan, B photo, C rig, D blocked, E no-AI hybrid, F′ best">
+<p class="small">A = Ten24 扫描（A-pose）；B = xoio 真实摄影 cutout（2D）；C = Quaternius rig + Walk_Loop；D 是明确 BLOCKED 状态卡（没有伪造图）；E = A + 后期（非 AI）；F′ = 最佳无人物。每条路线的方法、失败、许可、耗时、决策在 <a href="evidence/routes.json">evidence/routes.json</a>。</p>
+
+<h2>人物 · 远景 / 中景 / 近景</h2>
+<img src="generated/compare/humans-far-mid-near.jpg" alt="humans far mid near A B C">
+<div class="grid">
+<figure><a href="generated/compare/human-defect-zooms.jpg"><img src="generated/compare/human-defect-zooms.jpg" alt="human defect zooms"></a><figcaption>缺陷放大：A 扫描（uncanny / CG residual）；C rig（stylized 低模）；B cutout（2D 与分辨率）</figcaption></figure>
+<figure><a href="generated/compare/failed-iterations-strip.jpg"><img src="generated/compare/failed-iterations-strip.jpg" alt="failed iterations"></a><figcaption>保留的失败/中间：A v1、C v1、B raw、F over-dark test</figcaption></figure>
+</div>
+<table><tr><th>路线</th><th>far</th><th>mid</th><th>near</th><th>关键视觉证据</th></tr>
+<tr><td>A 扫描</td><td>比例可信；A-pose/偏暗</td><td>高精度但明确合成人，uncanny、手指僵</td><td>数字人；轻微 faceting</td><td>T24 真实纹理；无 rig、静态</td></tr>
+<tr><td>B 照片</td><td>自然行走，尺度大体成立</td><td>剪影好；光色/阴影手工</td><td>2D 插入感、分辨率不足</td><td>无 model release，raw 不可再分发</td></tr>
+<tr><td>C rig</td><td>明显游戏风格</td><td>低模，衣服摆锯齿</td><td>非照片级角色</td><td>Walk_Loop 基本可信；idle 重定向失败</td></tr>
+<tr><td>D AI</td><td colspan="3">BLOCKED · 无输出</td><td>缺 Google Gemini key</td></tr></table>
+
+<h2>动态样片（不是 walkthrough / promo）</h2>
+<video controls preload="metadata" poster="generated/video/walk-loop-contact-sheet.jpg" src="generated/video/alpha10-rig-walk-preview.mp4"></video>
+<p class="small">Route C · 16 个 Walk_Loop 采样帧（800×450/6spp），12fps 循环两次 + 1.2s 标题卡 = 3.833s，无音频。5 帧 contact sheet 看到 basic contact/passing 阶段；<b>非专业动作质量</b>，无定量脚滑/穿插/碰撞测试，无坐姿/陶艺/售卖/茶吧交互。文件 <a href="generated/video/alpha10-rig-walk-preview.mp4">alpha10-rig-walk-preview.mp4</a> · <a href="generated/video/walk-loop-contact-sheet.jpg">contact sheet</a>。</p>
+
+<h2>可点击 · 各路线全尺寸图</h2>
+<details><summary><b>A · Ten24 扫描人物</b> — far / mid / near</summary><div class="mini"><a href="generated/route_a/A_scan_far_hero.png"><img src="generated/route_a/A_scan_far_hero.png"></a><a href="generated/route_a/A_scan_mid.png"><img src="generated/route_a/A_scan_mid.png"></a><a href="generated/route_a/A_scan_near.png"><img src="generated/route_a/A_scan_near.png"></a></div></details>
+<details><summary><b>B · 真实摄影 cutout 合成</b> — far / mid / near / 原始失败</summary><div class="mini"><a href="generated/route_b/B_photo_far_hero.png"><img src="generated/route_b/B_photo_far_hero.png"></a><a href="generated/route_b/B_photo_mid.png"><img src="generated/route_b/B_photo_mid.png"></a><a href="generated/route_b/B_photo_near.png"><img src="generated/route_b/B_photo_near.png"></a></div><p class="small"><a href="generated/iterations/B_photo_far_v1_raw.png">v1 raw（无阴影/无调色）</a> · <a href="generated/route_b/B_photo_face_crop_zoom.jpg">face crop zoom</a></p></details>
+<details><summary><b>C · Quaternius rig + Walk_Loop</b> — far / mid / near / idle 失败</summary><div class="mini"><a href="generated/route_c/C_rig_far_hero.png"><img src="generated/route_c/C_rig_far_hero.png"></a><a href="generated/route_c/C_rig_mid.png"><img src="generated/route_c/C_rig_mid.png"></a><a href="generated/route_c/C_rig_near.png"><img src="generated/route_c/C_rig_near.png"></a></div><p class="small"><a href="generated/route_c/C_rig_idle_attempt_still_walk.png">idle 重定向失败：仍是走路</a></p></details>
+<details><summary><b>F · 无人物环境（raw 与 F′）</b> — 4 个固定机位</summary><div class="mini"><a href="generated/route_f/f-hero.png"><img src="generated/route_f/f-hero.png"></a><a href="generated/route_f/f-studio.png"><img src="generated/route_f/f-studio.png"></a><a href="generated/route_f/f-gallery.png"><img src="generated/route_f/f-gallery.png"></a></div><p class="small">原始：<a href="generated/route_f/f-hero.png">hero</a> · <a href="generated/route_f/f-studio.png">studio</a> · <a href="generated/route_f/f-gallery.png">gallery</a> · <a href="generated/route_f/f-tea.png">tea</a>；F′ 同目录 <code>fp-*</code>。</p></details>
+<details><summary><b>D · AI 生成 / 局部重绘</b> — 无图，仅错误证据</summary><p class="small">实际调用 <code>edit_image</code>，返回 <code>edit_image requires the Google Gemini API key; configure it in Settings &gt; Plugins &gt; Image generation.</code> 没有输出、没有花付费额度。见 <a href="evidence/ai-blocked.json">ai-blocked.json</a>。</p></details>
+
+<h2>设计保真、许可与复现</h2>
+<p class="small">继承 Alpha09：<b>45/45 建筑 mesh hashes identical；69/69 家具锚点（≤0.01m）</b>；本轮只加临时人物测试对象（A/C）、2D 合成（B）与 F 的瓷砖/标签/水果；四个固定相机未动。没有施工/法规/成本/采购/独立设计审查。见 <a href="evidence/design-fidelity.json">design-fidelity.json</a>、<a href="evidence/asset-licenses.json">asset-licenses.json</a>（xoio 无 model release 风险、Ten24 要 credit、Quaternius CC0）。</p>
+<p class="small">重资产源素材在 ignored workdir，未入 git；来源 URL、许可证、sha、耗时在证据。可复现依赖下载源与已租工作区的 Alpha09 base。没有做第二次全尺寸同 seed 复验。</p>
+
+<h2>产品答案（详见报告 §8）</h2>
+<ol class="lead" style="font-size:17px">
+<li><b>静态商业空间最好？</b> F′ 无人物（仍非客户级）；若要求有人：B 远/中景剪影最自然，A 提供 3D 一致性但僵硬，近景无通过者。</li>
+<li><b>远/中/近人物？</b> 远：B 或 A；中：B（更好光色）或 A（先换姿势）；近：全部未过。</li>
+<li><b>动态人物？</b> C 只适合 previs，不是专业漫游；需专业动画扫描/mocap + 重定向 + 接触/碰撞。</li>
+<li><b>AI 是否优于扫描/摄影？</b> 无数据，D blocked；不能下结论。</li>
+<li><b>何时不用人物？</b> 空间/材质/产品/展陈是主角且 uncanny/ release 风险大于收益；F′ 是默认。</li>
+<li><b>MAIBuild 掌握 / 外部？</b> 设计/布局/相机/资产注册/合成/保真/QA 在内部；有 release 的人物、rig/mocap、AI、终审归外部专业。</li>
+</ol>
+
+<h2>文档与证据</h2>
+<p><a href="ALPHA10_REPORT.md">ALPHA10_REPORT.md</a> · <a href="README.md">README.md</a> · <a href="evidence/routes.json">routes.json</a> · <a href="evidence/evaluation.json">evaluation.json</a> · <a href="evidence/image-index.json">image-index.json</a> · <a href="evidence/final-metrics.json">final-metrics.json</a> · <a href="evidence/render-timings.json">render-timings.json</a> · <a href="evidence/file-hashes.json">file-hashes.json</a> · <a href="evidence/motion.json">motion.json</a> · <a href="evidence/environment.json">environment.json</a></p>
+<p class="small">Synthetic research study · no real client data · not construction/legal/compliance advice · all quality scores are self-assessment/vision-bridge, not independent professional review.</p>
+</main></html>

@@ -1,0 +1,13 @@
+{
+  "schema": "maibuild/alpha10/motion-preview/1.0",
+  "route": "C · Quaternius pedestrian Walk_Loop",
+  "file": "generated/video/alpha10-rig-walk-preview.mp4",
+  "contact_sheet": "generated/video/walk-loop-contact-sheet.jpg",
+  "kind": "short dynamic preview, NOT a walkthrough/promo",
+  "video": {"codec": "h264", "width": 800, "height": 450, "fps": 12, "duration_s": 3.833, "bytes": 235473, "audio": "none"},
+  "motion_frames": "16 sampled frames of Walk_Loop (frames 0,2,...,30), each tiled twice at 12 fps after 1.2s title card",
+  "camera": "C10_cam_mid (auxiliary 38mm), scene coords/hero design untouched",
+  "review": "5-frame contact sheet inspected with modlens: contact/passing/opposite contact/next passing/loop; contralateral arm swing and knee bend appear plausible. Only 5 of 16 frames inspected; no automated foot-slide, joint-angle, collision or interpenetration test. Character is stylized low-poly with jagged shirt hem; not photoreal.",
+  "action_library_attempt": "Imported UAL2 41 actions; assigning Idle_No_Loop to the pedestrian via action/action_slot did not change walk pose (still walking) — failed retarget, saved evidence C_rig_idle_attempt_still_walk.png.",
+  "verdict": "Basic loop plausibility only; not professional motion quality, no sitting/pottery/tea interaction, no walkthroughW2 or promoP2 claim."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "maibuild/alpha10/evaluation/1.0",
+  "date": "2026-12-21",
+  "scale": "0-10, self-assessment; 5=usable concept, 7=professional visual communication, 9=independent photoreal/publication grade",
+  "assessor": "Alpha10 agent self-assessment using modlens_read_image + source inspection",
+  "independent_review": "NOT PERFORMED — no independent human/external reviewer; same-model self-assessment only",
+  "dimensions": ["material_realism","human_realism","light_shadow","spatial_scale","product_display_realism","life_operation_atmosphere","photographic_expression","photorealism","design_fidelity","multi_view_dynamic_consistency"],
+  "scores": {
+    "D′_baseline": [7.2, null, 7.0, 8.0, 7.5, 7.0, 7.2, 5.8, 8.5, 8.5],
+    "A_scan": [7.2, 5.0, 6.6, 8.0, 7.5, 5.8, 6.6, 5.3, 8.5, 7.3],
+    "B_photo": [7.2, 6.0, 5.8, 7.8, 7.5, 6.3, 6.6, 5.9, 8.3, 6.8],
+    "C_rig": [7.2, 3.0, 6.8, 7.8, 7.4, 4.2, 6.2, 4.0, 8.5, 4.5],
+    "E_hybrid_noai": [7.3, 5.2, 6.8, 8.0, 7.5, 5.9, 6.8, 5.5, 8.5, 7.3],
+    "F′_human_free": [7.5, null, 7.2, 8.0, 8.0, 7.4, 7.2, 6.0, 8.5, 8.5],
+    "D_AI": null
+  },
+  "person_distance_scores": {
+    "A_scan": {"far": 5.0, "mid": 5.2, "near": 5.5, "evidence": "far scale plausible but stiff A-pose and darker/flat; mid high-fidelity but clearly synthetic, uncanny face, rigid fingers; near reads digital avatar, some faceting/cg plastic residual"},
+    "B_photo": {"far": 6.2, "mid": 5.8, "near": 4.8, "evidence": "far natural walk, plausible; mid good silhouette but 2D lighting mismatch; near soft/limited resolution, cutout read"},
+    "C_rig": {"far": 3.2, "mid": 3.0, "near": 2.5, "evidence": "stylized low-poly game character, jagged hem; walk cycle mechanically plausible but not photoreal"}
+  },
+  "evidence": {
+    "A": "generated/route_a/*, generated/iterations/A_scan_near_v1_failed.png; per-image hash in evidence/final-metrics.json",
+    "B": "generated/route_b/B_photo_*; raw failure in iterations; face zoom",
+    "C": "generated/route_c/*; walk-loop contact sheet and MP4; idle retarget failed (pose stayed walking)",
+    "E": "generated/route_e/E_hybrid_scan_post_hero.png — non-AI only",
+    "F": "generated/route_f/fp-* (best human-free) + raw f-*; tiles/labels/fruit visible in studio/hero/tea",
+    "comparisons": "generated/compare/*"
+  },
+  "separate_verdicts": {
+    "static_best": "F′ (human-free environment) is the most cohesive 1400x900 four-view static result; gain over D′ is modest (tiles, shelf labels, fruit, DoF 4.5, finish), not a photoreal leap.",
+    "human_far_mid": "B photo cutout is best for a natural far/mid human when a licensed, manually retouched plate is available; A scanned mesh is best when 3D parallax/consistent light is required, but stiff pose and uncanny face remain.",
+    "human_near": "No route passes. A has texture detail but uncanny; B lacks resolution/lighting; C is stylized; AI blocked. Next round needs better scanned/posed assets or purpose-shot photography.",
+    "dynamic": "C rig + Walk_Loop is the only executed human motion route: basic walk loop plausible over sampled frames; no quantitative foot-slide/collision test; stylized, no sitting/pottery/tea performance; NOT professional walkthrough/promo.",
+    "AI": "BLOCKED_BY_EXTERNAL_DEPENDENCY. No AI human image generated. Cannot judge whether AI beats scans/photos; no evidence exists. Original D AI route and AI leg of E unexecuted.",
+    "design_fidelity": "PASS_WITH_NOTES: inherited Alpha09 checks (45/45 architecture hashes, 69/69 furniture anchors) apply to the base scene. Alpha10 additions are ephemeral human test objects and F detail props only; no walls/doors/anchors moved. The blind pixel-only review from Alpha09 still warns layout cannot be proven from pictures; source checks remain required.",
+    "technical_reproducibility": "PARTIAL: scripts, sources, URLs, licenses, hashes and timings recorded; heavy raw assets stay in ignored workdir; F′ rerender is reproducible but not second-run pixel verified; C library retarget failed and is recorded.",
+    "client_grade": "NOT_ACHIEVED. No independent review; still CG; no qualified human near-range; no construction/compliance or procurement claim."
+  },
+  "product_answers": {
+    "best_static_commercial_render": "F′ human-free environment for KILN & CO; if the brief requires visible people, no Alpha10 route reaches client-grade static; B is the least-bad far/mid 2D compromise.",
+    "human_far": "B photo cutout (best natural silhouette, manual shadow/grade) or A scanned mesh fallback (3D consistent but static A-pose).",
+    "human_mid": "B photo cutout at ~430px human height with manual grade; A only if pose is fixed; C not photoreal.",
+    "human_near": "none passed. Need a professionally rigged/scanned actor with neutral/usable pose and 4k+ maps, or real photography shot on matching lens/light; AI unavailable.",
+    "dynamic_people": "C-stage rig + action library for previs only; production needs a professional licensed animated scan/mocap pipeline with foot-contact and collision verification.",
+    "ai_vs_scan_photo": "unknown/blocked. AI route produced no data; cannot claim it is better or worse.",
+    "when_no_people": "Use human-free F′ for space/material/product/gallery/architecture shots and where uncanny humans would reduce credibility; lifestyle/operational scenes need real people.",
+    "maibuild_owns": ["design/geometry/layout frozen baseline", "camera/staging/asset placement", "asset registry/license checks", "fidelity checks", "compositing/shadow/colour workflow", "QA and evidence packaging"],
+    "external_professional": ["licensed scans/photography/cutouts with model releases", "rig, mocap/action library, retargeting", "AI human/inpainting services", "final retouch/colour and professional review"],
+    "reusable_system": "Yes, as a route-selection matrix with explicit provenance and distances; Alpha10 prototype not yet a production service. Required: asset tier (F ambient / A scan / B photo / C rig / D AI), licence+release state, view-distance fitness, lighting physics, review status."
+  }
+}

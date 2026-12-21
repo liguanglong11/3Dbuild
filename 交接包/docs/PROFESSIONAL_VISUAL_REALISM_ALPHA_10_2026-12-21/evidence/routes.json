@@ -1,0 +1,104 @@
+{
+  "schema": "maibuild/alpha10/routes/1.0",
+  "round": "3DBUILD-PROFESSIONAL-VISUAL-REALISM-ALPHA-10",
+  "date": "2026-12-21",
+  "baseline": {
+    "id": "D′",
+    "source": "Alpha09 generated/route_d/* (4 fixed views)",
+    "copied_to": "generated/baseline_alpha09_dprime/ (read-only, untouched in Alpha10)",
+    "scores_see": "evidence/evaluation.json"
+  },
+  "fixed_conditions": {
+    "design": "KILN & CO; 20x12m, 3.8m clear, 4 columns, 11 zones, 13 openings, 69 design furniture anchors",
+    "cameras": "hero/studio/gallery/tea from Alpha09 benchmark_frozen.json; A/B/C aux cameras only for distance tests; F uses the four fixed cameras",
+    "architecture_scene": "Alpha10 routes A/B/C/F load copies of the Alpha09 Route B scene; no design geometry, furniture anchors or openings edited. F adds only temporary props/labels/tiles/fruit. A/B/C add temporary human tests only."
+  },
+  "routes": [
+    {
+      "id": "A", "title": "Professional scanned human asset", "executed": true, "status": "TESTED_WITH_CLEAR_LIMITS",
+      "tools_models": ["Blender 4.5.10 LTS Cycles CPU", "Ten24 free full-body sample scan 100k OBJ, 8k colour map downscaled to 2k", "smoothing + 22W warm fill added in v2"],
+      "inputs": ["Alpha09 route_b_base.blend", "Ten24 scan (assets/humans/Ten24_Sample_100k.OBJ + Ten24_Colour_2k.jpg)"],
+      "method": "Import scan; normalize height 1.78m; place at x=13.35,y=2.48 on gallery floor facing hero camera; add UV diffuse material; render far=hero camera 22mm, mid=aux 38mm, near=aux 60mm (1200x768/32spp).",
+      "iterations": [
+        {"v": 1, "change": "first placement/import", "problem": "flat/faceted near, mid cropped at head, dark compared with scene; v1 near kept in iterations", "decision": "fix"},
+        {"v": 2, "change": "smooth shading ON; warm fill 22W; mid camera target z 1.08 & lens 38; near 60mm target z1.60", "result": "face/hands visible, high-fidelity scan; still A-pose/uncanny and not perfectly matched", "decision": "accept as test result"}
+      ],
+      "outputs": {"far": "generated/route_a/A_scan_far_hero.png", "mid": "generated/route_a/A_scan_mid.png", "near": "generated/route_a/A_scan_near.png", "failed_v1": "generated/iterations/A_scan_near_v1_failed.png"},
+      "time_cost": "1200x768/32spp, 3 views; rough observed ~1-2 min total on Apple M1 (not individually timed)",
+      "license": "free commercial use with credit; no signed model release document verified; raw asset not committed",
+      "quality_evidence": "modlens: far figure scale correct but A-pose, slightly dark/flat, looks photogrammetry/high-quality CG; mid 'high-fidelity but clearly synthetic, uncanny face, rigid fingers'; near 'high-fidelity digital human' but 3D avatar/faceted/stylized residual.",
+      "new_problems": ["static A-pose from scan", "outdoor baked lighting/contrast mismatches interior", "still reads as CG human; no animation", "identity/model release not independently cleared"],
+      "decision": "Useful for far/mid if a neutral-pose 3D scan is needed; NOT acceptable as near-range photoreal people; continue only with a better pose/rig and lighting."
+    },
+    {
+      "id": "B", "title": "Real photographic person compositing", "executed": true, "status": "TESTED_WITH_CLEAR_LIMITS",
+      "tools_models": ["xoio 19 free photographic cutout people TIF RGBA; selected 09 Walking guy; 12 walking man back kept for possible background, not used", "Pillow/numpy 2D composite on Alpha09 D′ hero"],
+      "inputs": ["generated/baseline_alpha09_dprime/d-hero.png", "assets/people/09_Walking_guy_01_Front.png"],
+      "method": "Far cutout height 351px at projected world (13.5,2.4); mid 431px at (12.8,2.0); near 831px at (11.3,1.2) (same frozen hero bg). v2: warm/desat/contrast shift + elliptical contact/broad shadow; v1 raw kept.",
+      "iterations": [
+        {"v": 1, "change": "raw cutout no shadow/color match", "problem": "outdoor sun contrast, no contact shadow, looks pasted", "output": "generated/iterations/B_photo_far_v1_raw.png"},
+        {"v": 2, "change": "shadow layer + warm colour/contrast/saturation match", "result": "far/mid reads plausibly; near cutout/sharpness cannot hold", "decision": "keep as test result"}
+      ],
+      "outputs": {"far": "generated/route_b/B_photo_far_hero.png", "mid": "generated/route_b/B_photo_mid.png", "near": "generated/route_b/B_photo_near.png", "face_zoom": "generated/route_b/B_photo_face_crop_zoom.jpg"},
+      "time_cost": "seconds in Pillow; no new 3D render for B (bg is D′ 1400x900)",
+      "license": "xoio disclaimer allows personal/commercial use but states people were photographed without knowledge/explicit consent; no model releases; raw files not redistributed; legal review required before commercial use",
+      "quality_evidence": "modlens far: natural walk, plausible in room, high-quality archviz; near: figure appears photographic insertion; face zoom: low-res/soft edges, can look real at small size but fails at near-range; shadow/lighting manually approximated.",
+      "new_problems": ["2D only: no parallax/3D lighting/occlusion", "outdoor harsh winter clothing", "no model release; legal risk", "face detail/resolution insufficient at near", "shadow not physically derived"],
+      "decision": "Best simple route for far/mid human presence if licensed photo and manual retouch; not acceptable for near or multiple views without matching plates."
+    },
+    {
+      "id": "C", "title": "Mature rigged character + action library", "executed": true, "status": "TESTED_PARTIAL",
+      "tools_models": ["Quaternius Universal Base Characters (female/male 65-bone GLB, 1.66/1.78m, Walk_Loop, CC0)", "Quaternius UAL2 Standard 41 actions (Idle_No_Loop, Consume, Walk_Carry_Loop, Farm_Watering, etc.)", "Blender glTF import + Cycles"],
+      "inputs": ["route_b_base.blend", "assets/humans/pedestrian_female.glb", "assets/humans/UAL2_Standard.glb"],
+      "method": "Import 65-bone pedestrian; assign packaged Walk_Loop; place at (13.5,2.42); render hero (22mm), aux mid (38mm), near (60mm), 1200x768/24spp. Tried UAL2 Idle_No_Loop retarget via action + action_slot; pose remained walking. Tested dynamic walk loop: 16 sampled frames (0..30 step2) with mid camera, 800x450/6spp.",
+      "iterations": [
+        {"v": 1, "change": "rotation -63° first facing", "problem": "near side profile; slight orientation wrong", "output": "generated/iterations/C_rig_near_v1_failed.png"},
+        {"v": 2, "change": "rotation -150°, import UAL2 library", "result": "walk visible; near 3/4 profile not fully solved; still stylized", "decision": "accept only as dynamic-previs proof"},
+        {"v": 3, "change": "idle retarget attempt", "result": "action assignment did not change walk pose (still walking)", "output": "generated/iterations/C_idle_retarget_attempt_failed.png", "decision": "FAILED retarget; no idle/sitting/pottery actions validated"}
+      ],
+      "outputs": {"far": "generated/route_c/C_rig_far_hero.png", "mid": "generated/route_c/C_rig_mid.png", "near": "generated/route_c/C_rig_near.png", "walk_loop_contact": "generated/video/walk-loop-contact-sheet.jpg", "video": "generated/video/alpha10-rig-walk-preview.mp4"},
+      "time_cost": "3 stills ~1-2 min; 16-frame walk preview ~1.5-2 min; 800x450/6spp; H.264 3.83s including 1.2s title card, no audio",
+      "license": "CC0 1.0 (Quaternius base characters and UAL2; reBot-DevArm README confirms CC0); no attribution required",
+      "quality_evidence": "modlens: clearly game/stylized character, jagged shirt hem, not photoreal; walk frames show contralateral arm swing and knee bend, basic loop plausible; foot slide/interpenetration not quantitatively tested; only 5 of 16 frames inspected in contact sheet.",
+      "new_problems": ["stylized low-poly base, not usable for photoreal people", "65-bone rig but retarget to UAL2 actions failed in this setup", "no sitting, pottery-making, sales, tea actions validated", "no physical foot-contact or collision solver; no real furniture interaction"],
+      "decision": "Only viable local pipeline for motion/previs; NOT a photoreal or client-grade human solution. Needs professional animated scans or a proven retarget/mocap workflow."
+    },
+    {
+      "id": "D", "title": "AI human generation / inpainting", "executed": false, "status": "BLOCKED_BY_EXTERNAL_DEPENDENCY",
+      "tools_models": ["edit_image attempted on generated/baseline_alpha09_dprime/d-hero.png", "image provider list empty; workbench canvas not connected"],
+      "inputs": ["D′ hero"],
+      "prompt": "Insert a photoreal adult visitor standing naturally in this exact interior, keep all walls, openings, furniture, camera and lighting identical. Do not change architecture or layout.",
+      "result": "ERROR: edit_image requires the Google Gemini API key; configure it in Settings > Plugins > Image generation.",
+      "outputs": {},
+      "time_cost": "0; no paid quota used",
+      "license": "not applicable; no generated image; no platform terms tested",
+      "new_problems": ["no API credential/provider; cannot measure AI quality/fidelity", "no cross-view consistency test possible"],
+      "decision": "Do not claim AI route result. Re-try only after an explicitly authorized image provider is available."
+    },
+    {
+      "id": "E", "title": "CG + real content + post hybrid", "executed": true, "status": "PARTIAL_NON_AI",
+      "tools_models": ["A scanned human render", "Alpha09 deterministic photo_finish", "no AI (blocked)"],
+      "inputs": ["renders/route_a/A_scan_far_hero.png"],
+      "method": "Apply same deterministic grade as Alpha09 to A-scanned-human hero: S-curve, split tone, clarity, bloom, grain, vignette, sharpening. No new content, no AI.",
+      "outputs": {"hero": "generated/route_e/E_hybrid_scan_post_hero.png"},
+      "time_cost": "a few seconds",
+      "license": "inherits A/Ten24 and Alpha09 CC0; no AI service",
+      "quality_evidence": "modlens observation of A + post: scan reads slightly more embedded, but the A-pose, face uncanniness and lighting mismatch remain. It is not a successful AI hybrid.",
+      "new_problems": ["no AI enhancement leg; only one example; cannot show AI benefit", "same scan limitations as A"],
+      "decision": "Treat as partial real-content hybrid only. Recommend no claim of AI hybrid. Next round if provider available, test local inpainting on masks that preserve geometry."
+    },
+    {
+      "id": "F", "title": "Human-free environment authenticity", "executed": true, "status": "BEST_HUMAN_FREE_CANDIDATE",
+      "tools_models": ["Blender 4.5.10 LTS Cycles CPU", "Alpha09 route_b_base.blend", "15 glaze test tiles + 36 shelf labels + 3 apples + 2 pears + 1 lychee (Poly Haven CC0 fruit scans)", "DoF f/4.5", "photo_finish F′"],
+      "inputs": ["route_b_base.blend"],
+      "method": "Add glaze-test tiles above studio shelf, shelf labels, fruit on gallery bowl/tea counter; keep D′ lighting energies restored; render f-* at 1400x900/64spp (99.2–103.9s each); apply deterministic photo_finish to get F′.",
+      "iterations": [{"v": 1, "change": "first F pass with darker fills/spot boost", "problem": "tea left wall too dark/flat; vision bridge called it moody but too dark", "output": "generated/iterations/F_test_tea_too_dark.png", "decision": "revert to baseline lighting energies for final F"}, {"v": 2, "change": "baseline D′ lighting energies restored; added details and DoF 4.5; F′ post", "result": "same mean luma as D′ per view, tiles/labels/fruit visible; modest authenticity gain; still CG", "decision": "best human-free candidate"}],
+      "outputs": {"raw": ["generated/route_f/f-hero.png","generated/route_f/f-studio.png","generated/route_f/f-gallery.png","generated/route_f/f-tea.png"], "finished_best": ["generated/route_f/fp-hero.png","generated/route_f/fp-studio.png","generated/route_f/fp-gallery.png","generated/route_f/fp-tea.png"]},
+      "time_cost": "4×1400x900/64spp: 99.2, 103.9, 100.1, 99.7s (≈6.7min); post a few sec",
+      "license": "Poly Haven fruit CC0; previous scene CC0; new pieces original procedural labels/materials",
+      "quality_evidence": "modlens: F′ hero high-quality archviz but still CG; studio glaze tiles/labels visible and functional; tea fruit plausible but slightly glossy; left wall still darker; no people. F′ is the most coherent human-free result.",
+      "new_problems": ["no measurable photoreal leap", "still CG, no natural micro-imperfections or real photography", "shelf labels illegible at 1400; fruit small", "no people/lived-in activity"],
+      "decision": "BEST static commercial still overall for space/product storytelling without uncanny humans; F′ is the recommended alpha10 baseline for next iteration."
+    }
+  ]
+}
