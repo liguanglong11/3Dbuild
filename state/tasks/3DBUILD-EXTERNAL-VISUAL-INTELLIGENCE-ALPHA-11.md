@@ -1,0 +1,1 @@
+MAIBuild · External Visual Intelligence & Photorealism Alpha 11 — 在 Alpha09 D′ 与 Alpha10 F′ 固定基线上，主动调研并实际测试 Blender 之外的专业渲染、AI 图像增强、外部资产与 CG+外部混合流程；验证设计保真；提出 Visual Intelligence Layer 架构建议；提供可查看媒体并发布 Workbench；不得付费/登录未授权，不得覆盖历史成果/清 470 dirty/改 Vena。

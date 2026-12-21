@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "round": "3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11",
+  "project_id": "3dbuild",
+  "mode": "delivery",
+  "created_at": "2026-12-21T13:43:59.223Z",
+  "task": {
+    "task_id": "3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11",
+    "title": "Alpha11 External Visual Intelligence & Photorealism：在 KILN & CO 固定四视图和 D′/F′ 基线上，实际调研并测试 Blender 之外可用的专业渲染、AI 图像处理、外部资产与混合流程；保留失败/中间结果；验证设计保真；提出 MAIBuild Visual Intelligence Layer 初步架构并发布可查看 Workbench 媒体。",
+    "text_path": "state/tasks/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11.md",
+    "text_sha256": "b9e357827fcdac2eeb08be7528769354d45af1ab9f32406382b3d68b32763d75"
+  },
+  "commit": "81a7bae8a44f03b2f742ff0378d260ee47b47520",
+  "base_commit": "dc7dcc038fe29f87e775842a49ee745eee35e17c",
+  "branch": "external-visual-intelligence-alpha-11",
+  "changed_files": [
+    {
+      "path": "mbp/examples/external-visual-intelligence-alpha-11/.gitignore",
+      "status": "added",
+      "lines": 2,
+      "bytes": 17,
+      "sha256": "2987a20bc996421a7ec25832bf7aceaf90f57c259e52b6e73af7ac782a3a28bc"
+    },
+    {
+      "path": "mbp/examples/external-visual-intelligence-alpha-11/README.md",
+      "status": "added",
+      "lines": 46,
+      "bytes": 2664,
+      "sha256": "737fe3781663af66c7a583fce1b5d987555780edf14a100679daa24685c96673"
+    },
+    {
+      "path": "mbp/examples/external-visual-intelligence-alpha-11/make_alpha11_comparisons.py",
+      "status": "added",
+      "lines": 49,
+      "bytes": 4268,
+      "sha256": "ad9836263ab8fe7f889b92c903366fb0dc8c705567d928faf6af97fb8df18fa7"
+    },
+    {
+      "path": "mbp/examples/external-visual-intelligence-alpha-11/make_alpha11_evidence.py",
+      "status": "added",
+      "lines": 37,
+      "bytes": 3005,
+      "sha256": "6f4c9bc8ae8947b4971105828080538cc4bd9f6a8a9f8b29c7a245e4df85e2fc"
+    },
+    {
+      "path": "mbp/examples/external-visual-intelligence-alpha-11/render_luxcore.py",
+      "status": "added",
+      "lines": 46,
+      "bytes": 2522,
+      "sha256": "59cb8e1b8d3f84ae08a597772fed839489abb2a71839d4b195385a99ec6736f1"
+    },
+    {
+      "path": "mbp/examples/external-visual-intelligence-alpha-11/run_fsrcnn.py",
+      "status": "added",
+      "lines": 5,
+      "bytes": 321,
+      "sha256": "af78fb33f4ba9f832e2787cc2dd346a5238824bc9f2719205d22e8c50d3a769f"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 1097,
+      "bytes": 57532,
+      "sha256": "8ab0f9b24f6d1762ca527d304aae092b2787f369de3f224c2dffb165b49f170e"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "modified",
+      "lines": 2174,
+      "bytes": 79779,
+      "sha256": "8f55d756eafc58d6390812438b88f68954a07ce7b51483c24cec3c182e374dd2"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/ALPHA11_REPORT.md",
+      "status": "added",
+      "lines": 113,
+      "bytes": 14149,
+      "sha256": "88a437fc9f52a2de2cbde3babcc0869343993a847af7070341775c4f6b6de77b"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/README.md",
+      "status": "added",
+      "lines": 56,
+      "bytes": 6362,
+      "sha256": "d340efcd2698bdc52609b42e5b139d72d60d297bf9ab23e86ba60a4eebb3196b"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/VISUAL_INTELLIGENCE_LAYER.md",
+      "status": "added",
+      "lines": 135,
+      "bytes": 10790,
+      "sha256": "79341b3b3b1a9dca693c0878d6baf4bb00796c12da025a516fcaedb3a54d58ba"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/ai-blocked.json",
+      "status": "added",
+      "lines": 14,
+      "bytes": 1081,
+      "sha256": "9c8d12837e3cc6408373b3545811d5ac5cf72213058a5d9482027029e12b0f57"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/ai-route.json",
+      "status": "added",
+      "lines": 37,
+      "bytes": 4577,
+      "sha256": "b167c55b626b802a26e1bbe3abc0a58e7a41ba091e334c9652cb5e6576213f20"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/ai-structure-metrics.json",
+      "status": "added",
+      "lines": 33,
+      "bytes": 856,
+      "sha256": "4d595b519da6949c4c17895a7c8f70ec069ab38e2208dd5c29710f12a323a554"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/asset-licenses.json",
+      "status": "added",
+      "lines": 15,
+      "bytes": 2111,
+      "sha256": "0a068d488b874dea9d10cfef8baea688a1f24afca4093b8fde982850f73407aa"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/benchmark_frozen.json",
+      "status": "added",
+      "lines": 50,
+      "bytes": 3620,
+      "sha256": "b3b228e11ae0da8da1458b9721d3a4942d029dc9236d2e240d327bbe3ec6f832"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/design-fidelity.json",
+      "status": "added",
+      "lines": 20,
+      "bytes": 2977,
+      "sha256": "c7bc16c15ea318b3a9a72baeb6aee6019284d7557d6f94fb3872bcb6bcc3b975"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/design.json",
+      "status": "added",
+      "lines": 2170,
+      "bytes": 36938,
+      "sha256": "eb79a0115c652ca3233751b4cd4f368b8979e3e3faeb2b473c90e714beb3b75e"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/evaluation.json",
+      "status": "added",
+      "lines": 48,
+      "bytes": 6878,
+      "sha256": "5105f555a91f91a558fb1660f00f34fb30952313d01d5ff12f347356aaa15bc2"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/experiment-jobs.json",
+      "status": "added",
+      "lines": 11,
+      "bytes": 3169,
+      "sha256": "e3adab31cc280289a49d01652f9fed3d2a4f01e477017f8ddbad64aeba0781ec"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/external-luxcore.json",
+      "status": "added",
+      "lines": 21,
+      "bytes": 4824,
+      "sha256": "ebf912a2e0595e5dc4ab605d4ec776f9aebaafe149640ac4d14242bed6f18066"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/file-hashes.json",
+      "status": "added",
+      "lines": 335,
+      "bytes": 15807,
+      "sha256": "a2742d133e16cdd31b9e569f85d1b31eff1b19067e28d55b6c42047e4aa94b49"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/final-metrics.json",
+      "status": "added",
+      "lines": 271,
+      "bytes": 9662,
+      "sha256": "9782d624e5ac1c400f7e581f57da87004f3d2b37da2a9e02b5fffa32ca4707ef"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/image-index.json",
+      "status": "added",
+      "lines": 130,
+      "bytes": 4690,
+      "sha256": "656376ff897bb47d9e3b449a1e736d77a2c514280f271253bfe8d397c62ec3ca"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/inherited_architecture-invariance.json",
+      "status": "added",
+      "lines": 183,
+      "bytes": 2683,
+      "sha256": "8d4b53eb23c46da3dde4ad41370f54b93378d0f73052614438a774b0f74b64a1"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/inherited_asset-licenses-alpha10.json",
+      "status": "added",
+      "lines": 134,
+      "bytes": 6256,
+      "sha256": "75635adf9e745c29219b6854a164b0c9b170176fb205f22e7d07c7120858895f"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/inherited_furniture-invariance.json",
+      "status": "added",
+      "lines": 683,
+      "bytes": 13471,
+      "sha256": "df77b9336d040eb8a93c436fd80b250e018b9e2e78880e76dc019c0e5d31cf89"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/render-timings.json",
+      "status": "added",
+      "lines": 24,
+      "bytes": 1125,
+      "sha256": "9725f0f36562013e86a9814478fa961ff63d400626db8e4523b8532aaf240576"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/tool-research-matrix.json",
+      "status": "added",
+      "lines": 19,
+      "bytes": 5803,
+      "sha256": "6a6eab825abf80f68a393f4f825ef25dba7cf1a53a22e8eabbe3129e8e450fc7"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/evidence/tools-availability.json",
+      "status": "added",
+      "lines": 42,
+      "bytes": 5012,
+      "sha256": "dbbb505b82218550f04b6e0c032a627e0c13ec3231db5e920c2c1ba5100bd1d2"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/ai_esrgan/Alpha11_best-gallery.png",
+      "status": "added",
+      "lines": 23970,
+      "bytes": 5984092,
+      "sha256": "122b233aaf4f80eaedbc39ad0b6765d372eb461aff5742f303e1b06cb298bdf9"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/ai_esrgan/Alpha11_best-hero.png",
+      "status": "added",
+      "lines": 23919,
+      "bytes": 5992515,
+      "sha256": "44b50ed3b05d3504d2ec7af27b0ac75e0d9b3f5c638e62eb4f51886ca0387b70"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/ai_esrgan/Alpha11_best-studio.png",
+      "status": "added",
+      "lines": 24009,
+      "bytes": 6044272,
+      "sha256": "60d9aa138aa4518792ca0a75d47ae3badbabdd93e1000d0984f868c228d28a7d"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/ai_esrgan/Alpha11_best-tea.png",
+      "status": "added",
+      "lines": 24588,
+      "bytes": 6274937,
+      "sha256": "c84fb3673c708122d18b6b41f23d1c3df3a65df3cc0433ee48ad2ffb24d7ca26"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/ai_esrgan/fsrcnn_x4-hero.png",
+      "status": "added",
+      "lines": 105415,
+      "bytes": 20494765,
+      "sha256": "5bf30bb4fc4fb88be5ec8b722c8668e1e8953ded9ba8505137c12c56713c286c"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha09_dprime/d-gallery.png",
+      "status": "added",
+      "lines": 9507,
+      "bytes": 2250812,
+      "sha256": "a812a3172cc99189f2b79bf0dae928a1497b9d02373b3d50bc67cd00ec3c106a"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha09_dprime/d-hero.png",
+      "status": "added",
+      "lines": 9289,
+      "bytes": 2267356,
+      "sha256": "fc907b7f3b97e2846824b1c0802dce83172d65b077edb4c4b8b0da4f4f285a80"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha09_dprime/d-studio.png",
+      "status": "added",
+      "lines": 8841,
+      "bytes": 2249051,
+      "sha256": "c78dcaf79519828147fef42e0b4b1283f1c8c1b07a759bb738dc222a371e3f2b"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha09_dprime/d-tea.png",
+      "status": "added",
+      "lines": 9432,
+      "bytes": 2332012,
+      "sha256": "1d7a491c0e9ff0d56b13246f9dbda40092132ad17e9f494cbf63c23a75ffd769"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha10_fprime/fp-gallery.png",
+      "status": "added",
+      "lines": 9002,
+      "bytes": 2232363,
+      "sha256": "22a2c0f9ad6c663b1e34913d458557eaa48e501f880360c1d6252bd513e2293d"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha10_fprime/fp-hero.png",
+      "status": "added",
+      "lines": 9068,
+      "bytes": 2249189,
+      "sha256": "442a45fa97a3e9a5ffeac05a2e15268ffce3c06b6fddfc624d3ca394cb9d1b35"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha10_fprime/fp-studio.png",
+      "status": "added",
+      "lines": 8683,
+      "bytes": 2241211,
+      "sha256": "5c3cad2fe7ab2b0c79eb61e484ff5efa88a2dbcfa52e8ec2039544dbce29ff22"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/baseline_alpha10_fprime/fp-tea.png",
+      "status": "added",
+      "lines": 9265,
+      "bytes": 2326643,
+      "sha256": "f273c4a70f159824cfc0ad12bdd628b087f79c73ef9711222caae7f7871f3989"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/all-views-cycles-vs-luxcore.jpg",
+      "status": "added",
+      "lines": 3476,
+      "bytes": 1000174,
+      "sha256": "a8ac2872be714a82f385349b6eef3ac19d20efba39935c00f894ba9da579728f"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/all-views-three-way.jpg",
+      "status": "added",
+      "lines": 3861,
+      "bytes": 1128400,
+      "sha256": "52a40dd465952d24d574a8d61114b81e4b0393e54e4859ffdea829aeadea19cc"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/fsrcnn-before-after-detail.jpg",
+      "status": "added",
+      "lines": 801,
+      "bytes": 333093,
+      "sha256": "f5a07a7123ac5af45ce5b7349dac2f031d35c853758d25659ea2de4fdf901d0b"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/fsrcnn-before-after-hero.jpg",
+      "status": "added",
+      "lines": 2524,
+      "bytes": 743762,
+      "sha256": "4022bde7661b5109db55696c0dcdf9ca74b5c781f9114523644c29b9fe1bc413"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/fsrcnn-detail-crop.jpg",
+      "status": "added",
+      "lines": 721,
+      "bytes": 223758,
+      "sha256": "e670397683cae56e8b504198d530bf305f0b5ca321897848b01f58ceefe7c3c8"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/gallery-cyclvs-luxcore.jpg",
+      "status": "added",
+      "lines": 898,
+      "bytes": 255995,
+      "sha256": "e1241d84968278a37e7878e79cdb99863870fb99c15fb67d9169d8d9a36bf00f"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/gallery-three-way-Dprime-Fprime-Alpha11best.jpg",
+      "status": "added",
+      "lines": 1118,
+      "bytes": 338705,
+      "sha256": "d61f04adedf4a7a72819516f565b30c0dca2af082e2f65e0a653cb0da66c83f5"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/hero-cyclvs-luxcore.jpg",
+      "status": "added",
+      "lines": 835,
+      "bytes": 240548,
+      "sha256": "60ff8133ba13fd6037d2a6ac66de9570206edb82e76b4b1cefece0ccde0fb25a"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/hero-three-way-Dprime-Fprime-Alpha11best.jpg",
+      "status": "added",
+      "lines": 1134,
+      "bytes": 321157,
+      "sha256": "ed5d2cf422793ca07c35a6f237d4592ebff6afc71c4d12fc9c2b7e0f2f6f83ac"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/studio-cyclvs-luxcore.jpg",
+      "status": "added",
+      "lines": 1093,
+      "bytes": 320116,
+      "sha256": "55d60f6bd49d6719757185353d0d9118d23d3d392132f6f81d916eae74761a14"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/studio-three-way-Dprime-Fprime-Alpha11best.jpg",
+      "status": "added",
+      "lines": 1324,
+      "bytes": 351499,
+      "sha256": "3ae63f653dc48903a5bd671a925643b9a19f9e0aa4dbefe32bd644872ad09331"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/tea-cyclvs-luxcore.jpg",
+      "status": "added",
+      "lines": 868,
+      "bytes": 272494,
+      "sha256": "5d111974878a311ac0d24727b978359d61b0c65f0daae14b8072fe7af489d28f"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/compare/tea-three-way-Dprime-Fprime-Alpha11best.jpg",
+      "status": "added",
+      "lines": 1143,
+      "bytes": 357119,
+      "sha256": "7deaf5ef631a0f3c9a2412a8198afff86231c3f935b1db651618cafc03f96b25"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/luxcore-gallery.png",
+      "status": "added",
+      "lines": 11805,
+      "bytes": 2924242,
+      "sha256": "94606c9399d93183bcf30d939746eb5a5ea4f04ec5d8a88615da6a061dc957c0"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/luxcore-hero.png",
+      "status": "added",
+      "lines": 10960,
+      "bytes": 2780731,
+      "sha256": "4b34a20d442f83d462d66c2e677313e45a20873ab5e5de1f84fb1dc8bb2011c0"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/luxcore-lux-log.json",
+      "status": "added",
+      "lines": 19,
+      "bytes": 498,
+      "sha256": "a789fd795a03790cd61e847b6c7e92b3acef0da8a1e282ca1da3ac796e14a59b"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/luxcore-studio.png",
+      "status": "added",
+      "lines": 12768,
+      "bytes": 3341509,
+      "sha256": "92450185046d0b31cb5049795504b38046c857a2729d88222a99d209923474ef"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/external_lux/luxcore-tea.png",
+      "status": "added",
+      "lines": 11871,
+      "bytes": 3043389,
+      "sha256": "cc5865bdaac20481d502045ce26fa2e46f8bf45add9d48e581e7ca136a7c53ec"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/hybrid/H1_cycles_fprime_fsrcnn_hero.png",
+      "status": "added",
+      "lines": 23919,
+      "bytes": 5992515,
+      "sha256": "44b50ed3b05d3504d2ec7af27b0ac75e0d9b3f5c638e62eb4f51886ca0387b70"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/hybrid/H2_luxcore_hero_fsrcnn_preview.png",
+      "status": "added",
+      "lines": 9610,
+      "bytes": 2503730,
+      "sha256": "6411e66cd10a174b18e77ddb3d9d1beedf0883cf11566a2809272b4c1219a485"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/iterations/luxcore-studio_v1_underexposed.png",
+      "status": "added",
+      "lines": 7660,
+      "bytes": 1891856,
+      "sha256": "8c005160c591fc06837807584773469f16697ccaae77940285e945bf558787d9"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/iterations/luxcore_v1_clay_fallback_hero.png",
+      "status": "added",
+      "lines": 2100,
+      "bytes": 423084,
+      "sha256": "4f7d7c55a50ea40d980e10c6d14a386573f28981dd485369410fbe0ba6fa6b15"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/iterations/luxcore_v2_cycles_nodes_8spp_hero.png",
+      "status": "added",
+      "lines": 2833,
+      "bytes": 766994,
+      "sha256": "da5a5efa77b14f046134c409d759a7847e3f2d7d0169f2f50bff366cfa657238"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/iterations/luxcore_v3_exposure1_16spp_hero.png",
+      "status": "added",
+      "lines": 2745,
+      "bytes": 763314,
+      "sha256": "c5098495ea2539ba0430139529c3ad77c6a203b0b7e19460a5820172cd899a0b"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/iterations/luxcore_v4_studio_exposure2_preview.png",
+      "status": "added",
+      "lines": 2158,
+      "bytes": 527165,
+      "sha256": "207bfb479b81d252e53fc2a80b34da4e6e3206b85a0e3bcda6f9026cb04bfcf0"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/generated/iterations/luxcore_v5_studio_exposure5.6_preview.png",
+      "status": "added",
+      "lines": 2749,
+      "bytes": 731042,
+      "sha256": "4c0c7ca31543b5e42d94d4eba4754b013feaf54b332b86a3a1875470fda6dfdf"
+    },
+    {
+      "path": "交接包/docs/EXTERNAL_VISUAL_INTELLIGENCE_ALPHA_11_2026-12-21/media.html",
+      "status": "added",
+      "lines": 95,
+      "bytes": 15446,
+      "sha256": "12b8773635369af54d7933f78075422a3a3502c7d989f1be391dc1f04a3eee86"
+    }
+  ],
+  "plan_changes": [
+    "新增阶段 EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11、里程碑 AM-EVI11 与 EVI11-1…7（基线/工具、LuxCore、AI、混合、评价/保真、架构、发布）。"
+  ],
+  "question": "请独立评估 Alpha11（先直接看媒体，不要只读报告）。重点：1) 是否真的安装并运行了 Blender 之外的工具——BlendLuxCore 2.10.2 四视图与 FSRCNN×4；你是否同意 LuxCore 在本场景更差（材质节点不支持、颗粒、studio 曝光失配）而不是“外部渲染器都更好/都不好”？2) F′→FSRCNN 是否只是轻微清晰度增益，不足以称客户级/照片级？SSIM .961–.971 与视觉检查是否足够支持“结构大致保留但非全量证明”？3) 云 edit_image 因缺 Google Gemini key 阻塞、Real-ESRGAN 权重下载失败、Unreal/D5/Twinmotion/V-Ray/Corona 仅资料研究——这些边界是否诚实清晰？4) 设计保真是否恰当区分：继承 45/45+69/69 源检查；FSRCNN 大致保留；LuxCore 源几何不变但视觉材质等价 FAIL？5) Visual Intelligence Layer 的 adapter contract、双闸门、失败分类、多视角、重试、产品化/生产边界是否克制可操作？6) 请给出具体 findings 和下一阶段优先方向，检查有无“看到图好看就称客户级”的过度宣称。",
+  "reports": {
+    "L1": "handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/L1.md",
+    "L2": "handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/L2.md",
+    "L3": "handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/L3.json"
+  },
+  "report_sha256": {
+    "L1": "29bc863b8537767f539c5519dc9d725ff477b31af700370bb06630ff16dfe52c",
+    "L2": "1c1bc6d4831526a1d73dceb71e364f20226688cb3956d52f152f714f9e146307",
+    "L3": "2f9780dbd31144b8e941f54c5fdfa912362143f2731d811a85ce671efe43ed65"
+  },
+  "evidence_index_path": "handoff/rounds/3DBUILD-EXTERNAL-VISUAL-INTELLIGENCE-ALPHA-11/L3.json",
+  "status_history": [],
+  "publication": null,
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "b7ed966ad1df22b801b722b72119a8eb823c56a4babe3617b3aab6a6cdfa735d"
+}
