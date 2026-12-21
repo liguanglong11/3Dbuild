@@ -856,8 +856,33 @@
     "L3": "9716a5c774dc12787c6676e030d302680e5b314c83fdff2fa8441458ed58ff4f"
   },
   "evidence_index_path": "handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/L3.json",
-  "status_history": [],
-  "publication": null,
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T11:20:11.967Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:418ed78861b883a87327100395d4378c3fbde333",
+        "report_hash:38253761bc6a934335d678cd741cc6fdd288e8e289af748c0fb405f2dbe57bff"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "418ed78861b883a87327100395d4378c3fbde333",
+    "published_at": "2026-12-21T11:20:11.967Z",
+    "verified": true,
+    "files_verified": 328,
+    "report_sha256": {
+      "L1": "e9a5d250ded6bc488a23ad9831e005045ec836d5dca2c24cfa1dbb81b85824fe",
+      "L2": "1474b1c87af36ea7d1886cb86ed283736c21774f2467b4d817397d2a0b9dde7a",
+      "L3": "9716a5c774dc12787c6676e030d302680e5b314c83fdff2fa8441458ed58ff4f"
+    },
+    "report_hash": "38253761bc6a934335d678cd741cc6fdd288e8e289af748c0fb405f2dbe57bff",
+    "stable_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/3Dbuild/blob/handoff/handoff/rounds/3DBUILD-PROFESSIONAL-VISUAL-BREAKTHROUGH-ALPHA-09/handoff.md",
+    "branch_created": false
+  },
   "reviews": [],
   "human_acceptance": null,
   "context_revision": "86850458a457a9bd6e1edbebc6955ba52fac9c0b3171289f7b1b97b5b46a09b8"
